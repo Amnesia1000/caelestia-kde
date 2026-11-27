@@ -5,6 +5,7 @@
 #include <qfile.h>
 #include <qfileinfo.h>
 #include <qimage.h>
+#include <qimagereader.h>
 #include <qloggingcategory.h>
 #include <qmutex.h>
 #include <qpainter.h>
@@ -101,12 +102,6 @@ void ImageCacher::runJob(const QString& sourcePath, const QString& cachePath, co
         return;
     }
 
-    QImage image(sourcePath);
-    if (image.isNull()) {
-        qCWarning(lcCacher).noquote() << "Failed to decode source" << sourcePath;
-        return;
-    }
-
     Qt::AspectRatioMode scaleMode;
     switch (fillMode) {
     case FillMode::Crop:
@@ -118,6 +113,25 @@ void ImageCacher::runJob(const QString& sourcePath, const QString& cachePath, co
     case FillMode::Stretch:
         scaleMode = Qt::IgnoreAspectRatio;
         break;
+    }
+
+    // Decode near the target size: JPEG scales during decode, so a 4K wallpaper's
+    // thumbnail no longer costs a full 28MB decode.
+    QImageReader reader(sourcePath);
+    const QSize sourceSize = reader.size();
+    if (sourceSize.isValid() && !sourceSize.isEmpty()) {
+        const QSize decodeSize = sourceSize.scaled(size, scaleMode);
+        if (decodeSize.width() < sourceSize.width() && decodeSize.height() < sourceSize.height()) {
+            reader.setScaledSize(decodeSize);
+        }
+    }
+    QImage image = reader.read();
+    if (image.isNull()) {
+        image = QImage(sourcePath);
+    }
+    if (image.isNull()) {
+        qCWarning(lcCacher).noquote() << "Failed to decode source" << sourcePath;
+        return;
     }
 
     image.convertTo(QImage::Format_ARGB32);
