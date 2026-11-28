@@ -80,6 +80,11 @@ class BackgroundConfig : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, wallpaperEnabled, false)
     CONFIG_PROPERTY(QString, wallpaperEngine, QStringLiteral("auto"))
     CONFIG_PROPERTY(int, wallpaperFillMode, 2)
+    /// Draw one picture across the whole desktop instead of the same centre crop
+    /// on every screen.
+    CONFIG_PROPERTY(bool, spanScreens, false)
+    /// Let any output paint its own picture, with its own scaling, instead of the
+    /// shared one.
     CONFIG_PROPERTY(bool, perScreenWallpapers, false)
     CONFIG_PROPERTY(bool, wallpaperRecolor, false)
     CONFIG_PROPERTY(qreal, wallpaperRecolorStrength, 0.5)

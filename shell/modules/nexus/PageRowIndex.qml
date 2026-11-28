@@ -3435,8 +3435,22 @@ QtObject {
             subPage: "wallpaperSettings"
         },
         {
-            label: qsTr("Per-screen wallpapers"),
-            description: qsTr("Give any monitor its own picture; the others keep the shared wallpaper"),
+            label: qsTr("Span across screens"),
+            description: qsTr("Draw one picture over the whole desktop instead of the same crop on every screen"),
+            section: qsTr("Wallpaper Settings"),
+            pageIdx: 0,
+            subPage: "wallpaperSettings"
+        },
+        {
+            label: qsTr("Enable per-screen wallpapers"),
+            description: qsTr("Give any monitor its own picture and scaling; the others keep the shared wallpaper"),
+            section: qsTr("Wallpaper Settings"),
+            pageIdx: 0,
+            subPage: "wallpaperSettings"
+        },
+        {
+            label: qsTr("Scaling"),
+            description: qsTr("How this monitor's picture fits its screen"),
             section: qsTr("Wallpaper Settings"),
             pageIdx: 0,
             subPage: "wallpaperSettings"

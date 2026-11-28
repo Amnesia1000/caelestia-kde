@@ -38,7 +38,7 @@ PageBase {
     ]
     readonly property list<int> scalingValues: [Image.PreserveAspectCrop, Image.PreserveAspectFit, Image.Stretch]
     readonly property list<string> fallbackSettings: [
-        "wallpaperEngine", "wallpaperFillMode", "perScreenWallpapers", "wallpaperRecolor", "wallpaperRecolorStrength",
+        "wallpaperEngine", "wallpaperFillMode", "spanScreens", "perScreenWallpapers", "wallpaperRecolor", "wallpaperRecolorStrength",
         "slideshowEnabled", "slideshowInterval", "slideshowRandom",
         "videoWallpaperPaused", "videoWallpaperSoundEnabled", "videoWallpaperPauseOnFullscreen",
         "videoWallpaperPauseOnTiled", "videoWallpaperPauseOnAllDisplays", "videoWallpaperMuteOnMedia"
@@ -69,6 +69,11 @@ PageBase {
             if (screenConfig)
                 screenConfig.background.resetOption(setting);
         }
+    }
+
+    function screenFillModeFor(screenName: string): int {
+        const mode = Wallpapers.fillModeFor(screenName);
+        return mode >= 0 ? mode : Config.background.wallpaperFillMode;
     }
 
     function chooseScreenWallpaper(screenName: string): void {
@@ -267,6 +272,9 @@ PageBase {
             }
 
             SelectRow {
+                // Per-screen mode gives every monitor its own scaling, so this one does not apply.
+                enabled: !Config.background.perScreenWallpapers
+                opacity: enabled ? 1 : 0.5
                 label: qsTr("Wallpaper scaling")
                 subtext: qsTr("How the wallpaper image fits the screen")
                 menuItems: root.scalingItems
@@ -275,24 +283,73 @@ PageBase {
             }
 
             ToggleRow {
-                text: qsTr("Per-screen wallpapers")
-                subtext: qsTr("Give any monitor its own picture; the others keep the shared wallpaper")
+                // Spanning is about the shared picture, which per-screen mode replaces.
+                enabled: !Config.background.perScreenWallpapers
+                opacity: enabled ? 1 : 0.5
+                text: qsTr("Span across screens")
+                subtext: qsTr("Draw one picture over the whole desktop instead of the same crop on every screen")
+                reset: ({ node: GlobalConfig.background, setting: "spanScreens" })
+                checked: Config.background.spanScreens
+                last: true
+                onToggled: {
+                    root.setFallbackOption("spanScreens", checked, false);
+                    // The two modes are exclusive: both decide what the shared desktop shows.
+                    if (checked)
+                        root.setFallbackOption("perScreenWallpapers", false, false);
+                    GlobalConfig.save();
+                }
+            }
+        }
+
+        SectionHeader {
+            visible: root.isQuickshell
+            text: qsTr("Per-screen wallpapers")
+        }
+
+        ColumnLayout {
+            visible: root.isQuickshell
+            Layout.fillWidth: true
+            spacing: Tokens.spacing.extraSmall / 2
+
+            ToggleRow {
+                first: true
+                text: qsTr("Enable per-screen wallpapers")
+                subtext: qsTr("Give any monitor its own picture and scaling; the others keep the shared wallpaper")
                 reset: ({ node: GlobalConfig.background, setting: "perScreenWallpapers" })
                 checked: Config.background.perScreenWallpapers
-                onToggled: root.setFallbackOption("perScreenWallpapers", checked)
-                last: !Config.background.perScreenWallpapers && !root.hasScreenWallpapers
+                last: !Config.background.perScreenWallpapers
+                onToggled: {
+                    root.setFallbackOption("perScreenWallpapers", checked, false);
+                    // The two modes are exclusive: both decide what the shared desktop shows.
+                    if (checked)
+                        root.setFallbackOption("spanScreens", false, false);
+                    GlobalConfig.save();
+                }
             }
 
             Repeater {
                 model: Config.background.perScreenWallpapers ? Quickshell.screens : []
 
-                NavRow {
+                ColumnLayout {
                     required property var modelData
 
-                    icon: "monitor"
-                    label: modelData.name
-                    status: (Wallpapers.screenPaths[modelData.name] || "").split("/").pop() || qsTr("Using the shared wallpaper")
-                    onClicked: root.chooseScreenWallpaper(modelData.name)
+                    Layout.fillWidth: true
+                    spacing: Tokens.spacing.extraSmall / 2
+
+                    NavRow {
+                        icon: "monitor"
+                        label: modelData.name
+                        status: (Wallpapers.screenPaths[modelData.name] || "").split("/").pop() || qsTr("Using the shared wallpaper")
+                        onClicked: root.chooseScreenWallpaper(modelData.name)
+                    }
+
+                    SelectRow {
+                        label: qsTr("Scaling")
+                        subtext: qsTr("How this monitor's picture fits its screen")
+                        menuItems: root.scalingItems
+                        active: root.scalingItems[Math.max(0, root.scalingValues.indexOf(root.screenFillModeFor(modelData.name)))]
+                        onSelected: item => Wallpapers.setScreenFillMode(modelData.name, root.scalingValues[root.scalingItems.indexOf(item)])
+                    }
                 }
             }
 
