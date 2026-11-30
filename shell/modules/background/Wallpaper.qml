@@ -252,7 +252,7 @@ Item {
         readonly property bool isDynamicMonochrome: isDynamicScheme && currentVariantName === "monochrome"
         readonly property bool needsMask: img.z === 1 && maskAnim.running
         readonly property bool tiled: {
-            const m = Config.background.wallpaperFillMode;
+            const m = root.fillMode;
             return m === Image.Tile || m === Image.TileVertically || m === Image.TileHorizontally;
         }
         readonly property bool shouldRecolor: Config.background.wallpaperRecolor
@@ -352,8 +352,8 @@ Item {
 
                 // Spanning makes this screen a window onto the picture: the element is
                 // as big as the whole desktop and shifted by where the screen sits in it.
-                x: root.spanned ? -(img.screen.x - root.desktopRect.x) : 0
-                y: root.spanned ? -(img.screen.y - root.desktopRect.y) : 0
+                x: (root.spanned && img.screen) ? -(img.screen.x - root.desktopRect.x) : 0
+                y: (root.spanned && img.screen) ? -(img.screen.y - root.desktopRect.y) : 0
                 width: root.spanned ? root.desktopRect.width : parent.width
                 height: root.spanned ? root.desktopRect.height : parent.height
                 path: img.imagePath
