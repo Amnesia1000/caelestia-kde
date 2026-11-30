@@ -90,6 +90,13 @@ Singleton {
         return rec ? rec.map[id] : undefined;
     }
 
+    // The entries of one monitor, in the order its dock draws them. `modelDataArray` is
+    // still the primary screen's list, kept for the single-screen consumers.
+    function dataFor(screen: string): var {
+        const rec = root.recordFor(screen);
+        return rec ? rec.data : [];
+    }
+
     // The dock of a monitor lists that monitor's windows. Only a single-screen setup skips
     // the filter, and the workspace filter stays behind `currentDesktopOnly` as before.
     function toplevelsFor(screen: string): var {

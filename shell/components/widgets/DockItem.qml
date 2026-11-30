@@ -24,7 +24,10 @@ Item {
         // The per-screen records live in this object, which the manager republishes after
         // every rebuild; without reading it the item would keep the data it saw at startup.
         const _models = DockManager.screenModels;
-        return DockManager.modelDataFor(root.screenName, appId) || DockManager.modelDataMap[appId] || DockManager.modelDataArray[index];
+        // The last resort is this dock's own list: the shared array holds the primary
+        // screen's entries, so its index would name a different window here.
+        const data = DockManager.dataFor(root.screenName);
+        return DockManager.modelDataFor(root.screenName, appId) || DockManager.modelDataMap[appId] || data[index];
     }
 
     property real itemSize: 48

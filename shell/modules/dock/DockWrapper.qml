@@ -230,6 +230,10 @@ Item {
     ]
 
 
+    // The dock panel is a dock of its own: without this the manager never builds a model
+    // for this screen, so the panel is empty when the bar dock is off.
+    Component.onCompleted: DockManager.registerScreen(root.screen.name)
+
     Item {
         id: content
 

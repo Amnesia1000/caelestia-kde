@@ -131,8 +131,10 @@ Item {
         }
 
         const index = Math.floor((adjustedPos + scrolled) / itemWidthWithSpacing);
+        // The hover names the entry of this monitor's dock, not the primary screen's.
+        const data = DockManager.dataFor(root.screenName);
 
-        if (index >= 0 && index < DockManager.modelDataArray.length) {
+        if (index >= 0 && index < data.length) {
             bar.popouts.currentName = "dockhover";
             const centerOffset = index * itemWidthWithSpacing + itemSize / 2 - scrolled;
             if (centerOffset < 0 || centerOffset > visibleSpan) {
@@ -145,7 +147,7 @@ Item {
 
             bar.popouts.sourcePanel = "bar";
             bar.popouts.currentCenter = absoluteCenter;
-            bar.popouts.dockModel = DockManager.modelDataArray[index];
+            bar.popouts.dockModel = data[index];
             bar.popouts.hasCurrent = true;
         }
     }
