@@ -233,10 +233,8 @@ CustomMouseArea {
             if (Config.utilities.showOnHover && !utilitiesShortcutActive)
                 visibilities.utilities = false;
 
-            const isDockPopout = popouts.sourcePanel === "dockPanel" || popouts.isDockPanelPopout;
-            if (isDockPopout && (dockPanel?.hovered || inDockPanelArea(root.mouseX, root.mouseY)))
-                return;
-
+            // The pointer left the window, so it cannot be over a dock popout however
+            // stale `mouseX`/`mouseY` look: let the timer decide (the bar path does the same).
             if (!popoutHideTimer.running)
                 popoutHideTimer.start();
         } else {
@@ -408,7 +406,7 @@ CustomMouseArea {
             }
             if ((!TrayRegistry.isTrayPopout(popouts.currentName) || (Config.bar.popouts.tray && ((popouts.current as StackView)?.depth ?? 0) <= 1))
                 && !inLeftPanel(panels.popoutsWrapper, x, y)
-                && !(isDockPopout && (dockPanel?.hovered || inDockPanelArea(x, y)))) {
+                && !(isDockPopout && (dockPanel?.pointerHovered || inDockPanelArea(x, y)))) {
                 if (!popoutHideTimer.running) popoutHideTimer.start();
             } else {
                 popoutHideTimer.stop();
@@ -498,7 +496,7 @@ CustomMouseArea {
             if (TrayDrag.active)
                 return;
             const isDockPopout = popouts.sourcePanel === "dockPanel" || popouts.isDockPanelPopout;
-            if (isDockPopout && (dockPanel?.hovered || inDockPanelArea(root.mouseX, root.mouseY)))
+            if (isDockPopout && (dockPanel?.pointerHovered || inDockPanelArea(root.mouseX, root.mouseY)))
                 return;
             if (!TrayRegistry.isTrayPopout(popouts.currentName) || ((popouts.current as StackView)?.depth ?? 0) <= 1) {
                 popouts.hasCurrent = false;
@@ -560,14 +558,14 @@ CustomMouseArea {
         target: root.visibilities
     }
     Connections {
-        function onHoveredChanged(): void {
+        function onPointerHoveredChanged(): void {
             if (!root.dockPanel)
                 return;
             const isDockPopout = popouts.sourcePanel === "dockPanel" || popouts.isDockPanelPopout;
             if (!isDockPopout)
                 return;
 
-            if (root.dockPanel.hovered) {
+            if (root.dockPanel.pointerHovered) {
                 popoutHideTimer.stop();
             } else {
                 if (!panels.popoutsWrapper.hovered) {
