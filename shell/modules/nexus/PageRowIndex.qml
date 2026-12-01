@@ -1302,7 +1302,7 @@ QtObject {
             subPage: "desktopAddons"
         },
         {
-            label: qsTr("Circular visualizer"),
+            label: qsTr("Music visualizer style"),
             section: qsTr("Desktop Addons"),
             pageIdx: 1,
             subPage: "desktopAddons"
