@@ -42,6 +42,12 @@ class BackgroundVisualiser : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, hideOnAllMonitors, false)
 };
 
+class DesktopMusicSnowfall : public settings::ObjectNode {
+    CONFIG_NODE(DesktopMusicSnowfall, settings::ObjectNode)
+
+    CONFIG_PROPERTY(bool, enabled, false)
+};
+
 class DesktopLyricsBackground : public settings::ObjectNode {
     CONFIG_NODE(DesktopLyricsBackground, settings::ObjectNode)
 
@@ -106,6 +112,7 @@ class BackgroundConfig : public settings::ObjectNode {
     CONFIG_SUBOBJECT(DesktopClock, desktopClock)
     CONFIG_SUBOBJECT(DesktopLyrics, desktopLyrics)
     CONFIG_SUBOBJECT(DesktopShapes, desktopShapes)
+    CONFIG_SUBOBJECT(DesktopMusicSnowfall, musicSnowfall)
     CONFIG_SUBOBJECT(BackgroundVisualiser, visualiser)
 };
 
