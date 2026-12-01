@@ -147,6 +147,15 @@ Variants {
                 screen: win.modelData
             }
         }
+        Loader {
+            anchors.fill: parent
+            z: 2.5
+            active: !Config.background.disableQuickshellDesktop && !ContextMenuStore.editMode && Config.background.musicSnowfall.enabled
+
+            sourceComponent: MusicSnowfall {
+                screen: win.modelData
+            }
+        }
         DesktopIcons {
             id: desktopIcons
 

@@ -1302,6 +1302,12 @@ QtObject {
             subPage: "desktopAddons"
         },
         {
+            label: qsTr("Circular visualizer"),
+            section: qsTr("Desktop Addons"),
+            pageIdx: 1,
+            subPage: "desktopAddons"
+        },
+        {
             label: qsTr("Engine"),
             description: qsTr("Choose which visualizer renderer to use"),
             section: qsTr("Desktop Addons"),
@@ -1325,6 +1331,13 @@ QtObject {
         {
             label: qsTr("Hide on all monitors"),
             description: qsTr("Also hide on all other monitors if disabled by a window"),
+            section: qsTr("Desktop Addons"),
+            pageIdx: 1,
+            subPage: "desktopAddons"
+        },
+        {
+            label: qsTr("Enable music snowfall"),
+            description: qsTr("Show falling particles on the desktop while music is playing"),
             section: qsTr("Desktop Addons"),
             pageIdx: 1,
             subPage: "desktopAddons"

@@ -74,6 +74,7 @@ PageBase {
 
     readonly property bool usesBuiltInVisualizer: Config.background.visualiser.engine === "quickshell" || (Config.background.visualiser.engine !== "plasma" && !Config.background.disableQuickshellDesktop && (Config.background.wallpaperEnabled || !PlasmaWidgets.hasVisualizer))
     readonly property bool visualizerAvailable: usesBuiltInVisualizer ? Audio.cava !== null : (PlasmaWidgets.hasVisualizer && (Config.background.visualiser.engine === "plasma" || !Config.background.wallpaperEnabled))
+    readonly property bool hasMediaShapes: Object.values(DesktopLayout.widgets).some(widget => widget.type === "shapes")
 
     isSubPage: true
     title: qsTr("Desktop Addons")
@@ -172,6 +173,20 @@ PageBase {
                 }
             }
 
+            ToggleRow {
+                Layout.fillWidth: true
+                visible: root.usesBuiltInVisualizer && !Config.background.disableQuickshellDesktop
+                enabled: root.visualizerAvailable && Config.background.visualiser.enabled && root.hasMediaShapes
+                opacity: enabled ? 1 : 0.5
+                text: qsTr("Circular visualizer")
+                subtext: root.hasMediaShapes
+                    ? qsTr("Use circular bars around the Media Shapes widget instead of bottom bars")
+                    : qsTr("Add a Media Shapes widget to use this style")
+                reset: ({ node: GlobalConfig.background.visualiser, setting: "immersiveMusic" })
+                checked: Config.background.visualiser.immersiveMusic
+                onToggled: GlobalConfig.background.visualiser.immersiveMusic = checked
+            }
+
             SelectRow {
                 Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
                 Layout.fillWidth: true
@@ -244,6 +259,28 @@ PageBase {
                 visible: !root.usesBuiltInVisualizer
                 label: qsTr("Configure Visualizer")
                 subtext: qsTr("Right click on desktop -> Edit Plasma Widgets -> Right click visualizer -> Configure")
+            }
+        }
+
+        SectionHeader {
+            text: qsTr("Music snowfall")
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 0
+
+            ToggleRow {
+                first: true
+                last: true
+                Layout.fillWidth: true
+                enabled: !Config.background.disableQuickshellDesktop
+                opacity: enabled ? 1 : 0.5
+                text: qsTr("Enable music snowfall")
+                subtext: qsTr("Show falling particles on the desktop while music is playing")
+                reset: ({ node: GlobalConfig.background.musicSnowfall, setting: "enabled" })
+                checked: Config.background.musicSnowfall.enabled
+                onToggled: GlobalConfig.background.musicSnowfall.enabled = checked
             }
         }
 
