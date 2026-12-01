@@ -45,6 +45,24 @@ PageBase {
         }
     ]
 
+    readonly property list<MenuItem> sliderAnimationItems: [
+        MenuItem {
+            property string value: "default"
+
+            text: qsTr("Default")
+        },
+        MenuItem {
+            property string value: "fast"
+
+            text: qsTr("Fast")
+        },
+        MenuItem {
+            property string value: "instant"
+
+            text: qsTr("Instant")
+        }
+    ]
+
     readonly property list<MenuItem> positionItems: [
         MenuItem {
             property string value: "bottom"
@@ -189,7 +207,6 @@ PageBase {
 
         StepperRow {
             first: true
-            last: true
             label: qsTr("Hide delay")
             subtext: qsTr("Seconds before the indicator hides")
             reset: ({ node: GlobalConfig.osd, setting: "hideDelay" })
@@ -198,6 +215,22 @@ PageBase {
             to: 10
             stepSize: 1
             onMoved: value => GlobalConfig.osd.hideDelay = Math.round(value * 1000)
+        }
+
+        SelectRow {
+            last: true
+            label: qsTr("Slider animation")
+            subtext: qsTr("Animation speed for volume/mic/brightness sliders")
+            menuItems: root.sliderAnimationItems
+            active: {
+                for (let i = 0; i < root.sliderAnimationItems.length; i++) {
+                    if (root.sliderAnimationItems[i].value === Config.osd.sliderAnimation)
+                        return root.sliderAnimationItems[i];
+                }
+                return root.sliderAnimationItems[0];
+            }
+            fallbackIcon: "tune"
+            onSelected: item => GlobalConfig.osd.sliderAnimation = item.value
         }
 
         SectionHeader {
