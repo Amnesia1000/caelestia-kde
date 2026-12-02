@@ -16,7 +16,7 @@ PageBase {
     readonly property DesktopEntry app: nState.selectedApp
     readonly property bool favouriteByRegex: app && matchedByRegex(GlobalConfig.launcher.favouriteApps, app.id)
     readonly property bool hiddenByRegex: app && matchedByRegex(GlobalConfig.launcher.hiddenApps, app.id)
-    readonly property bool pinnedToDockByRegex: app && matchedByRegex(DockManager.effectivePinnedApps, app.id)
+    readonly property bool pinnedToDockByRegex: app && DockManager.pinnedByPattern(app.id)
 
     function matchedByRegex(filterList: var, id: string): bool {
         return Array.from(filterList).some(f => Strings.isRegex(f) && Strings.testRegex(f, id));

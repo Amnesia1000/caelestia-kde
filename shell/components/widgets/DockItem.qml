@@ -18,17 +18,10 @@ Item {
 
     required property int index
     required property string appId
-    // The windows of an app differ per monitor, so the data comes from this dock's screen.
+    // The windows of an app differ per monitor, so the tile comes from this dock's screen.
+    // A tile is a snapshot that the manager replaces on every rebuild.
     property string screenName: ""
-    property var modelData: {
-        // The per-screen records live in this object, which the manager republishes after
-        // every rebuild; without reading it the item would keep the data it saw at startup.
-        const _models = DockManager.screenModels;
-        // The last resort is this dock's own list: the shared array holds the primary
-        // screen's entries, so its index would name a different window here.
-        const data = DockManager.dataFor(root.screenName);
-        return DockManager.modelDataFor(root.screenName, appId) || DockManager.modelDataMap[appId] || data[index];
-    }
+    property var modelData: DockManager.dock(root.screenName).tiles[index] ?? null
 
     property real itemSize: 48
     property real iconSize: 32
@@ -49,7 +42,7 @@ Item {
     property var listView: null
 
     property string launchingStyle: Config.dockPanel.launchingStyle ?? "circle"
-    readonly property bool isLaunching: root.modelData ? Boolean(DockManager.launchingApps[root.modelData.appClass || root.modelData.id]) : false
+    readonly property bool isLaunching: root.modelData?.isLaunching ?? false
 
     property string labelMode: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelMode : "none"
     property bool fixedLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.fixedLabelWidth : false
@@ -241,11 +234,8 @@ Item {
             const from = drag.source.delegateIndex;
             const to = root.index;
             if (from !== undefined && to !== undefined && from !== to) {
-                DockManager.moveItem(from, to, root.screenName);
+                DockManager.moveTile(root.screenName, from, to);
             }
-        }
-        onDropped: drag => {
-            DockManager.saveNewOrder(root.screenName);
         }
     }
 
@@ -254,13 +244,7 @@ Item {
 
         property int delegateIndex: root.index
 
-        property bool isActive: {
-            if (!root.modelData || !root.modelData.toplevels) return false;
-            for (const top of root.modelData.toplevels) {
-                if (top.focused || (DockManager.activeTop && DockManager.activeTop.address === top.address)) return true;
-            }
-            return false;
-        }
+        property bool isActive: root.modelData?.focused ?? false
 
         property bool hasWindows: (root.modelData?.toplevels?.length ?? 0) > 0
 
@@ -360,7 +344,7 @@ Item {
 
             onPressed: mouse => {
                 held = true;
-                DockManager.isDragging = true;
+                DockManager.beginReorder();
                 stateLayer.press(mouse.x, mouse.y);
             }
 
@@ -370,7 +354,7 @@ Item {
                         bounceAnim.start();
                     }
                     if (root.modelData) {
-                        DockManager.activateEntry(root.modelData);
+                        DockManager.activate(root.modelData);
                     }
                     root.activateRequested();
                 } else if (mouse.button === Qt.RightButton && root.popouts) {
@@ -386,17 +370,16 @@ Item {
 
             onReleased: {
                 held = false;
-                DockManager.isDragging = false;
                 delegateItem.x = 0;
                 delegateItem.y = 0;
-                DockManager.saveNewOrder(root.screenName);
+                DockManager.endReorder(root.screenName);
             }
 
             onCanceled: {
                 held = false;
-                DockManager.isDragging = false;
                 delegateItem.x = 0;
                 delegateItem.y = 0;
+                DockManager.endReorder(root.screenName, false);
             }
         }
 
@@ -561,7 +544,6 @@ Item {
                 height: root.isHorizontal ? root.indicatorThickness : contentHeight
 
                 model: {
-                    const dummy = DockManager.modelUpdateTrigger;
                     if (!root.modelData) return 0;
                     if (root.indicatorStyle === "bar") return 1;
                     return Math.min(3, root.modelData.toplevels.length);

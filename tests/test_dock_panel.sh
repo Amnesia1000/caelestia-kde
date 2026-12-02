@@ -13,9 +13,16 @@ DOCK_WRAPPER="$REPO_ROOT/shell/modules/dock/DockWrapper.qml"
 CLIP_WRAPPER="$REPO_ROOT/shell/modules/bar/popouts/ClipWrapper.qml"
 DOCK_ITEM="$REPO_ROOT/shell/components/widgets/DockItem.qml"
 DOCK_MANAGER="$REPO_ROOT/shell/services/DockManager.qml"
+DOCK_TILES="$REPO_ROOT/shell/services/DockTiles.js"
 BAR_DOCK="$REPO_ROOT/shell/modules/bar/components/Dock.qml"
 DOCK_HOVER="$REPO_ROOT/shell/modules/bar/popouts/DockHover.qml"
 EXCLUSIONS="$REPO_ROOT/shell/modules/drawers/Exclusions.qml"
+
+check_tiles() { check_js "$1" "$DOCK_TILES" DockTiles "$2"; }
+
+have_node() {
+    command -v node >/dev/null 2>&1
+}
 
 test_dock_interaction_area_is_bounded_to_panel_geometry() {
     local interactions
@@ -103,24 +110,118 @@ test_dock_item_badges_query_by_app_class_with_id_fallback() {
         "dock item badges must query by appClass before per-window id to resolve launcher entry"
 }
 
-test_dock_manager_centralizes_state_and_bar_dock_delegates() {
-    local manager bar_dock
+test_dock_manager_exposes_one_record_per_screen() {
+    local manager bar_dock wrapper
     manager="$(cat "$DOCK_MANAGER")"
     bar_dock="$(cat "$BAR_DOCK")"
+    wrapper="$(cat "$DOCK_WRAPPER")"
 
     assert_contains "$manager" 'pragma Singleton' \
         "DockManager must be a singleton service"
-    assert_contains "$manager" 'readonly property var effectivePinnedApps:' \
-        "DockManager must centrally own pinned applications resolution"
-    assert_contains "$manager" 'function modelFor(screen: string): var' \
-        "DockManager must expose a model per screen for views"
+    assert_contains "$manager" 'function dock(screen: string): var' \
+        "the dock must answer with one record per screen"
+    assert_contains "$manager" 'readonly property bool reordering:' \
+        "a reorder session must be readable as one flag"
+    assert_not_contains "$manager" 'function modelFor(' \
+        "the per-fact accessors must be gone"
+    assert_not_contains "$manager" 'modelUpdateTrigger' \
+        "tiles are replaced, so no invalidation counter is needed"
 
     assert_contains "$bar_dock" 'DockItem {' \
         "bar dock must delegate tile rendering to shared DockItem component"
-    assert_contains "$bar_dock" 'model: DockManager.modelFor(root.screenName)' \
-        "bar dock must read its own screen's model from DockManager"
+    assert_contains "$bar_dock" 'model: DockManager.dock(root.screenName).model' \
+        "bar dock must read its own screen's record"
+    assert_contains "$wrapper" 'model: DockManager.dock(root.screen.name).model' \
+        "dock panel must read its own screen's record"
     assert_not_contains "$bar_dock" 'activeIndicators: Config.bar.dock' \
         "bar dock must not reference obsolete Config.bar.dock properties"
+}
+
+test_tiles_keep_the_order_and_follow_pinned_changes() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_tiles "the order the user saw survives a rebuild, and a changed pin list drops it" '
+const pinned = [
+    { id: "a.desktop", appClass: "a", iconName: "a.desktop", entry: { id: "a.desktop" } },
+    { id: "b.desktop", appClass: "b", iconName: "b.desktop", entry: { id: "b.desktop" } }
+];
+const spec = {
+    toplevels: [{ class: "c", address: "w1", pid: 1 }],
+    pinned: pinned,
+    grouping: "combined",
+    launching: {},
+    matches: () => false,
+    resolve: c => ({ entry: { id: c + ".desktop" }, iconName: c })
+};
+const kept = DockTiles.build(Object.assign({}, spec, { previous: ["a.desktop", "b.desktop", "c"] }));
+assert.deepStrictEqual(kept.tiles.map(t => t.id), ["a.desktop", "b.desktop", "c"]);
+const changed = DockTiles.build(Object.assign({}, spec, { previous: ["b.desktop", "a.desktop", "c"] }));
+assert.deepStrictEqual(changed.tiles.map(t => t.id), ["a.desktop", "b.desktop", "c"]);'
+}
+
+test_grouping_modes_decide_how_windows_join_pinned_tiles() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_tiles "combined joins, pinnedFirst caps the pinned tile, ungrouped separates every window" '
+const pinned = [{ id: "a.desktop", appClass: "a", iconName: "a.desktop", entry: { id: "a.desktop" } }];
+const wins = [{ class: "a", address: "w1", pid: 1 }, { class: "a", address: "w2", pid: 1 }];
+const base = {
+    pinned: pinned,
+    previous: [],
+    launching: {},
+    matches: (cls, tile) => cls === tile.appClass,
+    resolve: c => ({ entry: null, iconName: c })
+};
+const combined = DockTiles.build(Object.assign({}, base, { toplevels: wins, grouping: "combined" }));
+assert.strictEqual(combined.tiles.length, 1);
+assert.strictEqual(combined.tiles[0].toplevels.length, 2);
+const pinnedFirst = DockTiles.build(Object.assign({}, base, { toplevels: wins, grouping: "pinnedFirst" }));
+assert.deepStrictEqual(pinnedFirst.tiles.map(t => t.id), ["a.desktop", "a#w2"]);
+const ungrouped = DockTiles.build(Object.assign({}, base, { toplevels: wins, grouping: "ungrouped" }));
+assert.deepStrictEqual(ungrouped.tiles.map(t => t.id), ["a.desktop", "a#w1", "a#w2"]);'
+}
+
+test_launching_and_focus_are_snapshotted_on_the_tile() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_tiles "a window clears launching, and focus is part of what the dock draws" '
+const pinned = [{ id: "c.desktop", appClass: "c", iconName: "c.desktop", entry: { id: "c.desktop" } }];
+const spec = {
+    toplevels: [],
+    pinned: pinned,
+    grouping: "combined",
+    previous: [],
+    matches: () => true,
+    resolve: () => ({})
+};
+const launching = DockTiles.build(Object.assign({}, spec, { launching: { c: true } }));
+assert.strictEqual(launching.tiles[0].isLaunching, true);
+assert.strictEqual(launching.launching.c, true);
+const running = DockTiles.build(Object.assign({}, spec, {
+    toplevels: [{ class: "c", address: "w1", pid: 2, focused: true }],
+    launching: { c: true }
+}));
+assert.strictEqual(running.tiles[0].isLaunching, false);
+assert.strictEqual(running.tiles[0].focused, true);
+assert.strictEqual(running.launching.c, undefined);
+const unfocused = DockTiles.build(Object.assign({}, spec, {
+    toplevels: [{ class: "c", address: "w3", pid: 2 }]
+}));
+const focusedByActive = DockTiles.build(Object.assign({}, spec, {
+    toplevels: [{ class: "c", address: "w3", pid: 2 }],
+    activeAddress: "w3"
+}));
+assert.notStrictEqual(DockTiles.signatureOf(unfocused.tiles), DockTiles.signatureOf(focusedByActive.tiles));'
+}
+
+test_shortcuts_act_on_the_dock_under_the_cursor() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_tiles "the cursor's screen wins, then the focused one, then a dock that exists" '
+assert.strictEqual(DockTiles.screenFor(["DP-1", "HDMI-1"], "HDMI-1", "DP-1"), "HDMI-1");
+assert.strictEqual(DockTiles.screenFor(["DP-1", "HDMI-1"], "", "HDMI-1"), "HDMI-1");
+assert.strictEqual(DockTiles.screenFor(["DP-1", "HDMI-1"], "eDP-1", ""), "DP-1");
+assert.strictEqual(DockTiles.screenFor([], "DP-1", "DP-1"), "");'
 }
 
 test_dock_hover_preview_tracks_source_panel() {

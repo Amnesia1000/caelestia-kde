@@ -7,99 +7,174 @@ import Caelestia.Config
 import Caelestia.Services
 import qs.services
 import qs.utils
+import "DockTiles.js" as DockTiles
 
 Singleton {
     id: root
 
-    // One model per screen. Two docks on two monitors used to share a single model built
-    // for one screen, so both listed the windows of whichever dock registered last.
-    property var screenModels: ({})
-    property var launchingApps: ({})
+    property var _screens: ({})
+    property bool _reorderActive: false
+    property var _launching: ({})
     property var _launchTimestamps: ({})
-    property bool isDragging: false
-    property string primaryScreen: ""
-    property var modelDataArray: []
-    property var modelDataMap: ({})
-    property int modelUpdateTrigger: 0
-    readonly property var activeTop: (Kwin.activeWindow && Kwin.activeWindow.address) ? Kwin.activeWindow : null
-
-    readonly property bool useDockPanel: Boolean(Config.dockPanel && Config.dockPanel.enabled)
-    readonly property var effectivePinnedApps: useDockPanel
-        ? (GlobalConfig.dockPanel.pinnedApps || [])
-        : (GlobalConfig.bar.dock.pinnedApps || [])
-    readonly property int effectiveGrouping: useDockPanel
-        ? Config.dockPanel.windowGrouping
-        : GlobalConfig.bar.dock.windowGrouping
-    readonly property bool effectiveCurrentDesktopOnly: useDockPanel
-        ? Config.dockPanel.currentDesktopOnly
-        : Config.bar.dock.currentDesktopOnly
-
     property var _pinnedCache: null
     property var _entryCache: ({})
 
-    // Kept so a change in the window set still schedules a rebuild.
-    readonly property var _toplevels: Kwin.windowList
+    readonly property bool _useDockPanel: Boolean(Config.dockPanel && Config.dockPanel.enabled)
+
+    readonly property var _pinnedApps: _useDockPanel
+        ? (GlobalConfig.dockPanel.pinnedApps || [])
+        : (GlobalConfig.bar.dock.pinnedApps || [])
+
+    readonly property int _grouping: _useDockPanel
+        ? Config.dockPanel.windowGrouping
+        : GlobalConfig.bar.dock.windowGrouping
+
+    readonly property bool _currentDesktopOnly: _useDockPanel
+        ? Config.dockPanel.currentDesktopOnly
+        : Config.bar.dock.currentDesktopOnly
+
+    readonly property bool reordering: _reorderActive
+
+    function dock(screen: string): var {
+        const key = screen || "";
+        const rec = _screens[key];
+
+        return rec ? rec.record : { screen: key, model: null, tiles: [], count: 0 };
+    }
+
+    function _syncScreens(): void {
+        const next = Object.assign({}, _screens);
+        let added = false;
+
+        for (const screen of Quickshell.screens) {
+            const key = screen.name || "";
+            if (next[key])
+                continue;
+
+            const model = Qt.createQmlObject("import QtQuick; ListModel {}", root);
+            next[key] = {
+                model: model,
+                signature: "",
+                tiles: [],
+                order: [],
+                record: { screen: key, model: model, tiles: [], count: 0 }
+            };
+            added = true;
+        }
+
+        if (added) {
+            _screens = next;
+            scheduleRebuild();
+        }
+    }
 
     function scheduleRebuild(): void {
-        Qt.callLater(root.rebuildAll);
+        Qt.callLater(root._rebuildAll);
     }
 
-    function rebuildAll(): void {
-        for (const name of Object.keys(root.screenModels))
-            root.rebuildModel(name);
+    function _rebuildAll(): void {
+        for (const screen of Object.keys(_screens))
+            _rebuild(screen);
     }
 
-    function registerScreen(screen: string): void {
-        const key = screen || "";
-
-        if (root.screenModels[key])
+    function _rebuild(screen: string): void {
+        if (_reorderActive)
             return;
 
-        const next = Object.assign({}, root.screenModels);
-        next[key] = {
-            model: Qt.createQmlObject("import QtQuick; ListModel {}", root),
-            signature: "",
-            order: [],
-            data: [],
-            map: {}
-        };
-        root.screenModels = next;
+        const rec = _screens[screen];
+        if (!rec)
+            return;
 
-        if (root.primaryScreen === "")
-            root.primaryScreen = key;
+        const built = DockTiles.build({
+            toplevels: _toplevelsFor(screen),
+            pinned: _resolvePinned(_pinnedApps).map(entry => ({
+                id: entry.id,
+                appClass: entry.id.replace(".desktop", ""),
+                entry: entry,
+                iconName: entry.id
+            })),
+            grouping: _groupingMode(),
+            previous: rec.order,
+            activeAddress: Kwin.activeWindow && Kwin.activeWindow.address ? String(Kwin.activeWindow.address) : "",
+            launching: _launching,
+            matches: (appClass, tile) => Kwin.classNamesApp(appClass, [tile.id, tile.appClass]),
+            resolve: (appClass, toplevel) => {
+                const described = _resolveEntry(appClass);
+                if (!described.entry) {
+                    WinIcons.request(appClass, toplevel && toplevel.title ? toplevel.title : "", toplevel && toplevel.pid ? toplevel.pid : 0, toplevel && toplevel.address ? String(toplevel.address) : "");
+                }
+                return described;
+            }
+        });
 
-        root.scheduleRebuild();
+        if (built.signature === rec.signature)
+            return;
+
+        _syncModel(rec, built.tiles);
+
+        rec.signature = built.signature;
+        rec.tiles = built.tiles;
+        rec.order = built.tiles.map(t => t.id);
+        rec.record = { screen: screen, model: rec.model, tiles: built.tiles, count: built.tiles.length };
+
+        _launching = built.launching;
+        _screens = Object.assign({}, _screens);
     }
 
-    function recordFor(screen: string): var {
-        return root.screenModels[screen || ""] || null;
+    function _groupingMode(): string {
+        if (_grouping === DockWindowGrouping.Ungrouped)
+            return "ungrouped";
+        if (_grouping === DockWindowGrouping.PinnedFirst)
+            return "pinnedFirst";
+        return "combined";
     }
 
-    function modelFor(screen: string): var {
-        const rec = root.recordFor(screen);
-        return rec ? rec.model : null;
+    function _syncModel(rec: var, tiles: var): void {
+        const model = rec.model;
+        let changed = tiles.length !== model.count;
+
+        if (!changed) {
+            for (let i = 0; i < tiles.length; i++) {
+                if (tiles[i].id !== model.get(i).appId) {
+                    changed = true;
+                    break;
+                }
+            }
+        }
+
+        if (!changed)
+            return;
+
+        for (let i = model.count - 1; i >= 0; i--) {
+            if (!tiles.some(t => t.id === model.get(i).appId))
+                model.remove(i);
+        }
+
+        for (const tile of tiles) {
+            let exists = false;
+            for (let i = 0; i < model.count; i++) {
+                if (model.get(i).appId === tile.id) {
+                    exists = true;
+                    break;
+                }
+            }
+            if (!exists)
+                model.append({ appId: tile.id });
+        }
+
+        for (let i = 0; i < tiles.length; i++) {
+            if (model.get(i).appId === tiles[i].id)
+                continue;
+            for (let j = i + 1; j < model.count; j++) {
+                if (model.get(j).appId === tiles[i].id) {
+                    model.move(j, i, 1);
+                    break;
+                }
+            }
+        }
     }
 
-    function countFor(screen: string): int {
-        const rec = root.recordFor(screen);
-        return rec ? rec.model.count : 0;
-    }
-
-    function modelDataFor(screen: string, id: string): var {
-        const rec = root.recordFor(screen);
-        return rec ? rec.map[id] : undefined;
-    }
-
-    // The entries of one monitor, in the order its dock draws them. `modelDataArray` is
-    // still the primary screen's list, kept for the single-screen consumers.
-    function dataFor(screen: string): var {
-        const rec = root.recordFor(screen);
-        return rec ? rec.data : [];
-    }
-
-    // The dock of a monitor lists that monitor's windows. Only a single-screen setup skips
-    // the filter, and the workspace filter stays behind `currentDesktopOnly` as before.
-    function toplevelsFor(screen: string): var {
+    function _toplevelsFor(screen: string): var {
         const list = Kwin.windowList || [];
         const singleScreen = !screen || Quickshell.screens.length <= 1;
 
@@ -108,16 +183,16 @@ Singleton {
             return !out || out === screen;
         });
 
-        if (!root.effectiveCurrentDesktopOnly)
+        if (!_currentDesktopOnly)
             return onScreen;
 
         return Kwin.filterWindows(onScreen, Kwin.activeWorkspaceFor(screen || null), singleScreen ? "" : screen, true);
     }
 
-    function resolvePinned(pinnedIds: var): var {
+    function _resolvePinned(pinnedIds: var): var {
         const key = pinnedIds.join("\n");
-        if (root._pinnedCache && root._pinnedCache.key === key)
-            return root._pinnedCache.entries;
+        if (_pinnedCache && _pinnedCache.key === key)
+            return _pinnedCache.entries;
 
         const entries = [];
         for (const pid of pinnedIds) {
@@ -126,12 +201,12 @@ Singleton {
                     entries.push(entry);
             }
         }
-        root._pinnedCache = { key: key, entries: entries };
+        _pinnedCache = { key: key, entries: entries };
         return entries;
     }
 
-    function resolveEntry(appClass: string): var {
-        const cached = root._entryCache[appClass];
+    function _resolveEntry(appClass: string): var {
+        const cached = _entryCache[appClass];
         if (cached !== undefined)
             return cached;
 
@@ -149,319 +224,123 @@ Singleton {
         }
 
         const resolved = { entry: entry, iconName: iconName };
-        root._entryCache[appClass] = resolved;
+        _entryCache[appClass] = resolved;
         return resolved;
     }
 
-    function modelSignature(apps: var): string {
-        return apps.map(a => `${a.id}|${a.isPinned}|${a.entry?.id ?? ""}|` + a.toplevels.map(t => `${t.address}${t.focused ? "*" : ""}${t.minimized ? "m" : ""}`).join(",")).join("\n");
-    }
-
-    function rebuildModel(screen: string): void {
-        if (root.isDragging) return;
-
-        const rec = root.recordFor(screen);
-        if (!rec) return;
-
-        const model = rec.model;
-        const toplevels = root.toplevelsFor(screen);
-        let apps = [];
-
-        const pinnedIds = root.effectivePinnedApps;
-
-        for (const entry of root.resolvePinned(pinnedIds)) {
-            apps.push({
-                id: entry.id,
-                isPinned: true,
-                entry: entry,
-                toplevels: [],
-                appClass: entry.id.replace(".desktop", ""),
-                iconName: entry.id,
-                pid: 0
-            });
-        }
-
-        for (const toplevel of toplevels) {
-            const ipc = toplevel;
-            if (!ipc) continue;
-            const appClass = ipc.class || ipc.initialClass;
-            if (!appClass) continue;
-
-            if (appClass.toLowerCase().includes("xwaylandvideobridge")) continue;
-
-            const grouping = root.effectiveGrouping;
-            const ungrouped = grouping === DockWindowGrouping.Ungrouped;
-            const pinnedFirst = grouping === DockWindowGrouping.PinnedFirst;
-            let found = false;
-            let pinnedCapped = false;
-            if (!ungrouped) {
-                for (const app of apps) {
-                    if (!Kwin.classNamesApp(appClass, [app.id, app.appClass]))
-                        continue;
-
-                    if (pinnedFirst && app.isPinned && app.toplevels.length > 0)
-                        pinnedCapped = true;
-                    else {
-                        app.toplevels.push(toplevel);
-                        found = true;
-                    }
-                    break;
-                }
-            }
-
-            if (!found) {
-                const { entry, iconName } = root.resolveEntry(appClass);
-
-                const pid = ipc.pid || 0;
-                if (!entry)
-                    WinIcons.request(appClass, ipc.title || "", pid, ipc.address ? String(ipc.address) : "");
-
-                apps.push({
-                    id: ungrouped || pinnedCapped ? `${appClass}#${ipc.address || pid}` : appClass,
-                    isPinned: false,
-                    entry: entry,
-                    toplevels: [toplevel],
-                    appClass: appClass,
-                    iconName: iconName,
-                    pid: pid
-                });
-            }
-        }
-
-        let newLaunching = Object.assign({}, root.launchingApps);
-        let launchingChanged = false;
-
-        for (const app of apps) {
-            if (app.toplevels.length > 0) {
-                if (newLaunching[app.appClass]) {
-                    delete newLaunching[app.appClass];
-                    delete root._launchTimestamps[app.appClass];
-                    launchingChanged = true;
-                }
-                if (newLaunching[app.id]) {
-                    delete newLaunching[app.id];
-                    delete root._launchTimestamps[app.id];
-                    launchingChanged = true;
-                }
-            }
-        }
-
-        if (launchingChanged) {
-            root.launchingApps = newLaunching;
-        }
-
-        const existingOrder = (rec.order && rec.order.length > 0) ? rec.order : rec.data;
-        const existingPinnedOrder = existingOrder.filter(a => a && a.isPinned).map(a => a.id);
-        const pinnedOrderMatches = existingPinnedOrder.length === pinnedIds.length &&
-            existingPinnedOrder.every((id, idx) => id === pinnedIds[idx]);
-
-        if (existingOrder.length > 0 && pinnedOrderMatches) {
-            const orderedApps = [];
-            const remainingApps = [...apps];
-
-            for (let i = 0; i < existingOrder.length; i++) {
-                const prevItem = existingOrder[i];
-                if (!prevItem) continue;
-                const idx = remainingApps.findIndex(a => a.id === prevItem.id);
-                if (idx !== -1) {
-                    orderedApps.push(remainingApps.splice(idx, 1)[0]);
-                }
-            }
-
-            for (let i = 0; i < remainingApps.length; i++) {
-                orderedApps.push(remainingApps[i]);
-            }
-
-            apps = orderedApps;
-        }
-
-        const signature = root.modelSignature(apps);
-        if (signature === rec.signature) {
-            for (const app of apps) {
-                const prev = rec.map[app.id];
-                if (prev)
-                    prev.toplevels = app.toplevels;
-            }
-            return;
-        }
-        rec.signature = signature;
-
-        let changed = false;
-        if (apps.length !== model.count) {
-            changed = true;
-        } else {
-            for (let i = 0; i < apps.length; i++) {
-                if (apps[i].id !== model.get(i).appId) {
-                    changed = true;
-                    break;
-                }
-            }
-        }
-
-        if (changed) {
-            for (let i = model.count - 1; i >= 0; i--) {
-                let found = false;
-                for (let j = 0; j < apps.length; j++) {
-                    if (apps[j].id === model.get(i).appId) { found = true; break; }
-                }
-                if (!found) {
-                    model.remove(i);
-                }
-            }
-
-            for (let i = 0; i < apps.length; i++) {
-                let found = false;
-                for (let j = 0; j < model.count; j++) {
-                    if (model.get(j).appId === apps[i].id) { found = true; break; }
-                }
-                if (!found) {
-                    model.append({ appId: apps[i].id });
-                }
-            }
-
-            for (let i = 0; i < apps.length; i++) {
-                let currentId = apps[i].id;
-                if (model.get(i).appId !== currentId) {
-                    let foundIdx = -1;
-                    for (let j = i + 1; j < model.count; j++) {
-                        if (model.get(j).appId === currentId) { foundIdx = j; break; }
-                    }
-                    if (foundIdx !== -1) {
-                        model.move(foundIdx, i, 1);
-                    }
-                }
-            }
-        }
-
-        const map = {};
-        for (const app of apps) {
-            map[app.id] = app;
-        }
-
-        rec.map = map;
-        rec.data = apps;
-        rec.order = apps.slice();
-
-        if (screen === root.primaryScreen) {
-            root.modelDataArray = apps;
-            root.modelDataMap = map;
-        }
-
-        // The per-screen records are plain JS objects, so bumping this and re-publishing the
-        // map is what makes the items of every dock re-read their data.
-        root.modelUpdateTrigger += 1;
-        root.screenModels = Object.assign({}, root.screenModels);
-    }
-
-    function activateEntry(entry: var): void {
-        if (!entry)
+    function activate(tile: var): void {
+        if (!tile)
             return;
 
-        if (entry.toplevels && entry.toplevels.length > 0) {
+        if (tile.toplevels && tile.toplevels.length > 0) {
             let activeIdx = -1;
-            let activeAddr = "";
+            const activeAddr = Kwin.activeWindow && Kwin.activeWindow.address ? String(Kwin.activeWindow.address) : "";
 
-            if (Kwin.activeWindow) {
-                activeAddr = Kwin.activeWindow.address ? String(Kwin.activeWindow.address) : "";
-            } else if (root.activeTop && root.activeTop.address) {
-                activeAddr = String(root.activeTop.address);
-            }
-
-            for (let i = 0; i < entry.toplevels.length; i++) {
-                let top = entry.toplevels[i];
-                let topAddr = String(top.address);
-                let isMinimized = top.minimized || false;
-                if (!isMinimized && (top.focused || (activeAddr !== "" && activeAddr === topAddr))) {
+            for (let i = 0; i < tile.toplevels.length; i++) {
+                const top = tile.toplevels[i];
+                if (!top.minimized && (top.focused || (activeAddr !== "" && activeAddr === String(top.address)))) {
                     activeIdx = i;
                     break;
                 }
             }
 
-            if (entry.toplevels.length === 1) {
-                let addr = String(entry.toplevels[0].address);
-                if (activeIdx === 0) {
+            if (tile.toplevels.length === 1) {
+                const addr = String(tile.toplevels[0].address);
+                if (activeIdx === 0)
                     Kwin.minimizeWindow(addr);
-                } else {
+                else
                     Kwin.focusWindow(addr);
-                }
             } else {
-                let nextIdx = activeIdx !== -1 ? (activeIdx + 1) % entry.toplevels.length : 0;
-                let addr = String(entry.toplevels[nextIdx].address);
-                Kwin.focusWindow(addr);
+                const nextIdx = activeIdx !== -1 ? (activeIdx + 1) % tile.toplevels.length : 0;
+                Kwin.focusWindow(String(tile.toplevels[nextIdx].address));
             }
-        } else if (entry.entry) {
-            root.trackLaunch(entry.appClass || entry.id);
-            Launch.launchEntry(entry.entry);
+        } else if (tile.entry) {
+            _trackLaunch(tile.appClass || tile.id);
+            Launch.launchEntry(tile.entry);
         }
     }
 
-    function trackLaunch(key: string): void {
-        if (!key) return;
-        const newLaunching = Object.assign({}, root.launchingApps);
-        const newTimestamps = Object.assign({}, root._launchTimestamps);
-        newLaunching[key] = true;
-        newTimestamps[key] = Date.now();
-        root._launchTimestamps = newTimestamps;
-        root.launchingApps = newLaunching;
+    function _trackLaunch(key: string): void {
+        if (!key)
+            return;
+
+        const launching = Object.assign({}, _launching);
+        const timestamps = Object.assign({}, _launchTimestamps);
+        launching[key] = true;
+        timestamps[key] = Date.now();
+        _launchTimestamps = timestamps;
+        _launching = launching;
+        scheduleRebuild();
+    }
+
+    function _activeScreen(): string {
+        const focused = Kwin.focusedMonitor;
+        return DockTiles.screenFor(Object.keys(_screens),
+            Kwin.cursorOutputName ? Kwin.cursorOutputName() : "",
+            focused && focused.name ? focused.name : "");
     }
 
     function activateIndex(idx: int): void {
-        if (idx < 0 || idx >= root.modelDataArray.length)
+        const rec = _screens[_activeScreen()];
+        if (!rec || idx < 0 || idx >= rec.tiles.length)
             return;
-        root.activateEntry(root.modelDataArray[idx]);
+        activate(rec.tiles[idx]);
     }
 
     function activateNewIndex(idx: int): void {
-        if (idx < 0 || idx >= root.modelDataArray.length)
+        const rec = _screens[_activeScreen()];
+        if (!rec || idx < 0 || idx >= rec.tiles.length)
             return;
-        const entry = root.modelDataArray[idx];
-        if (!entry)
-            return;
-        if (entry.entry) {
-            root.trackLaunch(entry.appClass || entry.id);
-            Launch.launchEntry(entry.entry);
-        } else if (entry.toplevels && entry.toplevels.length > 0) {
-            root.activateEntry(entry);
+
+        const tile = rec.tiles[idx];
+        if (tile.entry) {
+            _trackLaunch(tile.appClass || tile.id);
+            Launch.launchEntry(tile.entry);
+        } else if (tile.toplevels && tile.toplevels.length > 0) {
+            activate(tile);
         }
     }
 
-    function moveItem(from: int, to: int, screen: string): void {
-        const rec = root.recordFor(screen || root.primaryScreen);
+    function moveTile(screen: string, from: int, to: int): void {
+        const key = screen || "";
+        const rec = _screens[key];
 
         if (!rec) return;
         if (from === undefined || to === undefined || from === to) return;
-        if (from < 0 || to < 0 || from >= rec.model.count || to >= rec.model.count) return;
+        if (from < 0 || to < 0 || from >= rec.tiles.length || to >= rec.tiles.length) return;
 
         rec.model.move(from, to, 1);
-        const movedItem = rec.order.splice(from, 1)[0];
-        rec.order.splice(to, 0, movedItem);
+
+        const tiles = rec.tiles.slice();
+        tiles.splice(to, 0, tiles.splice(from, 1)[0]);
+        rec.tiles = tiles;
+        rec.order = tiles.map(t => t.id);
+        rec.record = { screen: key, model: rec.model, tiles: tiles, count: tiles.length };
+        _screens = Object.assign({}, _screens);
     }
 
-    function saveNewOrder(screen: string): void {
-        const rec = root.recordFor(screen || root.primaryScreen);
+    function beginReorder(): void {
+        _reorderActive = true;
+    }
 
-        if (!rec) return;
+    function endReorder(screen: string, save: bool = true): void {
+        _reorderActive = false;
+        if (save)
+            _saveOrder(screen || "");
+    }
 
-        const newArr = [];
-        const newFavs = [];
+    function _saveOrder(screen: string): void {
+        const rec = _screens[screen];
+        if (!rec)
+            return;
 
-        for (let i = 0; i < rec.order.length; ++i) {
-            const mData = rec.order[i];
-            if (!mData) continue;
+        const pinned = rec.tiles.filter(t => t.isPinned).map(t => t.id);
+        const current = _pinnedApps;
+        let changed = pinned.length !== current.length;
 
-            if (mData.isPinned) {
-                newFavs.push(mData.id);
-            }
-            newArr.push(mData);
-        }
-
-        const currentFavs = root.useDockPanel
-            ? (GlobalConfig.dockPanel.pinnedApps || [])
-            : (GlobalConfig.bar.dock.pinnedApps || []);
-        let changed = currentFavs.length !== newFavs.length;
         if (!changed) {
-            for (let i = 0; i < newFavs.length; i++) {
-                if (currentFavs[i] !== newFavs[i]) {
+            for (let i = 0; i < pinned.length; i++) {
+                if (pinned[i] !== current[i]) {
                     changed = true;
                     break;
                 }
@@ -469,26 +348,22 @@ Singleton {
         }
 
         if (changed) {
-            if (root.useDockPanel)
-                GlobalConfig.dockPanel.pinnedApps = newFavs;
+            if (_useDockPanel)
+                GlobalConfig.dockPanel.pinnedApps = pinned;
             else
-                GlobalConfig.bar.dock.pinnedApps = newFavs;
+                GlobalConfig.bar.dock.pinnedApps = pinned;
         }
 
-        rec.data = newArr;
-        rec.order = newArr.slice();
         rec.signature = "";
+    }
 
-        const map = {};
-        for (const app of newArr) {
-            map[app.id] = app;
-        }
-        rec.map = map;
+    function desktopEntry(appClass: string): var {
+        return _resolveEntry(appClass).entry;
+    }
 
-        if (screen === root.primaryScreen || (!screen && rec === root.recordFor(root.primaryScreen))) {
-            root.modelDataArray = newArr;
-            root.modelDataMap = map;
-        }
+    function pinnedByPattern(id: string): bool {
+        if (!id) return false;
+        return (_pinnedApps || []).some(pattern => Strings.isRegex(pattern) && Strings.testRegex(pattern, id));
     }
 
     function _matchesApp(pattern: string, id: string): bool {
@@ -502,7 +377,7 @@ Singleton {
 
     function isPinned(id: string): bool {
         if (!id) return false;
-        const current = root.effectivePinnedApps || [];
+        const current = _pinnedApps || [];
         for (let i = 0; i < current.length; i++) {
             if (_matchesApp(current[i], id))
                 return true;
@@ -511,16 +386,16 @@ Singleton {
     }
 
     function pinApp(id: string): void {
-        const targetNode = root.useDockPanel ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
+        const targetNode = _useDockPanel ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
         const current = [...(targetNode.pinnedApps || [])];
-        if (!root.isPinned(id)) {
+        if (!isPinned(id)) {
             current.push(id);
             targetNode.pinnedApps = current;
         }
     }
 
     function unpinApp(id: string): void {
-        const targetNode = root.useDockPanel ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
+        const targetNode = _useDockPanel ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
         const current = (targetNode.pinnedApps || []).filter(item => !_matchesApp(item, id));
         targetNode.pinnedApps = current;
     }
@@ -529,14 +404,14 @@ Singleton {
         if (!win || span <= 0 || itemSize <= 0)
             return;
 
-        const rec = root.recordFor(screen);
+        const rec = _screens[screen || ""];
         if (!rec) return;
 
         const size = Math.round(itemSize);
         const step = itemSize + spacing;
 
-        for (let i = 0; i < rec.data.length; i++) {
-            const tops = rec.data[i]?.toplevels ?? [];
+        for (let i = 0; i < rec.tiles.length; i++) {
+            const tops = rec.tiles[i].toplevels || [];
             if (tops.length === 0)
                 continue;
 
@@ -562,45 +437,47 @@ Singleton {
             }
 
             for (let j = 0; j < tops.length; j++) {
-                const address = tops[j]?.address;
+                const address = tops[j] && tops[j].address;
                 if (address)
                     MinimizeGeometry.setGeometry(sourceItem, String(address), x, y, w, h);
             }
         }
     }
 
-    on_ToplevelsChanged: root.scheduleRebuild()
-
-    Component.onCompleted: root.rebuildAll()
+    Component.onCompleted: {
+        root._syncScreens();
+        root.scheduleRebuild();
+    }
 
     Timer {
         id: staleLaunchTimer
 
         interval: 2000
         repeat: true
-        running: Object.keys(root.launchingApps).length > 0
+        running: Object.keys(root._launching).length > 0
         onTriggered: {
             const now = Date.now();
+            const launching = Object.assign({}, root._launching);
+            const timestamps = Object.assign({}, root._launchTimestamps);
             let changed = false;
-            const newLaunching = Object.assign({}, root.launchingApps);
-            const newTimestamps = Object.assign({}, root._launchTimestamps);
-            for (const key of Object.keys(newLaunching)) {
-                if (newTimestamps[key] && (now - newTimestamps[key] > 15000)) {
-                    delete newLaunching[key];
-                    delete newTimestamps[key];
+            for (const key of Object.keys(launching)) {
+                if (timestamps[key] && (now - timestamps[key] > 15000)) {
+                    delete launching[key];
+                    delete timestamps[key];
                     changed = true;
                 }
             }
             if (changed) {
-                root._launchTimestamps = newTimestamps;
-                root.launchingApps = newLaunching;
+                root._launchTimestamps = timestamps;
+                root._launching = launching;
+                root.scheduleRebuild();
             }
         }
     }
 
     Connections {
         function onPinnedAppsChanged(): void {
-            if (!root.useDockPanel) {
+            if (!root._useDockPanel) {
                 root._pinnedCache = null;
                 root.scheduleRebuild();
             }
@@ -611,7 +488,7 @@ Singleton {
 
     Connections {
         function onPinnedAppsChanged(): void {
-            if (root.useDockPanel) {
+            if (root._useDockPanel) {
                 root._pinnedCache = null;
                 root.scheduleRebuild();
             }
@@ -621,6 +498,10 @@ Singleton {
     }
 
     Connections {
+        function onMonitorsChanged(): void {
+            root._syncScreens();
+        }
+
         function onWindowListChanged(): void {
             root.scheduleRebuild();
         }
@@ -630,12 +511,12 @@ Singleton {
         }
 
         function onActiveWsIdChanged(): void {
-            if (root.effectiveCurrentDesktopOnly)
+            if (root._currentDesktopOnly)
                 root.scheduleRebuild();
         }
 
         function onActiveByOutputChanged(): void {
-            if (root.effectiveCurrentDesktopOnly)
+            if (root._currentDesktopOnly)
                 root.scheduleRebuild();
         }
 
@@ -644,12 +525,12 @@ Singleton {
 
     Connections {
         function onCurrentDesktopOnlyChanged(): void {
-            if (!root.useDockPanel)
+            if (!root._useDockPanel)
                 root.scheduleRebuild();
         }
 
         function onWindowGroupingChanged(): void {
-            if (!root.useDockPanel)
+            if (!root._useDockPanel)
                 root.scheduleRebuild();
         }
 
@@ -658,12 +539,12 @@ Singleton {
 
     Connections {
         function onCurrentDesktopOnlyChanged(): void {
-            if (root.useDockPanel)
+            if (root._useDockPanel)
                 root.scheduleRebuild();
         }
 
         function onWindowGroupingChanged(): void {
-            if (root.useDockPanel)
+            if (root._useDockPanel)
                 root.scheduleRebuild();
         }
 
@@ -679,8 +560,8 @@ Singleton {
         function onValuesChanged(): void {
             root._pinnedCache = null;
             root._entryCache = ({});
-            for (const name of Object.keys(root.screenModels))
-                root.screenModels[name].signature = "";
+            for (const screen of Object.keys(root._screens))
+                root._screens[screen].signature = "";
             root.scheduleRebuild();
         }
 

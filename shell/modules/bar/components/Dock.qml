@@ -62,7 +62,7 @@ Item {
     }
 
     function scrollByWheel(angleDelta: point, pixelDelta: point): void {
-        if (DockManager.isDragging) return;
+        if (DockManager.reordering) return;
 
         const isH = bar.isHorizontal;
         const fullSpan = Math.max(isH ? listView.contentWidth : listView.contentHeight, container.__computedContentWidth);
@@ -132,7 +132,7 @@ Item {
 
         const index = Math.floor((adjustedPos + scrolled) / itemWidthWithSpacing);
         // The hover names the entry of this monitor's dock, not the primary screen's.
-        const data = DockManager.dataFor(root.screenName);
+        const data = DockManager.dock(root.screenName).tiles;
 
         if (index >= 0 && index < data.length) {
             bar.popouts.currentName = "dockhover";
@@ -160,10 +160,8 @@ Item {
     readonly property string screenName: (root.bar && root.bar.screen) ? root.bar.screen.name : ""
 
     Component.onCompleted: {
-        if (root.bar && root.bar.screen) {
-            DockManager.registerScreen(root.bar.screen.name);
+        if (root.bar && root.bar.screen)
             Visibilities.registerDock(root.bar.screen, root);
-        }
     }
 
     Component.onDestruction: {
@@ -191,7 +189,7 @@ Item {
     StyledRect {
         id: container
 
-        property int __itemCount: DockManager.countFor(root.screenName)
+        property int __itemCount: DockManager.dock(root.screenName).count
         property real itemSize: root.configuredItemSize
         property real __computedContentWidth: __itemCount > 0 ? __itemCount * itemSize + (__itemCount - 1) * root.spacing : 0
 
@@ -255,7 +253,7 @@ Item {
         property int maxVerticalItems: Math.max(0, Math.floor((availableSize - padding * 2 - itemSize * 0.5) / (itemSize + spacing)))
         property real maxVerticalSize: maxVerticalItems >= 1 ? ((maxVerticalItems + 0.5) * itemSize + maxVerticalItems * spacing + padding * 2) : availableSize
 
-        color: DockManager.countFor(root.screenName) > 0 ? Colours.tPalette.m3surfaceContainer : Qt.alpha(Colours.tPalette.m3surfaceContainer, 0)
+        color: DockManager.dock(root.screenName).count > 0 ? Colours.tPalette.m3surfaceContainer : Qt.alpha(Colours.tPalette.m3surfaceContainer, 0)
         radius: Tokens.rounding.full
         implicitWidth: bar.isHorizontal ? (__computedContentWidth + padding * 2) : bar.thickness
         implicitHeight: bar.isHorizontal ? bar.thickness : (__computedContentWidth + padding * 2)
@@ -265,7 +263,7 @@ Item {
         MouseArea {
             anchors.fill: parent
             acceptedButtons: Qt.RightButton
-            enabled: DockManager.countFor(root.screenName) > 0
+            enabled: DockManager.dock(root.screenName).count > 0
 
             onClicked: mouse => {
                 const popouts = root.bar?.popouts;
@@ -343,7 +341,7 @@ Item {
                 model: DelegateModel {
                     id: visualModel
 
-                    model: DockManager.modelFor(root.screenName)
+                    model: DockManager.dock(root.screenName).model
                     delegate: dockDelegate
                 }
             }

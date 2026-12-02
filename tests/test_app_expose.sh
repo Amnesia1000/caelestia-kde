@@ -60,7 +60,7 @@ test_the_dock_groups_through_the_same_rule() {
     local dock
     dock="$(cat "$DOCK_MODEL")"
 
-    assert_contains "$dock" 'Kwin.classNamesApp(appClass, [app.id, app.appClass])' \
+    assert_contains "$dock" 'matches: (appClass, tile) => Kwin.classNamesApp(appClass, [tile.id, tile.appClass])' \
         "the dock must not keep a second opinion about what counts as the same app"
     assert_not_contains "$dock" 'includes(appClass.toLowerCase())' \
         "the hand-rolled class matching must be gone"
