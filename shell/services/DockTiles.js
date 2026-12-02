@@ -103,14 +103,6 @@ function signatureOf(tiles) {
         t.isLaunching ? 1 : 0,
         t.focused ? 1 : 0,
         t.minimized ? 1 : 0,
-        t.toplevels.map(w => `${w.address}${w.focused ? "*" : ""}${w.minimized ? "m" : ""}`).join(",")
+        t.toplevels.map(w => `${w.address}${w.focused ? "*" : ""}${w.minimized ? "m" : ""}:${w.title ?? ""}`).join(",")
     ].join("|")).join("\n");
-}
-
-function screenFor(screens, cursorScreen, focusedScreen) {
-    if (cursorScreen && screens.indexOf(cursorScreen) !== -1)
-        return cursorScreen;
-    if (focusedScreen && screens.indexOf(focusedScreen) !== -1)
-        return focusedScreen;
-    return screens.length > 0 ? screens[0] : "";
 }

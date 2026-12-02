@@ -35,29 +35,46 @@ Singleton {
 
     readonly property bool reordering: _reorderActive
 
+    readonly property var _screenNames: Screens.screens.map(s => s.name)
+
     function dock(screen: string): var {
         const key = screen || "";
         const rec = _screens[key];
 
-        return rec ? rec.record : { screen: key, model: null, tiles: [], count: 0 };
+        return {
+            screen: key,
+            model: rec ? rec.model : null,
+            tiles: rec ? rec.tiles : [],
+            count: rec ? rec.tiles.length : 0
+        };
+    }
+
+    function tileFor(screen: string, id: string): var {
+        const rec = _screens[screen || ""];
+        if (!rec || !id)
+            return null;
+
+        for (let i = 0; i < rec.tiles.length; i++) {
+            if (rec.tiles[i].id === id)
+                return rec.tiles[i];
+        }
+
+        return null;
     }
 
     function _syncScreens(): void {
         const next = Object.assign({}, _screens);
         let added = false;
 
-        for (const screen of Quickshell.screens) {
+        for (const screen of Screens.screens) {
             const key = screen.name || "";
             if (next[key])
                 continue;
 
-            const model = Qt.createQmlObject("import QtQuick; ListModel {}", root);
             next[key] = {
-                model: model,
+                model: Qt.createQmlObject("import QtQuick; ListModel {}", root),
                 signature: "",
-                tiles: [],
-                order: [],
-                record: { screen: key, model: model, tiles: [], count: 0 }
+                tiles: []
             };
             added = true;
         }
@@ -73,7 +90,7 @@ Singleton {
     }
 
     function _rebuildAll(): void {
-        for (const screen of Object.keys(_screens))
+        for (const screen of _screenNames)
             _rebuild(screen);
     }
 
@@ -94,7 +111,7 @@ Singleton {
                 iconName: entry.id
             })),
             grouping: _groupingMode(),
-            previous: rec.order,
+            previous: rec.tiles.map(t => t.id),
             activeAddress: Kwin.activeWindow && Kwin.activeWindow.address ? String(Kwin.activeWindow.address) : "",
             launching: _launching,
             matches: (appClass, tile) => Kwin.classNamesApp(appClass, [tile.id, tile.appClass]),
@@ -114,8 +131,6 @@ Singleton {
 
         rec.signature = built.signature;
         rec.tiles = built.tiles;
-        rec.order = built.tiles.map(t => t.id);
-        rec.record = { screen: screen, model: rec.model, tiles: built.tiles, count: built.tiles.length };
 
         _launching = built.launching;
         _screens = Object.assign({}, _screens);
@@ -274,10 +289,19 @@ Singleton {
     }
 
     function _activeScreen(): string {
+        const names = _screenNames;
+        const cursor = Kwin.cursorOutputName();
+
+        if (cursor && names.indexOf(cursor) !== -1)
+            return cursor;
+
         const focused = Kwin.focusedMonitor;
-        return DockTiles.screenFor(Object.keys(_screens),
-            Kwin.cursorOutputName ? Kwin.cursorOutputName() : "",
-            focused && focused.name ? focused.name : "");
+        const focusedName = focused && focused.name ? focused.name : "";
+
+        if (focusedName && names.indexOf(focusedName) !== -1)
+            return focusedName;
+
+        return names.length > 0 ? names[0] : "";
     }
 
     function activateIndex(idx: int): void {
@@ -314,8 +338,6 @@ Singleton {
         const tiles = rec.tiles.slice();
         tiles.splice(to, 0, tiles.splice(from, 1)[0]);
         rec.tiles = tiles;
-        rec.order = tiles.map(t => t.id);
-        rec.record = { screen: key, model: rec.model, tiles: tiles, count: tiles.length };
         _screens = Object.assign({}, _screens);
     }
 
@@ -323,10 +345,13 @@ Singleton {
         _reorderActive = true;
     }
 
-    function endReorder(screen: string, save: bool = true): void {
+    function endReorder(screen: string): void {
         _reorderActive = false;
-        if (save)
-            _saveOrder(screen || "");
+        _saveOrder(screen || "");
+    }
+
+    function cancelReorder(): void {
+        _reorderActive = false;
     }
 
     function _saveOrder(screen: string): void {
@@ -444,6 +469,17 @@ Singleton {
         }
     }
 
+    on_ScreenNamesChanged: root._syncScreens()
+
+    on_PinnedAppsChanged: {
+        root._pinnedCache = null;
+        root.scheduleRebuild();
+    }
+
+    on_GroupingChanged: root.scheduleRebuild()
+
+    on_CurrentDesktopOnlyChanged: root.scheduleRebuild()
+
     Component.onCompleted: {
         root._syncScreens();
         root.scheduleRebuild();
@@ -476,32 +512,6 @@ Singleton {
     }
 
     Connections {
-        function onPinnedAppsChanged(): void {
-            if (!root._useDockPanel) {
-                root._pinnedCache = null;
-                root.scheduleRebuild();
-            }
-        }
-
-        target: GlobalConfig.bar.dock
-    }
-
-    Connections {
-        function onPinnedAppsChanged(): void {
-            if (root._useDockPanel) {
-                root._pinnedCache = null;
-                root.scheduleRebuild();
-            }
-        }
-
-        target: GlobalConfig.dockPanel
-    }
-
-    Connections {
-        function onMonitorsChanged(): void {
-            root._syncScreens();
-        }
-
         function onWindowListChanged(): void {
             root.scheduleRebuild();
         }
@@ -521,39 +531,6 @@ Singleton {
         }
 
         target: Kwin
-    }
-
-    Connections {
-        function onCurrentDesktopOnlyChanged(): void {
-            if (!root._useDockPanel)
-                root.scheduleRebuild();
-        }
-
-        function onWindowGroupingChanged(): void {
-            if (!root._useDockPanel)
-                root.scheduleRebuild();
-        }
-
-        target: Config.bar.dock
-    }
-
-    Connections {
-        function onCurrentDesktopOnlyChanged(): void {
-            if (root._useDockPanel)
-                root.scheduleRebuild();
-        }
-
-        function onWindowGroupingChanged(): void {
-            if (root._useDockPanel)
-                root.scheduleRebuild();
-        }
-
-        function onEnabledChanged(): void {
-            root._pinnedCache = null;
-            root.scheduleRebuild();
-        }
-
-        target: Config.dockPanel
     }
 
     Connections {

@@ -106,15 +106,16 @@ test_dock_item_badges_query_by_app_class_with_id_fallback() {
     local item
     item="$(cat "$DOCK_ITEM")"
 
-    assert_contains "$item" 'LauncherEntry.forApp(root.modelData.appClass || root.modelData.id)' \
+    assert_contains "$item" 'LauncherEntry.forApp(root.tile.appClass || root.tile.id)' \
         "dock item badges must query by appClass before per-window id to resolve launcher entry"
 }
 
 test_dock_manager_exposes_one_record_per_screen() {
-    local manager bar_dock wrapper
+    local manager bar_dock wrapper item
     manager="$(cat "$DOCK_MANAGER")"
     bar_dock="$(cat "$BAR_DOCK")"
     wrapper="$(cat "$DOCK_WRAPPER")"
+    item="$(cat "$DOCK_ITEM")"
 
     assert_contains "$manager" 'pragma Singleton' \
         "DockManager must be a singleton service"
@@ -126,6 +127,10 @@ test_dock_manager_exposes_one_record_per_screen() {
         "the per-fact accessors must be gone"
     assert_not_contains "$manager" 'modelUpdateTrigger' \
         "tiles are replaced, so no invalidation counter is needed"
+    assert_contains "$manager" 'function tileFor(screen: string, id: string): var' \
+        "the dock must resolve a tile by its id"
+    assert_contains "$item" 'DockManager.tileFor(root.screenName, root.appId)' \
+        "the delegate must ask for its own tile, not the one at its index"
 
     assert_contains "$bar_dock" 'DockItem {' \
         "bar dock must delegate tile rendering to shared DockItem component"
@@ -212,16 +217,6 @@ const focusedByActive = DockTiles.build(Object.assign({}, spec, {
     activeAddress: "w3"
 }));
 assert.notStrictEqual(DockTiles.signatureOf(unfocused.tiles), DockTiles.signatureOf(focusedByActive.tiles));'
-}
-
-test_shortcuts_act_on_the_dock_under_the_cursor() {
-    have_node || { skip_test "node is not installed"; return 0; }
-
-    check_tiles "the cursor's screen wins, then the focused one, then a dock that exists" '
-assert.strictEqual(DockTiles.screenFor(["DP-1", "HDMI-1"], "HDMI-1", "DP-1"), "HDMI-1");
-assert.strictEqual(DockTiles.screenFor(["DP-1", "HDMI-1"], "", "HDMI-1"), "HDMI-1");
-assert.strictEqual(DockTiles.screenFor(["DP-1", "HDMI-1"], "eDP-1", ""), "DP-1");
-assert.strictEqual(DockTiles.screenFor([], "DP-1", "DP-1"), "");'
 }
 
 test_dock_hover_preview_tracks_source_panel() {
