@@ -136,11 +136,8 @@ Popup {
             level: 3
         }
 
-        // Measures the unwrapped string with the same StyledText shaping and native
-        // rendering as tooltipText, so the rect can cap the text without tooltipText's
-        // own implicitWidth feeding back into the width that caps it.
-        // TextMetrics.width returns the ink bounding box, which can be narrower than
-        // the laid-out advance width (especially for CJK glyphs) and wrap short labels.
+        // Hidden StyledText avoids TextMetrics' ink-box under-measurement on CJK glyphs
+        // and prevents tooltipText's capped width from feeding back into its implicitWidth.
         StyledText {
             id: tooltipMeasure
 
