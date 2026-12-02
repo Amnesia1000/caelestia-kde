@@ -2520,6 +2520,13 @@ QtObject {
             subPage: "osdPanel"
         },
         {
+            label: qsTr("Slider animation"),
+            description: qsTr("Animation speed for volume/mic/brightness sliders"),
+            section: qsTr("OSD"),
+            pageIdx: 2,
+            subPage: "osdPanel"
+        },
+        {
             label: qsTr("Show on hover"),
             description: qsTr("Reveal the edge drawer when the cursor reaches the screen edge"),
             section: qsTr("OSD"),
