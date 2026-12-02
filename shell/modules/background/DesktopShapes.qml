@@ -5,9 +5,9 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 import Caelestia.Config
-import Caelestia.Services
 import qs.components
 import qs.components.images
+import qs.components.widgets
 import qs.services
 import qs.modules.dashboard.dash as Dash
 import "MusicScene.js" as MusicScene
@@ -254,71 +254,18 @@ Item {
         }
     }
 
-    Loader {
-        active: root.circularBars && root.visible && root.isPlaying && !root.windowHidesShapes
-        sourceComponent: ServiceRef { service: Audio.cava }
-    }
-
-    // All bars share a single update timer and the existing Cava subscription.
-    Item {
+    CircularVisualiser {
         id: circularSpectrum
 
         readonly property real baseSize: Math.min(root.width, root.height)
-        readonly property int barCount: 72
-        property var displayed: []
-        readonly property color spectrumColor: Qt.alpha(Colours.palette.m3primary, 0.9)
-
-        function advance(): void {
-            const values = Audio.cava?.values ?? [];
-            const next = [];
-            let changed = false;
-            for (let i = 0; i < barCount; i++) {
-                const value = values.length ? Math.max(0, Math.min(1, values[Math.floor(i * values.length / barCount)] ?? 0)) : 0;
-                const target = Math.pow(value, 1.45);
-                const old = displayed[i] ?? 0;
-                const current = old + (target - old) * (target > old ? 0.7 : 0.32);
-                next.push(current);
-                if (Math.abs(current - old) > 0.001)
-                    changed = true;
-            }
-            if (changed)
-                displayed = next;
-        }
 
         anchors.centerIn: parent
         width: baseSize
         height: width
         visible: root.circularBars && root.visible && !root.windowHidesShapes
-
-        Repeater {
-            model: circularSpectrum.visible ? circularSpectrum.barCount : 0
-
-            delegate: Item {
-                id: spoke
-
-                required property int index
-
-                anchors.fill: circularSpectrum
-                rotation: index * 360 / circularSpectrum.barCount
-
-                Rectangle {
-                    width: Math.max(2, circularSpectrum.baseSize * 0.015)
-                    height: Math.max(3, circularSpectrum.baseSize * (0.015 + (circularSpectrum.displayed[spoke.index] ?? 0) * 0.85))
-                    radius: Tokens.rounding.full
-                    x: (parent.width - width) / 2
-                    // Maximum orb radius is 0.70 * 0.82 * 1.45 / 2 = 0.416.
-                    y: parent.height / 2 - circularSpectrum.baseSize * 0.45 - height
-                    color: circularSpectrum.spectrumColor
-                }
-            }
-        }
-
-        Timer {
-            interval: 33
-            repeat: true
-            running: circularSpectrum.visible && root.isPlaying && Tokens.anim.enabled
-            onTriggered: circularSpectrum.advance()
-        }
+        active: visible && root.isPlaying
+        baseRadius: baseSize * (root.recordMode ? 0.35 : 0.42)
+        maxMagnitude: baseSize * 0.30
     }
 
     Item {
