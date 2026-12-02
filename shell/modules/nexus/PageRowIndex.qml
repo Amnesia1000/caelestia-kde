@@ -188,6 +188,20 @@ QtObject {
             subPage: "ai"
         },
         {
+            label: qsTr("Show News tab"),
+            description: qsTr("Show the News tab in the sidebar"),
+            section: qsTr("AI Assistant"),
+            pageIdx: 5,
+            subPage: "ai"
+        },
+        {
+            label: qsTr("Show Caelestia Mode"),
+            description: qsTr("Show the Caelestia Mode toggle at the bottom of notifications"),
+            section: qsTr("AI Assistant"),
+            pageIdx: 5,
+            subPage: "ai"
+        },
+        {
             label: qsTr("Save chat history"),
             description: qsTr("Keep conversations between sessions; the sidebar's clear button removes what was already saved"),
             section: qsTr("AI Assistant"),
@@ -2881,20 +2895,6 @@ QtObject {
         {
             label: qsTr("Open on"),
             description: qsTr("Tab shown when the sidebar opens"),
-            section: qsTr("Sidebar"),
-            pageIdx: 2,
-            subPage: "sidebar"
-        },
-        {
-            label: qsTr("Show News tab"),
-            description: qsTr("Show the News tab in the sidebar"),
-            section: qsTr("Sidebar"),
-            pageIdx: 2,
-            subPage: "sidebar"
-        },
-        {
-            label: qsTr("Show Caelestia Mode"),
-            description: qsTr("Show the Caelestia Mode toggle at the bottom of notifications"),
             section: qsTr("Sidebar"),
             pageIdx: 2,
             subPage: "sidebar"
