@@ -176,6 +176,18 @@ Singleton {
         return "air";
     }
 
+    function resolveNotifIconPath(icon: string, fallback: string): string {
+        const raw = icon.startsWith("/") ? icon : icon.slice("file://".length);
+        // Strip URI query/fragment so ?.png cannot bypass the extension allowlist.
+        const path = raw.split(/[?#]/)[0];
+        const dot = path.lastIndexOf(".");
+        const extension = dot < 0 ? "" : path.slice(dot + 1).toLowerCase();
+        if (!notificationIconExtensions.includes(extension))
+            return fallback;
+
+        return `file://${path}`;
+    }
+
     // The spec lets app_icon be a file:// URI or an absolute path as well as a theme
     // icon name (Electron apps send the path to their bundled PNG). The sender chooses
     // that path, so it is only read when it names a picture: otherwise any file on the
@@ -191,13 +203,7 @@ Singleton {
             return root.notifDesktopIcon(icon);
         }
 
-        const path = icon.startsWith("/") ? icon : icon.slice("file://".length);
-        const dot = path.lastIndexOf(".");
-        const extension = dot < 0 ? "" : path.slice(dot + 1).toLowerCase();
-        if (!notificationIconExtensions.includes(extension))
-            return Quickshell.iconPath("application-x-executable");
-
-        return icon.startsWith("/") ? `file://${path}` : icon;
+        return root.resolveNotifIconPath(icon, Quickshell.iconPath("application-x-executable"));
     }
 
     // AppImage and Electron packages (e.g. WeChat, Signal) often emit an app_icon
@@ -217,14 +223,8 @@ Singleton {
         if (!icon)
             return "";
 
-        if (icon.startsWith("/") || icon.startsWith("file://")) {
-            const path = icon.startsWith("/") ? icon : icon.slice("file://".length);
-            const dot = path.lastIndexOf(".");
-            const extension = dot < 0 ? "" : path.slice(dot + 1).toLowerCase();
-            if (!notificationIconExtensions.includes(extension))
-                return "";
-            return `file://${path}`;
-        }
+        if (icon.startsWith("/") || icon.startsWith("file://"))
+            return root.resolveNotifIconPath(icon, "");
 
         return Quickshell.iconPath(icon, true);
     }
