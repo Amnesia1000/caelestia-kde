@@ -354,7 +354,7 @@ StyledRect {
                     root.visibilities.utilities = false;
                     execTimer.pendingAction = () => WindowFactory.create(null, {
                         initialPageIdx: pageIdx,
-                        initialSubPage: "quickToggles"
+                        initialSubPage: "utilitiesPanel"
                     });
                     execTimer.restart();
                 }

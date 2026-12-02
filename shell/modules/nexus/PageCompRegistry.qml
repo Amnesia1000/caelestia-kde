@@ -18,7 +18,6 @@ import qs.modules.nexus.pages.network
 import qs.modules.nexus.pages.panels
 import qs.modules.nexus.pages.services
 import qs.modules.nexus.pages.startup
-import qs.modules.nexus.pages.utilities
 import qs.modules.nexus.pages.wallandstyle
 import qs.modules.nexus.pages.panels.taskbar
 
@@ -277,8 +276,8 @@ QtObject {
                 label: qsTr("Quick toggle")
                 icon: "settings_input_component"
                 status: Config.utilities.enabled ? qsTr("Enabled") : qsTr("Disabled")
-                description: qsTr("Quick settings toggles panel layout and button ordering")
-                keywords: ["quick toggle", "utilities", "toggles"]
+                description: qsTr("Drawer trigger, the cards it shows, and the quick toggles inside it")
+                keywords: ["quick toggle", "utilities", "toggles", "cards", "timers", "screen capture"]
                 component: Component { UtilitiesPanel {} }
             }
 
@@ -465,29 +464,7 @@ QtObject {
             label: qsTr("Utilities & Tools")
             icon: "build"
             description: qsTr("Utilities panel, toggles, game mode, AI")
-            defaultPage: "utilitiesPanelPage"
-
-            Page {
-                key: "utilitiesPanelPage"
-                label: qsTr("Utilities panel")
-                icon: "widgets"
-                section: qsTr("Quick controls")
-                status: qsTr("Choose the cards shown in the panel")
-                description: qsTr("Choose cards and monitors pinned in the slide-out utilities panel")
-                keywords: ["keep awake", "screenshot", "record", "utilities"]
-                component: Component { UtilitiesPanelPage {} }
-            }
-
-            Page {
-                key: "quickToggles"
-                label: qsTr("Quick toggles")
-                icon: "toggle_on"
-                section: qsTr("Quick controls")
-                status: qsTr("Choose the controls shown in Quick Toggles")
-                description: qsTr("Select which switches appear in the dashboard quick toggles")
-                keywords: ["toggles", "dashboard", "switches"]
-                component: Component { QuickTogglesPage {} }
-            }
+            defaultPage: "gameMode"
 
             Page {
                 key: "gameMode"
