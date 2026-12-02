@@ -98,6 +98,15 @@ Scope {
         return "image://icon/" + iconName;
     }
 
+    // Only icons served by the bundled monochrome set are glyphs that can be
+    // recoloured. An absolute path is a full-colour image: running the Colouriser over
+    // it flattens it into a single-colour silhouette, so it is shown as it is.
+    function iconIsTintable(materialYou: bool): bool {
+        if (!materialYou)
+            return false;
+        return !(appIcon !== "" && appIcon.startsWith("/"));
+    }
+
     function fallbackIconSource(): string {
         if (appIcon !== "") {
             if (appIcon.startsWith("/"))
