@@ -216,8 +216,13 @@ Singleton {
             return "";
 
         const entry = DesktopEntries.heuristicLookup(name)
-            ?? apps.find(e => e.id.toLowerCase().replace(/\.desktop$/, "").split(/[-._]/).includes(wanted)
-                || (e.startupClass ?? "").toLowerCase() === wanted)
+            ?? apps.find(e => {
+                const stem = e.id.toLowerCase().replace(/\.desktop$/, "");
+                return stem === wanted
+                    || stem.endsWith(`.${wanted}`)
+                    || stem.split(/[-._]/).includes(wanted)
+                    || (e.startupClass ?? "").toLowerCase() === wanted;
+            })
             ?? null;
         const icon = entry?.icon ?? "";
         if (!icon)
