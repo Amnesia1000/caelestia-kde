@@ -109,7 +109,7 @@ Scope {
 
     function launch(): void {
         if (!isDesktopFile) {
-            Launch.exec(["xdg-open", path]);
+            executableCheck.running = true;
             return;
         }
         root.pendingLaunchPaths = [];
@@ -126,6 +126,21 @@ Scope {
 
     function reloadDesktopFile(): void {
         desktopFile.reload();
+    }
+
+    // KIO refuses executables via xdg-open; run executable ELF binaries (including AppImages)
+    // directly while keeping scripts and disguised files on xdg-open.
+    Process {
+        id: executableCheck
+
+        running: false
+        command: ["sh", "-c", 'f=$(readlink -f -- "$1" 2>/dev/null) || exit 1; [ -f "$f" ] && [ -x "$f" ] || exit 1; [ "$(head -c 4 -- "$f" | od -An -c | tr -d " ")" = "177ELF" ] && exit 0; exit 1', "exec-check", root.path]
+        onExited: code => {
+            if (code === 0)
+                Launch.exec([root.path]);
+            else
+                Launch.exec(["xdg-open", root.path]);
+        }
     }
 
     // KDE treats a launcher as trusted when it is owned by root or carries the
