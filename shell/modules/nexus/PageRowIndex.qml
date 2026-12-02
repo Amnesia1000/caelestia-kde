@@ -1277,6 +1277,20 @@ QtObject {
             subPage: "dashboard"
         },
         {
+            label: qsTr("Media refresh"),
+            description: qsTr("How often the media position updates (ms)"),
+            section: qsTr("Dashboard"),
+            pageIdx: 2,
+            subPage: "dashboard"
+        },
+        {
+            label: qsTr("System stats refresh"),
+            description: qsTr("CPU, memory and GPU update interval (seconds)"),
+            section: qsTr("Dashboard"),
+            pageIdx: 2,
+            subPage: "dashboard"
+        },
+        {
             label: qsTr("Invert colors"),
             section: qsTr("Desktop Addons"),
             pageIdx: 1,
@@ -2315,6 +2329,13 @@ QtObject {
             subPage: "network"
         },
         {
+            label: qsTr("Wi-Fi rescan"),
+            description: qsTr("How often available networks are rescanned (seconds)"),
+            section: qsTr("Network"),
+            pageIdx: 3,
+            subPage: "network"
+        },
+        {
             label: qsTr("Proxy"),
             section: qsTr("Network"),
             pageIdx: 3,
@@ -2693,27 +2714,6 @@ QtObject {
             section: qsTr("Quick toggles"),
             pageIdx: 5,
             subPage: "quickToggles"
-        },
-        {
-            label: qsTr("Media refresh"),
-            description: qsTr("How often the media position updates (ms)"),
-            section: qsTr("System Services"),
-            pageIdx: 7,
-            subPage: "services"
-        },
-        {
-            label: qsTr("System stats refresh"),
-            description: qsTr("CPU, memory and GPU update interval (seconds)"),
-            section: qsTr("System Services"),
-            pageIdx: 7,
-            subPage: "services"
-        },
-        {
-            label: qsTr("Wi-Fi rescan"),
-            description: qsTr("How often available networks are rescanned (seconds)"),
-            section: qsTr("System Services"),
-            pageIdx: 7,
-            subPage: "services"
         },
         {
             label: qsTr("Lyrics backend"),
