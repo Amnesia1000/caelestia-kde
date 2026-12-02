@@ -21,14 +21,7 @@ StyledRect {
     readonly property int urgency: root.modelData?.urgency ?? NotificationUrgency.Normal
     readonly property bool isCritical: root.urgency === NotificationUrgency.Critical
     readonly property bool isLow: root.urgency === NotificationUrgency.Low
-    // Senders put an icon *name* here as often as a path, and the name need not exist: Signal
-    // installs signal-desktop, so image://icon/signal resolves to nothing and Quickshell answers
-    // with a 2px missing-icon placeholder, which is the blocky square that used to show. The
-    // two-argument form returns empty for a miss so the icon falls back to the glyph below.
-    readonly property string imagePath: {
-        const img = modelData?.image ?? "";
-        return img.startsWith("image://icon/") ? Quickshell.iconPath(img.slice("image://icon/".length), true) : img;
-    }
+    readonly property string imagePath: Icons.getNotifImage(modelData?.image ?? "")
     readonly property bool hasImage: root.imagePath !== ""
     readonly property string appIconSource: Icons.getNotifAppIcon(root.modelData?.appIcon ?? "")
     readonly property bool hasAppIcon: root.appIconSource !== ""

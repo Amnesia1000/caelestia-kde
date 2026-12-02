@@ -24,7 +24,7 @@ StyledRect {
     readonly property list<var> notifs: Notifs.list.filter(n => n.appName === modelData && Notifs.matchesQuery(n, root.filter))
     readonly property list<var> activeNotifs: notifs.filter(n => !n.closed)
     readonly property int notifCount: activeNotifs.length
-    readonly property string image: activeNotifs.find(n => n.image.length > 0)?.image ?? ""
+    readonly property string image: Icons.getNotifImage(activeNotifs.find(n => n.image.length > 0)?.image ?? "")
     readonly property string appIcon: activeNotifs.find(n => n.appIcon.length > 0)?.appIcon ?? ""
     readonly property string appIconSource: Icons.getNotifAppIcon(root.appIcon)
     readonly property int urgency: {

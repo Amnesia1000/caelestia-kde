@@ -234,6 +234,21 @@ Singleton {
         return Quickshell.iconPath(icon, true);
     }
 
+    function getNotifImage(img: string): string {
+        if (!img)
+            return "";
+
+        if (img.startsWith("image://icon/")) {
+            const name = img.slice("image://icon/".length);
+            return Quickshell.iconPath(name, true) || root.notifDesktopIcon(name);
+        }
+
+        if (img.startsWith("file://") || img.startsWith("/"))
+            return root.resolveNotifIconPath(img, "");
+
+        return img;
+    }
+
     function getNotifIcon(summary: string, urgency: int): string {
         summary = summary.toLowerCase();
         if (summary.includes("reboot"))
