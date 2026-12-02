@@ -342,7 +342,7 @@ Item {
 
             onPressed: mouse => {
                 held = true;
-                DockManager.beginReorder();
+                DockManager.beginReorder(root.screenName);
                 stateLayer.press(mouse.x, mouse.y);
             }
 
@@ -377,7 +377,7 @@ Item {
                 held = false;
                 delegateItem.x = 0;
                 delegateItem.y = 0;
-                DockManager.cancelReorder();
+                DockManager.cancelReorder(root.screenName);
             }
         }
 

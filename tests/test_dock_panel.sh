@@ -129,8 +129,10 @@ test_dock_manager_exposes_one_record_per_screen() {
         "tiles are replaced, so no invalidation counter is needed"
     assert_contains "$manager" 'function tileFor(screen: string, id: string): var' \
         "the dock must resolve a tile by its id"
-    assert_contains "$item" 'DockManager.tileFor(root.screenName, root.appId)' \
-        "the delegate must ask for its own tile, not the one at its index"
+    assert_contains "$item" 'DockManager.tileFor(' \
+        "the delegate must ask for its own tile"
+    assert_not_contains "$item" '.tiles[index]' \
+        "the delegate must not read the tile at its index"
 
     assert_contains "$bar_dock" 'DockItem {' \
         "bar dock must delegate tile rendering to shared DockItem component"
@@ -146,10 +148,7 @@ test_tiles_keep_the_order_and_follow_pinned_changes() {
     have_node || { skip_test "node is not installed"; return 0; }
 
     check_tiles "the order the user saw survives a rebuild, and a changed pin list drops it" '
-const pinned = [
-    { id: "a.desktop", appClass: "a", iconName: "a.desktop", entry: { id: "a.desktop" } },
-    { id: "b.desktop", appClass: "b", iconName: "b.desktop", entry: { id: "b.desktop" } }
-];
+const pinned = [{ id: "a.desktop" }, { id: "b.desktop" }];
 const spec = {
     toplevels: [{ class: "c", address: "w1", pid: 1 }],
     pinned: pinned,
@@ -168,7 +167,7 @@ test_grouping_modes_decide_how_windows_join_pinned_tiles() {
     have_node || { skip_test "node is not installed"; return 0; }
 
     check_tiles "combined joins, pinnedFirst caps the pinned tile, ungrouped separates every window" '
-const pinned = [{ id: "a.desktop", appClass: "a", iconName: "a.desktop", entry: { id: "a.desktop" } }];
+const pinned = [{ id: "a.desktop" }];
 const wins = [{ class: "a", address: "w1", pid: 1 }, { class: "a", address: "w2", pid: 1 }];
 const base = {
     pinned: pinned,
@@ -190,7 +189,7 @@ test_launching_and_focus_are_snapshotted_on_the_tile() {
     have_node || { skip_test "node is not installed"; return 0; }
 
     check_tiles "a window clears launching, and focus is part of what the dock draws" '
-const pinned = [{ id: "c.desktop", appClass: "c", iconName: "c.desktop", entry: { id: "c.desktop" } }];
+const pinned = [{ id: "c.desktop" }];
 const spec = {
     toplevels: [],
     pinned: pinned,

@@ -6,11 +6,11 @@ function build(spec) {
     const resolve = spec.resolve;
     const activeAddress = spec.activeAddress || "";
     const toplevels = spec.toplevels || [];
-    let tiles = (spec.pinned || []).map(t => ({
-        id: t.id,
-        appClass: t.appClass,
-        entry: t.entry ?? null,
-        iconName: t.iconName,
+    let tiles = (spec.pinned || []).map(entry => ({
+        id: entry.id,
+        appClass: entry.id.replace(".desktop", ""),
+        entry: entry,
+        iconName: entry.id,
         isPinned: true,
         pid: 0,
         toplevels: []

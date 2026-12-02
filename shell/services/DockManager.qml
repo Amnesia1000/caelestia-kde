@@ -14,6 +14,7 @@ Singleton {
 
     property var _screens: ({})
     property bool _reorderActive: false
+    property var _reorderSnapshot: null
     property var _launching: ({})
     property var _launchTimestamps: ({})
     property var _pinnedCache: null
@@ -42,7 +43,6 @@ Singleton {
         const rec = _screens[key];
 
         return {
-            screen: key,
             model: rec ? rec.model : null,
             tiles: rec ? rec.tiles : [],
             count: rec ? rec.tiles.length : 0
@@ -104,12 +104,7 @@ Singleton {
 
         const built = DockTiles.build({
             toplevels: _toplevelsFor(screen),
-            pinned: _resolvePinned(_pinnedApps).map(entry => ({
-                id: entry.id,
-                appClass: entry.id.replace(".desktop", ""),
-                entry: entry,
-                iconName: entry.id
-            })),
+            pinned: _resolvePinned(_pinnedApps),
             grouping: _groupingMode(),
             previous: rec.tiles.map(t => t.id),
             activeAddress: Kwin.activeWindow && Kwin.activeWindow.address ? String(Kwin.activeWindow.address) : "",
@@ -127,10 +122,8 @@ Singleton {
         if (built.signature === rec.signature)
             return;
 
-        _syncModel(rec, built.tiles);
-
+        rec.tiles = _syncModel(rec.model, built.tiles);
         rec.signature = built.signature;
-        rec.tiles = built.tiles;
 
         _launching = built.launching;
         _screens = Object.assign({}, _screens);
@@ -144,8 +137,7 @@ Singleton {
         return "combined";
     }
 
-    function _syncModel(rec: var, tiles: var): void {
-        const model = rec.model;
+    function _syncModel(model: var, tiles: var): var {
         let changed = tiles.length !== model.count;
 
         if (!changed) {
@@ -158,7 +150,7 @@ Singleton {
         }
 
         if (!changed)
-            return;
+            return tiles;
 
         for (let i = model.count - 1; i >= 0; i--) {
             if (!tiles.some(t => t.id === model.get(i).appId))
@@ -187,13 +179,15 @@ Singleton {
                 }
             }
         }
+
+        return tiles;
     }
 
     function _toplevelsFor(screen: string): var {
         const list = Kwin.windowList || [];
-        const singleScreen = !screen || Quickshell.screens.length <= 1;
+        const onlyOutput = !screen || Quickshell.screens.length <= 1;
 
-        const onScreen = singleScreen ? list : list.filter(w => {
+        const onScreen = onlyOutput ? list : list.filter(w => {
             const out = w.output || w.monitor;
             return !out || out === screen;
         });
@@ -201,7 +195,7 @@ Singleton {
         if (!_currentDesktopOnly)
             return onScreen;
 
-        return Kwin.filterWindows(onScreen, Kwin.activeWorkspaceFor(screen || null), singleScreen ? "" : screen, true);
+        return Kwin.filterWindows(onScreen, Kwin.activeWorkspaceFor(screen || null), onlyOutput ? "" : screen, true);
     }
 
     function _resolvePinned(pinnedIds: var): var {
@@ -333,25 +327,35 @@ Singleton {
         if (from === undefined || to === undefined || from === to) return;
         if (from < 0 || to < 0 || from >= rec.tiles.length || to >= rec.tiles.length) return;
 
-        rec.model.move(from, to, 1);
-
         const tiles = rec.tiles.slice();
         tiles.splice(to, 0, tiles.splice(from, 1)[0]);
-        rec.tiles = tiles;
+        rec.tiles = _syncModel(rec.model, tiles);
         _screens = Object.assign({}, _screens);
     }
 
-    function beginReorder(): void {
+    function beginReorder(screen: string): void {
         _reorderActive = true;
+
+        const rec = _screens[screen || ""];
+        _reorderSnapshot = rec ? rec.tiles : null;
     }
 
     function endReorder(screen: string): void {
         _reorderActive = false;
+        _reorderSnapshot = null;
         _saveOrder(screen || "");
     }
 
-    function cancelReorder(): void {
+    function cancelReorder(screen: string): void {
         _reorderActive = false;
+
+        const rec = _screens[screen || ""];
+        if (rec && _reorderSnapshot) {
+            rec.tiles = _syncModel(rec.model, _reorderSnapshot);
+            _screens = Object.assign({}, _screens);
+        }
+
+        _reorderSnapshot = null;
     }
 
     function _saveOrder(screen: string): void {
@@ -387,8 +391,7 @@ Singleton {
     }
 
     function pinnedByPattern(id: string): bool {
-        if (!id) return false;
-        return (_pinnedApps || []).some(pattern => Strings.isRegex(pattern) && Strings.testRegex(pattern, id));
+        return Strings.testRegexPatterns(_pinnedApps, id);
     }
 
     function _matchesApp(pattern: string, id: string): bool {
