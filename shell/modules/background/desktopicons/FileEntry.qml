@@ -128,16 +128,13 @@ Scope {
         desktopFile.reload();
     }
 
-    // xdg-open hands a file to KIO, which refuses to run executables from that path
-    // ("launching executables is not allowed in this context"). An AppImage or other
-    // native binary that already carries the executable bit is run directly instead,
-    // trusted the same way as a launcher above. Scripts and everything else still
-    // open with their app.
+    // KIO refuses executables via xdg-open; run executable ELF binaries (including AppImages)
+    // directly while keeping scripts and disguised files on xdg-open.
     Process {
         id: executableCheck
 
         running: false
-        command: ["sh", "-c", 'f=$(readlink -f -- "$1" 2>/dev/null) || exit 1; [ -f "$f" ] && [ -x "$f" ] || exit 1; case "$f" in *.[Aa]pp[Ii]mage) exit 0 ;; esac; [ "$(head -c 4 -- "$f" | od -An -c | tr -d " ")" = "177ELF" ] && exit 0; exit 1', "exec-check", root.path]
+        command: ["sh", "-c", 'f=$(readlink -f -- "$1" 2>/dev/null) || exit 1; [ -f "$f" ] && [ -x "$f" ] || exit 1; [ "$(head -c 4 -- "$f" | od -An -c | tr -d " ")" = "177ELF" ] && exit 0; exit 1', "exec-check", root.path]
         onExited: code => {
             if (code === 0)
                 Launch.exec([root.path]);
