@@ -64,8 +64,10 @@ test_the_dock_groups_through_the_same_rule() {
     local dock
     dock="$(cat "$DOCK_MODEL")"
 
-    assert_contains "$dock" 'Kwin.classNamesApp(appClass, [app.id, app.appClass])' \
+    assert_contains "$dock" 'Kwin.classNamesApp' \
         "the dock must not keep a second opinion about what counts as the same app"
+    assert_contains "$dock" 'matches:' \
+        "the grouping rule must reach the tile builder"
     assert_not_contains "$dock" 'includes(appClass.toLowerCase())' \
         "the hand-rolled class matching must be gone"
 }

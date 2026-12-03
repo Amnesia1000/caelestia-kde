@@ -33,7 +33,7 @@ Item {
     readonly property real iconSize: Math.max(12, Config.dockPanel.iconSize)
     readonly property real itemSize: Math.max(8, Math.max(Config.dockPanel.size, root.iconSize))
     readonly property bool hasLauncher: Config.dockPanel.showLauncherIcon
-    readonly property int itemCount: DockManager.countFor(root.screen.name) + (hasLauncher ? 1 : 0)
+    readonly property int itemCount: DockManager.dock(root.screen.name).count + (hasLauncher ? 1 : 0)
     readonly property real computedContentSpan: {
         if (itemCount <= 0)
             return 0;
@@ -119,7 +119,7 @@ Item {
     }
 
     function scrollByWheel(angleDelta: point, pixelDelta: point): void {
-        if (DockManager.isDragging) return;
+        if (DockManager.reordering) return;
 
         const isH = root.isHorizontal;
         const fullSpan = Math.max(isH ? listView.contentWidth : listView.contentHeight, root.computedContentSpan);
@@ -235,10 +235,6 @@ Item {
     ]
 
 
-    // The dock panel is a dock of its own: without this the manager never builds a model
-    // for this screen, so the panel is empty when the bar dock is off.
-    Component.onCompleted: DockManager.registerScreen(root.screen.name)
-
     Item {
         id: content
 
@@ -252,7 +248,7 @@ Item {
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.RightButton
-                enabled: DockManager.countFor(root.screen.name) > 0
+                enabled: DockManager.dock(root.screen.name).count > 0
 
                 onClicked: mouse => {
                     if (!root.popouts)
@@ -474,7 +470,7 @@ Item {
                     model: DelegateModel {
                         id: visualModel
 
-                        model: DockManager.modelFor(root.screen.name)
+                        model: DockManager.dock(root.screen.name).model
                         delegate: dockDelegate
                     }
                 }
@@ -597,7 +593,7 @@ Item {
     Timer {
         interval: 500
         repeat: true
-        running: root.visible && DockManager.countFor(root.screen.name) > 0
+        running: root.visible && DockManager.dock(root.screen.name).count > 0
         onTriggered: root.publishMinimizeGeometry()
     }
 
