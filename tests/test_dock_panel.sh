@@ -179,4 +179,27 @@ test_a_steam_launcher_icon_does_not_hide_the_game_icon() {
         "the dock must ask for the window icon even when a launcher was resolved"
 }
 
+test_dock_item_does_not_dismiss_preview_on_icon_exit() {
+    local item bar
+    item="$(cat "$DOCK_ITEM")"
+    bar="$(cat "$REPO_ROOT/shell/modules/bar/Bar.qml")"
+
+    assert_contains "$item" 'onEntered: root.openDockHover()' \
+        "hovering a dock item must open its preview popout"
+    assert_not_contains "$item" 'onExited:' \
+        "leaving a dock icon must not close dockhover before the pointer can reach the preview"
+    assert_contains "$bar" 'popouts.currentName === "dockhover"' \
+        "bar hover routing must keep dockhover open when the pointer moves toward the preview"
+}
+
+test_dock_launcher_tile_adapts_to_vertical_bar() {
+    local dock
+    dock="$(cat "$REPO_ROOT/shell/modules/bar/components/Dock.qml")"
+
+    assert_contains "$dock" 'width: root.bar.isHorizontal ? (root.launcherShown ? container.itemSize + root.spacing : 0) : container.itemSize' \
+        "dock launcher tile width must collapse only on horizontal bars"
+    assert_contains "$dock" 'height: root.bar.isHorizontal ? container.itemSize : (root.launcherShown ? container.itemSize + root.spacing : 0)' \
+        "dock launcher tile height must collapse when hidden and include spacing when shown on vertical bars"
+}
+
 run_tests
