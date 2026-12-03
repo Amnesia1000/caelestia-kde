@@ -606,6 +606,8 @@ Item {
 
                                         onClicked: {
                                             thumb.grabToImage(function(result) {
+                                                if (!result)
+                                                    return;
                                                 activeWin.infoScreenshot = result.url;
                                                 root.requestWindowInfo(modelData);
                                             });
