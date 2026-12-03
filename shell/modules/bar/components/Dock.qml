@@ -372,13 +372,13 @@ Item {
             id: launcherTile
 
             Item {
-                width: root.launcherShown ? container.itemSize + root.spacing : 0
-                height: container.itemSize
+                width: root.bar.isHorizontal ? (root.launcherShown ? container.itemSize + root.spacing : 0) : container.itemSize
+                height: root.bar.isHorizontal ? container.itemSize : (root.launcherShown ? container.itemSize + root.spacing : 0)
                 visible: root.launcherShown
 
                 OsIcon {
-                    anchors.verticalCenter: parent.verticalCenter
-                    x: Math.round((container.itemSize - width) / 2)
+                    x: root.bar.isHorizontal ? Math.round((container.itemSize - width) / 2) : Math.round((parent.width - width) / 2)
+                    y: root.bar.isHorizontal ? Math.round((parent.height - height) / 2) : Math.round((container.itemSize - height) / 2)
                     bar: root.bar
                     iconSize: Math.round(root.configuredItemSize * 0.62)
                 }
@@ -387,7 +387,7 @@ Item {
                 // drops whatever preview the previous icon left open.
                 Item {
                     width: container.itemSize
-                    height: parent.height
+                    height: container.itemSize
 
                     HoverHandler {
                         onHoveredChanged: {
