@@ -273,7 +273,7 @@ QtObject {
 
             Page {
                 key: "utilitiesPanel"
-                label: qsTr("Quick toggle")
+                label: qsTr("Quick toggle panel")
                 icon: "settings_input_component"
                 status: Config.utilities.enabled ? qsTr("Enabled") : qsTr("Disabled")
                 description: qsTr("Drawer trigger, the cards it shows, and the quick toggles inside it")
@@ -446,13 +446,13 @@ QtObject {
                 label: qsTr("Notification Behaviour")
                 icon: "notifications"
                 section: qsTr("Notifications")
-                status: qsTr("Position, timeout, and display behavior")
+                status: qsTr("Popup corner, timeout, and display behavior")
                 description: qsTr("Notification banners, positions, timeouts, toasts, and focus sessions")
                 keywords: ["notifications", "fullscreen", "position", "timeout", "taskbar"]
                 component: Component { NotificationPreferencesPage {} }
 
-                SubPage { key: "toastPreferences"; label: qsTr("Toasts"); keywords: ["popup", "banner", "sound", "volume"]; Component { ToastPreferencesPage {} } }
-                SubPage { key: "toastEvents"; label: qsTr("Toast Events"); keywords: ["charging", "clipboard", "vpn", "keyboard", "audio"]; Component { ToastEventsPage {} } }
+                SubPage { key: "toastPreferences"; label: qsTr("System toasts"); keywords: ["popup", "banner", "sound", "volume"]; Component { ToastPreferencesPage {} } }
+                SubPage { key: "toastEvents"; label: qsTr("System toast events"); keywords: ["charging", "clipboard", "vpn", "keyboard", "audio"]; Component { ToastEventsPage {} } }
                 SubPage { key: "focus"; label: qsTr("Focus Sessions"); keywords: ["do not disturb", "dnd", "schedule", "focus", "quiet"]; Component { FocusPage {} } }
                 SubPage { key: "notifications"; label: qsTr("Notifications"); keywords: ["history", "alerts"]; Component { NotificationsPage {} } }
             }

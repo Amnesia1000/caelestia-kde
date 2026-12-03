@@ -348,7 +348,7 @@ StyledRect {
                 anchors.left: appName.right
                 anchors.leftMargin: Tokens.spacing.small
 
-                text: "Ã¢â‚¬Â¢"
+                text: "•"
                 color: Colours.palette.m3onSurfaceVariant
                 font: Tokens.font.label.small
             }

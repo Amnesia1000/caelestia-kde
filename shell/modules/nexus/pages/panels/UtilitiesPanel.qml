@@ -73,7 +73,7 @@ PageBase {
                 }));
     }
 
-    title: qsTr("Quick toggle")
+    title: qsTr("Quick toggle panel")
     isSubPage: true
 
     ColumnLayout {
