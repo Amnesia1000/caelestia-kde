@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
 import qs.services
+import qs.modules.bar
 
 StyledRect {
     id: root
@@ -13,7 +14,7 @@ StyledRect {
     property var widgetDelegate: null
 
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
-    readonly property int barThickness: Math.round(Tokens.sizes.bar.innerWidth * Math.max(0.6, !isNaN(Config.bar.scale) ? Config.bar.scale : 1.0))
+    readonly property int barThickness: BarWidgets.barThickness
     readonly property int padding: Tokens.padding.large
 
     function widgetAt(barItem: var, x: real, y: real): var {

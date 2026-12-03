@@ -7,6 +7,10 @@ import qs.services
 QtObject {
     id: root
 
+    readonly property real rawScale: !isNaN(Config.bar.scale) ? Config.bar.scale : 1.0
+    readonly property real barScale: rawScale < 1.0 ? Math.sqrt(Math.max(0.1, rawScale)) : rawScale
+    readonly property int barThickness: Math.round(Tokens.sizes.bar.innerWidth * barScale)
+
     readonly property list<var> widgets: [
         { id: "logo", zone: "left" },
         { id: "workspaces", zone: "left" },

@@ -4,6 +4,7 @@ import QtQuick
 import Caelestia.Config
 import qs.components
 import qs.services
+import qs.modules.bar
 
 Item {
     id: root
@@ -11,9 +12,10 @@ Item {
     required property var popouts
 
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
+    readonly property int barThickness: BarWidgets.barThickness
 
-    implicitWidth: Tokens.sizes.bar.innerWidth
-    implicitHeight: Tokens.sizes.bar.innerWidth
+    implicitWidth: root.barThickness
+    implicitHeight: root.barThickness
 
     visible: enabled
 

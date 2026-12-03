@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
 import qs.services
+import qs.modules.bar
 
 // Compact weather entry: icon plus temperature. Hover opens the popout.
 StyledRect {
@@ -13,9 +14,10 @@ StyledRect {
     required property var popouts
 
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
+    readonly property int barThickness: BarWidgets.barThickness
 
-    implicitWidth: isHorizontal ? contentLayout.implicitWidth + Tokens.padding.medium * 2 : Tokens.sizes.bar.innerWidth
-    implicitHeight: isHorizontal ? Tokens.sizes.bar.innerWidth : contentLayout.implicitHeight + Tokens.padding.medium * 2
+    implicitWidth: isHorizontal ? contentLayout.implicitWidth + Tokens.padding.medium * 2 : root.barThickness
+    implicitHeight: isHorizontal ? root.barThickness : contentLayout.implicitHeight + Tokens.padding.medium * 2
 
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, 0)
     radius: Tokens.rounding.full
