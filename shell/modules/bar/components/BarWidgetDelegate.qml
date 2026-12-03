@@ -80,8 +80,9 @@ DelegateChooser {
 
             sourceComponent: Tray {
                 popouts: root.popouts
-                showTrayIcons: trayLoader.systemTray ? root.bar.systemTrayShowsIcons : true
-                widgetEntries: trayLoader.systemTray ? root.bar.systemTrayEntries : []
+                zone: trayLoader.zone
+                showTrayIcons: true
+                widgetEntries: trayLoader.systemTray ? root.bar.trayEntriesFor(trayLoader.zone) : []
                 widgetDelegate: trayLoader.systemTray ? root : null
             }
         }
@@ -104,6 +105,17 @@ DelegateChooser {
             sourceComponent: TrayItem {
                 modelData: TrayRegistry.itemOf(trayItemLoader.trayKey)
                 popouts: root.popouts
+            }
+        }
+    }
+    DelegateChoice {
+        roleValue: "statusIcons"
+        delegate: WrappedLoader {
+            id: statusGroupLoader
+
+            sourceComponent: StatusIcons {
+                entries: root.bar ? root.bar.statusEntriesFor(statusGroupLoader.zone) : []
+                widgetDelegate: root
             }
         }
     }
@@ -210,6 +222,7 @@ DelegateChooser {
     DelegateChoice {
         roleValue: "media"
         delegate: WrappedLoader {
+            visible: enabled && (!Config.bar.media.autoHide || Players.sourcePlayer(Config.bar.media.excludedSources) !== null)
             sourceComponent: Media {
                 popouts: root.popouts
             }

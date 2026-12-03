@@ -79,7 +79,7 @@ test_the_registry_and_the_bar_draw_the_same_widgets() {
     # to the kind its entries carry rather than to the group id itself. The tray's own
     # icons are rows of the same list now, drawn by the kind a tray row carries.
     registry="$(registry_ids | sed 's/^statusIcons$/statusIcon/' | sort)"
-    drawn="$(bar_choice_ids | grep -v '^trayItem$')"
+    drawn="$(bar_choice_ids | grep -vE '^(trayItem|statusIcons)$')"
 
     assert_matched_something "no widgets are declared in BarWidgets.qml" "$registry"
     assert_matched_something "no widgets are drawn by Bar.qml" "$drawn"
@@ -130,14 +130,16 @@ test_nothing_else_writes_the_entry_list_by_hand() {
 }
 
 test_the_right_zone_is_one_system_tray_plus_the_clock() {
-    assert_file_contains "$BAR" 'BarWidgets.rightLayoutEntries({ entries: Config.bar.entries })' \
-        "the bar should ask the registry for the unified right layout"
-    assert_file_contains "$DELEGATE" 'widgetEntries: trayLoader.systemTray ? root.bar.systemTrayEntries : []' \
-        "only the synthetic tray should own the right-zone widgets"
+    assert_file_contains "$BAR" 'BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "right")' \
+        "the bar should ask the registry for each zone's layout"
+    assert_file_contains "$DELEGATE" 'widgetEntries: trayLoader.systemTray ? root.bar.trayEntriesFor(trayLoader.zone) : []' \
+        "the tray should own its zone's pinned tray items"
     assert_file_contains "$TRAY" 'property var widgetEntries: []' \
-        "the tray needs somewhere to put the widgets it owns"
+        "the tray needs somewhere to put the items it owns"
+    assert_file_contains "$TRAY" 'GridLayout {' \
+        "the tray must use GridLayout so WrappedLoader Layout.* sizing prevents overlap"
     assert_file_contains "$TRAY" 'delegate: root.widgetDelegate' \
-        "the tray must draw those widgets with the bar's own delegate"
+        "the tray must draw those items with the bar's own delegate"
     assert_file_contains "$TRAY" 'function widgetAt(barItem' \
         "the bar must still be able to route hover and clicks to a nested widget"
     assert_file_contains "$STATUS_ICON" 'readonly property string iconId: BarWidgets.statusIconId(root.entryId)' \
@@ -148,8 +150,10 @@ test_the_right_zone_is_one_system_tray_plus_the_clock() {
         "rather than a second copy of the names, which is where the two drifted apart"
     assert_file_contains "$REGISTRY" 'kind: "statusIcon"' \
         "the registry expands the status icons group into one entry per icon"
-    assert_file_contains "$REGISTRY" 'const entries = root.zoneEntries(root.viewEntries(node), "right");' \
+    assert_file_contains "$REGISTRY" 'const entries = root.zoneEntries(root.viewEntries(node), zone);' \
         "the readers expand the group, the writers keep to the configured entries"
+    assert_file_contains "$REGISTRY" 'function isContainerAllowed(id: string): bool' \
+        "structural widgets, tray, and statusIcons cannot be nested inside each other"
 }
 
 test_the_tray_arrow_opens_a_hidden_icons_panel() {
@@ -482,7 +486,7 @@ test_a_move_lands_without_redrawing_the_row() {
         "the tray's icons keep their size: the row is rebuilt when the bar's list is written, not moved"
     assert_file_not_contains "$TRAY_OVERFLOW" 'from: 0' \
         "and the box's cells are not scaled in either"
-    assert_file_contains "$TRAY" 'zone: beforeId || source.kind === "widget" ? "right" : undefined' \
+    assert_file_contains "$TRAY" 'zone: beforeId || source.kind === "widget" ? root.zone : undefined' \
         "a widget dropped on the bar is placed and moved in one write"
     assert_file_contains "$PLACEMENT" "function setPlacement(id: string, place: string, options: var): void" \
         "because placing and moving are one statement"

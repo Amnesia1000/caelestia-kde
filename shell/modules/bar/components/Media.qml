@@ -49,9 +49,6 @@ StyledRect {
     color: Config.bar.media.background ? Colours.tPalette.m3surfaceContainer : Qt.alpha(Colours.tPalette.m3surfaceContainer, 0)
     radius: Tokens.rounding.full
 
-    // A bar entry with auto-hide collapses instead of leaving an empty pill.
-    visible: enabled && (!Config.bar.media.autoHide || available)
-
     ServiceRef {
         service: Config.bar.media.showVisualiser ? Audio.cava : null
     }

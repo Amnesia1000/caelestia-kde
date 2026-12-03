@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import qs.components
@@ -13,20 +14,14 @@ Item {
     readonly property alias layout: layout
     readonly property alias expandIcon: expandIcon
 
-    // The icons sit inside a pill of their own, so the space around them is a step wider
-    // than the inset the other bar widgets use: at the medium inset the row read as pinned
-    // to the edge of the pill rather than held in it.
-    readonly property int padding: root.hasBackground ? Tokens.padding.large : Tokens.padding.small
-    readonly property int spacing: root.hasBackground ? Tokens.spacing.small : 0
+    readonly property int padding: widgetItems.count > 0 ? Tokens.padding.small : 0
+    readonly property int spacing: Tokens.spacing.small
 
-    // When the tray owns the right-zone widgets it is the one system tray for
-    // the bar, and it draws a single surface behind all of them. Without extra
-    // widgets it keeps the old standalone-tray look.
     property var widgetEntries: []
     property var widgetDelegate: null
     property bool showTrayIcons: true
-    readonly property bool unified: root.widgetEntries.length > 0
-    readonly property bool hasBackground: Config.bar.tray.background || root.unified
+    property string zone: "right"
+    readonly property bool hasBackground: false
 
     property var popouts
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
@@ -40,12 +35,16 @@ Item {
     readonly property real nonAnimHeight: {
         if (isHorizontal)
             return barThickness;
+        if (widgetItems.count === 0 && !root.showArrow)
+            return 0;
         return arrowSize + arrowGap + layout.implicitHeight + padding * 2;
     }
 
     readonly property real nonAnimWidth: {
         if (!isHorizontal)
             return barThickness;
+        if (widgetItems.count === 0 && !root.showArrow)
+            return 0;
         return arrowSize + arrowGap + layout.implicitWidth + padding * 2;
     }
 
@@ -239,12 +238,12 @@ Item {
         // A drop on an icon takes that icon's place. One on empty bar space only says the
         // icon belongs on the bar, so its own place is kept where it has one.
         BarPlacements.setPlacement(id, "bar", {
-            zone: beforeId || source.kind === "widget" ? "right" : undefined,
+            zone: beforeId || source.kind === "widget" ? root.zone : undefined,
             beforeId: beforeId
         });
     }
 
-    visible: height > 0
+    visible: implicitWidth > 0 && implicitHeight > 0
 
     implicitWidth: isHorizontal ? nonAnimWidth : barThickness
     implicitHeight: isHorizontal ? barThickness : nonAnimHeight
@@ -348,7 +347,7 @@ Item {
     StyledRect {
         id: surface
 
-        readonly property bool filled: root.hasBackground && widgetItems.count > 0
+        readonly property bool filled: false
 
         x: root.isHorizontal ? root.arrowSize + root.arrowGap : 0
         y: root.isHorizontal ? 0 : root.arrowSize + root.arrowGap
@@ -356,7 +355,7 @@ Item {
         height: root.isHorizontal ? root.height : root.height - y
         clip: true
 
-        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, surface.filled ? Colours.tPalette.m3surfaceContainer.a : 0)
+        color: "transparent"
         radius: Tokens.rounding.full
 
         // icon-level
@@ -376,26 +375,16 @@ Item {
             }
         }
 
-        Grid {
+        GridLayout {
             id: layout
 
             anchors.centerIn: parent
 
-            columns: isHorizontal ? -1 : 1
-            rows: isHorizontal ? 1 : -1
-            flow: isHorizontal ? Grid.LeftToRight : Grid.TopToBottom
-
-            spacing: Tokens.spacing.small
-
-            // A row is rebuilt from the bar's entry list whenever that list is written,
-            // and every icon in it is added again. A scale-in on each of them makes one
-            // icon moving look like the whole tray emptying and refilling, so adding is
-            // silent and only what actually moves animates.
-            move: Transition {
-                Anim {
-                    properties: "x,y"
-                }
-            }
+            columns: root.isHorizontal ? -1 : 1
+            rows: root.isHorizontal ? 1 : -1
+            flow: root.isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
+            columnSpacing: Tokens.spacing.small
+            rowSpacing: Tokens.spacing.small
 
             Repeater {
                 id: widgetItems

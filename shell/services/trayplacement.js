@@ -57,7 +57,7 @@ function sameRows(a, b) {
     if (left.length !== right.length)
         return false;
     for (var i = 0; i < left.length; i++) {
-        if (left[i].id !== right[i].id || left[i].enabled !== right[i].enabled || left[i].zone !== right[i].zone)
+        if (left[i].id !== right[i].id || left[i].enabled !== right[i].enabled || left[i].zone !== right[i].zone || Boolean(left[i].inStatusPill) !== Boolean(right[i].inStatusPill))
             return false;
     }
     return true;
