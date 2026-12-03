@@ -127,12 +127,23 @@ def rows_in(path: Path) -> list[tuple[str, str]]:
     for number, line in enumerate(lines):
         if not any(re.match(rf"^ *{name} \{{", line) for name in ROW_COMPONENTS):
             continue
+        indent = len(line) - len(line.lstrip())
         label = ""
         subtext = ""
         for offset in range(1, LOOKAHEAD + 1):
             if number + offset >= len(lines):
                 break
             candidate = lines[number + offset]
+            # The row ends before the next one starts: its properties are
+            # indented deeper, so a closing brace at the row's own level (or a
+            # sibling row component) means there is nothing left to read. Without
+            # this the last lookahead lines belong to the next row and a row
+            # without a subtext borrows its neighbour's.
+            stripped = candidate.strip()
+            if candidate and (len(candidate) - len(candidate.lstrip())) <= indent and stripped.startswith("}"):
+                break
+            if any(re.match(rf"^ {{{indent}}}{name} \{{", candidate) for name in ROW_COMPONENTS):
+                break
             if not label:
                 match = LABEL.search(candidate)
                 if match:
