@@ -54,6 +54,8 @@ test_the_matcher_lives_on_the_window_service() {
         "matching must normalise desktop entry ids against window classes"
     assert_contains "$kwin" 'startsWith("steam_app_")' \
         "steam's per-game classes must only ever match themselves"
+    assert_contains "$kwin" 'klass === "steam_proton"' \
+        "proton shortcuts without an app id must not bind to the Steam client"
 }
 
 test_the_dock_groups_through_the_same_rule() {
