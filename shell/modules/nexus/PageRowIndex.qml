@@ -537,7 +537,6 @@ QtObject {
         },
         {
             label: qsTr("Show icon"),
-            description: qsTr("Add a seconds line to the clock"),
             section: qsTr("Clock"),
             pageIdx: 2,
             subPage: "barClock"
@@ -1013,7 +1012,6 @@ QtObject {
         },
         {
             label: qsTr("Compact"),
-            description: qsTr("Show the tray menu popout when hovering"),
             section: qsTr("Tray"),
             pageIdx: 2,
             subPage: "barTray"
@@ -1071,7 +1069,6 @@ QtObject {
         },
         {
             label: qsTr("Occupied background"),
-            description: qsTr("Draw each workspace as a material shape or as its number"),
             section: qsTr("Workspaces"),
             pageIdx: 2,
             subPage: "barWorkspaces"
@@ -1185,7 +1182,6 @@ QtObject {
         },
         {
             label: qsTr("Enabled"),
-            description: qsTr("Reveal when the cursor reaches the screen edge"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
@@ -1243,7 +1239,6 @@ QtObject {
         },
         {
             label: qsTr("Terminal"),
-            description: qsTr("Apply system theme colors to the media GIF"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
@@ -1489,7 +1484,6 @@ QtObject {
         },
         {
             label: qsTr("Resolution & refresh rate"),
-            description: qsTr("How large everything is drawn"),
             section: qsTr("Displays"),
             pageIdx: 4,
             subPage: "displays"
@@ -2034,7 +2028,6 @@ QtObject {
         },
         {
             label: qsTr("Enabled"),
-            description: qsTr("Modern brings flair while Classic keeps minimalism."),
             section: qsTr("Launcher"),
             pageIdx: 2,
             subPage: "launcher"
@@ -2054,7 +2047,6 @@ QtObject {
         },
         {
             label: qsTr("Reset custom avatar"),
-            description: qsTr("Use the Caelestia logo or a custom image instead of your distribution's logo"),
             section: qsTr("Launcher"),
             pageIdx: 2,
             subPage: "launcher"
@@ -2141,7 +2133,6 @@ QtObject {
         },
         {
             label: qsTr("Max wallpapers"),
-            description: qsTr("Distance in from the screen edge that opens the launcher"),
             section: qsTr("Launcher"),
             pageIdx: 2,
             subPage: "launcher"
@@ -2618,7 +2609,6 @@ QtObject {
         },
         {
             label: qsTr("Enable overview"),
-            description: qsTr("Open overview by hovering a corner instead of dragging"),
             section: qsTr("Overview"),
             pageIdx: 2,
             subPage: "overview"
@@ -2751,7 +2741,6 @@ QtObject {
         },
         {
             label: qsTr("Enable Quick Share"),
-            description: qsTr("Advertise this machine so nearby devices can send to it"),
             section: qsTr("Quick Share"),
             pageIdx: 5,
             subPage: "quickShare"
@@ -2821,7 +2810,6 @@ QtObject {
         },
         {
             label: qsTr("Discord Rich Presence"),
-            description: qsTr("Number of bars in the audio visualisers"),
             section: qsTr("System Services"),
             pageIdx: 7,
             subPage: "services"
@@ -3416,7 +3404,6 @@ QtObject {
         },
         {
             label: qsTr("Enabled"),
-            description: qsTr("Reveal when the cursor reaches the screen edge"),
             section: qsTr("Quick toggle panel"),
             pageIdx: 2,
             subPage: "utilitiesPanel"
