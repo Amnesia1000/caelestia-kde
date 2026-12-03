@@ -99,26 +99,26 @@ PageBase {
             font: NexusStyle.secondaryFont
             wrapMode: Text.WordWrap
         }
-    }
 
-    NexusDialog {
-        id: confirmDialog
+        NexusDialog {
+            id: confirmDialog
 
-        readonly property var preset: PerformancePresets.presetById(root.pendingPreset)
+            readonly property var preset: PerformancePresets.presetById(root.pendingPreset)
 
-        title: preset ? qsTr("Apply %1?").arg(preset.name) : ""
-        message: preset ? qsTr("%1 Your current values are saved first, and Restore my settings brings them back.").arg(preset.warning) : ""
-        confirmText: qsTr("Apply")
-        onConfirmed: PerformancePresets.applyPreset(root.pendingPreset)
-    }
+            title: preset ? qsTr("Apply %1?").arg(preset.name) : ""
+            message: preset ? qsTr("%1 Your current values are saved first, and Restore my settings brings them back.").arg(preset.warning) : ""
+            confirmText: qsTr("Apply")
+            onConfirmed: PerformancePresets.applyPreset(root.pendingPreset)
+        }
 
-    NexusDialog {
-        id: restoreDialog
+        NexusDialog {
+            id: restoreDialog
 
-        title: qsTr("Restore my settings?")
-        message: qsTr("This puts back every effect value from before you applied a preset, including the compositor's blur and animations.")
-        confirmText: qsTr("Restore")
-        cancelText: qsTr("Cancel")
-        onConfirmed: PerformancePresets.restore()
+            title: qsTr("Restore my settings?")
+            message: qsTr("This puts back every effect value from before you applied a preset, including the compositor's blur and animations.")
+            confirmText: qsTr("Restore")
+            cancelText: qsTr("Cancel")
+            onConfirmed: PerformancePresets.restore()
+        }
     }
 }
