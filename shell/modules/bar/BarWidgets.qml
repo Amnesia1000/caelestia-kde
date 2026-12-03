@@ -14,6 +14,7 @@ QtObject {
         { id: "greeter", zone: "left" },
         { id: "dock", zone: "middle" },
         { id: "tray", zone: "right" },
+        { id: "pinnedTray", zone: "right" },
         { id: "updateIndicator", zone: "right" },
         { id: "github", zone: "right" },
         { id: "media", zone: "right" },
@@ -155,9 +156,10 @@ QtObject {
     }
 
     // The tray's icons that have no row of their own yet, in the tray's own order.
-    function trayEntries(placed: var, zone: string): var {
+    function trayEntries(placed: var, zone: string, excludeVisible: bool): var {
+        const items = excludeVisible ? TrayRegistry.barItems.filter(item => TrayRegistry.stateOfItem(item) !== "visible") : TrayRegistry.barItems;
         const entries = [];
-        for (const item of TrayRegistry.barItems) {
+        for (const item of items) {
             const key = TrayRegistry.keyOfItem(item);
             if (placed[key])
                 continue;
@@ -187,8 +189,10 @@ QtObject {
 
         const trayGroup = raw.find(entry => entry.id === "tray");
         const statusGroup = raw.find(entry => entry.id === "statusIcons");
+        const pinnedGroup = raw.find(entry => entry.id === "pinnedTray");
         const trayEnabled = !trayGroup || trayGroup.enabled !== false;
         const statusEnabled = !statusGroup || statusGroup.enabled !== false;
+        const pinnedEnabled = !pinnedGroup || pinnedGroup.enabled !== false;
 
         let anchored = false;
         const entries = [];
@@ -216,14 +220,18 @@ QtObject {
             if (trayKey.length > 0) {
                 if (!trayEnabled)
                     continue;
-                if (TrayRegistry.itemOf(trayKey))
+                const item = TrayRegistry.itemOf(trayKey);
+                if (item && !(pinnedEnabled && TrayRegistry.stateOfItem(item) === "visible"))
                     entries.push(root.trayEntry(trayKey, entry, entry.zone ?? (trayGroup?.zone ?? "right")));
                 continue;
             }
             if (entry.id === "tray") {
                 entries.push(entry);
-                if (entry.enabled !== false)
-                    entries.push(...root.trayEntries(ownRows, entry.zone ?? "left"));
+                if (entry.enabled !== false) {
+                    if (!pinnedGroup)
+                        entries.push({ id: "pinnedTray", enabled: true, zone: entry.zone ?? "left", inStatusPill: false });
+                    entries.push(...root.trayEntries(ownRows, entry.zone ?? "left", pinnedEnabled));
+                }
                 continue;
             }
             if (entry.id === "statusIcons") {

@@ -82,7 +82,7 @@ Item {
             if (localPos.x >= 0 && localPos.x <= layout.width && localPos.y >= 0 && localPos.y <= layout.height) {
                 let ch = layout.childAt(localPos.x, localPos.y);
                 if (ch && ch.hasOwnProperty("id")) {
-                    if ((ch.id === "tray" || ch.id === "statusIcons") && ch.item && typeof ch.item.widgetAt === "function") {
+                    if ((ch.id === "tray" || ch.id === "statusIcons" || ch.id === "pinnedTray") && ch.item && typeof ch.item.widgetAt === "function") {
                         const inner = ch.item.widgetAt(root, x, y);
                         if (inner) {
                             if (ch.id === "tray")

@@ -88,6 +88,17 @@ DelegateChooser {
         }
     }
     DelegateChoice {
+        roleValue: "pinnedTray"
+        delegate: WrappedLoader {
+            id: pinnedLoader
+
+            sourceComponent: PinnedTray {
+                popouts: root.popouts
+                inStatusPill: root.bar ? root.bar.statusEntriesFor(pinnedLoader.zone).some(entry => entry.id === "pinnedTray") : false
+            }
+        }
+    }
+    DelegateChoice {
         roleValue: "clock"
         delegate: WrappedLoader {
             sourceComponent: Clock {
