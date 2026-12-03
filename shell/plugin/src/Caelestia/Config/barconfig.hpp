@@ -114,6 +114,7 @@ class BarTray : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, background, false)
     CONFIG_PROPERTY(bool, recolour, false)
     CONFIG_PROPERTY(bool, compact, true)
+    CONFIG_PROPERTY(QString, style, u"box"_s)
     CONFIG_GLOBAL_LIST(BarTrayIconSubList, iconSubs, {})
     CONFIG_GLOBAL_PROPERTY(QStringList, hiddenIcons, QStringList())
     CONFIG_GLOBAL_PROPERTY(QStringList, alwaysVisible, QStringList())

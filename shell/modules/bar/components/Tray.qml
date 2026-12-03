@@ -21,6 +21,41 @@ Item {
     property var widgetDelegate: null
     property bool showTrayIcons: true
     property string zone: "right"
+    property bool expanded: false
+    property bool inlineClosing: false
+    readonly property bool inlineMode: Config.bar.tray.style === "inline"
+    readonly property var inlineExtraEntries: {
+        if (!root.inlineMode || (!root.expanded && !root.inlineClosing))
+            return [];
+        const extra = [];
+        const seen = {};
+        for (const entry of root.widgetEntries)
+            seen[entry.id] = true;
+        if (root.showTrayIcons) {
+            for (const item of TrayRegistry.overflowItems) {
+                const key = TrayRegistry.keyOfItem(item);
+                const id = TrayRegistry.rowOf(key);
+                if (seen[id])
+                    continue;
+                seen[id] = true;
+                extra.push({
+                    id: id,
+                    kind: "trayItem",
+                    key: key,
+                    enabled: true,
+                    zone: root.zone,
+                    systemTray: false,
+                    draggable: true
+                });
+            }
+        }
+        for (const widget of BarWidgets.overflowWidgets(GlobalConfig.bar)) {
+            if (!seen[widget.id])
+                extra.push(widget);
+        }
+        return extra;
+    }
+    readonly property var effectiveEntries: root.widgetEntries.concat(root.inlineExtraEntries)
     readonly property bool hasBackground: false
 
     property var popouts
@@ -172,6 +207,13 @@ Item {
     // can be picked from without the pointer having to stay on them. Clicking it again
     // — or clicking anywhere else — closes it.
     function toggleOverflow(): void {
+        if (root.inlineMode) {
+            if (!root.hasOverflow && !root.expanded)
+                return;
+            root.expanded = !root.expanded;
+            return;
+        }
+
         if (!root.popouts)
             return;
 
@@ -252,9 +294,46 @@ Item {
     onHeightChanged: root.followBox()
     onXChanged: root.followBox()
     onYChanged: root.followBox()
+    onExpandedChanged: {
+        if (root.inlineMode && root.isHorizontal) {
+            layoutSlide.stop();
+            if (root.expanded) {
+                root.inlineClosing = false;
+                layout.slideOffset = Math.max(40, surface.width);
+                Qt.callLater(() => {
+                    if (root.inlineMode && root.expanded) {
+                        layout.slideOffset = Math.max(40, layout.width);
+                        layoutSlide.to = 0;
+                        layoutSlide.restart();
+                    }
+                });
+            } else if (layout.width > 0) {
+                root.inlineClosing = true;
+                layoutSlide.to = Math.max(40, layout.width);
+                layoutSlide.restart();
+            } else {
+                root.inlineClosing = false;
+                layout.slideOffset = 0;
+            }
+        } else {
+            layoutSlide.stop();
+            root.inlineClosing = false;
+            layout.slideOffset = 0;
+        }
+    }
+    onInlineModeChanged: {
+        if (!root.inlineMode) {
+            root.expanded = false;
+            root.inlineClosing = false;
+            layout.slideOffset = 0;
+        }
+    }
     onHasOverflowChanged: {
-        if (!root.hasOverflow && !TrayDrag.active)
-            root.closeEmptyOverflow();
+        if (!root.hasOverflow) {
+            root.expanded = false;
+            if (!TrayDrag.active)
+                root.closeEmptyOverflow();
+        }
     }
 
     Component.onCompleted: TrayDrag.register(root)
@@ -286,8 +365,10 @@ Item {
         visible: root.showArrow
         active: root.showArrow
 
-        anchors.left: root.isHorizontal ? parent.left : undefined
-        anchors.top: root.isHorizontal ? undefined : parent.top
+        anchors.left: root.isHorizontal && !root.inlineMode ? parent.left : undefined
+        anchors.right: root.isHorizontal && root.inlineMode ? parent.right : undefined
+        anchors.top: !root.isHorizontal && !root.inlineMode ? parent.top : undefined
+        anchors.bottom: !root.isHorizontal && root.inlineMode ? parent.bottom : undefined
         anchors.verticalCenter: root.isHorizontal ? parent.verticalCenter : undefined
         anchors.horizontalCenter: root.isHorizontal ? undefined : parent.horizontalCenter
 
@@ -335,7 +416,14 @@ Item {
                 anchors.centerIn: parent
                 text: "expand_less"
                 fontStyle: Tokens.font.icon.large
-                rotation: Config.bar.position === "top" ? 180 : Config.bar.position === "left" ? 90 : Config.bar.position === "right" ? 270 : 0
+                rotation: {
+                    if (root.inlineMode) {
+                        if (root.isHorizontal)
+                            return root.expanded ? 90 : 270;
+                        return root.expanded ? 180 : 0;
+                    }
+                    return Config.bar.position === "top" ? 180 : Config.bar.position === "left" ? 90 : Config.bar.position === "right" ? 270 : 0;
+                }
 
                 Behavior on rotation {
                     Anim {}
@@ -349,10 +437,10 @@ Item {
 
         readonly property bool filled: false
 
-        x: root.isHorizontal ? root.arrowSize + root.arrowGap : 0
-        y: root.isHorizontal ? 0 : root.arrowSize + root.arrowGap
-        width: root.isHorizontal ? root.width - x : root.width
-        height: root.isHorizontal ? root.height : root.height - y
+        x: root.isHorizontal ? (root.inlineMode ? 0 : root.arrowSize + root.arrowGap) : 0
+        y: root.isHorizontal ? 0 : (root.inlineMode ? 0 : root.arrowSize + root.arrowGap)
+        width: root.isHorizontal ? Math.max(0, root.width - root.arrowSize - root.arrowGap) : root.width
+        height: root.isHorizontal ? root.height : Math.max(0, root.height - root.arrowSize - root.arrowGap)
         clip: true
 
         color: "transparent"
@@ -378,7 +466,11 @@ Item {
         GridLayout {
             id: layout
 
-            anchors.centerIn: parent
+            property real slideOffset: 0
+
+            anchors.verticalCenter: root.isHorizontal ? parent.verticalCenter : undefined
+            anchors.horizontalCenter: root.isHorizontal ? undefined : parent.horizontalCenter
+            x: root.isHorizontal ? Math.round((parent.width - width) / 2) + slideOffset : 0
 
             columns: root.isHorizontal ? -1 : 1
             rows: root.isHorizontal ? 1 : -1
@@ -386,10 +478,28 @@ Item {
             columnSpacing: Tokens.spacing.small
             rowSpacing: Tokens.spacing.small
 
+            NumberAnimation {
+                id: layoutSlide
+
+                target: layout
+                property: "slideOffset"
+                to: 0
+                duration: Tokens.anim.durations.normal
+                easing.type: Easing.BezierSpline
+                easing.bezierCurve: Tokens.anim.curves.standard
+
+                onFinished: {
+                    if (root.inlineClosing) {
+                        root.inlineClosing = false;
+                        layout.slideOffset = 0;
+                    }
+                }
+            }
+
             Repeater {
                 id: widgetItems
 
-                model: root.widgetEntries
+                model: root.effectiveEntries
                 delegate: root.widgetDelegate
             }
         }
