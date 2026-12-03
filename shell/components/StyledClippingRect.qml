@@ -1,12 +1,7 @@
 import QtQuick
-import Quickshell.Widgets
 
-ClippingRectangle {
+ClipRect {
     id: root
 
     color: "transparent"
-
-    Behavior on color {
-        CAnim {}
-    }
 }

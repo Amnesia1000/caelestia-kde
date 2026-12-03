@@ -11,8 +11,8 @@
 #include <thread>
 
 #include "../Config/enums.hpp"
-#include "service.hpp"
 #include "util/ringbuffer.hpp"
+#include "service.hpp"
 
 namespace caelestia::services {
 

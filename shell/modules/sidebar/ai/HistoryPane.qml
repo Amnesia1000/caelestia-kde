@@ -107,9 +107,9 @@ Item {
         case "minutes":
             return qsTr("%1 min ago").arg(age.minutes);
         case "time":
-            return Qt.formatTime(d, "hh:mm");
+            return d.toLocaleTimeString(Time.locale, "hh:mm");
         case "weekday":
-            return Qt.formatDateTime(d, "ddd hh:mm");
+            return d.toLocaleString(Time.locale, "ddd hh:mm");
         case "date":
             return Qt.formatDate(d, "MMM d");
         case "fullDate":

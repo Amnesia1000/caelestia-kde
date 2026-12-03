@@ -112,8 +112,8 @@ void CUtils::saveItem(QQuickItem* target, const QUrl& path, const QRect& rect, Q
     QObject::connect(
         grabResult.data(), &QQuickItemGrabResult::ready, this,
         [grabResult, scaledRect, path, onSaved, onFailed, this]() {
-            const auto future = QtConcurrent::run(
-                [image = grabResult->image(), scaledRect, file = path.toLocalFile()]() {
+            const auto future =
+                QtConcurrent::run([image = grabResult->image(), scaledRect, file = path.toLocalFile()]() {
                     const auto scaled = scaledRect.isValid() ? image.copy(scaledRect) : image;
                     const QString parent = QFileInfo(file).absolutePath();
                     return QDir().mkpath(parent) && scaled.save(file);

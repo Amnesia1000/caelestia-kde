@@ -6,7 +6,6 @@
 #include <qhash.h>
 #include <qloggingcategory.h>
 #include <qstorageinfo.h>
-
 #include <qtconcurrentrun.h>
 
 #include <sys/stat.h>
