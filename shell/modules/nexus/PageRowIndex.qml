@@ -3211,14 +3211,21 @@ QtObject {
         },
         {
             label: qsTr("Volume"),
-            description: qsTr("Scroll on the left half of a horizontal bar (top half if vertical) to adjust volume"),
+            description: qsTr("Scroll on the half of the bar that adjusts volume"),
             section: qsTr("Taskbar"),
             pageIdx: 2,
             subPage: "taskbar"
         },
         {
             label: qsTr("Brightness"),
-            description: qsTr("Scroll on the right half of a horizontal bar (bottom half if vertical) to adjust brightness"),
+            description: qsTr("Scroll on the half of the bar that adjusts brightness"),
+            section: qsTr("Taskbar"),
+            pageIdx: 2,
+            subPage: "taskbar"
+        },
+        {
+            label: qsTr("Swap volume and brightness sides"),
+            description: qsTr("Put brightness where volume normally scrolls, and volume on the other half"),
             section: qsTr("Taskbar"),
             pageIdx: 2,
             subPage: "taskbar"
