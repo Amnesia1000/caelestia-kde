@@ -254,18 +254,18 @@ Singleton {
         if (klass === "")
             return false;
 
-        const game = klass.startsWith("steam_app_") || klass === "steam_proton";
+        const isGame = name => name.startsWith("steam_app_") || name === "steam_proton";
         const list = Array.isArray(names) ? names : [names];
         for (let i = 0; i < list.length; ++i) {
             const name = normalise(list[i]);
             if (name === "")
                 continue;
-            if (game) {
-                if (name === klass)
-                    return true;
-            } else if (!name.startsWith("steam_app_") && (klass === name || name.includes(klass) || klass.includes(name))) {
+            if (name === klass)
                 return true;
-            }
+            if (isGame(name) || isGame(klass))
+                continue;
+            if (name.includes(klass) || klass.includes(name))
+                return true;
         }
 
         return false;
