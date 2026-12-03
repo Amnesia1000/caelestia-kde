@@ -14,6 +14,7 @@ CLIP_WRAPPER="$REPO_ROOT/shell/modules/bar/popouts/ClipWrapper.qml"
 DOCK_ITEM="$REPO_ROOT/shell/components/widgets/DockItem.qml"
 DOCK_MANAGER="$REPO_ROOT/shell/services/DockManager.qml"
 DOCK_TILES="$REPO_ROOT/shell/services/DockTiles.js"
+WINICONS="$REPO_ROOT/shell/services/WinIcons.qml"
 BAR_DOCK="$REPO_ROOT/shell/modules/bar/components/Dock.qml"
 DOCK_HOVER="$REPO_ROOT/shell/modules/bar/popouts/DockHover.qml"
 EXCLUSIONS="$REPO_ROOT/shell/modules/drawers/Exclusions.qml"
@@ -254,6 +255,46 @@ test_dock_item_uses_anchor_changes_to_avoid_stale_anchors() {
         "delegateItem must not use ternary anchor bindings to undefined"
     assert_not_contains "$item" 'bottom: (root.position === "bottom" || root.position === "top") ? (root.position === "top" ? undefined : parent.bottom) : undefined' \
         "indicatorContainer must not use ternary anchor bindings to undefined"
+}
+
+test_a_steam_launcher_icon_does_not_hide_the_game_icon() {
+    local winicons manager
+    winicons="$(cat "$WINICONS")"
+    manager="$(cat "$DOCK_MANAGER")"
+
+    assert_contains "$winicons" 'function isPlaceholderIcon(entry: var): bool' \
+        "the bare Steam icon Steam writes into a game launcher must be recognised as a placeholder"
+    assert_contains "$winicons" 'return String(entry.icon).toLowerCase() === "steam";' \
+        "only that plain icon is a placeholder, a steam_icon_<appid> keeps its meaning"
+    assert_contains "$winicons" 'if (root.isPlaceholderIcon(entry)) {' \
+        "a placeholder has to be handled before the launcher icon is returned"
+    assert_contains "$winicons" 'return named || Quickshell.iconPath(entry.icon, "application-x-executable");' \
+        "the placeholder must stay the last resort instead of turning into a generic icon"
+    assert_contains "$manager" 'if (!entry || WinIcons.isPlaceholderIcon(entry))' \
+        "the dock must ask for the window icon even when a launcher was resolved"
+}
+
+test_dock_item_does_not_dismiss_preview_on_icon_exit() {
+    local item bar
+    item="$(cat "$DOCK_ITEM")"
+    bar="$(cat "$REPO_ROOT/shell/modules/bar/Bar.qml")"
+
+    assert_contains "$item" 'onEntered: root.openDockHover()' \
+        "hovering a dock item must open its preview popout"
+    assert_not_contains "$item" 'onExited:' \
+        "leaving a dock icon must not close dockhover before the pointer can reach the preview"
+    assert_contains "$bar" 'popouts.currentName === "dockhover"' \
+        "bar hover routing must keep dockhover open when the pointer moves toward the preview"
+}
+
+test_dock_launcher_tile_adapts_to_vertical_bar() {
+    local dock
+    dock="$(cat "$REPO_ROOT/shell/modules/bar/components/Dock.qml")"
+
+    assert_contains "$dock" 'width: root.bar.isHorizontal ? (root.launcherShown ? container.itemSize + root.spacing : 0) : container.itemSize' \
+        "dock launcher tile width must collapse only on horizontal bars"
+    assert_contains "$dock" 'height: root.bar.isHorizontal ? container.itemSize : (root.launcherShown ? container.itemSize + root.spacing : 0)' \
+        "dock launcher tile height must collapse when hidden and include spacing when shown on vertical bars"
 }
 
 run_tests

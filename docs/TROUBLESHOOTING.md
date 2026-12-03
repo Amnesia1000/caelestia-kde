@@ -152,6 +152,20 @@ The shell starts from the systemd user unit `caelestia-shell.service`, which `ca
 | Shell appears briefly then disappears | Quickshell crashed. Run manually from a terminal. |
 | `quickshell: command not found` | Quickshell not in PATH at login. The wrapper the unit runs resolves the binary path. |
 
+**Troubleshoot a plugin-related crash:** To restart Caelestia temporarily without loading plugins, run:
+
+```bash
+caelestia safe-mode on
+```
+
+The installed plugins remain visible in Settings → Services → Plugins, where you can disable the suspected plugin. Safe mode does not uninstall plugins or change their saved settings by itself. To return to normal loading:
+
+```bash
+caelestia safe-mode off
+```
+
+The flag lasts for the current systemd user session. Safe mode does not identify the plugin responsible or disable KWin effects independently enabled in Plasma.
+
 **Manual start for debugging:**
 ```bash
 export QML2_IMPORT_PATH="$HOME/.local/lib/qt6/qml"

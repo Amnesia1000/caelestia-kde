@@ -112,7 +112,8 @@ Singleton {
             matches: (appClass, tile) => Kwin.classNamesApp(appClass, [tile.id, tile.appClass]),
             resolve: (appClass, toplevel) => {
                 const described = _resolveEntry(appClass);
-                if (!described.entry) {
+                const entry = described.entry;
+                if (!entry || WinIcons.isPlaceholderIcon(entry)) {
                     WinIcons.request(appClass, toplevel && toplevel.title ? toplevel.title : "", toplevel && toplevel.pid ? toplevel.pid : 0, toplevel && toplevel.address ? String(toplevel.address) : "");
                 }
                 return described;
