@@ -17,40 +17,42 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var categoryOrder: ["all", "navigation", "system", "sensors", "utilities", "plugins"]
     readonly property var componentMeta: {
         const meta = {
-            "logo": { icon: "rocket_launch", name: qsTr("Logo") },
-            "workspaces": { icon: "workspaces", name: qsTr("Workspaces") },
-            "appmenu": { icon: "menu", name: qsTr("App menu") },
+            "logo": { icon: "rocket_launch", name: qsTr("Logo"), category: "navigation" },
+            "workspaces": { icon: "workspaces", name: qsTr("Workspaces"), category: "navigation" },
+            "appmenu": { icon: "menu", name: qsTr("App menu"), category: "navigation" },
             "github": {
                 icon: "commit",
                 name: qsTr("GitHub"),
+                category: "utilities",
                 available: !BarComponents.GithubStore.tokenMissing,
                 unavailableText: qsTr("GitHub token not detected")
             },
-            "media": { icon: "graphic_eq", name: qsTr("Now playing") },
-            "greeter": { icon: "waving_hand", name: qsTr("Greeter") },
-            "tray": { icon: "expand_more", name: qsTr("System tray") },
-            "pinnedTray": { icon: "push_pin", name: qsTr("Pinned tray icons") },
-            "updateIndicator": { icon: "update", name: qsTr("Updates") },
-            "clock": { icon: "schedule", name: qsTr("Clock") },
-            "statusIcons": { icon: "wifi", name: qsTr("Status icons") },
-            "kbLayoutIndicator": { icon: "keyboard", name: qsTr("Keyboard layout") },
-            "notificationsIndicator": { icon: "notifications", name: qsTr("Notifications") },
-            "perfCpu": { icon: "memory", name: qsTr("CPU"), available: Cpu.name.length > 0, unavailableText: qsTr("CPU sensor not detected") },
-            "perfMemory": { icon: "memory_alt", name: qsTr("Memory"), available: Memory.total > 1, unavailableText: qsTr("Memory sensor not detected") },
-            "perfStorage": { icon: "hard_disk", name: qsTr("Storage"), available: Storage.disks.length > 0, unavailableText: qsTr("Storage disks not detected") },
-            "perfNetwork": { icon: "swap_vert", name: qsTr("Network") },
-            "perfGpu": { icon: "desktop_windows", name: qsTr("GPU"), available: Gpu.type !== Gpu.None, unavailableText: qsTr("GPU not detected") },
-            "perfBattery": { icon: "battery_full", name: qsTr("Battery"), available: UPower.displayDevice.isLaptopBattery, unavailableText: qsTr("Battery not detected") },
-            "dock": { icon: "apps", name: qsTr("Dock") },
-            "power": { icon: "power_settings_new", name: qsTr("Power menu") },
-            "shortcuts": { icon: "toggle_on", name: qsTr("Shortcuts") },
-            "screencapture": { icon: "screenshot_region", name: qsTr("Screen Capture") },
-            "keepawake": { icon: "coffee", name: qsTr("Keep Awake") },
-            "notes": { icon: "sticky_note_2", name: qsTr("Notes") },
-            "performance": { icon: "speed", name: qsTr("Performance") },
-            "weather": { icon: "cloud", name: qsTr("Weather") }
+            "media": { icon: "graphic_eq", name: qsTr("Now playing"), category: "utilities" },
+            "greeter": { icon: "waving_hand", name: qsTr("Greeter"), category: "navigation" },
+            "tray": { icon: "expand_more", name: qsTr("System tray"), category: "system" },
+            "pinnedTray": { icon: "push_pin", name: qsTr("Pinned tray icons"), category: "system" },
+            "updateIndicator": { icon: "update", name: qsTr("Updates"), category: "system" },
+            "clock": { icon: "schedule", name: qsTr("Clock"), category: "system" },
+            "statusIcons": { icon: "wifi", name: qsTr("Status icons"), category: "system" },
+            "kbLayoutIndicator": { icon: "keyboard", name: qsTr("Keyboard layout"), category: "system" },
+            "notificationsIndicator": { icon: "notifications", name: qsTr("Notifications"), category: "system" },
+            "perfCpu": { icon: "memory", name: qsTr("CPU"), category: "sensors", available: Cpu.name.length > 0, unavailableText: qsTr("CPU sensor not detected") },
+            "perfMemory": { icon: "memory_alt", name: qsTr("Memory"), category: "sensors", available: Memory.total > 1, unavailableText: qsTr("Memory sensor not detected") },
+            "perfStorage": { icon: "hard_disk", name: qsTr("Storage"), category: "sensors", available: Storage.disks.length > 0, unavailableText: qsTr("Storage disks not detected") },
+            "perfNetwork": { icon: "swap_vert", name: qsTr("Network"), category: "sensors" },
+            "perfGpu": { icon: "desktop_windows", name: qsTr("GPU"), category: "sensors", available: Gpu.type !== Gpu.None, unavailableText: qsTr("GPU not detected") },
+            "perfBattery": { icon: "battery_full", name: qsTr("Battery"), category: "sensors", available: UPower.displayDevice.isLaptopBattery, unavailableText: qsTr("Battery not detected") },
+            "dock": { icon: "apps", name: qsTr("Dock"), category: "navigation" },
+            "power": { icon: "power_settings_new", name: qsTr("Power menu"), category: "utilities" },
+            "shortcuts": { icon: "toggle_on", name: qsTr("Shortcuts"), category: "utilities" },
+            "screencapture": { icon: "screenshot_region", name: qsTr("Screen Capture"), category: "utilities" },
+            "keepawake": { icon: "coffee", name: qsTr("Keep Awake"), category: "utilities" },
+            "notes": { icon: "sticky_note_2", name: qsTr("Notes"), category: "utilities" },
+            "performance": { icon: "speed", name: qsTr("Performance"), category: "utilities" },
+            "weather": { icon: "cloud", name: qsTr("Weather"), category: "utilities" }
         };
 
         // Plugin widgets add themselves here; built-in ids win on collision.
@@ -60,6 +62,7 @@ PageBase {
             meta[widget.id] = {
                 icon: widget.icon ?? "widgets",
                 name: widget.name ?? widget.id,
+                category: "plugins",
                 available: widget.available ?? true,
                 unavailableText: widget.unavailableText
             };
@@ -87,6 +90,22 @@ PageBase {
         }
     }
 
+    function categoryMeta(key: string): var {
+        if (key === "all")
+            return { key: "all", label: qsTr("All"), icon: "apps" };
+        if (key === "navigation")
+            return { key: "navigation", label: qsTr("Navigation"), icon: "explore" };
+        if (key === "system")
+            return { key: "system", label: qsTr("System"), icon: "tune" };
+        if (key === "sensors")
+            return { key: "sensors", label: qsTr("Sensors"), icon: "monitoring" };
+        if (key === "utilities")
+            return { key: "utilities", label: qsTr("Utilities"), icon: "widgets" };
+        if (key === "plugins")
+            return { key: "plugins", label: qsTr("Plugins"), icon: "extension" };
+        return { key: key, label: key, icon: "widgets" };
+    }
+
     function metaFor(id: string): var {
         if (componentMeta[id])
             return componentMeta[id];
@@ -95,6 +114,7 @@ PageBase {
             return {
                 icon: BarIconMeta.iconOf(iconId) || "widgets",
                 name: BarIconMeta.nameOf(iconId) || iconId,
+                category: "system",
                 available: true
             };
         }
@@ -356,7 +376,8 @@ PageBase {
 
         ColumnLayout {
             Layout.fillWidth: true
-            Layout.preferredWidth: 1
+            Layout.preferredWidth: 4
+            Layout.minimumWidth: 0
             Layout.alignment: Qt.AlignTop
             spacing: Tokens.spacing.medium
 
@@ -549,97 +570,34 @@ PageBase {
             }
         }
 
-        ColumnLayout {
+        LibraryPane {
             Layout.fillWidth: true
-            Layout.preferredWidth: 1
+            Layout.preferredWidth: 5
+            Layout.minimumWidth: 0
             Layout.alignment: Qt.AlignTop
-            spacing: Tokens.spacing.medium
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: Tokens.spacing.small
-
-                ColumnLayout {
-                    spacing: 0
-
-                    Text {
-                        text: qsTr("Library")
-                        font: Tokens.font.title.small
-                        color: Colours.palette.m3onSurface
-                    }
-
-                    Text {
-                        text: qsTr("Disabled components")
-                        font: Tokens.font.body.small
-                        color: Colours.palette.m3onSurfaceVariant
-                    }
-                }
-
-                Item { Layout.fillWidth: true }
-
-                TextButton {
-                    text: qsTr("RESET")
-                    type: TextButton.Filled
-                    ToolTip.text: qsTr("Restore the default taskbar component layout")
-                    ToolTip.visible: hovered
-                    onClicked: root.resetToDefaults()
-                }
+            libraryModel: libraryModel
+            dragLayer: root.flickable.contentItem
+            categoryOrder: root.categoryOrder
+            categoryMetaFn: root.categoryMeta
+            metaFn: root.metaFor
+            isGlobalDragging: root.isGlobalDragging
+            globalDragSourceList: root.globalDragSourceList
+            onResetRequested: root.resetToDefaults()
+            onMoveToZoneRequested: (compId, zone) => root.moveItemToZone(compId, zone)
+            onDragStarted: compId => {
+                root.globalDragCompId = compId;
+                root.globalDragSourceList = "library";
+                root.globalDragHoveredList = "library";
             }
-
-            StyledRect {
-                Layout.fillWidth: true
-                implicitHeight: Math.max(root.emptyZoneHeight, libList.contentHeight + root.zonePadding * 2)
-                color: "transparent"
-
-                Text {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top: parent.top
-                    anchors.topMargin: Tokens.padding.small
-                    text: qsTr("Empty")
-                    font: Tokens.font.label.large
-                    color: Colours.palette.m3onSurfaceVariant
-                    visible: libraryModel.count === 0 || (libraryModel.count === 1 && libraryModel.get(0).isPlaceholder)
-                }
-
-                DropArea {
-                    anchors.fill: parent
-                    keys: ["component"]
-                    onEntered: drag => {
-                        let sourceItem = drag.source;
-                        if (!sourceItem) return;
-
-                        root.globalDragHoveredList = "library";
-                        root.clearPlaceholders("library");
-
-                        if (sourceItem.sourceList !== "library") {
-                            let hasPlaceholder = false;
-                            for (let i = 0; i < libraryModel.count; i++) {
-                                if (libraryModel.get(i).isPlaceholder) {
-                                    hasPlaceholder = true;
-                                    break;
-                                }
-                            }
-                            if (!hasPlaceholder) {
-                                libraryModel.append({ compId: root.globalDragCompId, isPlaceholder: true });
-                            }
-                        }
-                    }
-                }
-
-                ListView {
-                    id: libList
-
-                    anchors.fill: parent
-                    anchors.margins: Tokens.padding.medium
-                    orientation: ListView.Vertical
-                    spacing: Tokens.spacing.small
-                    model: libraryModel
-                    clip: true
-                    interactive: contentHeight > height
-                    move: Transition { Anim { properties: "y"; type: Anim.FastSpatial } }
-                    moveDisplaced: Transition { Anim { properties: "y"; type: Anim.FastSpatial } }
-                    delegate: root.panelDelegate
-                }
+            onDragActivated: {
+                if (!root.isGlobalDragging)
+                    root.isGlobalDragging = true;
+            }
+            onDragFinished: dragItem => root.finishDrag(dragItem)
+            onDragCanceled: dragItem => root.cancelDrag(dragItem)
+            onDropHovered: {
+                root.globalDragHoveredList = "library";
+                root.clearPlaceholders("library");
             }
         }
     }
@@ -811,56 +769,9 @@ PageBase {
                     }
                 }
 
-                onReleased: {
-                    let draggedId = root.globalDragCompId;
-                    let srcList = root.globalDragSourceList;
-                    let hovList = root.globalDragHoveredList;
+                onReleased: root.finishDrag(activeDelegate)
 
-                    root.isGlobalDragging = false;
-                    root.globalDragCompId = "";
-                    root.globalDragSourceList = "";
-                    root.globalDragHoveredList = "";
-
-                    if (draggedId !== "" && srcList !== "" && hovList !== "" && srcList !== hovList) {
-                        let srcModel = root.getModel(srcList);
-                        let dstModel = root.getModel(hovList);
-
-                        if (srcModel && dstModel) {
-                            let srcIdx = root.findItemIndex(srcModel, draggedId);
-                            let phIndex = -1;
-                            for (let i = 0; i < dstModel.count; i++) {
-                                if (dstModel.get(i).isPlaceholder) {
-                                    phIndex = i;
-                                    break;
-                                }
-                            }
-
-                            if (srcIdx !== -1) {
-                                srcModel.remove(srcIdx);
-                                if (phIndex !== -1) {
-                                    dstModel.set(phIndex, { compId: draggedId, isPlaceholder: false });
-                                } else {
-                                    dstModel.append({ compId: draggedId, isPlaceholder: false });
-                                }
-                            }
-                        }
-                    }
-
-                    root.clearAllPlaceholders();
-                    activeDelegate.x = 0;
-                    activeDelegate.y = 0;
-                    save();
-                }
-
-                onCanceled: {
-                    root.isGlobalDragging = false;
-                    root.globalDragCompId = "";
-                    root.globalDragSourceList = "";
-                    root.globalDragHoveredList = "";
-                    root.clearAllPlaceholders();
-                    activeDelegate.x = 0;
-                    activeDelegate.y = 0;
-                }
+                onCanceled: root.cancelDrag(activeDelegate)
             }
 
             StateLayer {
