@@ -126,7 +126,7 @@ qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
         }
     ]
 
-    /// The three fixed presets. `system` decides whether the compositor keeps
+    /// The two fixed presets. `system` decides whether the compositor keeps
     /// its blur and animations; the shell values are the effects it draws.
     readonly property var presets: [
         {
@@ -150,29 +150,6 @@ qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
                 panelTransparency: true,
                 ambientColor: true,
                 system: true
-            }
-        },
-        {
-            id: "balanced",
-            name: qsTr("Balanced"),
-            icon: "balance",
-            description: qsTr("Shell effects stay, the compositor's blur and animation work turns off"),
-            warning: qsTr("This keeps the shell's transparency and animations, and turns off the compositor's blur and animations."),
-            values: {
-                transparency: true,
-                transparencyBase: 0.95,
-                blur: false,
-                blurMask: false,
-                animations: true,
-                visualiser: true,
-                snowfall: false,
-                overviewBlur: true,
-                overviewWallpaperBlur: false,
-                lockBlur: false,
-                dockMagnification: true,
-                panelTransparency: false,
-                ambientColor: true,
-                system: false
             }
         },
         {

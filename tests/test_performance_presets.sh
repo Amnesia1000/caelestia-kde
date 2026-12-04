@@ -19,7 +19,7 @@ test_the_page_is_reachable_from_appearance() {
         "the page should be findable by searching for a preset"
 }
 
-test_there_are_three_fixed_presets() {
+test_there_are_two_fixed_presets() {
     if ! command -v python3 >/dev/null 2>&1; then
         skip_test "python3 is not installed"
         return 0
@@ -35,8 +35,8 @@ block = text[text.index("readonly property var presets: [") : text.index("\n    
 print(",".join(re.findall(r'id: "([^"]+)"', block)))
 PY
     )"
-    assert_eq "quality,balanced,performance" "$output" \
-        "the presets should be the three fixed ones"
+    assert_eq "quality,performance" "$output" \
+        "the presets should be the two fixed ones"
 }
 
 test_every_preset_sets_every_controlled_setting() {
@@ -70,7 +70,6 @@ for chunk in re.split(r'\n        \{\n            id: "', presets)[1:]:
 PY
     )"
     assert_eq "quality ok
-balanced ok
 performance ok" "$output" \
         "a preset that leaves a setting out would mix the old value into the new look"
 }
