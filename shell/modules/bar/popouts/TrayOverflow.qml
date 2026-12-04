@@ -41,8 +41,8 @@ Item {
     // wider once those are full. A box is a place to put things, so it keeps room for a
     // few before it holds any: one icon should not leave a hole the size of one icon.
     readonly property int maxRows: 4
-    readonly property int minColumns: 2
-    readonly property int minRows: 2
+    readonly property int minColumns: 1
+    readonly property int minRows: 1
     readonly property int filled: root.items.length + root.widgets.length
     readonly property int columns: Math.max(root.minColumns, Math.ceil(Math.sqrt(root.filled)), Math.ceil(root.filled / root.maxRows))
     readonly property int rows: Math.max(root.minRows, Math.ceil(root.filled / root.columns))
