@@ -567,7 +567,7 @@ test_the_box_is_the_size_its_cells_are() {
 test_the_chevron_sits_outside_the_icons_surface() {
     assert_file_contains "$TRAY" 'id: surface' \
         "the icons share one surface, and the chevron is not in it"
-    assert_file_contains "$TRAY" 'x: root.isHorizontal ? (root.inlineMode ? 0 : root.arrowSize + root.arrowGap) : 0' \
+    assert_file_contains "$TRAY" 'x: root.isHorizontal ? (root.inlineMode ? Math.max(0, availableWidth - width) : root.arrowSize + root.arrowGap) : 0' \
         "the surface starts after the chevron instead of containing it"
     assert_file_contains "$TRAY" 'return arrowSize + arrowGap + layout.implicitWidth + padding * 2' \
         "and the tray is as wide as both"

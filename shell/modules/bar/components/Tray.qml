@@ -312,33 +312,28 @@ Item {
             layoutSlide.stop();
             if (root.expanded) {
                 root.inlineClosing = false;
-                layout.slideOffset = Math.max(40, surface.width);
-                Qt.callLater(() => {
-                    if (root.inlineMode && root.expanded) {
-                        layout.slideOffset = Math.max(40, layout.width);
-                        layoutSlide.to = 0;
-                        layoutSlide.restart();
-                    }
-                });
+                layout.reveal = 0;
+                layoutSlide.to = 1;
+                layoutSlide.restart();
             } else if (layout.width > 0) {
                 root.inlineClosing = true;
-                layoutSlide.to = Math.max(40, layout.width);
+                layoutSlide.to = 0;
                 layoutSlide.restart();
             } else {
                 root.inlineClosing = false;
-                layout.slideOffset = 0;
+                layout.reveal = 0;
             }
         } else {
             layoutSlide.stop();
             root.inlineClosing = false;
-            layout.slideOffset = 0;
+            layout.reveal = 1;
         }
     }
     onInlineModeChanged: {
         if (!root.inlineMode) {
             root.expanded = false;
             root.inlineClosing = false;
-            layout.slideOffset = 0;
+            layout.reveal = 1;
         }
     }
     onHasOverflowChanged: {
@@ -451,10 +446,11 @@ Item {
         id: surface
 
         readonly property bool filled: root.hasBackground && widgetItems.count > 0
+        readonly property real availableWidth: Math.max(0, root.width - root.arrowSize - root.arrowGap)
 
-        x: root.isHorizontal ? (root.inlineMode ? 0 : root.arrowSize + root.arrowGap) : 0
+        x: root.isHorizontal ? (root.inlineMode ? Math.max(0, availableWidth - width) : root.arrowSize + root.arrowGap) : 0
         y: root.isHorizontal ? 0 : (root.inlineMode ? 0 : root.arrowSize + root.arrowGap)
-        width: root.isHorizontal ? Math.max(0, root.width - root.arrowSize - root.arrowGap) : root.width
+        width: root.isHorizontal ? (root.inlineMode ? Math.round(availableWidth * layout.reveal) : availableWidth) : root.width
         height: root.isHorizontal ? root.height : Math.max(0, root.height - root.arrowSize - root.arrowGap)
         clip: true
 
@@ -481,11 +477,11 @@ Item {
         GridLayout {
             id: layout
 
-            property real slideOffset: 0
+            property real reveal: root.inlineMode && !root.expanded ? 0 : 1
 
             anchors.verticalCenter: root.isHorizontal ? parent.verticalCenter : undefined
             anchors.horizontalCenter: root.isHorizontal ? undefined : parent.horizontalCenter
-            x: root.isHorizontal ? Math.round((parent.width - width) / 2) + slideOffset : 0
+            x: root.isHorizontal ? (root.inlineMode ? root.padding : Math.round((parent.width - width) / 2)) : 0
 
             columns: root.isHorizontal ? -1 : 1
             rows: root.isHorizontal ? 1 : -1
@@ -497,8 +493,8 @@ Item {
                 id: layoutSlide
 
                 target: layout
-                property: "slideOffset"
-                to: 0
+                property: "reveal"
+                to: 1
                 duration: Tokens.anim.durations.normal
                 easing.type: Easing.BezierSpline
                 easing.bezierCurve: Tokens.anim.curves.standard
@@ -506,7 +502,6 @@ Item {
                 onFinished: {
                     if (root.inlineClosing) {
                         root.inlineClosing = false;
-                        layout.slideOffset = 0;
                     }
                 }
             }
