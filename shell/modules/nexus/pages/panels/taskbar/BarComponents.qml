@@ -159,6 +159,61 @@ PageBase {
         clearPlaceholders("");
     }
 
+    function finishDrag(dragItem: Item): void {
+        const draggedId = root.globalDragCompId;
+        const srcList = root.globalDragSourceList;
+        const hovList = root.globalDragHoveredList;
+
+        root.isGlobalDragging = false;
+        root.globalDragCompId = "";
+        root.globalDragSourceList = "";
+        root.globalDragHoveredList = "";
+
+        if (draggedId !== "" && srcList !== "" && hovList !== "" && srcList !== hovList) {
+            const srcModel = root.getModel(srcList);
+            const dstModel = root.getModel(hovList);
+
+            if (srcModel && dstModel) {
+                const srcIdx = root.findItemIndex(srcModel, draggedId);
+                let phIndex = -1;
+                for (let i = 0; i < dstModel.count; i++) {
+                    if (dstModel.get(i).isPlaceholder) {
+                        phIndex = i;
+                        break;
+                    }
+                }
+
+                if (srcIdx !== -1) {
+                    srcModel.remove(srcIdx);
+                    if (phIndex !== -1) {
+                        dstModel.set(phIndex, { compId: draggedId, isPlaceholder: false });
+                    } else {
+                        dstModel.append({ compId: draggedId, isPlaceholder: false });
+                    }
+                }
+            }
+        }
+
+        root.clearAllPlaceholders();
+        if (dragItem) {
+            dragItem.x = 0;
+            dragItem.y = 0;
+        }
+        save();
+    }
+
+    function cancelDrag(dragItem: Item): void {
+        root.isGlobalDragging = false;
+        root.globalDragCompId = "";
+        root.globalDragSourceList = "";
+        root.globalDragHoveredList = "";
+        root.clearAllPlaceholders();
+        if (dragItem) {
+            dragItem.x = 0;
+            dragItem.y = 0;
+        }
+    }
+
     function moveItemToZone(compId: string, targetZone: string): void {
         const listNames = ["left", "middle", "right", "tray", "statusIcons", "library"];
         let foundSource = "";
@@ -581,6 +636,7 @@ PageBase {
             categoryMetaFn: root.categoryMeta
             metaFn: root.metaFor
             isGlobalDragging: root.isGlobalDragging
+            globalDragCompId: root.globalDragCompId
             globalDragSourceList: root.globalDragSourceList
             onResetRequested: root.resetToDefaults()
             onMoveToZoneRequested: (compId, zone) => root.moveItemToZone(compId, zone)

@@ -19,10 +19,14 @@ ColumnLayout {
     required property var categoryMetaFn
     required property var metaFn
     required property bool isGlobalDragging
+    required property string globalDragCompId
     required property string globalDragSourceList
 
     property string selectedCategory: "all"
     property int modelRev: 0
+
+    readonly property bool incomingDrag: root.isGlobalDragging && root.globalDragSourceList !== "library" && root.globalDragCompId.length > 0
+    readonly property string incomingCategory: root.incomingDrag ? (root.metaFn(root.globalDragCompId)?.category ?? "utilities") : ""
 
     readonly property var libraryItems: {
         const _ = root.modelRev;
@@ -67,6 +71,26 @@ ColumnLayout {
 
     readonly property var visibleSections: {
         const result = [];
+        if (root.incomingDrag) {
+            const items = (root.categoryBuckets[root.incomingCategory] ?? []).slice();
+            if (root.dropOverlayActive) {
+                const meta = root.metaFn(root.globalDragCompId);
+                items.push({
+                    compId: root.globalDragCompId,
+                    category: root.incomingCategory,
+                    name: meta?.name ?? root.globalDragCompId,
+                    icon: meta?.icon ?? "widgets",
+                    available: meta?.available ?? true,
+                    unavailableText: meta?.unavailableText ?? "",
+                    isDropPreview: true
+                });
+            }
+            result.push({
+                meta: root.categoryMetaFn(root.incomingCategory),
+                items: items
+            });
+            return result;
+        }
         const keys = root.selectedCategory === "all" ? root.categoryOrder : [root.selectedCategory];
         for (const key of keys) {
             if (key === "all")
@@ -82,7 +106,7 @@ ColumnLayout {
         return result;
     }
 
-    readonly property bool dropOverlayActive: libDropArea.containsDrag && root.isGlobalDragging && root.globalDragSourceList !== "library"
+    readonly property bool dropOverlayActive: libDropArea.containsDrag && root.incomingDrag
 
     signal resetRequested()
     signal moveToZoneRequested(string compId, string zone)
@@ -306,7 +330,7 @@ ColumnLayout {
         ColumnLayout {
             anchors.centerIn: parent
             spacing: Tokens.spacing.small
-            visible: root.libraryItems.length === 0 && !root.dropOverlayActive
+            visible: root.libraryItems.length === 0 && !root.incomingDrag
 
             StyledRect {
                 Layout.alignment: Qt.AlignHCenter
@@ -338,126 +362,107 @@ ColumnLayout {
             anchors.top: parent.top
             anchors.margins: Tokens.padding.medium
             spacing: Tokens.spacing.large
-            opacity: root.dropOverlayActive ? 0.25 : 1.0
-
-            Behavior on opacity {
-                Anim {
-                    type: Anim.FastEffects
-                }
-            }
 
             Repeater {
                 model: root.visibleSections
 
-                delegate: ColumnLayout {
-                    id: sectionCol
+                delegate: StyledRect {
+                    id: sectionBox
 
                     required property var modelData
                     readonly property var sectionItems: modelData.items
+                    readonly property bool isTargetCategory: root.incomingDrag && modelData.meta.key === root.incomingCategory
 
                     Layout.fillWidth: true
-                    spacing: Tokens.spacing.small
+                    implicitHeight: sectionCol.implicitHeight + (isTargetCategory ? Tokens.padding.medium * 2 : 0)
+                    radius: Tokens.rounding.large
+                    color: (isTargetCategory && root.dropOverlayActive) ? Qt.alpha(Colours.palette.m3primaryContainer, 0.25) : "transparent"
+                    border.width: (isTargetCategory && root.dropOverlayActive) ? 1.5 : 0
+                    border.color: Colours.palette.m3primary
+                    scale: (isTargetCategory && root.dropOverlayActive) ? 1.03 : 1.0
 
-                    RowLayout {
-                        Layout.fillWidth: true
+                    Behavior on scale {
+                        Anim {
+                            type: Anim.FastSpatial
+                        }
+                    }
+
+                    Behavior on border.color {
+                        Anim {
+                            type: Anim.FastEffects
+                        }
+                    }
+
+                    ColumnLayout {
+                        id: sectionCol
+
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.margins: sectionBox.isTargetCategory ? Tokens.padding.medium : 0
                         spacing: Tokens.spacing.small
 
-                        MaterialIcon {
-                            text: sectionCol.modelData.meta.icon
-                            color: Colours.palette.m3primary
-                        }
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: Tokens.spacing.small
 
-                        StyledText {
-                            text: sectionCol.modelData.meta.label
-                            font: Tokens.font.title.small
-                            color: Colours.palette.m3onSurface
-                        }
-
-                        StyledRect {
-                            implicitWidth: secCount.implicitWidth + Tokens.padding.small * 2
-                            implicitHeight: secCount.implicitHeight + 2
-                            radius: Tokens.rounding.full
-                            color: Colours.palette.m3surfaceContainerHigh
+                            MaterialIcon {
+                                text: sectionBox.modelData.meta.icon
+                                color: Colours.palette.m3primary
+                            }
 
                             StyledText {
-                                id: secCount
+                                text: sectionBox.modelData.meta.label
+                                font: Tokens.font.title.small
+                                color: Colours.palette.m3onSurface
+                            }
 
-                                anchors.centerIn: parent
-                                text: sectionCol.sectionItems.length.toString()
-                                font: Tokens.font.label.small
-                                color: Colours.palette.m3onSurfaceVariant
+                            StyledRect {
+                                implicitWidth: secCount.implicitWidth + Tokens.padding.small * 2
+                                implicitHeight: secCount.implicitHeight + 2
+                                radius: Tokens.rounding.full
+                                color: Colours.palette.m3surfaceContainerHigh
+
+                                StyledText {
+                                    id: secCount
+
+                                    anchors.centerIn: parent
+                                    text: sectionBox.sectionItems.length.toString()
+                                    font: Tokens.font.label.small
+                                    color: Colours.palette.m3onSurfaceVariant
+                                }
+                            }
+
+                            Item {
+                                Layout.fillWidth: true
                             }
                         }
 
-                        Item {
+                        Grid {
+                            id: cardGrid
+
                             Layout.fillWidth: true
-                        }
-                    }
+                            columns: 2
+                            columnSpacing: Tokens.spacing.small
+                            rowSpacing: Tokens.spacing.small
 
-                    Grid {
-                        id: cardGrid
+                            Repeater {
+                                model: sectionBox.sectionItems
 
-                        Layout.fillWidth: true
-                        columns: 2
-                        columnSpacing: Tokens.spacing.small
-                        rowSpacing: Tokens.spacing.small
+                                delegate: LibraryCard {
+                                    required property var modelData
 
-                        Repeater {
-                            model: sectionCol.sectionItems
-
-                            delegate: LibraryCard {
-                                required property var modelData
-
-                                compId: modelData.compId
-                                cardName: modelData.name
-                                cardIcon: modelData.icon
-                                available: modelData.available
-                                unavailableText: modelData.unavailableText
-                                width: Math.max(0, Math.floor((cardGrid.width - cardGrid.columnSpacing) / 2))
+                                    compId: modelData.compId
+                                    cardName: modelData.name
+                                    cardIcon: modelData.icon
+                                    available: modelData.available
+                                    unavailableText: modelData.unavailableText
+                                    isDropPreview: modelData.isDropPreview ?? false
+                                    width: Math.max(0, Math.floor((cardGrid.width - cardGrid.columnSpacing) / 2))
+                                }
                             }
                         }
                     }
-                }
-            }
-        }
-
-        StyledRect {
-            anchors.centerIn: parent
-            implicitWidth: dropBanner.implicitWidth + Tokens.padding.large * 2
-            implicitHeight: dropBanner.implicitHeight + Tokens.padding.medium * 2
-            radius: Tokens.rounding.full
-            color: Colours.palette.m3primaryContainer
-            opacity: root.dropOverlayActive ? 1.0 : 0.0
-            scale: root.dropOverlayActive ? 1.0 : 0.9
-            visible: opacity > 0
-
-            Behavior on opacity {
-                Anim {
-                    type: Anim.FastEffects
-                }
-            }
-
-            Behavior on scale {
-                Anim {
-                    type: Anim.FastSpatial
-                }
-            }
-
-            RowLayout {
-                id: dropBanner
-
-                anchors.centerIn: parent
-                spacing: Tokens.spacing.small
-
-                MaterialIcon {
-                    text: "visibility_off"
-                    color: Colours.palette.m3onPrimaryContainer
-                }
-
-                StyledText {
-                    text: qsTr("Drop to disable")
-                    font: Tokens.font.label.large
-                    color: Colours.palette.m3onPrimaryContainer
                 }
             }
         }
@@ -471,6 +476,7 @@ ColumnLayout {
         required property string cardIcon
         required property bool available
         required property string unavailableText
+        property bool isDropPreview: false
 
         readonly property string sourceList: "library"
         property real dragStartX: 0
@@ -503,10 +509,10 @@ ColumnLayout {
             width: cardWrapper.width
             height: cardWrapper.height
             radius: Tokens.rounding.large
-            color: cardDragArea.containsMouse ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surfaceContainer
-            border.width: 1
-            border.color: cardDragArea.containsMouse ? Qt.alpha(Colours.palette.m3primary, 0.45) : Qt.alpha(Colours.palette.m3outlineVariant, 0.25)
-            opacity: cardWrapper.available ? 1.0 : 0.65
+            color: cardWrapper.isDropPreview ? Qt.alpha(Colours.palette.m3primaryContainer, 0.45) : (cardDragArea.containsMouse ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surfaceContainer)
+            border.width: cardWrapper.isDropPreview ? 1.5 : 1
+            border.color: cardWrapper.isDropPreview ? Colours.palette.m3primary : (cardDragArea.containsMouse ? Qt.alpha(Colours.palette.m3primary, 0.45) : Qt.alpha(Colours.palette.m3outlineVariant, 0.25))
+            opacity: cardWrapper.isDropPreview ? 0.9 : (cardWrapper.available ? 1.0 : 0.65)
             scale: cardDragArea.containsPress ? 0.98 : (cardDragArea.containsMouse ? 1.02 : 1.0)
             Drag.active: cardDragArea.drag.active
             Drag.source: cardWrapper
@@ -548,6 +554,7 @@ ColumnLayout {
                 hoverEnabled: true
                 drag.target: cardSurface
                 drag.axis: Drag.XAndYAxis
+                preventStealing: true
                 cursorShape: Qt.PointingHandCursor
 
                 onPressed: {
@@ -609,6 +616,7 @@ ColumnLayout {
                 IconButton {
                     implicitWidth: 28
                     implicitHeight: 28
+                    visible: !cardWrapper.isDropPreview
                     icon: "add"
                     type: IconButton.Text
                     ToolTip.text: qsTr("Add to right zone")
