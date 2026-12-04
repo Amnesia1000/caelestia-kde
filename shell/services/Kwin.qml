@@ -242,6 +242,25 @@ Singleton {
         });
     }
 
+    function containsAtBoundary(haystack: string, needle: string): bool {
+        if (needle === "")
+            return false;
+
+        let from = 0;
+        while (from <= haystack.length - needle.length) {
+            const at = haystack.indexOf(needle, from);
+            if (at < 0)
+                return false;
+            const before = at > 0 ? haystack[at - 1] : "";
+            const after = haystack[at + needle.length] ?? "";
+            if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after))
+                return true;
+            from = at + 1;
+        }
+
+        return false;
+    }
+
     /// Whether a window class names the application known by `names` — the desktop
     /// entry id, the window class, or an app id. Steam launches each game under its own
     /// `steam_app_<id>` class, and Proton shortcuts it has no app id for under the shared
@@ -264,7 +283,7 @@ Singleton {
                 return true;
             if (isGame(name) || isGame(klass))
                 continue;
-            if (name.includes(klass) || klass.includes(name))
+            if (root.containsAtBoundary(name, klass) || root.containsAtBoundary(klass, name))
                 return true;
         }
 

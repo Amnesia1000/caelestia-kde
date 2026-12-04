@@ -141,8 +141,8 @@ PageBase {
         SelectRow {
             last: true
             visible: GlobalConfig.osd.style !== "default"
-            label: qsTr("Position")
-            subtext: qsTr("Screen placement for the floating indicator")
+            label: qsTr("Screen placement")
+            subtext: qsTr("Where the floating indicator appears")
             menuItems: root.positionItems
             active: {
                 for (let i = 0; i < root.positionItems.length; i++) {
@@ -194,7 +194,7 @@ PageBase {
 
         ToggleRow {
             last: true
-            text: qsTr("Show in fullscreen")
+            text: qsTr("Show over fullscreen apps")
             subtext: qsTr("Display indicator over fullscreen applications")
             reset: ({ node: GlobalConfig.osd, setting: "showInFullscreen" })
             checked: Config.osd.showInFullscreen

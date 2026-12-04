@@ -4,6 +4,7 @@ import "popouts" as BarPopouts
 import "components"
 import "components/workspaces"
 import "components/performance"
+import "../../services/barscroll.js" as BarScroll
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
@@ -258,14 +259,9 @@ Item {
                 popouts.hasCurrent = false;
             }
         } else if (id === "clock") {
-            // The calendar is a panel-sized popout and opens on a click. Hovering the clock
-            // only dismisses whatever else was open, so crossing it on the way to the tray
-            // does not throw a calendar up under the pointer.
             if (popouts.hasCurrent && popouts.currentName !== "clock")
                 popouts.hasCurrent = false;
         } else {
-            // Plugin widgets (and any widget without a bespoke branch) opt into
-            // hover popouts by exposing handleHover(pos, isHorizontal, popouts).
             const item = ch.item;
             if (item && typeof item.handleHover === "function") {
                 item.handleHover(pos - top, isHorizontal, popouts);
@@ -285,14 +281,15 @@ Item {
             return;
         }
 
-        // Plugin widgets (and any widget without a bespoke branch) opt into
-        // scroll handling by exposing handleWheel(pos, isHorizontal, angleDelta).
         const item = ch?.item;
         if (item && typeof item.handleWheel === "function") {
             const mappedChPos = mapFromItem(ch, 0, 0);
             item.handleWheel(pos - (isHorizontal ? mappedChPos.x : mappedChPos.y), isHorizontal, angleDelta);
             return;
         }
+
+        const volumeHalf = BarScroll.isVolumeHalf(pos, isHorizontal ? screen.width : screen.height,
+            Config.bar.scrollActions.invertSides);
 
         if (ch?.id === "workspaces" && Config.bar.scrollActions.workspaces) {
             const mon = (Config.bar.workspaces.perMonitor ? Kwin.monitorFor(screen) : Kwin.focusedMonitor);
@@ -304,7 +301,7 @@ Item {
                 if (angleDelta.y < 0 || activeId > 1)
                     Kwin.dispatch(Kwin.usingLua ? `hl.dsp.focus({ workspace = "r${angleDelta.y > 0 ? "-" : "+"}1" })` : `workspace r${angleDelta.y > 0 ? "-" : "+"}1`);
             }
-        } else if ((isHorizontal ? pos < screen.width / 2 : pos < screen.height / 2) && Config.bar.scrollActions.volume) {
+        } else if (volumeHalf && Config.bar.scrollActions.volume) {
             if (angleDelta.y > 0)
                 Audio.incrementVolume();
             else if (angleDelta.y < 0)
@@ -318,9 +315,6 @@ Item {
         }
     }
 
-    // Built-in widgets are handed the ambient values one by one in their own
-    // delegate choice. Plugin widgets are plain components, so the values they
-    // declare are filled in here instead and the rest are left alone.
     function applyWidgetContext(widget: var): void {
         if (!widget)
             return;

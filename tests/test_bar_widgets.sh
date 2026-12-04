@@ -14,6 +14,7 @@ TRAY_OVERFLOW="$REPO_ROOT/shell/modules/bar/popouts/TrayOverflow.qml"
 DELEGATE="$REPO_ROOT/shell/modules/bar/components/BarWidgetDelegate.qml"
 PLACEMENT="$REPO_ROOT/shell/modules/bar/BarPlacements.qml"
 PLACEMENT_JS="$REPO_ROOT/shell/services/trayplacement.js"
+SCROLL_JS="$REPO_ROOT/shell/services/barscroll.js"
 POPOUTS="$REPO_ROOT/shell/modules/bar/popouts/Content.qml"
 STATUS_ICON="$REPO_ROOT/shell/modules/bar/components/StatusIcon.qml"
 BAR_ICON="$REPO_ROOT/shell/modules/bar/components/BarIcon.qml"
@@ -218,6 +219,28 @@ test_the_tray_arrow_opens_a_hidden_icons_panel() {
         | grep -v -E 'BarPlacements\.qml|Autostart\.qml|ContextMenuStore\.qml|ConfigMigrations\.qml' || true)"
     assert_eq "" "$writers" \
         "the placement writer owns the bar's entry list; the only other file that rewrites a saved one is the migration"
+}
+
+test_the_scroll_halves_step_volume_and_brightness_and_can_be_swapped() {
+    if ! command -v node >/dev/null 2>&1; then
+        skip_test "node is not available"
+        return 0
+    fi
+
+    check_js "the leading half is the volume half, and the trailing half is brightness" "$SCROLL_JS" BarScroll '
+assert.equal(BarScroll.isVolumeHalf(10, 100, false), true);
+assert.equal(BarScroll.isVolumeHalf(90, 100, false), false);
+assert.equal(BarScroll.isVolumeHalf(49.9, 100, false), true, "just inside the leading half is still volume");
+assert.equal(BarScroll.isVolumeHalf(50, 100, false), false, "the midpoint belongs to the trailing half");
+'
+
+    check_js "swapping the sides moves volume to the trailing half" "$SCROLL_JS" BarScroll '
+assert.equal(BarScroll.isVolumeHalf(10, 100, true), false);
+assert.equal(BarScroll.isVolumeHalf(90, 100, true), true);
+'
+
+    assert_file_contains "$BAR" 'Config.bar.scrollActions.invertSides' \
+        "the bar should ask the setting which half steps volume"
 }
 
 test_the_placement_model_says_where_an_icon_is() {

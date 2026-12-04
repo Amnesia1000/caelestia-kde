@@ -18,7 +18,6 @@ import qs.modules.nexus.pages.network
 import qs.modules.nexus.pages.panels
 import qs.modules.nexus.pages.services
 import qs.modules.nexus.pages.startup
-import qs.modules.nexus.pages.utilities
 import qs.modules.nexus.pages.wallandstyle
 import qs.modules.nexus.pages.panels.taskbar
 
@@ -274,11 +273,11 @@ QtObject {
 
             Page {
                 key: "utilitiesPanel"
-                label: qsTr("Quick toggle")
+                label: qsTr("Quick toggle panel")
                 icon: "settings_input_component"
                 status: Config.utilities.enabled ? qsTr("Enabled") : qsTr("Disabled")
-                description: qsTr("Quick settings toggles panel layout and button ordering")
-                keywords: ["quick toggle", "utilities", "toggles"]
+                description: qsTr("Drawer trigger, the cards it shows, and the quick toggles inside it")
+                keywords: ["quick toggle", "utilities", "toggles", "cards", "timers", "screen capture"]
                 component: Component { UtilitiesPanel {} }
             }
 
@@ -447,13 +446,13 @@ QtObject {
                 label: qsTr("Notification Behaviour")
                 icon: "notifications"
                 section: qsTr("Notifications")
-                status: qsTr("Position, timeout, and display behavior")
+                status: qsTr("Popup corner, timeout, and display behavior")
                 description: qsTr("Notification banners, positions, timeouts, toasts, and focus sessions")
                 keywords: ["notifications", "fullscreen", "position", "timeout", "taskbar"]
                 component: Component { NotificationPreferencesPage {} }
 
-                SubPage { key: "toastPreferences"; label: qsTr("Toasts"); keywords: ["popup", "banner", "sound", "volume"]; Component { ToastPreferencesPage {} } }
-                SubPage { key: "toastEvents"; label: qsTr("Toast Events"); keywords: ["charging", "clipboard", "vpn", "keyboard", "audio"]; Component { ToastEventsPage {} } }
+                SubPage { key: "toastPreferences"; label: qsTr("System toasts"); keywords: ["popup", "banner", "sound", "volume"]; Component { ToastPreferencesPage {} } }
+                SubPage { key: "toastEvents"; label: qsTr("System toast events"); keywords: ["charging", "clipboard", "vpn", "keyboard", "audio"]; Component { ToastEventsPage {} } }
                 SubPage { key: "focus"; label: qsTr("Focus Sessions"); keywords: ["do not disturb", "dnd", "schedule", "focus", "quiet"]; Component { FocusPage {} } }
                 SubPage { key: "notifications"; label: qsTr("Notifications"); keywords: ["history", "alerts"]; Component { NotificationsPage {} } }
             }
@@ -465,29 +464,7 @@ QtObject {
             label: qsTr("Utilities & Tools")
             icon: "build"
             description: qsTr("Utilities panel, toggles, game mode, AI")
-            defaultPage: "utilitiesPanelPage"
-
-            Page {
-                key: "utilitiesPanelPage"
-                label: qsTr("Utilities panel")
-                icon: "widgets"
-                section: qsTr("Quick controls")
-                status: qsTr("Choose the cards shown in the panel")
-                description: qsTr("Choose cards and monitors pinned in the slide-out utilities panel")
-                keywords: ["keep awake", "screenshot", "record", "utilities"]
-                component: Component { UtilitiesPanelPage {} }
-            }
-
-            Page {
-                key: "quickToggles"
-                label: qsTr("Quick toggles")
-                icon: "toggle_on"
-                section: qsTr("Quick controls")
-                status: qsTr("Choose the controls shown in Quick Toggles")
-                description: qsTr("Select which switches appear in the dashboard quick toggles")
-                keywords: ["toggles", "dashboard", "switches"]
-                component: Component { QuickTogglesPage {} }
-            }
+            defaultPage: "gameMode"
 
             Page {
                 key: "gameMode"
