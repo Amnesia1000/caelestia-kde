@@ -18,6 +18,7 @@ StyledRect {
     readonly property int barThickness: BarWidgets.barThickness
     readonly property int padding: Tokens.padding.large
     readonly property int spacing: Tokens.spacing.small
+    readonly property bool dropTargetActive: TrayDrag.active && TrayDrag.kind !== "icon" && BarWidgets.isContainerAllowed(TrayDrag.widgetId)
 
     function widgetAt(barItem: var, x: real, y: real): var {
         const p = layout.mapFromItem(barItem, x, y);
@@ -93,10 +94,12 @@ StyledRect {
         });
     }
 
-    visible: widgetItems.count > 0
-    implicitWidth: root.isHorizontal ? (widgetItems.count > 0 ? layout.implicitWidth + root.padding * 2 : 0) : root.barThickness
-    implicitHeight: root.isHorizontal ? root.barThickness : (widgetItems.count > 0 ? layout.implicitHeight + root.padding * 2 : 0)
+    visible: widgetItems.count > 0 || root.dropTargetActive
+    implicitWidth: root.isHorizontal ? (widgetItems.count > 0 ? layout.implicitWidth + root.padding * 2 : (root.dropTargetActive ? root.barThickness : 0)) : root.barThickness
+    implicitHeight: root.isHorizontal ? root.barThickness : (widgetItems.count > 0 ? layout.implicitHeight + root.padding * 2 : (root.dropTargetActive ? root.barThickness : 0))
     color: Colours.tPalette.m3surfaceContainer
+    border.width: root.dropTargetActive && widgetItems.count === 0 ? 1 : 0
+    border.color: Colours.palette.m3primary
     radius: Tokens.rounding.full
     clip: true
 

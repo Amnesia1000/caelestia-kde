@@ -67,11 +67,13 @@ Item {
     // dragging off the bar opens the box as a drop target on its own.
     readonly property bool showArrow: Config.bar.tray.compact && root.hasOverflow
 
+    readonly property bool dropTargetActive: TrayDrag.active && BarWidgets.isContainerAllowed(TrayDrag.kind === "icon" ? TrayRegistry.rowOf(TrayDrag.key) : TrayDrag.widgetId)
+
     readonly property real nonAnimHeight: {
         if (isHorizontal)
             return barThickness;
         if (widgetItems.count === 0 && !root.showArrow)
-            return 0;
+            return root.dropTargetActive ? barThickness : 0;
         return arrowSize + arrowGap + layout.implicitHeight + padding * 2;
     }
 
@@ -79,7 +81,7 @@ Item {
         if (!isHorizontal)
             return barThickness;
         if (widgetItems.count === 0 && !root.showArrow)
-            return 0;
+            return root.dropTargetActive ? barThickness : 0;
         return arrowSize + arrowGap + layout.implicitWidth + padding * 2;
     }
 
@@ -298,7 +300,7 @@ Item {
         });
     }
 
-    visible: implicitWidth > 0 && implicitHeight > 0
+    visible: (implicitWidth > 0 && implicitHeight > 0) || root.dropTargetActive
 
     implicitWidth: isHorizontal ? nonAnimWidth : barThickness
     implicitHeight: isHorizontal ? barThickness : nonAnimHeight
@@ -454,7 +456,9 @@ Item {
         height: root.isHorizontal ? root.height : Math.max(0, root.height - root.arrowSize - root.arrowGap)
         clip: true
 
-        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, surface.filled ? Colours.tPalette.m3surfaceContainer.a : 0)
+        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, (surface.filled || (root.dropTargetActive && widgetItems.count === 0)) ? Colours.tPalette.m3surfaceContainer.a : 0)
+        border.width: root.dropTargetActive && widgetItems.count === 0 ? 1 : 0
+        border.color: Colours.palette.m3primary
         radius: Tokens.rounding.full
 
         // icon-level

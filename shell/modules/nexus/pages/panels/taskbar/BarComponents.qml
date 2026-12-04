@@ -665,7 +665,12 @@ PageBase {
         }
         readonly property bool isContainerRow: compId === "tray" || compId === "statusIcons"
         readonly property bool containerExpanded: compId === "tray" ? root.trayExpanded : root.statusExpanded
-        readonly property bool showSublist: allowSublist && isContainerRow && sourceList !== "library" && containerExpanded && !isPlaceholder
+        readonly property int subCount: compId === "tray" ? trayModel.count : (compId === "statusIcons" ? statusModel.count : 0)
+        readonly property bool dragEligible: root.isGlobalDragging && root.globalDragSourceList !== compId && BarWidgets.isContainerAllowed(root.globalDragCompId)
+        readonly property bool dragRejected: root.isGlobalDragging && isContainerRow && root.globalDragSourceList !== compId && !BarWidgets.isContainerAllowed(root.globalDragCompId)
+        property bool rejectedMsgActive: false
+        property int rejectedCount: 0
+        readonly property bool showSublist: allowSublist && isContainerRow && sourceList !== "library" && !isPlaceholder && ((containerExpanded && subCount > 0 && !dragRejected) || dragEligible)
         readonly property real subListHeight: showSublist && subLoader.item ? subLoader.item.height + Tokens.spacing.small : 0
         readonly property bool isDraggingThis: activeDragArea.drag.active
         property real dragStartX: 0
@@ -678,7 +683,23 @@ PageBase {
 
         Behavior on height { Anim { type: Anim.FastSpatial } }
 
+        Timer {
+            id: rejectedTimer
+
+            interval: 3000
+            onTriggered: delegateWrapper.rejectedMsgActive = false
+        }
+
+        Timer {
+            id: rejectedWindowTimer
+
+            interval: 5000
+            onTriggered: delegateWrapper.rejectedCount = 0
+        }
+
         DropArea {
+            id: rowDropArea
+
             function handleDrag(drag): void {
                 let sourceItem = drag.source;
                 if (!sourceItem) return;
@@ -716,7 +737,19 @@ PageBase {
             anchors.fill: parent
             keys: ["component"]
 
-            onEntered: drag => handleDrag(drag)
+            onEntered: drag => {
+                if (delegateWrapper.dragRejected && !rejectedTimer.running) {
+                    delegateWrapper.rejectedCount++;
+                    rejectedWindowTimer.restart();
+                    if (delegateWrapper.rejectedCount >= 3) {
+                        delegateWrapper.rejectedCount = 0;
+                        rejectedWindowTimer.stop();
+                        delegateWrapper.rejectedMsgActive = true;
+                        rejectedTimer.start();
+                    }
+                }
+                handleDrag(drag);
+            }
             onPositionChanged: drag => handleDrag(drag)
         }
 
@@ -749,6 +782,9 @@ PageBase {
             }
 
             Behavior on scale { Anim { type: Anim.FastSpatial } }
+
+            ToolTip.visible: delegateWrapper.rejectedMsgActive
+            ToolTip.text: qsTr("Non supported item")
 
             MouseArea {
                 id: activeDragArea
@@ -863,7 +899,7 @@ PageBase {
                 }
 
                 IconButton {
-                    visible: delegateWrapper.isContainerRow && sourceList !== "library" && !isPlaceholder
+                    visible: delegateWrapper.isContainerRow && sourceList !== "library" && !isPlaceholder && delegateWrapper.subCount > 0
                     icon: delegateWrapper.containerExpanded ? "expand_less" : "expand_more"
                     type: IconButton.Text
                     ToolTip.text: delegateWrapper.containerExpanded ? qsTr("Collapse items") : qsTr("Expand items")
@@ -916,21 +952,31 @@ PageBase {
                 StyledRect {
                     readonly property string containerKey: compId
                     readonly property var subModel: containerKey === "tray" ? trayModel : statusModel
+                    readonly property bool dragActive: root.isGlobalDragging && root.globalDragSourceList !== containerKey
+                    readonly property bool dragAllowed: dragActive && BarWidgets.isContainerAllowed(root.globalDragCompId)
+                    readonly property bool dragHovered: subDropArea.containsDrag || root.globalDragHoveredList === containerKey
 
                     width: subLoader.width
                     height: Math.max(56, subListView.contentHeight + Tokens.padding.small * 2)
                     radius: Tokens.rounding.medium
-                    color: Colours.palette.m3surfaceContainerLowest
+                    color: dragAllowed && dragHovered ? Qt.alpha(Colours.palette.m3primaryContainer, 0.25) : Colours.palette.m3surfaceContainerLowest
+                    border.width: dragAllowed ? (dragHovered ? 2 : 1) : 1
+                    border.color: dragAllowed ? (dragHovered ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3primary, 0.45)) : Qt.alpha(Colours.palette.m3outlineVariant, 0.25)
+
+                    Behavior on border.color { Anim { type: Anim.FastEffects } }
+                    Behavior on color { Anim { type: Anim.FastEffects } }
 
                     Text {
                         anchors.centerIn: parent
-                        text: containerKey === "tray" ? qsTr("Drag widgets here for System tray overflow") : qsTr("Drag widgets here for Status icons pill")
+                        text: containerKey === "tray" ? qsTr("Drop here for System tray") : qsTr("Drop here for Status icons")
                         font: Tokens.font.label.small
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: dragAllowed ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
                         visible: subModel.count === 0 || (subModel.count === 1 && subModel.get(0).isPlaceholder)
                     }
 
                     DropArea {
+                        id: subDropArea
+
                         anchors.fill: parent
                         keys: ["component"]
                         onEntered: drag => {
