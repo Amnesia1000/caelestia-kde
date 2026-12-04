@@ -2737,20 +2737,6 @@ QtObject {
             subPage: "quickShare"
         },
         {
-            label: qsTr("Custom order"),
-            description: qsTr("Rearrange toggles with drag handles"),
-            section: qsTr("Quick toggles"),
-            pageIdx: 5,
-            subPage: "quickToggles"
-        },
-        {
-            label: qsTr("Toggles per page"),
-            description: qsTr("Entries shown on each page of the drawer"),
-            section: qsTr("Quick toggles"),
-            pageIdx: 5,
-            subPage: "quickToggles"
-        },
-        {
             label: qsTr("Lyrics backend"),
             description: qsTr("Source used to fetch synced lyrics"),
             section: qsTr("System Services"),
@@ -3432,37 +3418,51 @@ QtObject {
         {
             label: qsTr("Timers"),
             description: qsTr("Show the countdown timers card"),
-            section: qsTr("Utilities panel"),
-            pageIdx: 5,
-            subPage: "utilitiesPanelPage"
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
         },
         {
             label: qsTr("Screen Capture"),
             description: qsTr("Show the screen capture card"),
-            section: qsTr("Utilities panel"),
-            pageIdx: 5,
-            subPage: "utilitiesPanelPage"
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
         },
         {
             label: qsTr("GIF Recorder"),
             description: qsTr("Show the Record GIF option in the recorder menu"),
-            section: qsTr("Utilities panel"),
-            pageIdx: 5,
-            subPage: "utilitiesPanelPage"
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
         },
         {
             label: qsTr("Quick Share"),
             description: qsTr("Show the Quick Share card while it is enabled"),
-            section: qsTr("Utilities panel"),
-            pageIdx: 5,
-            subPage: "utilitiesPanelPage"
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
         },
         {
             label: qsTr("Quick Toggles"),
             description: qsTr("Show the Quick Toggles card"),
-            section: qsTr("Utilities panel"),
-            pageIdx: 5,
-            subPage: "utilitiesPanelPage"
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
+        },
+        {
+            label: qsTr("Custom order"),
+            description: qsTr("Rearrange toggles with drag handles"),
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
+        },
+        {
+            label: qsTr("Toggles per page"),
+            description: qsTr("Entries shown on each page of the drawer"),
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
         },
         {
             label: qsTr("Wallpaper engine"),
