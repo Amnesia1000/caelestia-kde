@@ -297,6 +297,21 @@ jobs:
     runs-on: ubuntu-latest
     container: archlinux:base-devel
     steps:
+      # The image has no git, so checkout would fall back to a source tarball
+      # with no .git, and the base-branch fetch and changed-file diff would
+      # both fail. Install it before the checkout so the repository is real.
+      - name: Install git for the checkout
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if pacman -Sy --noconfirm --needed git; then
+              exit 0
+            fi
+            echo "::warning::could not install git (attempt ${attempt} of 3); retrying"
+            sleep $((attempt * 15))
+          done
+          exit 1
+
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
