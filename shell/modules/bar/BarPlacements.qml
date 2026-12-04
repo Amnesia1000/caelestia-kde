@@ -141,6 +141,7 @@ QtObject {
             kind: kind,
             beforeId: options?.beforeId ?? "",
             zone: options?.zone,
+            inStatusPill: options?.inStatusPill,
             declaredZone: root.declaredZone(id),
             widgets: BarWidgets.allWidgets,
             zones: root.zones,

@@ -973,6 +973,12 @@ QtObject {
             subPage: "barScreenCapture"
         },
         {
+            label: qsTr("Toggle & rearrange"),
+            section: qsTr("Status icons"),
+            pageIdx: 2,
+            subPage: "barStatusIcons"
+        },
+        {
             label: qsTr("Wi-Fi"),
             description: qsTr("Show the Wi-Fi icon alongside the network icon"),
             section: qsTr("Status icons"),
@@ -980,11 +986,11 @@ QtObject {
             subPage: "barStatusIcons"
         },
         {
-            label: qsTr("Popout on hover"),
-            description: qsTr("Show a details popout when hovering the status icons"),
-            section: qsTr("Status icons"),
+            label: qsTr("Tray style"),
+            description: qsTr("Choose between the overflow box and expanding inline on the bar"),
+            section: qsTr("Tray"),
             pageIdx: 2,
-            subPage: "barStatusIcons"
+            subPage: "barTray"
         },
         {
             label: qsTr("Background"),

@@ -31,6 +31,7 @@ PageBase {
             "media": { icon: "graphic_eq", name: qsTr("Now playing") },
             "greeter": { icon: "waving_hand", name: qsTr("Greeter") },
             "tray": { icon: "expand_more", name: qsTr("System tray") },
+            "pinnedTray": { icon: "push_pin", name: qsTr("Pinned tray icons") },
             "updateIndicator": { icon: "update", name: qsTr("Updates") },
             "clock": { icon: "schedule", name: qsTr("Clock") },
             "statusIcons": { icon: "wifi", name: qsTr("Status icons") },
@@ -70,253 +71,42 @@ PageBase {
     property string globalDragCompId: ""
     property string globalDragSourceList: ""
     property string globalDragHoveredList: ""
+    property bool trayExpanded: true
+    property bool statusExpanded: true
+    property bool saving: false
     readonly property real zonePadding: Tokens.padding.medium
     readonly property real emptyZoneHeight: 72
     property Component panelDelegate: Component {
-        Item {
-            id: delegateWrapper
-
-            required property int index
-            required property string compId
-            required property bool isPlaceholder
-
-            readonly property bool isAvailable: (componentMeta[compId]?.available ?? true)
-            readonly property string sourceList: {
-                if (ListView.view === leftList) return "left";
-                if (ListView.view === middleList) return "middle";
-                if (ListView.view === rightList) return "right";
-                return "library";
-            }
-            readonly property bool isDraggingThis: activeDragArea.drag.active
-            // Where the tile sat in the page content when the drag began, so
-            // reparenting it to the content item does not move it.
-            property real dragStartX: 0
-            property real dragStartY: 0
-
-            width: ListView.view ? ListView.view.width : 0
-            height: (root.isGlobalDragging && root.globalDragSourceList === sourceList && root.globalDragCompId === compId && root.globalDragHoveredList !== sourceList) ? 0 : 50
-            visible: height > 0
-            z: isDraggingThis ? 100 : 1
-
-            Behavior on height { Anim { type: Anim.FastSpatial } }
-
-            DropArea {
-                function handleDrag(drag): void {
-                    let sourceItem = drag.source;
-                    if (!sourceItem) return;
-
-                    root.globalDragHoveredList = sourceList;
-
-                    let to = delegateWrapper.index;
-                    let targetModel = root.getModel(sourceList);
-                    if (!targetModel) return;
-
-                    if (sourceItem.sourceList === sourceList) {
-                        // Use the middle of the tile as the insertion point, so
-                        // the gap follows the cursor instead of only opening
-                        // once the cursor sits on top of another tile.
-                        const from = root.findItemIndex(targetModel, root.globalDragCompId);
-                        if (from === -1) return;
-
-                        const belowMiddle = drag.y > delegateWrapper.height / 2;
-                        const insertAt = to + (belowMiddle ? 1 : 0);
-                        let target = from < insertAt ? insertAt - 1 : insertAt;
-                        target = Math.max(0, Math.min(targetModel.count - 1, target));
-                        if (target !== from) targetModel.move(from, target, 1);
-                    } else {
-                        let phIndex = -1;
-                        for (let i = 0; i < targetModel.count; i++) {
-                            if (targetModel.get(i).isPlaceholder) {
-                                phIndex = i;
-                                break;
-                            }
-                        }
-                        if (phIndex !== -1 && to !== -1 && phIndex !== to) {
-                            targetModel.move(phIndex, to, 1);
-                        }
-                    }
-                }
-
-                anchors.fill: parent
-                keys: ["component"]
-
-                onEntered: drag => handleDrag(drag)
-                onPositionChanged: drag => handleDrag(drag)
-            }
-
-            ConnectedRect {
-                id: activeDelegate
-
-                width: delegateWrapper.width
-                height: 50
-                radius: Tokens.rounding.medium
-                color: isPlaceholder ? "transparent" : (sourceList !== "library" ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surfaceContainerLowest)
-                border.width: isPlaceholder ? 1 : 0
-                border.color: Colours.palette.m3outline
-                opacity: isPlaceholder ? 0.2 : (delegateWrapper.isAvailable ? 1.0 : 0.6)
-                scale: 1.0
-                Drag.active: activeDragArea.drag.active
-                Drag.source: delegateWrapper
-                Drag.hotSpot.x: width / 2
-                Drag.hotSpot.y: height / 2
-                Drag.keys: ["component"]
-                states: State {
-                    when: activeDragArea.drag.active
-
-                    ParentChange {
-                        target: activeDelegate
-                        parent: root.flickable.contentItem
-                        x: delegateWrapper.dragStartX
-                        y: delegateWrapper.dragStartY
-                    }
-                    PropertyChanges { target: activeDelegate; scale: NexusStyle.dragScale }
-                }
-
-                Behavior on scale { Anim { type: Anim.FastSpatial } }
-
-                MouseArea {
-                    id: activeDragArea
-
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    drag.target: activeDelegate
-                    drag.axis: Drag.XAndYAxis
-                    cursorShape: Qt.PointingHandCursor
-                    enabled: !isPlaceholder
-
-                    onPressed: {
-                        const start = activeDelegate.mapToItem(root.flickable.contentItem, 0, 0);
-                        delegateWrapper.dragStartX = start.x;
-                        delegateWrapper.dragStartY = start.y;
-                        root.globalDragCompId = compId;
-                        root.globalDragSourceList = sourceList;
-                        root.globalDragHoveredList = sourceList;
-                    }
-
-                    onPositionChanged: {
-                        if (activeDragArea.drag.active && !root.isGlobalDragging) {
-                            root.isGlobalDragging = true;
-                        }
-                    }
-
-                    onReleased: {
-                        let draggedId = root.globalDragCompId;
-                        let srcList = root.globalDragSourceList;
-                        let hovList = root.globalDragHoveredList;
-
-                        root.isGlobalDragging = false;
-                        root.globalDragCompId = "";
-                        root.globalDragSourceList = "";
-                        root.globalDragHoveredList = "";
-
-                        if (draggedId !== "" && srcList !== "" && hovList !== "" && srcList !== hovList) {
-                            let srcModel = root.getModel(srcList);
-                            let dstModel = root.getModel(hovList);
-
-                            if (srcModel && dstModel) {
-                                let srcIdx = root.findItemIndex(srcModel, draggedId);
-                                let phIndex = -1;
-                                for (let i = 0; i < dstModel.count; i++) {
-                                    if (dstModel.get(i).isPlaceholder) {
-                                        phIndex = i;
-                                        break;
-                                    }
-                                }
-
-                                if (srcIdx !== -1) {
-                                    srcModel.remove(srcIdx);
-                                    if (phIndex !== -1) {
-                                        dstModel.set(phIndex, { compId: draggedId, isPlaceholder: false });
-                                    } else {
-                                        dstModel.append({ compId: draggedId, isPlaceholder: false });
-                                    }
-                                }
-                            }
-                        }
-
-                        root.clearAllPlaceholders();
-                        activeDelegate.x = 0;
-                        activeDelegate.y = 0;
-                        save();
-                    }
-
-                    onCanceled: {
-                        root.isGlobalDragging = false;
-                        root.globalDragCompId = "";
-                        root.globalDragSourceList = "";
-                        root.globalDragHoveredList = "";
-                        root.clearAllPlaceholders();
-                        activeDelegate.x = 0;
-                        activeDelegate.y = 0;
-                    }
-                }
-
-                StateLayer {
-                    anchors.fill: parent
-                    radius: Tokens.rounding.medium
-                    acceptedButtons: Qt.NoButton
-                    color: Colours.palette.m3onSurface
-                    opacity: activeDragArea.containsMouse && !isPlaceholder && !isDraggingThis ? 0.08 : 0
-
-                    Behavior on opacity { Anim { type: Anim.FastEffects } }
-                }
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.margins: Tokens.padding.medium
-                    spacing: Tokens.spacing.small
-                    visible: !isPlaceholder
-
-                    MaterialIcon {
-                        text: componentMeta[compId]?.icon ?? "widgets"
-                        color: sourceList !== "library" ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
-                    }
-
-                    Text {
-                        Layout.fillWidth: true
-                        text: {
-                            const base = componentMeta[compId]?.name ?? compId;
-                            if (delegateWrapper.isAvailable)
-                                return base;
-                            const reason = componentMeta[compId]?.unavailableText ?? qsTr("Not detected");
-                            return `${base} (${reason})`;
-                        }
-                        font: Tokens.font.body.small
-                        color: sourceList !== "library" ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
-                        elide: Text.ElideRight
-                    }
-
-                    IconButton {
-                        visible: sourceList === "library"
-                        icon: "add"
-                        type: IconButton.Text
-                        ToolTip.text: qsTr("Add to right zone")
-                        ToolTip.visible: hovered
-                        onClicked: root.moveItemToZone(compId, "right")
-                    }
-
-                    IconButton {
-                        visible: sourceList !== "library"
-                        icon: "close"
-                        type: IconButton.Text
-                        ToolTip.text: qsTr("Disable component")
-                        ToolTip.visible: hovered
-                        onClicked: root.moveItemToZone(compId, "library")
-                    }
-
-                    MaterialIcon {
-                        text: "drag_indicator"
-                        color: Colours.palette.m3onSurfaceVariant
-                    }
-                }
-            }
+        BarRowItem {
+            allowSublist: true
         }
+    }
+    property Component childDelegate: Component {
+        BarRowItem {
+            allowSublist: false
+        }
+    }
+
+    function metaFor(id: string): var {
+        if (componentMeta[id])
+            return componentMeta[id];
+        const iconId = BarWidgets.statusIconId(id);
+        if (iconId.length > 0) {
+            return {
+                icon: BarIconMeta.iconOf(iconId) || "widgets",
+                name: BarIconMeta.nameOf(iconId) || iconId,
+                available: true
+            };
+        }
+        return null;
     }
 
     function getModel(name: string): ListModel {
         if (name === "left") return leftModel;
         if (name === "middle") return middleModel;
         if (name === "right") return rightModel;
+        if (name === "tray") return trayModel;
+        if (name === "statusIcons") return statusModel;
         if (name === "library") return libraryModel;
         return null;
     }
@@ -332,7 +122,7 @@ PageBase {
     }
 
     function clearPlaceholders(exceptModelName: string): void {
-        const listNames = ["left", "middle", "right", "library"];
+        const listNames = ["left", "middle", "right", "tray", "statusIcons", "library"];
         for (let name of listNames) {
             if (name === exceptModelName) continue;
             let model = getModel(name);
@@ -350,7 +140,7 @@ PageBase {
     }
 
     function moveItemToZone(compId: string, targetZone: string): void {
-        const listNames = ["left", "middle", "right", "library"];
+        const listNames = ["left", "middle", "right", "tray", "statusIcons", "library"];
         let foundSource = "";
         let foundIdx = -1;
 
@@ -380,34 +170,66 @@ PageBase {
         leftModel.clear();
         middleModel.clear();
         rightModel.clear();
+        trayModel.clear();
+        statusModel.clear();
         libraryModel.clear();
 
         let activeCounts = {};
+        const statusGroup = entries.find(entry => entry.id === "statusIcons");
+        const statusEnabled = !statusGroup || statusGroup.enabled !== false;
+        const statusZone = statusGroup?.zone || "right";
+
         for (let i = 0; i < entries.length; i++) {
             let entry = entries[i];
             if (entry.id === "spacer") continue;
-            // Skip entries whose widget no longer exists (e.g. a plugin that
-            // was uninstalled after its widget had been enabled).
-            if (!BarWidgets.isKnown(entry.id)) continue;
+            if (!BarWidgets.isKnown(entry.id) || TrayRegistry.keyOfRow(entry.id).length > 0) continue;
 
             activeCounts[entry.id] = (activeCounts[entry.id] || 0) + 1;
 
             if (entry.enabled) {
                 let zone = entry.zone || "left";
-                if (zone === "left") leftModel.append({ "compId": entry.id, "isPlaceholder": false });
-                else if (zone === "middle") middleModel.append({ "compId": entry.id, "isPlaceholder": false });
-                // A widget in the tray's hidden-icons box is still a right-zone
-                // widget: it is listed here so the editor can bring it back, and
-                // moving it anywhere writes the zone the drop asked for.
-                else if (zone === "right" || zone === BarPlacements.trayZone) rightModel.append({ "compId": entry.id, "isPlaceholder": false });
+                const iconId = BarWidgets.statusIconId(entry.id);
+                const inPill = entry.inStatusPill === true || (iconId.length > 0 && entry.inStatusPill !== false && statusEnabled && zone === statusZone);
+                if (zone === BarPlacements.trayZone)
+                    trayModel.append({ "compId": entry.id, "isPlaceholder": false });
+                else if (inPill && statusEnabled)
+                    statusModel.append({ "compId": entry.id, "isPlaceholder": false });
+                else if (zone === "left")
+                    leftModel.append({ "compId": entry.id, "isPlaceholder": false });
+                else if (zone === "middle")
+                    middleModel.append({ "compId": entry.id, "isPlaceholder": false });
+                else if (zone === "right")
+                    rightModel.append({ "compId": entry.id, "isPlaceholder": false });
             } else {
                 libraryModel.append({ "compId": entry.id, "isPlaceholder": false });
             }
         }
 
+        for (const icon of Config.bar.statusIcons.values ?? []) {
+            const id = BarWidgets.statusIconPrefix + icon.id;
+            if (activeCounts[id])
+                continue;
+            activeCounts[id] = 1;
+            if (icon.enabled && statusEnabled)
+                statusModel.append({ "compId": id, "isPlaceholder": false });
+            else
+                libraryModel.append({ "compId": id, "isPlaceholder": false });
+        }
+
         for (const id of BarWidgets.ids) {
             if (!activeCounts[id]) {
-                libraryModel.append({ "compId": id, "isPlaceholder": false });
+                if (id === "pinnedTray") {
+                    const trayEntry = entries.find(entry => entry.id === "tray");
+                    const targetZone = trayEntry && trayEntry.enabled !== false ? (trayEntry.zone || "left") : "right";
+                    const targetModel = getModel(targetZone);
+                    const trayIdx = findItemIndex(targetModel, "tray");
+                    if (trayIdx >= 0)
+                        targetModel.insert(trayIdx + 1, { "compId": id, "isPlaceholder": false });
+                    else
+                        targetModel.append({ "compId": id, "isPlaceholder": false });
+                } else {
+                    libraryModel.append({ "compId": id, "isPlaceholder": false });
+                }
             }
         }
     }
@@ -420,34 +242,80 @@ PageBase {
     function save(): void {
         let newEntries = [];
         const current = BarWidgets.entriesOf(Config.bar);
-        // A widget in the box is listed with the right ones, so saving this page has to
-        // leave it in the box instead of putting it back on the bar.
-        const zoneOf = id => (current.find(entry => entry.id === id)?.zone === BarPlacements.trayZone ? BarPlacements.trayZone : "right");
+        const trayOverrides = current.filter(entry => TrayRegistry.keyOfRow(entry.id).length > 0);
+        let pushedTrayOverrides = false;
 
-        for (let i = 0; i < leftModel.count; i++) {
-            if (!leftModel.get(i).isPlaceholder) {
-                newEntries.push({ id: leftModel.get(i).compId, enabled: true, zone: "left" });
+        const pushZoneModel = (model, zoneName) => {
+            for (let i = 0; i < model.count; i++) {
+                if (!model.get(i).isPlaceholder) {
+                    const id = model.get(i).compId;
+                    if (id === "tray" && !pushedTrayOverrides) {
+                        newEntries.push(...trayOverrides);
+                        pushedTrayOverrides = true;
+                    }
+                    newEntries.push({ id: id, enabled: true, zone: zoneName, inStatusPill: false });
+                    if (id === "statusIcons") {
+                        for (let j = 0; j < statusModel.count; j++) {
+                            if (!statusModel.get(j).isPlaceholder) {
+                                const childId = statusModel.get(j).compId;
+                                newEntries.push({ id: childId, enabled: true, zone: zoneName, inStatusPill: true });
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        pushZoneModel(leftModel, "left");
+        pushZoneModel(middleModel, "middle");
+        pushZoneModel(rightModel, "right");
+
+        for (let i = 0; i < trayModel.count; i++) {
+            if (!trayModel.get(i).isPlaceholder) {
+                const id = trayModel.get(i).compId;
+                newEntries.push({ id: id, enabled: true, zone: BarPlacements.trayZone, inStatusPill: false });
             }
         }
-        for (let i = 0; i < middleModel.count; i++) {
-            if (!middleModel.get(i).isPlaceholder) {
-                newEntries.push({ id: middleModel.get(i).compId, enabled: true, zone: "middle" });
-            }
-        }
-        for (let i = 0; i < rightModel.count; i++) {
-            if (!rightModel.get(i).isPlaceholder) {
-                const id = rightModel.get(i).compId;
-                newEntries.push({ id: id, enabled: true, zone: zoneOf(id) });
-            }
-        }
+
         for (let i = 0; i < libraryModel.count; i++) {
             if (!libraryModel.get(i).isPlaceholder) {
                 const id = libraryModel.get(i).compId;
-                newEntries.push({ id: id, enabled: false, zone: BarPlacements.declaredZone(id) });
+                if (id === "tray" && !pushedTrayOverrides) {
+                    newEntries.push(...trayOverrides);
+                    pushedTrayOverrides = true;
+                }
+                newEntries.push({ id: id, enabled: false, zone: BarPlacements.declaredZone(id), inStatusPill: false });
+                if (id === "statusIcons") {
+                    for (let j = 0; j < statusModel.count; j++) {
+                        if (!statusModel.get(j).isPlaceholder) {
+                            const childId = statusModel.get(j).compId;
+                            newEntries.push({ id: childId, enabled: false, zone: BarPlacements.declaredZone(childId), inStatusPill: true });
+                        }
+                    }
+                }
             }
+        }
+        if (!pushedTrayOverrides)
+            newEntries.push(...trayOverrides);
+
+        // Sync statusIcons list enabled flags for any statusIcon:* moved to/from library.
+        const iconDisabled = {};
+        for (let i = 0; i < libraryModel.count; i++) {
+            const id = libraryModel.get(i).compId;
+            const iconId = BarWidgets.statusIconId(id);
+            if (iconId.length > 0 && !libraryModel.get(i).isPlaceholder)
+                iconDisabled[iconId] = true;
+        }
+        root.saving = true;
+        const values = Config.bar.statusIcons.values ?? [];
+        for (let i = 0; i < values.length; i++) {
+            const shouldEnable = !iconDisabled[values[i].id];
+            if (values[i].enabled !== shouldEnable)
+                GlobalConfig.bar.statusIcons.at(i).enabled = shouldEnable;
         }
 
         BarPlacements.replaceAll(newEntries);
+        root.saving = false;
     }
 
     title: qsTr("Toggle & rearrange")
@@ -461,9 +329,29 @@ PageBase {
         anchors.margins: Tokens.padding.large
         spacing: Tokens.spacing.large
 
+        Connections {
+            function onEntriesChanged(): void {
+                if (!root.saving && !root.isGlobalDragging)
+                    root.load();
+            }
+
+            target: Config.bar
+        }
+
+        Connections {
+            function onValuesChanged(): void {
+                if (!root.saving && !root.isGlobalDragging)
+                    root.load();
+            }
+
+            target: Config.bar.statusIcons
+        }
+
         ListModel { id: leftModel }
         ListModel { id: middleModel }
         ListModel { id: rightModel }
+        ListModel { id: trayModel }
+        ListModel { id: statusModel }
         ListModel { id: libraryModel }
 
         ColumnLayout {
@@ -486,7 +374,7 @@ PageBase {
 
             Text {
                 Layout.fillWidth: true
-                text: qsTr("Widgets in the right zone share one system tray; the clock stays outside it.")
+                text: qsTr("Drag components into Status icons to combine them into its bar pill, or into System tray to place them in its overflow box.")
                 font: Tokens.font.body.small
                 color: Colours.palette.m3onSurfaceVariant
                 wrapMode: Text.WordWrap
@@ -614,7 +502,7 @@ PageBase {
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.top: parent.top
                     anchors.topMargin: Tokens.padding.small
-                    text: qsTr("System tray")
+                    text: qsTr("Right Zone")
                     font: Tokens.font.label.large
                     color: Colours.palette.m3onSurfaceVariant
                     visible: rightModel.count === 0 || (rightModel.count === 1 && rightModel.get(0).isPlaceholder)
@@ -751,6 +639,382 @@ PageBase {
                     move: Transition { Anim { properties: "y"; type: Anim.FastSpatial } }
                     moveDisplaced: Transition { Anim { properties: "y"; type: Anim.FastSpatial } }
                     delegate: root.panelDelegate
+                }
+            }
+        }
+    }
+
+    component BarRowItem: Item {
+        id: delegateWrapper
+
+        property bool allowSublist: true
+
+        required property int index
+        required property string compId
+        required property bool isPlaceholder
+
+        readonly property var meta: root.metaFor(compId)
+        readonly property bool isAvailable: (meta?.available ?? true)
+        readonly property string sourceList: {
+            if (ListView.view === leftList) return "left";
+            if (ListView.view === middleList) return "middle";
+            if (ListView.view === rightList) return "right";
+            if (ListView.view?.objectName === "trayList") return "tray";
+            if (ListView.view?.objectName === "statusList") return "statusIcons";
+            return "library";
+        }
+        readonly property bool isContainerRow: compId === "tray" || compId === "statusIcons"
+        readonly property bool containerExpanded: compId === "tray" ? root.trayExpanded : root.statusExpanded
+        readonly property int subCount: compId === "tray" ? trayModel.count : (compId === "statusIcons" ? statusModel.count : 0)
+        readonly property bool dragEligible: root.isGlobalDragging && root.globalDragSourceList !== compId && BarWidgets.isContainerAllowed(root.globalDragCompId)
+        readonly property bool dragRejected: root.isGlobalDragging && isContainerRow && root.globalDragSourceList !== compId && !BarWidgets.isContainerAllowed(root.globalDragCompId)
+        property bool rejectedMsgActive: false
+        property int rejectedCount: 0
+        readonly property bool showSublist: allowSublist && isContainerRow && sourceList !== "library" && !isPlaceholder && ((containerExpanded && subCount > 0 && !dragRejected) || dragEligible)
+        readonly property real subListHeight: showSublist && subLoader.item ? subLoader.item.height + Tokens.spacing.small : 0
+        readonly property bool isDraggingThis: activeDragArea.drag.active
+        property real dragStartX: 0
+        property real dragStartY: 0
+
+        width: ListView.view ? ListView.view.width : 0
+        height: (root.isGlobalDragging && root.globalDragSourceList === sourceList && root.globalDragCompId === compId && root.globalDragHoveredList !== sourceList) ? 0 : (50 + subListHeight)
+        visible: height > 0
+        z: isDraggingThis ? 100 : 1
+
+        Behavior on height { Anim { type: Anim.FastSpatial } }
+
+        Timer {
+            id: rejectedTimer
+
+            interval: 3000
+            onTriggered: delegateWrapper.rejectedMsgActive = false
+        }
+
+        Timer {
+            id: rejectedWindowTimer
+
+            interval: 5000
+            onTriggered: delegateWrapper.rejectedCount = 0
+        }
+
+        DropArea {
+            id: rowDropArea
+
+            function handleDrag(drag): void {
+                let sourceItem = drag.source;
+                if (!sourceItem) return;
+                if ((sourceList === "tray" || sourceList === "statusIcons") && !BarWidgets.isContainerAllowed(sourceItem.compId)) return;
+
+                root.globalDragHoveredList = sourceList;
+
+                let to = delegateWrapper.index;
+                let targetModel = root.getModel(sourceList);
+                if (!targetModel) return;
+
+                if (sourceItem.sourceList === sourceList) {
+                    const from = root.findItemIndex(targetModel, root.globalDragCompId);
+                    if (from === -1) return;
+
+                    const belowMiddle = drag.y > delegateWrapper.height / 2;
+                    const insertAt = to + (belowMiddle ? 1 : 0);
+                    let target = from < insertAt ? insertAt - 1 : insertAt;
+                    target = Math.max(0, Math.min(targetModel.count - 1, target));
+                    if (target !== from) targetModel.move(from, target, 1);
+                } else {
+                    let phIndex = -1;
+                    for (let i = 0; i < targetModel.count; i++) {
+                        if (targetModel.get(i).isPlaceholder) {
+                            phIndex = i;
+                            break;
+                        }
+                    }
+                    if (phIndex !== -1 && to !== -1 && phIndex !== to) {
+                        targetModel.move(phIndex, to, 1);
+                    }
+                }
+            }
+
+            anchors.fill: parent
+            keys: ["component"]
+
+            onEntered: drag => {
+                if (delegateWrapper.dragRejected && !rejectedTimer.running) {
+                    delegateWrapper.rejectedCount++;
+                    rejectedWindowTimer.restart();
+                    if (delegateWrapper.rejectedCount >= 3) {
+                        delegateWrapper.rejectedCount = 0;
+                        rejectedWindowTimer.stop();
+                        delegateWrapper.rejectedMsgActive = true;
+                        rejectedTimer.start();
+                    }
+                }
+                handleDrag(drag);
+            }
+            onPositionChanged: drag => handleDrag(drag)
+        }
+
+        ConnectedRect {
+            id: activeDelegate
+
+            width: delegateWrapper.width
+            height: 50
+            radius: Tokens.rounding.medium
+            color: isPlaceholder ? "transparent" : (sourceList !== "library" ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surfaceContainerLowest)
+            border.width: isPlaceholder ? 1 : 0
+            border.color: Colours.palette.m3outline
+            opacity: isPlaceholder ? 0.2 : (delegateWrapper.isAvailable ? 1.0 : 0.6)
+            scale: 1.0
+            Drag.active: activeDragArea.drag.active
+            Drag.source: delegateWrapper
+            Drag.hotSpot.x: width / 2
+            Drag.hotSpot.y: height / 2
+            Drag.keys: ["component"]
+            states: State {
+                when: activeDragArea.drag.active
+
+                ParentChange {
+                    target: activeDelegate
+                    parent: root.flickable.contentItem
+                    x: delegateWrapper.dragStartX
+                    y: delegateWrapper.dragStartY
+                }
+                PropertyChanges { target: activeDelegate; scale: NexusStyle.dragScale }
+            }
+
+            Behavior on scale { Anim { type: Anim.FastSpatial } }
+
+            ToolTip.visible: delegateWrapper.rejectedMsgActive
+            ToolTip.text: qsTr("Non supported item")
+
+            MouseArea {
+                id: activeDragArea
+
+                anchors.fill: parent
+                hoverEnabled: true
+                drag.target: activeDelegate
+                drag.axis: Drag.XAndYAxis
+                cursorShape: Qt.PointingHandCursor
+                enabled: !isPlaceholder
+
+                onPressed: {
+                    const start = activeDelegate.mapToItem(root.flickable.contentItem, 0, 0);
+                    delegateWrapper.dragStartX = start.x;
+                    delegateWrapper.dragStartY = start.y;
+                    root.globalDragCompId = compId;
+                    root.globalDragSourceList = sourceList;
+                    root.globalDragHoveredList = sourceList;
+                }
+
+                onPositionChanged: {
+                    if (activeDragArea.drag.active && !root.isGlobalDragging) {
+                        root.isGlobalDragging = true;
+                    }
+                }
+
+                onReleased: {
+                    let draggedId = root.globalDragCompId;
+                    let srcList = root.globalDragSourceList;
+                    let hovList = root.globalDragHoveredList;
+
+                    root.isGlobalDragging = false;
+                    root.globalDragCompId = "";
+                    root.globalDragSourceList = "";
+                    root.globalDragHoveredList = "";
+
+                    if (draggedId !== "" && srcList !== "" && hovList !== "" && srcList !== hovList) {
+                        let srcModel = root.getModel(srcList);
+                        let dstModel = root.getModel(hovList);
+
+                        if (srcModel && dstModel) {
+                            let srcIdx = root.findItemIndex(srcModel, draggedId);
+                            let phIndex = -1;
+                            for (let i = 0; i < dstModel.count; i++) {
+                                if (dstModel.get(i).isPlaceholder) {
+                                    phIndex = i;
+                                    break;
+                                }
+                            }
+
+                            if (srcIdx !== -1) {
+                                srcModel.remove(srcIdx);
+                                if (phIndex !== -1) {
+                                    dstModel.set(phIndex, { compId: draggedId, isPlaceholder: false });
+                                } else {
+                                    dstModel.append({ compId: draggedId, isPlaceholder: false });
+                                }
+                            }
+                        }
+                    }
+
+                    root.clearAllPlaceholders();
+                    activeDelegate.x = 0;
+                    activeDelegate.y = 0;
+                    save();
+                }
+
+                onCanceled: {
+                    root.isGlobalDragging = false;
+                    root.globalDragCompId = "";
+                    root.globalDragSourceList = "";
+                    root.globalDragHoveredList = "";
+                    root.clearAllPlaceholders();
+                    activeDelegate.x = 0;
+                    activeDelegate.y = 0;
+                }
+            }
+
+            StateLayer {
+                anchors.fill: parent
+                radius: Tokens.rounding.medium
+                acceptedButtons: Qt.NoButton
+                color: Colours.palette.m3onSurface
+                opacity: activeDragArea.containsMouse && !isPlaceholder && !isDraggingThis ? 0.08 : 0
+
+                Behavior on opacity { Anim { type: Anim.FastEffects } }
+            }
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.margins: Tokens.padding.medium
+                spacing: Tokens.spacing.small
+                visible: !isPlaceholder
+
+                MaterialIcon {
+                    text: delegateWrapper.meta?.icon ?? "widgets"
+                    color: sourceList !== "library" ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    text: {
+                        const base = delegateWrapper.meta?.name ?? compId;
+                        if (delegateWrapper.isAvailable)
+                            return base;
+                        const reason = delegateWrapper.meta?.unavailableText ?? qsTr("Not detected");
+                        return `${base} (${reason})`;
+                    }
+                    font: Tokens.font.body.small
+                    color: sourceList !== "library" ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+                    elide: Text.ElideRight
+                }
+
+                IconButton {
+                    visible: delegateWrapper.isContainerRow && sourceList !== "library" && !isPlaceholder && delegateWrapper.subCount > 0
+                    icon: delegateWrapper.containerExpanded ? "expand_less" : "expand_more"
+                    type: IconButton.Text
+                    ToolTip.text: delegateWrapper.containerExpanded ? qsTr("Collapse items") : qsTr("Expand items")
+                    ToolTip.visible: hovered
+                    onClicked: {
+                        if (compId === "tray")
+                            root.trayExpanded = !root.trayExpanded;
+                        else
+                            root.statusExpanded = !root.statusExpanded;
+                    }
+                }
+
+                IconButton {
+                    visible: sourceList === "library"
+                    icon: "add"
+                    type: IconButton.Text
+                    ToolTip.text: qsTr("Add to right zone")
+                    ToolTip.visible: hovered
+                    onClicked: root.moveItemToZone(compId, "right")
+                }
+
+                IconButton {
+                    visible: sourceList !== "library"
+                    icon: "close"
+                    type: IconButton.Text
+                    ToolTip.text: qsTr("Disable component")
+                    ToolTip.visible: hovered
+                    onClicked: root.moveItemToZone(compId, "library")
+                }
+
+                MaterialIcon {
+                    text: "drag_indicator"
+                    color: Colours.palette.m3onSurfaceVariant
+                }
+            }
+        }
+
+        Loader {
+            id: subLoader
+
+            anchors.top: activeDelegate.bottom
+            anchors.topMargin: Tokens.spacing.small
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: Tokens.padding.large
+            active: delegateWrapper.showSublist
+            visible: active
+
+            sourceComponent: Component {
+                StyledRect {
+                    readonly property string containerKey: compId
+                    readonly property var subModel: containerKey === "tray" ? trayModel : statusModel
+                    readonly property bool dragActive: root.isGlobalDragging && root.globalDragSourceList !== containerKey
+                    readonly property bool dragAllowed: dragActive && BarWidgets.isContainerAllowed(root.globalDragCompId)
+                    readonly property bool dragHovered: subDropArea.containsDrag || root.globalDragHoveredList === containerKey
+
+                    width: subLoader.width
+                    height: Math.max(56, subListView.contentHeight + Tokens.padding.small * 2)
+                    radius: Tokens.rounding.medium
+                    color: dragAllowed && dragHovered ? Qt.alpha(Colours.palette.m3primaryContainer, 0.25) : Colours.palette.m3surfaceContainerLowest
+                    border.width: dragAllowed ? (dragHovered ? 2 : 1) : 1
+                    border.color: dragAllowed ? (dragHovered ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3primary, 0.45)) : Qt.alpha(Colours.palette.m3outlineVariant, 0.25)
+
+                    Behavior on border.color { Anim { type: Anim.FastEffects } }
+                    Behavior on color { Anim { type: Anim.FastEffects } }
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: containerKey === "tray" ? qsTr("Drop here for System tray") : qsTr("Drop here for Status icons")
+                        font: Tokens.font.label.small
+                        color: dragAllowed ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                        visible: subModel.count === 0 || (subModel.count === 1 && subModel.get(0).isPlaceholder)
+                    }
+
+                    DropArea {
+                        id: subDropArea
+
+                        anchors.fill: parent
+                        keys: ["component"]
+                        onEntered: drag => {
+                            let sourceItem = drag.source;
+                            if (!sourceItem || !BarWidgets.isContainerAllowed(sourceItem.compId)) return;
+                            root.globalDragHoveredList = containerKey;
+                            root.clearPlaceholders(containerKey);
+
+                            if (sourceItem.sourceList !== containerKey) {
+                                let hasPlaceholder = false;
+                                for (let i = 0; i < subModel.count; i++) {
+                                    if (subModel.get(i).isPlaceholder) {
+                                        hasPlaceholder = true;
+                                        break;
+                                    }
+                                }
+                                if (!hasPlaceholder) {
+                                    subModel.append({ compId: root.globalDragCompId, isPlaceholder: true });
+                                }
+                            }
+                        }
+                    }
+
+                    ListView {
+                        id: subListView
+
+                        objectName: containerKey === "tray" ? "trayList" : "statusList"
+                        anchors.fill: parent
+                        anchors.margins: Tokens.padding.small
+                        orientation: ListView.Vertical
+                        spacing: Tokens.spacing.small
+                        model: subModel
+                        clip: true
+                        interactive: false
+                        move: Transition { Anim { properties: "y"; type: Anim.FastSpatial } }
+                        moveDisplaced: Transition { Anim { properties: "y"; type: Anim.FastSpatial } }
+                        delegate: root.childDelegate
+                    }
                 }
             }
         }

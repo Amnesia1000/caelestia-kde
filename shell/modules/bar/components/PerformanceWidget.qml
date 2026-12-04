@@ -5,6 +5,7 @@ import "performance"
 import Caelestia.Config
 import qs.components
 import qs.services
+import qs.modules.bar
 
 // System stats entry: shows the stat pill picked in Nexus, the full data lives
 // in the popout. The widget style picks between the speed icon and a pill;
@@ -15,6 +16,7 @@ StyledRect {
     required property var popouts
 
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
+    readonly property int barThickness: BarWidgets.barThickness
     readonly property string pill: String(Config.bar.performance?.pill ?? "").trim().toLowerCase()
     readonly property string widgetStyle: String(Config.bar.performance?.widgetStyle ?? "classic").trim().toLowerCase()
     readonly property bool widgetShowText: typeof Config.bar.performance !== "undefined" && Config.bar.performance.widgetShowText !== undefined ? Config.bar.performance.widgetShowText : true
@@ -46,8 +48,8 @@ StyledRect {
     // Keyed on effectiveIcon instead of the loader's implicit size: when the
     // pill unloads the loader can keep reporting its old size until the
     // shell restarts, leaving the icon centered in the pill's old space.
-    implicitWidth: isHorizontal ? (root.effectiveIcon ? Tokens.sizes.bar.innerWidth : Math.max(Tokens.sizes.bar.innerWidth, pillLoader.implicitWidth)) : Tokens.sizes.bar.innerWidth
-    implicitHeight: isHorizontal ? Tokens.sizes.bar.innerWidth : (root.effectiveIcon ? Tokens.sizes.bar.innerWidth : Math.max(Tokens.sizes.bar.innerWidth, pillLoader.implicitHeight))
+    implicitWidth: isHorizontal ? (root.effectiveIcon ? root.barThickness : Math.max(root.barThickness, pillLoader.implicitWidth)) : root.barThickness
+    implicitHeight: isHorizontal ? root.barThickness : (root.effectiveIcon ? root.barThickness : Math.max(root.barThickness, pillLoader.implicitHeight))
 
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, 0)
     radius: Tokens.rounding.full

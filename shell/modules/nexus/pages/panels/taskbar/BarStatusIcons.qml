@@ -2,23 +2,10 @@ pragma ComponentBehavior: Bound
 
 import QtQuick.Layouts
 import Caelestia.Config
-import qs.services
-import qs.utils
 import qs.modules.nexus.common
 
 PageBase {
     id: root
-
-    readonly property var builtinIcons: {
-        const names = {};
-        for (const id of Object.keys(BarIconMeta.statusIcons))
-            names[id] = BarIconMeta.statusIcons[id].name;
-        return names;
-    }
-    readonly property var addableIcons: {
-        const present = Config.bar.statusIcons.values.map(entry => entry.id);
-        return Object.keys(root.builtinIcons).filter(id => !present.includes(id)).map(id => ({ id: id, label: root.builtinIcons[id] }));
-    }
 
     title: qsTr("Status icons")
     isSubPage: true
@@ -31,65 +18,31 @@ PageBase {
 
         SectionHeader {
             first: true
-            text: qsTr("Visible icons")
+            text: qsTr("Layout")
         }
 
-        ListEditor {
-            function labelFor(item: var): string {
-                return root.builtinIcons[item.id] ?? item.id;
-            }
-
-            function toggledFor(item: var): bool {
-                return item.enabled;
-            }
-
-            z: 1
+        NavRow {
             first: true
-            values: Config.bar.statusIcons.values
-            onItemMoved: (from, to) => GlobalConfig.bar.statusIcons.move(from, to)
-            onItemRemoved: index => GlobalConfig.bar.statusIcons.remove(index)
-            onItemToggled: (index, checked) => GlobalConfig.bar.statusIcons.at(index).enabled = checked
+            last: true
+            icon: "reorder"
+            label: qsTr("Toggle & rearrange")
+            status: qsTr("Rearranging moved to Toggle & rearrange")
+            onClicked: root.nState.openSubPage("barComponents")
         }
 
-        DialogSelectButton {
-            id: addItemContainer
-
-            rootParent: root.flickable
-            visible: root.addableIcons.length > 0
-            icon: "add"
-            label: qsTr("Add entry")
-            header: qsTr("Add new entry")
-            acceptLabel: qsTr("Add")
-
-            model: root.addableIcons
-
-            onAccepted: {
-                if (selectedItem)
-                    GlobalConfig.bar.statusIcons.insert({ id: selectedItem, enabled: true });
-            }
+        SectionHeader {
+            text: qsTr("Network")
         }
 
         ToggleRow {
             Layout.fillWidth: true
+            first: true
+            last: true
             text: qsTr("Wi-Fi")
             subtext: qsTr("Show the Wi-Fi icon alongside the network icon")
             reset: ({ node: GlobalConfig.bar.status, setting: "showWifi" })
             checked: Config.bar.status.showWifi
             onToggled: GlobalConfig.bar.status.showWifi = checked
-        }
-
-        SectionHeader {
-            text: qsTr("Behavior")
-        }
-
-        ToggleRow {
-            first: true
-            last: true
-            text: qsTr("Popout on hover")
-            subtext: qsTr("Show a details popout when hovering the status icons")
-            reset: ({ node: GlobalConfig.bar.popouts, setting: "statusIcons" })
-            checked: Config.bar.popouts.statusIcons
-            onToggled: GlobalConfig.bar.popouts.statusIcons = checked
         }
     }
 }

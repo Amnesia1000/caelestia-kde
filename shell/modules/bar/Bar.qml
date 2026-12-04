@@ -44,12 +44,29 @@ Item {
 
     property var leftEntries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "left")
     property var middleEntries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "middle")
-    // The right layout is the unified tray plus the clock. The widgets that go
-    // inside the tray come from systemTrayEntries; they are not drawn a second
-    // time by this layout.
-    property var rightEntries: BarWidgets.rightLayoutEntries({ entries: Config.bar.entries })
-    readonly property var systemTrayEntries: BarWidgets.systemTrayEntries({ entries: Config.bar.entries })
-    readonly property bool systemTrayShowsIcons: BarWidgets.systemTrayShowsIcons({ entries: Config.bar.entries })
+    property var rightEntries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "right")
+    readonly property var leftTrayEntries: BarWidgets.trayBarItemsFor({ entries: Config.bar.entries }, "left")
+    readonly property var middleTrayEntries: BarWidgets.trayBarItemsFor({ entries: Config.bar.entries }, "middle")
+    readonly property var rightTrayEntries: BarWidgets.trayBarItemsFor({ entries: Config.bar.entries }, "right")
+    readonly property var leftStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "left")
+    readonly property var middleStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "middle")
+    readonly property var rightStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "right")
+
+    function trayEntriesFor(zone: string): var {
+        if (zone === "left")
+            return leftTrayEntries;
+        if (zone === "middle")
+            return middleTrayEntries;
+        return rightTrayEntries;
+    }
+
+    function statusEntriesFor(zone: string): var {
+        if (zone === "left")
+            return leftStatusEntries;
+        if (zone === "middle")
+            return middleStatusEntries;
+        return rightStatusEntries;
+    }
 
     function resetHover(): void {
         if (currentHoveredItem)
@@ -66,10 +83,11 @@ Item {
             if (localPos.x >= 0 && localPos.x <= layout.width && localPos.y >= 0 && localPos.y <= layout.height) {
                 let ch = layout.childAt(localPos.x, localPos.y);
                 if (ch && ch.hasOwnProperty("id")) {
-                    if (ch.id === "tray" && ch.item && typeof ch.item.widgetAt === "function") {
+                    if ((ch.id === "tray" || ch.id === "statusIcons" || ch.id === "pinnedTray") && ch.item && typeof ch.item.widgetAt === "function") {
                         const inner = ch.item.widgetAt(root, x, y);
                         if (inner) {
-                            root.hoveredTray = ch;
+                            if (ch.id === "tray")
+                                root.hoveredTray = ch;
                             return inner;
                         }
                     }

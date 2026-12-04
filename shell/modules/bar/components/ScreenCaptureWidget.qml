@@ -6,6 +6,7 @@ import Caelestia.Services
 import qs.components
 import qs.components.controls
 import qs.services
+import qs.modules.bar
 import qs.modules.bar.popouts as BarPopouts
 
 StyledRect {
@@ -14,9 +15,10 @@ StyledRect {
     required property var popouts
 
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
+    readonly property int barThickness: BarWidgets.barThickness
 
-    implicitWidth: Tokens.sizes.bar.innerWidth
-    implicitHeight: Tokens.sizes.bar.innerWidth
+    implicitWidth: root.barThickness
+    implicitHeight: root.barThickness
 
     color: (root.popouts.hasCurrent && (root.popouts.currentName === "screencapture" || root.popouts.currentName === "screencapturecontext"))
         ? Colours.palette.m3secondaryContainer
