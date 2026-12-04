@@ -21,12 +21,20 @@ ColumnLayout {
     required property bool isGlobalDragging
     required property string globalDragCompId
     required property string globalDragSourceList
+    required property real globalDragY
 
     property string selectedCategory: "all"
     property int modelRev: 0
 
     readonly property bool incomingDrag: root.isGlobalDragging && root.globalDragSourceList !== "library" && root.globalDragCompId.length > 0
     readonly property string incomingCategory: root.incomingDrag ? (root.metaFn(root.globalDragCompId)?.category ?? "utilities") : ""
+    readonly property real incomingTopOffset: {
+        if (!root.incomingDrag)
+            return 0;
+        const restingTop = root.mapToItem(root.dragLayer, 0, filterBar.y + filterBar.height + root.spacing).y;
+        const desired = (root.globalDragY + 25) - restingTop - sectionsColumn.implicitHeight / 2 - Tokens.padding.medium;
+        return Math.max(0, desired);
+    }
 
     readonly property var libraryItems: {
         const _ = root.modelRev;
@@ -187,6 +195,8 @@ ColumnLayout {
     }
 
     StyledRect {
+        id: filterBar
+
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         implicitHeight: filterRow.implicitHeight + Tokens.padding.smaller * 2
@@ -301,13 +311,28 @@ ColumnLayout {
     }
 
     StyledRect {
+        id: sectionsContainer
+
         Layout.fillWidth: true
         Layout.minimumWidth: 0
-        implicitHeight: Math.max(160, sectionsColumn.implicitHeight + Tokens.padding.medium * 2)
+        Layout.topMargin: root.incomingTopOffset
+        implicitHeight: Math.max(root.incomingDrag ? 0 : 160, sectionsColumn.implicitHeight + Tokens.padding.medium * 2)
         radius: Tokens.rounding.large
         color: root.dropOverlayActive ? Qt.alpha(Colours.palette.m3primaryContainer, 0.25) : Colours.palette.m3surfaceContainerLowest
         border.width: root.dropOverlayActive ? 2 : 1
         border.color: root.dropOverlayActive ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3outlineVariant, 0.35)
+
+        Behavior on Layout.topMargin {
+            Anim {
+                type: Anim.FastSpatial
+            }
+        }
+
+        Behavior on implicitHeight {
+            Anim {
+                type: Anim.FastSpatial
+            }
+        }
 
         Behavior on border.color {
             Anim {

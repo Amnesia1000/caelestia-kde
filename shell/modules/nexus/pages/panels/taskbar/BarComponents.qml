@@ -74,6 +74,7 @@ PageBase {
     property string globalDragCompId: ""
     property string globalDragSourceList: ""
     property string globalDragHoveredList: ""
+    property real globalDragStartY: 0
     property bool trayExpanded: true
     property bool statusExpanded: true
     property bool saving: false
@@ -638,6 +639,7 @@ PageBase {
             isGlobalDragging: root.isGlobalDragging
             globalDragCompId: root.globalDragCompId
             globalDragSourceList: root.globalDragSourceList
+            globalDragY: root.globalDragStartY
             onResetRequested: root.resetToDefaults()
             onMoveToZoneRequested: (compId, zone) => root.moveItemToZone(compId, zone)
             onDragStarted: compId => {
@@ -814,6 +816,7 @@ PageBase {
                     const start = activeDelegate.mapToItem(root.flickable.contentItem, 0, 0);
                     delegateWrapper.dragStartX = start.x;
                     delegateWrapper.dragStartY = start.y;
+                    root.globalDragStartY = start.y;
                     root.globalDragCompId = compId;
                     root.globalDragSourceList = sourceList;
                     root.globalDragHoveredList = sourceList;
