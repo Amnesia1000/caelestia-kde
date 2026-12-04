@@ -1101,19 +1101,29 @@ StyledWindow {
             deformMatrix: dashBg.deformMatrix
         }
         BlurMask {
-            // Nothing is blurred behind the box: it is drawn on a surface of its own, and
-            // a blur cut to the plate it does not have covers it only in part, which reads
-            // as the box being split across its middle.
-            target: popoutBg.ownsSurface ? null : panels.popoutsWrapper
+            readonly property real trayInset: popoutBg.ownsSurface ? ((panels.popouts.current?.popoutMargin ?? Tokens.padding.small) * (panels.popouts.current?.scaleOffset ?? 1) + 1) : 0
+            readonly property real trayOffset: panels.popoutsWrapper.offsetScale
+            readonly property real trayAnimScale: Math.max(0.01, 1 - trayOffset)
+            readonly property string trayPos: panels.popoutsWrapper.activePanel.position
+            readonly property real traySlide: popoutBg.ownsSurface ? ((panels.popoutsWrapper.isHorizontal ? panels.popouts.nonAnimHeight : panels.popouts.nonAnimWidth) + 5) * trayOffset : 0
+            readonly property real trayLeading: Math.max(0, trayInset - traySlide)
+            readonly property real trayTrailing: trayInset + 5 * trayOffset
+            readonly property real trayTopInset: !popoutBg.ownsSurface ? 0 : (trayPos === "top" ? trayLeading : trayPos === "bottom" ? trayTrailing : trayInset) / trayAnimScale
+            readonly property real trayBottomInset: !popoutBg.ownsSurface ? 0 : (trayPos === "bottom" ? trayLeading : trayPos === "top" ? trayTrailing : trayInset) / trayAnimScale
+            readonly property real trayLeftInset: !popoutBg.ownsSurface ? 0 : (trayPos === "left" ? trayLeading : trayPos === "right" ? trayTrailing : trayInset) / trayAnimScale
+            readonly property real trayRightInset: !popoutBg.ownsSurface ? 0 : (trayPos === "right" ? trayLeading : trayPos === "left" ? trayTrailing : trayInset) / trayAnimScale
+
+            target: (popoutBg.ownsSurface && panels.popouts.content.opacity <= 0.05) ? null : panels.popoutsWrapper
             contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop - (popoutBg.connectedToSidebar ? Tokens.spacing.extraLarge + 10 + Tokens.rounding.extraLarge : 0)
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: panels.popoutsWrapper.vAnchor
-            hAnchor: panels.popoutsWrapper.hAnchor
+            blurOffsetTop: root.blurOffsetTop + trayTopInset - (popoutBg.connectedToSidebar ? Tokens.spacing.extraLarge + 10 + Tokens.rounding.extraLarge : 0)
+            blurOffsetBottom: root.blurOffsetBottom + trayBottomInset
+            blurOffsetLeft: root.blurOffsetLeft + trayLeftInset
+            blurOffsetRight: root.blurOffsetRight + trayRightInset
+            vAnchor: popoutBg.ownsSurface ? "none" : panels.popoutsWrapper.vAnchor
+            hAnchor: popoutBg.ownsSurface ? "none" : panels.popoutsWrapper.hAnchor
             offsetScale: panels.popoutsWrapper.offsetScale
-            deformMatrix: popoutBg.deformMatrix
+            radius: popoutBg.ownsSurface ? Math.max(0, (panels.popouts.current?.radius ?? Tokens.rounding.large) - 1) : Surface.panelRounding
+            deformMatrix: popoutBg.ownsSurface ? Qt.matrix4x4() : popoutBg.deformMatrix
         }
         BlurMask {
             target: panels.utilities

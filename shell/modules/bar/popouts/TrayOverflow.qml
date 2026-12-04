@@ -28,6 +28,9 @@ Item {
     // It draws that surface itself, so the drawer puts nothing behind it: a plate or a
     // blur of its own would only show at the edges, offset from the panel they back.
     readonly property bool popoutOwnSurface: true
+    readonly property string vAnchor: "none"
+    readonly property string hAnchor: "none"
+    readonly property real radius: Tokens.rounding.large * root.scaleOffset
 
     readonly property var items: TrayRegistry.overflowItems
     // The icon under the pointer and what it is called. The box is a popout of its own,

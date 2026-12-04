@@ -552,10 +552,10 @@ test_the_box_is_the_size_its_cells_are() {
         "and is kept out of the blob the panels are merged into, which draws its shape whatever the plate does"
     assert_file_contains "$content_window" 'visible: popoutBg.shown' \
         "so the shared popout plate stays down for it"
-    assert_file_contains "$content_window" 'target: popoutBg.ownsSurface ? null : panels.popoutsWrapper' \
-        "and nothing is blurred where that plate would have been, which showed as the box split across its middle"
+    assert_file_contains "$content_window" 'target: (popoutBg.ownsSurface && panels.popouts.content.opacity <= 0.05) ? null : panels.popoutsWrapper' \
+        "and the blur mask tracks the wrapper's closing animation and hides once the box fades out"
     local wrapper="$REPO_ROOT/shell/modules/bar/popouts/Wrapper.qml"
-    assert_file_contains "$wrapper" 'readonly property bool currentOwnsSurface: (content.item as Content)?.currentOwnsSurface ?? false' \
+    assert_file_contains "$wrapper" 'readonly property bool currentOwnsSurface: ((content.item as Content)?.currentOwnsSurface ?? false) || currentName === "trayOverflow"' \
         "a popout's own answer about its surface reaches the drawer"
     assert_file_contains "$TRAY_OVERFLOW" 'anchors.centerIn: parent
                     visible: !widgetCell.isIcon' \
