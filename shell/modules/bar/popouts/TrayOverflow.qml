@@ -19,6 +19,7 @@ Item {
     required property var popouts
     property real scaleOffset: 1.0
     property real fontScale: 1.0
+    property bool ready: false
     property bool _isSidebarOpen: false
     // The box is its own surface, the same wash the tray's pill is drawn in, so it reads
     // as one panel whether it hangs over the bar or past it. Its frame is only the room
@@ -142,17 +143,24 @@ Item {
     width: implicitWidth
     height: implicitHeight
 
-    Component.onCompleted: TrayDrag.register(root)
+    Component.onCompleted: {
+        TrayDrag.register(root);
+        Qt.callLater(() => root.ready = true);
+    }
 
     Component.onDestruction: TrayDrag.unregister(root)
 
     Behavior on implicitWidth {
+        enabled: root.ready
+
         Anim {
             type: Anim.DefaultSpatial
         }
     }
 
     Behavior on implicitHeight {
+        enabled: root.ready
+
         Anim {
             type: Anim.DefaultSpatial
         }
