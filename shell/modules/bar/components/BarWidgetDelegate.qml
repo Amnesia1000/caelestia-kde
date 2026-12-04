@@ -125,6 +125,7 @@ DelegateChooser {
             id: statusGroupLoader
 
             sourceComponent: StatusIcons {
+                zone: statusGroupLoader.zone
                 entries: root.bar ? root.bar.statusEntriesFor(statusGroupLoader.zone) : []
                 widgetDelegate: root
             }

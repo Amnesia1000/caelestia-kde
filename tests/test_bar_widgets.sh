@@ -509,7 +509,7 @@ test_a_move_lands_without_redrawing_the_row() {
         "the tray's icons keep their size: the row is rebuilt when the bar's list is written, not moved"
     assert_file_not_contains "$TRAY_OVERFLOW" 'from: 0' \
         "and the box's cells are not scaled in either"
-    assert_file_contains "$TRAY" 'zone: beforeId || source.kind === "widget" ? root.zone : undefined' \
+    assert_file_contains "$TRAY" 'zone: beforeId ? root.zone : undefined' \
         "a widget dropped on the bar is placed and moved in one write"
     assert_file_contains "$PLACEMENT" "function setPlacement(id: string, place: string, options: var): void" \
         "because placing and moving are one statement"

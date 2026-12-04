@@ -239,7 +239,7 @@ Item {
         const own = root.ownPoint(x, y);
         const p = root.mapFromItem(null, own.x, own.y);
         const reach = Math.round(root.barThickness * 0.5);
-        return p.x >= -reach && p.y >= -reach && p.x <= root.width + reach && p.y <= root.height + reach;
+        return p.x >= -4 && p.y >= -reach && p.x <= root.width + 4 && p.y <= root.height + reach;
     }
 
     // A drag that starts in the box is lifted from the popout's window and released
@@ -280,11 +280,21 @@ Item {
         const target = root.dropTarget(source.kind, source.kind === "icon" ? source.key : source.widgetId, x, y);
         const id = source.kind === "icon" ? TrayRegistry.rowOf(source.key) : source.widgetId;
         const beforeId = target?.id ?? "";
+        if (source.kind !== "icon") {
+            BarPlacements.setPlacement(id, BarPlacements.trayZone, {
+                beforeId: beforeId,
+                inStatusPill: false
+            });
+            if (root.inlineMode)
+                root.expanded = true;
+            return;
+        }
         // A drop on an icon takes that icon's place. One on empty bar space only says the
         // icon belongs on the bar, so its own place is kept where it has one.
         BarPlacements.setPlacement(id, "bar", {
-            zone: beforeId || source.kind === "widget" ? root.zone : undefined,
-            beforeId: beforeId
+            zone: beforeId ? root.zone : undefined,
+            beforeId: beforeId,
+            inStatusPill: false
         });
     }
 
@@ -348,10 +358,12 @@ Item {
     Connections {
         function onActiveChanged(): void {
             if (TrayDrag.active) {
-                Qt.callLater(() => {
-                    if (TrayDrag.active)
-                        root.openOverflow();
-                });
+                if (Config.bar.tray.compact && !root.inlineMode) {
+                    Qt.callLater(() => {
+                        if (TrayDrag.active && Config.bar.tray.compact && !root.inlineMode)
+                            root.openOverflow();
+                    });
+                }
             } else if (!root.hasOverflow) {
                 root.closeEmptyOverflow();
             }

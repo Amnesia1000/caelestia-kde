@@ -12,10 +12,12 @@ StyledRect {
 
     property var entries: []
     property var widgetDelegate: null
+    property string zone: "right"
 
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
-    readonly property int barThickness: BarWidgets.barThickness
+    readonly property int barThickness: Math.round(Tokens.sizes.bar.innerWidth * Math.max(0.6, !isNaN(Config.bar.scale) ? Config.bar.scale : 1.0))
     readonly property int padding: Tokens.padding.large
+    readonly property int spacing: Tokens.spacing.small
 
     function widgetAt(barItem: var, x: real, y: real): var {
         const p = layout.mapFromItem(barItem, x, y);
@@ -29,12 +31,78 @@ StyledRect {
         return null;
     }
 
+    function ownPoint(x: real, y: real): point {
+        return TrayDrag.toLocal(root.Window.window, x, y);
+    }
+
+    function onDragScreen(window: var): bool {
+        const mine = root.Window.window;
+        if (!window || !mine)
+            return false;
+        return !window.screen || !mine.screen || window.screen === mine.screen;
+    }
+
+    function nearPill(x: real, y: real): bool {
+        const own = root.ownPoint(x, y);
+        const p = root.mapFromItem(null, own.x, own.y);
+        const reach = Math.round(root.barThickness * 0.5);
+        return p.x >= -4 && p.y >= -reach && p.x <= root.width + 4 && p.y <= root.height + reach;
+    }
+
+    function dropTarget(x: real, y: real): var {
+        const own = root.ownPoint(x, y);
+        const p = layout.mapFromItem(null, own.x, own.y);
+        const along = root.isHorizontal ? p.x : p.y;
+        let best = null;
+        let bestDist = Infinity;
+        for (let i = 0; i < widgetItems.count; i++) {
+            const child = widgetItems.itemAt(i);
+            if (!child || !child.visible)
+                continue;
+            const start = root.isHorizontal ? child.x : child.y;
+            const size = root.isHorizontal ? child.width : child.height;
+            if (along >= start && along <= start + size)
+                return child;
+            const dist = Math.abs(along - (start + size / 2));
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = child;
+            }
+        }
+        return best;
+    }
+
+    function trayDropAt(window: var, x: real, y: real): bool {
+        if (!root.visible || !root.onDragScreen(window))
+            return false;
+        if (TrayDrag.kind === "icon" || !BarWidgets.isContainerAllowed(TrayDrag.widgetId))
+            return false;
+        return root.nearPill(x, y);
+    }
+
+    function trayDrop(source: var, x: real, y: real): void {
+        if (!source || source.kind === "icon" || !BarWidgets.isContainerAllowed(source.widgetId))
+            return;
+
+        const target = root.dropTarget(x, y);
+        const beforeId = target?.id ?? "";
+        BarPlacements.setPlacement(source.widgetId, "bar", {
+            zone: root.zone,
+            beforeId: beforeId,
+            inStatusPill: true
+        });
+    }
+
     visible: widgetItems.count > 0
     implicitWidth: root.isHorizontal ? (widgetItems.count > 0 ? layout.implicitWidth + root.padding * 2 : 0) : root.barThickness
     implicitHeight: root.isHorizontal ? root.barThickness : (widgetItems.count > 0 ? layout.implicitHeight + root.padding * 2 : 0)
     color: Colours.tPalette.m3surfaceContainer
     radius: Tokens.rounding.full
     clip: true
+
+    Component.onCompleted: TrayDrag.register(root)
+
+    Component.onDestruction: TrayDrag.unregister(root)
 
     GridLayout {
         id: layout
@@ -44,8 +112,8 @@ StyledRect {
         columns: root.isHorizontal ? -1 : 1
         rows: root.isHorizontal ? 1 : -1
         flow: root.isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
-        columnSpacing: Tokens.spacing.small
-        rowSpacing: Tokens.spacing.small
+        columnSpacing: root.spacing
+        rowSpacing: root.spacing
 
         Repeater {
             id: widgetItems
@@ -54,5 +122,18 @@ StyledRect {
             delegate: root.widgetDelegate
         }
     }
-}
 
+    StyledRect {
+        id: dropMarker
+
+        readonly property var slot: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y) ? root.dropTarget(TrayDrag.pos.x, TrayDrag.pos.y) : null
+
+        visible: root.isHorizontal && dropMarker.slot !== null
+        width: Tokens.padding.extraSmall
+        height: Math.round(root.barThickness * 0.6)
+        radius: Tokens.rounding.full
+        color: Colours.palette.m3primary
+        x: dropMarker.slot ? Math.round(dropMarker.slot.mapToItem(root, 0, 0).x - root.spacing / 2 - width / 2) : 0
+        y: Math.round((root.height - height) / 2)
+    }
+}
