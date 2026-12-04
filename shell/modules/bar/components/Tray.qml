@@ -14,7 +14,7 @@ Item {
     readonly property alias layout: layout
     readonly property alias expandIcon: expandIcon
 
-    readonly property int padding: widgetItems.count > 0 ? Tokens.padding.small : 0
+    readonly property int padding: root.hasBackground && widgetItems.count > 0 ? Tokens.padding.large : (widgetItems.count > 0 ? Tokens.padding.small : 0)
     readonly property int spacing: Tokens.spacing.small
 
     property var widgetEntries: []
@@ -23,6 +23,7 @@ Item {
     property string zone: "right"
     property bool expanded: false
     property bool inlineClosing: false
+    readonly property bool hasBackground: Config.bar.tray.background
     readonly property bool inlineMode: Config.bar.tray.compact && Config.bar.tray.style === "inline"
     readonly property var inlineExtraEntries: {
         if (Config.bar.tray.compact && (!root.inlineMode || (!root.expanded && !root.inlineClosing)))
@@ -56,7 +57,6 @@ Item {
         return extra;
     }
     readonly property var effectiveEntries: root.widgetEntries.concat(root.inlineExtraEntries)
-    readonly property bool hasBackground: false
 
     property var popouts
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
@@ -450,7 +450,7 @@ Item {
     StyledRect {
         id: surface
 
-        readonly property bool filled: false
+        readonly property bool filled: root.hasBackground && widgetItems.count > 0
 
         x: root.isHorizontal ? (root.inlineMode ? 0 : root.arrowSize + root.arrowGap) : 0
         y: root.isHorizontal ? 0 : (root.inlineMode ? 0 : root.arrowSize + root.arrowGap)
@@ -458,7 +458,7 @@ Item {
         height: root.isHorizontal ? root.height : Math.max(0, root.height - root.arrowSize - root.arrowGap)
         clip: true
 
-        color: "transparent"
+        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, surface.filled ? Colours.tPalette.m3surfaceContainer.a : 0)
         radius: Tokens.rounding.full
 
         // icon-level
