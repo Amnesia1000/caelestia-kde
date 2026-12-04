@@ -543,18 +543,13 @@ ColumnLayout {
 
         height: 54
 
-        StyledRect {
+        Item {
             id: cardSurface
 
             readonly property bool morphToActive: cardDragArea.drag.active && root.globalDragHoveredList !== "library"
 
-            width: morphToActive && root.activeRowWidth > 0 ? root.activeRowWidth : cardWrapper.width
-            height: morphToActive ? 50 : cardWrapper.height
-            radius: morphToActive ? Tokens.rounding.medium : Tokens.rounding.large
-            color: cardWrapper.isDropPreview ? Qt.alpha(Colours.palette.m3primaryContainer, 0.45) : (cardDragArea.containsMouse ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surfaceContainer)
-            border.width: cardWrapper.isDropPreview ? 1.5 : 1
-            border.color: cardWrapper.isDropPreview ? Colours.palette.m3primary : (cardDragArea.containsMouse ? Qt.alpha(Colours.palette.m3primary, 0.45) : Qt.alpha(Colours.palette.m3outlineVariant, 0.25))
-            opacity: cardWrapper.isDropPreview ? 0.9 : (cardWrapper.available ? 1.0 : 0.65)
+            width: cardWrapper.width
+            height: cardWrapper.height
             scale: cardDragArea.containsPress ? 0.98 : (cardDragArea.containsMouse ? 1.02 : 1.0)
             Drag.active: cardDragArea.drag.active
             Drag.source: cardWrapper
@@ -577,39 +572,52 @@ ColumnLayout {
                 }
             }
 
-            Behavior on width {
-                Anim {
-                    type: Anim.FastSpatial
-                }
-            }
-
-            Behavior on height {
-                Anim {
-                    type: Anim.FastSpatial
-                }
-            }
-
-            Behavior on radius {
-                Anim {
-                    type: Anim.FastSpatial
-                }
-            }
-
-            Behavior on opacity {
-                Anim {
-                    type: Anim.FastEffects
-                }
-            }
-
-            Behavior on border.color {
-                Anim {
-                    type: Anim.FastEffects
-                }
-            }
-
             Behavior on scale {
                 Anim {
                     type: Anim.FastSpatial
+                }
+            }
+
+            StyledRect {
+                id: cardVisual
+
+                anchors.centerIn: parent
+                width: (cardSurface.morphToActive && root.activeRowWidth > 0) ? root.activeRowWidth : cardSurface.width
+                height: cardSurface.morphToActive ? 50 : cardSurface.height
+                radius: cardSurface.morphToActive ? Tokens.rounding.medium : Tokens.rounding.large
+                color: cardWrapper.isDropPreview ? Qt.alpha(Colours.palette.m3primaryContainer, 0.45) : (cardDragArea.containsMouse ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surfaceContainer)
+                border.width: cardWrapper.isDropPreview ? 1.5 : 1
+                border.color: cardWrapper.isDropPreview ? Colours.palette.m3primary : (cardDragArea.containsMouse ? Qt.alpha(Colours.palette.m3primary, 0.45) : Qt.alpha(Colours.palette.m3outlineVariant, 0.25))
+                opacity: cardWrapper.isDropPreview ? 0.9 : (cardWrapper.available ? 1.0 : 0.65)
+
+                Behavior on width {
+                    Anim {
+                        type: Anim.FastSpatial
+                    }
+                }
+
+                Behavior on height {
+                    Anim {
+                        type: Anim.FastSpatial
+                    }
+                }
+
+                Behavior on radius {
+                    Anim {
+                        type: Anim.FastSpatial
+                    }
+                }
+
+                Behavior on opacity {
+                    Anim {
+                        type: Anim.FastEffects
+                    }
+                }
+
+                Behavior on border.color {
+                    Anim {
+                        type: Anim.FastEffects
+                    }
                 }
             }
 
@@ -640,7 +648,7 @@ ColumnLayout {
             }
 
             RowLayout {
-                anchors.fill: parent
+                anchors.fill: cardVisual
                 anchors.margins: Tokens.padding.small
                 spacing: Tokens.spacing.small
 

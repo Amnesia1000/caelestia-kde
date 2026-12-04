@@ -800,18 +800,13 @@ PageBase {
             onPositionChanged: drag => handleDrag(drag)
         }
 
-        ConnectedRect {
+        Item {
             id: activeDelegate
 
             readonly property bool morphToLibrary: delegateWrapper.isDraggingThis && root.globalDragHoveredList === "library"
 
-            width: morphToLibrary ? libraryPane.cardWidth : delegateWrapper.width
-            height: morphToLibrary ? 54 : 50
-            radius: morphToLibrary ? Tokens.rounding.large : Tokens.rounding.medium
-            color: isPlaceholder ? "transparent" : (sourceList !== "library" ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surfaceContainerLowest)
-            border.width: isPlaceholder ? 1 : 0
-            border.color: Colours.palette.m3outline
-            opacity: isPlaceholder ? 0.2 : (delegateWrapper.isAvailable ? 1.0 : 0.6)
+            width: delegateWrapper.width
+            height: 50
             scale: 1.0
             Drag.active: activeDragArea.drag.active
             Drag.source: delegateWrapper
@@ -830,13 +825,27 @@ PageBase {
                 PropertyChanges { target: activeDelegate; scale: NexusStyle.dragScale }
             }
 
-            Behavior on width { Anim { type: Anim.FastSpatial } }
-            Behavior on height { Anim { type: Anim.FastSpatial } }
-            Behavior on radius { Anim { type: Anim.FastSpatial } }
             Behavior on scale { Anim { type: Anim.FastSpatial } }
 
             ToolTip.visible: delegateWrapper.rejectedMsgActive
             ToolTip.text: qsTr("Non supported item")
+
+            ConnectedRect {
+                id: activeVisual
+
+                anchors.centerIn: parent
+                width: activeDelegate.morphToLibrary ? libraryPane.cardWidth : activeDelegate.width
+                height: activeDelegate.morphToLibrary ? 54 : activeDelegate.height
+                radius: activeDelegate.morphToLibrary ? Tokens.rounding.large : Tokens.rounding.medium
+                color: isPlaceholder ? "transparent" : (sourceList !== "library" ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surfaceContainerLowest)
+                border.width: isPlaceholder ? 1 : 0
+                border.color: Colours.palette.m3outline
+                opacity: isPlaceholder ? 0.2 : (delegateWrapper.isAvailable ? 1.0 : 0.6)
+
+                Behavior on width { Anim { type: Anim.FastSpatial } }
+                Behavior on height { Anim { type: Anim.FastSpatial } }
+                Behavior on radius { Anim { type: Anim.FastSpatial } }
+            }
 
             MouseArea {
                 id: activeDragArea
@@ -870,8 +879,8 @@ PageBase {
             }
 
             StateLayer {
-                anchors.fill: parent
-                radius: Tokens.rounding.medium
+                anchors.fill: activeVisual
+                radius: activeVisual.radius
                 acceptedButtons: Qt.NoButton
                 color: Colours.palette.m3onSurface
                 opacity: activeDragArea.containsMouse && !isPlaceholder && !isDraggingThis ? 0.08 : 0
@@ -880,7 +889,7 @@ PageBase {
             }
 
             RowLayout {
-                anchors.fill: parent
+                anchors.fill: activeVisual
                 anchors.margins: Tokens.padding.medium
                 spacing: Tokens.spacing.small
                 visible: !isPlaceholder
