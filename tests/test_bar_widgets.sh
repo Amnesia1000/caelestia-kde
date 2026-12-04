@@ -160,7 +160,7 @@ test_the_right_zone_is_one_system_tray_plus_the_clock() {
 test_the_tray_arrow_opens_a_hidden_icons_panel() {
     assert_file_contains "$TRAY" 'readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(GlobalConfig.bar).length > 0' \
         "the tray checks both overflow icons and overflow bar widgets"
-    assert_file_contains "$TRAY" 'readonly property bool showArrow: root.hasOverflow' \
+    assert_file_contains "$TRAY" 'readonly property bool showArrow: Config.bar.tray.compact && root.hasOverflow' \
         "the chevron stays hidden when the overflow box is empty"
     assert_file_contains "$TRAY" 'function closeEmptyOverflow(): void' \
         "the overflow box closes when a drag ends or its last item leaves and it is empty"

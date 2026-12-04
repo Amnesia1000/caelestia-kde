@@ -24,6 +24,8 @@ PageBase {
 
         SelectRow {
             first: true
+            enabled: Config.bar.tray.compact
+            opacity: enabled ? 1.0 : 0.5
             label: qsTr("Tray style")
             subtext: qsTr("Choose between the overflow box and expanding inline on the bar")
             active: menuItems.find(item => item.value === Config.bar.tray.style) ?? menuItems[0]

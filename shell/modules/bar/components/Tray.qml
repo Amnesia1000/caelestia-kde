@@ -23,9 +23,9 @@ Item {
     property string zone: "right"
     property bool expanded: false
     property bool inlineClosing: false
-    readonly property bool inlineMode: Config.bar.tray.style === "inline"
+    readonly property bool inlineMode: Config.bar.tray.compact && Config.bar.tray.style === "inline"
     readonly property var inlineExtraEntries: {
-        if (!root.inlineMode || (!root.expanded && !root.inlineClosing))
+        if (Config.bar.tray.compact && (!root.inlineMode || (!root.expanded && !root.inlineClosing)))
             return [];
         const extra = [];
         const seen = {};
@@ -65,7 +65,7 @@ Item {
     readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(GlobalConfig.bar).length > 0
     // Only show the chevron when the overflow box actually holds icons or widgets;
     // dragging off the bar opens the box as a drop target on its own.
-    readonly property bool showArrow: root.hasOverflow
+    readonly property bool showArrow: Config.bar.tray.compact && root.hasOverflow
 
     readonly property real nonAnimHeight: {
         if (isHorizontal)
@@ -207,6 +207,9 @@ Item {
     // can be picked from without the pointer having to stay on them. Clicking it again
     // — or clicking anywhere else — closes it.
     function toggleOverflow(): void {
+        if (!Config.bar.tray.compact)
+            return;
+
         if (root.inlineMode) {
             if (!root.hasOverflow && !root.expanded)
                 return;
