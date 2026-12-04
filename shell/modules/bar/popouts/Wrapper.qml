@@ -28,7 +28,7 @@ Item {
     // survives the close animation; isContextPopout also requires one to be open.
     readonly property bool currentIsContext: (content.item as Content)?.currentIsContext ?? false
     // A popout that draws its own surface asks the drawer for nothing behind it.
-    readonly property bool currentOwnsSurface: (content.item as Content)?.currentOwnsSurface ?? false
+    readonly property bool currentOwnsSurface: ((content.item as Content)?.currentOwnsSurface ?? false) || currentName === "trayOverflow"
     // An open popout sits where a name drawn over a bar icon would land, so the names stay
     // back while one is open. The tray's box draws its own surface and hangs clear of the
     // bar, so it is no reason to keep them back.
