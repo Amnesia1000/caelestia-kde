@@ -533,7 +533,7 @@ test_the_box_is_the_size_its_cells_are() {
         "and as tall"
     assert_file_not_contains "$TRAY_OVERFLOW" 'grid.implicitWidth' \
         "measuring the grid instead is what let one wide widget open the box halfway across the screen"
-    assert_file_contains "$TRAY_OVERFLOW" 'readonly property int minColumns: 3' \
+    assert_file_contains "$TRAY_OVERFLOW" 'readonly property int minColumns: 2' \
         "a box keeps room for a few icons before it holds any"
     assert_file_contains "$TRAY_OVERFLOW" 'readonly property int minRows: 2' \
         "in both directions, so one icon is not a hole the size of one icon"
