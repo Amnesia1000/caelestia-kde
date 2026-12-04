@@ -473,14 +473,6 @@ PageBase {
                 color: Colours.palette.m3onSurfaceVariant
             }
 
-            Text {
-                Layout.fillWidth: true
-                text: qsTr("Drag components into Status icons to combine them into its bar pill, or into System tray to place them in its overflow box.")
-                font: Tokens.font.body.small
-                color: Colours.palette.m3onSurfaceVariant
-                wrapMode: Text.WordWrap
-            }
-
             StyledRect {
                 Layout.fillWidth: true
                 implicitHeight: Math.max(root.emptyZoneHeight, leftList.contentHeight + root.zonePadding * 2)
