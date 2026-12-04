@@ -431,6 +431,8 @@ StyledWindow {
             Config.screen: root.screen.name
         }
         BlobRect {
+            id: islandBarBg
+
             visible: bar.isIsland && !visibilities.overview
             group: (bar.isIsland && !visibilities.overview) ? blobGroup : null
             x: bar.x
@@ -572,14 +574,14 @@ StyledWindow {
             id: popoutBg
 
             readonly property var activePanel: panels.popoutsWrapper.activePanel
-            // The tray's box brings its own surface, so a plate under it is a second
-            // panel saying nothing.
             readonly property bool ownsSurface: panels.popouts.currentOwnsSurface
+            readonly property bool isFloatingTray: panels.popouts.currentName === "trayOverflow"
+            readonly property real trayMargin: isFloatingTray ? ((panels.popouts.current?.popoutMargin ?? Tokens.padding.small) * (panels.popouts.current?.scaleOffset ?? 1)) : 0
+            readonly property real trayHInset: isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayMargin : trayMargin * (1 - panels.popoutsWrapper.offsetScale)) : 0
+            readonly property real trayVInset: isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayMargin * (1 - panels.popoutsWrapper.offsetScale) : trayMargin) : 0
             property real extraShift: (panels.popouts.isDetached || activePanel.isIsland) ? 0 : 0.2
             property bool connectedToSidebar: activePanel === bar && (activePanel.position === "top" || activePanel.position === "bottom") && panels.popouts.sidebarOpen && panels.popouts.implicitWidth <= Visibilities.sidebarWidthFor(Tokens.sizes.sidebar.width) + 1 && !panels.popouts.isDockPopout
 
-            // Hiding the plate is not enough to keep it out of the way: it is merged into
-            // the blob the panels share, and that shape is drawn whatever this item does.
             readonly property bool shown: panel.visible && !popoutBg.ownsSurface
 
             visible: popoutBg.shown
@@ -587,27 +589,28 @@ StyledWindow {
 
             panel: panels.popoutsWrapper
             deformAmount: connectedToSidebar ? 0.03 : (panels.popouts.isDetached ? 0.05 : panels.popouts.hasCurrent ? 0.15 : 0.1)
-            exclude: connectedToSidebar ? [sidebarBg] : []
+            exclude: connectedToSidebar ? [sidebarBg] : (isFloatingTray && bar.isIsland && panels.popoutsWrapper.offsetScale <= 0.08 ? [islandBarBg] : [])
             x: {
-                const shift = activePanel.isIsland ? 0 : extraShift;
-                const baseX = panels.popoutsWrapper.x + panels.leftMargin;
+                const shift = activePanel.isIsland ? 0 : (isFloatingTray ? extraShift * panels.popoutsWrapper.offsetScale : extraShift);
+                const baseX = panels.popoutsWrapper.x + panels.leftMargin + trayHInset;
                 if (activePanel.position === "left")
                     return baseX - panels.popoutsWrapper.width * shift;
                 return baseX;
             }
             implicitWidth: {
-                const shift = activePanel.isIsland ? 0 : extraShift;
+                const shift = activePanel.isIsland ? 0 : (isFloatingTray ? extraShift * panels.popoutsWrapper.offsetScale : extraShift);
+                const baseW = Math.max(0, panels.popoutsWrapper.width - trayHInset * 2);
                 if (activePanel.position === "left" || activePanel.position === "right")
-                    return panels.popoutsWrapper.width * (1 + shift);
-                return panels.popoutsWrapper.width;
+                    return baseW * (1 + shift);
+                return baseW;
             }
             bottomLeftRadius: activePanel.isIsland ? radius : ((activePanel.position === "top" && connectedToSidebar) ? 0 : radius)
             bottomRightRadius: activePanel.isIsland ? radius : ((activePanel.position === "top" && connectedToSidebar) ? 0 : radius)
             topLeftRadius: activePanel.isIsland ? radius : ((activePanel.position === "bottom" && connectedToSidebar) ? 0 : radius)
             topRightRadius: activePanel.isIsland ? radius : ((activePanel.position === "bottom" && connectedToSidebar) ? 0 : radius)
             y: {
-                const shift = activePanel.isIsland ? 0 : extraShift;
-                const baseY = panels.popoutsWrapper.y + panels.topMargin;
+                const shift = activePanel.isIsland ? 0 : (isFloatingTray ? extraShift * panels.popoutsWrapper.offsetScale : extraShift);
+                const baseY = panels.popoutsWrapper.y + panels.topMargin + trayVInset;
                 if (activePanel.position === "top")
                     return baseY - panels.popoutsWrapper.height * shift;
                 if (activePanel.position === "bottom" && connectedToSidebar)
@@ -615,13 +618,14 @@ StyledWindow {
                 return baseY;
             }
             implicitHeight: {
-                const shift = activePanel.isIsland ? 0 : extraShift;
+                const shift = activePanel.isIsland ? 0 : (isFloatingTray ? extraShift * panels.popoutsWrapper.offsetScale : extraShift);
+                const baseH = Math.max(0, panels.popoutsWrapper.height - trayVInset * 2);
                 if (activePanel.position === "top" || activePanel.position === "bottom") {
-                    let h = panels.popoutsWrapper.height * (1 + shift);
+                    let h = baseH * (1 + shift);
                     if (connectedToSidebar) h += Tokens.spacing.extraLarge + 10;
                     return h;
                 }
-                return panels.popoutsWrapper.height;
+                return baseH;
             }
 
             Behavior on extraShift {
@@ -1101,29 +1105,22 @@ StyledWindow {
             deformMatrix: dashBg.deformMatrix
         }
         BlurMask {
-            readonly property real trayInset: popoutBg.ownsSurface ? ((panels.popouts.current?.popoutMargin ?? Tokens.padding.small) * (panels.popouts.current?.scaleOffset ?? 1) + 1) : 0
-            readonly property real trayOffset: panels.popoutsWrapper.offsetScale
-            readonly property real trayAnimScale: Math.max(0.01, 1 - trayOffset)
-            readonly property string trayPos: panels.popoutsWrapper.activePanel.position
-            readonly property real traySlide: popoutBg.ownsSurface ? ((panels.popoutsWrapper.isHorizontal ? panels.popouts.nonAnimHeight : panels.popouts.nonAnimWidth) + 5) * trayOffset : 0
-            readonly property real trayLeading: Math.max(0, trayInset - traySlide)
-            readonly property real trayTrailing: trayInset + 5 * trayOffset
-            readonly property real trayTopInset: !popoutBg.ownsSurface ? 0 : (trayPos === "top" ? trayLeading : trayPos === "bottom" ? trayTrailing : trayInset) / trayAnimScale
-            readonly property real trayBottomInset: !popoutBg.ownsSurface ? 0 : (trayPos === "bottom" ? trayLeading : trayPos === "top" ? trayTrailing : trayInset) / trayAnimScale
-            readonly property real trayLeftInset: !popoutBg.ownsSurface ? 0 : (trayPos === "left" ? trayLeading : trayPos === "right" ? trayTrailing : trayInset) / trayAnimScale
-            readonly property real trayRightInset: !popoutBg.ownsSurface ? 0 : (trayPos === "right" ? trayLeading : trayPos === "left" ? trayTrailing : trayInset) / trayAnimScale
+            readonly property real trayInset: popoutBg.isFloatingTray ? ((panels.popouts.current?.popoutMargin ?? Tokens.padding.small) * (panels.popouts.current?.scaleOffset ?? 1)) : 0
+            readonly property real trayAnimScale: Math.max(0.01, 1 - panels.popoutsWrapper.offsetScale)
+            readonly property real trayHInset: popoutBg.isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayInset / trayAnimScale : trayInset) : 0
+            readonly property real trayVInset: popoutBg.isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayInset : trayInset / trayAnimScale) : 0
 
-            target: (popoutBg.ownsSurface && panels.popouts.content.opacity <= 0.05) ? null : panels.popoutsWrapper
+            target: panels.popoutsWrapper
             contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop + trayTopInset - (popoutBg.connectedToSidebar ? Tokens.spacing.extraLarge + 10 + Tokens.rounding.extraLarge : 0)
-            blurOffsetBottom: root.blurOffsetBottom + trayBottomInset
-            blurOffsetLeft: root.blurOffsetLeft + trayLeftInset
-            blurOffsetRight: root.blurOffsetRight + trayRightInset
-            vAnchor: popoutBg.ownsSurface ? "none" : panels.popoutsWrapper.vAnchor
-            hAnchor: popoutBg.ownsSurface ? "none" : panels.popoutsWrapper.hAnchor
+            blurOffsetTop: root.blurOffsetTop + trayVInset - (popoutBg.connectedToSidebar ? Tokens.spacing.extraLarge + 10 + Tokens.rounding.extraLarge : 0)
+            blurOffsetBottom: root.blurOffsetBottom + trayVInset
+            blurOffsetLeft: root.blurOffsetLeft + trayHInset
+            blurOffsetRight: root.blurOffsetRight + trayHInset
+            vAnchor: popoutBg.isFloatingTray ? "none" : panels.popoutsWrapper.vAnchor
+            hAnchor: popoutBg.isFloatingTray ? "none" : panels.popoutsWrapper.hAnchor
             offsetScale: panels.popoutsWrapper.offsetScale
-            radius: popoutBg.ownsSurface ? Math.max(0, (panels.popouts.current?.radius ?? Tokens.rounding.large) - 1) : Surface.panelRounding
-            deformMatrix: popoutBg.ownsSurface ? Qt.matrix4x4() : popoutBg.deformMatrix
+            radius: Surface.panelRounding
+            deformMatrix: popoutBg.deformMatrix
         }
         BlurMask {
             target: panels.utilities

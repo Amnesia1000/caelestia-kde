@@ -21,15 +21,9 @@ Item {
     property real fontScale: 1.0
     property bool ready: false
     property bool _isSidebarOpen: false
-    // The box is its own surface, the same wash the tray's pill is drawn in, so it reads
-    // as one panel whether it hangs over the bar or past it. Its frame is only the room
-    // the glyphs need to not sit under the pointer's edge.
+    // The box floats clear of the bar when open; its frame is only the room the glyphs
+    // need to not sit under the pointer's edge.
     readonly property real popoutMargin: Tokens.padding.small
-    // It draws that surface itself, so the drawer puts nothing behind it: a plate or a
-    // blur of its own would only show at the edges, offset from the panel they back.
-    readonly property bool popoutOwnSurface: true
-    readonly property string vAnchor: "none"
-    readonly property string hAnchor: "none"
     readonly property real radius: Tokens.rounding.large * root.scaleOffset
 
     readonly property var items: TrayRegistry.overflowItems
@@ -169,18 +163,17 @@ Item {
         }
     }
 
-    // The box draws its own panel, so the glyphs sit on one surface instead of the bar's
-    // colour above and the desktop below. It is mixed from the opaque palette: it hangs
-    // over the desktop, where the transparent one would barely show.
+    // Highlight the box border when a drag is hovering over it.
     StyledRect {
         anchors.fill: parent
         z: -1
         radius: Tokens.rounding.large * root.scaleOffset
-        color: Qt.alpha(Colours.palette.m3surfaceContainer, 0.92)
-        border.width: 1
-        border.color: root.targeted ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3outlineVariant, 0.45)
+        color: "transparent"
+        border.width: root.targeted ? 1.5 : 0
+        border.color: Colours.palette.m3primary
+        opacity: root.targeted ? 1 : 0
 
-        Behavior on border.color {
+        Behavior on opacity {
             Anim {}
         }
     }

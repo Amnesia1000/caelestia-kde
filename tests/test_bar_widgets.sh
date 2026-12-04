@@ -541,22 +541,19 @@ test_the_box_is_the_size_its_cells_are() {
         "the cells are spaced to be read apart from each other"
     assert_file_contains "$TRAY_OVERFLOW" 'readonly property real popoutMargin: Tokens.padding.small' \
         "its frame is only the room the glyphs need"
-    assert_file_contains "$TRAY_OVERFLOW" 'readonly property bool popoutOwnSurface: true' \
-        "it says it draws its own surface, so the drawer puts nothing behind it"
-    assert_file_contains "$TRAY_OVERFLOW" 'color: Qt.alpha(Colours.palette.m3surfaceContainer, 0.92)' \
-        "and draws it from the opaque palette, since the transparent one barely shows over the desktop"
     local content_window="$REPO_ROOT/shell/modules/drawers/ContentWindow.qml"
-    assert_file_contains "$content_window" 'readonly property bool ownsSurface: panels.popouts.currentOwnsSurface' \
-        "the box is the one popout that opens without a panel behind it"
-    assert_file_contains "$content_window" 'group: popoutBg.shown ? blobGroup : null' \
-        "and is kept out of the blob the panels are merged into, which draws its shape whatever the plate does"
-    assert_file_contains "$content_window" 'visible: popoutBg.shown' \
-        "so the shared popout plate stays down for it"
-    assert_file_contains "$content_window" 'target: (popoutBg.ownsSurface && panels.popouts.content.opacity <= 0.05) ? null : panels.popoutsWrapper' \
-        "and the blur mask tracks the wrapper's closing animation and hides once the box fades out"
+    assert_file_contains "$content_window" 'readonly property bool isFloatingTray: panels.popouts.currentName === "trayOverflow"' \
+        "the box uses popoutBg in blobGroup with a floating inset when open"
+    assert_file_contains "$content_window" 'exclude: connectedToSidebar ? [sidebarBg] : (isFloatingTray && bar.isIsland && panels.popoutsWrapper.offsetScale <= 0.08 ? [islandBarBg] : [])' \
+        "keeping it detached from the bar while open and morphing into the bar when opening or closing"
+    local clip_wrapper="$REPO_ROOT/shell/modules/bar/popouts/ClipWrapper.qml"
+    assert_file_contains "$clip_wrapper" 'readonly property real floatingGap:' \
+        "pushing the floating tray box past blobGroup smoothing when open"
+    assert_file_contains "$content_window" 'vAnchor: popoutBg.isFloatingTray ? "none" : panels.popoutsWrapper.vAnchor' \
+        "blurring all four rounded corners of the floating box"
     local wrapper="$REPO_ROOT/shell/modules/bar/popouts/Wrapper.qml"
-    assert_file_contains "$wrapper" 'readonly property bool currentOwnsSurface: ((content.item as Content)?.currentOwnsSurface ?? false) || currentName === "trayOverflow"' \
-        "a popout's own answer about its surface reaches the drawer"
+    assert_file_contains "$wrapper" 'readonly property bool blocksHoverNames: hasCurrent && !currentOwnsSurface && currentName !== "trayOverflow"' \
+        "and hover names stay active while the floating tray box is open"
     assert_file_contains "$TRAY_OVERFLOW" 'anchors.centerIn: parent
                     visible: !widgetCell.isIcon' \
         "a widget in a cell is centred in it"
