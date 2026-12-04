@@ -1343,6 +1343,13 @@ QtObject {
             subPage: "desktopAddons"
         },
         {
+            label: qsTr("Centre gap"),
+            description: qsTr("Space left between the two halves of the visualiser"),
+            section: qsTr("Desktop Addons"),
+            pageIdx: 1,
+            subPage: "desktopAddons"
+        },
+        {
             label: qsTr("Engine"),
             description: qsTr("Choose which visualizer renderer to use"),
             section: qsTr("Desktop Addons"),
@@ -2887,7 +2894,21 @@ QtObject {
         },
         {
             label: qsTr("Enabled"),
-            description: qsTr("Pixels dragged before the sidebar opens"),
+            description: qsTr("Show the sidebar at the edge of the screen"),
+            section: qsTr("Sidebar"),
+            pageIdx: 2,
+            subPage: "sidebar"
+        },
+        {
+            label: qsTr("Show on hover"),
+            description: qsTr("Reveal when the pointer reaches the screen edge"),
+            section: qsTr("Sidebar"),
+            pageIdx: 2,
+            subPage: "sidebar"
+        },
+        {
+            label: qsTr("Hover threshold"),
+            description: qsTr("Span of the screen edge that opens the sidebar"),
             section: qsTr("Sidebar"),
             pageIdx: 2,
             subPage: "sidebar"
