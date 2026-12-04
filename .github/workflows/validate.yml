@@ -318,6 +318,11 @@ jobs:
           # Two commits, so a push can diff against its parent.
           fetch-depth: 2
 
+      # The checkout runs outside the container, so the files are owned by a
+      # different uid and git refuses to read the repository until it is trusted.
+      - name: Trust the workspace for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - name: Install shell build dependencies and clang
         uses: ./.github/actions/install-build-deps
         with:
