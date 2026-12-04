@@ -179,7 +179,7 @@ function plan(request) {
         if (place === TRAY)
             return {
                 rows: withoutRow(rows, id),
-                trayState: request.compact ? "collapsed" : "hidden",
+                trayState: "collapsed",
                 trayKey: request.trayKey
             };
         if (place === OFF)
