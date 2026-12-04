@@ -350,7 +350,8 @@ jobs:
             -DCMAKE_BUILD_TYPE=Debug \
             -DCMAKE_CXX_COMPILER=clang++ \
             -DCAELESTIA_CACHE_DEPS=ON -DCAELESTIA_OFFLINE=ON \
-            -DCAELESTIA_PACKAGE=OFF -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+            -DCAELESTIA_PACKAGE=OFF -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON
 
       - name: Run clang-tidy on changed sources
         run: python3 .github/scripts/check_cpp_tidy.py --build-dir build-tidy
