@@ -74,7 +74,7 @@ Singleton {
     // An icon the bar gave a row to is drawn from that row, on the bar, so the panel's
     // own list leaves it out: the row decides where the icon is, not the state lists.
     readonly property var boxedItems: root.liveItems.filter(item => !root.keysOf(item).some(key => root.rowedKeys[key]))
-    readonly property var overflowItems: root.orderedItems(root.boxedItems.filter(item => GlobalConfig.bar.tray.compact ? root.stateOfItem(item) !== "visible" : root.stateOfItem(item) === "hidden"))
+    readonly property var overflowItems: root.orderedItems(root.boxedItems.filter(item => GlobalConfig.bar.tray.compact && root.stateOfItem(item) === "collapsed"))
     readonly property var barItems: GlobalConfig.bar.tray.compact ? root.visibleItems : root.trayItems
     readonly property int overflowCount: root.overflowItems.length
 

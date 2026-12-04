@@ -225,7 +225,7 @@ QtObject {
                 if (!trayEnabled)
                     continue;
                 const item = TrayRegistry.itemOf(trayKey);
-                if (item && !(pinnedEnabled && TrayRegistry.stateOfItem(item) === "visible"))
+                if (item && !TrayRegistry.isHidden(item) && !(pinnedEnabled && TrayRegistry.stateOfItem(item) === "visible"))
                     entries.push(root.trayEntry(trayKey, entry, entry.zone ?? (trayGroup?.zone ?? "right")));
                 continue;
             }
