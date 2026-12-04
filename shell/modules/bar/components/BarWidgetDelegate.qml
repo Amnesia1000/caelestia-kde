@@ -94,7 +94,7 @@ DelegateChooser {
 
             sourceComponent: PinnedTray {
                 popouts: root.popouts
-                inStatusPill: root.bar ? root.bar.statusEntriesFor(pinnedLoader.zone).some(entry => entry.id === "pinnedTray") : false
+                inStatusPill: pinnedLoader.zone === BarPlacements.trayZone || (root.bar ? root.bar.statusEntriesFor(pinnedLoader.zone).some(entry => entry.id === "pinnedTray") : false)
             }
         }
     }
