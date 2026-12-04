@@ -8,6 +8,7 @@ import Caelestia
 import Caelestia.Config
 import qs.services
 import qs.utils
+import "notifquery.js" as NotifQuery
 
 QtObject {
     id: notif
@@ -42,7 +43,8 @@ QtObject {
     // Chromium-based browsers lead a site's notification body with its origin
     // (`<a href="https://web.whatsapp.com/">web.whatsapp.com</a>` and a blank line),
     // which pushes the message itself down. Drop that line for display only.
-    readonly property string displayBody: /chrom/i.test(appName) ? notif.stripOrigin(body) : body
+    // The sender is identified in notifquery.js, where the match can be tested.
+    readonly property string displayBody: NotifQuery.isChromiumSender(appName, hints?.["desktop-entry"]) ? NotifQuery.stripOrigin(body) : body
     // Body with markup stripped, for single-line previews (eliding raw markup cuts tags in half)
     readonly property string bodyPlain: notif.cleanPreview(displayBody)
     readonly property string bodyStyled: notif.cleanBody(displayBody)
@@ -181,14 +183,6 @@ QtObject {
         }
 
         target: notif.notification
-    }
-
-    function stripOrigin(raw: string): string {
-        if (!raw)
-            return "";
-
-        const stripped = raw.replace(/^\s*(?:<a\b[^>]*>\s*)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d+)?\/?[ \t]*(?:<\/a>)?[ \t]*(?:\r?\n|<br\s*\/?>)+\s*/i, "");
-        return stripped.length > 0 ? stripped : raw;
     }
 
     function cleanPreview(raw: string): string {
