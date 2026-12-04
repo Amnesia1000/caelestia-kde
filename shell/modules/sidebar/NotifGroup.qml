@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Services.Notifications
 import Caelestia.Config
 import qs.components
+import qs.components.controls
 import qs.components.effects
 import qs.services
 import qs.utils
@@ -49,6 +50,17 @@ StyledRect {
         } else if (expanded) {
             props.expandedNotifs.splice(props.expandedNotifs.indexOf(modelData), 1);
         }
+    }
+
+    /// The group's close dismisses what its count covers, without needing a swipe.
+    /// The ids are collected first: closing one re-evaluates the live list the
+    /// group is built from, so iterating it directly skipped the rest.
+    function dismissAll(): void {
+        const targets = [];
+        for (let i = 0; i < root.activeNotifs.length; i++)
+            targets.push(root.activeNotifs[i]);
+        for (const n of targets)
+            n.close();
     }
 
     Component.onDestruction: {
@@ -234,6 +246,15 @@ StyledRect {
                             }
                         }
                     }
+                }
+
+                IconButton {
+                    type: IconButton.Text
+                    icon: "close"
+                    font: Tokens.font.icon.small
+                    padding: Tokens.padding.extraSmall / 2
+                    accessibleName: qsTr("Dismiss notifications from %1").arg(root.modelData)
+                    onClicked: root.dismissAll()
                 }
             }
 
