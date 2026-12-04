@@ -320,20 +320,11 @@ QtObject {
     }
 
     function isContainerAllowed(id: string): bool {
-        switch (id) {
-        case "logo":
-        case "workspaces":
-        case "appmenu":
-        case "greeter":
-        case "dock":
-        case "clock":
-        case "power":
-        case "tray":
-        case "statusIcons":
-            return false;
-        default:
-            return true;
-        }
+        return root.statusIconId(id).length > 0
+            || TrayRegistry.keyOfRow(id).length > 0
+            || id === "keepawake"
+            || id === "updateIndicator"
+            || id === "pinnedTray";
     }
 
     function isInStatusPill(entry: var, hasStatusIcons: bool): bool {
