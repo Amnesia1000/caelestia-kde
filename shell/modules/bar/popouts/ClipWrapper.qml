@@ -155,7 +155,9 @@ Item {
     }
 
     Behavior on y {
-        enabled: (content.isDetached || (!isHorizontal && root.offsetScale < 1)) && !root.isLampActive
+        // Vertical popouts also slide while open: they used to jump when the pointer moved
+        // to another item, which only the horizontal axis animated.
+        enabled: (content.isDetached || !isHorizontal) && !root.isLampActive
 
         Anim {
             duration: content.animLength

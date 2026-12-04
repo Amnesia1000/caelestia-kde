@@ -18,7 +18,8 @@ Item {
 
     required property int index
     required property string appId
-    property var modelData: DockManager.modelDataMap[appId] || DockManager.modelDataArray[index]
+    property string screenName: ""
+    property var tile: DockManager.tileFor(root.screenName, root.appId)
 
     property real itemSize: 48
     property real iconSize: 32
@@ -27,16 +28,19 @@ Item {
     property bool activeIndicators: true
     property string indicatorStyle: "pill"
     readonly property real indicatorThickness: Math.max(2, Math.round(root.iconSize * 0.08 * root.currentScale))
+    readonly property real dpr: (QsWindow.window as QsWindow)?.devicePixelRatio ?? 1
+    readonly property int iconCacheExtent: Math.round(root.iconSize * Math.max(1, root.maxMagnification) * root.dpr)
     property string position: "bottom"
     property bool isHorizontal: root.position === "top" || root.position === "bottom"
     property real magnificationScale: 1.0
+    property real maxMagnification: 1.0
     property bool isHovered: false
     property string sourcePanel: "dockPanel"
     property var popouts: null
     property var listView: null
 
     property string launchingStyle: Config.dockPanel.launchingStyle ?? "circle"
-    readonly property bool isLaunching: root.modelData ? Boolean(DockManager.launchingApps[root.modelData.appClass || root.modelData.id]) : false
+    readonly property bool isLaunching: root.tile?.isLaunching ?? false
 
     property string labelMode: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelMode : "none"
     property bool fixedLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.fixedLabelWidth : false
@@ -45,10 +49,10 @@ Item {
     property int labelSize: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelSize : 12
 
     readonly property string labelText: {
-        if (!root.modelData || root.labelMode === "none")
+        if (!root.tile || root.labelMode === "none")
             return "";
         if (root.labelMode === "title") {
-            const tops = root.modelData.toplevels ?? [];
+            const tops = root.tile.toplevels ?? [];
             if (tops.length > 0) {
                 for (let i = 0; i < tops.length; i++) {
                     if (tops[i].focused && tops[i].title)
@@ -57,10 +61,10 @@ Item {
                 if (tops[0] && tops[0].title)
                     return tops[0].title;
             }
-            return root.modelData.entry?.name || root.modelData.appClass || "";
+            return root.tile.entry?.name || root.tile.appClass || "";
         }
         if (root.labelMode === "name") {
-            return root.modelData.entry?.name || root.modelData.appClass || "";
+            return root.tile.entry?.name || root.tile.appClass || "";
         }
         return "";
     }
@@ -93,7 +97,7 @@ Item {
         root.popouts.currentCenter = root.isHorizontal
             ? delegateItem.mapToItem(null, delegateItem.width / 2, 0).x
             : (delegateItem.mapToItem(null, 0, delegateItem.height / 2).y ?? 0);
-        root.popouts.dockModel = root.modelData;
+        root.popouts.dockModel = root.tile;
         root.popouts.hasCurrent = true;
     }
 
@@ -228,11 +232,8 @@ Item {
             const from = drag.source.delegateIndex;
             const to = root.index;
             if (from !== undefined && to !== undefined && from !== to) {
-                DockManager.moveItem(from, to);
+                DockManager.moveTile(root.screenName, from, to);
             }
-        }
-        onDropped: drag => {
-            DockManager.saveNewOrder();
         }
     }
 
@@ -241,21 +242,15 @@ Item {
 
         property int delegateIndex: root.index
 
-        property bool isActive: {
-            if (!root.modelData || !root.modelData.toplevels) return false;
-            for (const top of root.modelData.toplevels) {
-                if (top.focused || (DockManager.activeTop && DockManager.activeTop.address === top.address)) return true;
-            }
-            return false;
-        }
+        property bool isActive: root.tile?.focused ?? false
 
-        property bool hasWindows: (root.modelData?.toplevels?.length ?? 0) > 0
+        property bool hasWindows: (root.tile?.toplevels?.length ?? 0) > 0
 
         readonly property var badge: {
             const dummy = LauncherEntry.revision;
-            if (!root.modelData || !root.showBadges)
+            if (!root.tile || !root.showBadges)
                 return null;
-            return LauncherEntry.forApp(root.modelData.appClass || root.modelData.id);
+            return LauncherEntry.forApp(root.tile.appClass || root.tile.id);
         }
 
         width: root.isHorizontal ? root.width : Math.round(root.baseWidth * root.currentScale)
@@ -347,17 +342,17 @@ Item {
 
             onPressed: mouse => {
                 held = true;
-                DockManager.isDragging = true;
+                DockManager.beginReorder(root.screenName);
                 stateLayer.press(mouse.x, mouse.y);
             }
 
             onClicked: mouse => {
                 if (mouse.button === Qt.LeftButton) {
-                    if (root.modelData && root.modelData.isPinned && Tokens.anim.enabled) {
+                    if (root.tile && root.tile.isPinned && Tokens.anim.enabled) {
                         bounceAnim.start();
                     }
-                    if (root.modelData) {
-                        DockManager.activateEntry(root.modelData);
+                    if (root.tile) {
+                        DockManager.activate(root.tile);
                     }
                     root.activateRequested();
                 } else if (mouse.button === Qt.RightButton && root.popouts) {
@@ -366,24 +361,23 @@ Item {
                     root.popouts.currentCenter = root.isHorizontal
                         ? delegateItem.mapToItem(null, delegateItem.width / 2, 0).x
                         : (delegateItem.mapToItem(null, 0, delegateItem.height / 2).y ?? 0);
-                    root.popouts.dockModel = root.modelData;
+                    root.popouts.dockModel = root.tile;
                     root.popouts.hasCurrent = true;
                 }
             }
 
             onReleased: {
                 held = false;
-                DockManager.isDragging = false;
                 delegateItem.x = 0;
                 delegateItem.y = 0;
-                DockManager.saveNewOrder();
+                DockManager.endReorder(root.screenName);
             }
 
             onCanceled: {
                 held = false;
-                DockManager.isDragging = false;
                 delegateItem.x = 0;
                 delegateItem.y = 0;
+                DockManager.cancelReorder(root.screenName);
             }
         }
 
@@ -414,7 +408,8 @@ Item {
                 implicitSize: Math.round(root.iconSize * root.currentScale)
                 width: Math.round(root.iconSize * root.currentScale)
                 height: Math.round(root.iconSize * root.currentScale)
-                source: root.modelData ? WinIcons.sourceFor(root.modelData.entry, root.modelData.appClass, root.modelData.iconName, root.modelData.pid ?? 0) : ""
+                cacheSourceSize: Qt.size(root.iconCacheExtent, root.iconCacheExtent)
+                source: root.tile ? WinIcons.sourceFor(root.tile.entry, root.tile.appClass, root.tile.iconName, root.tile.pid ?? 0) : ""
                 visible: !root.recolourIcons
 
                 SequentialAnimation {
@@ -547,10 +542,9 @@ Item {
                 height: root.isHorizontal ? root.indicatorThickness : contentHeight
 
                 model: {
-                    const dummy = DockManager.modelUpdateTrigger;
-                    if (!root.modelData) return 0;
+                    if (!root.tile) return 0;
                     if (root.indicatorStyle === "bar") return 1;
-                    return Math.min(3, root.modelData.toplevels.length);
+                    return Math.min(3, root.tile.toplevels.length);
                 }
 
                 delegate: Rectangle {

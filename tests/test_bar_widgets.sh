@@ -14,6 +14,7 @@ TRAY_OVERFLOW="$REPO_ROOT/shell/modules/bar/popouts/TrayOverflow.qml"
 DELEGATE="$REPO_ROOT/shell/modules/bar/components/BarWidgetDelegate.qml"
 PLACEMENT="$REPO_ROOT/shell/modules/bar/BarPlacements.qml"
 PLACEMENT_JS="$REPO_ROOT/shell/services/trayplacement.js"
+SCROLL_JS="$REPO_ROOT/shell/services/barscroll.js"
 POPOUTS="$REPO_ROOT/shell/modules/bar/popouts/Content.qml"
 STATUS_ICON="$REPO_ROOT/shell/modules/bar/components/StatusIcon.qml"
 BAR_ICON="$REPO_ROOT/shell/modules/bar/components/BarIcon.qml"
@@ -207,13 +208,35 @@ test_the_tray_arrow_opens_a_hidden_icons_panel() {
         "the wrapper stays out of the way of an icon that lifts itself"
     assert_file_not_contains "$UPDATE_INDICATOR" 'TrayDrag' \
         "the update indicator drags through its own icon, not on its own again"
-    assert_file_contains "$PLACEMENT" 'root.setPlacement(id, shown ? Placement.BAR : Placement.OFF, shown ? { zone: Placement.BAR_ZONE } : undefined);' \
-        "a switch that turns an icon on puts it on the bar, where it can be seen, and off takes it away"
+    assert_file_contains "$PLACEMENT" 'root.setPlacement(id, shown ? Placement.BAR : Placement.OFF, undefined);' \
+        "a switch turns an icon on or off without moving it, so the row keeps the zone the user gave it"
     local writers
     writers="$(grep -rlE '\.entries = ' "$REPO_ROOT/shell" --include='*.qml' 2>/dev/null \
         | grep -v -E 'BarPlacements\.qml|Autostart\.qml|ContextMenuStore\.qml|ConfigMigrations\.qml' || true)"
     assert_eq "" "$writers" \
         "the placement writer owns the bar's entry list; the only other file that rewrites a saved one is the migration"
+}
+
+test_the_scroll_halves_step_volume_and_brightness_and_can_be_swapped() {
+    if ! command -v node >/dev/null 2>&1; then
+        skip_test "node is not available"
+        return 0
+    fi
+
+    check_js "the leading half is the volume half, and the trailing half is brightness" "$SCROLL_JS" BarScroll '
+assert.equal(BarScroll.isVolumeHalf(10, 100, false), true);
+assert.equal(BarScroll.isVolumeHalf(90, 100, false), false);
+assert.equal(BarScroll.isVolumeHalf(49.9, 100, false), true, "just inside the leading half is still volume");
+assert.equal(BarScroll.isVolumeHalf(50, 100, false), false, "the midpoint belongs to the trailing half");
+'
+
+    check_js "swapping the sides moves volume to the trailing half" "$SCROLL_JS" BarScroll '
+assert.equal(BarScroll.isVolumeHalf(10, 100, true), false);
+assert.equal(BarScroll.isVolumeHalf(90, 100, true), true);
+'
+
+    assert_file_contains "$BAR" 'Config.bar.scrollActions.invertSides' \
+        "the bar should ask the setting which half steps volume"
 }
 
 test_the_placement_model_says_where_an_icon_is() {
@@ -561,6 +584,13 @@ test_appmenu_and_pinned_popouts_stay_open_until_dismissed() {
         "visibilities must broadcast pinned popout presence across all screens for dismissal"
     assert_file_contains "$INTERACTIONS" 'const boxOpen = popouts.staysOpen && popouts.hasCurrent;' \
         "interactions must track pinned popouts as dismissible boxes on outside click"
+}
+
+test_bar_interaction_area_reveals_on_bottom_and_right() {
+    assert_file_contains "$INTERACTIONS" 'x > bar.x + bar.width - bar.clampedThickness && y >= bar.y && y <= bar.y + bar.height' \
+        "bar reach on right must offset by clampedThickness so collapsed bars reveal on hover"
+    assert_file_contains "$INTERACTIONS" 'y > bar.y + bar.height - bar.clampedThickness && x >= bar.x && x <= bar.x + bar.width' \
+        "bar reach on bottom must offset by clampedThickness so collapsed bars reveal on hover"
 }
 
 run_tests

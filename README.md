@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/caelestia.svg" width="80" alt="Caelestia logo" />
+<img src="assets/animatedlogo.svg" width="80" alt="Caelestia logo" />
 
 # caelestia-kde
 
@@ -24,13 +24,12 @@ https://github.com/user-attachments/assets/38b24e7f-fdd9-43db-872b-8c0ac23a44fd
 
 > Please do not contact the official Caelestia hyprland developers with questions regarding this KDE port.
 
-
 > [!TIP]
 > Questions, setups, or want to contribute? Join the [Discord](https://discord.gg/qTkpHrHp5H).
 
 ## Installation
 
-**Requirements:** Arch-based, Fedora, or Debian/Ubuntu - KDE Plasma 6 on Wayland, Qt 6.9+
+**Requirements:** Arch-based, Fedora, or Debian/Ubuntu with systemd - KDE Plasma 6 on Wayland, Qt 6.9+
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh
