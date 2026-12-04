@@ -86,8 +86,14 @@ StyledWindow {
     readonly property int dragMaskPadding: {
         if (focusGrabState.active || panels.popouts.isDetached)
             return 0;
-        if (!monitor || monitor.lastIpcObject?.specialWorkspace?.name || monitor.activeWorkspace?.lastIpcObject === undefined || monitor.activeWorkspace.lastIpcObject.windows > 0)
+        if (!monitor)
             return 0;
+
+        // Keep the screen edge available for a drawer drag only while the active desktop is empty.
+        const wsId = Kwin.activeWorkspaceFor(monitor.name);
+        if (Kwin.filterWindows(Kwin.windowList, wsId, monitor.name, false).length > 0)
+            return 0;
+
         const thresholds = [];
         for (const panel of ["dashboard", "launcher", "session", "sidebar"])
             if (Config[panel].enabled)
