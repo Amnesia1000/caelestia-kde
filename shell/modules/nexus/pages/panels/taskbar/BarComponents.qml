@@ -75,6 +75,9 @@ PageBase {
     property string globalDragSourceList: ""
     property string globalDragHoveredList: ""
     property real globalDragStartY: 0
+    property bool libraryDropSettling: false
+    property string libraryDropCompId: ""
+    property real libraryDropY: 0
     property bool trayExpanded: true
     property bool statusExpanded: true
     property bool saving: false
@@ -175,6 +178,12 @@ PageBase {
             const dstModel = root.getModel(hovList);
 
             if (srcModel && dstModel) {
+                if (srcList !== "library" && hovList === "library") {
+                    root.libraryDropCompId = draggedId;
+                    root.libraryDropY = root.globalDragStartY;
+                    root.libraryDropSettling = true;
+                    librarySettleAnim.restart();
+                }
                 const srcIdx = root.findItemIndex(srcModel, draggedId);
                 let phIndex = -1;
                 for (let i = 0; i < dstModel.count; i++) {
@@ -405,6 +414,21 @@ PageBase {
         anchors.margins: Tokens.padding.large
         spacing: Tokens.spacing.large
 
+        SequentialAnimation {
+            id: librarySettleAnim
+
+            PauseAnimation {
+                duration: Tokens.anim.durations.expressiveFastSpatial
+            }
+
+            ScriptAction {
+                script: {
+                    root.libraryDropSettling = false;
+                    root.libraryDropCompId = "";
+                }
+            }
+        }
+
         Connections {
             function onEntriesChanged(): void {
                 if (!root.saving && !root.isGlobalDragging)
@@ -627,6 +651,8 @@ PageBase {
         }
 
         LibraryPane {
+            id: libraryPane
+
             Layout.fillWidth: true
             Layout.preferredWidth: 5
             Layout.minimumWidth: 0
@@ -639,7 +665,12 @@ PageBase {
             isGlobalDragging: root.isGlobalDragging
             globalDragCompId: root.globalDragCompId
             globalDragSourceList: root.globalDragSourceList
+            globalDragHoveredList: root.globalDragHoveredList
             globalDragY: root.globalDragStartY
+            libraryDropSettling: root.libraryDropSettling
+            libraryDropCompId: root.libraryDropCompId
+            libraryDropY: root.libraryDropY
+            activeRowWidth: leftList.width
             onResetRequested: root.resetToDefaults()
             onMoveToZoneRequested: (compId, zone) => root.moveItemToZone(compId, zone)
             onDragStarted: compId => {
@@ -772,9 +803,11 @@ PageBase {
         ConnectedRect {
             id: activeDelegate
 
-            width: delegateWrapper.width
-            height: 50
-            radius: Tokens.rounding.medium
+            readonly property bool morphToLibrary: delegateWrapper.isDraggingThis && root.globalDragHoveredList === "library"
+
+            width: morphToLibrary ? libraryPane.cardWidth : delegateWrapper.width
+            height: morphToLibrary ? 54 : 50
+            radius: morphToLibrary ? Tokens.rounding.large : Tokens.rounding.medium
             color: isPlaceholder ? "transparent" : (sourceList !== "library" ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surfaceContainerLowest)
             border.width: isPlaceholder ? 1 : 0
             border.color: Colours.palette.m3outline
@@ -797,6 +830,9 @@ PageBase {
                 PropertyChanges { target: activeDelegate; scale: NexusStyle.dragScale }
             }
 
+            Behavior on width { Anim { type: Anim.FastSpatial } }
+            Behavior on height { Anim { type: Anim.FastSpatial } }
+            Behavior on radius { Anim { type: Anim.FastSpatial } }
             Behavior on scale { Anim { type: Anim.FastSpatial } }
 
             ToolTip.visible: delegateWrapper.rejectedMsgActive

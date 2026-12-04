@@ -21,18 +21,26 @@ ColumnLayout {
     required property bool isGlobalDragging
     required property string globalDragCompId
     required property string globalDragSourceList
+    required property string globalDragHoveredList
     required property real globalDragY
+    required property bool libraryDropSettling
+    required property string libraryDropCompId
+    required property real libraryDropY
+    required property real activeRowWidth
 
     property string selectedCategory: "all"
     property int modelRev: 0
 
-    readonly property bool incomingDrag: root.isGlobalDragging && root.globalDragSourceList !== "library" && root.globalDragCompId.length > 0
-    readonly property string incomingCategory: root.incomingDrag ? (root.metaFn(root.globalDragCompId)?.category ?? "utilities") : ""
+    readonly property real cardWidth: Math.max(0, Math.floor((sectionsContainer.width - Tokens.padding.medium * 2 - Tokens.spacing.small) / 2))
+    readonly property string focusCompId: (root.isGlobalDragging && root.globalDragSourceList !== "library") ? root.globalDragCompId : (root.libraryDropSettling ? root.libraryDropCompId : "")
+    readonly property real focusY: (root.isGlobalDragging && root.globalDragSourceList !== "library") ? root.globalDragY : root.libraryDropY
+    readonly property bool incomingDrag: root.focusCompId.length > 0
+    readonly property string incomingCategory: root.incomingDrag ? (root.metaFn(root.focusCompId)?.category ?? "utilities") : ""
     readonly property real incomingTopOffset: {
         if (!root.incomingDrag)
             return 0;
         const restingTop = root.mapToItem(root.dragLayer, 0, filterBar.y + filterBar.height + root.spacing).y;
-        const desired = (root.globalDragY + 25) - restingTop - sectionsColumn.implicitHeight / 2 - Tokens.padding.medium;
+        const desired = (root.focusY + 25) - restingTop - sectionsColumn.implicitHeight / 2 - Tokens.padding.medium;
         return Math.max(0, desired);
     }
 
@@ -77,44 +85,16 @@ ColumnLayout {
         return tabs;
     }
 
-    readonly property var visibleSections: {
-        const result = [];
-        if (root.incomingDrag) {
-            const items = (root.categoryBuckets[root.incomingCategory] ?? []).slice();
-            if (root.dropOverlayActive) {
-                const meta = root.metaFn(root.globalDragCompId);
-                items.push({
-                    compId: root.globalDragCompId,
-                    category: root.incomingCategory,
-                    name: meta?.name ?? root.globalDragCompId,
-                    icon: meta?.icon ?? "widgets",
-                    available: meta?.available ?? true,
-                    unavailableText: meta?.unavailableText ?? "",
-                    isDropPreview: true
-                });
-            }
-            result.push({
-                meta: root.categoryMetaFn(root.incomingCategory),
-                items: items
-            });
-            return result;
+    readonly property var sectionCategories: {
+        const list = [];
+        for (const key of root.categoryOrder) {
+            if (key !== "all")
+                list.push(key);
         }
-        const keys = root.selectedCategory === "all" ? root.categoryOrder : [root.selectedCategory];
-        for (const key of keys) {
-            if (key === "all")
-                continue;
-            const items = root.categoryBuckets[key] ?? [];
-            if (items.length > 0) {
-                result.push({
-                    meta: root.categoryMetaFn(key),
-                    items: items
-                });
-            }
-        }
-        return result;
+        return list;
     }
 
-    readonly property bool dropOverlayActive: libDropArea.containsDrag && root.incomingDrag
+    readonly property bool dropOverlayActive: libDropArea.containsDrag && root.isGlobalDragging && root.globalDragSourceList !== "library"
 
     signal resetRequested()
     signal moveToZoneRequested(string compId, string zone)
@@ -165,6 +145,12 @@ ColumnLayout {
                     radius: Tokens.rounding.full
                     color: Colours.palette.m3secondaryContainer
 
+                    Behavior on implicitWidth {
+                        Anim {
+                            type: Anim.FastSpatial
+                        }
+                    }
+
                     StyledText {
                         id: countText
 
@@ -202,7 +188,21 @@ ColumnLayout {
         implicitHeight: filterRow.implicitHeight + Tokens.padding.smaller * 2
         radius: Tokens.rounding.full
         color: Colours.palette.m3surfaceContainerLow
-        visible: root.libraryItems.length > 0
+        opacity: root.libraryItems.length > 0 ? 1.0 : 0.0
+        scale: root.libraryItems.length > 0 ? 1.0 : 0.96
+        visible: opacity > 0
+
+        Behavior on opacity {
+            Anim {
+                type: Anim.FastEffects
+            }
+        }
+
+        Behavior on scale {
+            Anim {
+                type: Anim.FastSpatial
+            }
+        }
 
         Flickable {
             id: filterFlick
@@ -329,6 +329,8 @@ ColumnLayout {
         }
 
         Behavior on implicitHeight {
+            enabled: root.incomingDrag
+
             Anim {
                 type: Anim.FastSpatial
             }
@@ -355,7 +357,21 @@ ColumnLayout {
         ColumnLayout {
             anchors.centerIn: parent
             spacing: Tokens.spacing.small
-            visible: root.libraryItems.length === 0 && !root.incomingDrag
+            opacity: (root.libraryItems.length === 0 && !root.incomingDrag) ? 1.0 : 0.0
+            scale: (root.libraryItems.length === 0 && !root.incomingDrag) ? 1.0 : 0.92
+            visible: opacity > 0
+
+            Behavior on opacity {
+                Anim {
+                    type: Anim.FastEffects
+                }
+            }
+
+            Behavior on scale {
+                Anim {
+                    type: Anim.FastSpatial
+                }
+            }
 
             StyledRect {
                 Layout.alignment: Qt.AlignHCenter
@@ -389,22 +405,40 @@ ColumnLayout {
             spacing: Tokens.spacing.large
 
             Repeater {
-                model: root.visibleSections
+                model: root.sectionCategories
 
                 delegate: StyledRect {
                     id: sectionBox
 
-                    required property var modelData
-                    readonly property var sectionItems: modelData.items
-                    readonly property bool isTargetCategory: root.incomingDrag && modelData.meta.key === root.incomingCategory
+                    required property string modelData
+                    readonly property var sectionMeta: root.categoryMetaFn(modelData)
+                    readonly property bool isTargetCategory: root.incomingDrag && modelData === root.incomingCategory
+                    readonly property var sectionItems: {
+                        const base = (root.categoryBuckets[modelData] ?? []).slice();
+                        if (isTargetCategory && root.dropOverlayActive) {
+                            const meta = root.metaFn(root.globalDragCompId);
+                            base.push({
+                                compId: root.globalDragCompId,
+                                category: modelData,
+                                name: meta?.name ?? root.globalDragCompId,
+                                icon: meta?.icon ?? "widgets",
+                                available: meta?.available ?? true,
+                                unavailableText: meta?.unavailableText ?? "",
+                                isDropPreview: true
+                            });
+                        }
+                        return base;
+                    }
+                    readonly property bool sectionVisible: root.incomingDrag ? isTargetCategory : (sectionItems.length > 0 && (root.selectedCategory === "all" || root.selectedCategory === modelData))
 
                     Layout.fillWidth: true
-                    implicitHeight: sectionCol.implicitHeight + (isTargetCategory ? Tokens.padding.medium * 2 : 0)
+                    visible: sectionVisible
+                    implicitHeight: sectionVisible ? (sectionCol.implicitHeight + (isTargetCategory ? Tokens.padding.medium * 2 : 0)) : 0
                     radius: Tokens.rounding.large
                     color: (isTargetCategory && root.dropOverlayActive) ? Qt.alpha(Colours.palette.m3primaryContainer, 0.25) : "transparent"
                     border.width: (isTargetCategory && root.dropOverlayActive) ? 1.5 : 0
                     border.color: Colours.palette.m3primary
-                    scale: (isTargetCategory && root.dropOverlayActive) ? 1.03 : 1.0
+                    scale: (isTargetCategory && root.dropOverlayActive) ? 1.03 : (isTargetCategory ? 1.01 : 1.0)
 
                     Behavior on scale {
                         Anim {
@@ -432,12 +466,12 @@ ColumnLayout {
                             spacing: Tokens.spacing.small
 
                             MaterialIcon {
-                                text: sectionBox.modelData.meta.icon
+                                text: sectionBox.sectionMeta.icon
                                 color: Colours.palette.m3primary
                             }
 
                             StyledText {
-                                text: sectionBox.modelData.meta.label
+                                text: sectionBox.sectionMeta.label
                                 font: Tokens.font.title.small
                                 color: Colours.palette.m3onSurface
                             }
@@ -508,32 +542,15 @@ ColumnLayout {
         property real dragStartY: 0
 
         height: 54
-        opacity: 0
-        scale: 0.94
-
-        Component.onCompleted: {
-            opacity = 1;
-            scale = 1;
-        }
-
-        Behavior on opacity {
-            Anim {
-                type: Anim.FastEffects
-            }
-        }
-
-        Behavior on scale {
-            Anim {
-                type: Anim.FastSpatial
-            }
-        }
 
         StyledRect {
             id: cardSurface
 
-            width: cardWrapper.width
-            height: cardWrapper.height
-            radius: Tokens.rounding.large
+            readonly property bool morphToActive: cardDragArea.drag.active && root.globalDragHoveredList !== "library"
+
+            width: morphToActive && root.activeRowWidth > 0 ? root.activeRowWidth : cardWrapper.width
+            height: morphToActive ? 50 : cardWrapper.height
+            radius: morphToActive ? Tokens.rounding.medium : Tokens.rounding.large
             color: cardWrapper.isDropPreview ? Qt.alpha(Colours.palette.m3primaryContainer, 0.45) : (cardDragArea.containsMouse ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surfaceContainer)
             border.width: cardWrapper.isDropPreview ? 1.5 : 1
             border.color: cardWrapper.isDropPreview ? Colours.palette.m3primary : (cardDragArea.containsMouse ? Qt.alpha(Colours.palette.m3primary, 0.45) : Qt.alpha(Colours.palette.m3outlineVariant, 0.25))
@@ -557,6 +574,30 @@ ColumnLayout {
 
                 PropertyChanges {
                     cardSurface.scale: NexusStyle.dragScale
+                }
+            }
+
+            Behavior on width {
+                Anim {
+                    type: Anim.FastSpatial
+                }
+            }
+
+            Behavior on height {
+                Anim {
+                    type: Anim.FastSpatial
+                }
+            }
+
+            Behavior on radius {
+                Anim {
+                    type: Anim.FastSpatial
+                }
+            }
+
+            Behavior on opacity {
+                Anim {
+                    type: Anim.FastEffects
                 }
             }
 
