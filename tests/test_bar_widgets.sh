@@ -457,7 +457,7 @@ test_a_tray_icon_is_a_bar_icon() {
         "which is where the second action a tray app offers lives"
     assert_file_contains "$icon" 'onDropped: root.suppressClick = true' \
         "and the release that ends a drag is not read as a click on the icon"
-    assert_file_contains "$icon" 'readonly property real iconScale: 1.2 * root.barScale' \
+    assert_file_contains "$icon" 'readonly property real iconScale: (root.insidePopout ? 1.45 : 1.2) * root.barScale' \
         "a bar made thinner shrinks its icons with it, instead of drawing them past its edge"
     assert_file_not_contains "$icon" 'scale: root.iconScale' \
         "the glyph is drawn at that size instead of being scaled into it, which would stretch a glyph rendered smaller"

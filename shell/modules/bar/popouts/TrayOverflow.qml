@@ -49,10 +49,11 @@ Item {
     readonly property int columns: Math.max(root.minColumns, Math.ceil(Math.sqrt(root.filled)), Math.ceil(root.filled / root.maxRows))
     readonly property int rows: Math.max(root.minRows, Math.ceil(root.filled / root.columns))
 
-    readonly property real cell: 34 * root.scaleOffset * root.fontScale
+    readonly property real cell: 44 * root.scaleOffset * root.fontScale
     readonly property real gap: Tokens.spacing.small * root.scaleOffset
-    readonly property real gridWidth: root.columns * root.cell + (root.columns - 1) * root.gap
-    readonly property real gridHeight: root.rows * root.cell + (root.rows - 1) * root.gap
+    readonly property real innerPadding: Tokens.padding.medium * root.scaleOffset
+    readonly property real gridWidth: root.columns * root.cell + (root.columns - 1) * root.gap + root.innerPadding * 2
+    readonly property real gridHeight: root.rows * root.cell + (root.rows - 1) * root.gap + root.innerPadding * 2
     // The box leans in when a drag is over it, so it is obvious the icon will land
     // here rather than being dropped somewhere else.
     readonly property bool targeted: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y)
@@ -165,6 +166,12 @@ Item {
         z: -1
         radius: Tokens.rounding.large * root.scaleOffset
         color: Qt.alpha(Colours.palette.m3surfaceContainer, 0.92)
+        border.width: 1
+        border.color: root.targeted ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3outlineVariant, 0.45)
+
+        Behavior on border.color {
+            Anim {}
+        }
     }
 
     Grid {
@@ -209,7 +216,20 @@ Item {
                 implicitWidth: root.cell
                 implicitHeight: root.cell
 
+                StyledRect {
+                    anchors.fill: parent
+                    radius: Tokens.rounding.medium * root.scaleOffset
+                    color: Colours.palette.m3surfaceContainerHighest
+                    opacity: tileIcon.hovered ? 0.65 : 0
+
+                    Behavior on opacity {
+                        Anim {}
+                    }
+                }
+
                 BarComponents.TrayItem {
+                    id: tileIcon
+
                     anchors.centerIn: parent
                     modelData: tile.modelData
                     popouts: root.popouts
@@ -243,6 +263,17 @@ Item {
                 implicitWidth: root.cell
                 implicitHeight: root.cell
 
+                StyledRect {
+                    anchors.fill: parent
+                    radius: Tokens.rounding.medium * root.scaleOffset
+                    color: Colours.palette.m3surfaceContainerHighest
+                    opacity: icon.hovered ? 0.65 : 0
+
+                    Behavior on opacity {
+                        Anim {}
+                    }
+                }
+
                 BarComponents.StatusIcon {
                     id: icon
 
@@ -259,15 +290,16 @@ Item {
                 // A cell is one cell whatever it holds: a widget drawn wider than that
                 // is fitted into it, the way a thumbnail is, rather than being allowed
                 // to push the box open.
-                BarComponents.BarWidgetCell {
-                    readonly property real fit: Math.min(1, root.cell / Math.max(1, implicitWidth, implicitHeight))
+                    BarComponents.BarWidgetCell {
+                        readonly property real fit: Math.min(1, root.cell / Math.max(1, implicitWidth, implicitHeight))
 
-                    anchors.centerIn: parent
-                    visible: !widgetCell.isIcon
-                    entry: widgetCell.modelData
-                    popouts: root.popouts
-                    scale: fit
-                }
+                        anchors.centerIn: parent
+                        visible: !widgetCell.isIcon
+                        entry: widgetCell.modelData
+                        popouts: root.popouts
+                        scale: fit
+                        smooth: true
+                    }
             }
         }
 
