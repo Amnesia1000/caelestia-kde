@@ -86,8 +86,14 @@ StyledWindow {
     readonly property int dragMaskPadding: {
         if (focusGrabState.active || panels.popouts.isDetached)
             return 0;
-        if (!monitor || monitor.lastIpcObject?.specialWorkspace?.name || monitor.activeWorkspace?.lastIpcObject === undefined || monitor.activeWorkspace.lastIpcObject.windows > 0)
+        if (!monitor)
             return 0;
+
+        // Keep the screen edge available for a drawer drag only while the active desktop is empty.
+        const wsId = Kwin.activeWorkspaceFor(monitor.name);
+        if (Kwin.filterWindows(Kwin.windowList, wsId, monitor.name, false).length > 0)
+            return 0;
+
         const thresholds = [];
         for (const panel of ["dashboard", "launcher", "session", "sidebar"])
             if (Config[panel].enabled)
@@ -307,34 +313,18 @@ StyledWindow {
     Item {
         id: overviewWallpaperLayer
 
-        property bool active: visibilities.overview || warming
-        property bool keepAlive: false
-        property bool warming: false
+        // Loaded only while the overview is open or fading out: kept resident, this second
+        // wallpaper with its layer and blur cost ~160MB of GPU memory per session.
+        property bool active: visibilities.overview
         property real _maxBorder: Math.max(1, Math.min(root.width, root.height) * 0.15)
         property real bgScale: 1.0 + (dynamicBorderThickness / _maxBorder) * 0.1
 
-        onActiveChanged: {
-            if (active)
-                keepAlive = true;
-        }
-
         anchors.fill: parent
         visible: active || opacity > 0
-        layer.enabled: true
-        opacity: warming ? 0.004 : ((visibilities.overview && wallpaperLoader.status === Loader.Ready) ? 1 : 0)
+        layer.enabled: visible
+        opacity: (visibilities.overview && wallpaperLoader.status === Loader.Ready) ? 1 : 0
 
-        Behavior on opacity { NumberAnimation { duration: overviewWallpaperLayer.warming ? 0 : animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
-        Timer {
-            running: true
-            interval: 2500
-            onTriggered: { overviewWallpaperLayer.warming = true; warmDone.start(); }
-        }
-        Timer {
-            id: warmDone
-
-            interval: 400
-            onTriggered: overviewWallpaperLayer.warming = false
-        }
+        Behavior on opacity { NumberAnimation { duration: animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
         Item {
             id: scaledWallpaperContainer
 
@@ -343,12 +333,13 @@ StyledWindow {
             Loader {
                 id: wallpaperLoader
 
+                // Built on open now, so don't block the open animation while it's created.
+                asynchronous: true
                 anchors.centerIn: parent
                 width: parent.width
                 height: parent.height
                 scale: overviewWallpaperLayer.bgScale
                 active: overviewWallpaperLayer.active || overviewWallpaperLayer.opacity > 0
-                        || (overviewWallpaperLayer.keepAlive && wallpaperLoader.item && !wallpaperLoader.item.isVideo(wallpaperLoader.item.source))
                 sourceComponent: Component {
                     Wallpaper {
                         screen: root.screen

@@ -29,7 +29,7 @@ https://github.com/user-attachments/assets/38b24e7f-fdd9-43db-872b-8c0ac23a44fd
 
 ## Installation
 
-**Requirements:** Arch-based, Fedora, or Debian/Ubuntu - KDE Plasma 6 on Wayland, Qt 6.9+
+**Requirements:** Arch-based, Fedora, or Debian/Ubuntu with systemd - KDE Plasma 6 on Wayland, Qt 6.9+
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh

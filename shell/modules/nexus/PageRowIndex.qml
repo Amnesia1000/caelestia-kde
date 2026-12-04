@@ -1346,6 +1346,13 @@ QtObject {
             subPage: "desktopAddons"
         },
         {
+            label: qsTr("Centre gap"),
+            description: qsTr("Space left between the two halves of the visualiser"),
+            section: qsTr("Desktop Addons"),
+            pageIdx: 1,
+            subPage: "desktopAddons"
+        },
+        {
             label: qsTr("Engine"),
             description: qsTr("Choose which visualizer renderer to use"),
             section: qsTr("Desktop Addons"),
@@ -2738,20 +2745,6 @@ QtObject {
             subPage: "quickShare"
         },
         {
-            label: qsTr("Custom order"),
-            description: qsTr("Rearrange toggles with drag handles"),
-            section: qsTr("Quick toggles"),
-            pageIdx: 5,
-            subPage: "quickToggles"
-        },
-        {
-            label: qsTr("Toggles per page"),
-            description: qsTr("Entries shown on each page of the drawer"),
-            section: qsTr("Quick toggles"),
-            pageIdx: 5,
-            subPage: "quickToggles"
-        },
-        {
             label: qsTr("Lyrics backend"),
             description: qsTr("Source used to fetch synced lyrics"),
             section: qsTr("System Services"),
@@ -2896,6 +2889,21 @@ QtObject {
         },
         {
             label: qsTr("Enabled"),
+            description: qsTr("Show the sidebar at the edge of the screen"),
+            section: qsTr("Sidebar"),
+            pageIdx: 2,
+            subPage: "sidebar"
+        },
+        {
+            label: qsTr("Show on hover"),
+            description: qsTr("Reveal when the pointer reaches the screen edge"),
+            section: qsTr("Sidebar"),
+            pageIdx: 2,
+            subPage: "sidebar"
+        },
+        {
+            label: qsTr("Hover threshold"),
+            description: qsTr("Span of the screen edge that opens the sidebar"),
             section: qsTr("Sidebar"),
             pageIdx: 2,
             subPage: "sidebar"
@@ -3234,14 +3242,21 @@ QtObject {
         },
         {
             label: qsTr("Volume"),
-            description: qsTr("Scroll on the left half of a horizontal bar (top half if vertical) to adjust volume"),
+            description: qsTr("Scroll on the half of the bar that adjusts volume"),
             section: qsTr("Taskbar"),
             pageIdx: 2,
             subPage: "taskbar"
         },
         {
             label: qsTr("Brightness"),
-            description: qsTr("Scroll on the right half of a horizontal bar (bottom half if vertical) to adjust brightness"),
+            description: qsTr("Scroll on the half of the bar that adjusts brightness"),
+            section: qsTr("Taskbar"),
+            pageIdx: 2,
+            subPage: "taskbar"
+        },
+        {
+            label: qsTr("Swap volume and brightness sides"),
+            description: qsTr("Put brightness where volume normally scrolls, and volume on the other half"),
             section: qsTr("Taskbar"),
             pageIdx: 2,
             subPage: "taskbar"
@@ -3427,37 +3442,51 @@ QtObject {
         {
             label: qsTr("Timers"),
             description: qsTr("Show the countdown timers card"),
-            section: qsTr("Utilities panel"),
-            pageIdx: 5,
-            subPage: "utilitiesPanelPage"
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
         },
         {
             label: qsTr("Screen Capture"),
             description: qsTr("Show the screen capture card"),
-            section: qsTr("Utilities panel"),
-            pageIdx: 5,
-            subPage: "utilitiesPanelPage"
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
         },
         {
             label: qsTr("GIF Recorder"),
             description: qsTr("Show the Record GIF option in the recorder menu"),
-            section: qsTr("Utilities panel"),
-            pageIdx: 5,
-            subPage: "utilitiesPanelPage"
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
         },
         {
             label: qsTr("Quick Share"),
             description: qsTr("Show the Quick Share card while it is enabled"),
-            section: qsTr("Utilities panel"),
-            pageIdx: 5,
-            subPage: "utilitiesPanelPage"
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
         },
         {
             label: qsTr("Quick Toggles"),
             description: qsTr("Show the Quick Toggles card"),
-            section: qsTr("Utilities panel"),
-            pageIdx: 5,
-            subPage: "utilitiesPanelPage"
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
+        },
+        {
+            label: qsTr("Custom order"),
+            description: qsTr("Rearrange toggles with drag handles"),
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
+        },
+        {
+            label: qsTr("Toggles per page"),
+            description: qsTr("Entries shown on each page of the drawer"),
+            section: qsTr("Quick toggle panel"),
+            pageIdx: 2,
+            subPage: "utilitiesPanel"
         },
         {
             label: qsTr("Wallpaper engine"),

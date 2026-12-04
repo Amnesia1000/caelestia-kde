@@ -67,7 +67,7 @@ Item {
     }
 
     function scrollByWheel(angleDelta: point, pixelDelta: point): void {
-        if (DockManager.isDragging) return;
+        if (DockManager.reordering) return;
 
         const isH = bar.isHorizontal;
         const fullSpan = Math.max(isH ? listView.contentWidth : listView.contentHeight, container.__computedContentWidth);
@@ -147,10 +147,8 @@ Item {
     readonly property string screenName: (root.bar && root.bar.screen) ? root.bar.screen.name : ""
 
     Component.onCompleted: {
-        if (root.bar && root.bar.screen) {
-            DockManager.registerScreen(root.bar.screen.name);
+        if (root.bar && root.bar.screen)
             Visibilities.registerDock(root.bar.screen, root);
-        }
     }
 
     Component.onDestruction: {
@@ -178,7 +176,7 @@ Item {
     StyledRect {
         id: container
 
-        property int __itemCount: DockManager.countFor(root.screenName) + root.launcherSlots
+        property int __itemCount: DockManager.dock(root.screenName).count + root.launcherSlots
         property real itemSize: root.configuredItemSize
         property real __computedContentWidth: __itemCount > 0 ? __itemCount * itemSize + (__itemCount - 1) * root.spacing : 0
 
@@ -334,7 +332,7 @@ Item {
                 model: DelegateModel {
                     id: visualModel
 
-                    model: DockManager.modelFor(root.screenName)
+                    model: DockManager.dock(root.screenName).model
                     delegate: dockDelegate
                 }
             }
