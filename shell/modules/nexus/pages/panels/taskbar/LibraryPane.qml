@@ -680,7 +680,7 @@ ColumnLayout {
                     StyledText {
                         Layout.fillWidth: true
                         visible: !cardWrapper.available
-                        text: cardWrapper.unavailableText || qsTr("Unavailable")
+                        text: qsTr("Not Available")
                         font: Tokens.font.body.small
                         color: Colours.palette.m3error
                         elide: Text.ElideRight
