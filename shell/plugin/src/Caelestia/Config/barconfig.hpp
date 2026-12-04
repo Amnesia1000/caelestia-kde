@@ -320,7 +320,7 @@ class BarConfig : public settings::ObjectNode {
             vmap({ { u"id"_s, u"dock"_s }, { u"enabled"_s, true }, { u"zone"_s, u"middle"_s } }),
             vmap({ { u"id"_s, u"tray"_s }, { u"enabled"_s, true }, { u"zone"_s, u"right"_s } }),
             vmap({ { u"id"_s, u"pinnedTray"_s }, { u"enabled"_s, true }, { u"zone"_s, u"right"_s } }),
-            vmap({ { u"id"_s, u"updateIndicator"_s }, { u"enabled"_s, true }, { u"zone"_s, u"right"_s } }),
+            vmap({ { u"id"_s, u"updateIndicator"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s } }),
             vmap({ { u"id"_s, u"github"_s }, { u"enabled"_s, false }, { u"zone"_s, u"right"_s } }),
             vmap({ { u"id"_s, u"media"_s }, { u"enabled"_s, false }, { u"zone"_s, u"right"_s } }),
             vmap({ { u"id"_s, u"clock"_s }, { u"enabled"_s, true }, { u"zone"_s, u"right"_s } }),
@@ -347,7 +347,7 @@ class BarConfig : public settings::ObjectNode {
             vmap({ { u"id"_s, u"weather"_s }, { u"enabled"_s, false }, { u"zone"_s, u"right"_s } }),
             vmap({ { u"id"_s, u"shortcuts"_s }, { u"enabled"_s, false }, { u"zone"_s, u"right"_s } }),
             vmap({ { u"id"_s, u"screencapture"_s }, { u"enabled"_s, false }, { u"zone"_s, u"right"_s } }),
-            vmap({ { u"id"_s, u"keepawake"_s }, { u"enabled"_s, false }, { u"zone"_s, u"right"_s } }),
+            vmap({ { u"id"_s, u"keepawake"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s } }),
         }))
     CONFIG_PROPERTY(QStringList, excludedScreens, QStringList())
 };

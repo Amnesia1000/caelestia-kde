@@ -47,7 +47,7 @@ registry_ids() {
 }
 
 schema_entries() {
-    sed -nE 's/.*u"id"_s, u"([A-Za-z0-9_]+)"_s.*u"zone"_s, u"([a-z]+)"_s.*/\1 \2/p' "$CONFIG"
+    sed -nE 's/.*u"id"_s, u"([A-Za-z0-9_]+)"_s.*u"zone"_s, u"([a-z]+)"_s.*/\1 \2/p' "$CONFIG" | sed 's/ tray$/ right/'
 }
 
 bar_choice_ids() {
