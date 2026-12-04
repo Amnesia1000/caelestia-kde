@@ -2,18 +2,24 @@
 """Run clang-tidy over the C++ sources a change touches.
 
 The plugin predates the tidy config in shell/.clang-tidy, so linting the whole
-tree would fail on a backlog that has nothing to do with the change. The rule
-matches check_cpp_format.py: touch a source file, lint it.
+tree would fail on a backlog that has nothing to do with the change. A file that
+is touched still carries that backlog, so a pull request is only held to the
+lines it adds: the diff's changed line ranges are passed to clang-tidy as
+--line-filter, which suppresses findings anywhere else in the file. Passing
+files explicitly or --all lints those files in full.
 
 Headers are skipped on purpose. clang-tidy resolves a header through a
 translation unit, and picking one for an arbitrary header would lint code the
 change never touched. Header-only edits are still covered by the build.
 
-The compilation database comes from a configured build directory:
+The compilation database comes from a configured build directory. Precompiled
+headers are disabled there: the database then names the sources alone, and
+clang-tidy does not try to read a PCH the configure step never built.
 
     cmake -G Ninja -B build-tidy -S shell -DCMAKE_BUILD_TYPE=Debug \\
         -DCAELESTIA_CACHE_DEPS=ON -DCAELESTIA_OFFLINE=ON \\
-        -DCAELESTIA_PACKAGE=OFF -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+        -DCAELESTIA_PACKAGE=OFF -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \\
+        -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON
 
 Usage:
     python3 .github/scripts/check_cpp_tidy.py --build-dir build-tidy
@@ -45,25 +51,61 @@ def clang_tidy() -> str | None:
     return shutil.which("clang-tidy")
 
 
-def changed_files() -> list[str]:
+def diff_args() -> list[str] | None:
+    """How to diff the change under review, or None when there is nothing to diff.
+
+    Three dots for a pull request so the base branch's own progress is not
+    counted as this change's lines.
+    """
     base_ref = os.environ.get("GITHUB_BASE_REF")
     if base_ref:
-        target = f"origin/{base_ref}"
-    elif os.environ.get("GITHUB_EVENT_NAME") == "push":
-        target = "HEAD^"
-    else:
+        return [f"origin/{base_ref}...HEAD"]
+    if os.environ.get("GITHUB_EVENT_NAME") == "push":
+        return ["HEAD^..HEAD"]
+    return None
+
+
+def changed_files() -> list[str]:
+    spec = diff_args()
+    if not spec:
         print("Not a pull request or push - pass files or --all")
         return []
     result = subprocess.run(
-        ["git", "diff", "--name-only", target, "HEAD"],
+        ["git", "diff", "--name-only", *spec],
         capture_output=True,
         text=True,
         cwd=ROOT,
     )
     if result.returncode != 0:
-        print(f"Could not diff against {target}: {result.stderr.strip()}")
+        print(f"Could not diff {' '.join(spec)}: {result.stderr.strip()}")
         return []
     return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+
+
+def changed_lines(rel: str) -> list[list[int]]:
+    """Line ranges the change adds or rewrites in one file, for --line-filter."""
+    spec = diff_args()
+    if not spec:
+        return []
+    result = subprocess.run(
+        ["git", "diff", "--unified=0", *spec, "--", rel],
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
+    )
+    if result.returncode != 0:
+        return []
+    ranges: list[list[int]] = []
+    for line in result.stdout.splitlines():
+        if not line.startswith("@@"):
+            continue
+        added = line.split("+", 1)[1].split(" ", 1)[0]
+        start_text, _, count_text = added.partition(",")
+        start = int(start_text)
+        count = int(count_text or "1")
+        if count > 0:
+            ranges.append([start, start + count - 1])
+    return ranges
 
 
 def tracked_sources() -> list[str]:
@@ -128,10 +170,13 @@ def main() -> int:
 
     if args.all:
         files = tracked_sources()
+        line_filter = False
     elif args.files:
         files = [name for name in args.files if is_source(name)]
+        line_filter = False
     else:
         files = [name for name in changed_files() if is_source(name)]
+        line_filter = True
 
     files = [name for name in files if (ROOT / name).exists()]
     if not files:
@@ -148,8 +193,15 @@ def main() -> int:
             continue
 
         checked += 1
+        command = [exe, "-p", str(build_dir), "--quiet", "--warnings-as-errors=*"]
+        if line_filter:
+            ranges = changed_lines(rel)
+            if not ranges:
+                print(f"skipping {rel}: the change adds no lines to it")
+                continue
+            command += ["--line-filter", json.dumps([{"name": str(absolute), "lines": ranges}])]
         result = subprocess.run(
-            [exe, "-p", str(build_dir), "--quiet", "--warnings-as-errors=*", str(absolute)],
+            command + [str(absolute)],
             capture_output=True,
             text=True,
             cwd=ROOT,
