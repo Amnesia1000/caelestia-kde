@@ -34,6 +34,9 @@ Item {
     readonly property int columns: Math.max(1, Math.floor((root.implicitWidth - root.sidebarWidth - root.padding * 2 - Tokens.spacing.medium) / root.tileCellWidth))
     readonly property int rows: Math.ceil(root.count / root.columns)
 
+    readonly property int maxVisibleRows: 4
+    readonly property int visibleRows: root.currentCategory === "favorites" ? root.rows : Math.min(root.rows, root.maxVisibleRows)
+
     // Reordering the pinned grid: the model's order is the config list's order, so a
     // drag only has to move the tile in the model and write the ids back in sequence.
     readonly property Item gridItem: grid
@@ -202,7 +205,7 @@ Item {
     }
 
     implicitWidth: Math.min(Tokens.sizes.launcher.browseWidth, root.maxWidth)
-    implicitHeight: root.padding * 2 + (root.count === 0 ? root.tileCellHeight * 2 : root.rows * root.tileCellHeight)
+    implicitHeight: root.padding * 2 + (root.count === 0 ? root.tileCellHeight * 2 : root.visibleRows * root.tileCellHeight)
 
     Component.onCompleted: {
         root.refresh();
