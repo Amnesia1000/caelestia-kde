@@ -562,6 +562,8 @@ Item {
 
         opacity: 0
         active: false
+        // Isolate nested clip nodes (e.g. Performance/BatteryTank) while fading out.
+        layer.enabled: popout.opacity > 0 && popout.opacity < 1
 
         states: State {
             name: "active"
