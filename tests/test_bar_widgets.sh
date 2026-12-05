@@ -575,6 +575,8 @@ test_the_chevron_sits_outside_the_icons_surface() {
 test_appmenu_and_pinned_popouts_stay_open_until_dismissed() {
     assert_file_contains "$APPMENU" 'popouts.staysOpen = true;' \
         "appmenu sets staysOpen so pointer exit does not close it"
+    assert_file_contains "$REPO_ROOT/shell/modules/bar/components/StatusIcon.qml" 'root.popouts.staysOpen = true;' \
+        "status icon popouts set staysOpen so pointer exit does not close them"
     assert_file_contains "$BAR" 'if (popouts.staysOpen && popouts.hasCurrent)' \
         "bar hover routing must not swap out a pinned popout"
     assert_file_contains "$INTERACTIONS" 'if (popouts.staysOpen)' \

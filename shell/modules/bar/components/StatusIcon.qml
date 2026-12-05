@@ -53,6 +53,8 @@ BarIcon {
         // Hover popouts are a convenience, not the only way in: a click opens the same
         // popout when they are disabled.
         root.openPopout(root.popoutName);
+        if (root.popouts)
+            root.popouts.staysOpen = true;
     }
 
     onContextMenuRequested: root.openPopout("statusiconscontext")
