@@ -114,10 +114,15 @@ Item {
     function isInfoOnlyOnHover(id: string): bool {
         switch (id) {
         case "appmenu":
+        case "github":
         case "keepawake":
+        case "media":
+        case "notes":
+        case "performance":
         case "shortcuts":
         case "screencapture":
         case "updateIndicator":
+        case "weather":
             return true;
         default:
             return BarWidgets.statusIconId(id).length > 0;

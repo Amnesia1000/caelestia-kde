@@ -52,6 +52,10 @@ BarIcon {
 
         // Hover popouts are a convenience, not the only way in: a click opens the same
         // popout when they are disabled.
+        if (root.popouts && root.popouts.hasCurrent && root.popouts.currentName === root.popoutName) {
+            root.popouts.hasCurrent = false;
+            return;
+        }
         root.openPopout(root.popoutName);
         if (root.popouts)
             root.popouts.staysOpen = true;

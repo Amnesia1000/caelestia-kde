@@ -61,6 +61,7 @@ StyledRect {
                     root.popouts.currentName = "screencapture";
                     root.popouts.currentCenter = root.isHorizontal ? root.mapToItem(null, root.implicitWidth / 2, 0).x : (root.mapToItem(null, 0, root.implicitHeight / 2).y ?? 0);
                     root.popouts.hasCurrent = true;
+                    root.popouts.staysOpen = true;
                 }
             } else if (mouse.button === Qt.RightButton) {
                 if (root.popouts.hasCurrent && root.popouts.currentName === "screencapturecontext") {
@@ -70,6 +71,7 @@ StyledRect {
                     root.popouts.currentName = "screencapturecontext";
                     root.popouts.currentCenter = root.isHorizontal ? root.mapToItem(null, root.implicitWidth / 2, 0).x : (root.mapToItem(null, 0, root.implicitHeight / 2).y ?? 0);
                     root.popouts.hasCurrent = true;
+                    root.popouts.staysOpen = true;
                 }
             }
             mouse.accepted = true;
