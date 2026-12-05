@@ -185,7 +185,7 @@ ColumnLayout {
 
         Layout.fillWidth: true
         Layout.minimumWidth: 0
-        implicitHeight: filterRow.implicitHeight + Tokens.padding.smaller * 2
+        implicitHeight: filterRow.implicitHeight + Tokens.padding.small * 2
         radius: Tokens.rounding.full
         color: Colours.palette.m3surfaceContainerLow
         opacity: root.libraryItems.length > 0 ? 1.0 : 0.0
@@ -208,7 +208,7 @@ ColumnLayout {
             id: filterFlick
 
             anchors.fill: parent
-            anchors.margins: Tokens.padding.smaller
+            anchors.margins: Tokens.padding.small
             contentWidth: filterRow.width
             contentHeight: filterRow.height
             clip: true
@@ -295,12 +295,6 @@ ColumnLayout {
                                     text: tabItem.modelData.label
                                     font: Tokens.font.label.medium
                                     color: tabItem.selected ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurfaceVariant
-
-                                    Behavior on color {
-                                        Anim {
-                                            type: Anim.FastEffects
-                                        }
-                                    }
                                 }
                             }
                         }

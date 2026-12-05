@@ -51,7 +51,7 @@ StyledWindow {
     // game behind it is no longer in the foreground. This stays out of
     // hasOpenOverlay, which also decides whether the whole screen takes the
     // pointer, and a popout does not need that.
-    readonly property bool shellOwnsInput: panels.popouts.hasCurrent && root.active
+    readonly property bool shellOwnsInput: Boolean(panels.popouts.hasCurrent && root.active)
     readonly property bool hasFullscreen: actualFullscreen && !hasOpenOverlay && !shellOwnsInput
     // The launcher is one panel across outputs: a screen that does not show it
     // still takes input, so that a press there dismisses it.
