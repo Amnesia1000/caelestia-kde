@@ -23,6 +23,8 @@ Singleton {
     readonly property var _windows: Kwin.windowList
 
     readonly property bool _windowRuleMatched: {
+        if (!GlobalConfig.utilities.gameMode.autoEnable)
+            return false;
         const wins = root._windows || [];
         for (let i = 0; i < wins.length; i++)
             if (root._matchesRule(wins[i]))
@@ -52,7 +54,6 @@ Singleton {
     // the next window-list or hold change does not switch it straight back on. Cleared
     // once every trigger has ended.
     property alias _autoSuppressed: props.autoSuppressed
-    property bool _autoChanging: false
 
     function _matchesRule(w): bool {
         const rules = GlobalConfig.utilities.gameMode.autoEnableRegexes || [];
@@ -79,16 +80,11 @@ Singleton {
     function _updateAuto(): void {
         if (!root._wantAuto) {
             root._autoSuppressed = false;
-            if (root.enabled && root.autoEnabled) {
-                root._autoChanging = true;
+            if (root.enabled && root.autoEnabled)
                 root.enabled = false;
-                root._autoChanging = false;
-            }
         } else if (!root.enabled && !root._autoSuppressed) {
-            root._autoChanging = true;
             root.autoEnabled = true;
             root.enabled = true;
-            root._autoChanging = false;
         }
     }
 
@@ -122,6 +118,7 @@ Singleton {
         } else {
             Quickshell.execDetached(["sh", "-c",
                 `p="${stateFile}"; ` +
+                '[ -e "$p" ] || exit 0; ' +
                 'blur="$(sed -n 1p "$p" 2>/dev/null)"; anim="$(sed -n 2p "$p" 2>/dev/null)"; ' +
                 '[ -n "$blur" ] || blur=true; [ -n "$anim" ] || anim=1; ' +
                 'kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled "$blur"; ' +
@@ -134,9 +131,9 @@ Singleton {
     onEnabledChanged: {
         if (!enabled) {
             root.autoEnabled = false;
-            if (!root._autoChanging && root._wantAuto)
+            if (root._wantAuto)
                 root._autoSuppressed = true;
-        } else if (!root._autoChanging) {
+        } else {
             root._autoSuppressed = false;
         }
 
@@ -182,12 +179,20 @@ Singleton {
 
         // Runs on first start and after every reload, once the persisted values above
         // are back: a game already holding performance turns game mode on here.
-        onLoaded: root._updateAuto()
+        onLoaded: {
+            const wasEnabled = props.enabled;
+            root._updateAuto();
+            // Game mode being on, before or after that update, means onEnabledChanged
+            // owns the saved state. Only otherwise is a leftover state file stale.
+            if (!wasEnabled && !props.enabled)
+                stateRecovery.path = `${Paths.cache}/gamemode-state`;
+        }
     }
 
-
     FileView {
-        path: `${Paths.cache}/gamemode-state`
+        id: stateRecovery
+
+        path: ""
         printErrors: false
         onLoaded: {
             if (props.enabled)
