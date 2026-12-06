@@ -238,6 +238,14 @@ PageBase {
             onToggled: GlobalConfig.launcher.showBrowseOnEmpty = checked
         }
 
+        ToggleRow {
+            text: qsTr("Search the system with KRunner")
+            subtext: qsTr("Add system-wide results (files, places, settings, web shortcuts) after the apps that match. Needs KRunner installed")
+            reset: ({ node: GlobalConfig.launcher, setting: "krunnerInSearch" })
+            checked: Config.launcher.krunnerInSearch
+            onToggled: GlobalConfig.launcher.krunnerInSearch = checked
+        }
+
         SelectRow {
             label: qsTr("App browser layout")
             subtext: qsTr("Default: a sidebar of categories next to the apps. Simple: full-width app grid with favourites on top. Compact: vertical list of apps like search results")

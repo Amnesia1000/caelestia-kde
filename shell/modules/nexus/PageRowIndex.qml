@@ -2071,6 +2071,13 @@ QtObject {
             subPage: "launcher"
         },
         {
+            label: qsTr("Search the system with KRunner"),
+            description: qsTr("Add system-wide results (files, places, settings, web shortcuts) after the apps that match. Needs KRunner installed"),
+            section: qsTr("Launcher"),
+            pageIdx: 2,
+            subPage: "launcher"
+        },
+        {
             label: qsTr("App browser layout"),
             description: qsTr("Default: a sidebar of categories next to the apps. Simple: full-width app grid with favourites on top. Compact: vertical list of apps like search results"),
             section: qsTr("Launcher"),
