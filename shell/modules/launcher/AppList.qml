@@ -9,6 +9,7 @@ import qs.components.controls
 import qs.services
 import qs.modules.launcher.items
 import qs.modules.launcher.services
+import "services/mergeResults.js" as MergeResults
 
 StyledListView {
     id: root
@@ -43,9 +44,21 @@ StyledListView {
         return "apps";
     }
 
+    /// Whether the normal app search should also ask the system for results. The
+    /// launcher's own prefixes narrow the app search in ways KRunner does not
+    /// understand, so those queries stay local.
+    function blendsSystemSearch(text: string): bool {
+        return GlobalConfig.launcher.krunnerInSearch && stateForText(text) === "apps" && text.trim().length > 1 && !text.startsWith(GlobalConfig.launcher.specialPrefix);
+    }
+
     function searchQueryForText(text: string): string {
         const prefix = `${GlobalConfig.launcher.actionPrefix}search `;
-        return text.startsWith(prefix) ? text.slice(prefix.length) : "";
+        if (text.startsWith(prefix))
+            return text.slice(prefix.length);
+
+        // The system search follows the normal query when it is blended into the
+        // app results; a single letter would otherwise fire a runner query per key.
+        return blendsSystemSearch(text) ? text : "";
     }
 
     function resultsForText(text: string): var {
@@ -91,8 +104,14 @@ StyledListView {
         }
         case "windows":
             return Windows.items;
-        default:
-            return Apps.search(text);
+        default: {
+            const apps = Apps.search(text);
+            if (!blendsSystemSearch(text))
+                return apps;
+
+            // KRunner answers in batches, so this binding re-runs as results arrive.
+            return MergeResults.mergeResults(apps, Search.results);
+        }
         }
     }
 
@@ -285,7 +304,7 @@ StyledListView {
             name: "apps"
 
             PropertyChanges {
-                root.delegate: appItem
+                root.delegate: GlobalConfig.launcher.krunnerInSearch ? mixedItem : appItem
             }
         },
         State {
@@ -352,6 +371,74 @@ StyledListView {
         AppItem {
             list: root
             visibilities: root.visibilities
+        }
+    }
+
+    // One row for both kinds of result: the launcher's own app entries and the
+    // KRunner matches blended into the same list. The delegate owns activation so
+    // Enter keeps working without knowing which half the row came from.
+    Component {
+        id: mixedItem
+
+        Item {
+            id: mixedRow
+
+            required property var modelData
+
+            readonly property bool isKRunner: modelData?.runner !== undefined
+            property Item content: null
+
+            // The app row and the KRunner row both declare their model as a required
+            // property, which a Loader cannot supply, so the row is built directly.
+            function rebuild(): void {
+                if (content) {
+                    // destroy() is deferred, so hide the old row while the new one
+                    // is built underneath it.
+                    content.visible = false;
+                    content.destroy();
+                    content = null;
+                }
+                content = (isKRunner ? krunnerRow : appRow).createObject(mixedRow, isKRunner ? {
+                    modelData: mixedRow.modelData,
+                    list: root
+                } : {
+                    modelData: mixedRow.modelData,
+                    list: root,
+                    visibilities: root.visibilities
+                });
+            }
+
+            function activate(): void {
+                if (content && typeof content.activate === "function")
+                    content.activate();
+            }
+
+            anchors.left: parent?.left
+            anchors.right: parent?.right
+            implicitHeight: content ? content.implicitHeight : 0
+
+            Component.onCompleted: rebuild()
+
+            onModelDataChanged: rebuild()
+        }
+    }
+
+    Component {
+        id: appRow
+
+        AppItem {
+            modelData: mixedRow.modelData
+            list: root
+            visibilities: root.visibilities
+        }
+    }
+
+    Component {
+        id: krunnerRow
+
+        KRunnerItem {
+            modelData: mixedRow.modelData
+            list: root
         }
     }
 
