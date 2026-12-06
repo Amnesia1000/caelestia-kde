@@ -24,6 +24,12 @@ StyledListView {
 
     // KRunner answers asynchronously, so its query is driven from the search text
     // instead of resultsForText, which has to stay synchronous to feed the model.
+    //
+    // krunnerResults is an explicit binding dependency: QML does not track property
+    // reads inside function bodies, so Search.results must appear directly in a
+    // binding expression for the model to re-evaluate when results arrive.
+    readonly property var krunnerResults: Search.results
+
     readonly property string searchQuery: root.searchQueryForText(search.text)
 
     function syncDisplayText(): void {
@@ -110,7 +116,7 @@ StyledListView {
                 return apps;
 
             // KRunner answers in batches, so this binding re-runs as results arrive.
-            return MergeResults.mergeResults(apps, Search.results);
+            return MergeResults.mergeResults(apps, root.krunnerResults);
         }
         }
     }

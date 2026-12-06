@@ -158,7 +158,7 @@ test_system_search_is_opt_in() {
         "the normal mode must own the decision to ask the system"
     assert_contains "$list" '!text.startsWith(GlobalConfig.launcher.specialPrefix)' \
         "the launcher's own search prefixes must stay local"
-    assert_contains "$list" 'return MergeResults.mergeResults(apps, Search.results);' \
+    assert_contains "$list" 'return MergeResults.mergeResults(apps, root.krunnerResults);' \
         "the normal mode must append the KRunner results"
 }
 

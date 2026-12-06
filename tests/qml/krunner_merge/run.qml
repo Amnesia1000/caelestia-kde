@@ -29,6 +29,29 @@ QtObject {
         expect("no apps returns the matches", MergeResults.mergeResults([], [{ text: "Files" }]).length, 1);
         expect("null inputs are safe", MergeResults.mergeResults(null, null), []);
 
+        // --- Adversarial edge cases ---
+        expect("null elements in apps array",
+            MergeResults.mergeResults([{ name: "App1" }, null, { name: "App2" }], [{ text: "App3", runner: "test" }]).map(r => r.name ?? r.text), ["App1", "App2", "App3"]);
+        expect("null elements in krunner array",
+            MergeResults.mergeResults([{ name: "App1" }], [{ text: "App2", runner: "test" }, null]).map(r => r.name ?? r.text), ["App1", "App2"]);
+        expect("missing name in app object kept without dedup pollution",
+            MergeResults.mergeResults([{ name: "App1" }, { id: "no-name" }], []).map(r => r.name ?? r.id), ["App1", "no-name"]);
+        expect("missing text in krunner match is skipped",
+            MergeResults.mergeResults([{ name: "App1" }], [{ runner: "test" }]).length, 1);
+        expect("undefined name does not pollute dedup Set",
+            MergeResults.mergeResults([{ name: "App1" }, { name: undefined }], [{ text: "App2", runner: "test" }]).length, 3);
+        expect("case-insensitive dedup: UPPER vs lowercase",
+            MergeResults.mergeResults([{ name: "Firefox" }], [{ text: "FIREFOX", runner: "test" }]).length, 1);
+        expect("whitespace-insensitive dedup",
+            MergeResults.mergeResults([{ name: "  Firefox  " }], [{ text: "Firefox", runner: "test" }]).length, 1);
+        expect("within-library duplicates preserved (apps are never deduped against each other)",
+            MergeResults.mergeResults(
+                [{ name: "Dup" }, { name: "Dup" }, { name: "Unique" }],
+                []
+            ).length, 3);
+        expect("original arrays not mutated",
+            ((() => { const appsOrig = [{ name: "App1" }]; const matchesOrig = [{ text: "App2", runner: "test" }]; MergeResults.mergeResults(appsOrig, matchesOrig); return [appsOrig.length, matchesOrig.length]; })()), [1, 1]);
+
         if (failures > 0)
             console.error(failures + " failure(s)");
         else
