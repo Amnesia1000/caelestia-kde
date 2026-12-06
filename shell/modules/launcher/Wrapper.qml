@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Caelestia.Config
 import qs.components
+import qs.modules.clipboard as ClipboardPanel
 import qs.modules.launcher.services
 
 Item {
@@ -98,13 +99,25 @@ Item {
             xScale: root.lampScaleX
             origin.x: (content.width || root.implicitWidth) / 2
         }
-        sourceComponent: Component {
-            Content {
-                visibilities: root.visibilities
-                panels: root.panels
-                maxWidth: root.maxWidth
-                maxHeight: root.maxHeight
-            }
+        sourceComponent: Visibilities.clipboardPanel ? clipboardContent : launcherContent
+    }
+    Component {
+        id: launcherContent
+
+        Content {
+            visibilities: root.visibilities
+            panels: root.panels
+            maxWidth: root.maxWidth
+            maxHeight: root.maxHeight
+        }
+    }
+    // Meta+V opens the same surface in clipboard mode: the panel keeps the launcher's
+    // blur, input region and click-outside handling, but the card is only the history.
+    Component {
+        id: clipboardContent
+
+        ClipboardPanel.Content {
+            visibilities: root.visibilities
         }
     }
 }

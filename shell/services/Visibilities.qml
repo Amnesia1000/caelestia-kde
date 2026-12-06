@@ -46,6 +46,9 @@ Singleton {
     // its search field.
     property DrawerVisibilities launcherScreen: null
     property string launcherMode: ""
+    /// True while the launcher surface shows the clipboard history instead of the app
+    /// grid. Meta+V sets it; any other way of opening the launcher clears it.
+    property bool clipboardPanel: false
     readonly property bool launcherOpen: launcherScreen !== null
 
     signal cycleOverview(bool backwards)
@@ -152,10 +155,31 @@ Singleton {
             return;
         // The mode has to be in place first: the launcher applies it to its search
         // field when it opens.
+        clipboardPanel = false;
         launcherMode = mode;
         setLauncherOwner(v, true);
         launcherOpened(mode);
         v.launcher = true;
+    }
+    /// Opens the history on its own, without routing through the launcher's search
+    /// field: the panel is the same surface, but the app grid is not shown.
+    function openClipboard(): void {
+        if (!GlobalConfig.launcher.enabled)
+            return;
+        const v = launcherScreen ?? getForActive();
+        if (!v)
+            return;
+        clipboardPanel = true;
+        launcherMode = "";
+        setLauncherOwner(v, true);
+        v.launcher = true;
+    }
+    function toggleClipboard(): void {
+        if (launcherOpen && clipboardPanel) {
+            closeLauncher();
+            return;
+        }
+        openClipboard();
     }
     function closeLauncher(): void {
         if (launcherScreen)
@@ -207,6 +231,7 @@ Singleton {
     }
     function clearLauncherOwner(): void {
         launcherMode = "";
+        clipboardPanel = false;
         launcherScreen = null;
     }
     function setDrag(address: string, x: real, y: real, w: real, h: real, originScreen: string): void {
