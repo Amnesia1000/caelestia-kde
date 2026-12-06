@@ -61,8 +61,8 @@ Item {
         return allTabs.filter(tab => tab.enabled);
     }
 
-    readonly property real nonAnimWidth: dashboardTabs.length > 0 ? view.implicitWidth + viewWrapper.anchors.margins * 2 : 0
-    readonly property real nonAnimHeight: dashboardTabs.length > 0 ? tabs.implicitHeight + tabs.anchors.topMargin + view.implicitHeight + viewWrapper.anchors.margins * 2 : 0
+    readonly property real nonAnimWidth: dashboardTabs.length > 0 ? Math.ceil((view.implicitWidth + viewWrapper.anchors.margins * 2) / 2) * 2 : 0
+    readonly property real nonAnimHeight: dashboardTabs.length > 0 ? Math.ceil(tabs.implicitHeight + tabs.anchors.topMargin + view.implicitHeight + viewWrapper.anchors.margins * 2) : 0
 
     onDashboardTabsChanged: {
         if (dashboardTabs.length > 0 && screenState.dashboardTab >= dashboardTabs.length) {
