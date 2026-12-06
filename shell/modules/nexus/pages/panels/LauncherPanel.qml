@@ -88,7 +88,7 @@ PageBase {
 
         SelectRow {
             label: qsTr("Launcher style")
-            subtext: qsTr("Classic: the session buttons under the search field. Modern: your profile picture on top of the launcher, with the session menu in the top right corner")
+            subtext: qsTr("Modern brings flair while Classic keeps minimalism.")
             active: root.styleItems.find(item => item.value === Style.launcherStyle) ?? root.styleItems[0]
             menuItems: root.styleItems
             onSelected: item => Style.setLauncherStyle(item.value)
@@ -232,7 +232,7 @@ PageBase {
         ToggleRow {
             first: true
             text: qsTr("Browse apps when search is empty")
-            subtext: qsTr("Show the categorized app grid in the launcher when the search field is empty")
+            subtext: qsTr("Show the categorized app grid in the launcher when the search field is empty.")
             reset: ({ node: GlobalConfig.launcher, setting: "showBrowseOnEmpty" })
             checked: Config.launcher.showBrowseOnEmpty
             onToggled: GlobalConfig.launcher.showBrowseOnEmpty = checked
@@ -240,7 +240,7 @@ PageBase {
 
         ToggleRow {
             text: qsTr("Search the system with KRunner")
-            subtext: qsTr("Add system-wide results (files, places, settings, web shortcuts) after the apps that match. Needs KRunner installed")
+            subtext: qsTr("See system-wide results without typing >search.")
             reset: ({ node: GlobalConfig.launcher, setting: "krunnerInSearch" })
             checked: Config.launcher.krunnerInSearch
             onToggled: GlobalConfig.launcher.krunnerInSearch = checked
@@ -248,7 +248,7 @@ PageBase {
 
         SelectRow {
             label: qsTr("App browser layout")
-            subtext: qsTr("Default: a sidebar of categories next to the apps. Simple: full-width app grid with favourites on top. Compact: vertical list of apps like search results")
+            subtext: qsTr("Default gives categories, Simple gives all apps & Compact follows minimalism.");
             active: root.browseLayoutItems.find(item => item.value === Config.launcher.browseLayout) ?? root.browseLayoutItems[0]
             menuItems: root.browseLayoutItems
             onSelected: item => GlobalConfig.launcher.browseLayout = item.value
@@ -256,7 +256,7 @@ PageBase {
 
         SelectRow {
             label: qsTr("Truncated app names")
-            subtext: qsTr("How to show app names that are too long for the tile: a hover tooltip, shrinking the icon to make room for a second line, or flipping the icon away to show the full name")
+            subtext: qsTr("Chooste how to show app names that are too long for the tile.")
             active: root.nameOverflowItems.find(item => item.value === Config.launcher.nameOverflow) ?? root.nameOverflowItems[0]
             menuItems: root.nameOverflowItems
             onSelected: item => GlobalConfig.launcher.nameOverflow = item.value
@@ -264,7 +264,7 @@ PageBase {
 
         ToggleRow {
             text: qsTr("Show power menu")
-            subtext: qsTr("Show the quick session controls (shutdown, sleep, logout): under the search field in the classic style, in the top right menu in the modern one")
+            subtext: qsTr("Shutdown, sleep, logout, restart right from the launcher.")
             reset: ({ node: GlobalConfig.launcher, setting: "showPowerMenu" })
             checked: Config.launcher.showPowerMenu
             onToggled: GlobalConfig.launcher.showPowerMenu = checked
