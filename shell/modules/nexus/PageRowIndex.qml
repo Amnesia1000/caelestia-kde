@@ -1149,6 +1149,34 @@ QtObject {
             subPage: "calendar"
         },
         {
+            label: qsTr("Default clipboard"),
+            description: qsTr("Which clipboard panel Meta+V opens"),
+            section: qsTr("Clipboard"),
+            pageIdx: 5,
+            subPage: "clipboard"
+        },
+        {
+            label: qsTr("Bar status icon"),
+            description: qsTr("Show the clipboard icon in the bar status pill"),
+            section: qsTr("Clipboard"),
+            pageIdx: 5,
+            subPage: "clipboard"
+        },
+        {
+            label: qsTr("Max clipboard entries"),
+            description: qsTr("Number of copied items kept in history"),
+            section: qsTr("Clipboard"),
+            pageIdx: 5,
+            subPage: "clipboard"
+        },
+        {
+            label: qsTr("Confirm clear"),
+            description: qsTr("Ask before clearing the clipboard history"),
+            section: qsTr("Clipboard"),
+            pageIdx: 5,
+            subPage: "clipboard"
+        },
+        {
             label: qsTr("Enabled"),
             description: qsTr("Reveal when the cursor reaches the screen edge"),
             section: qsTr("Dashboard"),
@@ -2131,34 +2159,6 @@ QtObject {
             section: qsTr("Launcher"),
             pageIdx: 2,
             subPage: "launcher"
-        },
-        {
-            label: qsTr("Default clipboard"),
-            description: qsTr("Which clipboard panel Meta+V opens"),
-            section: qsTr("Clipboard"),
-            pageIdx: 5,
-            subPage: "clipboard"
-        },
-        {
-            label: qsTr("Bar status icon"),
-            description: qsTr("Show the clipboard icon in the bar status pill"),
-            section: qsTr("Clipboard"),
-            pageIdx: 5,
-            subPage: "clipboard"
-        },
-        {
-            label: qsTr("Max clipboard entries"),
-            description: qsTr("Number of copied items kept in history"),
-            section: qsTr("Clipboard"),
-            pageIdx: 5,
-            subPage: "clipboard"
-        },
-        {
-            label: qsTr("Confirm clear"),
-            description: qsTr("Ask before clearing the clipboard history"),
-            section: qsTr("Clipboard"),
-            pageIdx: 5,
-            subPage: "clipboard"
         },
         {
             label: qsTr("Vim keybinds"),
