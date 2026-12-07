@@ -14,6 +14,7 @@ Singleton {
     property var bars: new Map()
     property var docks: new Map()
     property var dockPanels: new Map()
+    property var clipboardIcons: new Map()
     property var exclusions: new Map()
     property string initialSidebarTab: ""
     property string lastSidebarTab: "notifications"
@@ -46,9 +47,6 @@ Singleton {
     // its search field.
     property DrawerVisibilities launcherScreen: null
     property string launcherMode: ""
-    /// True while the launcher surface shows the clipboard history instead of the app
-    /// grid. Meta+V sets it; any other way of opening the launcher clears it.
-    property bool clipboardPanel: false
     readonly property bool launcherOpen: launcherScreen !== null
 
     signal cycleOverview(bool backwards)
@@ -106,6 +104,15 @@ Singleton {
         bars.set(screen.name, barWrapper);
         bars = new Map(bars);
     }
+    function registerClipboardIcon(screenName: string, icon: var): void {
+        if (!screenName)
+            return;
+        clipboardIcons.set(screenName, icon);
+    }
+    function unregisterClipboardIcon(screenName: string, icon: var): void {
+        if (clipboardIcons.get(screenName) === icon)
+            clipboardIcons.delete(screenName);
+    }
     function registerDockPanel(screen: ShellScreen, dockPanelWrapper: var): void {
         dockPanels.set(screen.name, dockPanelWrapper);
         dockPanels = new Map(dockPanels);
@@ -155,31 +162,40 @@ Singleton {
             return;
         // The mode has to be in place first: the launcher applies it to its search
         // field when it opens.
-        clipboardPanel = false;
         launcherMode = mode;
         setLauncherOwner(v, true);
         launcherOpened(mode);
         v.launcher = true;
     }
-    /// Opens the history on its own, without routing through the launcher's search
-    /// field: the panel is the same surface, but the app grid is not shown.
-    function openClipboard(): void {
-        if (!GlobalConfig.launcher.enabled)
-            return;
-        const v = launcherScreen ?? getForActive();
-        if (!v)
-            return;
-        clipboardPanel = true;
-        launcherMode = "";
-        setLauncherOwner(v, true);
-        v.launcher = true;
+    function activeBar(): var {
+        const name = Kwin.cursorOutputName() || Kwin.focusedMonitor?.name || "";
+        return bars.get(name) || bars.values().next().value || null;
     }
     function toggleClipboard(): void {
-        if (launcherOpen && clipboardPanel) {
-            closeLauncher();
+        const target = GlobalConfig.utilities.clipboardTarget ?? "bar";
+        if (target === "launcher") {
+            toggleLauncher("clipboard");
             return;
         }
-        openClipboard();
+        const bar = activeBar();
+        const popouts = bar?.popouts;
+        if (!popouts) {
+            toggleLauncher("clipboard");
+            return;
+        }
+        if (popouts.hasCurrent && popouts.currentName === "clipboard") {
+            popouts.close();
+            return;
+        }
+        popouts.sourcePanel = "bar";
+        popouts.currentName = "clipboard";
+        const icon = clipboardIcons.get(bar.screen.name);
+        if (icon && icon.visible)
+            popouts.currentCenter = bar.isHorizontal ? icon.mapToItem(null, icon.width / 2, 0).x : icon.mapToItem(null, 0, icon.height / 2).y;
+        else
+            popouts.currentCenter = (bar.isHorizontal ? bar.screen.width : bar.screen.height) / 2;
+        popouts.staysOpen = true;
+        popouts.hasCurrent = true;
     }
     function closeLauncher(): void {
         if (launcherScreen)
@@ -231,7 +247,6 @@ Singleton {
     }
     function clearLauncherOwner(): void {
         launcherMode = "";
-        clipboardPanel = false;
         launcherScreen = null;
     }
     function setDrag(address: string, x: real, y: real, w: real, h: real, originScreen: string): void {

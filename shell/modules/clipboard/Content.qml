@@ -9,14 +9,15 @@ import qs.modules.launcher.items
 import qs.modules.launcher.services
 import "filter.js" as Filter
 
-/// The clipboard history panel Meta+V opens. It reuses the launcher's card surface,
-/// which already owns the blur, the input region and the click-outside handling, but
-/// shows only the clipboard: a filter field and the recent entries, pinned ones first
-/// and then newest first.
+/// The clipboard history bar popout. Shows a filter field and the recent entries,
+/// pinned ones first and then newest first.
 Item {
     id: root
 
-    required property DrawerVisibilities visibilities
+    property var popouts: null
+    property real scaleOffset: 0
+    property real fontScale: 1
+    property bool _isSidebarOpen: false
 
     readonly property int padding: Tokens.padding.large
     readonly property int listMaxHeight: 340
@@ -32,7 +33,7 @@ Item {
     property bool clearArmed: false
 
     function close(): void {
-        root.visibilities.launcher = false;
+        root.popouts?.close();
     }
 
     function activateCurrent(): void {
@@ -63,32 +64,20 @@ Item {
     }
 
     Connections {
-        function onClipboardPanelChanged(): void {
-            if (Visibilities.clipboardPanel) {
+        function onHasCurrentChanged(): void {
+            if (root.popouts?.hasCurrent && root.popouts?.currentName === "clipboard") {
                 Clipboard.reload();
                 search.forceActiveFocus();
                 keyboardRetry.restart();
             }
         }
 
-        target: Visibilities
-    }
-
-    Connections {
-        function onLauncherChanged(): void {
-            if (root.visibilities.launcher && Visibilities.clipboardPanel) {
-                Clipboard.reload();
-                search.forceActiveFocus();
-                keyboardRetry.restart();
-            }
-        }
-
-        target: root.visibilities
+        target: root.popouts
     }
 
     Connections {
         function onActiveChanged(): void {
-            if (root.Window.window?.active && root.visibilities.launcher)
+            if (root.Window.window?.active && root.popouts?.hasCurrent && root.popouts?.currentName === "clipboard")
                 keyboardRetry.restart();
         }
 
@@ -101,7 +90,7 @@ Item {
         interval: 60
 
         onTriggered: {
-            if (root.visibilities.launcher && Visibilities.clipboardPanel && !search.activeFocus)
+            if (root.popouts?.hasCurrent && root.popouts?.currentName === "clipboard" && !search.activeFocus)
                 search.forceActiveFocus();
         }
     }
@@ -264,11 +253,15 @@ Item {
         elide: Text.ElideRight
     }
 
-    // ClipItem talks back to whatever list hosts it to close the surface. The panel is
-    // the launcher surface, so the adapter hands it the same visibilities.
+    // ClipItem talks back to whatever list hosts it to close the surface on activation.
     QtObject {
         id: adapter
 
-        property var visibilities: root.visibilities
+        property var visibilities: ({
+            set launcher(v) {
+                if (!v)
+                    root.close();
+            }
+        })
     }
 }

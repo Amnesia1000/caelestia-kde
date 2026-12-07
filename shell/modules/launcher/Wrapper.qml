@@ -4,8 +4,6 @@ import QtQuick
 import Quickshell
 import Caelestia.Config
 import qs.components
-import qs.services
-import qs.modules.clipboard as ClipboardPanel
 import qs.modules.launcher.services
 
 Item {
@@ -27,7 +25,6 @@ Item {
     property real avatarOpenScale: shouldBeActive ? 1 : 0
     property bool keepAlive: false
     property bool detached: false
-    property bool showingClipboard: Visibilities.clipboardPanel
 
     readonly property bool avatarVisible: root.visible && (content.item?.showAvatar ?? false)
     readonly property int avatarSize: content.item?.avatarSize ?? 0
@@ -52,7 +49,6 @@ Item {
     }
     onShouldBeActiveChanged: {
         if (shouldBeActive) {
-            showingClipboard = Visibilities.clipboardPanel;
             implicitHeight = Qt.binding(() => content.implicitHeight);
         } else
             implicitHeight = implicitHeight;
@@ -92,15 +88,6 @@ Item {
             type: root.shouldBeActive ? Anim.DefaultSpatial : Anim.FastSpatial
         }
     }
-    Connections {
-        function onClipboardPanelChanged(): void {
-            if (root.shouldBeActive)
-                root.showingClipboard = Visibilities.clipboardPanel;
-        }
-
-        target: Visibilities
-    }
-
     Loader {
         id: content
 
@@ -111,7 +98,7 @@ Item {
             xScale: root.lampScaleX
             origin.x: (content.width || root.implicitWidth) / 2
         }
-        sourceComponent: root.showingClipboard ? clipboardContent : launcherContent
+        sourceComponent: launcherContent
     }
     Component {
         id: launcherContent
@@ -121,15 +108,6 @@ Item {
             panels: root.panels
             maxWidth: root.maxWidth
             maxHeight: root.maxHeight
-        }
-    }
-    // Meta+V opens the same surface in clipboard mode: the panel keeps the launcher's
-    // blur, input region and click-outside handling, but the card is only the history.
-    Component {
-        id: clipboardContent
-
-        ClipboardPanel.Content {
-            visibilities: root.visibilities
         }
     }
 }

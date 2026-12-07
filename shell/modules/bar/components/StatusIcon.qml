@@ -39,14 +39,6 @@ BarIcon {
     tooltip: BarIconMeta.nameOf(root.iconId)
 
     onActivated: {
-        if (root.iconId === "clipboard") {
-            if (root.popouts)
-                root.popouts.hasCurrent = false;
-
-            Visibilities.toggleClipboard();
-            return;
-        }
-
         if (root.iconId === "notifications") {
             // Hovering the bell may have opened the small notification popout already;
             // leaving it open on top of the sidebar makes both panels jitter.
@@ -70,6 +62,16 @@ BarIcon {
     }
 
     onContextMenuRequested: root.openPopout("statusiconscontext")
+
+    Component.onCompleted: {
+        if (root.iconId === "clipboard" && root.bar?.screen?.name)
+            Visibilities.registerClipboardIcon(root.bar.screen.name, root);
+    }
+
+    Component.onDestruction: {
+        if (root.iconId === "clipboard" && root.bar?.screen?.name)
+            Visibilities.unregisterClipboardIcon(root.bar.screen.name, root);
+    }
 
     glyphComponent: {
         switch (root.iconId) {
