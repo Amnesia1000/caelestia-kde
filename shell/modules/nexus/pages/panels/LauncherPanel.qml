@@ -325,31 +325,6 @@ PageBase {
         }
 
         SectionHeader {
-            text: qsTr("Clipboard")
-        }
-
-        StepperRow {
-            first: true
-            label: qsTr("Max clipboard entries")
-            subtext: qsTr("Number of copied items kept in history")
-            reset: ({ node: GlobalConfig.launcher, setting: "clipboardMaxEntries" })
-            value: Config.launcher.clipboardMaxEntries
-            from: 1
-            to: 2048
-            stepSize: 1
-            onMoved: v => GlobalConfig.launcher.clipboardMaxEntries = v
-        }
-
-        ToggleRow {
-            last: true
-            text: qsTr("Confirm clear")
-            subtext: qsTr("Ask before clearing the clipboard history")
-            reset: ({ node: GlobalConfig.launcher, setting: "confirmClearClipboard" })
-            checked: GlobalConfig.launcher.confirmClearClipboard
-            onToggled: GlobalConfig.launcher.confirmClearClipboard = checked
-        }
-
-        SectionHeader {
             text: qsTr("Behavior")
         }
 

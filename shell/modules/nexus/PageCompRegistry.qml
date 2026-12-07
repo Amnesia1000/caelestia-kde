@@ -502,6 +502,17 @@ QtObject {
             }
 
             Page {
+                key: "clipboard"
+                label: qsTr("Clipboard")
+                icon: "content_paste"
+                section: qsTr("Tools")
+                status: qsTr("History limit, clear confirmation, and default panel")
+                description: qsTr("Clipboard history panel, bar icon, and Meta+V target")
+                keywords: ["clipboard", "history", "paste", "cliphist", "bar", "launcher"]
+                component: Component { ClipboardPage {} }
+            }
+
+            Page {
                 key: "ai"
                 label: qsTr("AI Assistant")
                 icon: "smart_toy"

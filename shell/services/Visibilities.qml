@@ -14,6 +14,7 @@ Singleton {
     property var bars: new Map()
     property var docks: new Map()
     property var dockPanels: new Map()
+    property var clipboardIcons: new Map()
     property var exclusions: new Map()
     property string initialSidebarTab: ""
     property string lastSidebarTab: "notifications"
@@ -103,6 +104,15 @@ Singleton {
         bars.set(screen.name, barWrapper);
         bars = new Map(bars);
     }
+    function registerClipboardIcon(screenName: string, icon: var): void {
+        if (!screenName)
+            return;
+        clipboardIcons.set(screenName, icon);
+    }
+    function unregisterClipboardIcon(screenName: string, icon: var): void {
+        if (clipboardIcons.get(screenName) === icon)
+            clipboardIcons.delete(screenName);
+    }
     function registerDockPanel(screen: ShellScreen, dockPanelWrapper: var): void {
         dockPanels.set(screen.name, dockPanelWrapper);
         dockPanels = new Map(dockPanels);
@@ -156,6 +166,36 @@ Singleton {
         setLauncherOwner(v, true);
         launcherOpened(mode);
         v.launcher = true;
+    }
+    function activeBar(): var {
+        const name = Kwin.cursorOutputName() || Kwin.focusedMonitor?.name || "";
+        return bars.get(name) || bars.values().next().value || null;
+    }
+    function toggleClipboard(): void {
+        const target = GlobalConfig.utilities.clipboardTarget ?? "bar";
+        if (target === "launcher") {
+            toggleLauncher("clipboard");
+            return;
+        }
+        const bar = activeBar();
+        const popouts = bar?.popouts;
+        if (!popouts) {
+            toggleLauncher("clipboard");
+            return;
+        }
+        if (popouts.hasCurrent && popouts.currentName === "clipboard") {
+            popouts.close();
+            return;
+        }
+        popouts.sourcePanel = "bar";
+        popouts.currentName = "clipboard";
+        const icon = clipboardIcons.get(bar.screen.name);
+        if (icon && icon.visible)
+            popouts.currentCenter = bar.isHorizontal ? icon.mapToItem(null, icon.width / 2, 0).x : icon.mapToItem(null, 0, icon.height / 2).y;
+        else
+            popouts.currentCenter = (bar.isHorizontal ? bar.screen.width : bar.screen.height) / 2;
+        popouts.staysOpen = true;
+        popouts.hasCurrent = true;
     }
     function closeLauncher(): void {
         if (launcherScreen)

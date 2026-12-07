@@ -63,6 +63,16 @@ BarIcon {
 
     onContextMenuRequested: root.openPopout("statusiconscontext")
 
+    Component.onCompleted: {
+        if (root.iconId === "clipboard" && root.bar?.screen?.name)
+            Visibilities.registerClipboardIcon(root.bar.screen.name, root);
+    }
+
+    Component.onDestruction: {
+        if (root.iconId === "clipboard" && root.bar?.screen?.name)
+            Visibilities.unregisterClipboardIcon(root.bar.screen.name, root);
+    }
+
     glyphComponent: {
         switch (root.iconId) {
         case "lockStatus":
@@ -89,6 +99,8 @@ BarIcon {
             return nightlightComp;
         case "notifications":
             return notificationsComp;
+        case "clipboard":
+            return clipboardComp;
         default:
             return null;
         }
@@ -402,6 +414,16 @@ BarIcon {
                     return "notifications_unread";
                 return "notifications";
             }
+            fontScale: root.iconScale
+            color: root.colour
+        }
+    }
+
+    Component {
+        id: clipboardComp
+
+        MaterialIcon {
+            text: "content_paste"
             fontScale: root.iconScale
             color: root.colour
         }

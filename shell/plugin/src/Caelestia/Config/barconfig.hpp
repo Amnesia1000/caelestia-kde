@@ -303,6 +303,7 @@ class BarConfig : public settings::ObjectNode {
             LIST_ENTRY(peripheralBattery, true),
             LIST_ENTRY(nightlight, true),
             LIST_ENTRY(notifications, true),
+            LIST_ENTRY(clipboard, true),
         }))
     CONFIG_SUBOBJECT(BarClock, clock)
     CONFIG_SUBOBJECT(BarDock, dock)
