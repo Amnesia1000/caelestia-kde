@@ -37,8 +37,6 @@ PageBase {
             "updateIndicator": { icon: "update", name: qsTr("Updates"), category: "system" },
             "clock": { icon: "schedule", name: qsTr("Clock"), category: "system" },
             "statusIcons": { icon: "wifi", name: qsTr("Status icons"), category: "system" },
-            "kbLayoutIndicator": { icon: "keyboard", name: qsTr("Keyboard layout"), category: "system" },
-            "notificationsIndicator": { icon: "notifications", name: qsTr("Notifications"), category: "system" },
             "perfCpu": { icon: "memory", name: qsTr("CPU"), category: "sensors", available: Cpu.name.length > 0, unavailableText: qsTr("CPU sensor not detected") },
             "perfMemory": { icon: "memory_alt", name: qsTr("Memory"), category: "sensors" },
             "perfStorage": { icon: "hard_disk", name: qsTr("Storage"), category: "sensors" },

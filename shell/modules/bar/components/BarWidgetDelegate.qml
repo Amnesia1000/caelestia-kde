@@ -145,21 +145,6 @@ DelegateChooser {
         }
     }
     DelegateChoice {
-        roleValue: "kbLayoutIndicator"
-        delegate: WrappedLoader {
-            visible: enabled && (Kwin.kbLayout || "").length > 0
-            sourceComponent: KbLayoutIndicator {
-                popouts: root.popouts
-            }
-        }
-    }
-    DelegateChoice {
-        roleValue: "notificationsIndicator"
-        delegate: WrappedLoader {
-            sourceComponent: NotificationsIndicator {}
-        }
-    }
-    DelegateChoice {
         roleValue: "updateIndicator"
         delegate: WrappedLoader {
             visible: enabled && GlobalConfig.general.checkUpdates

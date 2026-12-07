@@ -24,8 +24,6 @@ QtObject {
         { id: "media", zone: "right" },
         { id: "clock", zone: "right" },
         { id: "statusIcons", zone: "right" },
-        { id: "kbLayoutIndicator", zone: "right" },
-        { id: "notificationsIndicator", zone: "right" },
         { id: "perfCpu", zone: "right" },
         { id: "perfMemory", zone: "right" },
         { id: "perfStorage", zone: "right" },
