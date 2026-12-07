@@ -38,6 +38,8 @@ test_meta_v_opens_the_clipboard_panel_without_the_launcher_search() {
         "the panel must show the same entries as the launcher's clipboard mode"
     assert_file_contains "$CONTENT" 'Keys.onEscapePressed: root.close()' \
         "Escape must close the panel"
+    assert_file_contains "$CONTENT" 'target: Visibilities' \
+        "the clipboard panel must listen to Visibilities.clipboardPanelChanged on the singleton"
 }
 
 test_opening_the_launcher_again_returns_to_the_app_grid() {
@@ -47,8 +49,8 @@ test_opening_the_launcher_again_returns_to_the_app_grid() {
     assert_file_contains "$VISIBILITIES" 'clipboardPanel = false;
         launcherScreen = null;' \
         "closing the surface by any route must clear clipboard mode"
-    assert_file_contains "$WRAPPER" 'sourceComponent: Visibilities.clipboardPanel ? clipboardContent : launcherContent' \
-        "the launcher surface must pick the clipboard card when the flag is set"
+    assert_file_contains "$WRAPPER" 'sourceComponent: root.showingClipboard ? clipboardContent : launcherContent' \
+        "the launcher surface must pick the latched clipboard card when the flag is set"
 }
 
 test_clearing_the_history_respects_the_confirmation_setting() {

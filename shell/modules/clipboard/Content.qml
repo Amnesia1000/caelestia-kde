@@ -1,8 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Layouts
-import Quickshell
 import Caelestia.Config
 import qs.components
 import qs.components.controls
@@ -58,16 +56,40 @@ Item {
     implicitWidth: Math.round(Tokens.sizes.launcher.itemWidth * 0.9)
     implicitHeight: root.padding * 2 + header.implicitHeight + Tokens.spacing.small + root.bodyHeight + Tokens.spacing.small + footer.implicitHeight
 
-
-    Component.onCompleted: search.forceActiveFocus()
+    Component.onCompleted: {
+        search.forceActiveFocus();
+        keyboardRetry.restart();
+    }
 
     Connections {
         function onClipboardPanelChanged(): void {
-            if (root.visibilities.clipboardPanel)
+            if (Visibilities.clipboardPanel) {
                 search.forceActiveFocus();
+                keyboardRetry.restart();
+            }
         }
 
-        target: root.visibilities
+        target: Visibilities
+    }
+
+    Connections {
+        function onActiveChanged(): void {
+            if (root.Window.window?.active && root.visibilities.launcher)
+                keyboardRetry.restart();
+        }
+
+        target: root.Window.window
+    }
+
+    Timer {
+        id: keyboardRetry
+
+        interval: 60
+
+        onTriggered: {
+            if (root.visibilities.launcher && Visibilities.clipboardPanel && !search.activeFocus)
+                search.forceActiveFocus();
+        }
     }
 
     Timer {
@@ -126,6 +148,7 @@ Item {
         StateLayer {
             id: clearButton
 
+            anchors.fill: undefined
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
             anchors.rightMargin: Tokens.spacing.small
