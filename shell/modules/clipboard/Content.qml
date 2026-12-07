@@ -33,7 +33,8 @@ Item {
     property bool clearArmed: false
 
     function close(): void {
-        root.popouts?.close();
+        if (root.popouts)
+            root.popouts.hasCurrent = false;
     }
 
     function activateCurrent(): void {
