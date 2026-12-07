@@ -55,7 +55,7 @@ Item {
     }
 
     implicitWidth: Math.round(Tokens.sizes.launcher.itemWidth * 0.9)
-    implicitHeight: root.padding * 2 + header.implicitHeight + Tokens.spacing.small + root.bodyHeight + Tokens.spacing.small + footer.implicitHeight
+    implicitHeight: root.padding * 2 + header.implicitHeight + Tokens.spacing.small + root.bodyHeight
 
     Component.onCompleted: {
         Clipboard.reload();
@@ -237,20 +237,6 @@ Item {
             font: Tokens.font.body.medium
             visible: root.listEmpty
         }
-    }
-
-    StyledText {
-        id: footer
-
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.margins: root.padding
-        horizontalAlignment: Text.AlignHCenter
-        text: qsTr("Enter to copy · Click a pin to keep it · Esc to close")
-        color: Colours.palette.m3onSurfaceVariant
-        font: Tokens.font.label.small
-        elide: Text.ElideRight
     }
 
     // ClipItem talks back to whatever list hosts it to close the surface on activation.
