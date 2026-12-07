@@ -107,6 +107,7 @@ QtObject {
         case "battery":
         case "peripheralBattery":
         case "notifications":
+        case "clipboard":
             return true;
         default:
             return false;

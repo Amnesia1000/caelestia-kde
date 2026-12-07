@@ -303,6 +303,7 @@ class BarConfig : public settings::ObjectNode {
             LIST_ENTRY(peripheralBattery, true),
             LIST_ENTRY(nightlight, true),
             LIST_ENTRY(notifications, true),
+            LIST_ENTRY(clipboard, true),
         }))
     CONFIG_SUBOBJECT(BarClock, clock)
     CONFIG_SUBOBJECT(BarDock, dock)
@@ -332,6 +333,8 @@ class BarConfig : public settings::ObjectNode {
             vmap({ { u"id"_s, u"statusIcon:peripheralBattery"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
                 { u"inStatusPill"_s, false } }),
             vmap({ { u"id"_s, u"statusIcon:nightlight"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
+                { u"inStatusPill"_s, false } }),
+            vmap({ { u"id"_s, u"statusIcon:clipboard"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
                 { u"inStatusPill"_s, false } }),
             vmap({ { u"id"_s, u"kbLayoutIndicator"_s }, { u"enabled"_s, false }, { u"zone"_s, u"right"_s } }),
             vmap({ { u"id"_s, u"notificationsIndicator"_s }, { u"enabled"_s, false }, { u"zone"_s, u"right"_s } }),

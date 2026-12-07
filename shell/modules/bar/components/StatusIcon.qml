@@ -39,6 +39,14 @@ BarIcon {
     tooltip: BarIconMeta.nameOf(root.iconId)
 
     onActivated: {
+        if (root.iconId === "clipboard") {
+            if (root.popouts)
+                root.popouts.hasCurrent = false;
+
+            Visibilities.toggleClipboard();
+            return;
+        }
+
         if (root.iconId === "notifications") {
             // Hovering the bell may have opened the small notification popout already;
             // leaving it open on top of the sidebar makes both panels jitter.
@@ -89,6 +97,8 @@ BarIcon {
             return nightlightComp;
         case "notifications":
             return notificationsComp;
+        case "clipboard":
+            return clipboardComp;
         default:
             return null;
         }
@@ -402,6 +412,16 @@ BarIcon {
                     return "notifications_unread";
                 return "notifications";
             }
+            fontScale: root.iconScale
+            color: root.colour
+        }
+    }
+
+    Component {
+        id: clipboardComp
+
+        MaterialIcon {
+            text: "content_paste"
             fontScale: root.iconScale
             color: root.colour
         }
