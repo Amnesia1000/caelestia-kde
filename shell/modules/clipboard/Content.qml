@@ -19,7 +19,7 @@ Item {
     property real fontScale: 1
     property bool _isSidebarOpen: false
 
-    readonly property int padding: Tokens.padding.large
+    readonly property int padding: Tokens.padding.small
     readonly property int listMaxHeight: 340
     readonly property int rowHeight: Tokens.sizes.launcher.itemHeight
     readonly property var entries: Clipboard.getSortedItems()
@@ -119,7 +119,7 @@ Item {
 
             anchors.verticalCenter: parent.verticalCenter
             anchors.left: parent.left
-            anchors.leftMargin: root.padding
+            anchors.leftMargin: Tokens.padding.medium
             text: "content_paste_search"
             color: Colours.palette.m3onSurfaceVariant
         }
