@@ -57,6 +57,7 @@ Item {
     implicitHeight: root.padding * 2 + header.implicitHeight + Tokens.spacing.small + root.bodyHeight + Tokens.spacing.small + footer.implicitHeight
 
     Component.onCompleted: {
+        Clipboard.reload();
         search.forceActiveFocus();
         keyboardRetry.restart();
     }
@@ -64,12 +65,25 @@ Item {
     Connections {
         function onClipboardPanelChanged(): void {
             if (Visibilities.clipboardPanel) {
+                Clipboard.reload();
                 search.forceActiveFocus();
                 keyboardRetry.restart();
             }
         }
 
         target: Visibilities
+    }
+
+    Connections {
+        function onLauncherChanged(): void {
+            if (root.visibilities.launcher && Visibilities.clipboardPanel) {
+                Clipboard.reload();
+                search.forceActiveFocus();
+                keyboardRetry.restart();
+            }
+        }
+
+        target: root.visibilities
     }
 
     Connections {
