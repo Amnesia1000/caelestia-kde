@@ -196,11 +196,6 @@ Singleton {
             changed = true;
         }
 
-        if (!next.some(entry => entry.id === "statusIcon:clipboard")) {
-            next.push({ id: "statusIcon:clipboard", enabled: true, zone: "tray", inStatusPill: false });
-            changed = true;
-        }
-
         if (changed)
             bar.entries = next;
     }

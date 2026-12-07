@@ -2134,7 +2134,7 @@ QtObject {
         },
         {
             label: qsTr("Bar status icon"),
-            description: qsTr("Show the clipboard icon in the bar tray"),
+            description: qsTr("Show the clipboard icon in the bar status pill"),
             section: qsTr("Clipboard"),
             pageIdx: 5,
             subPage: "clipboard"

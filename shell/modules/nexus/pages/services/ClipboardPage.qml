@@ -49,7 +49,7 @@ PageBase {
 
         ToggleRow {
             text: qsTr("Bar status icon")
-            subtext: qsTr("Show the clipboard icon in the bar tray")
+            subtext: qsTr("Show the clipboard icon in the bar status pill")
             checked: BarPlacements.placementOf("statusIcon:clipboard") !== "off"
             onToggled: BarPlacements.setShown("statusIcon:clipboard", checked)
         }
