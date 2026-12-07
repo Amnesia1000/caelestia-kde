@@ -255,7 +255,7 @@ Singleton {
             return "";
         }
 
-        const dst = `${root.artCacheDir}/${CUtils.sha256(url)}`;
+        const dst = `${root.artCacheDir}/${Qt.md5(url)}`;
         const tmp = `${dst}.tmp`;
         root._downloadingArtUrl = url;
         artDownloadProc.targetUrl = url;
