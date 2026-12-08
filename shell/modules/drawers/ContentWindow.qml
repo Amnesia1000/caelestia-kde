@@ -1032,6 +1032,7 @@ StyledWindow {
             blurOffsetRight: root.blurOffsetRight
             vAnchor: dockPanel.vAnchor
             hAnchor: dockPanel.hAnchor
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
         }
         BlurMask {
             target: panels.sidebar
@@ -1043,6 +1044,7 @@ StyledWindow {
             vAnchor: panels.sidebar.vAnchor
             hAnchor: panels.sidebar.hAnchor
             offsetScale: panels.sidebar.offsetScale
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
             deformMatrix: sidebarBg.deformMatrix
         }
         BlurMask {
@@ -1054,6 +1056,7 @@ StyledWindow {
             blurOffsetRight: root.blurOffsetRight
             vAnchor: panels.notifications.vAnchor
             hAnchor: panels.notifications.hAnchor
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
             deformMatrix: notifsBg.deformMatrix
         }
         BlurMask {
@@ -1066,6 +1069,7 @@ StyledWindow {
             vAnchor: panels.osdWrapper.vAnchor
             hAnchor: panels.osdWrapper.hAnchor
             offsetScale: panels.osd.offsetScale
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
             deformMatrix: osdBg.deformMatrix
         }
         BlurMask {
@@ -1078,6 +1082,7 @@ StyledWindow {
             vAnchor: panels.sessionWrapper.vAnchor
             hAnchor: panels.sessionWrapper.hAnchor
             offsetScale: panels.session.offsetScale
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
             deformMatrix: sessionBg.deformMatrix
         }
         BlurMask {
@@ -1090,6 +1095,7 @@ StyledWindow {
             vAnchor: panels.launcher.vAnchor
             hAnchor: panels.launcher.hAnchor
             offsetScale: panels.launcher.offsetScale
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
             deformMatrix: launcherBg.deformMatrix
         }
         BlurMask {
@@ -1102,6 +1108,7 @@ StyledWindow {
             vAnchor: panels.dashboard.vAnchor
             hAnchor: panels.dashboard.hAnchor
             offsetScale: panels.dashboard.offsetScale
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
             deformMatrix: dashBg.deformMatrix
         }
         BlurMask {
@@ -1120,6 +1127,7 @@ StyledWindow {
             hAnchor: popoutBg.isFloatingTray ? "none" : panels.popoutsWrapper.hAnchor
             offsetScale: panels.popoutsWrapper.offsetScale
             radius: Surface.panelRounding
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
             deformMatrix: popoutBg.deformMatrix
         }
         BlurMask {
@@ -1132,6 +1140,7 @@ StyledWindow {
             vAnchor: panels.utilities.vAnchor
             hAnchor: panels.utilities.hAnchor
             offsetScale: panels.utilities.offsetScale
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
             deformMatrix: utilsBg.deformMatrix
         }
         BlurMask {
@@ -1144,6 +1153,7 @@ StyledWindow {
             vAnchor: desktopContextMenu.backgroundItem.vAnchor
             hAnchor: desktopContextMenu.backgroundItem.hAnchor
             offsetScale: desktopContextMenu.backgroundItem.offsetScale
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
             deformMatrix: contextMenuBg.deformMatrix
         }
         BlurMask {
@@ -1165,6 +1175,7 @@ StyledWindow {
             blurOffsetRight: root.blurOffsetRight
             vAnchor: desktopContextMenu.submenuPanel.vAnchor
             hAnchor: desktopContextMenu.submenuPanel.hAnchor
+            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
             deformMatrix: contextSubmenuBg.deformMatrix
         }
         BlurMask {
