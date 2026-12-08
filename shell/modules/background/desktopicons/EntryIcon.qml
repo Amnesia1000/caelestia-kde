@@ -69,14 +69,20 @@ Item {
         }
     }
 
-    Rectangle {
+    Item {
         id: mask
 
         anchors.fill: parent
-        radius: width * 0.24
         visible: false
         layer.enabled: true
         layer.smooth: true
+
+        Rectangle {
+            anchors.centerIn: parent
+            width: image.paintedWidth > 0 ? image.paintedWidth : parent.width
+            height: image.paintedHeight > 0 ? image.paintedHeight : parent.height
+            radius: Math.min(width, height) * 0.24
+        }
     }
 
     Connections {

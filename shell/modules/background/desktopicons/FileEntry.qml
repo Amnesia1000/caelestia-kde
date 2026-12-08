@@ -88,7 +88,7 @@ Scope {
 
     function iconSource(materialYou: bool): string {
         if (isImage && showPreviews)
-            return IUtils.urlForPath(path, Image.PreserveAspectFit);
+            return IUtils.urlForPath(path, Image.PreserveAspectCrop);
         const setBase = Qt.resolvedUrl(Quickshell.shellDir + "/assets/icons/yet-another-monochrome-icon-set");
         if (appIcon !== "") {
             if (appIcon.startsWith("/"))
