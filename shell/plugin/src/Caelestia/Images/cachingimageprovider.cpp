@@ -71,7 +71,8 @@ QImage readCached(const QString& cachePath, const QSize& size) {
     if (!reader.canRead())
         return {};
 
-    const QImage image = atRequestedSize(reader.read(), size);
+    // Not const: a const local cannot be moved out of on return
+    QImage image = atRequestedSize(reader.read(), size);
     if (image.isNull())
         return {};
 
