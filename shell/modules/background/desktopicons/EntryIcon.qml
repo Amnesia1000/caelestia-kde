@@ -47,7 +47,8 @@ Item {
         }
 
         onStatusChanged: {
-            if (status === Image.Error && root.materialYou && !root.failed)
+            // A picture that cannot be read falls back to the generic image icon.
+            if (status === Image.Error && (root.materialYou || root.entry?.isImage) && !root.failed)
                 root.failed = true;
         }
     }
