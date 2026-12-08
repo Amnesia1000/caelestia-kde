@@ -699,6 +699,8 @@ Item {
             id: clearAllButton
 
             readonly property bool holding: clearLayer.pressed
+            // Read by the tooltip, which shows on its target's hovered.
+            readonly property bool hovered: clearLayer.containsMouse
             property real holdProgress: 0
             property bool showHoldHint: false
 
