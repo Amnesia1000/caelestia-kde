@@ -52,10 +52,26 @@ BarIcon {
 
         // Hover popouts are a convenience, not the only way in: a click opens the same
         // popout when they are disabled.
+        if (root.popouts && root.popouts.hasCurrent && root.popouts.currentName === root.popoutName) {
+            root.popouts.hasCurrent = false;
+            return;
+        }
         root.openPopout(root.popoutName);
+        if (root.popouts)
+            root.popouts.staysOpen = true;
     }
 
     onContextMenuRequested: root.openPopout("statusiconscontext")
+
+    Component.onCompleted: {
+        if (root.iconId === "clipboard" && root.bar?.screen?.name)
+            Visibilities.registerClipboardIcon(root.bar.screen.name, root);
+    }
+
+    Component.onDestruction: {
+        if (root.iconId === "clipboard" && root.bar?.screen?.name)
+            Visibilities.unregisterClipboardIcon(root.bar.screen.name, root);
+    }
 
     glyphComponent: {
         switch (root.iconId) {
@@ -83,6 +99,8 @@ BarIcon {
             return nightlightComp;
         case "notifications":
             return notificationsComp;
+        case "clipboard":
+            return clipboardComp;
         default:
             return null;
         }
@@ -396,6 +414,16 @@ BarIcon {
                     return "notifications_unread";
                 return "notifications";
             }
+            fontScale: root.iconScale
+            color: root.colour
+        }
+    }
+
+    Component {
+        id: clipboardComp
+
+        MaterialIcon {
+            text: "content_paste"
             fontScale: root.iconScale
             color: root.colour
         }

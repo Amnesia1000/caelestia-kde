@@ -4,6 +4,7 @@ import "popouts" as BarPopouts
 import "components"
 import "components/workspaces"
 import "components/performance"
+import "../../services/barscroll.js" as BarScroll
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
@@ -43,12 +44,29 @@ Item {
 
     property var leftEntries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "left")
     property var middleEntries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "middle")
-    // The right layout is the unified tray plus the clock. The widgets that go
-    // inside the tray come from systemTrayEntries; they are not drawn a second
-    // time by this layout.
-    property var rightEntries: BarWidgets.rightLayoutEntries({ entries: Config.bar.entries })
-    readonly property var systemTrayEntries: BarWidgets.systemTrayEntries({ entries: Config.bar.entries })
-    readonly property bool systemTrayShowsIcons: BarWidgets.systemTrayShowsIcons({ entries: Config.bar.entries })
+    property var rightEntries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "right")
+    readonly property var leftTrayEntries: BarWidgets.trayBarItemsFor({ entries: Config.bar.entries }, "left")
+    readonly property var middleTrayEntries: BarWidgets.trayBarItemsFor({ entries: Config.bar.entries }, "middle")
+    readonly property var rightTrayEntries: BarWidgets.trayBarItemsFor({ entries: Config.bar.entries }, "right")
+    readonly property var leftStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "left")
+    readonly property var middleStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "middle")
+    readonly property var rightStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "right")
+
+    function trayEntriesFor(zone: string): var {
+        if (zone === "left")
+            return leftTrayEntries;
+        if (zone === "middle")
+            return middleTrayEntries;
+        return rightTrayEntries;
+    }
+
+    function statusEntriesFor(zone: string): var {
+        if (zone === "left")
+            return leftStatusEntries;
+        if (zone === "middle")
+            return middleStatusEntries;
+        return rightStatusEntries;
+    }
 
     function resetHover(): void {
         if (currentHoveredItem)
@@ -65,10 +83,11 @@ Item {
             if (localPos.x >= 0 && localPos.x <= layout.width && localPos.y >= 0 && localPos.y <= layout.height) {
                 let ch = layout.childAt(localPos.x, localPos.y);
                 if (ch && ch.hasOwnProperty("id")) {
-                    if (ch.id === "tray" && ch.item && typeof ch.item.widgetAt === "function") {
+                    if ((ch.id === "tray" || ch.id === "statusIcons" || ch.id === "pinnedTray") && ch.item && typeof ch.item.widgetAt === "function") {
                         const inner = ch.item.widgetAt(root, x, y);
                         if (inner) {
-                            root.hoveredTray = ch;
+                            if (ch.id === "tray")
+                                root.hoveredTray = ch;
                             return inner;
                         }
                     }
@@ -95,10 +114,15 @@ Item {
     function isInfoOnlyOnHover(id: string): bool {
         switch (id) {
         case "appmenu":
+        case "github":
         case "keepawake":
+        case "media":
+        case "notes":
+        case "performance":
         case "shortcuts":
         case "screencapture":
         case "updateIndicator":
+        case "weather":
             return true;
         default:
             return BarWidgets.statusIconId(id).length > 0;
@@ -128,7 +152,7 @@ Item {
 
         const ch = getLoaderAt(isHorizontal ? pos : width / 2, isHorizontal ? height / 2 : pos);
 
-        currentHoveredItem = ch ? ch.item : null;
+        currentHoveredItem = ch?.item ?? null;
 
         if (root.hoveredTray) {
             closeTrayTimer.stop();
@@ -240,14 +264,9 @@ Item {
                 popouts.hasCurrent = false;
             }
         } else if (id === "clock") {
-            // The calendar is a panel-sized popout and opens on a click. Hovering the clock
-            // only dismisses whatever else was open, so crossing it on the way to the tray
-            // does not throw a calendar up under the pointer.
             if (popouts.hasCurrent && popouts.currentName !== "clock")
                 popouts.hasCurrent = false;
         } else {
-            // Plugin widgets (and any widget without a bespoke branch) opt into
-            // hover popouts by exposing handleHover(pos, isHorizontal, popouts).
             const item = ch.item;
             if (item && typeof item.handleHover === "function") {
                 item.handleHover(pos - top, isHorizontal, popouts);
@@ -267,14 +286,15 @@ Item {
             return;
         }
 
-        // Plugin widgets (and any widget without a bespoke branch) opt into
-        // scroll handling by exposing handleWheel(pos, isHorizontal, angleDelta).
         const item = ch?.item;
         if (item && typeof item.handleWheel === "function") {
             const mappedChPos = mapFromItem(ch, 0, 0);
             item.handleWheel(pos - (isHorizontal ? mappedChPos.x : mappedChPos.y), isHorizontal, angleDelta);
             return;
         }
+
+        const volumeHalf = BarScroll.isVolumeHalf(pos, isHorizontal ? screen.width : screen.height,
+            Config.bar.scrollActions.invertSides);
 
         if (ch?.id === "workspaces" && Config.bar.scrollActions.workspaces) {
             const mon = (Config.bar.workspaces.perMonitor ? Kwin.monitorFor(screen) : Kwin.focusedMonitor);
@@ -286,7 +306,7 @@ Item {
                 if (angleDelta.y < 0 || activeId > 1)
                     Kwin.dispatch(Kwin.usingLua ? `hl.dsp.focus({ workspace = "r${angleDelta.y > 0 ? "-" : "+"}1" })` : `workspace r${angleDelta.y > 0 ? "-" : "+"}1`);
             }
-        } else if ((isHorizontal ? pos < screen.width / 2 : pos < screen.height / 2) && Config.bar.scrollActions.volume) {
+        } else if (volumeHalf && Config.bar.scrollActions.volume) {
             if (angleDelta.y > 0)
                 Audio.incrementVolume();
             else if (angleDelta.y < 0)
@@ -300,9 +320,6 @@ Item {
         }
     }
 
-    // Built-in widgets are handed the ambient values one by one in their own
-    // delegate choice. Plugin widgets are plain components, so the values they
-    // declare are filled in here instead and the rest are left alone.
     function applyWidgetContext(widget: var): void {
         if (!widget)
             return;

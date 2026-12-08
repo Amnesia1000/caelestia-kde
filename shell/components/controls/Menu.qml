@@ -25,22 +25,11 @@ MouseArea {
     required property Item attachTo
     property bool autoFlipY: true
     readonly property real _menuH: menu && menu.implicitHeight > 0 ? menu.implicitHeight : 200
-    readonly property bool flippedY: {
-        if (!autoFlipY || !attachTo || !parent)
-            return false;
-        watcher.transform;
-        try {
-            const pt = attachTo.mapToItem(parent, 0, attachTo.height);
-            if (!pt)
-                return false;
-            const spaceBelow = parent.height - pt.y;
-            const ptTop = attachTo.mapToItem(parent, 0, 0);
-            const spaceAbove = ptTop ? ptTop.y : 0;
-            return (spaceBelow < _menuH + Tokens.spacing.small + Tokens.padding.small) && (spaceAbove > spaceBelow);
-        } catch (e) {
-            return false;
-        }
-    }
+    /// Whether the menu opens above its anchor because there is not enough room below.
+    /// Worked out when the menu opens and again after a move or resize, rather than as a
+    /// binding: measuring the anchor while the binding runs can report a change to what it
+    /// just read, which Qt flags as a binding loop on flippedY.
+    property bool flippedY: false
 
     property int attachSideX: Menu.Right
     property int attachSideY: autoFlipY && flippedY ? Menu.Top : Menu.Bottom
@@ -99,6 +88,28 @@ MouseArea {
     signal itemSelected(item: MenuItem)
     signal rightClickedAt(real x, real y)
 
+    function measureFlipY(): bool {
+        if (!autoFlipY || !attachTo || !parent)
+            return false;
+        try {
+            const pt = attachTo.mapToItem(parent, 0, attachTo.height);
+            if (!pt)
+                return false;
+            const spaceBelow = parent.height - pt.y;
+            const ptTop = attachTo.mapToItem(parent, 0, 0);
+            const spaceAbove = ptTop ? ptTop.y : 0;
+            return (spaceBelow < _menuH + Tokens.spacing.small + Tokens.padding.small) && (spaceAbove > spaceBelow);
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function updateFlipY(): void {
+        const flipped = measureFlipY();
+        if (flipped !== flippedY)
+            flippedY = flipped;
+    }
+
     function openSubmenu(row: Item, entries: var): void {
         closeTimer.stop();
         submenuRow = row;
@@ -150,8 +161,15 @@ MouseArea {
         expanded = false;
     }
 
+    on_MenuHChanged: Qt.callLater(updateFlipY)
+    onAutoFlipYChanged: Qt.callLater(updateFlipY)
+    onAttachToChanged: Qt.callLater(updateFlipY)
+    onParentChanged: Qt.callLater(updateFlipY)
+    Component.onCompleted: Qt.callLater(updateFlipY)
+
     onExpandedChanged: {
         if (expanded) {
+            updateFlipY();
             closeTimer.stop();
         } else {
             submenuOpen = false;
@@ -253,6 +271,15 @@ MouseArea {
 
         a: root.parent
         b: root.attachTo
+        onTransformChanged: Qt.callLater(root.updateFlipY)
+    }
+
+    Connections {
+        function onHeightChanged() {
+            Qt.callLater(root.updateFlipY);
+        }
+
+        target: root.parent
     }
 
     Elevation {
@@ -528,7 +555,7 @@ MouseArea {
                 bottomRightRadius: parent.bottomRightRadius
 
                 color: Colours.palette.m3onSurface
-                disabled: !root.expanded
+                disabled: !(root?.expanded ?? false)
                 onContainsMouseChanged: {
                     if (!containsMouse || item.inSubmenu)
                         return;
@@ -558,6 +585,10 @@ MouseArea {
 
                 MaterialIcon {
                     Layout.alignment: Qt.AlignVCenter
+                    // Without this, a layout keeps the last width of an icon that is cleared
+                    // (an empty text has no implicit width), so a row that loses its check mark
+                    // stays indented.
+                    Layout.preferredWidth: implicitWidth
                     text: item.modelData?.icon ?? ""
                     color: Colours.palette.m3onSurfaceVariant
                 }
@@ -565,7 +596,7 @@ MouseArea {
                 StyledText {
                     Layout.alignment: Qt.AlignVCenter
                     Layout.fillWidth: true
-                    text: root.optionText(item.modelData)
+                    text: root?.optionText(item.modelData) ?? ""
                     color: Colours.palette.m3onSurface
                 }
 

@@ -250,7 +250,7 @@ Scope {
         // qmllint enable unresolved-type
         name: "clipboard"
         description: qsTr("Open clipboard history")
-        onPressed: Visibilities.toggleLauncher("clipboard")
+        onPressed: Visibilities.toggleClipboard()
     }
 
     Connections {
