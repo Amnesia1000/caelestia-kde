@@ -8,47 +8,79 @@ QtObject {
 
     readonly property var list: [
         {
-            "id": "floating_dock",
-            "revision": 94,
-            "version": "2.7.6",
-            "date": "2026-11-23",
-            "icon": "dock",
-            "title": qsTr("A Dock You Can Shape"),
-            "settingsPage": "panels",
-            "settingsSubPage": "barDock",
-            "description": qsTr("Pin apps to a dock that floats clear of the screen edge, with its own length, icon size, labels and launch indicator.")
+            "id": "wallpaper_modes",
+            "revision": 98,
+            "version": "2.8.0",
+            "date": "2026-12-08",
+            "icon": "wallpaper",
+            "title": qsTr("Per-Screen & Spanned Wallpapers"),
+            "settingsPage": "appearance",
+            "settingsSubPage": "wallpaperSettings",
+            "description": qsTr("Choose shared, spanned across monitors, or independent per-screen wallpapers for multi-display setups. *Only for quickshell engine.")
         },
         {
-            "id": "app_menu",
-            "revision": 95,
-            "version": "2.7.6",
-            "date": "2026-11-23",
-            "icon": "menu",
-            "title": qsTr("App Menu in the Bar"),
+            "id": "krunner_search",
+            "revision": 99,
+            "version": "2.8.0",
+            "date": "2026-12-08",
+            "icon": "search",
+            "title": qsTr("KRunner in Launcher Search"),
             "settingsPage": "panels",
-            "settingsSubPage": "barAppMenu",
-            "description": qsTr("Show the focused app's menu and icon in the bar, and open a workspace picker from its popout.")
+            "settingsSubPage": "launcher",
+            "description": qsTr("See KRunner results like semantic search, math, conversions, and other actions blended directly into launcher search.")
         },
         {
-            "id": "window_switcher_grid",
-            "revision": 96,
-            "version": "2.7.6",
-            "date": "2026-11-23",
-            "icon": "grid_view",
-            "title": qsTr("Alt+Tab as a Grid"),
-            "settingsPage": "panels",
-            "settingsSubPage": "tabSwitcher",
-            "description": qsTr("Switch the window switcher to a grid, keeping each preview's shape and place from the overview.")
+            "id": "launcher_drag_reorder",
+            "revision": 100,
+            "version": "2.8.0",
+            "date": "2026-12-08",
+            "icon": "drag_indicator",
+            "title": qsTr("Drag to Reorder Pinned Apps"),
+            "description": qsTr("Rearrange your pinned favorite apps in the launcher directly by dragging their tiles into place.")
         },
         {
-            "id": "updates_page",
-            "revision": 97,
-            "version": "2.7.6",
-            "date": "2026-11-23",
-            "icon": "system_update",
-            "title": qsTr("Updates in One Place"),
-            "settingsPage": "updates",
-            "description": qsTr("Run an update in place and follow its stages, with the status card and history on the same page.")
+            "id": "session_media_sleep",
+            "revision": 101,
+            "version": "2.8.0",
+            "date": "2026-12-08",
+            "icon": "power_settings_new",
+            "title": qsTr("Session Media & Custom Entries"),
+            "settingsPage": "services",
+            "settingsSubPage": "session",
+            "description": qsTr("Customize session entries, add custom commands and media.")
+        },
+        {
+            "id": "lockscreen_transitions",
+            "revision": 102,
+            "version": "2.8.0",
+            "date": "2026-12-08",
+            "icon": "lock",
+            "title": qsTr("Animated Lock Screen Transitions"),
+            "settingsPage": "appearance",
+            "settingsSubPage": "lockScreen",
+            "description": qsTr("Enjoy smooth lock and unlock animations with each lock screen card animating into place individually.")
+        },
+        {
+            "id": "desktop_visualizers",
+            "revision": 103,
+            "version": "2.8.0",
+            "date": "2026-12-08",
+            "icon": "album",
+            "title": qsTr("Desktop Music Visualizers"),
+            "settingsPage": "desktop",
+            "settingsSubPage": "desktopAddons",
+            "description": qsTr("Add circular bars, a spinning vinyl record, or music-reactive snowfall directly onto your wallpaper.")
+        },
+        {
+            "id": "clipboard_panel",
+            "revision": 104,
+            "version": "2.8.0",
+            "date": "2026-12-08",
+            "icon": "content_paste",
+            "title": qsTr("Dedicated Clipboard Panel"),
+            "settingsPage": "utilities",
+            "settingsSubPage": "clipboard",
+            "description": qsTr("Open clipboard history from a dedicated bar popout or Meta+V, with a status pill to keep it at hand.")
         }
     ]
 
