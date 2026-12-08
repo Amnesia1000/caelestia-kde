@@ -25,10 +25,12 @@ Scope {
     readonly property string url: "file://" + path.split("/").map(encodeURIComponent).join("/")
     readonly property bool isDesktopFile: fileName.toLowerCase().endsWith(".desktop")
     readonly property string kind: fileIsDir ? "dir" : "file"
+    // FolderListModel.fileSuffix uses QFileInfo::completeSuffix(), so "a.b.jpg" yields "b.jpg".
+    readonly property string ext: fileIsDir ? "" : fileSuffix.toLowerCase().split(".").pop()
     // Rough type for "Sort by type": launchers together, then by extension.
     // Pictures show a thumbnail of themselves instead of a generic image icon.
-    readonly property bool isImage: !fileIsDir && ["png", "jpg", "jpeg", "gif", "svg", "webp", "bmp"].includes(fileSuffix.toLowerCase())
-    readonly property string typeName: isDesktopFile ? " application" : fileIsDir ? "" : fileSuffix.toLowerCase()
+    readonly property bool isImage: !fileIsDir && ["png", "jpg", "jpeg", "gif", "svg", "webp", "bmp"].includes(ext)
+    readonly property string typeName: isDesktopFile ? " application" : fileIsDir ? "" : ext
 
     property string desktopName: ""
     // The Name key the label was read from, e.g. "Name[zh_CN]".
@@ -61,7 +63,6 @@ Scope {
             return "folder";
         if (isDesktopFile)
             return desktopIcon || desktopEntry?.icon || "application-x-executable";
-        const ext = fileSuffix.toLowerCase();
         if (ext === "pdf")
             return "application-pdf";
         if (isImage)
