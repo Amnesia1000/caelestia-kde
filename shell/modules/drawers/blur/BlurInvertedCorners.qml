@@ -16,7 +16,7 @@ Region {
 
     property int steps: Math.max(1, blurQuality)
 
-    readonly property bool masked: GlobalConfig.appearance.blurMask && ir > 0
+    readonly property bool masked: GlobalConfig.appearance.blurMask && ir >= 1
     readonly property bool hasTopLeft: masked && (vAnchor === "top" || vAnchor === "both") && hAnchor !== "left" && hAnchor !== "both"
     readonly property bool hasTopRight: masked && (vAnchor === "top" || vAnchor === "both") && hAnchor !== "right" && hAnchor !== "both"
     readonly property bool hasBottomLeft: masked && (vAnchor === "bottom" || vAnchor === "both") && hAnchor !== "left" && hAnchor !== "both"

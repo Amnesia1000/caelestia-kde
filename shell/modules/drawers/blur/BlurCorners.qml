@@ -38,10 +38,10 @@ Region {
     property real rTR: Math.min(rTop, rRight)
     property real rBL: Math.min(rBottom, rLeft)
     property real rBR: Math.min(rBottom, rRight)
-    readonly property bool hasTL: masked && rTL > 0
-    readonly property bool hasTR: masked && rTR > 0
-    readonly property bool hasBL: masked && rBL > 0
-    readonly property bool hasBR: masked && rBR > 0
+    readonly property bool hasTL: masked && rTL >= 1
+    readonly property bool hasTR: masked && rTR >= 1
+    readonly property bool hasBL: masked && rBL >= 1
+    readonly property bool hasBR: masked && rBR >= 1
 
     property real tlX: 0
     property real tlY: 0
