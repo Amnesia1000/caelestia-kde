@@ -152,7 +152,7 @@ Item {
 
         const ch = getLoaderAt(isHorizontal ? pos : width / 2, isHorizontal ? height / 2 : pos);
 
-        currentHoveredItem = ch ? ch.item : null;
+        currentHoveredItem = ch?.item ?? null;
 
         if (root.hoveredTray) {
             closeTrayTimer.stop();
