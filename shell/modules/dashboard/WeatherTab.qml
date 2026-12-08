@@ -61,7 +61,7 @@ Item {
                 }
 
                 StyledText {
-                    text: new Date().toLocaleDateString(Time.locale, "dddd, MMMM d")
+                    text: new Date().toLocaleDateString(Time.locale, Time.longDateFormat)
                     font: Tokens.font.body.small
                     color: Colours.palette.m3onSurfaceVariant
                 }
@@ -273,7 +273,7 @@ Item {
                         StyledText {
                             Layout.topMargin: -Tokens.spacing.extraSmall
                             Layout.alignment: Qt.AlignHCenter
-                            text: new Date(forecastItem.modelData.date).toLocaleDateString(Time.locale, "MMM d")
+                            text: new Date(forecastItem.modelData.date).toLocaleDateString(Time.locale, Time.dayMonthFormat)
                             font: Tokens.font.body.small
                             opacity: 0.7
                             color: Colours.palette.m3onSurfaceVariant

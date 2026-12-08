@@ -111,7 +111,7 @@ Item {
         case "weekday":
             return d.toLocaleString(Time.locale, "ddd hh:mm");
         case "date":
-            return Qt.formatDate(d, "MMM d");
+            return d.toLocaleDateString(Time.locale, Time.dayMonthFormat);
         case "fullDate":
             return Qt.formatDate(d, "yyyy-MM-dd");
         default:

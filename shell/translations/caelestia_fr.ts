@@ -20810,6 +20810,27 @@ Vérifiez que %1 affiche ce code avant d&apos;accepter : %2</translation>
     </message>
 </context>
 <context>
+    <name>Time</name>
+    <message>
+        <location filename="../services/Time.qml" line="+24"/>
+        <source>dddd, MMMM d</source>
+        <extracomment>Qt date pattern with the full weekday and month names, e.g. &quot;Tuesday, December 8&quot;. Reorder the fields for your language; keep the letters (dddd, MMMM, d).</extracomment>
+        <translation>dddd d MMMM</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>ddd, MMM d</source>
+        <extracomment>Qt date pattern with the short weekday and month names, e.g. &quot;Tue, Dec 8&quot;. Reorder the fields for your language; keep the letters (ddd, MMM, d).</extracomment>
+        <translation>ddd d MMM</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>MMM d</source>
+        <extracomment>Qt date pattern with the short month name and the day, e.g. &quot;Dec 8&quot;. Reorder the fields for your language; keep the letters (MMM, d).</extracomment>
+        <translation>d MMM</translation>
+    </message>
+</context>
+<context>
     <name>Timers</name>
     <message>
         <location filename="../services/Timers.qml" line="+40"/>
