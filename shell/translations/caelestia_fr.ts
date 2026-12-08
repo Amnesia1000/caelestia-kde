@@ -13104,6 +13104,14 @@ Cliquez pour continuer</translation>
 <context>
     <name>PageRowIndex</name>
     <message>
+        <source>System packages</source>
+        <translation>Paquets système</translation>
+    </message>
+    <message>
+        <source>Also notify about distribution and Flatpak updates. Turn off if your system already does</source>
+        <translation>Signaler aussi les mises à jour de la distribution et de Flatpak. À désactiver si votre système le fait déjà</translation>
+    </message>
+    <message>
         <location filename="../modules/nexus/PageRowIndex.qml" line="+12"/>
         <source>Enabled plugins</source>
         <translation>Plugins activés</translation>
@@ -22013,6 +22021,14 @@ La barre disparaît pendant son exécution : le bureau et le panneau de Plasma r
 </context>
 <context>
     <name>UpdatesPage</name>
+    <message>
+        <source>System packages</source>
+        <translation>Paquets système</translation>
+    </message>
+    <message>
+        <source>Also notify about distribution and Flatpak updates. Turn off if your system already does</source>
+        <translation>Signaler aussi les mises à jour de la distribution et de Flatpak. À désactiver si votre système le fait déjà</translation>
+    </message>
     <message>
         <location filename="../modules/nexus/pages/UpdatesPage.qml" line="+160"/>
         <source>Updates</source>
