@@ -46,37 +46,37 @@
     <message>
       <location line="+5"/>
       <source>Kernel</source>
-      <translation type="unfinished"/>
+      <translation>Kernel</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Firmware</source>
-      <translation type="unfinished"/>
+      <translation>Firmware</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Software</source>
-      <translation type="unfinished"/>
+      <translation>Software</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Shell</source>
-      <translation type="unfinished"/>
+      <translation>Shell</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>CLI</source>
-      <translation type="unfinished"/>
+      <translation>CLI</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Quickshell</source>
-      <translation type="unfinished"/>
+      <translation>Quickshell</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Qt</source>
-      <translation type="unfinished"/>
+      <translation>Qt</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -536,7 +536,7 @@
       <location line="+1"/>
       <location line="+6"/>
       <source>WPA/WPA2/WPA3 Personal</source>
-      <translation type="unfinished"/>
+      <translation>WPA/WPA2/WPA3 Personal</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -960,7 +960,7 @@
     <message>
       <location line="+1"/>
       <source>Plan</source>
-      <translation type="unfinished"/>
+      <translation>Plan</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -1021,7 +1021,7 @@
     <message>
       <location line="+827"/>
       <source>Chat</source>
-      <translation type="unfinished"/>
+      <translation>Chat</translation>
     </message>
     <message>
       <location line="+36"/>
@@ -1172,7 +1172,7 @@
     <message>
       <location line="+6"/>
       <source>Ollama</source>
-      <translation type="unfinished"/>
+      <translation>Ollama</translation>
     </message>
     <message>
       <location line="+9"/>
@@ -1201,13 +1201,13 @@
     <message>
       <location line="+11"/>
       <source>Claude</source>
-      <translation type="unfinished"/>
+      <translation>Claude</translation>
     </message>
     <message>
       <location line="+5"/>
       <location line="+134"/>
       <source>Claude Code</source>
-      <translation type="unfinished"/>
+      <translation>Claude Code</translation>
     </message>
     <message>
       <location line="-133"/>
@@ -1242,7 +1242,7 @@
     <message>
       <location line="+5"/>
       <source>OpenAI (ChatGPT)</source>
-      <translation type="unfinished"/>
+      <translation>OpenAI (ChatGPT)</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -1252,7 +1252,7 @@
     <message>
       <location line="+7"/>
       <source>Gemini</source>
-      <translation type="unfinished"/>
+      <translation>Gemini</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -1262,7 +1262,7 @@
     <message>
       <location line="+7"/>
       <source>OpenRouter</source>
-      <translation type="unfinished"/>
+      <translation>OpenRouter</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -1272,7 +1272,7 @@
     <message>
       <location line="+7"/>
       <source>opencode Zen</source>
-      <translation type="unfinished"/>
+      <translation>opencode Zen</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -1282,7 +1282,7 @@
     <message>
       <location line="+7"/>
       <source>opencode Go</source>
-      <translation type="unfinished"/>
+      <translation>opencode Go</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -1434,12 +1434,12 @@
     <message>
       <location line="+10"/>
       <source>5 GHz</source>
-      <translation type="unfinished"/>
+      <translation>5 GHz</translation>
     </message>
     <message>
       <location line="+10"/>
       <source>2.4 GHz</source>
-      <translation type="unfinished"/>
+      <translation>2.4 GHz</translation>
     </message>
   </context>
   <context>
@@ -1675,7 +1675,7 @@
     <message>
       <location line="+53"/>
       <source>W%1</source>
-      <translation type="unfinished"/>
+      <translation>W%1</translation>
     </message>
     <message>
       <location line="+45"/>
@@ -2022,12 +2022,12 @@
     <message>
       <location line="+22"/>
       <source>Terminal</source>
-      <translation type="unfinished"/>
+      <translation>Terminal</translation>
     </message>
     <message>
       <location line="+9"/>
       <source>Audio</source>
-      <translation type="unfinished"/>
+      <translation>Audio</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -2042,7 +2042,7 @@
     <message>
       <location line="+8"/>
       <source>Editor</source>
-      <translation type="unfinished"/>
+      <translation>Editor</translation>
     </message>
     <message>
       <location line="+9"/>
@@ -2258,7 +2258,7 @@
     <message>
       <location filename="../modules/bar/popouts/Audio.qml" line="+83"/>
       <source>Audio</source>
-      <translation type="unfinished"/>
+      <translation>Audio</translation>
     </message>
     <message>
       <location line="+66"/>
@@ -2347,7 +2347,7 @@
     <message>
       <location filename="../modules/nexus/pages/AudioPage.qml" line="+17"/>
       <source>Audio</source>
-      <translation type="unfinished"/>
+      <translation>Audio</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -2687,7 +2687,7 @@
     <message>
       <location line="+3"/>
       <source>GitHub</source>
-      <translation type="unfinished"/>
+      <translation>GitHub</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -2732,7 +2732,7 @@
     <message>
       <location line="+1"/>
       <source>CPU</source>
-      <translation type="unfinished"/>
+      <translation>CPU</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -2757,7 +2757,7 @@
     <message>
       <location line="+1"/>
       <source>GPU</source>
-      <translation type="unfinished"/>
+      <translation>GPU</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -2777,7 +2777,7 @@
     <message>
       <location line="+1"/>
       <source>Dock</source>
-      <translation type="unfinished"/>
+      <translation>Dock</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -2925,7 +2925,7 @@
     <message>
       <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+17"/>
       <source>Dock</source>
-      <translation type="unfinished"/>
+      <translation>Dock</translation>
     </message>
     <message>
       <location line="+12"/>
@@ -3018,7 +3018,7 @@
     <message>
       <location filename="../modules/nexus/pages/panels/taskbar/BarGithub.qml" line="+17"/>
       <source>GitHub</source>
-      <translation type="unfinished"/>
+      <translation>GitHub</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -3091,12 +3091,12 @@
     <message>
       <location line="+8"/>
       <source>PM</source>
-      <translation type="unfinished"/>
+      <translation>PM</translation>
     </message>
     <message>
       <location line="+0"/>
       <source>AM</source>
-      <translation type="unfinished"/>
+      <translation>AM</translation>
     </message>
     <message>
       <location line="+15"/>
@@ -3407,12 +3407,12 @@
     <message>
       <location line="+1"/>
       <source>Ethernet</source>
-      <translation type="unfinished"/>
+      <translation>Ethernet</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Bluetooth</source>
-      <translation type="unfinished"/>
+      <translation>Bluetooth</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -3465,7 +3465,7 @@
     <message>
       <location line="+4"/>
       <source>Widget</source>
-      <translation type="unfinished"/>
+      <translation>Widget</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -3543,7 +3543,7 @@
     <message>
       <location line="+10"/>
       <source>Widget</source>
-      <translation type="unfinished"/>
+      <translation>Widget</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -3571,12 +3571,12 @@
     <message>
       <location filename="../modules/nexus/pages/panels/taskbar/BarPerformance.qml" line="+13"/>
       <source>CPU</source>
-      <translation type="unfinished"/>
+      <translation>CPU</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>GPU</source>
-      <translation type="unfinished"/>
+      <translation>GPU</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -3732,7 +3732,7 @@
     <message>
       <location line="+14"/>
       <source>Audio</source>
-      <translation type="unfinished"/>
+      <translation>Audio</translation>
     </message>
     <message>
       <location line="+14"/>
@@ -3742,7 +3742,7 @@
     <message>
       <location line="+14"/>
       <source>Bluetooth</source>
-      <translation type="unfinished"/>
+      <translation>Bluetooth</translation>
     </message>
     <message>
       <location line="+14"/>
@@ -3752,12 +3752,12 @@
     <message>
       <location line="+14"/>
       <source>Dock</source>
-      <translation type="unfinished"/>
+      <translation>Dock</translation>
     </message>
     <message>
       <location line="+14"/>
       <source>GitHub</source>
-      <translation type="unfinished"/>
+      <translation>GitHub</translation>
     </message>
     <message>
       <location line="+14"/>
@@ -3868,7 +3868,7 @@
     <message>
       <location line="+7"/>
       <source>Wi-Fi</source>
-      <translation type="unfinished"/>
+      <translation>Wi-Fi</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -4158,7 +4158,7 @@
     <message>
       <location line="+169"/>
       <source>%1%</source>
-      <translation type="unfinished"/>
+      <translation>%1%</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -4267,7 +4267,7 @@
     <message>
       <location filename="../modules/bar/popouts/Bluetooth.qml" line="+28"/>
       <source>Bluetooth</source>
-      <translation type="unfinished"/>
+      <translation>Bluetooth</translation>
     </message>
     <message>
       <location line="+24"/>
@@ -4292,7 +4292,7 @@
     <message>
       <location line="+61"/>
       <source>%1%</source>
-      <translation type="unfinished"/>
+      <translation>%1%</translation>
     </message>
     <message>
       <location line="+59"/>
@@ -4306,7 +4306,7 @@
       <location filename="../modules/nexus/pages/BluetoothPage.qml" line="+20"/>
       <location line="+15"/>
       <source>Bluetooth</source>
-      <translation type="unfinished"/>
+      <translation>Bluetooth</translation>
     </message>
     <message>
       <location line="-5"/>
@@ -4581,7 +4581,7 @@
     <message>
       <location line="+2"/>
       <source>%1: %2</source>
-      <translation type="unfinished"/>
+      <translation>%1: %2</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -4636,7 +4636,7 @@
     <message>
       <location line="+66"/>
       <source>Agenda</source>
-      <translation type="unfinished"/>
+      <translation>Agenda</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -4772,7 +4772,7 @@
       <location line="-83"/>
       <location line="+84"/>
       <source>Spectacle</source>
-      <translation type="unfinished"/>
+      <translation>Spectacle</translation>
     </message>
     <message>
       <location line="-62"/>
@@ -4841,7 +4841,7 @@
     <message>
       <location line="+98"/>
       <source>0%</source>
-      <translation type="unfinished"/>
+      <translation>0%</translation>
     </message>
   </context>
   <context>
@@ -4864,7 +4864,7 @@
     <message>
       <location line="+1"/>
       <source>Audio</source>
-      <translation type="unfinished"/>
+      <translation>Audio</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -5049,7 +5049,7 @@
     <message>
       <location line="+16"/>
       <source>0%</source>
-      <translation type="unfinished"/>
+      <translation>0%</translation>
     </message>
   </context>
   <context>
@@ -5193,7 +5193,7 @@
     <message>
       <location line="+6"/>
       <source>Terminal</source>
-      <translation type="unfinished"/>
+      <translation>Terminal</translation>
     </message>
     <message>
       <location filename="../modules/launcher/Content.qml" line="+34"/>
@@ -5249,7 +5249,7 @@
     <message>
       <location line="+10"/>
       <source>A-Z</source>
-      <translation type="unfinished"/>
+      <translation>A-Z</translation>
     </message>
     <message>
       <location line="+101"/>
@@ -5548,7 +5548,7 @@
       <location line="+5"/>
       <location line="+74"/>
       <source>Widgets</source>
-      <translation type="unfinished"/>
+      <translation>Widgets</translation>
     </message>
     <message>
       <location line="-46"/>
@@ -5659,7 +5659,7 @@
     <message>
       <location line="-53"/>
       <source>General</source>
-      <translation type="unfinished"/>
+      <translation>General</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -5724,7 +5724,7 @@
     <message>
       <location line="+8"/>
       <source>Terminal</source>
-      <translation type="unfinished"/>
+      <translation>Terminal</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -5789,12 +5789,12 @@
     <message>
       <location line="+7"/>
       <source>GPU</source>
-      <translation type="unfinished"/>
+      <translation>GPU</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>CPU</source>
-      <translation type="unfinished"/>
+      <translation>CPU</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -6136,7 +6136,7 @@
     <message>
       <location line="+52"/>
       <source>Widgets</source>
-      <translation type="unfinished"/>
+      <translation>Widgets</translation>
     </message>
   </context>
   <context>
@@ -6364,7 +6364,7 @@
     <message>
       <location line="+20"/>
       <source>Vibrant Icons</source>
-      <translation type="unfinished"/>
+      <translation>Vibrant Icons</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -6591,7 +6591,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+1"/>
       <source>GitHub</source>
-      <translation type="unfinished"/>
+      <translation>GitHub</translation>
     </message>
   </context>
   <context>
@@ -6612,7 +6612,7 @@ Pulsa para continuar</translation>
     <message>
       <location filename="../modules/nexus/pages/DisplayPage.qml" line="+57"/>
       <source>Normal</source>
-      <translation type="unfinished"/>
+      <translation>Normal</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -6692,7 +6692,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+11"/>
       <source>HDR</source>
-      <translation type="unfinished"/>
+      <translation>HDR</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -6851,12 +6851,12 @@ Pulsa para continuar</translation>
     <message>
       <location line="+4"/>
       <source>Dock</source>
-      <translation type="unfinished"/>
+      <translation>Dock</translation>
     </message>
     <message>
       <location line="+11"/>
       <source>General</source>
-      <translation type="unfinished"/>
+      <translation>General</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -7432,7 +7432,7 @@ Pulsa para continuar</translation>
     <message>
       <location filename="../modules/nexus/pages/network/EthernetDetailPage.qml" line="+20"/>
       <source>Ethernet</source>
-      <translation type="unfinished"/>
+      <translation>Ethernet</translation>
     </message>
     <message>
       <location line="+54"/>
@@ -7475,7 +7475,7 @@ Pulsa para continuar</translation>
       <location line="+6"/>
       <location line="+7"/>
       <source>—</source>
-      <translation type="unfinished"/>
+      <translation>—</translation>
     </message>
     <message>
       <location line="-21"/>
@@ -7503,7 +7503,7 @@ Pulsa para continuar</translation>
     <message>
       <location filename="../modules/nexus/common/EthernetSection.qml" line="+52"/>
       <source>Ethernet</source>
-      <translation type="unfinished"/>
+      <translation>Ethernet</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -7546,7 +7546,7 @@ Pulsa para continuar</translation>
     <message>
       <location filename="../components/widgets/ExtraIndicator.qml" line="+35"/>
       <source>+%1</source>
-      <translation type="unfinished"/>
+      <translation>+%1</translation>
     </message>
   </context>
   <context>
@@ -7986,7 +7986,7 @@ Pulsa para continuar</translation>
     <message>
       <location filename="../modules/bar/popouts/Github.qml" line="+31"/>
       <source>GitHub</source>
-      <translation type="unfinished"/>
+      <translation>GitHub</translation>
     </message>
     <message>
       <location line="+33"/>
@@ -8001,7 +8001,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>%1 commits</source>
-      <translation type="unfinished"/>
+      <translation>%1 commits</translation>
     </message>
     <message>
       <location line="+35"/>
@@ -8368,7 +8368,7 @@ Pulsa para continuar</translation>
     <message>
       <location filename="../modules/nexus/common/Ipv4ConfigSection.qml" line="+98"/>
       <source>IPv4</source>
-      <translation type="unfinished"/>
+      <translation>IPv4</translation>
     </message>
     <message>
       <location line="+9"/>
@@ -8389,7 +8389,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>Manual</source>
-      <translation type="unfinished"/>
+      <translation>Manual</translation>
     </message>
     <message>
       <location line="+84"/>
@@ -8627,7 +8627,7 @@ Pulsa para continuar</translation>
     <message>
       <location filename="../modules/nexus/pages/desktop/KrohnkitePage.qml" line="+24"/>
       <source>BTree</source>
-      <translation type="unfinished"/>
+      <translation>BTree</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -8978,7 +8978,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+4"/>
       <source>K</source>
-      <translation type="unfinished"/>
+      <translation>K</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -8988,7 +8988,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+4"/>
       <source>Decimal (KB, MB)</source>
-      <translation type="unfinished"/>
+      <translation>Decimal (KB, MB)</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -9137,7 +9137,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+5"/>
       <source>Simple</source>
-      <translation type="unfinished"/>
+      <translation>Simple</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -9157,7 +9157,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+8"/>
       <source>Tooltip</source>
-      <translation type="unfinished"/>
+      <translation>Tooltip</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -9177,7 +9177,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+11"/>
       <source>General</source>
-      <translation type="unfinished"/>
+      <translation>General</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -9451,7 +9451,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+15"/>
       <source>Wallhaven</source>
-      <translation type="unfinished"/>
+      <translation>Wallhaven</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -9726,7 +9726,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+16"/>
       <source>General</source>
-      <translation type="unfinished"/>
+      <translation>General</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -10162,7 +10162,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+1"/>
       <source>DNS</source>
-      <translation type="unfinished"/>
+      <translation>DNS</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -10225,7 +10225,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+27"/>
       <source>Total</source>
-      <translation type="unfinished"/>
+      <translation>Total</translation>
     </message>
   </context>
   <context>
@@ -10263,7 +10263,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+3"/>
       <source>%1%</source>
-      <translation type="unfinished"/>
+      <translation>%1%</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -10272,7 +10272,7 @@ Pulsa para continuar</translation>
       <location line="+7"/>
       <location line="+8"/>
       <source>—</source>
-      <translation type="unfinished"/>
+      <translation>—</translation>
     </message>
     <message>
       <location line="-30"/>
@@ -10292,7 +10292,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+1"/>
       <source>%1 MHz</source>
-      <translation type="unfinished"/>
+      <translation>%1 MHz</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -10383,7 +10383,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+7"/>
       <source>Wi-Fi</source>
-      <translation type="unfinished"/>
+      <translation>Wi-Fi</translation>
     </message>
     <message>
       <location line="+25"/>
@@ -10484,7 +10484,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+20"/>
       <source>%1 ms</source>
-      <translation type="unfinished"/>
+      <translation>%1 ms</translation>
     </message>
     <message>
       <location line="+28"/>
@@ -10509,7 +10509,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+12"/>
       <source>Proxy</source>
-      <translation type="unfinished"/>
+      <translation>Proxy</translation>
     </message>
   </context>
   <context>
@@ -10581,7 +10581,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+0"/>
       <source>Manual</source>
-      <translation type="unfinished"/>
+      <translation>Manual</translation>
     </message>
     <message>
       <location line="+12"/>
@@ -10943,12 +10943,12 @@ Pulsa para continuar</translation>
     <message>
       <location line="+1"/>
       <source>h</source>
-      <translation type="unfinished"/>
+      <translation>h</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>d</source>
-      <translation type="unfinished"/>
+      <translation>d</translation>
     </message>
     <message>
       <location line="+70"/>
@@ -11397,7 +11397,7 @@ Pulsa para continuar</translation>
     <message>
       <location filename="../services/Notifs.qml" line="+111"/>
       <source>Caelestia</source>
-      <translation type="unfinished"/>
+      <translation>Caelestia</translation>
     </message>
     <message>
       <location line="+132"/>
@@ -11445,7 +11445,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+1"/>
       <source>Google Lens</source>
-      <translation type="unfinished"/>
+      <translation>Google Lens</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11546,7 +11546,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+4"/>
       <source>OSD</source>
-      <translation type="unfinished"/>
+      <translation>OSD</translation>
     </message>
     <message>
       <location line="+11"/>
@@ -12018,7 +12018,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>Wallhaven</source>
-      <translation type="unfinished"/>
+      <translation>Wallhaven</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -12143,7 +12143,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+2"/>
       <source>Nexus</source>
-      <translation type="unfinished"/>
+      <translation>Nexus</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12350,12 +12350,12 @@ Pulsa para continuar</translation>
       <location line="+1"/>
       <location line="+14"/>
       <source>Dock</source>
-      <translation type="unfinished"/>
+      <translation>Dock</translation>
     </message>
     <message>
       <location line="-13"/>
       <source>GitHub</source>
-      <translation type="unfinished"/>
+      <translation>GitHub</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12465,7 +12465,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+7"/>
       <source>OSD</source>
-      <translation type="unfinished"/>
+      <translation>OSD</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -12480,7 +12480,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+1"/>
       <source>Radial</source>
-      <translation type="unfinished"/>
+      <translation>Radial</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12535,7 +12535,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+4"/>
       <source>Ethernet</source>
-      <translation type="unfinished"/>
+      <translation>Ethernet</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12605,7 +12605,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+7"/>
       <source>Proxy</source>
-      <translation type="unfinished"/>
+      <translation>Proxy</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -12621,7 +12621,7 @@ Pulsa para continuar</translation>
       <location line="+7"/>
       <location line="+2"/>
       <source>Bluetooth</source>
-      <translation type="unfinished"/>
+      <translation>Bluetooth</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12676,7 +12676,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+5"/>
       <source>Audio</source>
-      <translation type="unfinished"/>
+      <translation>Audio</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12691,7 +12691,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+0"/>
       <source>%1%</source>
-      <translation type="unfinished"/>
+      <translation>%1%</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12782,7 +12782,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+5"/>
       <source>Quick Share</source>
-      <translation type="unfinished"/>
+      <translation>Quick Share</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -13269,7 +13269,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>Ollama</source>
-      <translation type="unfinished"/>
+      <translation>Ollama</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13299,7 +13299,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>Claude Code</source>
-      <translation type="unfinished"/>
+      <translation>Claude Code</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13329,7 +13329,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>OpenAI (ChatGPT)</source>
-      <translation type="unfinished"/>
+      <translation>OpenAI (ChatGPT)</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13339,7 +13339,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>Gemini</source>
-      <translation type="unfinished"/>
+      <translation>Gemini</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13349,7 +13349,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>OpenRouter</source>
-      <translation type="unfinished"/>
+      <translation>OpenRouter</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13359,7 +13359,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>opencode Zen</source>
-      <translation type="unfinished"/>
+      <translation>opencode Zen</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13369,7 +13369,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>opencode Go</source>
-      <translation type="unfinished"/>
+      <translation>opencode Go</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13732,7 +13732,7 @@ Pulsa para continuar</translation>
       <location line="+6"/>
       <location line="+417"/>
       <source>Audio</source>
-      <translation type="unfinished"/>
+      <translation>Audio</translation>
     </message>
     <message>
       <location line="-448"/>
@@ -13980,7 +13980,7 @@ Pulsa para continuar</translation>
       <location line="+7"/>
       <location line="+1345"/>
       <source>Dock</source>
-      <translation type="unfinished"/>
+      <translation>Dock</translation>
     </message>
     <message>
       <location line="-2536"/>
@@ -14088,7 +14088,7 @@ Pulsa para continuar</translation>
       <location line="+283"/>
       <location line="+2201"/>
       <source>GitHub</source>
-      <translation type="unfinished"/>
+      <translation>GitHub</translation>
     </message>
     <message>
       <location line="-2478"/>
@@ -14429,7 +14429,7 @@ Pulsa para continuar</translation>
       <location line="+7"/>
       <location line="+7"/>
       <source>Bluetooth</source>
-      <translation type="unfinished"/>
+      <translation>Bluetooth</translation>
     </message>
     <message>
       <location line="-215"/>
@@ -14535,7 +14535,7 @@ Pulsa para continuar</translation>
       <location line="-2108"/>
       <location line="+1368"/>
       <source>Wi-Fi</source>
-      <translation type="unfinished"/>
+      <translation>Wi-Fi</translation>
     </message>
     <message>
       <location line="-1367"/>
@@ -14903,7 +14903,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>Terminal</source>
-      <translation type="unfinished"/>
+      <translation>Terminal</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -14952,12 +14952,12 @@ Pulsa para continuar</translation>
       <location line="+12"/>
       <location line="+1567"/>
       <source>GPU</source>
-      <translation type="unfinished"/>
+      <translation>GPU</translation>
     </message>
     <message>
       <location line="-1561"/>
       <source>CPU</source>
-      <translation type="unfinished"/>
+      <translation>CPU</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15192,7 +15192,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>Vibrant Icons</source>
-      <translation type="unfinished"/>
+      <translation>Vibrant Icons</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15269,7 +15269,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>HDR</source>
-      <translation type="unfinished"/>
+      <translation>HDR</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -16161,7 +16161,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+6"/>
       <source>Wallhaven</source>
-      <translation type="unfinished"/>
+      <translation>Wallhaven</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -16411,7 +16411,7 @@ Pulsa para continuar</translation>
       <location line="+6"/>
       <location line="+347"/>
       <source>Proxy</source>
-      <translation type="unfinished"/>
+      <translation>Proxy</translation>
     </message>
     <message>
       <location line="-341"/>
@@ -16641,7 +16641,7 @@ Pulsa para continuar</translation>
       <location line="+7"/>
       <location line="+7"/>
       <source>OSD</source>
-      <translation type="unfinished"/>
+      <translation>OSD</translation>
     </message>
     <message>
       <location line="-72"/>
@@ -16925,7 +16925,7 @@ Pulsa para continuar</translation>
       <location line="+7"/>
       <location line="+712"/>
       <source>Quick Share</source>
-      <translation type="unfinished"/>
+      <translation>Quick Share</translation>
     </message>
     <message>
       <location line="-714"/>
@@ -17901,12 +17901,12 @@ Pulsa para continuar</translation>
     <message>
       <location line="+33"/>
       <source>CPU</source>
-      <translation type="unfinished"/>
+      <translation>CPU</translation>
     </message>
     <message>
       <location line="+20"/>
       <source>GPU</source>
-      <translation type="unfinished"/>
+      <translation>GPU</translation>
     </message>
   </context>
   <context>
@@ -18030,7 +18030,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+18"/>
       <source>0%</source>
-      <translation type="unfinished"/>
+      <translation>0%</translation>
     </message>
   </context>
   <context>
@@ -18043,7 +18043,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+0"/>
       <source>%1 - %2</source>
-      <translation type="unfinished"/>
+      <translation>%1 - %2</translation>
     </message>
     <message>
       <location line="+71"/>
@@ -18300,7 +18300,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+4"/>
       <source>Manual</source>
-      <translation type="unfinished"/>
+      <translation>Manual</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -18355,7 +18355,7 @@ Pulsa para continuar</translation>
     <message>
       <location line="+11"/>
       <source>Proxy</source>
-      <translation type="unfinished"/>
+      <translation>Proxy</translation>
     </message>
     <message>
       <location line="+21"/>
@@ -18401,7 +18401,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
       <location line="+28"/>
       <location line="+21"/>
       <source>Quick Share</source>
-      <translation type="unfinished"/>
+      <translation>Quick Share</translation>
     </message>
     <message>
       <location line="-84"/>
@@ -18500,7 +18500,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location filename="../modules/utilities/cards/QuickShareList.qml" line="+90"/>
       <source>Quick Share</source>
-      <translation type="unfinished"/>
+      <translation>Quick Share</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -18525,7 +18525,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+2"/>
       <source> (PIN %1)</source>
-      <translation type="unfinished"/>
+      <translation> (PIN %1)</translation>
     </message>
     <message>
       <location line="+9"/>
@@ -18558,7 +18558,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location filename="../modules/nexus/pages/services/QuickSharePage.qml" line="+12"/>
       <source>Quick Share</source>
-      <translation type="unfinished"/>
+      <translation>Quick Share</translation>
     </message>
     <message>
       <location line="+11"/>
@@ -18856,7 +18856,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+48"/>
       <source>%1 (%2)</source>
-      <translation type="unfinished"/>
+      <translation>%1 (%2)</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -18932,7 +18932,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="-124"/>
       <source>Local</source>
-      <translation type="unfinished"/>
+      <translation>Local</translation>
     </message>
     <message>
       <location line="+18"/>
@@ -18962,7 +18962,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+4"/>
       <source>%1 · %2</source>
-      <translation type="unfinished"/>
+      <translation>%1 · %2</translation>
     </message>
     <message>
       <location line="+14"/>
@@ -19127,7 +19127,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+8"/>
       <source>GPU</source>
-      <translation type="unfinished"/>
+      <translation>GPU</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -19394,7 +19394,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+10"/>
       <source>General</source>
-      <translation type="unfinished"/>
+      <translation>General</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -20040,7 +20040,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+11"/>
       <source>General</source>
-      <translation type="unfinished"/>
+      <translation>General</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -20319,13 +20319,13 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
       <location filename="../modules/background/desktopicons/widgets/SystemWidget.qml" line="+71"/>
       <location line="+39"/>
       <source>CPU</source>
-      <translation type="unfinished"/>
+      <translation>CPU</translation>
     </message>
     <message>
       <location line="-33"/>
       <location line="+43"/>
       <source>GPU</source>
-      <translation type="unfinished"/>
+      <translation>GPU</translation>
     </message>
     <message>
       <location line="-38"/>
@@ -20360,7 +20360,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+37"/>
       <source>General</source>
-      <translation type="unfinished"/>
+      <translation>General</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -20518,7 +20518,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+6"/>
       <source>Dock</source>
-      <translation type="unfinished"/>
+      <translation>Dock</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20528,7 +20528,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+6"/>
       <source>GitHub</source>
-      <translation type="unfinished"/>
+      <translation>GitHub</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20923,12 +20923,12 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+16"/>
       <source>--:--</source>
-      <translation type="unfinished"/>
+      <translation>--:--</translation>
     </message>
     <message>
       <location line="+52"/>
       <source>300 = 3:00</source>
-      <translation type="unfinished"/>
+      <translation>300 = 3:00</translation>
     </message>
     <message>
       <location line="+9"/>
@@ -21006,7 +21006,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+7"/>
       <source>Audio</source>
-      <translation type="unfinished"/>
+      <translation>Audio</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -21187,7 +21187,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location filename="../modules/nexus/common/ToggleRow.qml" line="+94"/>
       <source>Beta</source>
-      <translation type="unfinished"/>
+      <translation>Beta</translation>
     </message>
   </context>
   <context>
@@ -21195,7 +21195,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location filename="../modules/utilities/cards/Toggles.qml" line="+140"/>
       <source>Wi-Fi</source>
-      <translation type="unfinished"/>
+      <translation>Wi-Fi</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21205,7 +21205,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+1"/>
       <source>Bluetooth</source>
-      <translation type="unfinished"/>
+      <translation>Bluetooth</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21265,7 +21265,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+1"/>
       <source>EasyEffects</source>
-      <translation type="unfinished"/>
+      <translation>EasyEffects</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21285,7 +21285,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
     <message>
       <location line="+1"/>
       <source>VPN</source>
-      <translation type="unfinished"/>
+      <translation>VPN</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21422,7 +21422,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
       <location line="+2"/>
       <source>%1 K</source>
       <comment>temperature</comment>
-      <translation type="unfinished"/>
+      <translation>%1 K</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21434,121 +21434,121 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
       <location line="+10"/>
       <source>%1 B</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 B</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 KB</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 KB</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 MB</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 MB</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 GB</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 GB</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 TB</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 TB</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 KiB</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 KiB</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 MiB</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 MiB</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 GiB</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 GiB</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 TiB</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 TiB</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 B/s</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 B/s</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 KB/s</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 KB/s</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 MB/s</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 MB/s</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 GB/s</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 GB/s</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 TB/s</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 TB/s</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 KiB/s</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 KiB/s</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 MiB/s</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 MiB/s</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 GiB/s</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 GiB/s</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 TiB/s</source>
       <comment>data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 TiB/s</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>%1 %2</source>
       <comment>value and data unit</comment>
-      <translation type="unfinished"/>
+      <translation>%1 %2</translation>
     </message>
     <message>
       <location line="+34"/>
       <source>%1 / %2</source>
       <comment>used / total amount</comment>
-      <translation type="unfinished"/>
+      <translation>%1 / %2</translation>
     </message>
     <message>
       <location line="+30"/>
@@ -21667,17 +21667,17 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location line="+3"/>
       <source>%1 min</source>
-      <translation type="unfinished"/>
+      <translation>%1 min</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>%1 h</source>
-      <translation type="unfinished"/>
+      <translation>%1 h</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 d</source>
-      <translation type="unfinished"/>
+      <translation>%1 d</translation>
     </message>
     <message>
       <location line="+12"/>
@@ -21768,7 +21768,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location line="+1"/>
       <source>%1 · %2</source>
-      <translation type="unfinished"/>
+      <translation>%1 · %2</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -21983,17 +21983,17 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location line="+1"/>
       <source>Tests</source>
-      <translation type="unfinished"/>
+      <translation>Tests</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Build</source>
-      <translation type="unfinished"/>
+      <translation>Build</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>CI</source>
-      <translation type="unfinished"/>
+      <translation>CI</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22513,7 +22513,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
       <location line="+0"/>
       <location line="+5"/>
       <source>%1: %2</source>
-      <translation type="unfinished"/>
+      <translation>%1: %2</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -22638,7 +22638,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location filename="../modules/nexus/pages/wallandstyle/WallhavenPage.qml" line="+7"/>
       <source>Wallhaven</source>
-      <translation type="unfinished"/>
+      <translation>Wallhaven</translation>
     </message>
   </context>
   <context>
@@ -22646,7 +22646,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location filename="../modules/dashboard/WallhavenTab.qml" line="+136"/>
       <source>Wallhaven</source>
-      <translation type="unfinished"/>
+      <translation>Wallhaven</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -22741,7 +22741,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
       <location line="-37"/>
       <location line="+28"/>
       <source>GIFs</source>
-      <translation type="unfinished"/>
+      <translation>GIFs</translation>
     </message>
     <message>
       <location line="-27"/>
@@ -22833,12 +22833,12 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location line="+1"/>
       <source>Quickshell</source>
-      <translation type="unfinished"/>
+      <translation>Quickshell</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>skwd / Plasma</source>
-      <translation type="unfinished"/>
+      <translation>skwd / Plasma</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -23099,7 +23099,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location line="+1"/>
       <source>%1 min</source>
-      <translation type="unfinished"/>
+      <translation>%1 min</translation>
     </message>
     <message>
       <location line="+9"/>
@@ -23114,7 +23114,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location line="+10"/>
       <source>skwd-wall</source>
-      <translation type="unfinished"/>
+      <translation>skwd-wall</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23124,7 +23124,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location line="+14"/>
       <source>Caelestia</source>
-      <translation type="unfinished"/>
+      <translation>Caelestia</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23137,7 +23137,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location filename="../modules/bar/popouts/Weather.qml" line="+59"/>
       <source>H:%1 L:%2</source>
-      <translation type="unfinished"/>
+      <translation>H:%1 L:%2</translation>
     </message>
     <message>
       <location line="+11"/>
@@ -23158,7 +23158,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location line="+1"/>
       <source>%1 km/h</source>
-      <translation type="unfinished"/>
+      <translation>%1 km/h</translation>
     </message>
     <message>
       <location line="+11"/>
@@ -23234,7 +23234,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location line="+1"/>
       <source>%1 km/h</source>
-      <translation type="unfinished"/>
+      <translation>%1 km/h</translation>
     </message>
     <message>
       <location line="+19"/>
@@ -23256,7 +23256,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
       <location line="+26"/>
       <source>%1 / %2</source>
       <comment>min/max temperature</comment>
-      <translation type="unfinished"/>
+      <translation>%1 / %2</translation>
     </message>
     <message>
       <location line="+252"/>
@@ -23497,7 +23497,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
       <location line="+6"/>
       <location line="+3"/>
       <source>Terminal</source>
-      <translation type="unfinished"/>
+      <translation>Terminal</translation>
     </message>
     <message>
       <location line="-1"/>
@@ -23593,7 +23593,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     <message>
       <location filename="../modules/background/desktopicons/WidgetSettings.qml" line="+27"/>
       <source>Widget</source>
-      <translation type="unfinished"/>
+      <translation>Widget</translation>
     </message>
     <message>
       <location line="+107"/>
