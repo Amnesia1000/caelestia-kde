@@ -279,6 +279,7 @@ void FileSystemModel::updateEntries() {
     updateEntriesForDir(m_path);
 }
 
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): directory walk and filtering in one pass
 void FileSystemModel::updateEntriesForDir(const QString& dir) {
     const auto recursive = m_recursive;
     const auto showHidden = m_showHidden;

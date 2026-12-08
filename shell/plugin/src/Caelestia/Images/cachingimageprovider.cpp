@@ -31,20 +31,81 @@ struct LoadResult {
     QString error;
 };
 
+QString resolvePath(const QString& id) {
+    QString path = QString::fromUtf8(id.toUtf8().percentDecoded());
+    if (!path.startsWith(QLatin1Char('/')))
+        path.prepend(QLatin1Char('/'));
+    return path;
+}
+
+LoadResult loadWholeImage(const QString& path) {
+    LoadResult result;
+    result.image = QImage(path);
+    if (result.image.isNull()) {
+        result.error = QStringLiteral("Failed to decode source: ") + path;
+        qCWarning(lcCProv).noquote() << result.error;
+    }
+    return result;
+}
+
+// Completes the extent the request left at zero from the source's aspect ratio. Returns false,
+// with result.error set, when the source size cannot be read.
+bool fillMissingExtent(QSize& size, const QString& path, LoadResult& result) {
+    const QImageReader sourceReader(path);
+    const QSize sourceSize = sourceReader.size();
+    if (!sourceSize.isValid() || sourceSize.isEmpty()) {
+        result.error = QStringLiteral("Could not determine source size for: ") + path;
+        qCWarning(lcCProv).noquote() << result.error;
+        return false;
+    }
+
+    if (size.width() <= 0)
+        size.setWidth(qRound(size.height() * sourceSize.width() / static_cast<qreal>(sourceSize.height())));
+    else
+        size.setHeight(qRound(size.width() * sourceSize.height() / static_cast<qreal>(sourceSize.width())));
+    return true;
+}
+
+QImage readCached(const QString& cachePath, const QSize& size) {
+    QImageReader reader(cachePath);
+    if (!reader.canRead())
+        return {};
+
+    const QImage image = atRequestedSize(reader.read(), size);
+    if (image.isNull())
+        return {};
+
+    ImageCacher::noteAccess(cachePath);
+    return image;
+}
+
+QImage decodeCold(const QString& path, const QSize& size, ImageCacher::FillMode fillMode) {
+    QImageReader reader(path);
+    reader.setAutoTransform(true);
+    if (fillMode == ImageCacher::FillMode::Stretch) {
+        reader.setScaledSize(size);
+        return reader.read();
+    }
+
+    const QSize source = reader.size();
+    if (source.isValid() && !source.isEmpty()) {
+        const Qt::AspectRatioMode mode =
+            fillMode == ImageCacher::FillMode::Crop ? Qt::KeepAspectRatioByExpanding : Qt::KeepAspectRatio;
+        reader.setScaledSize(source.scaled(size, mode));
+    }
+    return reader.read();
+}
+
 // Runs on a thread-pool thread. It only touches its arguments, never the response:
 // Qt owns the response and deletes it as soon as the requesting Image goes away or
 // changes source, which can happen while this is still running.
 LoadResult loadImage(const QString& id, const QSize& requestedSize, ImageCacher::FillMode fillMode) {
-    LoadResult result;
-
-    QString path = QString::fromUtf8(id.toUtf8().percentDecoded());
-    if (!path.startsWith(QLatin1Char('/')))
-        path.prepend(QLatin1Char('/'));
-
+    const QString path = resolvePath(id);
     if (!QFileInfo::exists(path)) {
-        result.error = QStringLiteral("Source file does not exist: ") + path;
-        qCWarning(lcCProv).noquote() << result.error;
-        return result;
+        LoadResult missing;
+        missing.error = QStringLiteral("Source file does not exist: ") + path;
+        qCWarning(lcCProv).noquote() << missing.error;
+        return missing;
     }
 
     QSize size = requestedSize;
@@ -53,66 +114,27 @@ LoadResult loadImage(const QString& id, const QSize& requestedSize, ImageCacher:
 
     if (needsW && needsH) {
         qCDebug(lcCProv).noquote() << "Given source size is invalid, returning original:" << path;
-        result.image = QImage(path);
-        if (result.image.isNull()) {
-            result.error = QStringLiteral("Failed to decode source: ") + path;
-            qCWarning(lcCProv).noquote() << result.error;
-        }
+        return loadWholeImage(path);
+    }
+
+    LoadResult result;
+    if ((needsW || needsH) && !fillMissingExtent(size, path, result))
         return result;
-    }
-
-    if (needsW || needsH) {
-        const QImageReader sourceReader(path);
-        const QSize sourceSize = sourceReader.size();
-        if (!sourceSize.isValid() || sourceSize.isEmpty()) {
-            result.error = QStringLiteral("Could not determine source size for: ") + path;
-            qCWarning(lcCProv).noquote() << result.error;
-            return result;
-        }
-
-        if (needsW)
-            size.setWidth(qRound(size.height() * sourceSize.width() / static_cast<qreal>(sourceSize.height())));
-        else
-            size.setHeight(qRound(size.width() * sourceSize.height() / static_cast<qreal>(sourceSize.width())));
-    }
 
     const auto cachePath = ImageCacher::cachePathFor(path, size, fillMode);
     if (!cachePath.isEmpty()) {
-        QImageReader cacheReader(cachePath);
-        if (cacheReader.canRead()) {
-            result.image = atRequestedSize(cacheReader.read(), size);
-            if (!result.image.isNull()) {
-                ImageCacher::noteAccess(cachePath);
-                return result;
-            }
-        }
+        result.image = readCached(cachePath, size);
+        if (!result.image.isNull())
+            return result;
 
         ImageCacher::runJob(path, cachePath, size, fillMode);
 
-        QImageReader built(cachePath);
-        if (built.canRead()) {
-            result.image = atRequestedSize(built.read(), size);
-            if (!result.image.isNull()) {
-                ImageCacher::noteAccess(cachePath);
-                return result;
-            }
-        }
+        result.image = readCached(cachePath, size);
+        if (!result.image.isNull())
+            return result;
     }
 
-    QImageReader coldReader(path);
-    coldReader.setAutoTransform(true);
-    if (fillMode == ImageCacher::FillMode::Stretch) {
-        coldReader.setScaledSize(size);
-    } else {
-        const QSize source = coldReader.size();
-        if (source.isValid() && !source.isEmpty()) {
-            const Qt::AspectRatioMode mode =
-                fillMode == ImageCacher::FillMode::Crop ? Qt::KeepAspectRatioByExpanding : Qt::KeepAspectRatio;
-            coldReader.setScaledSize(source.scaled(size, mode));
-        }
-    }
-
-    result.image = coldReader.read();
+    result.image = decodeCold(path, size, fillMode);
     if (result.image.isNull())
         result.image = QImage(path);
     if (result.image.isNull()) {
@@ -139,8 +161,8 @@ public:
         : m_link(std::make_shared<ResponseLink>()) {
         m_link->response = this;
 
-        QThreadPool::globalInstance()->start([link = m_link, id, requestedSize, fillMode]() {
-            LoadResult result = loadImage(id, requestedSize, fillMode);
+        QThreadPool::globalInstance()->start([link = m_link, id, requestedSize, fillMode] {
+            const LoadResult result = loadImage(id, requestedSize, fillMode);
 
             const QMutexLocker locker(&link->mutex);
             if (!link->response)
@@ -153,7 +175,7 @@ public:
             CachingImageResponse* const response = link->response;
             QMetaObject::invokeMethod(
                 response,
-                [response, result]() {
+                [response, result] {
                     response->deliver(result);
                 },
                 Qt::QueuedConnection);

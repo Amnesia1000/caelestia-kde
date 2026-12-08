@@ -85,7 +85,9 @@ SparklineItem::SparklineItem(QQuickItem* parent)
     setFlag(ItemHasContents, true);
 }
 
-QSGNode* SparklineItem::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*) {
+QSGNode* SparklineItem::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* data) {
+    Q_UNUSED(data);
+
     const qreal w = width();
     const qreal h = height();
     const bool has1 = m_line1 && m_line1->count() >= 2;
@@ -200,17 +202,17 @@ void SparklineItem::buildLineGeometry(
         m_curvePoints[0] = m_samplePoints[0];
 
         size_t outIdx = 1;
-        qreal prevDelta = m_samplePoints[1].y() - m_samplePoints[0].y();
+        const qreal prevDelta = m_samplePoints[1].y() - m_samplePoints[0].y();
         qreal t0 = prevDelta;
 
         for (int i = 0; i < len - 1; ++i) {
             const QPointF& p0 = m_samplePoints[static_cast<size_t>(i)];
-            const QPointF& p1 = m_samplePoints[static_cast<size_t>(i + 1)];
+            const QPointF& p1 = m_samplePoints[static_cast<size_t>(i) + 1];
             const qreal currDelta = p1.y() - p0.y();
 
             qreal t1 = currDelta;
             if (i + 2 < len) {
-                const qreal nextDelta = m_samplePoints[static_cast<size_t>(i + 2)].y() - p1.y();
+                const qreal nextDelta = m_samplePoints[static_cast<size_t>(i) + 2].y() - p1.y();
                 t1 = harmonicTangent(currDelta, nextDelta);
             }
 
@@ -245,12 +247,13 @@ void SparklineItem::buildLineGeometry(
 
     fillGeom->allocate(count * 2);
     auto* fillVerts = fillGeom->vertexDataAsPoint2D();
-    const float bottomY = static_cast<float>(h);
+    const auto bottomY = static_cast<float>(h);
     for (int i = 0; i < count; ++i) {
+        const int base = i * 2;
         const auto fx = static_cast<float>(m_curvePoints[static_cast<size_t>(i)].x());
         const auto fy = static_cast<float>(m_curvePoints[static_cast<size_t>(i)].y());
-        fillVerts[i * 2].set(fx, fy);
-        fillVerts[i * 2 + 1].set(fx, bottomY);
+        fillVerts[base].set(fx, fy);
+        fillVerts[base + 1].set(fx, bottomY);
     }
 
     const qreal halfCore = std::max<qreal>(0.0, m_lineWidth * 0.5 - 0.5);
@@ -273,7 +276,7 @@ void SparklineItem::buildLineGeometry(
         } else if (i == count - 1) {
             tangent = m_curvePoints[static_cast<size_t>(count - 1)] - m_curvePoints[static_cast<size_t>(count - 2)];
         } else {
-            tangent = m_curvePoints[static_cast<size_t>(i + 1)] - m_curvePoints[static_cast<size_t>(i - 1)];
+            tangent = m_curvePoints[static_cast<size_t>(i) + 1] - m_curvePoints[static_cast<size_t>(i) - 1];
         }
 
         const qreal tLen = std::hypot(tangent.x(), tangent.y());
@@ -298,8 +301,8 @@ void SparklineItem::buildLineGeometry(
 
     int idx = 0;
     for (int i = 0; i < count - 1; ++i) {
-        const quint32 c0 = static_cast<quint32>(i * 4);
-        const quint32 c1 = static_cast<quint32>((i + 1) * 4);
+        const auto c0 = static_cast<quint32>(i * 4);
+        const auto c1 = static_cast<quint32>((i + 1) * 4);
         for (quint32 band = 0; band < 3; ++band) {
             const quint32 a0 = c0 + band;
             const quint32 a1 = c0 + band + 1;
