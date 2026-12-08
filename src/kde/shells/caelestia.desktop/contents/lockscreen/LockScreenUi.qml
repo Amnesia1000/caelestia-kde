@@ -11,6 +11,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.kscreenlocker as ScreenLocker
 
 import org.kde.plasma.private.sessions
+import Caelestia
 import Caelestia.Services
 
 import "components"
@@ -243,12 +244,18 @@ Item {
         onNewData: (source, data) => {
             var stdout = data["stdout"] || "";
             disconnectSource(source);
+            // The greeter runs in its own process, where nothing else creates
+            // the translator: set the language here, as the shell does.
+            var language = "system";
             if (!stdout) {
+                Translations.language = language;
                 lockScreenUi.configLoaded = true;
                 return;
             }
             try {
                 var cfg = JSON.parse(stdout);
+                if (cfg.general && typeof cfg.general.language === "string")
+                    language = cfg.general.language;
                 var svc = cfg.services || {};
                 if (typeof svc.useTwelveHourClock === "boolean")
                     lockScreenUi.use12h = svc.useTwelveHourClock;
@@ -292,6 +299,7 @@ Item {
                 if (typeof lk.showShutdown === "boolean")
                     lockScreenUi.showShutdown = lk.showShutdown;
             } catch(e) {}
+            Translations.language = language;
             lockScreenUi.configLoaded = true;
         }
     }
