@@ -8,7 +8,8 @@ fi
 
 # Honor the Nexus "check for updates" setting.
 if command -v jq >/dev/null && [ -f "$HOME/.config/caelestia/shell.json" ]; then
-    CHECK_UPDATES=$(jq -r '.general.checkUpdates // true' "$HOME/.config/caelestia/shell.json" 2>/dev/null)
+    # Not "// true": jq's alternative operator also replaces false, so the switch could never be turned off.
+    CHECK_UPDATES=$(jq -r '.general.checkUpdates != false' "$HOME/.config/caelestia/shell.json" 2>/dev/null)
     if [ "$CHECK_UPDATES" = "false" ]; then
         exit 0
     fi
