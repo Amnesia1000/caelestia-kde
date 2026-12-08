@@ -50,6 +50,10 @@ Singleton {
     signal arrangeRequested(string screenName, string sortKey)
     signal openIconContextMenu(string screenName, real x, real y, var keys, string inGroup)
     signal openDropMenu(string screenName, real x, real y, var urls, string target, var cell)
+    // An item entered, left or changed screen. Every monitor keeps its own
+    // model of the items it shows, and only this signal tells them to re-sync:
+    // a plain position change is a move inside the grid they already show.
+    signal screenAssignmentsChanged()
 
     function registerController(screenName: string, controller: var): void {
         const next = Object.assign({}, controllers);
@@ -138,7 +142,19 @@ Singleton {
     }
 
     function setPositions(next: var): void {
+        const before = {};
+        for (const key in positions)
+            before[key] = positions[key].screen ?? "";
         positions = next;
+        let assignmentsChanged = false;
+        for (const key in positions)
+            if ((positions[key].screen ?? "") !== (before[key] ?? ""))
+                assignmentsChanged = true;
+        for (const key in before)
+            if (!(key in positions))
+                assignmentsChanged = true;
+        if (assignmentsChanged)
+            screenAssignmentsChanged();
         scheduleSave();
     }
 
