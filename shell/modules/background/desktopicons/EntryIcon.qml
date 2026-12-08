@@ -47,7 +47,8 @@ Item {
         }
 
         onStatusChanged: {
-            if (status === Image.Error && root.materialYou && !root.failed)
+            // A picture that cannot be read falls back to the generic image icon.
+            if (status === Image.Error && (root.materialYou || root.entry?.isImage) && !root.failed)
                 root.failed = true;
         }
     }
@@ -68,13 +69,25 @@ Item {
         }
     }
 
-    Rectangle {
+    Item {
         id: mask
 
         anchors.fill: parent
-        radius: width * 0.24
         visible: false
         layer.enabled: true
         layer.smooth: true
+
+        Rectangle {
+            anchors.centerIn: parent
+            width: image.paintedWidth > 0 ? image.paintedWidth : parent.width
+            height: image.paintedHeight > 0 ? image.paintedHeight : parent.height
+            radius: Math.min(width, height) * 0.24
+        }
+    }
+
+    Connections {
+        target: DesktopLayout
+
+        onShowPreviewsChanged: root.failed = false
     }
 }

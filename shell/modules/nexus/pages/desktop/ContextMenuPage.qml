@@ -261,8 +261,7 @@ PageBase {
     property var componentMeta: ({
         "paste": { icon: "content_paste", name: qsTr("Paste") },
         "add_widget": { icon: "widgets", name: qsTr("Add Widget") },
-        "arrange_icons": { icon: "sort", name: qsTr("Arrange Icons") },
-        "toggle_desktop_icons": { icon: "desktop_windows", name: qsTr("Desktop Icons") },
+        "arrange_icons": { icon: "apps", name: qsTr("Icons") },
         "enter_edit_mode": { icon: "edit", name: qsTr("Enter edit mode") },
         "wallpaper_style": { icon: "wallpaper", name: qsTr("Wallpaper & style") },
         "next_wallpaper": { icon: "skip_next", name: qsTr("Next Wallpaper") },

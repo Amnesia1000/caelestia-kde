@@ -27,8 +27,7 @@ Singleton {
         return [
             { id: "paste", label: qsTr("Paste"), icon: "content_paste", action: "Paste", enabled: true, type: "default" },
             widgetGroupEntry(defaultWidgetEntries()),
-            { id: "arrange_icons", label: qsTr("Arrange Icons"), icon: "sort", action: "ArrangeIcons", enabled: true, type: "default" },
-            { id: "toggle_desktop_icons", label: qsTr("Desktop Icons"), icon: "desktop_windows", action: "ToggleDesktopIcons", enabled: true, type: "default" },
+            { id: "arrange_icons", label: qsTr("Icons"), icon: "apps", action: "ArrangeIcons", enabled: true, type: "default" },
             { id: "enter_edit_mode", label: qsTr("Edit Plasma Widgets"), icon: "dashboard", action: "EnterEditMode", enabled: true, type: "default" },
             { id: "next_wallpaper", label: qsTr("Next Wallpaper"), icon: "skip_next", action: "Wallpapers.next()", enabled: true, type: "default" },
             { id: "wallpaper_style", label: qsTr("Wallpaper & style"), icon: "wallpaper", action: "WindowFactory.create()", enabled: true, type: "default" },
@@ -70,6 +69,14 @@ Singleton {
                     result.push(group);
                 }
                 continue;
+            }
+
+            if (entry.action === "ToggleDesktopIcons")
+                continue;
+
+            if (entry.action === "ArrangeIcons") {
+                entry.label = qsTr("Icon");
+                entry.icon = "apps";
             }
 
             if (isWidgetAction(entry.action)) {
