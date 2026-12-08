@@ -29,13 +29,13 @@ Item {
         id: image
 
         anchors.fill: parent
-        source: !root.entry ? "" : root.failed ? root.entry.fallbackIconSource() : root.entry.iconSource(root.materialYou)
+        source: !root.entry || !root.visible ? "" : root.failed ? root.entry.fallbackIconSource() : root.entry.iconSource(root.materialYou)
         sourceSize.width: width
         sourceSize.height: height
         fillMode: Image.PreserveAspectFit
         asynchronous: true
         visible: !clip.active
-        layer.enabled: root.tinted
+        layer.enabled: root.visible && root.tinted
         layer.effect: Colouriser {
             sourceColor: "black"
             colorizationColor: {
@@ -58,7 +58,7 @@ Item {
         id: clip
 
         anchors.fill: parent
-        active: root.rounded && !root.tinted && image.status === Image.Ready
+        active: root.visible && root.rounded && !root.tinted && image.status === Image.Ready
 
         sourceComponent: MultiEffect {
             source: image
@@ -74,7 +74,7 @@ Item {
 
         anchors.fill: parent
         visible: false
-        layer.enabled: true
+        layer.enabled: clip.active
         layer.smooth: true
 
         Rectangle {
