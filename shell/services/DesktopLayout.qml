@@ -27,6 +27,7 @@ Singleton {
     property bool autoArrange: false
     // Clip full-colour icons to a rounded square.
     property bool roundIcons: true
+    property bool showPreviews: true
     // Draw an outline around every widget, so that one that is empty (or hidden
     // by its own condition) can still be located. Off by default.
     property bool widgetOutlines: false
@@ -189,6 +190,13 @@ Singleton {
         scheduleSave();
     }
 
+    function setShowPreviews(on: bool): void {
+        if (showPreviews === on)
+            return;
+        showPreviews = on;
+        scheduleSave();
+    }
+
     function setWidgetOutlines(on: bool): void {
         if (widgetOutlines === on)
             return;
@@ -306,6 +314,13 @@ Singleton {
             else if (data.round_icons !== undefined)
                 roundIcons = data.round_icons !== false;
 
+            if (prefs.showPreviews !== undefined)
+                showPreviews = prefs.showPreviews !== false;
+            else if (data.showPreviews !== undefined)
+                showPreviews = data.showPreviews !== false;
+            else if (data.show_previews !== undefined)
+                showPreviews = data.show_previews !== false;
+
             if (prefs.widgetOutlines !== undefined)
                 widgetOutlines = prefs.widgetOutlines === true;
             else if (data.widgetOutlines !== undefined)
@@ -400,7 +415,7 @@ Singleton {
             });
         return JSON.stringify({
             version: 2,
-            prefs: { iconSize, autoArrange, sortKey, roundIcons, widgetOutlines, defaultsSeeded },
+            prefs: { iconSize, autoArrange, sortKey, roundIcons, showPreviews, widgetOutlines, defaultsSeeded },
             items,
             groups: groupList,
             widgets: widgetList

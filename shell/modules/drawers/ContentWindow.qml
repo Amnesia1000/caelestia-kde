@@ -925,6 +925,7 @@ StyledWindow {
             id: viewOptions
 
             controller: DesktopLayout.controllerFor(root.screen.name)
+            screenName: root.screen.name
             z: 10000
         }
         WidgetGallery {

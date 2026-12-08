@@ -36,7 +36,8 @@ test_only_the_bundled_monochrome_set_is_tinted() {
     {
         printf 'import QtQml\n\nQtObject {\n    id: root\n\n'
         printf '    property string appIcon: ""\n'
-        printf '    property bool isImage: false\n\n'
+        printf '    property bool isImage: false\n'
+        printf '    property bool showPreviews: true\n\n'
         printf '%s\n\n' "$body"
         cat <<'EOF'
     Component.onCompleted: {
@@ -47,7 +48,11 @@ test_only_the_bundled_monochrome_set_is_tinted() {
         appIcon = "";
         print("TEST_PLAIN_FILE_ON:" + iconIsTintable(true));
         isImage = true;
+        showPreviews = true;
         print("TEST_IMAGE_ON:" + iconIsTintable(true));
+        showPreviews = false;
+        print("TEST_IMAGE_PREVIEW_OFF:" + iconIsTintable(true));
+        showPreviews = true;
         isImage = false;
         appIcon = "firefox";
         print("TEST_THEME_OFF:" + iconIsTintable(false));
@@ -67,6 +72,8 @@ EOF
         "a plain file uses a bundled mimetype glyph and can be tinted"
     assert_contains "$output" "TEST_IMAGE_ON:false" \
         "an image thumbnail is full-colour and must not be tinted"
+    assert_contains "$output" "TEST_IMAGE_PREVIEW_OFF:true" \
+        "an image without previews uses the monochrome glyph and can be tinted"
     assert_contains "$output" "TEST_THEME_OFF:false" \
         "nothing is tinted while Material You icons are off"
 }

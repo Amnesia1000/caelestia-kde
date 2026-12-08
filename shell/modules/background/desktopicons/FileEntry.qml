@@ -30,6 +30,7 @@ Scope {
     // Rough type for "Sort by type": launchers together, then by extension.
     // Pictures show a thumbnail of themselves instead of a generic image icon.
     readonly property bool isImage: !fileIsDir && ["png", "jpg", "jpeg", "gif", "svg", "webp", "bmp"].includes(ext)
+    readonly property bool showPreviews: DesktopLayout.showPreviews
     readonly property string typeName: isDesktopFile ? " application" : fileIsDir ? "" : ext
 
     property string desktopName: ""
@@ -86,7 +87,7 @@ Scope {
     property var pendingLaunchPaths: []
 
     function iconSource(materialYou: bool): string {
-        if (isImage)
+        if (isImage && showPreviews)
             return IUtils.urlForPath(path, Image.PreserveAspectFit);
         const setBase = Qt.resolvedUrl(Quickshell.shellDir + "/assets/icons/yet-another-monochrome-icon-set");
         if (appIcon !== "") {
@@ -108,7 +109,7 @@ Scope {
     // recoloured. An absolute path is a full-colour image: running the Colouriser over
     // it flattens it into a single-colour silhouette, so it is shown as it is.
     function iconIsTintable(materialYou: bool): bool {
-        if (!materialYou || isImage)
+        if (!materialYou || (isImage && showPreviews))
             return false;
         return !(appIcon !== "" && appIcon.startsWith("/"));
     }

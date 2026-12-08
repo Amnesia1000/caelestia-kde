@@ -78,4 +78,10 @@ Item {
         layer.enabled: true
         layer.smooth: true
     }
+
+    Connections {
+        target: DesktopLayout
+
+        onShowPreviewsChanged: root.failed = false
+    }
 }
