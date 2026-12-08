@@ -566,7 +566,7 @@
     <message>
         <location line="+16"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+24"/>
@@ -710,7 +710,7 @@
     <message>
         <location line="+8"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -799,7 +799,7 @@
     <message>
         <location line="+22"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -5251,7 +5251,7 @@
     <message>
         <location line="+9"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -6498,7 +6498,7 @@
     <message>
         <location line="+9"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -6506,7 +6506,7 @@
     <message>
         <location filename="../modules/nexus/common/DialogRowButton.qml" line="+226"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -7294,7 +7294,7 @@ Cliquez pour continuer</translation>
     <message>
         <location filename="../modules/utilities/DrawerConfirmModal.qml" line="+45"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -7317,7 +7317,7 @@ Cliquez pour continuer</translation>
     <message>
         <location line="+6"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -8269,7 +8269,7 @@ Cliquez pour continuer</translation>
     <message>
         <location line="+28"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+21"/>
@@ -8479,7 +8479,7 @@ Cliquez pour continuer</translation>
     <message>
         <location line="+15"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -8579,7 +8579,7 @@ Cliquez pour continuer</translation>
     <message>
         <location line="+11"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -10518,7 +10518,7 @@ Cliquez pour continuer</translation>
     <message>
         <location filename="../modules/nexus/common/NexusDialog.qml" line="+22"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -10931,7 +10931,7 @@ Cliquez pour continuer</translation>
     <message>
         <location line="+70"/>
         <source>Unlock for Notifications</source>
-        <translation>Déverrouiller pour les notifications</translation>
+        <translation>Déverrouillez pour voir les notifications</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -17951,7 +17951,7 @@ Cliquez pour continuer</translation>
     <message>
         <location line="+1"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -18403,7 +18403,7 @@ Vérifiez que %1 affiche ce code avant d&apos;accepter : %2</translation>
     <message>
         <location line="+5"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -18454,7 +18454,7 @@ Vérifiez que %1 affiche ce code avant d&apos;accepter : %2</translation>
     <message>
         <location line="+58"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+18"/>
@@ -18861,7 +18861,7 @@ Vérifiez que %1 affiche ce code avant d&apos;accepter : %2</translation>
     <message>
         <location line="+7"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -20272,7 +20272,7 @@ Vérifiez que %1 affiche ce code avant d&apos;accepter : %2</translation>
     <message>
         <location line="+126"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -23602,7 +23602,7 @@ La barre disparaît pendant son exécution : le bureau et le panneau de Plasma r
     <message>
         <location line="+105"/>
         <source>Cancel</source>
-        <translation>Abandonner</translation>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
