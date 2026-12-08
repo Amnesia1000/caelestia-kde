@@ -24,9 +24,9 @@ test_cache_is_bounded_and_tracks_recent_use() {
     assert_file_contains "$CACHER" 'CAELESTIA_IMAGE_CACHE_MB' "the cache budget must be configurable"
     assert_file_contains "$CACHER" 'pruneLocked' "the cache must prune old entries"
     assert_file_contains "$CACHER" 'noteAccess' "cache hits must update the LRU timestamp"
-    assert_file_contains "$CACHER" 'minimumFileAgeMs' "freshly written entries must survive pruning"
+    assert_file_contains "$CACHER" 'kMinimumFileAgeMs' "freshly written entries must survive pruning"
     assert_file_contains "$CACHER" 'obsolete' "old-format entries must be removed on migration"
-    assert_file_contains "$CACHER" 'width() < minCacheExtent' \
+    assert_file_contains "$CACHER" 'width() < kMinCacheExtent' \
         "tiny one-off images must skip disk caching"
 }
 
