@@ -1154,7 +1154,7 @@ StyledWindow {
             vAnchor: desktopContextMenu.backgroundItem.vAnchor
             hAnchor: desktopContextMenu.backgroundItem.hAnchor
             offsetScale: desktopContextMenu.backgroundItem.offsetScale
-            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
+            radius: Surface.panelRounding
             deformMatrix: contextMenuBg.deformMatrix
         }
         BlurMask {
@@ -1176,7 +1176,7 @@ StyledWindow {
             blurOffsetRight: root.blurOffsetRight
             vAnchor: desktopContextMenu.submenuPanel.vAnchor
             hAnchor: desktopContextMenu.submenuPanel.hAnchor
-            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
+            radius: Surface.panelRounding
             deformMatrix: contextSubmenuBg.deformMatrix
         }
         BlurMask {
