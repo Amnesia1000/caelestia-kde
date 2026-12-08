@@ -13,10 +13,10 @@ QtObject {
             "version": "2.8.0",
             "date": "2026-12-08",
             "icon": "wallpaper",
-            "title": qsTr("Per-Screen & Spanned Wallpapers"),
+            "title": qsTr("A Wallpaper for Each Screen"),
             "settingsPage": "appearance",
             "settingsSubPage": "wallpaperSettings",
-            "description": qsTr("Choose shared, spanned across monitors, or independent per-screen wallpapers for multi-display setups. *Only for quickshell engine.")
+            "description": qsTr("Share one wallpaper, span it across monitors, or set each screen separately. Quickshell engine only.")
         },
         {
             "id": "krunner_search",
@@ -24,10 +24,10 @@ QtObject {
             "version": "2.8.0",
             "date": "2026-12-08",
             "icon": "search",
-            "title": qsTr("KRunner in Launcher Search"),
+            "title": qsTr("KRunner in the Launcher"),
             "settingsPage": "panels",
             "settingsSubPage": "launcher",
-            "description": qsTr("See KRunner results like semantic search, math, conversions, and other actions blended directly into launcher search.")
+            "description": qsTr("Files, places, web shortcuts, and unit conversions from KRunner appear in the launcher list as you type.")
         },
         {
             "id": "launcher_drag_reorder",
@@ -35,8 +35,8 @@ QtObject {
             "version": "2.8.0",
             "date": "2026-12-08",
             "icon": "drag_indicator",
-            "title": qsTr("Drag to Reorder Pinned Apps"),
-            "description": qsTr("Rearrange your pinned favorite apps in the launcher directly by dragging their tiles into place.")
+            "title": qsTr("Drag Pinned Apps Into Place"),
+            "description": qsTr("Pick up a pinned app in the launcher grid, drag it where you want, and the new order sticks.")
         },
         {
             "id": "session_media_sleep",
@@ -44,10 +44,10 @@ QtObject {
             "version": "2.8.0",
             "date": "2026-12-08",
             "icon": "power_settings_new",
-            "title": qsTr("Session Media & Custom Entries"),
+            "title": qsTr("Session Menu You Can Edit"),
             "settingsPage": "services",
             "settingsSubPage": "session",
-            "description": qsTr("Customize session entries, add custom commands and media.")
+            "description": qsTr("Reorder the session entries, add your own command with a label and icon, or put an image or video in the menu.")
         },
         {
             "id": "lockscreen_transitions",
@@ -55,10 +55,10 @@ QtObject {
             "version": "2.8.0",
             "date": "2026-12-08",
             "icon": "lock",
-            "title": qsTr("Animated Lock Screen Transitions"),
+            "title": qsTr("A Lock Screen That Moves"),
             "settingsPage": "appearance",
             "settingsSubPage": "lockScreen",
-            "description": qsTr("Enjoy smooth lock and unlock animations with each lock screen card animating into place individually.")
+            "description": qsTr("The password pill scales and fades in, then the side cards follow, instead of the screen cutting to black.")
         },
         {
             "id": "desktop_visualizers",
@@ -66,10 +66,10 @@ QtObject {
             "version": "2.8.0",
             "date": "2026-12-08",
             "icon": "album",
-            "title": qsTr("Desktop Music Visualizers"),
+            "title": qsTr("Music on the Wallpaper"),
             "settingsPage": "desktop",
             "settingsSubPage": "desktopAddons",
-            "description": qsTr("Add circular bars, a spinning vinyl record, or music-reactive snowfall directly onto your wallpaper.")
+            "description": qsTr("Circular bars, a spinning vinyl record, or snowfall that reacts to music can sit on the wallpaper or a desktop widget.")
         },
         {
             "id": "clipboard_panel",
@@ -77,10 +77,31 @@ QtObject {
             "version": "2.8.0",
             "date": "2026-12-08",
             "icon": "content_paste",
-            "title": qsTr("Dedicated Clipboard Panel"),
+            "title": qsTr("Clipboard on Meta+V"),
             "settingsPage": "utilities",
             "settingsSubPage": "clipboard",
-            "description": qsTr("Open clipboard history from a dedicated bar popout or Meta+V, with a status pill to keep it at hand.")
+            "description": qsTr("Meta+V or the status pill opens clipboard history in its own panel, with search, pinned entries, and a clear button.")
+        },
+        {
+            "id": "bar_rearrange",
+            "revision": 105,
+            "version": "2.8.0",
+            "date": "2026-12-08",
+            "icon": "widgets",
+            "title": qsTr("A Bar You Can Rearrange"),
+            "settingsPage": "panels",
+            "settingsSubPage": "barComponents",
+            "description": qsTr("Drag bar components from the library onto the bar, move them between zones, or drop one back to remove it.")
+        },
+        {
+            "id": "release_notes",
+            "revision": 106,
+            "version": "2.8.0",
+            "date": "2026-12-08",
+            "icon": "article",
+            "title": qsTr("Full Release Notes"),
+            "description": qsTr("The complete list of changes in 2.8.0, including fixes and smaller features, is on GitHub."),
+            "url": "https://github.com/caelestia-kde/caelestia/releases/tag/v2.8.0"
         }
     ]
 

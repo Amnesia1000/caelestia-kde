@@ -691,20 +691,35 @@ FloatingWindow {
                         }
                     }
 
-                    IconTextButton {
+                    RowLayout {
                         Layout.alignment: Qt.AlignLeft
-                        visible: row.entry && row.entry.settingsPage !== undefined
-                        icon: "settings"
-                        text: qsTr("Open in Settings")
+                        spacing: Tokens.spacing.small
 
-                        onClicked: {
-                            const pageKey = row.entry.settingsPage;
-                            const subPage = row.entry.settingsSubPage ?? PageRegistry.defaultSubPageForKey(pageKey);
-                            WindowFactory.create(null, {
-                                initialPageIdx: pageKey,
-                                initialSubPage: subPage
-                            });
-                            root.close();
+                        IconTextButton {
+                            visible: row.entry && row.entry.settingsPage !== undefined
+                            icon: "settings"
+                            text: qsTr("Open in Settings")
+
+                            onClicked: {
+                                const pageKey = row.entry.settingsPage;
+                                const subPage = row.entry.settingsSubPage ?? PageRegistry.defaultSubPageForKey(pageKey);
+                                WindowFactory.create(null, {
+                                    initialPageIdx: pageKey,
+                                    initialSubPage: subPage
+                                });
+                                root.close();
+                            }
+                        }
+
+                        IconTextButton {
+                            visible: row.entry && row.entry.url !== undefined
+                            icon: "open_in_new"
+                            text: qsTr("Release notes")
+
+                            onClicked: {
+                                Launch.openUrl(row.entry.url);
+                                root.close();
+                            }
                         }
                     }
                 }
