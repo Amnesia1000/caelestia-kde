@@ -558,6 +558,10 @@ MouseArea {
 
                 MaterialIcon {
                     Layout.alignment: Qt.AlignVCenter
+                    // Without this, a layout keeps the last width of an icon that is cleared
+                    // (an empty text has no implicit width), so a row that loses its check mark
+                    // stays indented.
+                    Layout.preferredWidth: implicitWidth
                     text: item.modelData?.icon ?? ""
                     color: Colours.palette.m3onSurfaceVariant
                 }
