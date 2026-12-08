@@ -92,16 +92,6 @@ QtObject {
             "settingsPage": "panels",
             "settingsSubPage": "barComponents",
             "description": qsTr("Drag bar components from the library onto the bar, move them between zones, or drop one back to remove it.")
-        },
-        {
-            "id": "release_notes",
-            "revision": 106,
-            "version": "2.8.0",
-            "date": "2026-12-08",
-            "icon": "article",
-            "title": qsTr("Full Release Notes"),
-            "description": qsTr("The complete list of changes in 2.8.0, including fixes and smaller features, is on GitHub."),
-            "url": "https://github.com/caelestia-kde/caelestia/releases/tag/v2.8.0"
         }
     ]
 

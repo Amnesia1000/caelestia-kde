@@ -25,6 +25,10 @@ FloatingWindow {
     readonly property var history: entriesModel.list.slice().sort((a, b) => b.revision - a.revision)
     readonly property int unreadCount: entriesModel.list.filter(entry => !root.acknowledged.includes(entry.revision)).length
     readonly property string latestRelease: root.history.length > 0 ? root.history[0].version : ""
+    // The full list of changes for the release this shell is running. It used to be the
+    // last row of the list; the footer keeps it one click away without it reading as
+    // another change.
+    readonly property string releaseNotesUrl: CUtils.version ? `https://github.com/caelestia-kde/caelestia/releases/tag/v${CUtils.version}` : ""
     // A dot on every row marks nothing, so the dots only appear once part of the release is read.
     readonly property bool partlyRead: root.unreadCount > 0 && root.unreadCount < root.entries.length
 
@@ -453,6 +457,17 @@ FloatingWindow {
                     Layout.fillWidth: true
                 }
 
+                IconTextButton {
+                    visible: root.releaseNotesUrl !== ""
+                    icon: "open_in_new"
+                    text: qsTr("Release notes")
+
+                    onClicked: {
+                        Launch.openUrl(root.releaseNotesUrl);
+                        root.close();
+                    }
+                }
+
                 TextButton {
                     text: qsTr("Got it")
                     type: TextButton.Filled
@@ -707,17 +722,6 @@ FloatingWindow {
                                     initialPageIdx: pageKey,
                                     initialSubPage: subPage
                                 });
-                                root.close();
-                            }
-                        }
-
-                        IconTextButton {
-                            visible: row.entry && row.entry.url !== undefined
-                            icon: "open_in_new"
-                            text: qsTr("Release notes")
-
-                            onClicked: {
-                                Launch.openUrl(row.entry.url);
                                 root.close();
                             }
                         }
