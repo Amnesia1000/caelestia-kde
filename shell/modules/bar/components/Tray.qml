@@ -496,8 +496,7 @@ Item {
                 property: "reveal"
                 to: 1
                 duration: Tokens.anim.durations.normal
-                easing.type: Easing.BezierSpline
-                easing.bezierCurve: Tokens.anim.curves.standard
+                easing: Tokens.anim.standard
 
                 onFinished: {
                     if (root.inlineClosing) {
