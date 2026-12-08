@@ -64,7 +64,7 @@ FloatingWindow {
             const parts = String(entry.date).split("-");
             if (parts.length !== 3)
                 return String(entry.date);
-            return Qt.formatDate(new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])), "d MMM yyyy");
+            return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).toLocaleDateString(Time.locale, "d MMM yyyy");
         }
         return "";
     }
