@@ -100,11 +100,18 @@ Item {
         root.popouts.dockModel = root.tile;
         root.popouts.hasCurrent = true;
     }
-
-    onIsHoveredChanged: {
+    function openDockHoverIfHovered(): void {
         if (root.isHovered)
             root.openDockHover();
     }
+
+    // Deferred: opening the preview moves the popouts, which can change what isHovered
+    // reads while it is still being evaluated (a binding loop on isHovered).
+    onIsHoveredChanged: {
+        if (root.isHovered)
+            Qt.callLater(root.openDockHoverIfHovered);
+    }
+
 
     width: root.isHorizontal ? Math.round(root.baseWidth * root.currentScale) : root.baseWidth
     height: !root.isHorizontal ? Math.round(root.baseHeight * root.currentScale) : root.baseHeight
