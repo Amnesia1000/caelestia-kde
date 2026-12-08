@@ -243,14 +243,14 @@ Searcher {
 
     function getThumbnailPath(path: string): string {
         if (Images.isVideo(path)) {
-            return `${Paths.cache}/wallpapers/${CUtils.sha256(path)}/first_frame.png`;
+            return `${Paths.cache}/wallpapers/${Qt.md5(path)}/first_frame.png`;
         }
         return path;
     }
 
     function getThumbnailHifiPath(path: string): string {
         if (Images.isVideo(path)) {
-            return `${Paths.cache}/wallpapers/${CUtils.sha256(path)}/first_frame_hifi.png`;
+            return `${Paths.cache}/wallpapers/${Qt.md5(path)}/first_frame_hifi.png`;
         }
         return path;
     }
