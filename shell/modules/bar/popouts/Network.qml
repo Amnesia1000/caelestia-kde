@@ -259,13 +259,6 @@ ColumnLayout {
                     radius: Tokens.rounding.small * root.scaleOffset
                     color: networkItem.active ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
 
-                    // A row is rebuilt whenever the scan reorders the list, and one made mid-rebuild
-                    // reports the height it has before its content has settled. The tallest height
-                    // a closed row has shown is the row height: a smaller later reading is a row
-                    // that has not finished being made, and taking those as they came is what made
-                    // the list jump while the networks were switching.
-                    onImplicitHeightChanged: if (!networkItem.disclosed && networkItem.implicitHeight > networkList.rowHeight) networkList.rowHeight = networkItem.implicitHeight
-
                     ColumnLayout {
                         id: networkColumn
 
@@ -277,6 +270,14 @@ ColumnLayout {
                         z: 1
 
                         RowLayout {
+                            id: networkRow
+
+                            // The cap counts a closed row, and this is the closed row's height: the line
+                            // of icon and name, plus the row's padding. Measured here rather than from
+                            // the whole delegate because the menu below grows the delegate, and a row
+                            // opened and closed would otherwise teach the cap its own expanded height.
+                            onImplicitHeightChanged: if (networkRow.implicitHeight > 0) networkList.rowHeight = networkRow.implicitHeight + Tokens.padding.small * 2 * root.scaleOffset
+
                             Layout.fillWidth: true
                             spacing: Tokens.spacing.small * root.scaleOffset
 
@@ -358,60 +359,90 @@ ColumnLayout {
                             }
                         }
 
-                        ColumnLayout {
-                            visible: networkItem.disclosed
+                        // The menu drops out of the row it belongs to rather than appearing at full
+                        // size: the host carries the height and clips what is inside it, so the rows
+                        // below move down with it instead of jumping. It is hidden only once it has
+                        // finished closing, so the closed row is exactly the row it was before.
+                        Item {
+                            id: disclosureHost
+
+                            readonly property real openHeight: disclosureColumn.implicitHeight + Tokens.padding.extraSmall * root.scaleOffset
+
                             Layout.fillWidth: true
                             Layout.leftMargin: Math.round((Tokens.font.icon.medium.pointSize + Tokens.spacing.small) * root.scaleOffset)
-                            Layout.bottomMargin: Tokens.padding.extraSmall * root.scaleOffset
-                            spacing: Tokens.spacing.extraSmall * root.scaleOffset
+                            implicitHeight: networkItem.disclosed ? openHeight : 0
+                            visible: implicitHeight > 0
+                            clip: true
 
-                            Repeater {
-                                // The addresses are the ones the link that is up got, so they are
-                                // only this row's to show while this row is the link.
-                                model: networkItem.disclosed && networkItem.active ? root.activeDetails.rows : []
-
-                                RowLayout {
-                                    required property var modelData
-
-                                    visible: (modelData?.value ?? "") !== ""
-
-                                    Layout.fillWidth: true
-                                    spacing: Tokens.spacing.small * root.scaleOffset
-
-                                    StyledText {
-                                        text: modelData?.label ?? ""
-                                        color: Colours.palette.m3onSurfaceVariant
-                                        font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
-                                    }
-
-                                    StyledText {
-                                        Layout.fillWidth: true
-                                        horizontalAlignment: Text.AlignRight
-                                        text: modelData?.value ?? ""
-                                        color: Colours.palette.m3onSurfaceVariant
-                                        elide: Text.ElideRight
-                                        font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
-                                    }
+                            Behavior on implicitHeight {
+                                Anim {
+                                    type: Anim.DefaultSpatial
                                 }
                             }
 
-                            // The menu holds the only button that changes the link. The row itself
-                            // opens the menu, so a press meant to look at a network cannot join it
-                            // by accident - nor drop the connection that is up.
-                            IconTextButton {
-                                Layout.topMargin: Tokens.spacing.extraSmall * root.scaleOffset
-                                Layout.fillWidth: true
-                                text: networkItem.active ? qsTr("Disconnect") : qsTr("Connect")
-                                icon: networkItem.active ? "link_off" : "link"
-                                verticalPadding: Tokens.padding.extraSmall * root.scaleOffset
-                                inactiveColour: networkItem.active ? Colours.palette.m3errorContainer : Colours.palette.m3primary
-                                inactiveOnColour: networkItem.active ? Colours.palette.m3onErrorContainer : Colours.palette.m3onPrimary
-                                onClicked: {
-                                    root.openSection = "";
-                                    if (networkItem.active)
-                                        Nmcli.disconnectFromNetwork();
-                                    else
-                                        root.joinNetwork(networkItem.modelData);
+                            ColumnLayout {
+                                id: disclosureColumn
+
+                                anchors.top: parent.top
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                spacing: Tokens.spacing.extraSmall * root.scaleOffset
+                                opacity: networkItem.disclosed ? 1 : 0
+
+                                Behavior on opacity {
+                                    Anim {
+                                        type: Anim.DefaultEffects
+                                    }
+                                }
+
+                                Repeater {
+                                    // The addresses are the ones the link that is up got, so they are
+                                    // only this row's to show while this row is the link.
+                                    model: networkItem.disclosed && networkItem.active ? root.activeDetails.rows : []
+
+                                    RowLayout {
+                                        required property var modelData
+
+                                        visible: (modelData?.value ?? "") !== ""
+
+                                        Layout.fillWidth: true
+                                        spacing: Tokens.spacing.small * root.scaleOffset
+
+                                        StyledText {
+                                            text: modelData?.label ?? ""
+                                            color: Colours.palette.m3onSurfaceVariant
+                                            font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
+                                        }
+
+                                        StyledText {
+                                            Layout.fillWidth: true
+                                            horizontalAlignment: Text.AlignRight
+                                            text: modelData?.value ?? ""
+                                            color: Colours.palette.m3onSurfaceVariant
+                                            elide: Text.ElideRight
+                                            font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
+                                        }
+                                    }
+                                }
+
+                                // The menu holds the only button that changes the link. The row itself
+                                // opens the menu, so a press meant to look at a network cannot join it
+                                // by accident - nor drop the connection that is up.
+                                IconTextButton {
+                                    Layout.topMargin: Tokens.spacing.extraSmall * root.scaleOffset
+                                    Layout.fillWidth: true
+                                    text: networkItem.active ? qsTr("Disconnect") : qsTr("Connect")
+                                    icon: networkItem.active ? "link_off" : "link"
+                                    verticalPadding: Tokens.padding.extraSmall * root.scaleOffset
+                                    inactiveColour: networkItem.active ? Colours.palette.m3errorContainer : Colours.palette.m3primary
+                                    inactiveOnColour: networkItem.active ? Colours.palette.m3onErrorContainer : Colours.palette.m3onPrimary
+                                    onClicked: {
+                                        root.openSection = "";
+                                        if (networkItem.active)
+                                            Nmcli.disconnectFromNetwork();
+                                        else
+                                            root.joinNetwork(networkItem.modelData);
+                                    }
                                 }
                             }
                         }

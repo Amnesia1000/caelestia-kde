@@ -23,22 +23,26 @@ test_the_height_is_counted_in_rows_not_in_the_list_s_own_estimate() {
         "not from contentHeight, which is an estimate the visible height feeds back into"
 }
 
-test_a_row_reports_its_height_to_its_list() {
+test_the_cap_is_measured_from_the_closed_row() {
     local network
     network="$(cat "$NETWORK")"
 
-    assert_contains "$network" 'onImplicitHeightChanged: if (!networkItem.disclosed && networkItem.implicitHeight > networkList.rowHeight) networkList.rowHeight = networkItem.implicitHeight' \
-        "a closed Wi-Fi row is what the cap counts in, so it is the one that measures"
+    assert_contains "$network" 'networkList.rowHeight = networkRow.implicitHeight + Tokens.padding.small * 2 * root.scaleOffset' \
+        "the line of icon and name is what a closed row is, so it is what the cap counts"
     assert_contains "$network" 'onImplicitHeightChanged: if (ethernetItem.implicitHeight > ethernetList.rowHeight) ethernetList.rowHeight = ethernetItem.implicitHeight' \
         "the device list is capped the same way, so it measures the same way"
 }
 
-test_the_measurement_only_ever_grows() {
+test_the_menu_drops_out_of_its_row() {
     local network
     network="$(cat "$NETWORK")"
 
-    assert_contains "$network" 'networkItem.implicitHeight > networkList.rowHeight' \
-        "a row reports the height it has before its content settles, so only a taller reading may move the cap"
+    assert_contains "$network" 'implicitHeight: networkItem.disclosed ? openHeight : 0' \
+        "the menu's height is what carries the rows below it down"
+    assert_contains "$network" 'Behavior on implicitHeight {' \
+        "and it is animated rather than snapped"
+    assert_contains "$network" 'clip: true' \
+        "with the content clipped to the height it has reached"
 }
 
 run_tests
