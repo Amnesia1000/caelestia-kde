@@ -188,7 +188,13 @@ void WorkspaceTrackerEffect::SetDesktop(const QString& output, int desktop)
     const auto desktops = KWin::effects->desktops();
     for (KWin::VirtualDesktop* candidate : desktops) {
         if (candidate && static_cast<int>(candidate->x11DesktopNumber()) == desktop) {
+#if CAELESTIA_KWIN_HAS_DESKTOP_OUTPUT
             KWin::effects->setCurrentDesktop(candidate, target);
+#else
+            // KWin 6.6 has one current desktop shared by every output, so the
+            // switch cannot be scoped to the requested output.
+            KWin::effects->setCurrentDesktop(candidate);
+#endif
             return;
         }
     }
@@ -233,7 +239,13 @@ void WorkspaceTrackerEffect::sendFullState()
 {
     const auto outputs = KWin::effects->screens();
     for (KWin::LogicalOutput* output : outputs) {
-        if (KWin::VirtualDesktop* desktop = KWin::effects->currentDesktop(output)) {
+#if CAELESTIA_KWIN_HAS_DESKTOP_OUTPUT
+        KWin::VirtualDesktop* desktop = KWin::effects->currentDesktop(output);
+#else
+        // KWin 6.6: every output shows the same current desktop.
+        KWin::VirtualDesktop* desktop = KWin::effects->currentDesktop();
+#endif
+        if (desktop) {
             sendPayload(static_cast<int>(desktop->x11DesktopNumber()), 0.0f, 0.0f, output);
         }
     }
