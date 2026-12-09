@@ -27,10 +27,20 @@ test_the_cap_is_measured_from_the_closed_row() {
     local network
     network="$(cat "$NETWORK")"
 
-    assert_contains "$network" 'networkList.rowHeight = networkRow.implicitHeight + Tokens.padding.small * 2 * root.scaleOffset' \
+    assert_contains "$network" 'const height = networkRow.implicitHeight + Tokens.padding.small * 2 * root.scaleOffset;' \
         "the line of icon and name is what a closed row is, so it is what the cap counts"
     assert_contains "$network" 'onImplicitHeightChanged: if (ethernetItem.implicitHeight > ethernetList.rowHeight) ethernetList.rowHeight = ethernetItem.implicitHeight' \
         "the device list is capped the same way, so it measures the same way"
+}
+
+test_the_cap_can_only_grow() {
+    local network
+    network="$(cat "$NETWORK")"
+
+    assert_contains "$network" 'property real rowHeight: Tokens.font.icon.medium.pointSize * root.fontScale + Tokens.padding.small * 2 * root.scaleOffset' \
+        "the cap starts at the line a row is built from, so it is never zero while the row is being made"
+    assert_contains "$network" 'if (height > networkList.rowHeight)' \
+        "and a row measured mid-rebuild reports less than it will have, which must not shrink the list"
 }
 
 test_the_menu_drops_out_of_its_row() {
