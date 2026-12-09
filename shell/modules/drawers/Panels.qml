@@ -235,32 +235,6 @@ Item {
             anchors.right: parent.right
         }
     }
-    Notifications.Wrapper {
-        id: notifications
-
-        readonly property string _notifV: root.notifPosition.split("-")[0]
-        readonly property string _notifH: root.notifPosition.split("-")[1]
-        property string vAnchor: _notifV
-        property string hAnchor: _notifH
-
-        visibilities: root.visibilities
-        screen: root.screen
-        sidebarPanel: sidebar
-        room: root.notifRoom
-
-        width: implicitWidth
-        height: implicitHeight
-
-        x: {
-            if (_notifH === "left") return 0;
-            if (_notifH === "right") return Math.max(0, parent.width - implicitWidth);
-            return Math.max(0, (parent.width - implicitWidth) / 2);
-        }
-        y: {
-            if (_notifV === "top") return 0;
-            return Math.max(0, parent.height - implicitHeight);
-        }
-    }
     Item {
         id: sessionWrapper
 
@@ -348,6 +322,35 @@ Item {
         dockPanel: root.dockPanel
         borderThickness: root.borderThickness
         visibilities: root.visibilities
+    }
+    // Above the popouts: a notification that arrives while one is open is the thing the user
+    // has not seen yet, and an open network menu was covering it completely. Everything after
+    // this still draws over it, so a toast or the sidebar keeps its place.
+    Notifications.Wrapper {
+        id: notifications
+
+        readonly property string _notifV: root.notifPosition.split("-")[0]
+        readonly property string _notifH: root.notifPosition.split("-")[1]
+        property string vAnchor: _notifV
+        property string hAnchor: _notifH
+
+        visibilities: root.visibilities
+        screen: root.screen
+        sidebarPanel: sidebar
+        room: root.notifRoom
+
+        width: implicitWidth
+        height: implicitHeight
+
+        x: {
+            if (_notifH === "left") return 0;
+            if (_notifH === "right") return Math.max(0, parent.width - implicitWidth);
+            return Math.max(0, (parent.width - implicitWidth) / 2);
+        }
+        y: {
+            if (_notifV === "top") return 0;
+            return Math.max(0, parent.height - implicitHeight);
+        }
     }
     Utilities.Wrapper {
         id: utilities
