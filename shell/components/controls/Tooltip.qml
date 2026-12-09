@@ -14,14 +14,16 @@ Popup {
     property int delay: 500
     property int timeout: 0
 
-    // A tooltip is a hint, not a paragraph: cap the content and wrap, so a long string
-    // cannot draw itself off the edge of whatever it was anchored to. The floor keeps the
-    // width inside the parent, which is what lets updatePosition clamp in one step.
-    readonly property real _maxContentWidth: {
-        if (!root.parent || root.parent.width <= 0)
-            return 360;
-        const available = root.parent.width - Tokens.padding.medium * 4;
-        return Math.max(Tokens.padding.medium, Math.min(available, 360));
+    property real _maxContentWidth: 360
+
+    function _updateMaxContentWidth(): void {
+        const parentWidth = root.parent ? root.parent.width : 0;
+        if (parentWidth <= 0) {
+            root._maxContentWidth = 360;
+            return;
+        }
+        const padding = Tokens.padding.medium;
+        root._maxContentWidth = Math.max(padding, Math.min(parentWidth - padding * 4, 360));
     }
 
     property bool tooltipVisible: false
@@ -90,12 +92,24 @@ Popup {
     margins: 0
     background: Item {}
 
+    onParentChanged: root._updateMaxContentWidth()
+
+    Connections {
+        target: root.parent
+
+        function onWidthChanged(): void {
+            root._updateMaxContentWidth();
+        }
+    }
+
     onTooltipVisibleChanged: {
         if (tooltipVisible) {
+            root._updateMaxContentWidth();
             Qt.callLater(updatePosition);
         }
     }
     Component.onCompleted: {
+        root._updateMaxContentWidth();
         if (tooltipVisible) {
             updatePosition();
         }
