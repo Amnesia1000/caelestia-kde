@@ -269,7 +269,7 @@ ColumnLayout {
 
                         anchors.fill: parent
                         anchors.margins: Tokens.padding.small * root.scaleOffset
-                        spacing: Tokens.spacing.extraSmall * root.scaleOffset
+                        spacing: Tokens.spacing.extraSmall * root.scaleOffset * disclosureHost.shown
                         // The chevron below carries its own press area, and it can only sit above
                         // the row's press area if the column it belongs to does.
                         z: 1
@@ -382,26 +382,29 @@ ColumnLayout {
 
                         // The menu drops out of the row it belongs to rather than appearing at full
                         // size: the host carries the height and clips what is inside it, so the rows
-                        // below move down with it instead of jumping. It is hidden only once it has
-                        // finished closing, so the closed row is exactly the row it was before.
+                        // below move down with it instead of jumping. Its height, the gap above it
+                        // and the fade all follow one progress, on the curve that lands flat: a
+                        // height that runs past nothing and back reads as a shake of the rows
+                        // below, so the progress is also held between shut and open.
                         Item {
                             id: disclosureHost
 
                             readonly property real openHeight: disclosureColumn.implicitHeight + Tokens.padding.extraSmall * root.scaleOffset
+                            readonly property real shown: Math.max(0, Math.min(1, progress))
+                            property real progress: networkItem.disclosed ? 1 : 0
 
                             Layout.fillWidth: true
                             Layout.leftMargin: Math.round((Tokens.font.icon.medium.pointSize + Tokens.spacing.small) * root.scaleOffset)
-                            implicitHeight: networkItem.disclosed ? openHeight : 0
-                            visible: implicitHeight > 0
+                            // Whole pixels only: a fractional height is a pixel the row below can be
+                            // given and have to give back, which is the last thing that ticked. The
+                            // host stays in the row at no height while it is shut, so nothing about
+                            // the row's own layout changes when the menu opens or closes.
+                            implicitHeight: Math.round(shown * openHeight)
                             clip: true
 
-                            // The window grows and the content inside it fades over one token, so
-                            // the last thing the window uncovers - the button - is on the same
-                            // curve as the drop instead of snapping to full opacity partway
-                            // through it.
-                            Behavior on implicitHeight {
+                            Behavior on progress {
                                 Anim {
-                                    type: Anim.FastSpatial
+                                    type: Anim.Emphasized
                                 }
                             }
 
@@ -412,18 +415,15 @@ ColumnLayout {
                                 anchors.left: parent.left
                                 anchors.right: parent.right
                                 spacing: Tokens.spacing.extraSmall * root.scaleOffset
-                                opacity: networkItem.disclosed ? 1 : 0
-
-                                Behavior on opacity {
-                                    Anim {
-                                        type: Anim.FastSpatial
-                                    }
-                                }
+                                opacity: disclosureHost.shown
 
                                 Repeater {
                                     // The addresses are the ones the link that is up got, so they are
-                                    // only this row's to show while this row is the link.
-                                    model: networkItem.disclosed && networkItem.active ? root.activeDetails.rows : []
+                                    // only this row's to show while this row is the link. They are
+                                    // built while the menu is shut as well: the height the menu drops
+                                    // to is measured off them, and a menu that only measures itself
+                                    // once it is open snaps the last of its content into place.
+                                    model: networkItem.active ? root.activeDetails.rows : []
 
                                     RowLayout {
                                         required property var modelData
@@ -461,6 +461,10 @@ ColumnLayout {
                                     verticalPadding: Tokens.padding.extraSmall * root.scaleOffset
                                     inactiveColour: networkItem.active ? Colours.palette.m3errorContainer : Colours.palette.m3primary
                                     inactiveOnColour: networkItem.active ? Colours.palette.m3onErrorContainer : Colours.palette.m3onPrimary
+                                    // The button is the last of the menu the growing window uncovers, and
+                                    // it is short: on the reveal alone it would arrive whole in the last
+                                    // frame or two, so it fades up over the second half of the drop.
+                                    opacity: Math.min(1, Math.max(0, disclosureHost.shown - 0.5) * 2)
                                     onClicked: {
                                         root.openSection = "";
                                         if (networkItem.active)
