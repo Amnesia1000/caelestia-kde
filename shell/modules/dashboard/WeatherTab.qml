@@ -41,17 +41,6 @@ Item {
 
     property bool hourlyExpanded: !startCollapsed
 
-    onMaxOffsetChanged: {
-        if (hourOffset > maxOffset)
-            hourOffset = maxOffset;
-    }
-
-    Behavior on scrollPos {
-        Anim {
-            type: Anim.EmphasizedLarge
-        }
-    }
-
     function parseTime(ts: string): var {
         return new Date(ts.replace("T", " ").replace(/-/g, "/"));
     }
@@ -143,9 +132,20 @@ Item {
         return parts.join(", ") + ".";
     }
 
+    onMaxOffsetChanged: {
+        if (hourOffset > maxOffset)
+            hourOffset = maxOffset;
+    }
+
     implicitWidth: Math.max(840, layout.implicitWidth)
     implicitHeight: layout.implicitHeight
     Component.onCompleted: Weather.reload()
+
+    Behavior on scrollPos {
+        Anim {
+            type: Anim.EmphasizedLarge
+        }
+    }
 
     ColumnLayout {
         id: layout
