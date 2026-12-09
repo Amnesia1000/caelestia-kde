@@ -133,6 +133,15 @@ StyledRect {
             }
 
             StyledText {
+                anchors.top: parent.top
+                anchors.left: parent.left
+                text: Units.formatBytes(sparkline.smoothMax, true)
+                font: Tokens.font.body.small
+                color: Colours.palette.m3outline
+                visible: NetworkUsage.downloadBuffer.count >= 2
+            }
+
+            StyledText {
                 anchors.centerIn: parent
                 text: qsTr("Collecting data...")
                 font: Tokens.font.body.small

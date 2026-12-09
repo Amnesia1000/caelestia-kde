@@ -7,6 +7,7 @@ import Caelestia.Config
 import Caelestia.Services
 import qs.components
 import qs.services
+import qs.utils
 
 StyledClippingRect {
     id: root
@@ -64,6 +65,13 @@ StyledClippingRect {
         required property color textColour
         required property color subTextColour
         readonly property bool charging: [UPowerDeviceState.Charging, UPowerDeviceState.FullyCharged, UPowerDeviceState.PendingCharge].includes(UPower.displayDevice.state)
+        readonly property real watts: Math.abs(UPower.displayDevice.changeRate)
+        readonly property real health: {
+            const batteries = UPower.devices.values.filter(d => d.isLaptopBattery && d.healthSupported);
+            if (!batteries.length)
+                return 0;
+            return batteries.reduce((sum, d) => sum + d.healthPercentage, 0) / batteries.length;
+        }
 
         spacing: 0
 
@@ -81,6 +89,24 @@ StyledClippingRect {
             font: Tokens.font.body.medium
         }
 
+        StyledText {
+            Layout.fillWidth: true
+            visible: contents.watts > 0
+            // TRANSLATORS: %1 = power draw in watts
+            text: qsTr("%1 W").arg(contents.watts.toFixed(1))
+            color: contents.subTextColour
+            font: Tokens.font.body.small
+        }
+
+        StyledText {
+            Layout.fillWidth: true
+            visible: contents.health > 0
+            // TRANSLATORS: %1 = battery health percentage
+            text: qsTr("%1 health").arg(Strings.percentOne(contents.health / 100))
+            color: contents.subTextColour
+            font: Tokens.font.body.small
+        }
+
         Item {
             Layout.fillHeight: true
         }
@@ -91,10 +117,14 @@ StyledClippingRect {
                 if (UPower.displayDevice.state === UPowerDeviceState.FullyCharged)
                     return qsTr("Full");
 
-                if (contents.charging)
+                const s = contents.charging ? UPower.displayDevice.timeToFull : UPower.displayDevice.timeToEmpty;
+                if (contents.charging && s === 0)
                     return qsTr("Charging");
 
-                return Units.formatDurationShort(UPower.displayDevice.timeToEmpty, "...");
+                if (s === 0)
+                    return "...";
+
+                return Units.formatDurationShort(s, "...");
             }
             color: contents.subTextColour
             font: Tokens.font.body.small
