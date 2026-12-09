@@ -395,10 +395,10 @@ ColumnLayout {
                             visible: implicitHeight > 0
                             clip: true
 
-                            // The window grows over the fast spatial token; the content inside it
-                            // fades over that same duration with effects easing, so the last thing
-                            // the window uncovers - the button - is still fading up when the
-                            // window stops rather than snapping full partway through.
+                            // The window grows and the content inside it fades over one token, so
+                            // the last thing the window uncovers - the button - is on the same
+                            // curve as the drop instead of snapping to full opacity partway
+                            // through it.
                             Behavior on implicitHeight {
                                 Anim {
                                     type: Anim.FastSpatial
@@ -416,8 +416,7 @@ ColumnLayout {
 
                                 Behavior on opacity {
                                     Anim {
-                                        type: Anim.SlowEffects
-                                        duration: Tokens.anim.durations.expressiveFastSpatial
+                                        type: Anim.FastSpatial
                                     }
                                 }
 
