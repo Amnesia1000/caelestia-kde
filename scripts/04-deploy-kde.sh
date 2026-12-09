@@ -126,6 +126,12 @@ if [[ "${APPLY_DARKLY:-true}" == "true" ]]; then
             --key "library" "org.kde.darkly" 2>/dev/null || true
         kwriteconfig6 --file kwinrc --group "org.kde.kdecoration2" \
             --key "theme" "@darkly" 2>/dev/null || true
+        # KWin clips the window's border radius to the client area only; a decoration
+        # draws its titlebar outside that clip, so a maximized window keeps square top
+        # corners. Telling Darkly to keep its border on maximized windows makes it paint
+        # all four corners rounded, which is what matches the rest of Caelestia.
+        kwriteconfig6 --file darklyrc --group "Windeco" \
+            --key "DrawBorderOnMaximizedWindows" "true" 2>/dev/null || true
     else
         kwriteconfig6 --file kwinrc --group "org.kde.kdecoration2" \
             --key "library" "org.kde.breeze" 2>/dev/null || true
