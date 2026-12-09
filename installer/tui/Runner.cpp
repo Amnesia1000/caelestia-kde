@@ -173,6 +173,8 @@ string show_error_dialog(const string &step_name, const string &script_path,
   }
 
   while (true) {
+    if (g_quit)
+      return "Exit";
     if (g_resized) {
       Term::get_size();
       g_resized = false;

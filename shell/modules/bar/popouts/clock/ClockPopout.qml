@@ -120,7 +120,10 @@ Item {
         Chrono.popoutPage = page;
     }
 
-    Component.onDestruction: Chrono.popoutPage = -1
+    Component.onDestruction: {
+        Chrono.popoutPage = -1;
+        Chrono.popoutPinned = false;
+    }
 
 
     implicitWidth: popoutWidth

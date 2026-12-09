@@ -9,6 +9,9 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib/privileges.sh"
 
 BUNDLE_DIR="${BUNDLE_DIR:?BUNDLE_DIR not set}"
 
+# The untouched copy of the stock Breeze login theme, kept where uninstall.sh looks for it.
+BREEZE_THEME_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/breeze-theme.conf.orig"
+
 darkly_decoration_installed() {
     local plugin_dir
     plugin_dir="$(qtpaths6 --plugin-dir 2>/dev/null || true)"
@@ -33,6 +36,16 @@ patch_breeze_login_wallpaper() {
     # and the edit is best-effort either way.
     if ! install_is_packaged &&
         [[ -f /usr/share/sddm/themes/breeze/theme.conf ]]; then
+        # The stock file is copied out before the first rewrite so uninstall.sh can put it
+        # back; nothing else records what the background line said.
+        if [[ ! -s "$BREEZE_THEME_STATE" ]]; then
+            mkdir -p "$(dirname -- "$BREEZE_THEME_STATE")"
+            if ! caelestia_sudo cat /usr/share/sddm/themes/breeze/theme.conf > "$BREEZE_THEME_STATE" 2>/dev/null ||
+                [[ ! -s "$BREEZE_THEME_STATE" ]]; then
+                rm -f "$BREEZE_THEME_STATE"
+                warn "Could not save the stock Breeze login screen configuration before changing it."
+            fi
+        fi
         caelestia_sudo sed -i "s|^background=.*|background=$escaped|" /usr/share/sddm/themes/breeze/theme.conf 2>/dev/null || true
     fi
 }

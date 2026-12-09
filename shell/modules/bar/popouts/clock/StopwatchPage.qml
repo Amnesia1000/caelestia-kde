@@ -59,6 +59,16 @@ ColumnLayout {
         onTriggered: root.refresh()
     }
 
+    // FrameAnimation does not tick when animations are switched off, but the stopwatch
+    // still has to count in that case.
+    Timer {
+        running: Chrono.swRunning && root.visible && !Tokens.anim.enabled
+        repeat: true
+        interval: 50
+        triggeredOnStart: true
+        onTriggered: root.refresh()
+    }
+
     Connections {
         function onSwStartChanged(): void {
             root.refresh();

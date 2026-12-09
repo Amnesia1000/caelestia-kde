@@ -84,6 +84,9 @@ UPD_DIR="$HOME/.config/caelestia-update"
 # the way caelestia_runtime_dir() does: a fixed name under a world-writable /tmp would
 # be followed if someone planted a symlink there first.
 LOCK_DIR="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/caelestia-$UID"
+if [ -L "$LOCK_DIR" ]; then
+    die "The update lock path $LOCK_DIR is a symbolic link; refusing to use it."
+fi
 if ! install -d -m 700 "$LOCK_DIR" 2>/dev/null || [ -L "$LOCK_DIR" ] || [ ! -O "$LOCK_DIR" ]; then
     die "Could not secure the update lock directory at $LOCK_DIR."
 fi

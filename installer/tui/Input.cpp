@@ -12,6 +12,12 @@ extern volatile sig_atomic_t g_sigint_received;
 extern volatile sig_atomic_t g_sigterm_received;
 
 namespace Input {
+    namespace {
+        // A zero-length read is only an EOF when select() said there was something to
+        // read; in raw mode with VMIN=0 a plain read returns 0 when no key is waiting.
+        bool g_input_eof = false;
+    }
+
     unordered_map<string, string> Key_escapes = {
         {"\x1b", "escape"}, {"\n", "enter"}, {"\r", "enter"},
         {"\x1b[A", "KEY_up"}, {"\x1b[B", "KEY_down"}, {"\x1b[C", "KEY_right"}, {"\x1b[D", "KEY_left"},
@@ -24,7 +30,12 @@ namespace Input {
     string get() {
         char buf[256];
         ssize_t n = read(STDIN_FILENO, buf, sizeof(buf));
-        if (n <= 0) return "";
+        if (n <= 0) {
+            if (n == 0)
+                g_input_eof = true;
+            return "";
+        }
+        g_input_eof = false;
         string key(buf, n);
 
         if (key.length() == 1 && key[0] == 3) { // Ctrl+C
@@ -39,6 +50,7 @@ namespace Input {
     string wait_key(int timeout_ms) {
         while (!g_quit) {
             if (g_sigint_received || g_sigterm_received) {
+                g_quit = true;
                 return "signal_interrupt";
             }
 
@@ -54,13 +66,23 @@ namespace Input {
             }
             int res = select(STDIN_FILENO + 1, &fds, nullptr, nullptr, ptv);
             if (res > 0) {
-                return get();
+                string key = get();
+                // The terminal went away: a loop that kept calling wait_key would spin
+                // forever, returning "" without ever seeing another key.
+                if (key.empty() && g_input_eof) {
+                    g_quit = true;
+                    return "signal_interrupt";
+                }
+                return key;
             } else if (res == 0) {
                 return ""; // timeout
             } else {
                 if (errno == EINTR) {
                     if (g_resized) return "resize";
-                    if (g_sigint_received || g_sigterm_received) return "signal_interrupt";
+                    if (g_sigint_received || g_sigterm_received) {
+                        g_quit = true;
+                        return "signal_interrupt";
+                    }
                     continue;
                 }
             }

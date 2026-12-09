@@ -56,6 +56,17 @@ public:
     [[nodiscard]] TemperatureUnit::Enum weatherUnit() const;
     [[nodiscard]] TemperatureUnit::Enum sensorUnit() const;
 
+    // Retired by the clock popout: swallow these so an existing shell.json does not
+    // report an unknown option on every start, and drop them on the next save.
+    bool syncJson(const QJsonValue& json, QList<settings::Diagnostic>& diagnostics) override {
+        if (!json.isObject())
+            return settings::ObjectNode::syncJson(json, diagnostics);
+        auto obj = json.toObject();
+        obj.remove(u"timerAlarmDuration"_s);
+        obj.remove(u"timerAlarmUntilDismissed"_s);
+        return settings::ObjectNode::syncJson(obj, diagnostics);
+    }
+
 private:
     CONFIG_GLOBAL_PROPERTY(QString, gpuType, QString())
     CONFIG_GLOBAL_PROPERTY(int, visualiserBars, 60)

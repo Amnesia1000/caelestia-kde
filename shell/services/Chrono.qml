@@ -94,7 +94,7 @@ Singleton {
     property var lineBags: ({})
 
 
-    // Finish sound. The installer's --mute turns it off.
+    // Finish sound. There is no mute switch: the chime is part of the timer feature.
     readonly property bool soundEnabled: true
 
 
@@ -255,6 +255,7 @@ Singleton {
         }
         requestedPage = page;
         requestFocus = focus;
+        popoutPinned = true;
         openRequested(page);
     }
 

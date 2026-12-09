@@ -106,6 +106,17 @@ class UtilitiesConfig : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, quickTogglesCustomOrder, false)
     CONFIG_PROPERTY(int, quickTogglesPerPage, 6)
     CONFIG_GLOBAL_PROPERTY(QString, clipboardTarget, u"bar"_s)
+
+public:
+    // Retired by the clock popout: swallow the old toggle instead of reporting it as an
+    // unknown option on every start, and drop it on the next save.
+    bool syncJson(const QJsonValue& json, QList<settings::Diagnostic>& diagnostics) override {
+        if (!json.isObject())
+            return settings::ObjectNode::syncJson(json, diagnostics);
+        auto obj = json.toObject();
+        obj.remove(QStringLiteral("showTimers"));
+        return settings::ObjectNode::syncJson(obj, diagnostics);
+    }
 };
 
 } // namespace caelestia::config

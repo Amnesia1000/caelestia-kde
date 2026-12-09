@@ -151,7 +151,7 @@ UTILITY_PACKAGES=(
 
 COPR_CORE=(app2unit libcava)
 COPR_SHELL=(quickshell-git matugen skwd-wall-v2 skwd-lens skwd-paper-plasma plasma-audio-visualizer)
-COPR_UTILS=()
+COPR_UTILS=(gpu-screen-recorder)
 
 PACKAGES=()
 COPR_PKGS=()

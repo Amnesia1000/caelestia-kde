@@ -81,9 +81,14 @@ if [[ -d "$BUNDLE_DIR/backups" ]]; then
             formatted_date=$(echo "$bname" | sed 's/\([0-9]\{4\}\)\([0-9]\{2\}\)\([0-9]\{2\}\)_\([0-9]\{2\}\)\([0-9]\{2\}\)\([0-9]\{2\}\)/\1-\2-\3 \4:\5:\6/')
 
             tag=""
+            if [[ -f "$bdir/install-backup" ]]; then
+                tag=" [install]"
+            elif [[ -f "$bdir/update-backup" ]]; then
+                tag=" [update]"
+            fi
             knsv_file="$(find "$bdir" -maxdepth 1 -type f -name '*.knsv' | head -n 1)"
             if [[ -n "$knsv_file" ]]; then
-                tag=" [konsave]"
+                tag="${tag} [konsave]"
             fi
 
             if [[ -f "$bdir/previous_shell.txt" ]]; then
@@ -96,9 +101,19 @@ if [[ -d "$BUNDLE_DIR/backups" ]]; then
         done
         echo "  0) None (Do not restore from backup)"
 
+        # Only an install snapshot predates Caelestia; defaulting to the newest one means
+        # pressing Enter restores the desktop the user had before installing.
+        default_sel=1
+        for i in "${!backups[@]}"; do
+            if [[ -f "${backups[$i]}/install-backup" ]]; then
+                default_sel=$((i + 1))
+                break
+            fi
+        done
+
         while true; do
-            read -r -p "Select a backup to restore [1]: " _bsel
-            _bsel="${_bsel:-1}"
+            read -r -p "Select a backup to restore [$default_sel]: " _bsel
+            _bsel="${_bsel:-$default_sel}"
             if [[ "$_bsel" == "0" ]]; then
                 SELECTED_BACKUP=""
                 break
@@ -106,13 +121,19 @@ if [[ -d "$BUNDLE_DIR/backups" ]]; then
                 SELECTED_BACKUP="${backups[$((_bsel-1))]}"
                 SELECTED_KNSV="$(find "$SELECTED_BACKUP" -maxdepth 1 -type f -name '*.knsv' | head -n 1)"
 
-                # A konsave archive restores the KDE profile but is not a clean
-                # desktop either, so the warning has to run for both kinds of
-                # backup - breaking out early here skipped it whenever a .knsv
-                # happened to be present.
-                if [[ -f "$SELECTED_BACKUP/.config/quickshell/caelestia/shell.qml" ]]; then
+                # An install snapshot is the desktop from before Caelestia existed, so it
+                # is the only kind that reverts cleanly. An update snapshot is taken after
+                # the install, and a legacy snapshot (no marker) has no pre-install state
+                # to fall back on when it already carries Caelestia configs.
+                _already_themed=0
+                if [[ -f "$SELECTED_BACKUP/update-backup" ]]; then
+                    _already_themed=1
+                elif [[ ! -f "$SELECTED_BACKUP/install-backup" ]] && [[ -d "$SELECTED_BACKUP/.config/caelestia" ]]; then
+                    _already_themed=1
+                fi
+                if [[ "$_already_themed" -eq 1 ]]; then
                     echo
-                    warn "The selected backup contains Caelestia configurations."
+                    warn "The selected backup was taken from an already themed desktop."
                     echo "   Restoring this backup will NOT revert to a clean KDE desktop!"
                     echo "    Instead, it will restore a previous Caelestia state."
                     read -r -p "Are you sure you want to restore this backup? [y/N]: " _cwarn
@@ -242,7 +263,7 @@ fi
 
 section "Step 1 - Stop and Disable Services"
 
-for svc in qs-kwin-bridge cliphist ydotoold kde-material-you-colors; do
+for svc in qs-kwin-bridge cliphist ydotoold kde-material-you-colors skwd-walld; do
     if systemctl --user is-enabled --quiet "${svc}.service" 2>/dev/null ||
        systemctl --user is-active  --quiet "${svc}.service" 2>/dev/null; then
         systemctl --user disable --now "${svc}.service" 2>/dev/null || true
@@ -334,6 +355,14 @@ for qml_mod in Caelestia M3Shapes; do
     if [[ -d "$HOME/.local/lib/qt6/qml/$qml_mod" ]]; then
         rm -rf "$HOME/.local/lib/qt6/qml/$qml_mod"
         ok "Removed QML module: $qml_mod"
+    fi
+done
+
+for icon_file in caelestia.svg org.quickshell.svg; do
+    _icon="$HOME/.local/share/icons/hicolor/scalable/apps/$icon_file"
+    if [[ -f "$_icon" ]]; then
+        rm -f "$_icon"
+        ok "Removed icon: $_icon"
     fi
 done
 
@@ -509,18 +538,27 @@ done
 
 KEPT_RULE_NAMES=()
 KEPT_RULE_COUNT=0
-while IFS= read -r rule_name; do
-    rule_name="${rule_name#"${rule_name%%[![:space:]]*}"}"
-    rule_name="${rule_name%"${rule_name##*[![:space:]]}"}"
-    [[ -n "$rule_name" ]] || continue
-    case " ${CAELESTIA_RULE_GROUPS[*]} " in
-        *" $rule_name "*) continue ;;
-    esac
-    KEPT_RULE_NAMES+=("$rule_name")
-    KEPT_RULE_COUNT=$((KEPT_RULE_COUNT + 1))
-done <<< "$(kreadconfig6 --file kwinrulesrc --group General --key rules 2>/dev/null | tr ',' '\n' || true)"
+# A read that cannot run looks exactly like an empty list, and rewriting the index from an
+# empty read drops every rule the user has. Without kreadconfig6 the list is left alone;
+# the groups above are removed either way.
+RULES_INDEX_READABLE=0
+if command -v kreadconfig6 >/dev/null 2>&1; then
+    RULES_INDEX_READABLE=1
+    while IFS= read -r rule_name; do
+        rule_name="${rule_name#"${rule_name%%[![:space:]]*}"}"
+        rule_name="${rule_name%"${rule_name##*[![:space:]]}"}"
+        [[ -n "$rule_name" ]] || continue
+        case " ${CAELESTIA_RULE_GROUPS[*]} " in
+            *" $rule_name "*) continue ;;
+        esac
+        KEPT_RULE_NAMES+=("$rule_name")
+        KEPT_RULE_COUNT=$((KEPT_RULE_COUNT + 1))
+    done <<< "$(kreadconfig6 --file kwinrulesrc --group General --key rules 2>/dev/null | tr ',' '\n' || true)"
+fi
 
-if (( KEPT_RULE_COUNT > 0 )); then
+if (( ! RULES_INDEX_READABLE )); then
+    skip "kreadconfig6 is missing - the window rules list is left as it is"
+elif (( KEPT_RULE_COUNT > 0 )); then
     KEPT_RULE_LIST="$(IFS=,; printf '%s' "${KEPT_RULE_NAMES[*]}")"
     kwriteconfig6 --file kwinrulesrc --group General --key rules "$KEPT_RULE_LIST" 2>/dev/null || true
     kwriteconfig6 --file kwinrulesrc --group General --key count "$KEPT_RULE_COUNT" 2>/dev/null || true
@@ -566,18 +604,23 @@ if [[ "$THEME_RESTORED_FROM_BACKUP" != "true" ]]; then
     ok "Restored desktop count to 1"
 fi
 
-for i in $(seq 1 5); do
-    kwriteconfig6 --file kglobalshortcutsrc --group "kwin" \
-        --key "Switch to Desktop $i"  "none,none,Switch to Desktop $i"          2>/dev/null || true
-    kwriteconfig6 --file kglobalshortcutsrc --group "kwin" \
-        --key "Window to Desktop $i"  "none,none,Move Window to Desktop $i"     2>/dev/null || true
-done
-ok "Cleared installer workspace shortcuts from kglobalshortcutsrc"
-
 _bk_dir="$SELECTED_BACKUP"
 if [[ -n "$_bk_dir" ]] && [[ -f "$_bk_dir/.config/kglobalshortcutsrc" ]]; then
     cp "$_bk_dir/.config/kglobalshortcutsrc" "$HOME/.config/kglobalshortcutsrc"
     ok "Restored kglobalshortcutsrc from backup"
+elif [[ -n "$_bk_dir" ]]; then
+    # Nothing was recorded for the shortcuts file, so the entries the installer forces are
+    # put back to KDE's defaults instead. Only with a backup selected: without one these
+    # keys hold whatever the user bound, and clearing them would take their shortcuts.
+    for i in $(seq 1 5); do
+        kwriteconfig6 --file kglobalshortcutsrc --group "kwin" \
+            --key "Switch to Desktop $i"  "none,none,Switch to Desktop $i"      2>/dev/null || true
+        kwriteconfig6 --file kglobalshortcutsrc --group "kwin" \
+            --key "Window to Desktop $i"  "none,none,Move Window to Desktop $i" 2>/dev/null || true
+    done
+    ok "Reset the installer's workspace shortcuts to KDE's defaults"
+else
+    skip "No backup was selected - leaving the workspace shortcuts alone"
 fi
 
 rm -f "$HOME/.local/share/konsole/MaterialYou.colorscheme"
@@ -639,9 +682,17 @@ restore_shell_rc() {
             fi
             ;;
         missing)
-            rm -f "$target"
-            ok "Removed $target (it did not exist before install)"
-            return 0
+            # The file did not exist at install time, but that does not make whatever is
+            # there now the installer's: the user may have created it since. Only an empty
+            # file can be attributed to the install.
+            if [[ -f "$target" ]] && [[ ! -s "$target" ]]; then
+                rm -f "$target"
+                ok "Removed $target (it did not exist before install)"
+                return 0
+            fi
+            if [[ -e "$target" ]]; then
+                info "Left $target in place: it did not exist at install time, but it is not empty now."
+            fi
             ;;
     esac
 
@@ -723,9 +774,26 @@ fi
 
 if [[ -f "$HOME/.config/plasma-workspace/env/caelestia.sh" ]]; then
     rm -f "$HOME/.config/plasma-workspace/env/caelestia.sh"
-    rmdir "$HOME/.config/plasma-workspace/env" 2>/dev/null || true
     ok "Removed the Caelestia Plasma session environment script"
 fi
+
+# The source build of the audio visualiser appends this exact line to path.sh so Plasma
+# finds its QML plugin in ~/.local. It survives the general env cleanup above, which only
+# matches lines naming caelestia.
+PATH_SH="$HOME/.config/plasma-workspace/env/path.sh"
+PLUGIN_PATH_LINE='export QML_IMPORT_PATH="$HOME/.local/lib64/qml:$HOME/.local/lib/qml:$QML_IMPORT_PATH"'
+if [[ -f "$PATH_SH" ]] && grep -qxF "$PLUGIN_PATH_LINE" "$PATH_SH"; then
+    grep -vxF "$PLUGIN_PATH_LINE" "$PATH_SH" > "$PATH_SH.caelestia.$$" 2>/dev/null &&
+        mv -f "$PATH_SH.caelestia.$$" "$PATH_SH"
+    rm -f "$PATH_SH.caelestia.$$"
+    if [[ -s "$PATH_SH" ]]; then
+        ok "Removed the Caelestia QML import path from $PATH_SH"
+    else
+        rm -f "$PATH_SH"
+        ok "Removed $PATH_SH (it only held the Caelestia import path)"
+    fi
+fi
+rmdir "$HOME/.config/plasma-workspace/env" 2>/dev/null || true
 
 section "Step 8 - Remove System-level Files"
 
@@ -735,11 +803,18 @@ if [[ -f /etc/keyd/quickshell.conf ]]; then
     caelestia_sudo rmdir /etc/keyd 2>/dev/null || true
 fi
 
+UINPUT_RULE_LINE='KERNEL=="uinput", MODE="0600", OPTIONS+="static_node=uinput", TAG+="uaccess"'
 for uinput_rule in /etc/udev/rules.d/70-uinput.rules /etc/udev/rules.d/80-uinput.rules; do
-    if [[ -f "$uinput_rule" ]]; then
+    [[ -f "$uinput_rule" ]] || continue
+    # The line the installer writes is what marks the file as ours. A uinput rule written
+    # by hand normally grants the input group or a different mode, and deleting one of
+    # those breaks the setup that needs it.
+    if caelestia_sudo grep -qxF "$UINPUT_RULE_LINE" "$uinput_rule" 2>/dev/null; then
         caelestia_sudo rm -f "$uinput_rule"
         caelestia_sudo udevadm control --reload-rules 2>/dev/null || true
         ok "Removed udev rule: $(basename "$uinput_rule")"
+    else
+        skip "Left $(basename "$uinput_rule") alone: it is not the rule the installer writes"
     fi
 done
 
@@ -795,6 +870,33 @@ if [[ -f /usr/local/bin/caelestia-greeter-sync ]]; then
     caelestia_sudo rm -f /usr/local/bin/caelestia-greeter-sync
     ok "Removed login screen sync helper: caelestia-greeter-sync"
 fi
+
+# 04-deploy-kde.sh rewrites background= in the stock Breeze theme to the chosen wallpaper
+# and saves the untouched file here first; without putting it back the login screen keeps
+# pointing at a wallpaper this uninstall has just deleted.
+BREEZE_THEME_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/breeze-theme.conf.orig"
+if [[ -s "$BREEZE_THEME_STATE" ]]; then
+    if [[ -f /usr/share/sddm/themes/breeze/theme.conf ]] &&
+       caelestia_sudo cp "$BREEZE_THEME_STATE" /usr/share/sddm/themes/breeze/theme.conf 2>/dev/null; then
+        rm -f "$BREEZE_THEME_STATE"
+        ok "Restored the stock Breeze login screen configuration"
+    else
+        warn "Could not restore /usr/share/sddm/themes/breeze/theme.conf (saved copy: $BREEZE_THEME_STATE)"
+    fi
+fi
+
+# The helpers the shell is allowed to elevate are installed as root on demand, so no
+# package owns them.
+if [[ -d /usr/lib/caelestia ]]; then
+    caelestia_sudo rm -rf /usr/lib/caelestia
+    ok "Removed privileged helper directory: /usr/lib/caelestia"
+fi
+
+# Added by the audio visualiser install on Fedora; the package it served is gone.
+if [[ -f /etc/yum.repos.d/home:luisbocanegra.repo ]]; then
+    caelestia_sudo rm -f "/etc/yum.repos.d/home:luisbocanegra.repo"
+    ok "Removed the audio visualiser's OBS repository: home:luisbocanegra.repo"
+fi
 if [[ -f /etc/plasmalogin.conf ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
     caelestia_sudo kwriteconfig6 --file /etc/plasmalogin.conf --group Greeter --group Wallpaper --group org.kde.image --group General --key Image --delete 2>/dev/null || true
     ok "Removed the login screen wallpaper from /etc/plasmalogin.conf"
@@ -816,13 +918,16 @@ fi
 
 CLI_JSON="$HOME/.config/caelestia/cli.json"
 if [[ -f "$CLI_JSON" ]] && command -v python3 &>/dev/null; then
-    python3 - "$CLI_JSON" <<'PYEOF'
+    if python3 - "$CLI_JSON" <<'PYEOF'
 import json, sys, os, re
 cli_path = sys.argv[1]
 if not os.path.exists(cli_path):
     sys.exit(0)
 with open(cli_path) as f:
     config = json.load(f)
+if not isinstance(config, dict):
+    print(f"{cli_path} does not hold a JSON object", file=sys.stderr)
+    sys.exit(3)
 changed = False
 ours = re.compile(
     r'\s*&&\s*sudo\s+(?:-\S+\s+)*\S*(?:sync\.sh|caelestia-greeter-sync)\s+--posthook'
@@ -830,21 +935,28 @@ ours = re.compile(
     r'|sudo\s+(?:-\S+\s+)*\S*(?:sync\.sh|caelestia-greeter-sync)\s+--posthook'
 )
 for section in ("wallpaper", "theme"):
-    hook = config.get(section, {}).get("postHook", "")
+    block = config.get(section)
+    if not isinstance(block, dict):
+        continue
+    hook = block.get("postHook", "")
     if not hook:
         continue
     cleaned = ours.sub('', hook).strip()
     if cleaned != hook:
         changed = True
         if cleaned:
-            config[section]["postHook"] = cleaned
+            block["postHook"] = cleaned
         else:
-            del config[section]["postHook"]
+            del block["postHook"]
 if changed:
     with open(cli_path, "w") as f:
         json.dump(config, f, indent=4)
 PYEOF
-    ok "Removed SDDM posthooks from cli.json"
+    then
+        ok "Removed SDDM posthooks from cli.json"
+    else
+        warn "Could not edit $CLI_JSON; remove the Caelestia postHooks from it by hand."
+    fi
 fi
 
 rm -f "$HOME/.config/caelestia/templates/sddm-theme.conf"
@@ -1008,6 +1120,22 @@ STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia"
 if [[ -d "$STATE_DIR" ]]; then
     rm -rf "$STATE_DIR"
     ok "Removed $STATE_DIR"
+fi
+
+# caelestia-update keeps its own clone of the repo and a sudo wrapper here. The backups
+# subdirectory holds the user's restore points, so it survives the uninstall.
+_UPD_DIR="${HOME:?}/.config/caelestia-update"
+if [[ -d "$_UPD_DIR" ]]; then
+    rm -rf "${_UPD_DIR:?}/repo" "${_UPD_DIR:?}/bin"
+    for _upd_entry in "$_UPD_DIR"/*; do
+        [[ -e "$_upd_entry" ]] || continue
+        if [[ "$(basename -- "$_upd_entry")" == "backups" ]]; then
+            continue
+        fi
+        rm -rf "$_upd_entry"
+    done
+    rmdir "$_UPD_DIR" 2>/dev/null || true
+    ok "Removed the updater's clone from ~/.config/caelestia-update"
 fi
 
 section "Step 11 - Reload KDE"

@@ -62,7 +62,12 @@ fi
 
 if [ -d "$DEST/.git" ]; then
     echo "  [INFO]  Updating existing checkout at $DEST"
-    git -C "$DEST" pull --ff-only --recurse-submodules
+    git -C "$DEST" pull --ff-only --recurse-submodules || {
+        echo "  [ERR]   Could not update the checkout at $DEST from origin." >&2
+        echo "  [INFO]  If that checkout has commits of its own, rebase it onto the branch and re-run." >&2
+        echo "  [INFO]  Otherwise move it aside and this script will clone a fresh copy." >&2
+        exit 1
+    }
 elif [ -e "$DEST" ]; then
     echo "  [ERR]   $DEST already exists and is not a git checkout; aborting." >&2
     exit 1

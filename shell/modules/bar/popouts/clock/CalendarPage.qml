@@ -421,14 +421,15 @@ ColumnLayout {
 
                     StyledText {
                         required property int index
-                        readonly property int day: (root.firstDay + index) % 7
+                        // QLocale.dayName takes 1 (Monday) through 7 (Sunday), not 0-6.
+                        readonly property int day: ((root.firstDay + index - 1) % 7) + 1
 
                         width: root.cellWidth
                         height: root.cellSize * 0.7
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                         text: Qt.locale().dayName(day, Locale.NarrowFormat)
-                        color: day === 0 || day === 6 ? Colours.palette.m3tertiary : Colours.palette.m3onSurface
+                        color: day === 6 || day === 7 ? Colours.palette.m3tertiary : Colours.palette.m3onSurface
                         font: Tokens.font.body.builders.small.weight(Font.Bold).build()
                     }
                 }
@@ -660,6 +661,7 @@ ColumnLayout {
                 type: IconButton.Text
                 font: Tokens.font.icon.builders.small.build()
                 padding: Tokens.padding.extraSmall
+                disabled: Qt.formatDate(root.selectedDate, "yyyy-MM-dd") < root.todayKey
                 onClicked: root.beginAdd(root.selectedDate)
             }
         }
@@ -801,7 +803,10 @@ ColumnLayout {
                             font: Tokens.font.body.builders.medium.weight(Font.Medium).build()
                             maximumLength: 40
                             clip: true
-                            onAccepted: root.commitAdd()
+                            onAccepted: {
+                                if (nameInput.text.trim())
+                                    root.commitAdd();
+                            }
                             Keys.onEscapePressed: event => {
                                 root.cancelAdd();
                                 event.accepted = true;
@@ -884,6 +889,11 @@ ColumnLayout {
         required property var modelData
         readonly property bool mine: modelData.kind === "countdown"
         readonly property int idx: root.gridIndexOf(modelData.key)
+        // Re-evaluated once a minute, so the bar advances while the popout is open.
+        readonly property real progress: {
+            void Time.minutes;
+            return row.mine ? Countdowns.progress({ date: row.modelData.key, created: row.modelData.created }) : 0;
+        }
 
         Layout.fillWidth: true
         implicitHeight: rowContent.implicitHeight + Tokens.padding.small * 2
@@ -952,10 +962,7 @@ ColumnLayout {
                     color: Qt.alpha(Colours.palette.m3primary, 0.18)
 
                     StyledRect {
-                        width: parent.width * (row.mine ? Countdowns.progress({
-                            date: row.modelData.key,
-                            created: row.modelData.created
-                        }) : 0)
+                        width: parent.width * row.progress
                         height: parent.height
                         radius: Tokens.rounding.full
                         color: Colours.palette.m3primary
