@@ -1,6 +1,7 @@
 pragma Singleton
 
 import QtQuick
+import Quickshell.Services.UPower
 import Caelestia.Config
 import qs.services
 
@@ -79,6 +80,9 @@ QtObject {
     // override a drag writes, and the `statusIcons` row is the group's anchor.
     readonly property string statusIconPrefix: "statusIcon:"
 
+    // The devices the battery icon stands for, filtered the way StatusIcon draws them.
+    readonly property var peripheralBatteries: UPower.devices.values.filter(d => !d.isLaptopBattery && d.type !== UPowerDeviceType.LinePower && d.isPresent && !(Config.bar.status.peripheralBatteryExcluded ?? []).some(e => e === d.model || e === d.nativePath)) // qmllint disable unresolved-type
+
     function statusIconId(id: string): string {
         return id.startsWith(root.statusIconPrefix) ? id.substring(root.statusIconPrefix.length) : "";
     }
@@ -99,11 +103,14 @@ QtObject {
             return Nmcli.activeEthernet;
         case "nightlight":
             return HyprSunset.active;
+        case "peripheralBattery":
+            // One glyph per device, so the icon draws nothing at all while there is no
+            // device to draw: a cell or a gap on the bar for a battery nobody has.
+            return root.peripheralBatteries.length > 0;
         case "audio":
         case "microphone":
         case "bluetooth":
         case "battery":
-        case "peripheralBattery":
         case "notifications":
         case "clipboard":
             return true;
