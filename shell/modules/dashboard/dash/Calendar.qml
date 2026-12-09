@@ -26,9 +26,6 @@ CustomMouseArea {
         root.screenState.dashboardDate = new Date();
     }
 
-        target: Time
-    }
-
     function onWheel(event: WheelEvent): void {
         if (event.angleDelta.y > 0)
             shiftMonth(-1);
@@ -54,6 +51,8 @@ CustomMouseArea {
             root.previousToday = now;
         }
 
+        target: Time
+    }
 
     CalendarMonth {
         id: calendar

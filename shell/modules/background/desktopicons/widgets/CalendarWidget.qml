@@ -45,9 +45,6 @@ DesktopWidget {
             root.viewDate = new Date(date.getFullYear(), date.getMonth(), 1);
     }
 
-        target: Time
-    }
-
     function eventTime(event: var): string {
         if (event.allDay)
             return qsTr("All day");
@@ -71,6 +68,8 @@ DesktopWidget {
             root.previousToday = now;
         }
 
+        target: Time
+    }
 
     WheelHandler {
         acceptedModifiers: Qt.NoModifier
