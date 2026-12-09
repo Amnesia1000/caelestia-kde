@@ -204,8 +204,7 @@ ColumnLayout {
             ListView {
                 id: networkList
 
-                // Reported by a row: see listHeight.
-                property real rowHeight: 0
+                property real rowHeight: Tokens.font.icon.medium.pointSize * root.fontScale + Tokens.padding.small * 2 * root.scaleOffset
 
                 visible: root.view === "wireless"
                 Layout.fillWidth: true
@@ -259,6 +258,12 @@ ColumnLayout {
                     radius: Tokens.rounding.small * root.scaleOffset
                     color: networkItem.active ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
 
+                    // Joining or leaving a network changes what this row is, so the highlight fades
+                    // in or out with it instead of appearing under the pointer.
+                    Behavior on color {
+                        CAnim {}
+                    }
+
                     ColumnLayout {
                         id: networkColumn
 
@@ -276,7 +281,12 @@ ColumnLayout {
                             // of icon and name, plus the row's padding. Measured here rather than from
                             // the whole delegate because the menu below grows the delegate, and a row
                             // opened and closed would otherwise teach the cap its own expanded height.
-                            onImplicitHeightChanged: if (networkRow.implicitHeight > 0) networkList.rowHeight = networkRow.implicitHeight + Tokens.padding.small * 2 * root.scaleOffset
+                            // Only a taller row moves it: see the list's rowHeight.
+                            onImplicitHeightChanged: {
+                                const height = networkRow.implicitHeight + Tokens.padding.small * 2 * root.scaleOffset;
+                                if (height > networkList.rowHeight)
+                                    networkList.rowHeight = height;
+                            }
 
                             Layout.fillWidth: true
                             spacing: Tokens.spacing.small * root.scaleOffset
@@ -354,6 +364,17 @@ ColumnLayout {
                                         color: networkItem.active ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
                                         fontStyle.pointSize: Tokens.font.icon.medium.pointSize * root.fontScale
                                         opacity: networkItem.loading ? 0 : 1
+
+                                        // The tick and the spinner are the two ends of the same
+                                        // answer, so one fades out as the other turns up.
+                                        Behavior on opacity {
+                                            Anim {
+                                                type: Anim.DefaultEffects
+                                            }
+                                        }
+                                        Behavior on color {
+                                            CAnim {}
+                                        }
                                     }
                                 }
                             }
@@ -374,9 +395,13 @@ ColumnLayout {
                             visible: implicitHeight > 0
                             clip: true
 
+                            // The window grows over the fast spatial token; the content inside it
+                            // fades over that same duration with effects easing, so the last thing
+                            // the window uncovers - the button - is still fading up when the
+                            // window stops rather than snapping full partway through.
                             Behavior on implicitHeight {
                                 Anim {
-                                    type: Anim.DefaultSpatial
+                                    type: Anim.FastSpatial
                                 }
                             }
 
@@ -391,7 +416,8 @@ ColumnLayout {
 
                                 Behavior on opacity {
                                     Anim {
-                                        type: Anim.DefaultEffects
+                                        type: Anim.SlowEffects
+                                        duration: Tokens.anim.durations.expressiveFastSpatial
                                     }
                                 }
 
@@ -442,6 +468,16 @@ ColumnLayout {
                                             Nmcli.disconnectFromNetwork();
                                         else
                                             root.joinNetwork(networkItem.modelData);
+                                    }
+
+                                    // The link can come up or go down while this menu is open, and the
+                                    // button says which of the two it is: the colours fade between them
+                                    // rather than swapping under the pointer mid-press.
+                                    Behavior on inactiveColour {
+                                        CAnim {}
+                                    }
+                                    Behavior on inactiveOnColour {
+                                        CAnim {}
                                     }
                                 }
                             }
@@ -587,8 +623,9 @@ ColumnLayout {
             ListView {
                 id: ethernetList
 
-                // Reported by a row: see listHeight.
-                property real rowHeight: 0
+                // Same rule as the network list: the cap starts at one line of row and a
+                // measurement can only raise it.
+                property real rowHeight: Tokens.font.icon.medium.pointSize * root.fontScale + Tokens.padding.small * 2 * root.scaleOffset
 
                 visible: root.view === "ethernet"
                 Layout.fillWidth: true
