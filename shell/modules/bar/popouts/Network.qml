@@ -56,11 +56,9 @@ ColumnLayout {
         return rows * list.rowHeight + (rows - 1) * list.spacing;
     }
 
-    onOpenSectionChanged: {
-        if (root.openSection === "details" && Nmcli.active?.ssid === root.openSsid)
-            Nmcli.getWirelessDeviceDetails(Nmcli.wirelessDeviceDetails?.interface ?? "", () => {});
-    }
-
+    // Joining a network is the menu's job: the row that opens it is how a network is looked
+    // at, and the button inside is what connects. A secure one hands off to the password
+    // popout the same way it did when the row itself was the button.
     function joinNetwork(network: var): void {
         if (!network)
             return;
@@ -76,6 +74,11 @@ ColumnLayout {
             root.openSection = "password";
             root.popouts.currentName = "wirelesspassword";
         });
+    }
+
+    onOpenSectionChanged: {
+        if (root.openSection === "details" && Nmcli.active?.ssid === root.openSsid)
+            Nmcli.getWirelessDeviceDetails(Nmcli.wirelessDeviceDetails?.interface ?? "", () => {});
     }
 
     spacing: Tokens.spacing.medium * scaleOffset
@@ -245,8 +248,9 @@ ColumnLayout {
                     color: networkItem.active ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
 
                     // A closed row is what the cap counts in; the one that opens to show its
-                    // details is taller only while it is open.
-                    onImplicitHeightChanged: if (!networkItem.disclosed) networkList.rowHeight = networkItem.implicitHeight
+                    // details is taller only while it is open. A row is born with no height of
+                    // its own, and taking that as the measurement is what collapsed the list.
+                    onImplicitHeightChanged: if (!networkItem.disclosed && networkItem.implicitHeight > 0) networkList.rowHeight = networkItem.implicitHeight
 
                     ColumnLayout {
                         id: networkColumn
