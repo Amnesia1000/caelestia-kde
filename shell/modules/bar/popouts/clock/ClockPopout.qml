@@ -10,24 +10,33 @@ import qs.services
 Item {
     id: root
 
+
     // Bound by the bar's popout wrapper: the popout scales with the bar preview scale.
     property real scaleOffset: 1.0
+
     // Bound by the wrapper too; this popout sizes its own text, so it is only read.
     property real fontScale: 1.0
+
     property bool _isSidebarOpen: false
+
 
     // 0 calendar, 1 timer, 2 stopwatch. Opens on whatever is running.
     property int page: Chrono.timerActive || Chrono.timerFinished || Chrono.pomoActive ? 1 : Chrono.swRunning ? 2 : 0
+
     // Which way the last tab change went, so the indicator and pages move the right way.
     property int direction: 1
+
     // Read here because Tokens needs an Item (for its screen) and Translate isn't one.
     readonly property real slideDistance: Tokens.padding.extraLarge * 2
+
 
     // A fixed width keeps the layouts from fighting over it. The calendar cells are
     // sized to fit inside it, capped so they don't get silly on big fonts.
     readonly property real popoutWidth: 380 * root.scaleOffset
+
     // Calendar row height. The columns stretch to the popout's width on their own.
     readonly property real cellSize: Math.ceil(cellMetrics.height) + Tokens.padding.small * 2 + Tokens.padding.extraSmall
+
     readonly property list<var> tabs: [
         {
             icon: "calendar_month",
@@ -50,44 +59,37 @@ Item {
         }
     ]
 
+
     // The Focus stats page, opened from the Timer tab. It slides over the timer page.
     property bool statsOpen: false
+
 
     // Looping animations (today marker, timer face and wave) pause while the popout
     // opens and for a moment after every page switch, so the only thing animating
     // during a transition is the transition itself.
     property bool settled: false
 
-    Timer {
-        id: settleTimer
-
-        running: true
-        interval: 550
-        onTriggered: root.settled = true
-    }
-
-    function unsettle(): void {
-        settled = false;
-        settleTimer.restart();
-    }
-
-    onPageChanged: {
-        Chrono.popoutPage = page;
-        statsOpen = false;
-        unsettle();
-    }
-    onStatsOpenChanged: unsettle()
 
     // Only the page you open on is built straight away. The others are built in the
     // background (a bit per frame) once the open animation has settled, so opening
     // pays for one page and switching later is still instant.
     property bool warm: false
 
-    Timer {
-        running: true
-        interval: 400
-        onTriggered: root.warm = true
+
+    // The header time without the suffix the row adds separately. Built rather than
+    // formatted because a Qt pattern's `h` follows the locale, not the shell's 12/24-hour
+    // switch, and the two would disagree.
+    readonly property string clockHead: {
+        const h = Units.twelveHourClock ? (Time.hours % 12 === 0 ? 12 : Time.hours % 12) : Time.hours;
+        return h + ":" + String(Time.minutes).padStart(2, "0");
     }
+
+
+    function unsettle(): void {
+        settled = false;
+        settleTimer.restart();
+    }
+
 
     function select(index: int): void {
         if (index === page)
@@ -95,6 +97,16 @@ Item {
         direction = index > page ? 1 : -1;
         page = index;
     }
+
+
+    onPageChanged: {
+        Chrono.popoutPage = page;
+        statsOpen = false;
+        unsettle();
+    }
+
+    onStatsOpenChanged: unsettle()
+
 
     // Break the binding so switching tabs sticks while the popout is open. A shortcut
     // can ask for a particular page.
@@ -107,7 +119,30 @@ Item {
         }
         Chrono.popoutPage = page;
     }
+
     Component.onDestruction: Chrono.popoutPage = -1
+
+
+    implicitWidth: popoutWidth
+
+    implicitHeight: layout.implicitHeight
+
+
+    Timer {
+        id: settleTimer
+
+        running: true
+        interval: 550
+        onTriggered: root.settled = true
+    }
+
+
+    Timer {
+        running: true
+        interval: 400
+        onTriggered: root.warm = true
+    }
+
 
     // A shortcut pressed while the popout is already open just switches page.
     Connections {
@@ -121,16 +156,6 @@ Item {
         target: Chrono
     }
 
-    // The header time without the suffix the row adds separately. Built rather than
-    // formatted because a Qt pattern's `h` follows the locale, not the shell's 12/24-hour
-    // switch, and the two would disagree.
-    readonly property string clockHead: {
-        const h = Units.twelveHourClock ? (Time.hours % 12 === 0 ? 12 : Time.hours % 12) : Time.hours;
-        return h + ":" + String(Time.minutes).padStart(2, "0");
-    }
-
-    implicitWidth: popoutWidth
-    implicitHeight: layout.implicitHeight
 
     TextMetrics {
         id: cellMetrics
@@ -138,6 +163,7 @@ Item {
         font: Tokens.font.body.builders.medium.weight(Font.Bold).build()
         text: "00"
     }
+
 
     ColumnLayout {
         id: layout
@@ -606,15 +632,15 @@ Item {
                         implicitHeight: tabIcon.implicitHeight + Tokens.padding.medium * 2
                         clip: true
 
+                        onSelectedChanged: {
+                            if (selected)
+                                iconPop.restart();
+                        }
+
                         Behavior on reveal {
                             Anim {
                                 type: Anim.DefaultSpatial
                             }
-                        }
-
-                        onSelectedChanged: {
-                            if (selected)
-                                iconPop.restart();
                         }
 
                         TextMetrics {
@@ -734,6 +760,12 @@ Item {
                 asynchronous: root.page !== 1
                 opacity: root.page === 1 && !root.statsOpen ? 1 : 0
                 visible: opacity > 0
+
+                sourceComponent: TimerPage {
+                    settled: root.settled
+                    onStatsRequested: root.statsOpen = true
+                }
+
                 transform: [
                     PageSlide {
                         index: 1
@@ -749,11 +781,6 @@ Item {
                         }
                     }
                 ]
-
-                sourceComponent: TimerPage {
-                    settled: root.settled
-                    onStatsRequested: root.statsOpen = true
-                }
 
                 Behavior on opacity {
                     Anim {
@@ -838,6 +865,7 @@ Item {
             }
         }
     }
+
 
     component PageSlide: Translate {
         required property int index

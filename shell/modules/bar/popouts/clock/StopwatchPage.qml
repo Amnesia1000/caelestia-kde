@@ -44,12 +44,12 @@ ColumnLayout {
     property int seenLaps: -1
     readonly property int lapCount: Chrono.laps.length
 
-    Component.onCompleted: seenLaps = lapCount
-    onLapCountChanged: seenLaps = Math.min(seenLaps, lapCount)
-
     function refresh(): void {
         elapsed = Chrono.swElapsed();
     }
+
+    Component.onCompleted: seenLaps = lapCount
+    onLapCountChanged: seenLaps = Math.min(seenLaps, lapCount)
 
     spacing: Tokens.spacing.large
 

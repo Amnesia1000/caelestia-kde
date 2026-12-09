@@ -41,78 +41,33 @@ StyledRect {
     readonly property color countdownTrack: Chrono.timerFinished ? Colours.palette.m3errorContainer : Chrono.pomoBreak ? Colours.palette.m3tertiaryContainer : Colours.palette.m3secondaryContainer
     readonly property color countdownTextColour: Chrono.timerFinished ? Colours.palette.m3onErrorContainer : Chrono.pomoBreak ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSecondaryContainer
 
+    // Stopwatch seconds for the bar. The poll is cheap; the value (and so the bar)
+    // only changes once a second, so nothing redraws in between.
+    property int swSec: Math.floor(Chrono.swElapsed() / 1000)
     // Wall clock for the draining fill. It ticks just often enough for the fill to move
     // half a pixel at a time, rather than keeping the whole shell redrawing at the
     // display's refresh rate.
     property real frameNow: Date.now()
 
-    Timer {
-        running: root.timerMode && Chrono.timerRunning
-        repeat: true
-        triggeredOnStart: true
-        interval: Math.max(16, Math.min(1000, Chrono.timerDuration / Math.max(1, (root.isHorizontal ? root.width : root.height) * 2)))
-        onTriggered: root.frameNow = Date.now()
+    // Over an hour shows hours over minutes, otherwise minutes over seconds.
+    readonly property list<string> countdownParts: {
+        const total = root.swMode ? root.swSec : Chrono.timerFinished ? 0 : Math.ceil(Chrono.timerLeft / 1000);
+        const pad = n => n.toString().padStart(2, "0");
+        if (total >= 3600)
+            return [`${Math.floor(total / 3600)}h`, pad(Math.floor(total / 60) % 60)];
+        return [pad(Math.floor(total / 60)), pad(total % 60)];
     }
-
-    // Stopwatch seconds for the bar. The poll is cheap; the value (and so the bar)
-    // only changes once a second, so nothing redraws in between.
-    property int swSec: Math.floor(Chrono.swElapsed() / 1000)
-
-    function refreshSw(): void {
-        swSec = Math.floor(Chrono.swElapsed() / 1000);
-    }
-
-    Timer {
-        running: root.swMode && Chrono.swRunning
-        repeat: true
-        interval: 250
-        triggeredOnStart: true
-        onTriggered: root.refreshSw()
-    }
-
-    Connections {
-        function onSwStartChanged(): void {
-            root.refreshSw();
-        }
-
-        function onSwAccumChanged(): void {
-            root.refreshSw();
-        }
-
-        target: Chrono
-    }
-
-    // A shortcut opens the popout at the clock on the active screen. Every screen has
-    // its own clock, so only the one there answers: the registry holds the bar's wrapper
-    // while a widget is handed the bar itself, hence comparing screens rather than objects.
-    function onActiveScreen(): bool {
-        const active = Visibilities.activeBar();
-        if (!active || !root.bar)
-            return false;
-        if (active === root.bar)
-            return true;
-        return active.screen !== null && root.bar.screen !== null && active.screen.name === root.bar.screen.name;
-    }
-
-    Connections {
-        function onOpenRequested(page: int): void {
-            if (!root.onActiveScreen())
-                return;
-            root.openPopout("clock");
-        }
-
-        function onCloseRequested(): void {
-            if (root.popouts && root.popouts.currentName === "clock")
-                root.popouts.hasCurrent = false;
-        }
-
-        target: Chrono
-    }
-
-    // Middle-click pauses or resumes whatever's running, or dismisses a finished timer.
-    TapHandler {
-        acceptedButtons: Qt.MiddleButton
-        onTapped: Chrono.togglePause()
+    // How full the pill is, 1 at the start of the timer down to 0. For the stopwatch
+    // it is the other way round: it fills up over each minute.
+    readonly property real level: {
+        if (root.swMode)
+            return (root.swSec % 60) / 60;
+        if (!root.countdown || Chrono.timerFinished)
+            return 1;
+        if (Chrono.timerDuration <= 0)
+            return 0;
+        const left = Chrono.timerRunning ? Chrono.timerEnd - root.frameNow : Chrono.timerLeft;
+        return Math.max(0, Math.min(1, left / Chrono.timerDuration));
     }
 
     // All three digit pairs share one font: the widest pair sets the scale so the
@@ -139,26 +94,20 @@ StyledRect {
             popouts.staysOpen = true;
     }
 
-    // Over an hour shows hours over minutes, otherwise minutes over seconds.
-    readonly property list<string> countdownParts: {
-        const total = root.swMode ? root.swSec : Chrono.timerFinished ? 0 : Math.ceil(Chrono.timerLeft / 1000);
-        const pad = n => n.toString().padStart(2, "0");
-        if (total >= 3600)
-            return [`${Math.floor(total / 3600)}h`, pad(Math.floor(total / 60) % 60)];
-        return [pad(Math.floor(total / 60)), pad(total % 60)];
+    function refreshSw(): void {
+        swSec = Math.floor(Chrono.swElapsed() / 1000);
     }
 
-    // How full the pill is, 1 at the start of the timer down to 0. For the stopwatch
-    // it is the other way round: it fills up over each minute.
-    readonly property real level: {
-        if (root.swMode)
-            return (root.swSec % 60) / 60;
-        if (!root.countdown || Chrono.timerFinished)
-            return 1;
-        if (Chrono.timerDuration <= 0)
-            return 0;
-        const left = Chrono.timerRunning ? Chrono.timerEnd - root.frameNow : Chrono.timerLeft;
-        return Math.max(0, Math.min(1, left / Chrono.timerDuration));
+    // A shortcut opens the popout at the clock on the active screen. Every screen has
+    // its own clock, so only the one there answers: the registry holds the bar's wrapper
+    // while a widget is handed the bar itself, hence comparing screens rather than objects.
+    function onActiveScreen(): bool {
+        const active = Visibilities.activeBar();
+        if (!active || !root.bar)
+            return false;
+        if (active === root.bar)
+            return true;
+        return active.screen !== null && root.bar.screen !== null && active.screen.name === root.bar.screen.name;
     }
 
     implicitWidth: isHorizontal ? (countdown ? (horizontalCountdown.implicitWidth + root.padding * 2) : (horizontalLayout.implicitWidth + root.padding * 2)) : barThickness
@@ -166,6 +115,55 @@ StyledRect {
 
     color: countdown ? Qt.alpha(root.countdownTrack, 0.9) : Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.clock.background ? Colours.tPalette.m3surfaceContainer.a : 0)
     radius: Tokens.rounding.full
+
+    Timer {
+        running: root.timerMode && Chrono.timerRunning
+        repeat: true
+        triggeredOnStart: true
+        interval: Math.max(16, Math.min(1000, Chrono.timerDuration / Math.max(1, (root.isHorizontal ? root.width : root.height) * 2)))
+        onTriggered: root.frameNow = Date.now()
+    }
+
+    Timer {
+        running: root.swMode && Chrono.swRunning
+        repeat: true
+        interval: 250
+        triggeredOnStart: true
+        onTriggered: root.refreshSw()
+    }
+
+    Connections {
+        function onSwStartChanged(): void {
+            root.refreshSw();
+        }
+
+        function onSwAccumChanged(): void {
+            root.refreshSw();
+        }
+
+        target: Chrono
+    }
+
+    Connections {
+        function onOpenRequested(page: int): void {
+            if (!root.onActiveScreen())
+                return;
+            root.openPopout("clock");
+        }
+
+        function onCloseRequested(): void {
+            if (root.popouts && root.popouts.currentName === "clock")
+                root.popouts.hasCurrent = false;
+        }
+
+        target: Chrono
+    }
+
+    // Middle-click pauses or resumes whatever's running, or dismisses a finished timer.
+    TapHandler {
+        acceptedButtons: Qt.MiddleButton
+        onTapped: Chrono.togglePause()
+    }
 
     MouseArea {
         anchors.fill: parent

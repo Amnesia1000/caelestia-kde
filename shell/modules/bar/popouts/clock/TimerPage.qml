@@ -39,6 +39,8 @@ ColumnLayout {
     Component.onDestruction: Chrono.popoutMode = 0
     onModeChanged: Chrono.popoutMode = mode
 
+    spacing: Tokens.spacing.large
+
     // The Focus shortcut while the popout is already open.
     Connections {
         function onOpenRequested(page: int): void {
@@ -49,8 +51,6 @@ ColumnLayout {
 
         target: Chrono
     }
-
-    spacing: Tokens.spacing.large
 
     // Timer / Focus. Same connected-group style as the presets.
     RowLayout {
@@ -127,17 +127,17 @@ ColumnLayout {
     Item {
         id: dial
 
-        Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: Tokens.padding.small
-        implicitWidth: Math.round(root.width * 0.62)
-        implicitHeight: implicitWidth
-
         // Wall clock for the ring, ticked just often enough for its end to move about
         // half a pixel each time (the ring's length over the timer's duration), rather
         // than on every frame.
         property real frameNow: Date.now()
         // Briefly true after +1 min while running, so that jump still sweeps.
         property bool jumping
+
+        Layout.alignment: Qt.AlignHCenter
+        Layout.topMargin: Tokens.padding.small
+        implicitWidth: Math.round(root.width * 0.62)
+        implicitHeight: implicitWidth
 
         Timer {
             running: Chrono.timerRunning && root.visible
@@ -291,11 +291,11 @@ ColumnLayout {
         }
 
         WheelHandler {
-            enabled: root.idle && !root.focusMode
-            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-
             property real acc
             property bool lastLeft
+
+            enabled: root.idle && !root.focusMode
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
 
             // Left half of the dial steps minutes, right half steps seconds by 5,
             // matching which side of the colon you're over.
@@ -561,9 +561,9 @@ ColumnLayout {
         }
 
         WheelHandler {
-            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-
             property real acc
+
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
 
             onWheel: event => {
                 acc += event.angleDelta.y;

@@ -91,12 +91,9 @@ inline QJsonObject defaultKeybinds() {
         { QStringLiteral("workspace8"), QStringLiteral("Meta+8") },
         { QStringLiteral("workspace9"), QStringLiteral("Meta+9") },
         { QStringLiteral("workspace10"), QStringLiteral("Meta+0") },
-        { QStringLiteral("clockCalendar"), QStringLiteral("") },
-        { QStringLiteral("clockTimer"), QStringLiteral("") },
-        { QStringLiteral("clockFocus"), QStringLiteral("") },
-        { QStringLiteral("clockStopwatch"), QStringLiteral("") },
-        { QStringLiteral("clockWorld"), QStringLiteral("") },
-        { QStringLiteral("focusToggle"), QStringLiteral("") },
+        { QStringLiteral("clockCalendar"), QStringLiteral("") }, { QStringLiteral("clockTimer"), QStringLiteral("") },
+        { QStringLiteral("clockFocus"), QStringLiteral("") }, { QStringLiteral("clockStopwatch"), QStringLiteral("") },
+        { QStringLiteral("clockWorld"), QStringLiteral("") }, { QStringLiteral("focusToggle"), QStringLiteral("") },
         { QStringLiteral("clockPause"), QStringLiteral("") } };
 }
 

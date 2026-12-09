@@ -12,32 +12,47 @@ import qs.modules.nexus
 ColumnLayout {
     id: root
 
+
     // cellSize is the row height. Columns stretch to fill the card, so the grid
     // uses the popout's width without getting any taller.
     required property real cellSize
+
     // False while the popout opens or switches pages; looping animations hold still
     // then so they don't fight the transition for frames.
     property bool settled: true
+
     readonly property real gap: 2
+
     readonly property real cellWidth: Math.floor((card.width - card.pad * 2 - gap * 6) / 7)
+
     readonly property real stepX: cellWidth + gap
+
     readonly property real stepY: cellSize + gap
+
 
     property date shown: {
         const now = new Date();
         return new Date(now.getFullYear(), now.getMonth(), 1);
     }
+
     readonly property int month: shown.getMonth()
+
     readonly property int year: shown.getFullYear()
+
 
     // Re-evaluates every second but only changes at midnight, so the grid doesn't redraw.
     readonly property string todayKey: Time.format("yyyy-MM-dd")
+
     readonly property bool onCurrentMonth: todayKey.startsWith(Qt.formatDate(shown, "yyyy-MM"))
 
+
     readonly property int firstDay: Qt.locale().firstDayOfWeek
+
     readonly property int offset: (new Date(year, month, 1).getDay() - firstDay + 7) % 7
+
     // Only as many weeks as the month touches, so no spare row of next month.
     readonly property int rows: Math.ceil((offset + new Date(year, month + 1, 0).getDate()) / 7)
+
     // A plain JS array rather than list<date>: reading one element of a list<date>
     // converts the whole list, and every cell used to do that several times.
     readonly property var days: {
@@ -47,97 +62,22 @@ ColumnLayout {
         return out;
     }
 
+
     property real slide
 
-    onYearChanged: Holidays.ensureYear(year)
-    Component.onCompleted: {
-        Holidays.ensureYear(year);
-        // Opening the calendar is the moment its contents matter, so that is when a
-        // stale event list is re-read rather than only on the service's own timer.
-        CalendarEvents.refresh();
-    }
 
     // The day the agenda below the grid shows. Picking a day moves it, so the grid and
     // the agenda are one control.
     property date selectedDate: new Date()
+
     readonly property var selectedEvents: CalendarEvents.eventsOn(root.selectedDate)
+
     readonly property string selectedLabel: root.isToday(root.selectedDate) ? qsTr("Today") : Time.locale.toString(root.selectedDate, "ddd d MMM")
 
-    function isToday(d: date): bool {
-        const now = new Date();
-        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
-    }
-
-    function select(d: date): void {
-        root.selectedDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        // A trailing day belongs to the month it is shown in, so follow it there.
-        if (d.getMonth() !== root.month || d.getFullYear() !== root.year)
-            shown = new Date(d.getFullYear(), d.getMonth(), 1);
-    }
-
-    function eventTime(event: var): string {
-        if (event.allDay)
-            return qsTr("All day");
-        // Same 12/24-hour choice as the bar clock, so the two never disagree.
-        return Time.clockTime(event.start);
-    }
-
-    function agendaHint(): string {
-        if (!CalendarEvents.configured)
-            return qsTr("No calendars yet - click to add one");
-        if (CalendarEvents.errors.length > 0)
-            return qsTr("Could not read %1 - click to check the address").arg(CalendarEvents.errors[0].source);
-
-        return qsTr("No events");
-    }
-
-    /// The empty agenda is the only place a first-time user meets this feature, so it
-    /// leads to the page that fills it rather than naming a menu they have to find.
-    function openCalendarSettings(): void {
-        const pageIdx = PageCompRegistry.categoryIdxForKey("services");
-        if (pageIdx < 0)
-            return;
-
-        Countdowns.adding = false;
-        WindowFactory.create(null, {
-            initialPageIdx: pageIdx,
-            initialSubPage: "calendar"
-        });
-    }
 
     // The day picked for a new countdown while the add field is open.
     property date composeDate: new Date()
 
-    function beginAdd(d: date): void {
-        composeDate = d;
-        nameInput.text = "";
-        Countdowns.adding = true;
-        // Give the compositor a moment to hand the popout keyboard focus first.
-        focusDelay.restart();
-    }
-
-    function commitAdd(): void {
-        Countdowns.add(nameInput.text, Qt.formatDate(composeDate, "yyyy-MM-dd"));
-        cancelAdd();
-    }
-
-    function cancelAdd(): void {
-        Countdowns.adding = false;
-        nameInput.text = "";
-    }
-
-    function gridIndexOf(key: string): int {
-        return cells.findIndex(c => c.key === key);
-    }
-
-    Component.onDestruction: Countdowns.adding = false
-
-    Timer {
-        id: focusDelay
-
-        interval: 60
-        onTriggered: nameInput.forceActiveFocus()
-    }
 
     // "Coming up": your countdowns (up to three) plus one holiday, in date order.
     readonly property var upcomingRows: {
@@ -162,6 +102,7 @@ ColumnLayout {
         return rows.sort((a, b) => a.key.localeCompare(b.key));
     }
 
+
     // The holiday under the pointer if there is one, otherwise the next one coming up.
     readonly property var footerHoliday: {
         const hov = hovered >= 0 ? Holidays.nameFor(days[hovered]) : "";
@@ -175,6 +116,7 @@ ColumnLayout {
         void todayKey;
         return Holidays.next();
     }
+
 
     // Grid index of today, or -1 when it isn't on screen.
     // Everything the grid shows, worked out in one pass whenever the month, the day,
@@ -202,7 +144,86 @@ ColumnLayout {
         return out;
     }
 
+
     readonly property int todayIndex: cells.findIndex(c => c.today)
+
+
+    // Grid index of the day under the pointer, or -1.
+    property int hovered: -1
+
+
+    function isToday(d: date): bool {
+        const now = new Date();
+        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    }
+
+
+    function select(d: date): void {
+        root.selectedDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        // A trailing day belongs to the month it is shown in, so follow it there.
+        if (d.getMonth() !== root.month || d.getFullYear() !== root.year)
+            shown = new Date(d.getFullYear(), d.getMonth(), 1);
+    }
+
+
+    function eventTime(event: var): string {
+        if (event.allDay)
+            return qsTr("All day");
+        // Same 12/24-hour choice as the bar clock, so the two never disagree.
+        return Time.clockTime(event.start);
+    }
+
+
+    function agendaHint(): string {
+        if (!CalendarEvents.configured)
+            return qsTr("No calendars yet - click to add one");
+        if (CalendarEvents.errors.length > 0)
+            return qsTr("Could not read %1 - click to check the address").arg(CalendarEvents.errors[0].source);
+
+        return qsTr("No events");
+    }
+
+
+    /// The empty agenda is the only place a first-time user meets this feature, so it
+    /// leads to the page that fills it rather than naming a menu they have to find.
+    function openCalendarSettings(): void {
+        const pageIdx = PageCompRegistry.categoryIdxForKey("services");
+        if (pageIdx < 0)
+            return;
+
+        Countdowns.adding = false;
+        WindowFactory.create(null, {
+            initialPageIdx: pageIdx,
+            initialSubPage: "calendar"
+        });
+    }
+
+
+    function beginAdd(d: date): void {
+        composeDate = d;
+        nameInput.text = "";
+        Countdowns.adding = true;
+        // Give the compositor a moment to hand the popout keyboard focus first.
+        focusDelay.restart();
+    }
+
+
+    function commitAdd(): void {
+        Countdowns.add(nameInput.text, Qt.formatDate(composeDate, "yyyy-MM-dd"));
+        cancelAdd();
+    }
+
+
+    function cancelAdd(): void {
+        Countdowns.adding = false;
+        nameInput.text = "";
+    }
+
+
+    function gridIndexOf(key: string): int {
+        return cells.findIndex(c => c.key === key);
+    }
+
 
     // Grid cell under a point in the grid's coordinates, or -1.
     function cellAt(p: point): int {
@@ -212,8 +233,6 @@ ColumnLayout {
             return -1;
         return row * 7 + col;
     }
-    // Grid index of the day under the pointer, or -1.
-    property int hovered: -1
 
     function isoWeek(d: date): int {
         const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -222,11 +241,13 @@ ColumnLayout {
         return 1 + Math.round(((t - jan4) / 86400000 - 3 + (jan4.getDay() + 6) % 7) / 7);
     }
 
+
     function go(delta: int): void {
         shown = new Date(year, month + delta, 1);
         slideIn.from = Tokens.padding.extraLarge * 1.5 * Math.sign(delta);
         slideIn.restart();
     }
+
 
     function goToday(): void {
         const now = new Date();
@@ -235,7 +256,30 @@ ColumnLayout {
             go(delta);
     }
 
+
+    onYearChanged: Holidays.ensureYear(year)
+
+    Component.onCompleted: {
+        Holidays.ensureYear(year);
+        // Opening the calendar is the moment its contents matter, so that is when a
+        // stale event list is re-read rather than only on the service's own timer.
+        CalendarEvents.refresh();
+    }
+
+
+    Component.onDestruction: Countdowns.adding = false
+
+
     spacing: Tokens.spacing.small
+
+
+    Timer {
+        id: focusDelay
+
+        interval: 60
+        onTriggered: nameInput.forceActiveFocus()
+    }
+
 
     ParallelAnimation {
         id: slideIn
@@ -258,6 +302,7 @@ ColumnLayout {
             type: Anim.DefaultEffects
         }
     }
+
 
     RowLayout {
         Layout.fillWidth: true
@@ -350,6 +395,7 @@ ColumnLayout {
             onClicked: root.go(1)
         }
     }
+
 
     StyledRect {
         id: card
@@ -585,6 +631,7 @@ ColumnLayout {
     }
 
 
+
     // The picked day's agenda. The calendars are the ones added in Nexus; the grid
     // marks the days that have events.
     ColumnLayout {
@@ -689,6 +736,7 @@ ColumnLayout {
             }
         }
     }
+
 
     // Coming up: the add field when it's open, then countdowns and the next holiday.
     ColumnLayout {
@@ -806,6 +854,28 @@ ColumnLayout {
         }
     }
 
+
+    WheelHandler {
+        // Touchpads send lots of small deltas, so wait for a full notch's worth.
+        property real acc
+
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+
+        onWheel: event => {
+            acc += event.angleDelta.y;
+            if (Math.abs(acc) >= 120) {
+                root.go(acc > 0 ? -1 : 1);
+                acc = 0;
+            }
+        }
+    }
+
+
+    TapHandler {
+        acceptedButtons: Qt.MiddleButton
+        onTapped: root.goToday()
+    }
+
     // One "coming up" entry: a date badge with the days left, the name and date, and
     // for your own countdowns a thin bar showing how far along you are since adding it.
     component UpcomingRow: StyledRect {
@@ -911,6 +981,7 @@ ColumnLayout {
         }
     }
 
+
     // Squircle with the days left ("17 days", "Tomorrow", a party icon on the day),
     // or just the date when showDays is off.
     component DateBadge: StyledRect {
@@ -956,23 +1027,5 @@ ColumnLayout {
             fill: 1
             fontStyle: Tokens.font.icon.medium
         }
-    }
-
-    WheelHandler {
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-        // Touchpads send lots of small deltas, so wait for a full notch's worth.
-        property real acc
-        onWheel: event => {
-            acc += event.angleDelta.y;
-            if (Math.abs(acc) >= 120) {
-                root.go(acc > 0 ? -1 : 1);
-                acc = 0;
-            }
-        }
-    }
-
-    TapHandler {
-        acceptedButtons: Qt.MiddleButton
-        onTapped: root.goToday()
     }
 }

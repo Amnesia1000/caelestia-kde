@@ -34,6 +34,8 @@ Singleton {
     // year -> { fetched: ms, days: [{ date, name }] }
     property var years: ({})
     property bool loaded
+    // Years being fetched right now, so a hover does not ask twice.
+    property var pending: []
 
     function nameFor(d: date): string {
         return byDate[Qt.formatDate(d, "yyyy-MM-dd")] ?? "";
@@ -64,7 +66,6 @@ Singleton {
         if (!loaded || !country || isFresh(year) || pending.includes(year))
             return;
         pending.push(year);
-
         Requests.get(`https://date.nager.at/api/v3/PublicHolidays/${year}/${country}`, text => {
             pending.splice(pending.indexOf(year), 1);
             let list;
@@ -96,8 +97,6 @@ Singleton {
             root.save();
         });
     }
-
-    property var pending: []
 
     function rebuild(): void {
         const map = {};
@@ -135,6 +134,15 @@ Singleton {
         const now = new Date().getFullYear();
         ensureYear(now);
         ensureYear(now + 1);
+    }
+
+    function start(): void {
+        if (disabled)
+            return;
+        if (countryOverride)
+            setCountry(countryOverride);
+        else
+            detect.running = true;
     }
 
     Process {
@@ -194,14 +202,5 @@ Singleton {
             root.ensureYear(now + 1);
             root.save();
         }
-    }
-
-    function start(): void {
-        if (disabled)
-            return;
-        if (countryOverride)
-            setCountry(countryOverride);
-        else
-            detect.running = true;
     }
 }

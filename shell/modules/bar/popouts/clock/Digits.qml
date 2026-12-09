@@ -18,15 +18,14 @@ Row {
 
     property string prevText
     property real prevValue
-
-    baselineOffset: metrics.ascent
-
     readonly property real digitWidth: {
         let w = 0;
         for (let i = 0; i < 10; i++)
             w = Math.max(w, metrics.advanceWidth(i.toString()));
         return Math.ceil(w);
     }
+
+    baselineOffset: metrics.ascent
 
     onTextChanged: {
         const value = Number(text.replace(/\D/g, "")) || 0;

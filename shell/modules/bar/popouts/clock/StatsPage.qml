@@ -14,13 +14,13 @@ import qs.services
 ColumnLayout {
     id: root
 
-    signal back
-
     property bool active
     property real reveal: 0
     readonly property bool empty: FocusStats.totalSessions === 0
     readonly property real weekMax: Math.max(25, ...FocusStats.week.map(d => d.minutes))
     readonly property int weekMinutes: FocusStats.week.reduce((n, d) => n + d.minutes, 0)
+
+    signal back
 
     // Progress for an element that starts `offset` of the way into the reveal.
     function stage(offset: real): real {
@@ -309,6 +309,7 @@ ColumnLayout {
         required property int value
         required property string text
         readonly property real s: root.stage(order * 0.08)
+        readonly property real nudge: Tokens.padding.extraLarge
 
         Layout.fillWidth: true
         implicitHeight: tileRow.implicitHeight + Tokens.padding.small * 2
@@ -318,8 +319,6 @@ ColumnLayout {
         transform: Translate {
             x: (1 - tile.s) * tile.nudge
         }
-
-        readonly property real nudge: Tokens.padding.extraLarge
 
         RowLayout {
             id: tileRow
@@ -383,6 +382,7 @@ ColumnLayout {
         required property string label
         property var display
         readonly property real stage: root.stage(order * 0.07)
+        readonly property real nudge: Tokens.padding.large
 
         Layout.fillWidth: true
         Layout.preferredWidth: 1
@@ -393,8 +393,6 @@ ColumnLayout {
         transform: Translate {
             y: (1 - total.stage) * total.nudge
         }
-
-        readonly property real nudge: Tokens.padding.large
 
         ColumnLayout {
             id: totalCol

@@ -30,8 +30,6 @@ Singleton {
         return map;
     }
 
-    onTodayKeyChanged: prune()
-
     function add(name: string, dateKey: string): void {
         name = name.trim();
         if (!name || dateKey < todayKey)
@@ -75,6 +73,8 @@ Singleton {
     function save(): void {
         storage.setText(JSON.stringify(items));
     }
+
+    onTodayKeyChanged: prune()
 
     FileView {
         id: storage

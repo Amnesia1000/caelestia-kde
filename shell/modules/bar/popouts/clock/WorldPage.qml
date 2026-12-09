@@ -30,9 +30,12 @@ ColumnLayout {
 
     function clock(h: int, m: int): string {
         const mm = m.toString().padStart(2, "0");
-        if (Units.twelveHourClock)
-            return `${h % 12 || 12}:${mm}`;
-        return `${h.toString().padStart(2, "0")}:${mm}`;
+        if (Units.twelveHourClock) {
+            // 0 and 12 both read as 12 on a twelve-hour dial.
+            const h12 = h % 12 || 12;
+            return h12 + ":" + mm;
+        }
+        return h.toString().padStart(2, "0") + ":" + mm;
     }
 
     function ampm(h: int): string {
@@ -627,6 +630,10 @@ ColumnLayout {
         bottomLeftRadius: last ? outerRadius : shapeRadius
         bottomRightRadius: last ? outerRadius : shapeRadius
         color: lit ? Colours.tPalette.m3surfaceContainerHighest : Colours.tPalette.m3surfaceContainerHigh
+        opacity: s
+        transform: Translate {
+            y: (1 - card.s) * card.nudge
+        }
 
         Behavior on topLeftRadius {
             Anim {
@@ -650,10 +657,6 @@ ColumnLayout {
             Anim {
                 type: Anim.FastSpatial
             }
-        }
-        opacity: s
-        transform: Translate {
-            y: (1 - card.s) * card.nudge
         }
 
         HoverHandler {
