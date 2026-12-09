@@ -3457,13 +3457,6 @@ QtObject {
             subPage: "utilitiesPanel"
         },
         {
-            label: qsTr("Timers"),
-            description: qsTr("Show the countdown timers card"),
-            section: qsTr("Quick toggle panel"),
-            pageIdx: 2,
-            subPage: "utilitiesPanel"
-        },
-        {
             label: qsTr("Screen Capture"),
             description: qsTr("Show the screen capture card"),
             section: qsTr("Quick toggle panel"),

@@ -1137,7 +1137,7 @@ Item {
                 root.currentActionText = "Setting timer...";
                 var secs = Number(args.seconds) || 5;
                 var msg = String(args.message || "Timer finished");
-                Timers.start(secs, msg);
+                Chrono.startFor(secs + "s", msg);
                 AiToolCalls.recordResult("Tool: set_timer\nResult: Timer set for " + secs + " seconds with message: " + msg + "\n\n");
             },
             "get_weather": function(args) {

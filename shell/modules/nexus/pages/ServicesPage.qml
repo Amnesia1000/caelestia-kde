@@ -189,27 +189,6 @@ PageBase {
             text: qsTr("Timers")
         }
 
-        ToggleRow {
-            first: true
-            text: qsTr("Alarm until dismissed")
-            subtext: qsTr("Repeat the chime until the finished timer is reset")
-            reset: ({ node: GlobalConfig.services, setting: "timerAlarmUntilDismissed" })
-            checked: GlobalConfig.services.timerAlarmUntilDismissed
-            onToggled: GlobalConfig.services.timerAlarmUntilDismissed = checked
-        }
-
-        StepperRow {
-            visible: !GlobalConfig.services.timerAlarmUntilDismissed
-            label: qsTr("Alarm length")
-            subtext: qsTr("Seconds the chime repeats at zero; 0 silences it")
-            reset: ({ node: GlobalConfig.services, setting: "timerAlarmDuration" })
-            value: GlobalConfig.services.timerAlarmDuration
-            from: 0
-            to: 60
-            stepSize: 5
-            onMoved: v => GlobalConfig.services.timerAlarmDuration = v
-        }
-
         Variants {
             id: alarmSoundVariants
 
@@ -225,8 +204,9 @@ PageBase {
 
         SelectRow {
             last: true
+            first: true
             label: qsTr("Alarm sound")
-            subtext: qsTr("Played while a finished timer waits to be dismissed")
+            subtext: qsTr("Played when a timer or focus phase ends")
             menuItems: alarmSoundVariants.instances
             active: menuItems.find(i => i.value === GlobalConfig.services.timerAlarmSound) ?? null
             fallbackText: root.alarmSoundName(GlobalConfig.services.timerAlarmSound)

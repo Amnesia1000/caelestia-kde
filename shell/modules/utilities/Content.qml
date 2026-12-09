@@ -32,13 +32,6 @@ Item {
         anchors.fill: parent
         spacing: Tokens.spacing.medium
 
-        TimersCard {
-            id: timers
-
-            visible: Config.utilities.showTimers
-            visibilities: root.visibilities
-        }
-
         CaptureCard {
             id: capture
 

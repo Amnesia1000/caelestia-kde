@@ -8,7 +8,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SCRIPT="$REPO_ROOT/shell/scripts/calendar_events.py"
 SERVICE="$REPO_ROOT/shell/services/CalendarEvents.qml"
-POPOUT="$REPO_ROOT/shell/modules/bar/popouts/CalendarPopout.qml"
+POPOUT="$REPO_ROOT/shell/modules/bar/popouts/clock/CalendarPage.qml"
 CLOCK="$REPO_ROOT/shell/modules/bar/components/Clock.qml"
 MONTH="$REPO_ROOT/shell/components/CalendarMonth.qml"
 CONFIG="$REPO_ROOT/shell/plugin/src/Caelestia/Config/serviceconfig.hpp"
@@ -133,9 +133,9 @@ test_the_selected_day_drives_the_agenda() {
     assert_contains "$popout" 'readonly property var selectedEvents: CalendarEvents.eventsOn(root.selectedDate)' \
         "the agenda must follow the selected day"
     assert_contains "$popout" 'text: root.selectedLabel' "and be headed by which day it is"
-    assert_contains "$popout" 'onDayClicked: date => root.select(date)' \
+    assert_contains "$popout" 'root.select(root.cells[i].day)' \
         "picking a day in the grid must move the list"
-    assert_contains "$popout" 'if (date.getMonth() !== root.viewDate.getMonth()' \
+    assert_contains "$popout" 'if (d.getMonth() !== root.month || d.getFullYear() !== root.year)' \
         "clicking a day of the adjacent month must follow it there"
     assert_contains "$month" 'if (root.isMarked(dayItem.model.date))' \
         "the marked day must be highlighted in the grid"
@@ -217,8 +217,9 @@ test_the_calendar_updates_itself() {
     # rather than showing whatever it read at startup.
     assert_contains "$service" 'interval: 5 * 60 * 1000' "the agenda must re-read on a timer"
     assert_contains "$service" 'running: root.configured' "and only when there is something to read"
-    assert_contains "$popout" 'root.refreshOnOpen()' "opening the popout must refresh what is shown"
-    assert_contains "$popout" 'function onHasCurrentChanged(): void' "the refresh hangs off the popout opening"
+    # The popout's page is built when it opens, so that is where the re-read happens.
+    assert_contains "$popout" 'Component.onCompleted: {' "the page refreshes when it is built"
+    assert_contains "$popout" 'CalendarEvents.refresh();' "opening the popout must refresh what is shown"
 
     # Revalidation is what makes the frequent poll cheap: an unchanged calendar answers
     # 304 and no body is transferred.

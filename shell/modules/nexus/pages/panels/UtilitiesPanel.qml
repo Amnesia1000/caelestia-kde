@@ -154,15 +154,6 @@ PageBase {
         ToggleRow {
             visible: root.drawerEnabled
             first: true
-            text: qsTr("Timers")
-            subtext: qsTr("Show the countdown timers card")
-            reset: ({ node: GlobalConfig.utilities, setting: "showTimers" })
-            checked: Config.utilities.showTimers
-            onToggled: GlobalConfig.utilities.showTimers = checked
-        }
-
-        ToggleRow {
-            visible: root.drawerEnabled
             text: qsTr("Screen Capture")
             subtext: qsTr("Show the screen capture card")
             reset: ({ node: GlobalConfig.utilities, setting: "showScreenRecorder" })

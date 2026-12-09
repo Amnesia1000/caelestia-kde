@@ -5,12 +5,20 @@ import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
 import qs.services
+import "../popouts/clock"
 
 StyledRect {
     id: root
 
     property var bar: null
     readonly property var popouts: bar?.popouts ?? null
+
+    // While a timer is going the clock shows the countdown in a draining pill. The
+    // timer (and Focus) wins over the stopwatch if both are going.
+    readonly property bool timerMode: Chrono.timerActive || Chrono.timerFinished
+    readonly property bool swMode: !timerMode && Chrono.swStarted
+    readonly property bool swPaused: swMode && !Chrono.swRunning
+    readonly property bool countdown: timerMode || swMode
 
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
     readonly property real rawScale: !isNaN(Config.bar.scale) ? Config.bar.scale : 1.0
@@ -21,9 +29,91 @@ StyledRect {
     readonly property int iconSize: Math.round(effectiveThickness * 0.42)
     readonly property int textSize: Math.round(effectiveThickness * 0.32)
 
-    readonly property color colour: Colours.palette.m3tertiary
+    readonly property color colour: countdown ? countdownTextColour : Colours.palette.m3tertiary
     readonly property int padding: Config.bar.clock.background ? Tokens.padding.medium : Tokens.padding.extraSmall
     readonly property var font: Tokens.font.body.builders.small.size(root.textSize).scale(1.1)
+    readonly property font countdownFont: Tokens.font.body.builders.small.size(root.textSize).scale(1.1).weight(Font.Bold).build()
+
+    // Pomodoro breaks swap primary for tertiary, so the phase reads from the bar alone.
+    // The stopwatch uses secondary, so it never gets mistaken for a timer.
+    readonly property color countdownFill: Chrono.timerFinished ? Colours.palette.m3error : Chrono.timerPaused || root.swPaused ? Colours.palette.m3outline : Chrono.pomoBreak ? Colours.palette.m3tertiary : root.swMode ? Colours.palette.m3secondary : Colours.palette.m3primary
+    readonly property color countdownFillText: Chrono.timerFinished ? Colours.palette.m3onError : Chrono.timerPaused || root.swPaused ? Colours.palette.m3surface : Chrono.pomoBreak ? Colours.palette.m3onTertiary : root.swMode ? Colours.palette.m3onSecondary : Colours.palette.m3onPrimary
+    readonly property color countdownTrack: Chrono.timerFinished ? Colours.palette.m3errorContainer : Chrono.pomoBreak ? Colours.palette.m3tertiaryContainer : Colours.palette.m3secondaryContainer
+    readonly property color countdownTextColour: Chrono.timerFinished ? Colours.palette.m3onErrorContainer : Chrono.pomoBreak ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSecondaryContainer
+
+    // Wall clock for the draining fill. It ticks just often enough for the fill to move
+    // half a pixel at a time, rather than keeping the whole shell redrawing at the
+    // display's refresh rate.
+    property real frameNow: Date.now()
+
+    Timer {
+        running: root.timerMode && Chrono.timerRunning
+        repeat: true
+        triggeredOnStart: true
+        interval: Math.max(16, Math.min(1000, Chrono.timerDuration / Math.max(1, (root.isHorizontal ? root.width : root.height) * 2)))
+        onTriggered: root.frameNow = Date.now()
+    }
+
+    // Stopwatch seconds for the bar. The poll is cheap; the value (and so the bar)
+    // only changes once a second, so nothing redraws in between.
+    property int swSec: Math.floor(Chrono.swElapsed() / 1000)
+
+    function refreshSw(): void {
+        swSec = Math.floor(Chrono.swElapsed() / 1000);
+    }
+
+    Timer {
+        running: root.swMode && Chrono.swRunning
+        repeat: true
+        interval: 250
+        triggeredOnStart: true
+        onTriggered: root.refreshSw()
+    }
+
+    Connections {
+        function onSwStartChanged(): void {
+            root.refreshSw();
+        }
+
+        function onSwAccumChanged(): void {
+            root.refreshSw();
+        }
+
+        target: Chrono
+    }
+
+    // A shortcut opens the popout at the clock on the active screen. Every screen has
+    // its own clock, so only the one there answers: the registry holds the bar's wrapper
+    // while a widget is handed the bar itself, hence comparing screens rather than objects.
+    function onActiveScreen(): bool {
+        const active = Visibilities.activeBar();
+        if (!active || !root.bar)
+            return false;
+        if (active === root.bar)
+            return true;
+        return active.screen !== null && root.bar.screen !== null && active.screen.name === root.bar.screen.name;
+    }
+
+    Connections {
+        function onOpenRequested(page: int): void {
+            if (!root.onActiveScreen())
+                return;
+            root.openPopout("clock");
+        }
+
+        function onCloseRequested(): void {
+            if (root.popouts && root.popouts.currentName === "clock")
+                root.popouts.hasCurrent = false;
+        }
+
+        target: Chrono
+    }
+
+    // Middle-click pauses or resumes whatever's running, or dismisses a finished timer.
+    TapHandler {
+        acceptedButtons: Qt.MiddleButton
+        onTapped: Chrono.togglePause()
+    }
 
     // All three digit pairs share one font: the widest pair sets the scale so the
     // clock does not jitter as the digits change. Seconds are excluded from the
@@ -49,10 +139,32 @@ StyledRect {
             popouts.staysOpen = true;
     }
 
-    implicitWidth: isHorizontal ? (horizontalLayout.implicitWidth + root.padding * 2) : barThickness
-    implicitHeight: isHorizontal ? barThickness : (verticalLayout.implicitHeight + root.padding * 2)
+    // Over an hour shows hours over minutes, otherwise minutes over seconds.
+    readonly property list<string> countdownParts: {
+        const total = root.swMode ? root.swSec : Chrono.timerFinished ? 0 : Math.ceil(Chrono.timerLeft / 1000);
+        const pad = n => n.toString().padStart(2, "0");
+        if (total >= 3600)
+            return [`${Math.floor(total / 3600)}h`, pad(Math.floor(total / 60) % 60)];
+        return [pad(Math.floor(total / 60)), pad(total % 60)];
+    }
 
-    color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.clock.background ? Colours.tPalette.m3surfaceContainer.a : 0)
+    // How full the pill is, 1 at the start of the timer down to 0. For the stopwatch
+    // it is the other way round: it fills up over each minute.
+    readonly property real level: {
+        if (root.swMode)
+            return (root.swSec % 60) / 60;
+        if (!root.countdown || Chrono.timerFinished)
+            return 1;
+        if (Chrono.timerDuration <= 0)
+            return 0;
+        const left = Chrono.timerRunning ? Chrono.timerEnd - root.frameNow : Chrono.timerLeft;
+        return Math.max(0, Math.min(1, left / Chrono.timerDuration));
+    }
+
+    implicitWidth: isHorizontal ? (countdown ? (horizontalCountdown.implicitWidth + root.padding * 2) : (horizontalLayout.implicitWidth + root.padding * 2)) : barThickness
+    implicitHeight: isHorizontal ? barThickness : (verticalLayout.implicitHeight + root.padding * 2 + (countdown ? countdownCompartment.height + root.padding : 0))
+
+    color: countdown ? Qt.alpha(root.countdownTrack, 0.9) : Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.clock.background ? Colours.tPalette.m3surfaceContainer.a : 0)
     radius: Tokens.rounding.full
 
     MouseArea {
@@ -85,7 +197,7 @@ StyledRect {
         id: horizontalLayout
 
         anchors.centerIn: parent
-        visible: isHorizontal
+        visible: root.isHorizontal && !root.countdown
         spacing: Tokens.spacing.extraSmall
 
         Loader {
@@ -167,17 +279,114 @@ StyledRect {
         }
     }
 
+    // Horizontal bars have no room for a compartment above the time, so the countdown
+    // takes the whole widget: the digits sit on the widget's own track, and a bar along
+    // the bottom drains as the time runs out. One run of digits, not two, so nothing
+    // can end up drawn twice over itself.
+    Item {
+        id: horizontalCountdown
+
+        anchors.centerIn: parent
+        visible: root.isHorizontal && root.countdown
+        // Roomier than the clock's own padding: the pill has to stay wide enough for
+        // the bar along its bottom to sit inside the rounded ends.
+        implicitWidth: horizontalDigits.implicitWidth + Tokens.padding.large * 2
+        implicitHeight: horizontalDigits.implicitHeight
+
+        Digits {
+            id: horizontalDigits
+
+            anchors.centerIn: parent
+            // Lifted a touch, so the digits and the bar below have room of their own.
+            anchors.verticalCenterOffset: -Math.round(root.padding * 0.3)
+            text: `${root.countdownParts[0]}:${root.countdownParts[1]}`
+            animate: true
+            font: root.countdownFont
+            colour: root.countdownTextColour
+        }
+    }
+
+    // The part of the timer that is left. Anchored to the widget rather than to the
+    // digits, and inset from its rounded edge, so neither end runs under the curve.
+    StyledRect {
+        id: horizontalBar
+
+        visible: root.isHorizontal && root.countdown
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        // Insets measured from the pill's height: the sides are a semicircle, so a bar
+        // near the bottom has to start past its curve, and stay clear of the floor.
+        anchors.leftMargin: Math.round(root.height * 0.3)
+        anchors.rightMargin: Math.round(root.height * 0.3)
+        anchors.bottomMargin: Math.round(root.height * 0.2)
+        implicitHeight: Math.max(3, Math.round(root.textSize * 0.16))
+        radius: Tokens.rounding.full
+        color: Qt.alpha(root.countdownTextColour, 0.2)
+
+        // A full bar on a finished timer, and a minute's worth on the stopwatch.
+        StyledRect {
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: parent.width * root.level
+            radius: parent.radius
+            color: root.countdownFill
+        }
+    }
+    Item {
+        id: countdownCompartment
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.margins: root.padding
+        height: Math.max(countdownText.implicitHeight, root.textSize) + root.padding * 2
+        visible: !root.isHorizontal && root.countdown
+
+        StyledRect {
+            anchors.fill: parent
+            radius: Tokens.rounding.full
+            color: root.countdownFill
+        }
+
+        Column {
+            id: countdownText
+
+            anchors.centerIn: parent
+            spacing: -Tokens.padding.extraSmall
+
+            Digits {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: root.countdownParts[0] ?? ""
+                animate: true
+                font: root.countdownFont
+                colour: root.countdownFillText
+            }
+
+            Digits {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: root.countdownParts[1] ?? ""
+                animate: true
+                font: root.countdownFont
+                colour: root.countdownFillText
+            }
+        }
+    }
+
     ColumnLayout {
         id: verticalLayout
 
-        anchors.centerIn: parent
-        visible: !isHorizontal
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: root.padding
+        visible: !root.isHorizontal
         spacing: Tokens.spacing.extraSmall
 
         Loader {
             Layout.alignment: Qt.AlignHCenter
             asynchronous: true
-            active: Config.bar.clock.showIcon
+            active: Config.bar.clock.showIcon && !root.countdown
             visible: active
 
             sourceComponent: MaterialIcon {
@@ -189,7 +398,7 @@ StyledRect {
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
-            visible: Config.bar.clock.showDate
+            visible: Config.bar.clock.showDate && !root.countdown
 
             horizontalAlignment: StyledText.AlignHCenter
             text: Time.format("ddd\nd")
@@ -199,7 +408,7 @@ StyledRect {
 
         Rectangle {
             Layout.fillWidth: true
-            visible: Config.bar.clock.showDate
+            visible: Config.bar.clock.showDate && !root.countdown
             implicitHeight: 1
             color: Colours.palette.m3onSurfaceVariant
         }

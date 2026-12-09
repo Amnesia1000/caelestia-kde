@@ -119,7 +119,10 @@ Item {
         onCleared: root.close()
     }
     Binding {
-        when: root.isDetached || (root.hasCurrent && root.currentName === "wirelesspassword")
+        // Typing in the popout needs the compositor to hand it the keyboard: the
+        // Wi-Fi password field and the clock's countdown and city fields.
+        when: root.isDetached || (root.hasCurrent && (root.currentName === "wirelesspassword" || (root.currentName === "clock" && Countdowns.composing)))
+
         target: QsWindow.window
         property: "WlrLayershell.keyboardFocus"
         value: WlrKeyboardFocus.OnDemand

@@ -18,7 +18,7 @@ Scope {
 
         onTriggered: {
             IdleInhibitor;
-            Timers;
+            Chrono;
             GameMode;
             Players;
             Brightness;
