@@ -19,9 +19,11 @@ ColumnLayout {
     /// Which section is showing: `""`, `"details"`, `"vpn"` or `"password"`. One value rather
     /// than a flag each, so two of them cannot be open at once — and the rows they hang off
     /// are rebuilt whenever the scan reorders the list, so this is the popout's state.
-    /// `"details"` is the connected network's menu: its addresses when they can be read, and
-    /// the button that disconnects.
+    /// `"details"` is one network's menu: its addresses and the button that disconnects when
+    /// it is the one in use, and the button that joins it when it is not. Which network that
+    /// is lives in `openSsid`: a press on a row opens a menu, it does not connect.
     property string openSection: ""
+    property string openSsid: ""
     property bool _isSidebarOpen: false
 
     readonly property var activeDeviceDetails: root.view === "wireless" ? Nmcli.wirelessDeviceDetails : Nmcli.ethernetDeviceDetails
@@ -54,12 +56,26 @@ ColumnLayout {
         return rows * list.rowHeight + (rows - 1) * list.spacing;
     }
 
-    // The pushed snapshot is taken when the link comes up, which can be before NetworkManager
-    // has filled the active connection's IPv4 config - the menu then had the MAC address and
-    // nothing else. Ask again as the menu opens, which is the moment those rows are read.
     onOpenSectionChanged: {
-        if (root.openSection === "details")
+        if (root.openSection === "details" && Nmcli.active?.ssid === root.openSsid)
             Nmcli.getWirelessDeviceDetails(Nmcli.wirelessDeviceDetails?.interface ?? "", () => {});
+    }
+
+    function joinNetwork(network: var): void {
+        if (!network)
+            return;
+        NetworkConnection.handleConnect(network, null, target => {
+            const networkSnapshot = {
+                ssid: target.ssid,
+                bssid: target.bssid || "",
+                isSecure: target.isSecure ?? true,
+                strength: target.strength ?? 0
+            };
+            NetworkConnection.passwordNetwork = networkSnapshot;
+            root.passwordNetwork = networkSnapshot;
+            root.openSection = "password";
+            root.popouts.currentName = "wirelesspassword";
+        });
     }
 
     spacing: Tokens.spacing.medium * scaleOffset
@@ -206,13 +222,22 @@ ColumnLayout {
                     id: networkItem
 
                     required property Nmcli.AccessPoint modelData
-                    readonly property bool isConnecting: Nmcli.connectingSsid === modelData?.ssid
+                    readonly property string ssid: networkItem.modelData?.ssid ?? ""
+                    readonly property bool isConnecting: Nmcli.connectingSsid === networkItem.modelData?.ssid
                     readonly property bool loading: networkItem.isConnecting
                     readonly property bool active: networkItem.modelData?.active ?? false
-                    // The menu hangs off the row it describes, and only the network in use has one:
-                    // its details when they can be read, and the way to disconnect.
-                    readonly property bool disclosable: networkItem.active
-                    readonly property bool disclosed: networkItem.disclosable && root.openSection === "details"
+                    // Every row has a menu, and only the one it belongs to knows it is open: the
+                    // list is rebuilt whenever the scan reorders it, so the row cannot keep it.
+                    readonly property bool disclosable: networkItem.ssid !== ""
+                    readonly property bool disclosed: networkItem.disclosable && root.openSection === "details" && root.openSsid === networkItem.ssid
+
+                    // A press on the row and a press on its chevron do the same thing, so they ask
+                    // the same question: is this row's menu the one that is open?
+                    function toggleDisclosure(): void {
+                        const keep = root.openSection === "details" && root.openSsid === networkItem.ssid;
+                        root.openSsid = keep ? "" : networkItem.ssid;
+                        root.openSection = keep ? "" : "details";
+                    }
 
                     width: ListView.view.width
                     implicitHeight: networkColumn.implicitHeight + Tokens.padding.small * 2 * root.scaleOffset
@@ -290,7 +315,7 @@ ColumnLayout {
                                         radius: Tokens.rounding.full
                                         showHoverBackground: false
                                         disabled: networkItem.loading
-                                        onClicked: root.openSection = root.openSection === "details" ? "" : "details"
+                                        onClicked: networkItem.toggleDisclosure()
                                     }
                                 }
 
@@ -322,7 +347,9 @@ ColumnLayout {
                             spacing: Tokens.spacing.extraSmall * root.scaleOffset
 
                             Repeater {
-                                model: networkItem.disclosed ? root.activeDetails.rows : []
+                                // The addresses are the ones the link that is up got, so they are
+                                // only this row's to show while this row is the link.
+                                model: networkItem.disclosed && networkItem.active ? root.activeDetails.rows : []
 
                                 RowLayout {
                                     required property var modelData
@@ -349,19 +376,23 @@ ColumnLayout {
                                 }
                             }
 
-                            // The only thing that disconnects. The row itself opens this menu, so a
-                            // press meant to look at the details cannot drop the connection.
+                            // The menu holds the only button that changes the link. The row itself
+                            // opens the menu, so a press meant to look at a network cannot join it
+                            // by accident - nor drop the connection that is up.
                             IconTextButton {
                                 Layout.topMargin: Tokens.spacing.extraSmall * root.scaleOffset
                                 Layout.fillWidth: true
-                                text: qsTr("Disconnect")
-                                icon: "link_off"
+                                text: networkItem.active ? qsTr("Disconnect") : qsTr("Connect")
+                                icon: networkItem.active ? "link_off" : "link"
                                 verticalPadding: Tokens.padding.extraSmall * root.scaleOffset
-                                inactiveColour: Colours.palette.m3errorContainer
-                                inactiveOnColour: Colours.palette.m3onErrorContainer
+                                inactiveColour: networkItem.active ? Colours.palette.m3errorContainer : Colours.palette.m3primary
+                                inactiveOnColour: networkItem.active ? Colours.palette.m3onErrorContainer : Colours.palette.m3onPrimary
                                 onClicked: {
                                     root.openSection = "";
-                                    Nmcli.disconnectFromNetwork();
+                                    if (networkItem.active)
+                                        Nmcli.disconnectFromNetwork();
+                                    else
+                                        root.joinNetwork(networkItem.modelData);
                                 }
                             }
                         }
@@ -372,25 +403,9 @@ ColumnLayout {
                         radius: networkItem.radius
                         disabled: networkItem.loading || !Nmcli.wifiEnabled
 
-                        onClicked: {
-                            if (networkItem.active) {
-                                root.openSection = networkItem.disclosed ? "" : "details";
-                            } else if (networkItem.modelData) {
-                                NetworkConnection.handleConnect(networkItem.modelData, null, network => {
-                                    const networkSnapshot = {
-                                        ssid: network.ssid,
-                                        bssid: network.bssid || "",
-                                        isSecure: network.isSecure ?? true,
-                                        strength: network.strength ?? 0
-                                    };
-                                    NetworkConnection.passwordNetwork = networkSnapshot;
-                                    root.passwordNetwork = networkSnapshot;
-                                    root.openSection = "password";
-                                    root.popouts.currentName = "wirelesspassword";
-                                });
-
-                            }
-                        }
+                        // A press opens the network's menu, whichever network it is. Joining one
+                        // is the button inside, so the row cannot connect by being clicked.
+                        onClicked: networkItem.toggleDisclosure()
                     }
                 }
             }
