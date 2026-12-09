@@ -722,50 +722,36 @@ that application made rather than dropping the file because something else opene
 
 ### 3.21 A Timer Did Not Fire, or Disappeared
 
-Timers are countdowns, and they live in the utilities drawer (*the card titled Timers*),
-in `~/.local/state/caelestia/timers.json` between shell restarts, and on the CLI:
+Timers are countdowns, and they live in the clock popout (click the clock on the bar), in
+`~/.local/state/caelestia/chrono.json` between shell restarts, and on the CLI:
 
 ```bash
 caelestia shell timers startFor 25m "take the bread out"   # a duration as typed
 caelestia shell timers list                                # what is running, seconds left
-caelestia shell timers toggleActive                        # pause or resume the timer on the card
-caelestia shell timers cancel <id>                         # the id from list
-caelestia shell timers clear                               # all of them
+caelestia shell timers toggleActive                        # pause or resume it
+caelestia shell timers cancel                              # stop and clear it
 ```
 
-The card's field is a keypad, not a duration box: it counts digits rather than units. Two
-digits or fewer are seconds, up to four are minutes and seconds, and past that the field
-grows an hour column, so `30` is half a minute, `300` is 3:00 and `10300` is 1:03:00. The
-CLI keeps the other grammar, because a command line has room to say `25m`: a bare number
-there is minutes, `90s` is ninety seconds, and `1h30` is an hour and a half.
-
-The card shows one countdown in large type — the pinned timer, or the one ending soonest —
-with a bar for how much of it has run, and Start/Pause and Reset under it. The rest are
-listed below, each with its own pause, pin and cancel. Start/Pause acts on the countdown
-in large type: it starts what is typed when nothing is running, and stops or restarts that
-one otherwise.
+The popout's Timer page runs one countdown at a time: pick a preset, or scroll on the dial
+(the left side changes minutes, the right side seconds). While it runs, the bar clock turns
+into the countdown and drains as time runs out; middle-click the clock to pause or resume,
+or to dismiss it once it has finished. The same page holds Focus (Pomodoro), whose phases
+drive that same countdown, and which switches on Do Not Disturb while you focus.
 
 What is stored is the moment a timer *ends*, not the time it has left, so restarting the
 shell does not restart the countdown. A paused timer is the exception, because its clock
 has stopped on purpose: it stores the seconds it had left and comes back paused. A timer
-whose end passed while the shell was not running is reported once on the next start
-("2 timers finished while the shell was not running") instead of replaying every one of
-them. Timers that end while the shell is running are each announced with their own
-message, since that message is still news.
+whose end passed while the shell was not running comes back finished rather than firing
+late.
 
-A timer that finishes raises a notification as *Timers*, which means it follows the same
-rules as any other: a banner and a chime, unless Do Not Disturb is on. It also repeats an
-alarm until it is answered, so a timer set in another room is noticed. *Nexus → System
-Services → Timers* sets which of the system's own sounds it plays, how many seconds it
-repeats for (0 silencing it), or switches it to keep going until the timer is reset. The
-sounds are KDE's, read from `/usr/share/sounds`, so the list is whatever that machine has
-installed; a sound that is no longer there falls back to the shell's notification chime.
-*Reset* on the card, or `timers clear`, stops it either way.
+A timer that finishes raises a shell notification as *Timers*, so it follows the same rules
+as any other: a banner and a chime, unless Do Not Disturb is on. *Nexus → System Services →
+Timers* sets which of the system's own sounds it plays. The sounds are KDE's, read from
+`/usr/share/sounds`, so the list is whatever that machine has installed; a sound that is no
+longer there falls back to the shell's notification chime.
 
-Typing a duration and pressing Enter starts the timer; leaving the field alone does not,
-so a click elsewhere cannot start a timer nobody asked for.
-The card can be hidden entirely with *Nexus → Utilities panel → Timers*; the timers keep
-running, they are simply not in the drawer.
+The CLI keeps a duration grammar, because a command line has room to say `25m`: a bare
+number there is minutes, `90s` is ninety seconds, and `1h30` is an hour and a half.
 
 ### 3.22 Where Unit and Currency Conversion Lives
 

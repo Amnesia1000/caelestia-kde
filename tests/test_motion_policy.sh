@@ -341,7 +341,7 @@ test_the_calendars_animate_months_reversibly() {
     # and the callers are asserted to stay out of it.
     assert_file_contains "$COMPONENTS/CalendarMonth.qml" 'CalendarMonthSlide {' \
         "the shared month view should own the month motion"
-    for file in "$SHELL_DIR/modules/bar/popouts/CalendarPopout.qml" "$SHELL_DIR/modules/dashboard/dash/Calendar.qml"; do
+    for file in "$SHELL_DIR/modules/bar/popouts/clock/CalendarPage.qml" "$SHELL_DIR/modules/dashboard/dash/Calendar.qml"; do
         assert_file_not_contains "$file" 'animRepositioning' \
             "$(basename "$file") should not keep its own copy of the parking protocol"
         assert_file_not_contains "$file" '_prevDate' \

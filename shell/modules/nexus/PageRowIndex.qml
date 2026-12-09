@@ -2813,22 +2813,8 @@ QtObject {
             subPage: "services"
         },
         {
-            label: qsTr("Alarm until dismissed"),
-            description: qsTr("Repeat the chime until the finished timer is reset"),
-            section: qsTr("System Services"),
-            pageIdx: 7,
-            subPage: "services"
-        },
-        {
-            label: qsTr("Alarm length"),
-            description: qsTr("Seconds the chime repeats at zero; 0 silences it"),
-            section: qsTr("System Services"),
-            pageIdx: 7,
-            subPage: "services"
-        },
-        {
             label: qsTr("Alarm sound"),
-            description: qsTr("Played while a finished timer waits to be dismissed"),
+            description: qsTr("Played when a timer or focus phase ends"),
             section: qsTr("System Services"),
             pageIdx: 7,
             subPage: "services"
@@ -3452,13 +3438,6 @@ QtObject {
         {
             label: qsTr("Drag threshold"),
             description: qsTr("Pixels dragged before the quick toggle opens"),
-            section: qsTr("Quick toggle panel"),
-            pageIdx: 2,
-            subPage: "utilitiesPanel"
-        },
-        {
-            label: qsTr("Timers"),
-            description: qsTr("Show the countdown timers card"),
             section: qsTr("Quick toggle panel"),
             pageIdx: 2,
             subPage: "utilitiesPanel"

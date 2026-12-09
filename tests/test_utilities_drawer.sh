@@ -17,7 +17,7 @@ test_the_window_takes_the_keyboard_from_the_panels_it_holds() {
     assert_contains "$panels" 'readonly property bool wantsKeyboard:' \
         "the panels are the ones that know whether any of them owns a text field"
     assert_contains "$panels" 'utilities.offsetScale < 1' \
-        "the timers are text fields, so the drawer has to be in that answer"
+        "the utilities drawer has to be in that answer too"
     assert_contains "$panels" 'The OSD is deliberately absent' \
         "and the exception has to be written down, or the next panel guesses"
     assert_contains "$window" 'readonly property bool wantsKeyboard: panels.wantsKeyboard' \

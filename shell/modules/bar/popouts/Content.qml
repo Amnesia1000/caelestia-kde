@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import "./kblayout"
+import "./clock"
 import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
@@ -139,9 +140,7 @@ Item {
 
         Popout {
             name: "clock"
-            sourceComponent: CalendarPopout {
-                popouts: root.popouts
-            }
+            sourceComponent: ClockPopout {}
         }
 
         Popout {
