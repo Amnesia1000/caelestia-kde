@@ -247,10 +247,12 @@ ColumnLayout {
                     radius: Tokens.rounding.small * root.scaleOffset
                     color: networkItem.active ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
 
-                    // A closed row is what the cap counts in; the one that opens to show its
-                    // details is taller only while it is open. A row is born with no height of
-                    // its own, and taking that as the measurement is what collapsed the list.
-                    onImplicitHeightChanged: if (!networkItem.disclosed && networkItem.implicitHeight > 0) networkList.rowHeight = networkItem.implicitHeight
+                    // A row is rebuilt whenever the scan reorders the list, and one made mid-rebuild
+                    // reports the height it has before its content has settled. The tallest height
+                    // a closed row has shown is the row height: a smaller later reading is a row
+                    // that has not finished being made, and taking those as they came is what made
+                    // the list jump while the networks were switching.
+                    onImplicitHeightChanged: if (!networkItem.disclosed && networkItem.implicitHeight > networkList.rowHeight) networkList.rowHeight = networkItem.implicitHeight
 
                     ColumnLayout {
                         id: networkColumn
@@ -573,7 +575,7 @@ ColumnLayout {
                     radius: Tokens.rounding.small * root.scaleOffset
                     color: ethernetItem.modelData?.connected ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
 
-                    onImplicitHeightChanged: ethernetList.rowHeight = ethernetItem.implicitHeight
+                    onImplicitHeightChanged: if (ethernetItem.implicitHeight > ethernetList.rowHeight) ethernetList.rowHeight = ethernetItem.implicitHeight
 
                     RowLayout {
                         id: ethernetRow

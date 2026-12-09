@@ -27,18 +27,18 @@ test_a_row_reports_its_height_to_its_list() {
     local network
     network="$(cat "$NETWORK")"
 
-    assert_contains "$network" 'onImplicitHeightChanged: if (!networkItem.disclosed && networkItem.implicitHeight > 0) networkList.rowHeight = networkItem.implicitHeight' \
+    assert_contains "$network" 'onImplicitHeightChanged: if (!networkItem.disclosed && networkItem.implicitHeight > networkList.rowHeight) networkList.rowHeight = networkItem.implicitHeight' \
         "a closed Wi-Fi row is what the cap counts in, so it is the one that measures"
-    assert_contains "$network" 'onImplicitHeightChanged: ethernetList.rowHeight = ethernetItem.implicitHeight' \
+    assert_contains "$network" 'onImplicitHeightChanged: if (ethernetItem.implicitHeight > ethernetList.rowHeight) ethernetList.rowHeight = ethernetItem.implicitHeight' \
         "the device list is capped the same way, so it measures the same way"
 }
 
-test_a_row_that_has_not_been_laid_out_is_not_a_measurement() {
+test_the_measurement_only_ever_grows() {
     local network
     network="$(cat "$NETWORK")"
 
-    assert_contains "$network" 'networkItem.implicitHeight > 0' \
-        "a row is born with no height, and taking that as the row height collapsed the list"
+    assert_contains "$network" 'networkItem.implicitHeight > networkList.rowHeight' \
+        "a row reports the height it has before its content settles, so only a taller reading may move the cap"
 }
 
 run_tests
