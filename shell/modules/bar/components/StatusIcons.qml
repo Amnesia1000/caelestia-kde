@@ -21,7 +21,7 @@ StyledRect {
     // plain icons now.
     readonly property bool showPill: Config.bar.tray.background
     readonly property int padding: root.showPill ? Tokens.padding.large : 0
-    readonly property int spacing: Tokens.spacing.small
+    readonly property int spacing: root.showPill ? Tokens.spacing.small : Tokens.spacing.extraSmall
     readonly property bool dropTargetActive: TrayDrag.active && TrayDrag.kind !== "icon" && BarWidgets.isContainerAllowed(TrayDrag.widgetId)
 
     function widgetAt(barItem: var, x: real, y: real): var {
