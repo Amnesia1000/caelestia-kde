@@ -329,7 +329,7 @@ Singleton {
         if (name === "communication")
             return "chat_bubble";
         if (name === "music")
-            return "music_note_2";
+            return "library_music";
         if (name === "todo")
             return "checklist";
         if (name === "sysmon")
