@@ -234,7 +234,7 @@ CustomMouseArea {
             if (Config.utilities.showOnHover && !utilitiesShortcutActive)
                 visibilities.utilities = false;
 
-            if (Config.sidebar.showOnHover && !sidebarShortcutActive && !Visibilities.sidebarPinned)
+            if (Config.sidebar.showOnHover && !sidebarShortcutActive && !Visibilities.sidebarPinned && !visibilities.sidebarHeld)
                 visibilities.sidebar = false;
 
             // The pointer left the window, so it cannot be over a dock popout however
@@ -369,8 +369,9 @@ CustomMouseArea {
             }
 
             // Closing follows the pointer the same way, unless the sidebar was
-            // opened by its shortcut and the pointer has not reached it yet.
-            if (Config.sidebar.enabled && Config.sidebar.showOnHover && !pressed && !Visibilities.sidebarPinned) {
+            // opened by its shortcut and the pointer has not reached it yet, or by a
+            // click, which keeps it until it is clicked off.
+            if (Config.sidebar.enabled && Config.sidebar.showOnHover && !pressed && !Visibilities.sidebarPinned && !visibilities.sidebarHeld) {
                 const inSidebar = inRightPanel(panels.sidebar, x, y);
                 const inSidebarArea = inSidebar || inRightPanel(panels.sessionWrapper, x, y) || inRightPanel(panels.utilities, x, y);
 

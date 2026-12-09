@@ -47,6 +47,9 @@ BarIcon {
 
             const vis = root.bar?.visibilities ?? Visibilities.getForActive();
             vis.sidebar = !vis.sidebar;
+            // The click is what opened it, so the pointer must not take it away on its
+            // way over: it stays until it is clicked off, the way the pin holds it.
+            vis.sidebarHeld = vis.sidebar;
             return;
         }
 
