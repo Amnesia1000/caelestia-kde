@@ -60,6 +60,15 @@ PageBase {
 
         ToggleRow {
             Layout.fillWidth: true
+            text: qsTr("Magnify on hover")
+            subtext: qsTr("Grow the icons under the pointer, like the floating dock")
+            reset: ({ node: GlobalConfig.bar.dock, setting: "magnification" })
+            checked: Config.bar.dock.magnification
+            onToggled: GlobalConfig.bar.dock.magnification = checked
+        }
+
+        ToggleRow {
+            Layout.fillWidth: true
             text: qsTr("Recolor icons")
             subtext: qsTr("Recolor application icons using the system theme")
             reset: ({ node: GlobalConfig.bar.dock, setting: "recolourIcons" })

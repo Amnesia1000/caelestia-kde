@@ -2923,6 +2923,14 @@
   <context>
     <name>BarDock</name>
     <message>
+        <source>Magnify on hover</source>
+        <translation>Grossir au survol</translation>
+    </message>
+    <message>
+        <source>Grow the icons under the pointer, like the floating dock</source>
+        <translation>Agrandir les icônes sous le pointeur, comme le dock flottant</translation>
+    </message>
+    <message>
       <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+17"/>
       <source>Dock</source>
       <translation>Ancrage</translation>
@@ -13127,6 +13135,14 @@ Cliquez pour continuer</translation>
   </context>
   <context>
     <name>PageRowIndex</name>
+    <message>
+        <source>Magnify on hover</source>
+        <translation>Grossir au survol</translation>
+    </message>
+    <message>
+        <source>Grow the icons under the pointer, like the floating dock</source>
+        <translation>Agrandir les icônes sous le pointeur, comme le dock flottant</translation>
+    </message>
     <message>
       <location filename="../modules/nexus/PageRowIndex.qml" line="+12"/>
       <source>Enabled plugins</source>
