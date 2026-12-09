@@ -132,7 +132,8 @@ PageBase {
             onEntryLabelChanged: (index, label) => {
                 const entry = GlobalConfig.session.entries.at(index);
                 if (entry) {
-                    entry.label = label;
+                    // Keep a predefined entry translated while its label is the default one.
+                    entry.label = label === root.defaultLabels[entry.id] ? "" : label;
                     GlobalConfig.save();
                 }
             }
@@ -170,7 +171,7 @@ PageBase {
                 GlobalConfig.session.entries.insert({
                     type: "button",
                     id: id,
-                    label: root.defaultLabels[id] ?? ""
+                    label: ""
                 });
                 GlobalConfig.save();
             }

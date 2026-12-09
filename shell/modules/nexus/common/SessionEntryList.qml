@@ -10,6 +10,7 @@ import qs.components.images
 import qs.services
 import qs.utils
 import qs.modules.nexus.common
+import "../../session/sessionLabels.js" as SessionLabels
 
 ColumnLayout {
     id: root
@@ -45,11 +46,7 @@ ColumnLayout {
     }
 
     function resolvedLabel(entry: var): string {
-        if (!entry)
-            return "";
-        if (entry.label && entry.label.length > 0)
-            return entry.label;
-        return defaultLabels[entry.id] ?? "";
+        return SessionLabels.resolve(entry, defaultLabels);
     }
 
     function resolvedIcon(entry: var): string {
