@@ -106,6 +106,23 @@ test_the_editor_labels_every_registered_widget() {
     assert_same_lines "the taskbar editor's label table and the registry disagree" "$registry" "$editor"
 }
 
+# The bar a fresh install draws, and the one the reset button restores: the tray's arrow,
+# the four icons that answer what the machine is doing, the clock and the power button, in
+# that order, and nothing else. The rows are drawn in list order, so this list's order is
+# the order on the bar.
+test_the_default_bar_is_the_tray_four_icons_the_clock_and_power() {
+    local enabled_rows
+    enabled_rows="$(sed -nE 's/.*u"id"_s, u"([A-Za-z0-9:_-]+)"_s.*u"enabled"_s, true.*/\1/p' "$CONFIG" | paste -sd' ' -)"
+
+    assert_eq "logo workspaces greeter dock tray statusIcon:battery statusIcon:audio statusIcon:bluetooth statusIcon:network statusIcons clock power" \
+        "$enabled_rows" \
+        "the default layout is the left end, then the tray, four icons, the clock and power"
+    assert_file_not_contains "$CONFIG" 'u"statusIcon:notifications"_s }, { u"enabled"_s, true }' \
+        "the bell is not drawn until it is switched on"
+    assert_file_not_contains "$CONFIG" 'u"pinnedTray"_s }, { u"enabled"_s, true }' \
+        "and there is no second tray beside the first"
+}
+
 test_resetting_the_layout_asks_the_schema_for_its_defaults() {
     assert_file_contains "$EDITOR" 'BarPlacements.resetToDefaults()' \
         "the reset button has to go back to the schema's own defaults"

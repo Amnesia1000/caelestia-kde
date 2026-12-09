@@ -15,9 +15,10 @@ DEPLOYED_DIR="$CACHE_DIR/deployed"
 # BACKUP_DIR is the caller's (caelestia-update names one per run); with none, every run
 # takes its own snapshot. A fresh install reuses the snapshot 00-backup-themes just made,
 # so the uninstaller has one complete pre-install restore point; an update takes its own.
+BACKUP_DIR="${BACKUP_DIR:-}"
 BACKUP_SHARED=0
 BACKUP_IS_INSTALL=0
-if [[ -z "${BACKUP_DIR:-}" ]]; then
+if [[ -z "$BACKUP_DIR" ]]; then
     if [[ "${CAELESTIA_FRESH_INSTALL:-0}" == "1" ]] && ! install_is_packaged && [[ -s "$CACHE_DIR/backup-dir.txt" ]]; then
         BACKUP_DIR="$(cat "$CACHE_DIR/backup-dir.txt" 2>/dev/null || true)"
         if [[ -n "$BACKUP_DIR" && -d "$BACKUP_DIR" ]]; then

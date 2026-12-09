@@ -16,7 +16,11 @@ StyledRect {
 
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
     readonly property int barThickness: BarWidgets.barThickness
-    readonly property int padding: Tokens.padding.large
+    // The icons are drawn bare unless the tray asks for a background: the surface around
+    // them is what the retired status pill looked like, and the bar's own widgets are
+    // plain icons now.
+    readonly property bool showPill: Config.bar.tray.background
+    readonly property int padding: root.showPill ? Tokens.padding.large : 0
     readonly property int spacing: Tokens.spacing.small
     readonly property bool dropTargetActive: TrayDrag.active && TrayDrag.kind !== "icon" && BarWidgets.isContainerAllowed(TrayDrag.widgetId)
 
@@ -97,7 +101,7 @@ StyledRect {
     visible: widgetItems.count > 0 || root.dropTargetActive
     implicitWidth: root.isHorizontal ? (widgetItems.count > 0 ? layout.implicitWidth + root.padding * 2 : (root.dropTargetActive ? root.barThickness : 0)) : root.barThickness
     implicitHeight: root.isHorizontal ? root.barThickness : (widgetItems.count > 0 ? layout.implicitHeight + root.padding * 2 : (root.dropTargetActive ? root.barThickness : 0))
-    color: Colours.tPalette.m3surfaceContainer
+    color: Qt.alpha(Colours.tPalette.m3surfaceContainer, root.showPill ? Colours.tPalette.m3surfaceContainer.a : 0)
     border.width: root.dropTargetActive && widgetItems.count === 0 ? 1 : 0
     border.color: Colours.palette.m3primary
     radius: Tokens.rounding.full
