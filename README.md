@@ -55,73 +55,6 @@ checkout directly:
 bash ./uninstall.sh      # or: bash install.sh --uninstall
 ```
 
-A packaged install has no script to run: the row names the package manager's command
-instead.
-
-## Keybinds
-
-| Shortcut | Action |
-| --- | --- |
-| `Meta` | App launcher |
-| `Meta + /` | Keybind cheatsheet |
-| `Meta + X` | Wallpaper Switcher |
-| `Meta + Enter` | Terminal |
-| `Meta + Tab` | Overview |
-| `Meta + 1-5` | Switch workspace |
-| `Meta + B` | Notification sidebar |
-| `Meta + V` | Clipboard history |
-| `Meta + Shift + S` | Screenshot |
-| `Meta + Shift + A` | Google Lens |
-| `Meta + Shift + D` | Text recognition |
-| `Meta + Ctrl + S` | Screen recorder |
-| `Meta + Shift + C` | Color picker |
-| `Meta + Shift + V` | Emoji selector |
-
-## Configuring
-
-Open Nexus (`Meta`, then `>Settings`).
-
-- Appearance: wallpaper, colors, fonts, and the wallpaper slideshow
-- Panels: every bar element, dashboard, launcher, sidebar and overview
-- Desktop: window rules, the context menu, Krohnkite
-- Shortcuts: rebind any built-in shortcut, or add a command shortcut
-- Plugins: browse the store, or install a plugin you built yourself
-
-Set the wallpaper from Appearance. The stock KDE wallpaper manager does not drive
-the color scheme, so using it leaves the shell on stale colors.
-
-Settings are written to `~/.config/caelestia/shell.json`.
-
-## Troubleshooting
-
-| Problem | Fix |
-| --- | --- |
-| Widgets not appearing | Log out and back in, or run `caelestia shell -d` |
-| Colors not applying | Run `caelestia scheme set -n dynamic`, or `caelestia wallpaper -f <image>`. See [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#34-colors-not-applying) |
-| Install failed mid-way | Re-run `bash ./scripts/setup.sh` |
-| Full reset needed | See [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) |
-
-For detailed logs, enable Debug Mode in Nexus -> About -> Advanced, then run
-`caelestia shell -l`. Bug reports and questions go to
-[GitHub Issues](https://github.com/caelestia-kde/caelestia/issues).
-
-## Repository layout
-
-```
-installer/     TUI installer and the per-distro package lists
-  tui/         C++ TUI source and its CMakeLists
-  data/        menu.json, theme.json, tui.version
-  distro/      per-distro package installation (arch, debian, fedora)
-scripts/       install/update pipeline: the numbered steps and their shared lib/
-src/           files copied onto the system, plus the vendored submodules
-shell/         the QML shell and its C++ QML plugin
-docs/          guides, plus design notes under docs/architecture/
-tests/         bash tests for the step-script helpers
-tools/         repo maintenance scripts, never shipped
-assets/        the logo and screenshots used by the docs
-.github/       workflows, issue and PR templates, CI checks
-```
-
 <a href="https://www.star-history.com/?repos=caelestia-kde%2Fcaelestia&type=date&legend=top-left">
  <picture>
    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=caelestia-kde/caelestia&type=date&theme=dark&legend=top-left&sealed_token=NFI4jXcoZAI26MlGX2jEasHMRd1PIS09clm_CVDS7SFGajH3wiHlN72P8WzuOQT2k2F71ZOCGl_xoy8eVpWlWtA0ACY3koK0NIS1-vLecN0vbvYgrZDN9kp8sQn7NT2xPNeilgrmzYWTzgdQYgskaDMGophAKmy6r6LUfQj8iFjy-Gunuqnte3EY14fX" />
@@ -130,7 +63,7 @@ assets/        the logo and screenshots used by the docs
  </picture>
 </a>
 
-## Credits
+## Thanks to our talented community!
 
 - [caelestia-dots/shell](https://github.com/caelestia-dots/shell) and the [Caelestia dotfiles](https://github.com/caelestia-dots/caelestia) by [@soramanew](https://github.com/soramanew) - the design language, shell and dotfiles this port is built on
 - [ladybug-me](https://github.com/ladybug-me) - KDE port lead
@@ -142,6 +75,7 @@ assets/        the logo and screenshots used by the docs
 - [luisbocanegra](https://github.com/luisbocanegra/plasma-audio-visualizer) - plasma-audio-visualizer
 - [dim-ghub](https://github.com/dim-ghub/caelestia-shell) - v2.0.0 features
 - [dharmx](https://github.com/dharmx/walls) - default wallpapers
+- [ItsXyzzy](https://github.com/ItsXyzzy) - https://mods.craigdowdall.dev/ - Desktop Tabs & Battery popout
 
 ## License
 
