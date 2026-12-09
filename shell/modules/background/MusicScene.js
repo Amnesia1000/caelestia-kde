@@ -24,3 +24,8 @@ function hasMediaShape(widgets, positions, screens, screenName) {
 function usesBuiltIn(engine, wallpaperEnabled, hasPlasmaVisualizer, desktopDisabled) {
     return !desktopDisabled && (engine === "quickshell" || (engine !== "plasma" && (wallpaperEnabled || !hasPlasmaVisualizer)));
 }
+
+// The vinyl replaces bottom bars even when playback is paused or no player is open.
+function replacesBottomBars(immersive, vinyl, isPlaying, hasShape) {
+    return immersive && hasShape && (vinyl || isPlaying);
+}
