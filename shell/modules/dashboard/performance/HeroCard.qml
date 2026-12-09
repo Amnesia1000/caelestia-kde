@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import M3Shapes
+import Caelestia.Components
 import Caelestia.Config
 import qs.components
 import qs.components.controls
@@ -17,9 +18,13 @@ StyledRect {
     required property color accent
     required property real usage
     required property real temperature
+    required property var history
     property real cardWidth: Tokens.sizes.dashboard.perfHeroCardWidth
 
     property int usageBand: 0
+
+    readonly property bool hasTemp: !isNaN(temperature) && temperature > 0
+    readonly property color tempColour: temperature > 90 ? Colours.palette.m3error : accent
 
     function bandFor(usage: real): int {
         const thresholds = [0.4, 0.8];
@@ -59,12 +64,12 @@ StyledRect {
         anchors.top: parent.top
         anchors.margins: Tokens.padding.large
 
-        fgColour: root.accent
+        fgColour: root.tempColour
 
         spacing: Tokens.spacing.extraSmall
         strokeWidth: Tokens.padding.extraSmall
         implicitSize: Math.max(icon.implicitWidth, icon.implicitHeight) + Tokens.padding.medium * 2
-        value: root.usage
+        value: root.hasTemp ? root.temperature / 100 : 0
 
         Behavior on clampedVal {
             Anim {}
@@ -106,18 +111,21 @@ StyledRect {
         id: detailsRow
 
         anchors.left: parent.left
+        anchors.right: usageShape.left
         anchors.bottom: parent.bottom
         anchors.margins: Tokens.padding.largeIncreased
+        anchors.rightMargin: Tokens.spacing.large
         spacing: Tokens.spacing.extraSmall
 
         RowLayout {
             Layout.leftMargin: -Tokens.padding.extraSmall
+            visible: root.hasTemp
             spacing: Tokens.spacing.extraSmall
 
             MaterialIcon {
                 Layout.topMargin: Math.round(fontInfo.pointSize * 0.08)
                 text: root.temperature > 90 ? "thermometer_alert" : "thermometer"
-                color: root.temperature > 90 ? Colours.palette.m3error : root.accent
+                color: root.tempColour
                 fontStyle: Tokens.font.icon.medium
                 fill: 1
             }
@@ -128,12 +136,37 @@ StyledRect {
             }
         }
 
-        StyledProgressBar {
-            value: root.temperature / 100
-            implicitHeight: Tokens.padding.small
-            fgColour: root.accent
-            indeterminate: isNaN(root.usage) || isNaN(root.temperature)
+        SparklineItem {
+            id: sparkline
+
+            Layout.fillWidth: true
+            Layout.preferredHeight: Tokens.padding.large * 2
+
+            line1: root.history // qmllint disable missing-type
+            line1Color: root.accent
+            line1FillAlpha: 0.2
+            maxValue: 1
+            historyLength: UsageHistory.historyLength
+
+            NumberAnimation {
+                id: slideAnim
+
+                target: sparkline
+                property: "slideProgress"
+                from: 0
+                to: 1
+                easing.type: Easing.Linear
+                duration: GlobalConfig.dashboard.resourceUpdateInterval
+            }
         }
+    }
+
+    Connections {
+        function onValuesChanged(): void {
+            slideAnim.restart();
+        }
+
+        target: root.history
     }
 
     MaterialShape {
