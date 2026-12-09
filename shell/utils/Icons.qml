@@ -133,9 +133,12 @@ Singleton {
     }
 
     function getNetworkIcon(strength: int, isSecure = false): string {
+        // The four bar glyphs are the outline family: `network_wifi` is one step short of
+        // solid, so a full-strength link read as a bar short at the top. The 4-bar glyph is
+        // the solid one, and it is what a full signal has to look like.
         if (isSecure) {
             if (strength >= 80)
-                return "network_wifi_locked";
+                return "signal_wifi_4_bar_lock";
             if (strength >= 60)
                 return "network_wifi_3_bar_locked";
             if (strength >= 40)
@@ -145,7 +148,7 @@ Singleton {
             return "signal_wifi_0_bar";
         } else {
             if (strength >= 80)
-                return "network_wifi";
+                return "signal_wifi_4_bar";
             if (strength >= 60)
                 return "network_wifi_3_bar";
             if (strength >= 40)
