@@ -290,25 +290,24 @@ class BarConfig : public settings::ObjectNode {
     CONFIG_SUBOBJECT(BarStatus, status)
     // The status area as an ordered list: which icons are there and in what order,
     // which is upstream's shape for it and what the settings editor reads. An `id`
-    // names one of the icons the bar knows how to draw; `enabled` is its switch.
-    //
-    // Four are on: the ones that answer what the machine is doing. The rest ship off, so
-    // a fresh bar carries no icon nobody asked to see; switching one on is one toggle.
+    // names one of the icons the bar knows how to draw; `enabled` is its switch. All of
+    // them are on: the four the install puts on the bar have a row there, and the rest
+    // wait in the tray's box, where one of them only draws when it has something to say.
     CONFIG_LIST(EntryList, statusIcons,
         DEFAULT_ARG({
-            LIST_ENTRY(lockStatus, false),
-            LIST_ENTRY(privacy, false),
-            LIST_ENTRY(microphone, false),
-            LIST_ENTRY(kbLayout, false),
+            LIST_ENTRY(lockStatus, true),
+            LIST_ENTRY(privacy, true),
+            LIST_ENTRY(microphone, true),
+            LIST_ENTRY(kbLayout, true),
             LIST_ENTRY(network, true),
-            LIST_ENTRY(ethernet, false),
+            LIST_ENTRY(ethernet, true),
             LIST_ENTRY(bluetooth, true),
             LIST_ENTRY(audio, true),
             LIST_ENTRY(battery, true),
-            LIST_ENTRY(peripheralBattery, false),
-            LIST_ENTRY(nightlight, false),
-            LIST_ENTRY(notifications, false),
-            LIST_ENTRY(clipboard, false),
+            LIST_ENTRY(peripheralBattery, true),
+            LIST_ENTRY(nightlight, true),
+            LIST_ENTRY(notifications, true),
+            LIST_ENTRY(clipboard, true),
         }))
     CONFIG_SUBOBJECT(BarClock, clock)
     CONFIG_SUBOBJECT(BarDock, dock)
@@ -341,6 +340,27 @@ class BarConfig : public settings::ObjectNode {
             vmap({ { u"id"_s, u"statusIcons"_s }, { u"enabled"_s, true }, { u"zone"_s, u"right"_s } }),
             vmap({ { u"id"_s, u"clock"_s }, { u"enabled"_s, true }, { u"zone"_s, u"right"_s } }),
             vmap({ { u"id"_s, u"power"_s }, { u"enabled"_s, true }, { u"zone"_s, u"right"_s } }),
+            // The icons that answer a question rather than tell the time of day are one
+            // click away behind the arrow: in the box, so the bar itself stays the seven
+            // places above, and each of these only draws when it has something to say.
+            vmap({ { u"id"_s, u"statusIcon:lockStatus"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
+                { u"inStatusPill"_s, false } }),
+            vmap({ { u"id"_s, u"statusIcon:privacy"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
+                { u"inStatusPill"_s, false } }),
+            vmap({ { u"id"_s, u"statusIcon:microphone"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
+                { u"inStatusPill"_s, false } }),
+            vmap({ { u"id"_s, u"statusIcon:kbLayout"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
+                { u"inStatusPill"_s, false } }),
+            vmap({ { u"id"_s, u"statusIcon:ethernet"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
+                { u"inStatusPill"_s, false } }),
+            vmap({ { u"id"_s, u"statusIcon:peripheralBattery"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
+                { u"inStatusPill"_s, false } }),
+            vmap({ { u"id"_s, u"statusIcon:nightlight"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
+                { u"inStatusPill"_s, false } }),
+            vmap({ { u"id"_s, u"statusIcon:notifications"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
+                { u"inStatusPill"_s, false } }),
+            vmap({ { u"id"_s, u"statusIcon:clipboard"_s }, { u"enabled"_s, true }, { u"zone"_s, u"tray"_s },
+                { u"inStatusPill"_s, false } }),
             // Everything else is off until it is switched on, and is named here so the
             // editor has a row to switch.
             vmap({ { u"id"_s, u"pinnedTray"_s }, { u"enabled"_s, false }, { u"zone"_s, u"right"_s } }),
