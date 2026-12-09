@@ -14,6 +14,7 @@ CustomMouseArea {
     required property ScreenState screenState
 
     property date currentDate: screenState.dashboardDate
+    property date previousToday: Time.date
     readonly property int currMonth: currentDate.getMonth()
     readonly property int currYear: currentDate.getFullYear()
 
@@ -23,6 +24,9 @@ CustomMouseArea {
 
     function goToToday(): void {
         root.screenState.dashboardDate = new Date();
+    }
+
+        target: Time
     }
 
     function onWheel(event: WheelEvent): void {
@@ -38,6 +42,18 @@ CustomMouseArea {
 
     acceptedButtons: Qt.MiddleButton
     onClicked: root.goToToday()
+
+    Connections {
+        function onDateChanged(): void {
+            const now = Time.date;
+            const previous = root.previousToday;
+            if (now.getFullYear() === previous.getFullYear() && now.getMonth() === previous.getMonth() && now.getDate() === previous.getDate())
+                return;
+            if (root.currentDate.getFullYear() === previous.getFullYear() && root.currentDate.getMonth() === previous.getMonth())
+                root.screenState.dashboardDate = now;
+            root.previousToday = now;
+        }
+
 
     CalendarMonth {
         id: calendar

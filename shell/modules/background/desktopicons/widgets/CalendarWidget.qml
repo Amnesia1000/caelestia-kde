@@ -23,6 +23,7 @@ DesktopWidget {
 
     property date viewDate: new Date()
     property date selectedDate: new Date()
+    property date previousToday: Time.date
 
     readonly property var selectedEvents: CalendarEvents.eventsOn(root.selectedDate)
     readonly property string agendaHint: {
@@ -44,6 +45,9 @@ DesktopWidget {
             root.viewDate = new Date(date.getFullYear(), date.getMonth(), 1);
     }
 
+        target: Time
+    }
+
     function eventTime(event: var): string {
         if (event.allDay)
             return qsTr("All day");
@@ -52,6 +56,21 @@ DesktopWidget {
     }
 
     Component.onCompleted: CalendarEvents.refresh()
+
+    Connections {
+        function onDateChanged(): void {
+            const now = Time.date;
+            const previous = root.previousToday;
+            if (now.getFullYear() === previous.getFullYear() && now.getMonth() === previous.getMonth() && now.getDate() === previous.getDate())
+                return;
+            if (root.selectedDate.getFullYear() === previous.getFullYear() && root.selectedDate.getMonth() === previous.getMonth() && root.selectedDate.getDate() === previous.getDate()) {
+                root.selectedDate = now;
+                if (root.viewDate.getFullYear() === previous.getFullYear() && root.viewDate.getMonth() === previous.getMonth())
+                    root.viewDate = now;
+            }
+            root.previousToday = now;
+        }
+
 
     WheelHandler {
         acceptedModifiers: Qt.NoModifier
