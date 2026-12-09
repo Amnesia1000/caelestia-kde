@@ -57,6 +57,14 @@ ColumnLayout {
         return Math.min(list.contentHeight, rowHeight * 5 + list.spacing * 4);
     }
 
+    // The pushed snapshot is taken when the link comes up, which can be before NetworkManager
+    // has filled the active connection's IPv4 config - the menu then had the MAC address and
+    // nothing else. Ask again as the menu opens, which is the moment those rows are read.
+    onOpenSectionChanged: {
+        if (root.openSection === "details")
+            Nmcli.getWirelessDeviceDetails(Nmcli.wirelessDeviceDetails?.interface ?? "", () => {});
+    }
+
     spacing: Tokens.spacing.medium * scaleOffset
     // With the sidebar open, match its width so the popout joins it (like the
     // narrower popouts do) instead of sticking out past it.
