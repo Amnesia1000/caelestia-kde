@@ -76,9 +76,14 @@ ColumnLayout {
         });
     }
 
+    // Ask for the device by what it is rather than by the name carried in the last snapshot: a
+    // name the service cannot resolve leaves it with no details at all, and the menu then
+    // alternates between the addresses and an empty list on every open. The empty name is the
+    // service's own "the wireless device that is activated", which is the link this menu is
+    // about. The addresses describe that link, so only its own row shows them.
     onOpenSectionChanged: {
         if (root.openSection === "details" && Nmcli.active?.ssid === root.openSsid)
-            Nmcli.getWirelessDeviceDetails(Nmcli.wirelessDeviceDetails?.interface ?? "", () => {});
+            Nmcli.getWirelessDeviceDetails("", () => {});
     }
 
     spacing: Tokens.spacing.medium * scaleOffset
@@ -235,11 +240,18 @@ ColumnLayout {
                     readonly property bool disclosed: networkItem.disclosable && root.openSection === "details" && root.openSsid === networkItem.ssid
 
                     // A press on the row and a press on its chevron do the same thing, so they ask
-                    // the same question: is this row's menu the one that is open?
+                    // the same question: is this row's menu the one that is open? A double click's
+                    // second release arrives as its own signal, so opening is the answer it gets:
+                    // one gesture must not open and close the menu by turns.
+                    function openDisclosure(): void {
+                        root.openSsid = networkItem.ssid;
+                        root.openSection = "details";
+                    }
                     function toggleDisclosure(): void {
-                        const keep = root.openSection === "details" && root.openSsid === networkItem.ssid;
-                        root.openSsid = keep ? "" : networkItem.ssid;
-                        root.openSection = keep ? "" : "details";
+                        if (root.openSection === "details" && root.openSsid === networkItem.ssid)
+                            root.openSection = "";
+                        else
+                            openDisclosure();
                     }
 
                     width: ListView.view.width
@@ -322,6 +334,7 @@ ColumnLayout {
                                         showHoverBackground: false
                                         disabled: networkItem.loading
                                         onClicked: networkItem.toggleDisclosure()
+                                        onDoubleClicked: networkItem.openDisclosure()
                                     }
                                 }
 
@@ -412,6 +425,7 @@ ColumnLayout {
                         // A press opens the network's menu, whichever network it is. Joining one
                         // is the button inside, so the row cannot connect by being clicked.
                         onClicked: networkItem.toggleDisclosure()
+                        onDoubleClicked: networkItem.openDisclosure()
                     }
                 }
             }
