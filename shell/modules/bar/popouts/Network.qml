@@ -19,6 +19,8 @@ ColumnLayout {
     /// Which section is showing: `""`, `"details"`, `"vpn"` or `"password"`. One value rather
     /// than a flag each, so two of them cannot be open at once — and the rows they hang off
     /// are rebuilt whenever the scan reorders the list, so this is the popout's state.
+    /// `"details"` is the connected network's menu: its addresses when they can be read, and
+    /// the button that disconnects.
     property string openSection: ""
     property bool _isSidebarOpen: false
 
@@ -26,11 +28,10 @@ ColumnLayout {
     readonly property var activeDetails: {
         const d = root.activeDeviceDetails;
         if (!d || typeof d !== "object" || Object.keys(d).length === 0)
-            return { visible: false, rows: [] };
+            return { rows: [] };
 
         const dnsList = Array.isArray(d.dns) ? d.dns : [];
         return {
-            visible: true,
             rows: [
                 { label: qsTr("IP address"), value: d.ipAddress ?? "" },
                 { label: qsTr("Subnet mask"), value: d.subnet ?? "" },
@@ -44,16 +45,16 @@ ColumnLayout {
     property real scaleOffset: 1.0
     property real fontScale: 1.0
 
-    // Both device lists cap at the same four and a half rows. A popout that grew with every
-    // visible access point pushed the rescan button and the sections below it off the panel;
-    // the half row is what says there is more, and the list scrolls to reach it. The row
-    // height is measured from the list rather than assumed, so it holds at any font scale.
+    // Both device lists cap at the same five rows. A popout that grew with every visible
+    // access point pushed the rescan button and the sections below it off the panel; five is
+    // what fits above them, and the list scrolls to reach anything past it. The row height is
+    // measured from the list rather than assumed, so it holds at any font scale.
     function listHeight(list: var): real {
-        if (list.count <= 1)
+        if (list.count <= 5)
             return list.contentHeight;
 
         const rowHeight = (list.contentHeight - list.spacing * (list.count - 1)) / list.count;
-        return Math.min(list.contentHeight, rowHeight * 4.5 + list.spacing * 4);
+        return Math.min(list.contentHeight, rowHeight * 5 + list.spacing * 4);
     }
 
     spacing: Tokens.spacing.medium * scaleOffset
@@ -168,9 +169,9 @@ ColumnLayout {
             y: Tokens.padding.medium * root.scaleOffset
             spacing: Tokens.spacing.small * root.scaleOffset
 
-            // The list is capped at four and a half rows: a popout that grew with every visible access
-            // point pushed the rescan button and the sections below it off the panel. The half row is
-            // what says there is more below, and the list scrolls to reach it.
+            // The list is capped at five rows: a popout that grew with every visible access
+            // point pushed the rescan button and the sections below it off the panel. The list
+            // scrolls to reach anything past the fifth.
             ListView {
                 id: networkList
 
@@ -200,8 +201,9 @@ ColumnLayout {
                     readonly property bool isConnecting: Nmcli.connectingSsid === modelData?.ssid
                     readonly property bool loading: networkItem.isConnecting
                     readonly property bool active: networkItem.modelData?.active ?? false
-                    // The details hang off the row they describe, and only the network in use has any.
-                    readonly property bool disclosable: networkItem.active && root.activeDetails.visible
+                    // The menu hangs off the row it describes, and only the network in use has one:
+                    // its details when they can be read, and the way to disconnect.
+                    readonly property bool disclosable: networkItem.active
                     readonly property bool disclosed: networkItem.disclosable && root.openSection === "details"
 
                     width: ListView.view.width
@@ -334,6 +336,22 @@ ColumnLayout {
                                     }
                                 }
                             }
+
+                            // The only thing that disconnects. The row itself opens this menu, so a
+                            // press meant to look at the details cannot drop the connection.
+                            IconTextButton {
+                                Layout.topMargin: Tokens.spacing.extraSmall * root.scaleOffset
+                                Layout.fillWidth: true
+                                text: qsTr("Disconnect")
+                                icon: "link_off"
+                                verticalPadding: Tokens.padding.extraSmall * root.scaleOffset
+                                inactiveColour: Colours.palette.m3errorContainer
+                                inactiveOnColour: Colours.palette.m3onErrorContainer
+                                onClicked: {
+                                    root.openSection = "";
+                                    Nmcli.disconnectFromNetwork();
+                                }
+                            }
                         }
                     }
 
@@ -343,8 +361,8 @@ ColumnLayout {
                         disabled: networkItem.loading || !Nmcli.wifiEnabled
 
                         onClicked: {
-                            if (networkItem.modelData?.active) {
-                                Nmcli.disconnectFromNetwork();
+                            if (networkItem.active) {
+                                root.openSection = networkItem.disclosed ? "" : "details";
                             } else if (networkItem.modelData) {
                                 NetworkConnection.handleConnect(networkItem.modelData, null, network => {
                                     const networkSnapshot = {
