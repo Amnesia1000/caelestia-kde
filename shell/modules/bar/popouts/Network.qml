@@ -45,16 +45,13 @@ ColumnLayout {
     property real scaleOffset: 1.0
     property real fontScale: 1.0
 
-    // Both device lists cap at the same five rows. A popout that grew with every visible
-    // access point pushed the rescan button and the sections below it off the panel; five is
-    // what fits above them, and the list scrolls to reach anything past it. The row height is
-    // measured from the list rather than assumed, so it holds at any font scale.
     function listHeight(list: var): real {
-        if (list.count <= 5)
+        const rows = Math.min(list.count, 5);
+        if (rows <= 0)
+            return 0;
+        if (list.rowHeight <= 0)
             return list.contentHeight;
-
-        const rowHeight = (list.contentHeight - list.spacing * (list.count - 1)) / list.count;
-        return Math.min(list.contentHeight, rowHeight * 5 + list.spacing * 4);
+        return rows * list.rowHeight + (rows - 1) * list.spacing;
     }
 
     // The pushed snapshot is taken when the link comes up, which can be before NetworkManager
@@ -183,6 +180,9 @@ ColumnLayout {
             ListView {
                 id: networkList
 
+                // Reported by a row: see listHeight.
+                property real rowHeight: 0
+
                 visible: root.view === "wireless"
                 Layout.fillWidth: true
                 clip: true
@@ -218,6 +218,10 @@ ColumnLayout {
                     implicitHeight: networkColumn.implicitHeight + Tokens.padding.small * 2 * root.scaleOffset
                     radius: Tokens.rounding.small * root.scaleOffset
                     color: networkItem.active ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
+
+                    // A closed row is what the cap counts in; the one that opens to show its
+                    // details is taller only while it is open.
+                    onImplicitHeightChanged: if (!networkItem.disclosed) networkList.rowHeight = networkItem.implicitHeight
 
                     ColumnLayout {
                         id: networkColumn
@@ -517,6 +521,9 @@ ColumnLayout {
             ListView {
                 id: ethernetList
 
+                // Reported by a row: see listHeight.
+                property real rowHeight: 0
+
                 visible: root.view === "ethernet"
                 Layout.fillWidth: true
                 clip: true
@@ -546,6 +553,8 @@ ColumnLayout {
                     implicitHeight: ethernetRow.implicitHeight + Tokens.padding.small * 2 * root.scaleOffset
                     radius: Tokens.rounding.small * root.scaleOffset
                     color: ethernetItem.modelData?.connected ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
+
+                    onImplicitHeightChanged: ethernetList.rowHeight = ethernetItem.implicitHeight
 
                     RowLayout {
                         id: ethernetRow
