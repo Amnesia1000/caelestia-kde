@@ -117,6 +117,32 @@ Item {
             && popY < notifications.y + notifH && popY + popH > notifications.y;
     }
 
+    /// The corner the notification stack grows out of, as a rectangle. A bar popout that
+    /// opens into it shares the corner with the stack, and the stack is what gives way.
+    readonly property rect notifCornerRect: {
+        const w = notifications.implicitWidth > 0 ? notifications.implicitWidth : Tokens.sizes.notifs.width;
+        const h = notifications.implicitHeight;
+        return Qt.rect(root.notifPosition.endsWith("left") ? 0 : root.width - w, root.notifAtTop ? 0 : root.height - h, w, h);
+    }
+
+    /// How far a popout in that corner pushes the stack: the column sits above the menu (or
+    /// below it, when the stack grows down from the top edge) instead of over the thing the
+    /// user just opened. Measured from the popout and the corner, never from where the stack
+    /// currently is, or the two would chase each other.
+    readonly property real notifPopoutInset: {
+        if (!popoutsWrapper.visible || popoutsWrapper.offsetScale >= 1 || popoutsWrapper.content.isDockPopout)
+            return 0;
+        const content = popoutsWrapper.content;
+        const popW = content.nonAnimWidth;
+        const popH = content.nonAnimHeight;
+        const popX = popoutsWrapper.targetX;
+        const popY = (popoutsWrapper.isHorizontal && !content.isDetached) ? (popoutsWrapper.activePanel.position === "bottom" ? root.height - popH : 0) : popoutsWrapper.y;
+        const corner = root.notifCornerRect;
+        const sharesCorner = popX < corner.x + corner.width && popX + popW > corner.x
+            && popY < corner.y + corner.height && popY + popH > corner.y;
+        return sharesCorner ? popH + Tokens.spacing.medium : 0;
+    }
+
     readonly property bool popoutIntersectsSidebar: {
         if (!popoutsWrapper.visible || popoutsWrapper.offsetScale >= 1) return false;
         if (!sidebar.visible) return false;
@@ -348,8 +374,12 @@ Item {
             return Math.max(0, (parent.width - implicitWidth) / 2);
         }
         y: {
-            if (_notifV === "top") return 0;
-            return Math.max(0, parent.height - implicitHeight);
+            if (_notifV === "top") return root.notifPopoutInset;
+            return Math.max(0, parent.height - implicitHeight - root.notifPopoutInset);
+        }
+
+        Behavior on y {
+            Anim {}
         }
     }
     Utilities.Wrapper {
