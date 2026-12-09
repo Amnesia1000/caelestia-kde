@@ -10,6 +10,7 @@ import qs.components.controls
 import qs.components.images
 import qs.services
 import qs.utils
+import "sessionLabels.js" as SessionLabels
 
 Column {
     id: root
@@ -40,11 +41,7 @@ Column {
     }
 
     function resolvedLabel(entry: var): string {
-        if (!entry)
-            return "";
-        if (entry.label && entry.label.length > 0)
-            return entry.label;
-        return root.defaultLabels[entry.id] ?? "";
+        return SessionLabels.resolve(entry, root.defaultLabels);
     }
 
     function resolvedIcon(entry: var): string {
