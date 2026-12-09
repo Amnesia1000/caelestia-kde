@@ -4542,6 +4542,19 @@
     </message>
   </context>
   <context>
+    <name>CaelestiafetchCard</name>
+    <message>
+      <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/CaelestiafetchCard.qml" line="+38"/>
+      <source>%1 hours, %2 mins</source>
+      <translation>%1 h %2 min</translation>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>%1 mins</source>
+      <translation>%1 min</translation>
+    </message>
+  </context>
+  <context>
     <name>CalcItem</name>
     <message>
       <location filename="../modules/launcher/items/CalcItem.qml" line="+60"/>
