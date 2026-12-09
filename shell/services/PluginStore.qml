@@ -23,6 +23,17 @@ Item {
     property string installingId: ""
     property var updatesAvailable: []
 
+    // The branch every part of the store reads. It lives here rather than on the page so
+    // a check made before the settings page exists uses the same one the page shows.
+    property string branch: "main"
+
+    // An update run installs one plugin at a time, because the install process is shared.
+    // The queue is what is left to install, and the counts are what the button reads.
+    property bool updatingAll: false
+    property var updateQueue: []
+    property int updateTotal: 0
+    property int updateDone: 0
+
     property bool restartRequired: false
 
     property var installedPluginIds: []
@@ -62,19 +73,65 @@ Item {
             if (id && installed[id] !== undefined && compareVersions(installed[id], sp.version) < 0)
                 updates.push(id);
         }
+        const previous = updatesAvailable;
+        const fresh = updates.filter(id => previous.indexOf(id) === -1);
         updatesAvailable = updates;
-        if (updates.length === 1) {
+        // Only what this check turned up is worth a notification: the check runs again on
+        // every index fetch, and the same three updates every few hours is noise.
+        if (fresh.length === 1) {
             Toaster.toast(qsTr("Plugin update available"), qsTr("1 plugin can be updated"), "update");
-        } else if (updates.length > 1) {
-            Toaster.toast(qsTr("Plugin updates available"), qsTr("%1 plugins can be updated").arg(updates.length), "update");
+        } else if (fresh.length > 1) {
+            Toaster.toast(qsTr("Plugin updates available"), qsTr("%1 plugins can be updated").arg(fresh.length), "update");
         }
     }
 
-    function fetchIndex(branch) {
-        let fetchBranch = isValidRef(branch) ? branch : "main";
+    // Installs every plugin the index has a newer version of, one at a time. The queue is
+    // taken now rather than followed live: a check landing mid-run must not add to it.
+    function updateAll() {
+        if (installing || updatingAll)
+            return;
+
+        const queue = [];
+        for (let i = 0; i < updatesAvailable.length; i++) {
+            const id = updatesAvailable[i];
+            let path = "";
+            let restart = false;
+            for (let j = 0; j < storePlugins.count; j++) {
+                const sp = storePlugins.get(j);
+                if ((sp.pluginId || sp.id) === id) {
+                    path = sp.path || "";
+                    restart = sp.restart === true || sp.restart === "true";
+                    break;
+                }
+            }
+            queue.push({ id: id, path: path, restart: restart });
+        }
+        if (queue.length === 0)
+            return;
+
+        updateQueue = queue;
+        updateTotal = queue.length;
+        updateDone = 0;
+        updatingAll = true;
+        startNextUpdate();
+    }
+
+    function startNextUpdate() {
+        if (updateQueue.length === 0) {
+            updatingAll = false;
+            return;
+        }
+        const next = updateQueue[0];
+        updateQueue = updateQueue.slice(1);
+        installPlugin(next.id, next.path, storeRoot.branch, next.restart);
+    }
+
+    function fetchIndex(branch, quiet) {
+        let fetchBranch = isValidRef(branch) ? branch : storeRoot.branch;
         loading = true;
         error = false;
         errorMessage = "";
+        fetchProc.quiet = quiet === true;
 
         // Seed installed IDs from disk baseline if not done yet
         // (handles the race condition where fetchIndex resolves before PluginLoader's pluginsReloaded)
@@ -192,23 +249,41 @@ echo "DONE"`;
         target: PluginLoader
 
         function onPluginsReloaded() {
-            if (storeRoot.baselineLoaded) {
-                if (storeRoot.indexData)
-                    storeRoot.checkForUpdates();
-                return;
+            if (!storeRoot.baselineLoaded) {
+                storeRoot.baselineLoaded = true;
+                let ids = [];
+                let av = CaelestiaApi.plugins.available;
+                for (let i = 0; i < av.count; i++)
+                    ids.push(av.get(i).id);
+                storeRoot.installedPluginIds = ids;
+                console.log("PluginStore: baseline loaded, installed:", JSON.stringify(ids));
             }
-            storeRoot.baselineLoaded = true;
-            let ids = [];
-            let av = CaelestiaApi.plugins.available;
-            for (let i = 0; i < av.count; i++)
-                ids.push(av.get(i).id);
-            storeRoot.installedPluginIds = ids;
-            console.log("PluginStore: baseline loaded, installed:", JSON.stringify(ids));
+            // The index and the installed list arrive independently, and a check that ran
+            // before the plugins were known compared against nothing: whichever of the two
+            // arrives second is the one that can compare them.
+            if (storeRoot.indexData)
+                storeRoot.checkForUpdates();
         }
+    }
+
+    // A plugin with a newer version should say so before the settings page is opened, so
+    // the index is fetched once the shell is up and again every few hours. The page still
+    // fetches for itself when it opens, which is what Refresh does too.
+    Component.onCompleted: storeRoot.fetchIndex(storeRoot.branch, true)
+    Timer {
+        interval: 4 * 60 * 60 * 1000
+        running: true
+        repeat: true
+
+        onTriggered: storeRoot.fetchIndex(storeRoot.branch, true)
     }
 
     Process {
         id: fetchProc
+
+        // Set by fetchIndex: a check the shell makes on its own must not leave the page's
+        // error banner describing a fetch the user never asked for.
+        property bool quiet: false
 
         stdout: StdioCollector { id: fetchOut }
         stderr: StdioCollector { id: fetchErr }
@@ -216,6 +291,10 @@ echo "DONE"`;
         onExited: (code) => {
             storeRoot.loading = false;
             if (code !== 0) {
+                if (fetchProc.quiet) {
+                    console.log("PluginStore: background index check failed (curl exit " + code + "):", fetchErr.text);
+                    return;
+                }
                 storeRoot.error = true;
                 storeRoot.errorMessage = "Failed to fetch plugins index (curl exit " + code + "): " + fetchErr.text;
             } else {
@@ -324,6 +403,13 @@ echo "INSTALLED:$ID:$2/$ID"`;
                 storeRoot.installedPluginIds = ids;
                 console.log("PluginStore: installedPluginIds now:", JSON.stringify(ids));
                 PluginLoader.addPluginToAvailable(installProc.pendingId, installProc.pendingTargetDir, "user");
+            }
+            // The install process is shared, so an update run hands it the next plugin only
+            // once this one is done, whatever the outcome: one failure must not strand the
+            // rest of the queue.
+            if (storeRoot.updatingAll) {
+                storeRoot.updateDone++;
+                storeRoot.startNextUpdate();
             }
         }
     }

@@ -32,7 +32,6 @@ PageBase {
         return n;
     }
     property int currentTab: 0 // 0 = Installed, 1 = Store
-    property string storeBranch: "main"
 
     function resolveIconUrl(iconString, basePath, isStorePlugin) {
         if (!iconString || iconString === "default") return "";
@@ -44,7 +43,7 @@ PageBase {
         if (iconString.indexOf("/") === 0) return "file://" + iconString;
 
         if (isStorePlugin) {
-            return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + root.storeBranch + "/" + basePath + "/" + iconString;
+            return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + "/" + basePath + "/" + iconString;
         }
         return "file://" + basePath + "/" + iconString;
     }
@@ -88,24 +87,34 @@ PageBase {
 
     headerActions: [
         TextButton {
+            // One button for every plugin the index has a newer version of: updating them
+            // one badge at a time is the same work with more clicks.
+            text: PluginStore.updatingAll ? qsTr("Updating %1 of %2").arg(PluginStore.updateDone + 1).arg(PluginStore.updateTotal) : qsTr("Update all (%1)").arg(PluginStore.updatesAvailable.length)
+            type: TextButton.Filled
+            visible: PluginStore.updatesAvailable.length > 0 || PluginStore.updatingAll
+            disabled: PluginStore.installing || PluginStore.updatingAll
+            onClicked: PluginStore.updateAll()
+        },
+        TextButton {
             text: qsTr("Refresh")
             type: TextButton.Tonal
             visible: root.currentTab === 1
+            disabled: PluginStore.loading
             onClicked: {
-                PluginStore.fetchIndex(root.storeBranch);
+                PluginStore.fetchIndex(PluginStore.branch);
             }
         },
         TextButton {
             text: qsTr("Restart Shell")
             type: TextButton.Filled
             visible: PluginStore.restartRequired
-            onClicked: Launch.exec(["bash", "-c", `bash "${Quickshell.shellPath("scripts/restart_shell.sh")}"; sleep 1; caelestia shell nexus openPage services plugins`])
+            onClicked: Launch.exec(["bash", "-c", `bash "${Quickshell.shellPath("scripts/restart_shell.sh")}"; sleep 1; caelestia shell nexus openPage plugins plugins`])
         }
     ]
 
     Component.onCompleted: {
         if (PluginStore.storePlugins.count === 0) {
-            PluginStore.fetchIndex(root.storeBranch);
+            PluginStore.fetchIndex(PluginStore.branch);
         }
     }
 
@@ -235,7 +244,7 @@ PageBase {
                     isUpdateAvailable: root.isUpdateAvailableFor(bundledDelegate.id || bundledDelegate.name, bundledDelegate.version)
                     updateVersionText: root.storeVersionFor(bundledDelegate.id || bundledDelegate.name)
                     updateBusy: PluginStore.installing && PluginStore.installingId === (bundledDelegate.id || bundledDelegate.name)
-                    onUpdateRequested: PluginStore.installPlugin(bundledDelegate.id || bundledDelegate.name, bundledDelegate.path, root.storeBranch, bundledDelegate.restart)
+                    onUpdateRequested: PluginStore.installPlugin(bundledDelegate.id || bundledDelegate.name, bundledDelegate.path, PluginStore.branch, bundledDelegate.restart)
 
                     titleText: bundledDelegate.name
                     versionText: bundledDelegate.version
@@ -308,7 +317,7 @@ PageBase {
                     isUpdateAvailable: root.isUpdateAvailableFor(userDelegate.id || userDelegate.name, userDelegate.version)
                     updateVersionText: root.storeVersionFor(userDelegate.id || userDelegate.name)
                     updateBusy: PluginStore.installing && PluginStore.installingId === (userDelegate.id || userDelegate.name)
-                    onUpdateRequested: PluginStore.installPlugin(userDelegate.id || userDelegate.name, userDelegate.path, root.storeBranch, userDelegate.restart)
+                    onUpdateRequested: PluginStore.installPlugin(userDelegate.id || userDelegate.name, userDelegate.path, PluginStore.branch, userDelegate.restart)
 
                     titleText: userDelegate.name
                     versionText: userDelegate.version
@@ -515,8 +524,8 @@ PageBase {
                     mediaUrl: {
                         if (!storeDelegate.mediaurl) return "";
                         if (storeDelegate.mediaurl.indexOf("http://") === 0 || storeDelegate.mediaurl.indexOf("https://") === 0 || storeDelegate.mediaurl.indexOf("file://") === 0) return storeDelegate.mediaurl;
-                        if (storeDelegate.mediaurl.indexOf("/") === 0) return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + root.storeBranch + storeDelegate.mediaurl;
-                        return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + root.storeBranch + "/" + storeDelegate.path + "/" + storeDelegate.mediaurl;
+                        if (storeDelegate.mediaurl.indexOf("/") === 0) return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + storeDelegate.mediaurl;
+                        return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + "/" + storeDelegate.path + "/" + storeDelegate.mediaurl;
                     }
 
                     actionComponent: Component {
@@ -525,7 +534,7 @@ PageBase {
                             text: storeDelegate.isInstalled ? qsTr("Installed") : qsTr("Install")
                             disabled: storeDelegate.isInstalled || PluginStore.installing
                             onClicked: {
-                                PluginStore.installPlugin(storeDelegate.pluginId, storeDelegate.path, root.storeBranch, storeDelegate.restart);
+                                PluginStore.installPlugin(storeDelegate.pluginId, storeDelegate.path, PluginStore.branch, storeDelegate.restart);
                             }
                         }
                     }

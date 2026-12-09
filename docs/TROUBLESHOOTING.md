@@ -158,7 +158,7 @@ The shell starts from the systemd user unit `caelestia-shell.service`, which `ca
 caelestia safe-mode on
 ```
 
-The installed plugins remain visible in Settings → Services → Plugins, where you can disable the suspected plugin. Safe mode does not uninstall plugins or change their saved settings by itself. To return to normal loading:
+The installed plugins remain visible in Settings → Plugins, where you can disable the suspected plugin. Safe mode does not uninstall plugins or change their saved settings by itself. To return to normal loading:
 
 ```bash
 caelestia safe-mode off

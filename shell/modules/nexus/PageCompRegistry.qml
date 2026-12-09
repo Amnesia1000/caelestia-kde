@@ -673,17 +673,6 @@ QtObject {
 
                 SubPage { key: "startupAppPicker"; label: qsTr("Add to startup"); keywords: ["add", "application", "login"]; Component { AutostartAppPicker {} } }
             }
-
-            Page {
-                key: "plugins"
-                label: qsTr("Plugins")
-                icon: "extension"
-                section: qsTr("Services")
-                status: qsTr("Manage installed extensions and add-ons")
-                description: qsTr("Configure, enable, or disable Caelestia shell plugins and extensions")
-                keywords: ["extensions", "addons", "plugins"]
-                component: Component { PluginsPage {} }
-            }
         },
 
         // Its own entry at the foot of the list: the one thing in the window that changes
@@ -707,6 +696,29 @@ QtObject {
                 keywords: ["upgrade", "packages", "pacman", "dnf", "apt", "firmware"]
                 component: Component { UpdatesPage {} }
             }
+        },
+
+        // Plugins are their own entry at the root as well: installing one changes what the
+        // shell runs, which is not a service to configure inside another section.
+        Category {
+            categoryIdx: 9
+            key: "plugins"
+            label: qsTr("Plugins")
+            icon: "extension"
+            description: qsTr("Installed extensions and the plugin store")
+            defaultPage: "plugins"
+            singlePage: true
+
+            Page {
+                key: "plugins"
+                label: qsTr("Plugins")
+                icon: "extension"
+                section: qsTr("Plugins")
+                status: qsTr("Manage installed extensions and add-ons")
+                description: qsTr("Configure, enable, or disable Caelestia shell plugins and extensions")
+                keywords: ["extensions", "addons", "plugins"]
+                component: Component { PluginsPage {} }
+            }
         }
     ]
 
@@ -719,7 +731,8 @@ QtObject {
         Component { StackPage { pages: root.collectAllPagesForCategory(5) } },
         Component { StackPage { pages: root.collectAllPagesForCategory(6) } },
         Component { StackPage { pages: root.collectAllPagesForCategory(7) } },
-        Component { StackPage { pages: root.collectAllPagesForCategory(8) } }
+        Component { StackPage { pages: root.collectAllPagesForCategory(8) } },
+        Component { StackPage { pages: root.collectAllPagesForCategory(9) } }
     ]
 
     function collectAllPagesForCategory(catIdx: int): var {

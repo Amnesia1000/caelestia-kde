@@ -2732,7 +2732,7 @@ QtObject {
         {
             label: qsTr("Git URL"),
             section: qsTr("Plugins"),
-            pageIdx: 7,
+            pageIdx: 9,
             subPage: "plugins"
         },
         {
