@@ -179,5 +179,13 @@ QtObject {
     function resetToDefaults(): void {
         const node = GlobalConfig.bar;
         node.resetOption("entries");
+        // A place is not kept in the row list alone. A status icon switched off is off
+        // through its own switch in the icons list, and a tray app moved out of the box
+        // is held by the tray's lists, so resetting the rows brings back the bar's own
+        // widgets and leaves the pill empty.
+        node.resetOption("statusIcons");
+        node.tray.resetOption("alwaysVisible");
+        node.tray.resetOption("hiddenIcons");
+        node.tray.resetOption("order");
     }
 }

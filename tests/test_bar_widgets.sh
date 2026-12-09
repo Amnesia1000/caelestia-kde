@@ -115,6 +115,22 @@ test_resetting_the_layout_asks_the_schema_for_its_defaults() {
         "a widget dragged out of the bar keeps the zone it had, or it comes back on the left"
 }
 
+# A place is not held in the row list alone: a status icon switched off is off through its
+# own switch in the icons list, and a tray app moved out of the box is held by the tray's
+# lists. Resetting the rows only would bring the bar's own widgets back and leave the pill
+# empty, which is what the reset button was reported to do.
+test_resetting_the_layout_resets_the_icon_switches_and_the_tray_lists() {
+    local body
+    body="$(sed -n '/function resetToDefaults/,/^    }$/p' "$PLACEMENT")"
+
+    assert_contains "$body" 'resetOption("entries")' "the row list goes back to the schema's defaults"
+    assert_contains "$body" 'resetOption("statusIcons")' \
+        "and so do the switches a status icon is turned off with"
+    assert_contains "$body" 'alwaysVisible' "a tray app pinned on the bar is let go again"
+    assert_contains "$body" 'hiddenIcons' "a tray app hidden from the settings is not left hidden"
+    assert_contains "$body" 'resetOption("order")' "and the tray's own order comes back too"
+}
+
 test_nothing_else_writes_the_entry_list_by_hand() {
     local file
     for file in \
