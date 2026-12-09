@@ -34,6 +34,10 @@ Item {
     property bool isHorizontal: root.position === "top" || root.position === "bottom"
     property real magnificationScale: 1.0
     property real maxMagnification: 1.0
+    // The bar's dock has no room to grow into: its tiles keep their size and only the
+    // icon grows inside them. Growing the tiles would also push the neighbours along
+    // under the pointer, which changes the hovered tile and makes the row flicker.
+    property bool fixedTile: false
     property bool isHovered: false
     property string sourcePanel: "dockPanel"
     property var popouts: null
@@ -82,6 +86,7 @@ Item {
         : root.itemSize
     readonly property real baseHeight: root.itemSize
     property real currentScale: root.magnificationScale
+    readonly property real tileScale: root.fixedTile ? 1.0 : root.currentScale
 
     signal activateRequested()
 
@@ -112,9 +117,8 @@ Item {
             Qt.callLater(root.openDockHoverIfHovered);
     }
 
-
-    width: root.isHorizontal ? Math.round(root.baseWidth * root.currentScale) : root.baseWidth
-    height: !root.isHorizontal ? Math.round(root.baseHeight * root.currentScale) : root.baseHeight
+    width: root.isHorizontal ? Math.round(root.baseWidth * root.tileScale) : root.baseWidth
+    height: !root.isHorizontal ? Math.round(root.baseHeight * root.tileScale) : root.baseHeight
     implicitWidth: root.width
     implicitHeight: root.height
     z: dragArea.held ? 999 : Math.round(root.currentScale * 100)
@@ -260,8 +264,8 @@ Item {
             return LauncherEntry.forApp(root.tile.appClass || root.tile.id);
         }
 
-        width: root.isHorizontal ? root.width : Math.round(root.baseWidth * root.currentScale)
-        height: root.isHorizontal ? Math.round(root.baseHeight * root.currentScale) : root.height
+        width: root.isHorizontal ? root.width : Math.round(root.baseWidth * root.tileScale)
+        height: root.isHorizontal ? Math.round(root.baseHeight * root.tileScale) : root.height
 
         Drag.active: dragArea.held
         Drag.source: delegateItem
@@ -391,8 +395,8 @@ Item {
         Item {
             id: iconContainer
 
-            width: Math.round(root.itemSize * root.currentScale)
-            height: Math.round(root.itemSize * root.currentScale)
+            width: Math.round(root.itemSize * root.tileScale)
+            height: Math.round(root.itemSize * root.tileScale)
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             transform: [

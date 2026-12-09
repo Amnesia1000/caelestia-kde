@@ -407,7 +407,8 @@ Item {
 
                 itemSize: container.itemSize
                 iconSize: root.iconSize
-                maxMagnification: 1.0
+                maxMagnification: Config.bar.dock.magnification ? (Config.bar.dock.maxMagnification ?? 1.0) : 1.0
+                fixedTile: true
                 recolourIcons: Config.bar.dock.recolourIcons
                 showBadges: Config.bar.dock.showBadges
                 launchingStyle: Config.bar.dock.launchingStyle ?? "circle"
@@ -427,7 +428,24 @@ Item {
                     const halfGap = root.spacing / 2;
                     return cursorPos >= (itemStart - halfGap) && cursorPos < (itemStart + itemSpan + halfGap);
                 }
-                magnificationScale: 1.0
+                // Same falloff as the floating dock: the item under the pointer grows
+                // the most and its neighbours less, out to a little over two items.
+                magnificationScale: {
+                    if (!Config.bar.dock.magnification || !dockHover.hovered)
+                        return 1.0;
+                    const p = root.mapToItem(container, dockHover.point.position.x, dockHover.point.position.y);
+                    const cursorPos = bar.isHorizontal ? p.x : p.y;
+                    const origin = itemDelegate.mapToItem(container, 0, 0);
+                    const itemStart = bar.isHorizontal ? origin.x : origin.y;
+                    const itemSpan = bar.isHorizontal ? itemDelegate.width : itemDelegate.height;
+                    const itemEnd = itemStart + itemSpan;
+                    const dist = cursorPos < itemStart ? itemStart - cursorPos : cursorPos > itemEnd ? cursorPos - itemEnd : 0;
+                    const reach = (container.itemSize + root.spacing) * 2.2;
+                    if (dist >= reach)
+                        return 1.0;
+                    const factor = (1.0 + Math.cos((dist / reach) * Math.PI)) / 2.0;
+                    return 1.0 + ((Config.bar.dock.maxMagnification ?? 1.0) - 1.0) * factor;
+                }
             }
         }
     }
