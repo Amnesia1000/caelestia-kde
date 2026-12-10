@@ -59,7 +59,7 @@ StyledRect {
     }
 
     implicitWidth: root.isHorizontal ? contentLayout.implicitWidth + Tokens.padding.medium * 2 : root.barThickness
-    implicitHeight: root.isHorizontal ? root.barThickness : contentLayout.implicitWidth + Tokens.padding.medium * 2
+    implicitHeight: root.isHorizontal ? root.barThickness : contentLayout.implicitHeight + Tokens.padding.medium * 2
 
     color: Config.bar.media.background ? Colours.tPalette.m3surfaceContainerHigh : Colours.tPalette.m3surfaceContainer
     radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
@@ -84,19 +84,20 @@ StyledRect {
         contextName: "mediacontext"
     }
 
-    RowLayout {
+    GridLayout {
         id: contentLayout
 
         anchors.centerIn: parent
-        spacing: Tokens.spacing.small
-        rotation: root.isHorizontal ? 0 : (Config.bar.media.inverted ? 270 : 90)
+        flow: root.isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
+        rowSpacing: Tokens.spacing.small
+        columnSpacing: Tokens.spacing.small
 
         Item {
             id: progressBadge
 
             implicitWidth: root.circleSize
             implicitHeight: root.circleSize
-            Layout.alignment: Qt.AlignVCenter
+            Layout.alignment: Qt.AlignCenter
 
             Rectangle {
                 id: circle
@@ -185,7 +186,7 @@ StyledRect {
         Column {
             id: textColumn
 
-            visible: root.showTitle
+            visible: root.isHorizontal && root.showTitle
             Layout.alignment: Qt.AlignVCenter
             width: visible ? Math.min(root.textMaxWidth, Math.max(titleMetrics.advanceWidth, sourceMetrics.advanceWidth)) : 0
             spacing: 0
@@ -213,9 +214,11 @@ StyledRect {
             }
         }
 
-        RowLayout {
-            Layout.alignment: Qt.AlignVCenter
-            spacing: 0
+        GridLayout {
+            Layout.alignment: Qt.AlignCenter
+            flow: root.isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
+            rowSpacing: 0
+            columnSpacing: 0
 
             IconButton {
                 type: IconButton.Text
