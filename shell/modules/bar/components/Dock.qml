@@ -31,10 +31,11 @@ Item {
     readonly property int barThickness: Math.round(Tokens.sizes.bar.innerWidth * scaleFactor)
     readonly property int baseThickness: Tokens.sizes.bar.innerWidth
     readonly property int effectiveThickness: rawScale < 1.0 ? baseThickness : barThickness
-    readonly property real configuredItemSize: Math.max(16, Math.min(effectiveThickness, Config.bar.dock.iconSize || 32))
+    readonly property real configuredItemSize: Math.max(16, Math.min(effectiveThickness, Config.bar.dock.iconSize || 40))
     // Icon size of a dock item. Derived from the configured item size rather than the
     // delegate's laid-out width, which is still 0 while the delegate is being created.
-    readonly property real iconSize: Math.round(configuredItemSize * 0.7 / 2) * 2
+    // Three quarters of the tile leaves the magnified icon inside the tile it grows in.
+    readonly property real iconSize: Math.round(configuredItemSize * 0.75 / 2) * 2
     // The launcher tile is drawn as the list header, so it takes a slot of its own:
     // the container has to ask for room for it and the pointer maths has to skip it.
     readonly property bool launcherShown: Config.bar.dock.showLauncher
@@ -173,7 +174,7 @@ Item {
         target: bar
     }
 
-    StyledRect {
+    Item {
         id: container
 
         property int __itemCount: DockManager.dock(root.screenName).count + root.launcherSlots
@@ -240,8 +241,8 @@ Item {
         property int maxVerticalItems: Math.max(0, Math.floor((availableSize - padding * 2 - itemSize * 0.5) / (itemSize + spacing)))
         property real maxVerticalSize: maxVerticalItems >= 1 ? ((maxVerticalItems + 0.5) * itemSize + maxVerticalItems * spacing + padding * 2) : availableSize
 
-        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, __itemCount > 0 ? Config.bar.widgetBackgroundOpacity : 0)
-        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
+        // The dock draws no container: the icons stand on the bar itself, so the tiles'
+        // size is the only thing that says where the dock begins and ends.
         implicitWidth: bar.isHorizontal ? (__computedContentWidth + padding * 2) : bar.thickness
         implicitHeight: bar.isHorizontal ? bar.thickness : (__computedContentWidth + padding * 2)
         width: bar.isHorizontal ? Math.min(implicitWidth, maxHorizontalSize) : implicitWidth

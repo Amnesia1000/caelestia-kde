@@ -622,6 +622,13 @@ QtObject {
             subPage: "barDock"
         },
         {
+            label: qsTr("Preview on hover"),
+            description: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "barDock"
+        },
+        {
             label: qsTr("Preview window on desktop"),
             description: qsTr("Highlight and show the window itself on the workspace while hovering over dock previews"),
             section: qsTr("Dock"),
@@ -1612,6 +1619,13 @@ QtObject {
         {
             label: qsTr("Filter by current desktop"),
             description: qsTr("Only show applications and windows belonging to the active virtual workspace"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Preview on hover"),
+            description: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"

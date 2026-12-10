@@ -46,6 +46,10 @@ Item {
     property string launchingStyle: Config.dockPanel.launchingStyle ?? "circle"
     readonly property bool isLaunching: root.tile?.isLaunching ?? false
 
+    // The window list waits for the context menu unless the dock asks for it on hover:
+    // a config written before this setting existed keeps the preview closed.
+    readonly property bool previewOnHover: root.sourcePanel === "dockPanel" ? (Config.dockPanel.previewOnHover ?? false) : (Config.bar.dock.previewOnHover ?? false)
+
     property string labelMode: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelMode : "none"
     property bool fixedLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.fixedLabelWidth : false
     property int labelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelWidth : 0
@@ -93,7 +97,7 @@ Item {
     // Both the item's own hover state and the state layer's enter report the
     // pointer arriving, so the decision to open the preview lives in one place.
     function openDockHover(): void {
-        if (!root.popouts || root.popouts.hoverSuppressed)
+        if (!root.popouts || root.popouts.hoverSuppressed || !root.previewOnHover)
             return;
         if (root.popouts.hasCurrent && root.popouts.currentName === "dockcontext")
             return;

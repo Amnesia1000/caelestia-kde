@@ -121,6 +121,15 @@ PageBase {
 
         ToggleRow {
             Layout.fillWidth: true
+            text: qsTr("Preview on hover")
+            subtext: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu")
+            reset: ({ node: GlobalConfig.bar.dock, setting: "previewOnHover" })
+            checked: Config.bar.dock.previewOnHover
+            onToggled: GlobalConfig.bar.dock.previewOnHover = checked
+        }
+
+        ToggleRow {
+            Layout.fillWidth: true
             last: true
             text: qsTr("Preview window on desktop")
             subtext: qsTr("Highlight and show the window itself on the workspace while hovering over dock previews")
