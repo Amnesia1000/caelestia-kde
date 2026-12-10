@@ -492,15 +492,59 @@ Item {
                 widget[name] = context[name];
     }
 
+    function syncRows(): void {
+        leftRowSet.sync(root.leftEntries);
+        middleRowSet.sync(root.middleEntries);
+        rightRowSet.sync(root.rightEntries);
+    }
+
+    onLeftEntriesChanged: leftRowSet.sync(root.leftEntries)
+    onMiddleEntriesChanged: middleRowSet.sync(root.middleEntries)
+    onRightEntriesChanged: rightRowSet.sync(root.rightEntries)
+
     Component.onCompleted: {
         Logger.mark("bar-ready");
         // First in, so the groups on the bar are asked before it is.
         TrayDrag.register(root, true);
+        root.syncRows();
     }
 
     Component.onDestruction: TrayDrag.unregister(root)
 
     clip: true
+
+    // The rows each zone draws, kept in step with what the bar should show. A zone is drawn
+    // from one of these rather than from the list itself, so a write that only moves an icon
+    // moves a row instead of rebuilding every delegate in the zone.
+    ListModel {
+        id: leftRows
+    }
+
+    ListModel {
+        id: middleRows
+    }
+
+    ListModel {
+        id: rightRows
+    }
+
+    BarRows {
+        id: leftRowSet
+
+        model: leftRows
+    }
+
+    BarRows {
+        id: middleRowSet
+
+        model: middleRows
+    }
+
+    BarRows {
+        id: rightRowSet
+
+        model: rightRows
+    }
 
     Timer {
         id: closeTrayTimer
@@ -529,7 +573,7 @@ Item {
         Repeater {
             id: leftRepeater
 
-            model: root.leftEntries
+            model: leftRows
             delegate: barDelegate
         }
     }
@@ -565,7 +609,7 @@ Item {
         Repeater {
             id: middleRepeater
 
-            model: root.middleEntries
+            model: middleRows
             delegate: barDelegate
         }
     }
@@ -590,7 +634,7 @@ Item {
         Repeater {
             id: rightRepeater
 
-            model: root.rightEntries
+            model: rightRows
             delegate: barDelegate
         }
     }
