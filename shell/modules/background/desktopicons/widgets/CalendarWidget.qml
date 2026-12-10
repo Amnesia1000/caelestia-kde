@@ -23,7 +23,9 @@ DesktopWidget {
 
     property date viewDate: new Date()
     property date selectedDate: new Date()
-    property date previousToday: Time.date
+    // Not bound to Time.date: the handler needs the day that just ended, and a binding
+    // would hand it the new one instead.
+    property date previousToday
 
     readonly property var selectedEvents: CalendarEvents.eventsOn(root.selectedDate)
     readonly property string agendaHint: {
@@ -52,15 +54,24 @@ DesktopWidget {
         return Time.clockTime(event.start);
     }
 
-    Component.onCompleted: CalendarEvents.refresh()
+    function isSameDay(a: date, b: date): bool {
+        return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    }
 
+    Component.onCompleted: {
+        root.previousToday = Time.date;
+        CalendarEvents.refresh();
+    }
+
+    // The widget lives for the whole session, so a day that was following today has to
+    // move on at midnight; a day picked by hand stays put.
     Connections {
         function onDateChanged(): void {
             const now = Time.date;
             const previous = root.previousToday;
-            if (now.getFullYear() === previous.getFullYear() && now.getMonth() === previous.getMonth() && now.getDate() === previous.getDate())
+            if (root.isSameDay(now, previous))
                 return;
-            if (root.selectedDate.getFullYear() === previous.getFullYear() && root.selectedDate.getMonth() === previous.getMonth() && root.selectedDate.getDate() === previous.getDate()) {
+            if (root.isSameDay(root.selectedDate, previous)) {
                 root.selectedDate = now;
                 if (root.viewDate.getFullYear() === previous.getFullYear() && root.viewDate.getMonth() === previous.getMonth())
                     root.viewDate = now;
