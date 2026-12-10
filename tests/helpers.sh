@@ -180,6 +180,43 @@ check_js() {
     [[ "$out" == "ok" ]] || fail_with_output "$message" "$out"
 }
 
+# A function in a QML singleton is JavaScript as well, once the type annotations are
+# dropped, so its behaviour can be run rather than grepped too: it is pulled out of the
+# file by name and exposed under that name, with node's assert available to the script.
+# Prints "ok" when every assertion held.
+#
+#   run_qml_function <file.qml> <functionName> <script>
+run_qml_function() {
+    local file="$1" name="$2" script="$3"
+    QML_FILE="$file" QML_FN="$name" node -e '
+const fs = require("fs");
+const assert = require("assert");
+const name = process.env.QML_FN;
+const src = fs.readFileSync(process.env.QML_FILE, "utf8");
+const m = src.match(new RegExp("function " + name + "\\([\\s\\S]*?\\n    \\}"));
+if (!m) {
+    console.log(name + " not found in " + process.env.QML_FILE);
+    process.exit(1);
+}
+const body = m[0]
+    .replace(/: real/g, "")
+    .replace(/: int/g, "")
+    .replace(/: string/g, "")
+    .replace(/: bool/g, "")
+    .replace(/\): \w+ \{/, ") {");
+const run = new Function(body + "\nreturn " + name + ";")();
+globalThis[name] = run;
+'"$script"'
+console.log("ok");' 2>&1
+}
+
+# check_qml_function <message> <file.qml> <functionName> <script>
+check_qml_function() {
+    local message="$1" out
+    out="$(run_qml_function "$2" "$3" "$4")"
+    [[ "$out" == "ok" ]] || fail_with_output "$message" "$out"
+}
+
 run_tests() {
     local fn
     while IFS= read -r fn; do
