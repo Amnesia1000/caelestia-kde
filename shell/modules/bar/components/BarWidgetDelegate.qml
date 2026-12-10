@@ -82,8 +82,6 @@ DelegateChooser {
             sourceComponent: Tray {
                 popouts: root.popouts
                 zone: trayLoader.zone
-                showTrayIcons: true
-                widgetEntries: trayLoader.systemTray ? root.bar.trayEntriesFor(trayLoader.zone) : []
                 widgetDelegate: trayLoader.systemTray ? root : null
             }
         }
@@ -319,6 +317,9 @@ DelegateChooser {
         property bool barZonePlaced: false
 
         asynchronous: false
+        // These are for the rows a layout places — the status pill, the expanded inline
+        // tray and the box each hand theirs to one. A row of the bar is placed by its
+        // BarZone instead, and inside a plain Item these attached properties do nothing.
         Layout.alignment: (root.bar ? root.bar.isHorizontal : true) ? Qt.AlignVCenter : Qt.AlignHCenter
         Layout.preferredWidth: implicitWidth
         Layout.preferredHeight: implicitHeight

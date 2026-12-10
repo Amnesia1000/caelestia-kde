@@ -17,7 +17,6 @@ Item {
     readonly property int padding: root.hasBackground && widgetItems.count > 0 ? Tokens.padding.large : (widgetItems.count > 0 ? Tokens.padding.small : 0)
     readonly property int spacing: Tokens.spacing.small
 
-    property var widgetEntries: []
     property var widgetDelegate: null
     property bool showTrayIcons: true
     property string zone: "right"
@@ -30,8 +29,6 @@ Item {
             return [];
         const extra = [];
         const seen = {};
-        for (const entry of root.widgetEntries)
-            seen[entry.id] = true;
         if (root.showTrayIcons) {
             for (const item of TrayRegistry.overflowItems) {
                 const key = TrayRegistry.keyOfItem(item);
@@ -56,7 +53,6 @@ Item {
         }
         return extra;
     }
-    readonly property var effectiveEntries: root.widgetEntries.concat(root.inlineExtraEntries)
 
     property var popouts
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
@@ -128,7 +124,7 @@ Item {
     // Where the widget a drag carries would land, or null when the row is empty: the
     // tray's icons and the bar's own share one row now, so any cell can take a drop. The
     // one being carried is not a place: dropping on its neighbour must read as a move.
-    function dropTarget(kind: string, id: string, x: real, y: real): var {
+    function dropTarget(id: string, x: real, y: real): var {
         return root.closestChild(widgetItems, x, y, child => child.id !== id);
     }
 
@@ -284,7 +280,7 @@ Item {
         // arrives in the window's space. The nearest cell takes the drop, so landing
         // between two icons still moves something. A tray icon now holds a row like any
         // other, so it is moved the same way.
-        const target = root.dropTarget(source.kind, source.kind === "icon" ? source.key : source.widgetId, x, y);
+        const target = root.dropTarget(source.kind === "icon" ? source.key : source.widgetId, x, y);
         const id = source.kind === "icon" ? TrayRegistry.rowOf(source.key) : source.widgetId;
         const beforeId = target?.id ?? "";
         if (source.kind !== "icon") {
@@ -524,7 +520,7 @@ Item {
             Repeater {
                 id: widgetItems
 
-                model: root.effectiveEntries
+                model: root.inlineExtraEntries
                 delegate: root.widgetDelegate
             }
         }
@@ -537,7 +533,7 @@ Item {
         id: dropMarker
 
         readonly property bool active: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y)
-        readonly property var slot: dropMarker.active ? root.dropTarget(TrayDrag.kind, TrayDrag.kind === "icon" ? TrayDrag.key : TrayDrag.widgetId, TrayDrag.pos.x, TrayDrag.pos.y) : null
+        readonly property var slot: dropMarker.active ? root.dropTarget(TrayDrag.kind === "icon" ? TrayDrag.key : TrayDrag.widgetId, TrayDrag.pos.x, TrayDrag.pos.y) : null
 
         visible: root.isHorizontal && dropMarker.active
         width: Tokens.padding.extraSmall

@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Caelestia.Config
 import qs.services
+import "../../services/trayplacement.js" as Placement
 
 QtObject {
     id: root
@@ -65,7 +66,7 @@ QtObject {
     // A widget dragged out of the tray lives here: it keeps its place in the
     // config, but no zone draws it, so the hidden-icons box is the only place it
     // appears until it is dragged back.
-    readonly property string trayZone: "tray"
+    readonly property string trayZone: Placement.TRAY_ZONE
 
     // The box animates the tiles it holds, and an entry recomputed into a fresh
     // object every time would rebuild its tile instead of moving it. Entries are kept

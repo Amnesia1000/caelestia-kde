@@ -9,11 +9,8 @@ import qs.services
 import qs.modules.bar
 import qs.modules.bar.components as BarComponents
 import "../../../services/trayplacement.js" as Placement
+import "../../components/rows.js" as Rows
 
-// The tray's box: the icons that are not on the bar, laid out as one grid. The grid
-// is four rows tall and as wide as the icons need, in whole columns, so it never
-// turns into a strip of one row. Nothing is reserved, so the box is exactly the cells
-// its icons need.
 Item {
     id: root
 
@@ -22,31 +19,14 @@ Item {
     property real fontScale: 1.0
     property bool ready: false
     property bool _isSidebarOpen: false
-    // The frame's room around the glyphs is the entry's to set (Content.qml), so the
-    // box does not open at a panel's margin and shrink to its own.
     readonly property real radius: Tokens.rounding.large * root.scaleOffset
 
     readonly property var items: TrayRegistry.overflowItems
-    // The icon under the pointer and what it is called. The box is a popout of its own,
-    // and a tooltip is a window: one opened over a box this small takes the hover away
-    // from the icon it was describing, so the name and the icon take turns appearing for
-    // as long as the pointer rests. The box draws the name instead, on the icon itself.
     property Item hoveredItem: null
     property string hoveredLabel: ""
-    // Every widget the box holds, in the order the bar gives them: status icons and the
-    // rest are one sequence, so a drag can put any of them in any cell.
     readonly property var widgets: BarWidgets.overflowWidgets(GlobalConfig.bar)
 
-    // What the box draws, as one list: the tray's own apps and the bar's icons together, in
-    // the order the bar's rows give them. They used to be drawn one after the other, which
-    // put every tray app in front of every other icon and left a lone app unable to be
-    // placed anywhere at all: a row is what says where it goes, in the box as on the bar.
     readonly property var cells: {
-        const rows = GlobalConfig.bar.entries ?? [];
-        const at = id => {
-            const index = rows.findIndex(row => row.id === id);
-            return index < 0 ? rows.length : index;
-        };
         const list = [];
         for (const item of root.items) {
             const key = TrayRegistry.keyOfItem(item);
@@ -54,8 +34,7 @@ Item {
                 kind: "trayItem",
                 item: item,
                 key: key,
-                id: TrayRegistry.rowOf(key),
-                index: at(TrayRegistry.rowOf(key))
+                id: TrayRegistry.rowOf(key)
             });
         }
         for (const widget of root.widgets)
@@ -63,15 +42,9 @@ Item {
                 kind: "widget",
                 item: widget,
                 key: "",
-                id: widget.id,
-                index: at(widget.id)
+                id: widget.id
             });
-        // Anything without a row of its own keeps the place its own list gave it, after the
-        // ones that have one; the original order breaks the ties so a sort cannot shuffle
-        // the rest.
-        list.forEach((cell, order) => cell.order = order);
-        list.sort((a, b) => a.index === b.index ? a.order - b.order : a.index - b.index);
-        return list;
+        return Rows.ordered(list, (GlobalConfig.bar.entries ?? []).map(entry => entry.id), cell => cell.id);
     }
 
     // The grid is as square as the icons in it, never more than four rows, and a column

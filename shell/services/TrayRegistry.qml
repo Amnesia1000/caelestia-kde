@@ -10,13 +10,9 @@ import qs.services
 import "trayicons.js" as TrayIcons
 import "trayplacement.js" as Placement
 
-// Per-icon tray state, and the one place that decides which icons the bar draws and
-// in what order. Settings live in config, keyed by the stable alias trayicons.js
-// derives, so they outlive the notifier ids that change between launches.
 Singleton {
     id: root
 
-    // The three states an icon can be in; collapsed is the default.
     readonly property var states: [
         { value: "visible", label: qsTr("Always visible"), icon: "push_pin" },
         { value: "collapsed", label: qsTr("Collapse"), icon: "expand_more" },
@@ -25,20 +21,11 @@ Singleton {
 
     readonly property string popoutPrefix: "traymenu"
 
-    // A tray icon can be dragged in among the bar's own icons, so on the bar it holds a
-    // row in the same list they use. The row names the icon by its stable key.
     readonly property string rowPrefix: "tray:"
-    // The zone a row names when the icon waits in the box rather than standing on the bar.
-    readonly property string trayZone: Placement.TRAY_ZONE
 
-    // Pids of the running notifiers, so an alias can name the app rather than the
-    // process that happens to host its icon.
     property var procNames: ({})
     property bool procRefreshPending: false
 
-    // Every icon the tray settings know about, running or not, in bar order. Two
-    // notifiers that fold onto one alias (one app, two instances) share a row: the
-    // alias is what the settings apply to.
     readonly property var entries: {
         const rows = [];
         const known = new Set();
@@ -63,19 +50,11 @@ Singleton {
         return TrayIcons.ordered(rows, GlobalConfig.bar.tray.order);
     }
 
-    // Every running icon, before the bar's state decides where it belongs.
     readonly property var liveItems: SystemTray.items.values.filter(item => item.status !== Status.Passive)
 
-    // The icons the bar draws, in bar order. Hidden icons are in neither list, so the
-    // bar and the tray popout cannot disagree about which icons exist.
     readonly property var trayItems: root.orderedItems(root.liveItems.filter(item => !root.isHidden(item)))
 
-    // In compact mode the bar only draws the icons pinned to it; the rest wait in
-    // the overflow panel. Without compact mode collapsed icons stay on the bar,
-    // and only explicitly hidden icons move to the panel.
     readonly property var visibleItems: root.orderedItems(root.liveItems.filter(item => root.stateOfItem(item) === "visible"))
-    // An icon the bar gave a row to is drawn from that row, on the bar, so the panel's
-    // own list leaves it out: the row decides where the icon is, not the state lists.
     readonly property var boxedItems: root.liveItems.filter(item => !root.keysOf(item).some(key => root.rowedKeys[key]))
     readonly property var overflowItems: root.orderedItems(root.boxedItems.filter(item => root.waitsInBox(item)))
     readonly property var barItems: GlobalConfig.bar.tray.compact ? root.visibleItems : root.trayItems
@@ -83,15 +62,11 @@ Singleton {
 
     readonly property int collapsedCount: root.trayItems.filter(item => root.isCollapsed(item)).length
 
-    // The tray icons the bar's entry list gives a place on the bar, keyed by the icon's key.
-    // A row that names the tray's own zone is the box's place for it, not the bar's: it is
-    // drawn by the box, so the box still lists the icon and only its position comes from the
-    // row.
     readonly property var rowedKeys: {
         const keys = {};
         for (const entry of GlobalConfig.bar.entries ?? []) {
             const key = root.keyOfRow(entry.id ?? "");
-            if (key.length > 0 && (entry.zone ?? "") !== root.trayZone)
+            if (key.length > 0 && (entry.zone ?? "") !== Placement.TRAY_ZONE)
                 keys[key] = true;
         }
         return keys;
@@ -102,13 +77,11 @@ Singleton {
         return [...new Set(tray.order.concat(tray.alwaysVisible, tray.hiddenIcons))];
     }
 
-    // A row naming the tray zone is where the box keeps the icon, so it is in the box whether
-    // or not the state lists pinned it to the bar; without a row the state decides.
     function waitsInBox(item: var): bool {
         const key = root.keyOfItem(item);
         const row = (GlobalConfig.bar.entries ?? []).find(entry => (entry.id ?? "") === root.rowOf(key));
         if (row)
-            return row.enabled !== false && (row.zone ?? "") === root.trayZone;
+            return row.enabled !== false && (row.zone ?? "") === Placement.TRAY_ZONE;
         return GlobalConfig.bar.tray.compact === true && root.stateOfItem(item) === "collapsed";
     }
 
@@ -133,10 +106,6 @@ Singleton {
         return TrayIcons.keyOf(item.id, item.icon, root.procNames[TrayIcons.pidOf(item.id)] ?? "");
     }
 
-    // Every name one icon answers to. The process alias only exists once `ps` has said
-    // which app a notifier belongs to, so a setting written before that names the icon by
-    // its theme icon instead; the notifier id outlives neither. Readers and writers take
-    // any of them, which keeps a place from going stale when the alias arrives.
     function keysOf(item: var): var {
         const keys = [];
         const push = key => {
@@ -256,8 +225,6 @@ Singleton {
         return root.liveItems.find(item => root.keysOf(item).includes(key)) ?? null;
     }
 
-    // The row this icon already holds, whichever alias it was written under, or the one a
-    // fresh drop should write: a drop must not leave a second row for one icon.
     function rowFor(key: string): string {
         const item = root.itemOf(key);
         const names = item ? root.keysOf(item) : [key];
@@ -274,9 +241,6 @@ Singleton {
         return `${root.popoutPrefix}${key}`;
     }
 
-    // The settings alias is shared on purpose: two live notifiers can resolve to
-    // the same key. The popout name carries the item id as well, so a second icon
-    // with the same alias cannot match the selected name and draw its menu too.
     function popoutNameOf(item: var): string {
         return `${root.popoutName(root.keyOfItem(item))}#${item.id}`;
     }
@@ -297,9 +261,6 @@ Singleton {
         proc.running = true;
     }
 
-    // Settings written before aliases existed hold notifier ids, which only the
-    // running icons can map back to an alias, so the rewrite happens as they appear.
-    // It is idempotent and leaves anything it cannot map alone.
     function migrateLegacyKeys(): void {
         const aliases = {};
         let found = false;
