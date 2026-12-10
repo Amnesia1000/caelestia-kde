@@ -27,6 +27,8 @@ QtObject {
                 root.model.insert(op.index, op.entry);
             else if (op.op === "remove")
                 root.model.remove(op.index);
+            else if (op.op === "move")
+                root.model.move(op.from, op.to, 1);
             else
                 root.model.set(op.index, op.entry);
         }

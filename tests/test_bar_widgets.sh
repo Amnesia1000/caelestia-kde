@@ -576,8 +576,10 @@ test_the_hidden_icons_box_is_icons_only() {
 test_the_bar_row_is_as_tight_as_its_icons_allow() {
     assert_file_contains "$BAR" 'readonly property real iconSpacing: Tokens.spacing.small' \
         "the gap between two icons is one number"
-    assert_file_contains "$BAR" 'columnSpacing: root.iconSpacing' \
-        "and every layout takes it from there"
+    assert_file_contains "$BAR" 'along += (isHorizontal ? item.implicitWidth : item.implicitHeight) + root.iconSpacing' \
+        "and every row is placed with that same gap after it"
+    assert_file_contains "$BAR" 'along: Math.max(0, along - (rows > 0 ? root.iconSpacing : 0))' \
+        "the zone's own length is its rows and the gaps between them, never a gap past the last"
     assert_file_not_contains "$BAR" 'columnSpacing: Tokens.spacing.medium' \
         "no zone keeps a wider gap of its own"
     assert_file_contains "$BAR" 'property real minX: leftLayout.x + leftLayout.width + Tokens.spacing.medium' \
@@ -840,11 +842,10 @@ assert.deepEqual(ops.map(o => o.op), ["set", "set", "set"]);
 assert.deepEqual(ops.map(o => o.index), [0, 1, 2]);
 '
 
-    check_js "a moved row is a removal and an insertion at its target, nothing else" "$ROW_SYNC_JS" RowSync '
+    check_js "a moved row is a move, so it keeps the item it was drawn with" "$ROW_SYNC_JS" RowSync '
 const ops = RowSync.plan(["a", "b", "c"], [{ id: "c" }, { id: "a" }, { id: "b" }]);
-assert.deepEqual(ops.map(o => o.op + ":" + o.index), ["remove:2", "insert:0", "set:1", "set:2"],
-    "only the carried row is taken out and put back");
-assert.equal(ops[1].entry.id, "c");
+assert.deepEqual(ops.map(o => o.op), ["move", "set", "set"], "only the carried row moves");
+assert.deepEqual([ops[0].from, ops[0].to], [2, 0]);
 '
 
     check_js "rows that are gone are removed, and new ones inserted where they belong" "$ROW_SYNC_JS" RowSync '
@@ -854,6 +855,11 @@ assert.deepEqual(gone.map(o => o.op + ":" + o.index), ["remove:2", "remove:0", "
 const added = RowSync.plan(["a"], [{ id: "a" }, { id: "x" }, { id: "y" }]);
 assert.deepEqual(added.map(o => o.op + ":" + o.index), ["set:0", "insert:1", "insert:2"]);
 assert.deepEqual(added.filter(o => o.op === "insert").map(o => o.entry.id), ["x", "y"]);
+'
+
+    check_js "a row carried past several others moves once, to where it ended up" "$ROW_SYNC_JS" RowSync '
+const ops = RowSync.plan(["a", "b", "c", "d"], [{ id: "d" }, { id: "a" }, { id: "b" }, { id: "c" }]);
+assert.deepEqual(ops.filter(o => o.op === "move").map(o => o.from + ">" + o.to), ["3>0"]);
 '
 
     check_js "an empty zone and a dropped row both end with no writes" "$ROW_SYNC_JS" RowSync '
@@ -869,8 +875,25 @@ assert.deepEqual(RowSync.plan([], [{ id: "a" }]), [{ op: "insert", index: 0, ent
     assert_file_contains "$BAR" 'model: leftRows' "the left zone is drawn from its row model"
     assert_file_contains "$BAR" 'model: middleRows' "the middle zone is drawn from its row model"
     assert_file_contains "$BAR" 'model: rightRows' "the right zone is drawn from its row model"
-    assert_file_contains "$BAR" 'onRightEntriesChanged: rightRowSet.sync(root.rightEntries)' \
+    assert_file_contains "$BAR" 'onRightEntriesChanged: {' \
         "every write to the entries reaches the row model"
+}
+
+test_a_row_is_written_to_its_place_so_it_can_be_taken_there() {
+    assert_file_not_contains "$BAR" 'GridLayout {' \
+        "no zone hands its rows to a layout, which would rebuild them where they land"
+    assert_file_contains "$BAR" 'implicitWidth: isHorizontal ? root.zonePlaces.left.along : root.zonePlaces.left.across' \
+        "a zone is as long as the places it hands out"
+    assert_file_contains "$BAR" 'onZonePlacesChanged: root.placeAll()' \
+        "a change in where the rows go is what moves them"
+    assert_file_contains "$BAR" 'item.barZonePlaced = true' \
+        "a row the bar placed says so, so it is animated when it moves next"
+    assert_file_contains "$DELEGATE" 'enabled: wrapper.barZonePlaced' \
+        "and only rows the bar places animate when they are moved"
+    assert_contains "$(sed -n '/Behavior on x {/,/^        }/p' "$DELEGATE")" 'Anim {' \
+        "the slide is the shared animation component, which carries the motion tokens"
+    assert_contains "$(sed -n '/Behavior on x {/,/^        }/p' "$DELEGATE")" 'Anim.DefaultSpatial' \
+        "and it uses the spatial curve a row moving sideways asks for"
 }
 
 run_tests

@@ -3,11 +3,11 @@
 // The writes that turn the rows a zone holds into the rows it should hold, in the order a
 // ListModel takes them.
 //
-// A row that only moved is written as its two halves, a removal and an insertion at the
-// target: a model cannot be told to move a row in a way every view follows. A row that is
-// still where it was keeps its item and is only rewritten, so a view following the model
-// row by row leaves everything else alone. That is what keeps a drag landing on the bar
-// from rebuilding the zone.
+// A row that moved is written as a move, so the view keeps the item it drew for that row and
+// the row can be taken to its new place rather than built again there. A row that is still
+// where it was keeps its item and is only rewritten, so a view following the model row by row
+// leaves everything else alone: that is what keeps a drag landing on the bar from rebuilding
+// the zone.
 //
 // Kept free of QML types so the ordering rules can be tested on their own; BarRows.qml
 // applies them to a model.
@@ -58,10 +58,10 @@ function plan(current, wanted) {
             continue;
         }
         if (at !== target) {
-            ops.push({ op: "remove", index: at });
-            now.splice(at, 1);
-            ops.push({ op: "insert", index: target, entry: entry });
-            now.splice(target, 0, entry.id);
+            // A move, so the row keeps the item it was drawn with and can be taken to its new
+            // place rather than built again there.
+            ops.push({ op: "move", from: at, to: target });
+            now.splice(target, 0, now.splice(at, 1)[0]);
             continue;
         }
         // In place, but its fields may have changed: which zone it belongs to, whether it

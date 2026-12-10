@@ -6,7 +6,6 @@ import "components/workspaces"
 import "components/performance"
 import "../../services/barscroll.js" as BarScroll
 import QtQuick
-import QtQuick.Layouts
 import QtQuick.Window
 import Quickshell
 import Quickshell.Services.UPower
@@ -59,6 +58,15 @@ Item {
     readonly property string dropZone: root.dropActive ? root.zoneAt(TrayDrag.pos.x, TrayDrag.pos.y) : ""
     readonly property var dropSlot: root.dropActive ? root.slotAt(root.dropZone, TrayDrag.pos.x, TrayDrag.pos.y) : null
 
+    // Where every zone puts its rows and how big each zone is. Read as one value, so a row
+    // that is written into place can also be animated to it.
+    readonly property var zonePlaces: {
+        const out = {};
+        for (const zone of ["left", "middle", "right"])
+            out[zone] = root.rowPlaces(zone);
+        return out;
+    }
+
     function trayEntriesFor(zone: string): var {
         // The tray's icons are rows of the bar now, drawn where they were put rather than
         // clustered in one cell: the cell keeps the chevron that opens the box, and the box
@@ -100,6 +108,81 @@ Item {
             return middleRepeater;
         default:
             return rightRepeater;
+        }
+    }
+
+    function zoneEntriesFor(zone: string): var {
+        switch (zone) {
+        case "left":
+            return root.leftEntries;
+        case "middle":
+            return root.middleEntries;
+        default:
+            return root.rightEntries;
+        }
+    }
+
+    // The row the bar has drawn for an id, or null while the view has not built it yet.
+    function entryItem(zone: string, id: string): var {
+        const repeater = root.zoneRepeaterFor(zone);
+        for (let i = 0; i < repeater.count; i++) {
+            const item = repeater.itemAt(i);
+            if (item && item.widgetId === id)
+                return item;
+        }
+        return null;
+    }
+
+    // Where a zone puts each of its rows and how big the zone is, measured the way the rows
+    // are drawn: along the bar by the icon's own length, across it by the longest one.
+    function rowPlaces(zone: string): var {
+        const placement = {};
+        let along = 0;
+        let across = 0;
+        let rows = 0;
+        for (const entry of root.zoneEntriesFor(zone)) {
+            const item = root.entryItem(zone, entry.id);
+            if (!item || !item.visible)
+                continue;
+            placement[entry.id] = along;
+            along += (isHorizontal ? item.implicitWidth : item.implicitHeight) + root.iconSpacing;
+            across = Math.max(across, isHorizontal ? item.implicitHeight : item.implicitWidth);
+            rows++;
+        }
+        return {
+            placement: placement,
+            along: Math.max(0, along - (rows > 0 ? root.iconSpacing : 0)),
+            across: across
+        };
+    }
+
+    // The bar draws its own rows, so a row is written to its place rather than left to a
+    // layout: it keeps the item it was drawn with and slides from where it was to where it
+    // went. The first place is written without a slide, so a row does not fly in from the
+    // corner when the bar starts.
+    function placeZone(zone: string): void {
+        const place = root.zonePlaces[zone];
+        const repeater = root.zoneRepeaterFor(zone);
+        if (!place || !repeater)
+            return;
+        for (let i = 0; i < repeater.count; i++) {
+            const item = repeater.itemAt(i);
+            if (!item)
+                continue;
+            const at = place.placement[item.widgetId];
+            if (at === undefined) {
+                item.barZonePlaced = false;
+                continue;
+            }
+            const cross = Math.max(0, Math.round((place.across - (isHorizontal ? item.implicitHeight : item.implicitWidth)) / 2));
+            if (isHorizontal) {
+                item.x = Math.round(at);
+                item.y = cross;
+            } else {
+                item.y = Math.round(at);
+                item.x = cross;
+            }
+            item.barZonePlaced = true;
         }
     }
 
@@ -496,11 +579,30 @@ Item {
         leftRowSet.sync(root.leftEntries);
         middleRowSet.sync(root.middleEntries);
         rightRowSet.sync(root.rightEntries);
+        root.placeAll();
     }
 
-    onLeftEntriesChanged: leftRowSet.sync(root.leftEntries)
-    onMiddleEntriesChanged: middleRowSet.sync(root.middleEntries)
-    onRightEntriesChanged: rightRowSet.sync(root.rightEntries)
+    function placeAll(): void {
+        for (const zone of ["left", "middle", "right"])
+            root.placeZone(zone);
+    }
+
+    onLeftEntriesChanged: {
+        leftRowSet.sync(root.leftEntries);
+        root.placeAll();
+    }
+
+    onMiddleEntriesChanged: {
+        middleRowSet.sync(root.middleEntries);
+        root.placeAll();
+    }
+
+    onRightEntriesChanged: {
+        rightRowSet.sync(root.rightEntries);
+        root.placeAll();
+    }
+
+    onZonePlacesChanged: root.placeAll()
 
     Component.onCompleted: {
         Logger.mark("bar-ready");
@@ -553,7 +655,7 @@ Item {
         onTriggered: root.closeTray()
     }
 
-    GridLayout {
+    Item {
         id: leftLayout
 
         anchors.left: isHorizontal ? parent.left : undefined
@@ -564,11 +666,8 @@ Item {
         anchors.leftMargin: isHorizontal ? root.vPadding : 0
         anchors.topMargin: !isHorizontal ? root.vPadding : 0
 
-        columns: isHorizontal ? -1 : 1
-        rows: isHorizontal ? 1 : -1
-        flow: isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
-        columnSpacing: root.iconSpacing
-        rowSpacing: root.iconSpacing
+        implicitWidth: isHorizontal ? root.zonePlaces.left.along : root.zonePlaces.left.across
+        implicitHeight: isHorizontal ? root.zonePlaces.left.across : root.zonePlaces.left.along
 
         Repeater {
             id: leftRepeater
@@ -578,7 +677,7 @@ Item {
         }
     }
 
-    GridLayout {
+    Item {
         id: middleLayout
 
         property real idealX: (parent.width - width) / 2
@@ -590,11 +689,9 @@ Item {
 
         anchors.verticalCenter: isHorizontal ? parent.verticalCenter : undefined
         anchors.horizontalCenter: !isHorizontal ? parent.horizontalCenter : undefined
-        columns: isHorizontal ? -1 : 1
-        rows: isHorizontal ? 1 : -1
-        flow: isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
-        columnSpacing: root.iconSpacing
-        rowSpacing: root.iconSpacing
+
+        implicitWidth: isHorizontal ? root.zonePlaces.middle.along : root.zonePlaces.middle.across
+        implicitHeight: isHorizontal ? root.zonePlaces.middle.across : root.zonePlaces.middle.along
 
         Binding on x {
             when: isHorizontal
@@ -614,7 +711,7 @@ Item {
         }
     }
 
-    GridLayout {
+    Item {
         id: rightLayout
 
         anchors.right: isHorizontal ? parent.right : undefined
@@ -625,11 +722,8 @@ Item {
         anchors.rightMargin: isHorizontal ? root.vPadding + showDesktop.implicitWidth : 0
         anchors.bottomMargin: !isHorizontal ? root.vPadding + showDesktop.implicitHeight : 0
 
-        columns: isHorizontal ? -1 : 1
-        rows: isHorizontal ? 1 : -1
-        flow: isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
-        columnSpacing: root.iconSpacing
-        rowSpacing: root.iconSpacing
+        implicitWidth: isHorizontal ? root.zonePlaces.right.along : root.zonePlaces.right.across
+        implicitHeight: isHorizontal ? root.zonePlaces.right.across : root.zonePlaces.right.along
 
         Repeater {
             id: rightRepeater

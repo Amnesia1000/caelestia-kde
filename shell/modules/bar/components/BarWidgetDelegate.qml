@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.Services
+import qs.components
 import qs.services
 import qs.modules.bar
 import qs.modules.bar.components
@@ -311,6 +312,11 @@ DelegateChooser {
         required property string kind
         readonly property string widgetId: id
         readonly property bool dragging: trayDrag.active
+        // The bar writes its rows to their places itself. The flag the bar sets is what says
+        // this item is one of them: it stays false until the row has been placed once, so a
+        // row does not fly in from the corner when the bar starts, and it stays false for the
+        // rows other components place, which move when their own parent says so.
+        property bool barZonePlaced: false
 
         asynchronous: false
         Layout.alignment: (root.bar ? root.bar.isHorizontal : true) ? Qt.AlignVCenter : Qt.AlignHCenter
@@ -327,6 +333,22 @@ DelegateChooser {
 
         visible: enabled
         active: enabled
+
+        Behavior on x {
+            enabled: wrapper.barZonePlaced
+
+            Anim {
+                type: Anim.DefaultSpatial
+            }
+        }
+
+        Behavior on y {
+            enabled: wrapper.barZonePlaced
+
+            Anim {
+                type: Anim.DefaultSpatial
+            }
+        }
 
         TrayDragGesture {
             id: trayDrag
