@@ -2,7 +2,7 @@
 
 How the Caelestia lock screen is packaged, drawn, and authenticated on Plasma 6.
 
-![The Caelestia lock screen](../../assets/lockscreen-screenshot.png)
+![The Caelestia lock screen](../../assets/screenshots/lock-screen.webp)
 
 ## Why a Plasma shell package
 
