@@ -32,6 +32,10 @@ Item {
 
     readonly property int vPadding: Tokens.padding.large
 
+    // The gap between two icons on the bar. It is the layouts' own spacing rather than
+    // padding inside each icon, so the row is as tight as the icons allow.
+    readonly property real iconSpacing: Tokens.spacing.small
+
     readonly property real rawScale: !isNaN(Config.bar.scale) ? Config.bar.scale : 1.0
     readonly property real barScale: rawScale < 1.0 ? Math.sqrt(Math.max(0.1, rawScale)) : rawScale
     readonly property int thickness: Math.round(Tokens.sizes.bar.innerWidth * barScale)
@@ -362,8 +366,8 @@ Item {
         columns: isHorizontal ? -1 : 1
         rows: isHorizontal ? 1 : -1
         flow: isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
-        columnSpacing: Tokens.spacing.medium
-        rowSpacing: Tokens.spacing.medium
+        columnSpacing: root.iconSpacing
+        rowSpacing: root.iconSpacing
 
         Repeater {
             id: leftRepeater
@@ -388,8 +392,8 @@ Item {
         columns: isHorizontal ? -1 : 1
         rows: isHorizontal ? 1 : -1
         flow: isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
-        columnSpacing: Tokens.spacing.medium
-        rowSpacing: Tokens.spacing.medium
+        columnSpacing: root.iconSpacing
+        rowSpacing: root.iconSpacing
 
         Binding on x {
             when: isHorizontal
@@ -423,8 +427,8 @@ Item {
         columns: isHorizontal ? -1 : 1
         rows: isHorizontal ? 1 : -1
         flow: isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
-        columnSpacing: Tokens.spacing.medium
-        rowSpacing: Tokens.spacing.medium
+        columnSpacing: root.iconSpacing
+        rowSpacing: root.iconSpacing
 
         Repeater {
             id: rightRepeater

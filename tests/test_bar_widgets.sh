@@ -560,6 +560,17 @@ test_the_hidden_icons_box_is_icons_only() {
         "and reports where the pointer is on the screen, so the drop can be resolved"
 }
 
+test_the_bar_row_is_as_tight_as_its_icons_allow() {
+    assert_file_contains "$BAR" 'readonly property real iconSpacing: Tokens.spacing.small' \
+        "the gap between two icons is one number"
+    assert_file_contains "$BAR" 'columnSpacing: root.iconSpacing' \
+        "and every layout takes it from there"
+    assert_file_not_contains "$BAR" 'columnSpacing: Tokens.spacing.medium' \
+        "no zone keeps a wider gap of its own"
+    assert_file_contains "$BAR" 'property real minX: leftLayout.x + leftLayout.width + Tokens.spacing.medium' \
+        "while the room between the three zones stays as it was"
+}
+
 test_the_tray_marks_a_drop_with_a_bar_not_a_ring() {
     assert_file_not_contains "$TRAY" 'border.width: root.dropTargetActive' \
         "an empty tray marks where a drop lands with the same bar as a full one, not a ring around the hole it leaves"
