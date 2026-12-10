@@ -8,6 +8,7 @@ import Quickshell.Services.SystemTray
 import Caelestia.Config
 import qs.services
 import "trayicons.js" as TrayIcons
+import "trayplacement.js" as Placement
 
 // Per-icon tray state, and the one place that decides which icons the bar draws and
 // in what order. Settings live in config, keyed by the stable alias trayicons.js
@@ -27,6 +28,8 @@ Singleton {
     // A tray icon can be dragged in among the bar's own icons, so on the bar it holds a
     // row in the same list they use. The row names the icon by its stable key.
     readonly property string rowPrefix: "tray:"
+    // The zone a row names when the icon waits in the box rather than standing on the bar.
+    readonly property string trayZone: Placement.TRAY_ZONE
 
     // Pids of the running notifiers, so an alias can name the app rather than the
     // process that happens to host its icon.
@@ -74,18 +77,21 @@ Singleton {
     // An icon the bar gave a row to is drawn from that row, on the bar, so the panel's
     // own list leaves it out: the row decides where the icon is, not the state lists.
     readonly property var boxedItems: root.liveItems.filter(item => !root.keysOf(item).some(key => root.rowedKeys[key]))
-    readonly property var overflowItems: root.orderedItems(root.boxedItems.filter(item => GlobalConfig.bar.tray.compact && root.stateOfItem(item) === "collapsed"))
+    readonly property var overflowItems: root.orderedItems(root.boxedItems.filter(item => root.waitsInBox(item)))
     readonly property var barItems: GlobalConfig.bar.tray.compact ? root.visibleItems : root.trayItems
     readonly property int overflowCount: root.overflowItems.length
 
     readonly property int collapsedCount: root.trayItems.filter(item => root.isCollapsed(item)).length
 
-    // The tray icons the bar's entry list holds a place for, keyed by the icon's key.
+    // The tray icons the bar's entry list gives a place on the bar, keyed by the icon's key.
+    // A row that names the tray's own zone is the box's place for it, not the bar's: it is
+    // drawn by the box, so the box still lists the icon and only its position comes from the
+    // row.
     readonly property var rowedKeys: {
         const keys = {};
         for (const entry of GlobalConfig.bar.entries ?? []) {
             const key = root.keyOfRow(entry.id ?? "");
-            if (key.length > 0)
+            if (key.length > 0 && (entry.zone ?? "") !== root.trayZone)
                 keys[key] = true;
         }
         return keys;
@@ -94,6 +100,16 @@ Singleton {
     readonly property var configuredKeys: {
         const tray = GlobalConfig.bar.tray;
         return [...new Set(tray.order.concat(tray.alwaysVisible, tray.hiddenIcons))];
+    }
+
+    // A row naming the tray zone is where the box keeps the icon, so it is in the box whether
+    // or not the state lists pinned it to the bar; without a row the state decides.
+    function waitsInBox(item: var): bool {
+        const key = root.keyOfItem(item);
+        const row = (GlobalConfig.bar.entries ?? []).find(entry => (entry.id ?? "") === root.rowOf(key));
+        if (row)
+            return row.enabled !== false && (row.zone ?? "") === root.trayZone;
+        return GlobalConfig.bar.tray.compact === true && root.stateOfItem(item) === "collapsed";
     }
 
     function orderedItems(items: var): var {

@@ -622,16 +622,12 @@ test_a_drop_lands_anywhere_on_the_bar() {
         "the bar takes drops of its own, asked after the groups it holds rather than instead of them"
     assert_file_contains "$BAR" 'root.groupTakesDrop(x, y)' \
         "so a group that will take the drop keeps it, and keeps the marker that says so"
-    assert_file_contains "$BAR" 'BarPlacements.setPlacement(id, intoTray ? BarPlacements.trayZone : "bar", {' \
+    assert_file_contains "$BAR" 'BarPlacements.setPlacement(id, "bar", {' \
         "a drop on the bar writes a place like any other"
-    assert_file_contains "$BAR" 'zone: intoTray ? undefined : zone,' \
+    assert_file_contains "$BAR" 'zone: zone,' \
         "in the zone the pointer was in, so an icon can be put left, middle or right"
-    assert_file_contains "$BAR" 'const intoTray = slot !== null && slot.id === "tray" && TrayRegistry.keyOfRow(id).length > 0;' \
-        "while a drop on the tray's own cell goes back into the tray, which draws the tray's own icons alone"
-    assert_file_contains "$BAR" 'const beforeId = inner?.id ?? (intoTray ? "" : slot?.id ?? "");' \
-        "and every other drop lands in front of the icon it was dropped on, or at the end of that zone"
-    assert_file_contains "$BAR" 'function trayIconAt(x: real, y: real): var {' \
-        "a drop on the tray's cell asks the tray which of its icons it landed on, so the tray reorders the same way"
+    assert_file_contains "$BAR" 'const beforeId = slot?.id ?? "";' \
+        "and in front of the icon the line marks, or at the end of that zone"
     assert_file_contains "$BAR" 'id: dropMarker' \
         "with the same insertion line the tray draws at the slot it would take"
 }

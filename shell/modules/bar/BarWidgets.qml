@@ -348,7 +348,10 @@ QtObject {
                     pushedTray = true;
                 }
             } else if (entry.kind === "trayItem") {
-                continue;
+                // A tray icon with a row on the bar is drawn where it was put, like any other
+                // row: the tray's cell is the chevron that opens the box, not a cluster of
+                // icons.
+                model.push(...root.normalizedEntries([entry], zone));
             } else if (entry.id === "statusIcons") {
                 if (!pushedStatus) {
                     model.push({ id: "statusIcons", kind: "statusIcons", enabled: true, zone: zone, systemTray: false, draggable: false });
@@ -360,14 +363,26 @@ QtObject {
                 model.push(...root.normalizedEntries([entry], zone));
             }
         }
+
+        // The tray's icons that hold no row of their own stand where the tray is, unless
+        // compact mode is waiting them in the box.
+        if (!GlobalConfig.bar.tray.compact && zone === root.trayZone()) {
+            const placed = {};
+            for (const entry of root.viewEntries(node)) {
+                const key = TrayRegistry.keyOfRow(entry.id ?? "");
+                if (key.length > 0)
+                    placed[key] = true;
+            }
+            model.push(...root.trayEntries(placed, zone, false));
+        }
         return model;
     }
 
-    // Standalone tray on the bar holds only pinned tray items in its zone.
-    function trayBarItemsFor(node: var, zone: string): var {
-        return root.normalizedEntries(root.zoneEntries(root.viewEntries(node), zone)
-            .filter(entry => entry.kind === "trayItem"), zone)
-            .map(entry => Object.assign(entry, { draggable: true }));
+    // Where the bar keeps its tray cell: the tray's icons without a row of their own take
+    // their places beside it.
+    function trayZone(): string {
+        const tray = (GlobalConfig.bar.entries ?? []).find(entry => entry.id === "tray" && entry.enabled !== false);
+        return tray ? (tray.zone ?? "right") : "right";
     }
 
     // Status icons pill holds status icons and any allowed widgets placed inside it.
@@ -385,7 +400,9 @@ QtObject {
         const cache = root.overflowCache;
         let index = 0;
         for (const entry of root.viewEntries(node)) {
-            if (entry.enabled === false || entry.zone !== root.trayZone || !root.isKnown(entry.id) || entry.id === "tray" || !root.saysSomething(entry.id))
+            // The tray's own icons are listed by the tray, so a row of theirs is not a second
+            // cell here.
+            if (entry.enabled === false || entry.zone !== root.trayZone || !root.isKnown(entry.id) || entry.id === "tray" || entry.kind === "trayItem" || !root.saysSomething(entry.id))
                 continue;
             const kind = entry.kind ?? entry.id;
             const reused = cache[entry.id];

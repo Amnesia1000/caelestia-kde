@@ -49,9 +49,6 @@ Item {
     property var leftEntries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "left")
     property var middleEntries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "middle")
     property var rightEntries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "right")
-    readonly property var leftTrayEntries: BarWidgets.trayBarItemsFor({ entries: Config.bar.entries }, "left")
-    readonly property var middleTrayEntries: BarWidgets.trayBarItemsFor({ entries: Config.bar.entries }, "middle")
-    readonly property var rightTrayEntries: BarWidgets.trayBarItemsFor({ entries: Config.bar.entries }, "right")
     readonly property var leftStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "left")
     readonly property var middleStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "middle")
     readonly property var rightStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "right")
@@ -60,14 +57,14 @@ Item {
     // their own drops, so this answers only for the rest of it.
     readonly property bool dropActive: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y)
     readonly property string dropZone: root.dropActive ? root.zoneAt(TrayDrag.pos.x, TrayDrag.pos.y) : ""
-    readonly property var dropSlot: root.dropActive ? root.targetSlot() : null
+    readonly property var dropSlot: root.dropActive ? root.slotAt(root.dropZone, TrayDrag.pos.x, TrayDrag.pos.y) : null
 
     function trayEntriesFor(zone: string): var {
-        if (zone === "left")
-            return leftTrayEntries;
-        if (zone === "middle")
-            return middleTrayEntries;
-        return rightTrayEntries;
+        // The tray's icons are rows of the bar now, drawn where they were put rather than
+        // clustered in one cell: the cell keeps the chevron that opens the box, and the box
+        // holds what is not pinned to the bar.
+        void zone;
+        return [];
     }
 
     function statusEntriesFor(zone: string): var {
@@ -140,16 +137,8 @@ Item {
 
     // The icon the drop goes in front of, or null for the end of the zone. The icon being
     // carried is not a place of its own: it is still drawn where it was picked up from, and
-    // against its own edge every small move would read as "no move". A tray icon on the bar
-    // lives in the tray's cell, which is the one place the bar draws tray icons in, so that
-    // is where the line and the drop both point whatever zone the pointer is over.
+    // against its own edge every small move would read as "no move".
     function slotAt(zone: string, x: real, y: real): var {
-        if (TrayDrag.kind === "icon") {
-            const tray = root.trayCell();
-            if (tray)
-                return tray;
-        }
-
         const layout = root.zoneLayoutFor(zone);
         const repeater = root.zoneRepeaterFor(zone);
         const scene = TrayDrag.toLocal(root.Window.window, x, y);
@@ -169,7 +158,8 @@ Item {
         return null;
     }
 
-    // The bar's tray cell, wherever the tray has been placed.
+    // The bar's tray cell: the chevron that opens the box. It holds no icons of its own now
+    // that the tray's icons are rows, so nothing here reads them out of it.
     function trayCell(): var {
         for (const zone of ["left", "middle", "right"]) {
             const repeater = root.zoneRepeaterFor(zone);
@@ -180,18 +170,6 @@ Item {
             }
         }
         return null;
-    }
-
-    // What the line marks: the icon inside the tray when the drop goes in there, so it says
-    // which of the tray's icons it lands in front of rather than only naming the cell.
-    function targetSlot(): var {
-        const slot = root.slotAt(root.zoneAt(TrayDrag.pos.x, TrayDrag.pos.y), TrayDrag.pos.x, TrayDrag.pos.y);
-        if (slot && slot.id === "tray") {
-            const inner = root.trayIconAt(TrayDrag.pos.x, TrayDrag.pos.y);
-            if (inner)
-                return inner;
-        }
-        return slot;
     }
 
     // The row of whatever a drag is carrying, so it is not offered to itself as a place.
@@ -227,26 +205,6 @@ Item {
     }
 
 
-    // The tray is one row on the bar and a row of icons inside it, so a drop on the tray's
-    // cell asks the tray which icon it landed on: that icon is what says where in the tray
-    // the drop goes, the same way a drop elsewhere on the bar lands in front of the icon it
-    // landed on.
-    function trayIconAt(x: real, y: real): var {
-        const p = root.barPoint(x, y);
-        for (const zone of ["left", "middle", "right"]) {
-            const repeater = root.zoneRepeaterFor(zone);
-            for (let i = 0; i < repeater.count; i++) {
-                const child = repeater.itemAt(i);
-                if (!child || !child.visible || child.id !== "tray" || !child.item)
-                    continue;
-                const inner = child.item.widgetAt ? child.item.widgetAt(root, p.x, p.y) : null;
-                if (inner)
-                    return inner;
-            }
-        }
-        return null;
-    }
-
     function trayDrop(source: var, x: real, y: real): void {
         if (!source)
             return;
@@ -254,15 +212,11 @@ Item {
         const zone = root.zoneAt(x, y);
         const slot = root.slotAt(zone, x, y);
         const id = source.kind === "icon" ? TrayRegistry.rowOf(source.key) : source.widgetId;
-        // Dropped on the tray's own cell, a tray icon goes back into the tray rather than
-        // beside it: the tray is a place an icon can be put in, and it is the only way back
-        // to the one it came from once the cell has no icons of its own to aim at. Nothing
-        // else belongs in the tray, which draws the tray's own icons alone.
-        const intoTray = slot !== null && slot.id === "tray" && TrayRegistry.keyOfRow(id).length > 0;
-        const inner = intoTray ? root.trayIconAt(x, y) : null;
-        const beforeId = inner?.id ?? (intoTray ? "" : slot?.id ?? "");
-        BarPlacements.setPlacement(id, intoTray ? BarPlacements.trayZone : "bar", {
-            zone: intoTray ? undefined : zone,
+        // The tray's cell is the chevron that opens the box, not a place icons are drawn in:
+        // a drop on the bar is a row of the bar, in front of the icon the line marks.
+        const beforeId = slot?.id ?? "";
+        BarPlacements.setPlacement(id, "bar", {
+            zone: zone,
             beforeId: beforeId,
             // A tray icon that lands on another tray icon is ordered by the tray's own
             // list as well, which is what a row of icons beside each other is drawn from.
