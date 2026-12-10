@@ -105,7 +105,7 @@ StyledRect {
                 anchors.centerIn: parent
                 width: parent.width - ring.strokeWidth * 2 - Tokens.padding.extraSmall
                 height: width
-                radius: width / 2
+                radius: Tokens.rounding.full
                 color: Colours.palette.m3surfaceContainerHighest
 
                 Item {
@@ -138,7 +138,7 @@ StyledRect {
                         source: root.artUrl
 
                         NumberAnimation on rotation {
-                            running: root.artUrl !== ""
+                            running: root.artUrl !== "" && Tokens.anim.enabled
                             from: 0
                             to: 360
                             duration: 24000

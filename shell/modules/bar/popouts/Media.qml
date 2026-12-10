@@ -219,7 +219,7 @@ Item {
                         anchors.fill: parent
 
                         NumberAnimation on rotation {
-                            running: root.available
+                            running: root.available && Tokens.anim.enabled
                             from: 0
                             to: 360
                             duration: 16000
@@ -228,7 +228,7 @@ Item {
 
                         Rectangle {
                             anchors.fill: parent
-                            radius: width / 2
+                            radius: Tokens.rounding.full
                             color: "#17171b"
                             border.width: 1
                             border.color: Qt.alpha("#ffffff", 0.18)
@@ -243,7 +243,7 @@ Item {
                                 anchors.centerIn: parent
                                 width: vinyl.width * modelData
                                 height: width
-                                radius: width / 2
+                                radius: Tokens.rounding.full
                                 color: "transparent"
                                 border.width: 1
                                 border.color: Qt.alpha("#ffffff", 0.10)
@@ -293,7 +293,7 @@ Item {
                             anchors.centerIn: parent
                             width: Math.max(5, Math.round(vinyl.width * 0.035))
                             height: width
-                            radius: width / 2
+                            radius: Tokens.rounding.full
                             color: Colours.palette.m3surfaceContainer
                             border.width: 1
                             border.color: Qt.alpha("#ffffff", 0.16)
