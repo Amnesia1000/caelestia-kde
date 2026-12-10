@@ -13,8 +13,6 @@ A desktop shell for KDE Plasma 6
 
 </div>
 
-A short recording of the shell in use:
-
 <!-- markdownlint-disable-next-line MD034 -- a bare URL is what GitHub turns into an inline video player -->
 https://github.com/user-attachments/assets/38b24e7f-fdd9-43db-872b-8c0ac23a44fd
 
