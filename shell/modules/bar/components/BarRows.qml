@@ -1,4 +1,5 @@
 import QtQuick
+import "rowsync.js" as RowSync
 
 // The rows a zone of the bar draws, kept in a ListModel so the view can follow them row by
 // row.
@@ -12,43 +13,22 @@ QtObject {
 
     required property ListModel model
 
-    function indexOf(id: string): int {
-        for (let i = 0; i < root.model.count; i++) {
-            if (root.model.get(i).id === id)
-                return i;
-        }
-        return -1;
+    readonly property var ids: {
+        const out = [];
+        for (let i = 0; i < root.model.count; i++)
+            out.push(root.model.get(i).id);
+        return out;
     }
 
     function sync(entries: var): void {
-        const want = entries ?? [];
-
-        // What is no longer there goes first, so the rows after it line up with the wanted
-        // order before anything is moved into place.
-        for (let i = root.model.count - 1; i >= 0; i--) {
-            const id = root.model.get(i).id;
-            if (want.some(entry => entry.id === id))
-                continue;
-            root.model.remove(i);
-        }
-
-        for (let target = 0; target < want.length; target++) {
-            const entry = want[target];
-            const at = root.indexOf(entry.id);
-            if (at < 0) {
-                root.model.insert(target, entry);
-                continue;
-            }
-            if (at !== target) {
-                // A move is written as its two halves: a view that only follows rows being
-                // added and removed would otherwise leave the row where it was.
-                root.model.remove(at);
-                root.model.insert(target, entry);
-                continue;
-            }
-            // In place, but its fields may have changed: which zone it belongs to, whether
-            // it says anything, what it is called.
-            root.model.set(target, entry);
+        const ops = RowSync.plan(root.ids, entries ?? []);
+        for (const op of ops) {
+            if (op.op === "insert")
+                root.model.insert(op.index, op.entry);
+            else if (op.op === "remove")
+                root.model.remove(op.index);
+            else
+                root.model.set(op.index, op.entry);
         }
     }
 }

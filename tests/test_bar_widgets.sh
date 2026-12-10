@@ -19,6 +19,8 @@ POPOUTS="$REPO_ROOT/shell/modules/bar/popouts/Content.qml"
 STATUS_ICON="$REPO_ROOT/shell/modules/bar/components/StatusIcon.qml"
 BAR_ICON="$REPO_ROOT/shell/modules/bar/components/BarIcon.qml"
 KEEP_AWAKE="$REPO_ROOT/shell/modules/bar/components/KeepAwakeWidget.qml"
+BAR_ROWS="$REPO_ROOT/shell/modules/bar/components/BarRows.qml"
+ROW_SYNC_JS="$REPO_ROOT/shell/modules/bar/components/rowsync.js"
 GESTURE="$REPO_ROOT/shell/modules/bar/components/TrayDragGesture.qml"
 CONFIG="$REPO_ROOT/shell/plugin/src/Caelestia/Config/barconfig.hpp"
 EDITOR="$REPO_ROOT/shell/modules/nexus/pages/panels/taskbar/BarComponents.qml"
@@ -824,6 +826,51 @@ test_bar_interaction_area_reveals_on_bottom_and_right() {
         "bar reach on right must offset by clampedThickness so collapsed bars reveal on hover"
     assert_file_contains "$INTERACTIONS" 'y > bar.y + bar.height - bar.clampedThickness && x >= bar.x && x <= bar.x + bar.width' \
         "bar reach on bottom must offset by clampedThickness so collapsed bars reveal on hover"
+}
+
+test_a_zone_rewrites_only_the_rows_that_changed() {
+    if ! command -v node >/dev/null 2>&1; then
+        skip_test "node is not available"
+        return 0
+    fi
+
+    check_js "a row that stays where it is gets rewritten, never rebuilt" "$ROW_SYNC_JS" RowSync '
+const ops = RowSync.plan(["a", "b", "c"], [{ id: "a" }, { id: "b" }, { id: "c" }]);
+assert.deepEqual(ops.map(o => o.op), ["set", "set", "set"]);
+assert.deepEqual(ops.map(o => o.index), [0, 1, 2]);
+'
+
+    check_js "a moved row is a removal and an insertion at its target, nothing else" "$ROW_SYNC_JS" RowSync '
+const ops = RowSync.plan(["a", "b", "c"], [{ id: "c" }, { id: "a" }, { id: "b" }]);
+assert.deepEqual(ops.map(o => o.op + ":" + o.index), ["remove:2", "insert:0", "set:1", "set:2"],
+    "only the carried row is taken out and put back");
+assert.equal(ops[1].entry.id, "c");
+'
+
+    check_js "rows that are gone are removed, and new ones inserted where they belong" "$ROW_SYNC_JS" RowSync '
+const gone = RowSync.plan(["a", "b", "c"], [{ id: "b" }]);
+assert.deepEqual(gone.map(o => o.op + ":" + o.index), ["remove:2", "remove:0", "set:0"],
+    "removals run from the end so the surviving row keeps its index");
+const added = RowSync.plan(["a"], [{ id: "a" }, { id: "x" }, { id: "y" }]);
+assert.deepEqual(added.map(o => o.op + ":" + o.index), ["set:0", "insert:1", "insert:2"]);
+assert.deepEqual(added.filter(o => o.op === "insert").map(o => o.entry.id), ["x", "y"]);
+'
+
+    check_js "an empty zone and a dropped row both end with no writes" "$ROW_SYNC_JS" RowSync '
+assert.deepEqual(RowSync.plan([], []), []);
+assert.deepEqual(RowSync.plan(["a"], []), [{ op: "remove", index: 0 }]);
+assert.deepEqual(RowSync.plan([], [{ id: "a" }]), [{ op: "insert", index: 0, entry: { id: "a" } }]);
+'
+
+    # The writes have to be applied in the order they are planned, and the zone has to be
+    # drawn from the model rather than from the list, or there is nothing incremental about it.
+    assert_file_contains "$BAR_ROWS" 'RowSync.plan(root.ids, entries' \
+        "the zone's rows are diffed against the ids the model holds"
+    assert_file_contains "$BAR" 'model: leftRows' "the left zone is drawn from its row model"
+    assert_file_contains "$BAR" 'model: middleRows' "the middle zone is drawn from its row model"
+    assert_file_contains "$BAR" 'model: rightRows' "the right zone is drawn from its row model"
+    assert_file_contains "$BAR" 'onRightEntriesChanged: rightRowSet.sync(root.rightEntries)' \
+        "every write to the entries reaches the row model"
 }
 
 run_tests
