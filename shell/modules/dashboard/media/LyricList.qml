@@ -18,14 +18,21 @@ Item {
     readonly property real fadeAmount: 0.1
     property list<string> lyricList: Lyrics.lyrics
 
+    // The player whose lyrics to show. Defaults to the active one, so the
+    // dashboard renders exactly as before; embedders (e.g. the bar media
+    // popout) pass the player they follow instead.
+    property var player: Players.active
+
     function reloadTrack() {
-        const p = Players.active;
+        const p = root.player;
         if (p) {
             Lyrics.setTrack(p.trackArtist, p.trackTitle, p.trackAlbum, p.length);
         } else {
             Lyrics.clearTrack();
         }
     }
+
+    onPlayerChanged: root.reloadTrack()
 
     Component.onCompleted: {
         root.reloadTrack();
@@ -174,7 +181,7 @@ Item {
         function onTrackAlbumChanged() { root.reloadTrack(); }
         function onLengthChanged() { root.reloadTrack(); }
 
-        target: Players.active
+        target: root.player
         ignoreUnknownSignals: true
     }
 
@@ -259,7 +266,7 @@ Item {
         Component.onCompleted: {
             currentIndex = Qt.binding(() => {
                 model;
-                return Lyrics.indexForTime(Players.active?.position ?? 0);
+                return Lyrics.indexForTime(root.player?.position ?? 0);
             });
             positionViewAtIndex(currentIndex, ListView.Center);
         }
@@ -305,10 +312,10 @@ Item {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
-                    if (Players.active) {
+                    if (root.player) {
                         const time = Lyrics.timeForIndex(lyric.index);
                         if (time >= 0) {
-                            Players.active.position = time + Lyrics.offset + 0.01;
+                            root.player.position = time + Lyrics.offset + 0.01;
                         }
                     }
                 }
