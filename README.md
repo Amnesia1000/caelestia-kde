@@ -22,7 +22,7 @@ Lead Developers:
 [ladybug-me](https://github.com/ladybug-me), [0xSolanaceae](https://github.com/0xSolanaceae)
 
 > [!IMPORTANT]
-> Report problems with the KDE port in this repo. The upstream Caelestia developers don't maintain it.
+> Report problems with the KDE port in this repo. This is an unofficial port, so the Hyprland folks can't help you.
 
 ## What's included
 
