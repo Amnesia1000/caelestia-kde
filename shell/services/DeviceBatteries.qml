@@ -48,7 +48,19 @@ Singleton {
         const gone = root.present.filter(prev => !listed.some(d => d.nativePath === prev.nativePath)).map(d => Object.assign(root.lastSeen[d.nativePath] ?? root.snapshotOf(d), {
             goneAt: now
         }));
-        const kept = root.kept.filter(k => now - k.goneAt <= root.grace && !listed.some(d => d.nativePath === k.nativePath)).concat(gone);
+        // A device that slept and woke again comes back under a new native path, so what is
+        // kept for the path it used to have has to give way to the live device rather than
+        // be drawn beside it as a second icon.
+        const kept = [];
+        for (const entry of gone.concat(root.kept)) {
+            if (now - entry.goneAt > root.grace)
+                continue;
+            const id = root.identityOf(entry);
+            if (listed.some(d => root.identityOf(d) === id) || kept.some(k => root.identityOf(k) === id))
+                continue;
+            kept.push(entry);
+        }
+
         root.present = listed;
         root.kept = kept;
 
@@ -72,6 +84,16 @@ Singleton {
 
     function isPeripheral(device: var): bool {
         return !device.isLaptopBattery && device.type !== UPowerDeviceType.LinePower && device.isPresent && !(Config.bar.status.peripheralBatteryExcluded ?? []).some(e => e === device.model || e === device.nativePath); // qmllint disable unresolved-type
+    }
+
+    /// What makes two entries the same device. A wireless one is re-enumerated as it wakes
+    /// (hidpp_battery_79, then hidpp_battery_80), so the path it reports under is not what
+    /// makes it the device already on the bar: its model is, or failing that the path with
+    /// the index cut off.
+    function identityOf(device: var): string {
+        const model = device && device.model ? String(device.model) : "";
+        const name = model.length > 0 ? model : String(device ? device.nativePath ?? "" : "").replace(/_\d+$/, "");
+        return `${name}/${device ? device.type : ""}`;
     }
 
     /// The glyph that names a device for what it is, so a mouse's charge does not read as

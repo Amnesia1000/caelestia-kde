@@ -203,6 +203,7 @@ const body = m[0]
     .replace(/: int/g, "")
     .replace(/: string/g, "")
     .replace(/: bool/g, "")
+    .replace(/: var/g, "")
     .replace(/\): \w+ \{/, ") {");
 const run = new Function(body + "\nreturn " + name + ";")();
 globalThis[name] = run;

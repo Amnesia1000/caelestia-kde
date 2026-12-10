@@ -15,7 +15,7 @@ SRC="$(cat "$SERVICE")"
 test_a_device_that_stops_reporting_is_kept_for_a_moment() {
     assert_contains "$SRC" 'readonly property int grace: 120000' "a sleeping device keeps its icon for two minutes"
     assert_contains "$SRC" 'property var kept: []' "what it reported is kept beside the live list"
-    assert_contains "$SRC" 'const kept = root.kept.filter(k => now - k.goneAt <= root.grace' "and forgotten once the grace runs out"
+    assert_contains "$SRC" 'if (now - entry.goneAt > root.grace)' "and forgotten once the grace runs out"
     assert_contains "$SRC" 'onTriggered: root.refresh()' "a sweep picks up what comes and goes"
 }
 
@@ -35,6 +35,27 @@ test_a_device_is_named_by_its_own_glyph() {
     assert_contains "$SRC" 'return "mouse";' "drawn as one"
     assert_contains "$SRC" 'device.type !== UPowerDeviceType.LinePower' "a charger is not a device battery"
     assert_contains "$SRC" 'device.isPresent' "and a device that is gone is not listed twice"
+}
+
+test_a_device_that_comes_back_under_a_new_path_is_still_one_device() {
+    check_qml_function "a wireless device is the device it was, whatever path it wakes up under" "$SERVICE" identityOf '
+const mouse = { model: "MX Master 3S", type: 5, nativePath: "hidpp_battery_79" };
+const again = { model: "MX Master 3S", type: 5, nativePath: "hidpp_battery_80" };
+const keyboard = { model: "MX Keys", type: 4, nativePath: "hidpp_battery_80" };
+assert.strictEqual(identityOf(mouse), identityOf(again));
+assert.notStrictEqual(identityOf(mouse), identityOf(keyboard));
+
+const unnamed = { model: "", type: 5, nativePath: "hidpp_battery_79" };
+const unnamedAgain = { model: "", type: 5, nativePath: "hidpp_battery_80" };
+assert.strictEqual(identityOf(unnamed), identityOf(unnamedAgain));
+assert.strictEqual(identityOf({ model: null, type: 5, nativePath: "hidpp_battery_81" }), identityOf(unnamed));'
+}
+
+test_what_is_kept_gives_way_to_the_live_device() {
+    assert_contains "$SRC" 'listed.some(d => root.identityOf(d) === id)' \
+        "the entry kept for a sleeping device is not drawn beside the device once it is back"
+    assert_contains "$SRC" 'kept.some(k => root.identityOf(k) === id)' \
+        "and a device kept twice is drawn once"
 }
 
 test_the_bar_draws_the_device_not_a_second_battery() {
