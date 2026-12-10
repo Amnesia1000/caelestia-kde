@@ -576,7 +576,7 @@ test_the_hidden_icons_box_is_icons_only() {
 test_the_bar_row_is_as_tight_as_its_icons_allow() {
     assert_file_contains "$BAR" 'readonly property real iconSpacing: Tokens.spacing.small' \
         "the gap between two icons is one number"
-    assert_file_contains "$BAR" 'along += (isHorizontal ? row.item.implicitWidth : row.item.implicitHeight) + root.iconSpacing' \
+    assert_file_contains "$BAR" 'along += root.rowLength(row.item) + root.iconSpacing' \
         "and every row is placed with that same gap after it"
     assert_file_contains "$BAR" 'const length = Math.max(0, along - (rows.length > 0 ? root.iconSpacing : 0))' \
         "the zone's own length is its rows and the gaps between them, never a gap past the last"
@@ -902,6 +902,8 @@ test_a_row_is_written_to_its_place_so_it_can_be_taken_there() {
     # another one now goes and end up drawn on top of it.
     assert_file_contains "$BAR" 'at: at < 0 ? order.length : at' \
         "every row the bar can see is placed, named by the entries or not"
+    assert_file_contains "$BAR" 'if (!item || !item.visible || root.rowLength(item) <= 0)' \
+        "and a row with no length of its own takes no place, so an empty group leaves no gap"
     assert_file_contains "$BAR" 'item.barZonePlaced = true' \
         "a row the bar placed says so, so it is animated when it moves next"
     assert_file_contains "$DELEGATE" 'enabled: wrapper.barZonePlaced' \

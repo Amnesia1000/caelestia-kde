@@ -138,8 +138,10 @@ Item {
     // layout: it keeps the item it was drawn with and slides from where it was to where it
     // went. Every row the bar can see is placed, ordered by the entries and with any row the
     // entries do not name after them, so a row is never left sitting where another one now
-    // goes. The first place is written without a slide, so a row does not fly in from the
-    // corner when the bar starts.
+    // goes. A row with no length of its own — a group holding nothing just now — takes no
+    // place either, or the gap on each side of it would read as one wide gap. The first place
+    // is written without a slide, so a row does not fly in from the corner when the bar
+    // starts.
     function placeZone(zone: string): void {
         const repeater = root.zoneRepeaterFor(zone);
         const layout = root.zoneLayoutFor(zone);
@@ -150,7 +152,7 @@ Item {
         const rows = [];
         for (let i = 0; i < repeater.count; i++) {
             const item = repeater.itemAt(i);
-            if (!item || !item.visible)
+            if (!item || !item.visible || root.rowLength(item) <= 0)
                 continue;
             const at = order.indexOf(item.widgetId);
             rows.push({
@@ -163,8 +165,8 @@ Item {
         let along = 0;
         let across = 0;
         for (const row of rows) {
-            across = Math.max(across, isHorizontal ? row.item.implicitHeight : row.item.implicitWidth);
-            along += (isHorizontal ? row.item.implicitWidth : row.item.implicitHeight) + root.iconSpacing;
+            across = Math.max(across, root.rowBreadth(row.item));
+            along += root.rowLength(row.item) + root.iconSpacing;
         }
         const length = Math.max(0, along - (rows.length > 0 ? root.iconSpacing : 0));
         layout.implicitWidth = isHorizontal ? length : across;
@@ -173,19 +175,28 @@ Item {
         along = 0;
         for (const row of rows) {
             const item = row.item;
-            const breadth = isHorizontal ? item.implicitHeight : item.implicitWidth;
-            const cross = Math.max(0, Math.round((across - breadth) / 2));
+            const cross = Math.max(0, Math.round((across - root.rowBreadth(item)) / 2));
             if (isHorizontal) {
                 item.x = Math.round(along);
                 item.y = cross;
-                along += item.implicitWidth + root.iconSpacing;
+                along += root.rowLength(item) + root.iconSpacing;
             } else {
                 item.x = cross;
                 item.y = Math.round(along);
-                along += item.implicitHeight + root.iconSpacing;
+                along += root.rowLength(item) + root.iconSpacing;
             }
             item.barZonePlaced = true;
         }
+    }
+
+    // How much of the bar a row takes, and how far across it it draws: one is the length along
+    // the bar, the other the thickness it wants centring in.
+    function rowLength(item: var): real {
+        return isHorizontal ? item.implicitWidth : item.implicitHeight;
+    }
+
+    function rowBreadth(item: var): real {
+        return isHorizontal ? item.implicitHeight : item.implicitWidth;
     }
     // The pointer travels between windows, so it reaches the bar as a point in the scene
     // rather than as one of the bar's own: read it that way before anything here measures
@@ -239,7 +250,11 @@ Item {
             if (!child || !child.visible || child.id === root.draggedRow())
                 continue;
             const start = root.isHorizontal ? child.x : child.y;
-            const size = root.isHorizontal ? child.width : child.height;
+            const size = root.rowLength(child);
+            // A row with no length of its own holds no place, so a drop cannot go in front of
+            // it: the line would sit in a gap that is not there.
+            if (size <= 0)
+                continue;
             // On an icon, or in the gap before it: either way the drop goes in front of
             // that icon.
             if (along > start + size || start >= bestStart)
