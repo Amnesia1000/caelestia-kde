@@ -39,8 +39,11 @@ DragHandler {
             return;
 
         if (active) {
+            // A drag is finished by the gesture that began it, and an icon the bar rebuilds
+            // takes its gesture with it: one left unfinished would stand in the way of
+            // every drag after it.
             if (TrayDrag.active)
-                return;
+                TrayDrag.cancel();
 
             root.ownsDrag = true;
             TrayDrag.begin(root.kind, root.key, root.widgetId, root.item.Window.window);
@@ -52,6 +55,16 @@ DragHandler {
             root.ownsDrag = false;
             TrayDrag.finish();
             root.dropped();
+        }
+    }
+
+    // The bar rebuilds a row when its widgets change, and the icon being dragged can be one
+    // of the items it drops: nothing is where the pointer would release it any more, so the
+    // drag ends here rather than being left running.
+    Component.onDestruction: {
+        if (root.ownsDrag) {
+            root.ownsDrag = false;
+            TrayDrag.cancel();
         }
     }
 

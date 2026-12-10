@@ -597,6 +597,15 @@ test_every_bar_icon_answers_the_pointer_like_the_chevron() {
         "the chevron still draws the wash these icons copy"
 }
 
+test_a_drag_does_not_outlive_the_icon_that_started_it() {
+    assert_file_contains "$GESTURE" 'Component.onDestruction: {' \
+        "the bar rebuilds a row when its widgets change, and the icon being dragged can be one of them"
+    assert_file_contains "$GESTURE" 'TrayDrag.cancel();' \
+        "a drag no longer in a position to be dropped is ended, not left running"
+    assert_file_contains "$GESTURE" 'if (TrayDrag.active)' \
+        "and one left running anyway is cleared before the next drag begins, rather than refusing it"
+}
+
 test_the_tray_marks_a_drop_with_a_bar_not_a_ring() {
     assert_file_not_contains "$TRAY" 'border.width: root.dropTargetActive' \
         "an empty tray marks where a drop lands with the same bar as a full one, not a ring around the hole it leaves"
