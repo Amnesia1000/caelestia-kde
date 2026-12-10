@@ -517,6 +517,7 @@ Item {
             maxMagnification: Config.dockPanel.magnification ? (Config.dockPanel.maxMagnification ?? 1.0) : 1.0
             recolourIcons: Config.dockPanel.recolourIcons
             showBadges: Config.dockPanel.showBadges
+            previewOnHover: Config.dockPanel.previewOnHover
             activeIndicators: Config.dockPanel.activeIndicators
             indicatorStyle: Config.dockPanel.indicatorStyle
             position: root.position

@@ -573,6 +573,13 @@ QtObject {
             subPage: "barDock"
         },
         {
+            label: qsTr("Background"),
+            description: qsTr("Render a solid background behind the dock"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "barDock"
+        },
+        {
             label: qsTr("Launcher button"),
             description: qsTr("Pin a launcher tile to the start of the dock"),
             section: qsTr("Dock"),

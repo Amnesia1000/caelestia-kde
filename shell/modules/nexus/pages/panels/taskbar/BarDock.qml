@@ -51,6 +51,15 @@ PageBase {
 
         ToggleRow {
             Layout.fillWidth: true
+            text: qsTr("Background")
+            subtext: qsTr("Render a solid background behind the dock")
+            reset: ({ node: GlobalConfig.bar.dock, setting: "background" })
+            checked: Config.bar.dock.background
+            onToggled: GlobalConfig.bar.dock.background = checked
+        }
+
+        ToggleRow {
+            Layout.fillWidth: true
             text: qsTr("Launcher button")
             subtext: qsTr("Pin a launcher tile to the start of the dock")
             reset: ({ node: GlobalConfig.bar.dock, setting: "showLauncher" })

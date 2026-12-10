@@ -151,6 +151,7 @@ class BarClock : public settings::ObjectNode {
 class BarDock : public settings::ObjectNode {
     CONFIG_NODE(BarDock, settings::ObjectNode)
 
+    CONFIG_PROPERTY(bool, background, false)
     CONFIG_PROPERTY(bool, monitorCenter, true)
     CONFIG_PROPERTY(bool, recolourIcons, false)
     CONFIG_PROPERTY(bool, magnification, false)

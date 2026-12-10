@@ -39,16 +39,13 @@ Item {
     // under the pointer, which changes the hovered tile and makes the row flicker.
     property bool fixedTile: false
     property bool isHovered: false
+    property bool previewOnHover: true
     property string sourcePanel: "dockPanel"
     property var popouts: null
     property var listView: null
 
     property string launchingStyle: Config.dockPanel.launchingStyle ?? "circle"
     readonly property bool isLaunching: root.tile?.isLaunching ?? false
-
-    // The window list waits for the context menu unless the dock asks for it on hover:
-    // a config written before this setting existed keeps the preview closed.
-    readonly property bool previewOnHover: root.sourcePanel === "dockPanel" ? (Config.dockPanel.previewOnHover ?? false) : (Config.bar.dock.previewOnHover ?? false)
 
     property string labelMode: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelMode : "none"
     property bool fixedLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.fixedLabelWidth : false

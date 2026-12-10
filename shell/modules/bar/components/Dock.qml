@@ -29,13 +29,15 @@ Item {
     readonly property real rawScale: !isNaN(Config.bar.scale) ? Config.bar.scale : 1.0
     readonly property real scaleFactor: rawScale < 1.0 ? Math.sqrt(Math.max(0.1, rawScale)) : rawScale
     readonly property int barThickness: Math.round(Tokens.sizes.bar.innerWidth * scaleFactor)
-    readonly property int baseThickness: Tokens.sizes.bar.innerWidth
-    readonly property int effectiveThickness: rawScale < 1.0 ? baseThickness : barThickness
-    readonly property real configuredItemSize: Math.max(16, Math.min(effectiveThickness, Config.bar.dock.iconSize || 40))
+    // A tile never grows past the bar it sits in, or its icons would spill out of the bar.
+    readonly property real configuredItemSize: Math.max(16, Math.min(barThickness, Config.bar.dock.iconSize))
     // Icon size of a dock item. Derived from the configured item size rather than the
     // delegate's laid-out width, which is still 0 while the delegate is being created.
-    // Three quarters of the tile leaves the magnified icon inside the tile it grows in.
-    readonly property real iconSize: Math.round(configuredItemSize * 0.75 / 2) * 2
+    // An icon takes three quarters of its tile, and less when magnification has to fit
+    // the grown icon inside that same tile.
+    readonly property real iconRatio: Math.min(0.75, Config.bar.dock.magnification ? 1 / Math.max(1, Config.bar.dock.maxMagnification) : 1)
+    // Rounded down to an even number: crisp on pixel boundaries and still inside the tile.
+    readonly property real iconSize: Math.floor(configuredItemSize * iconRatio / 2) * 2
     // The launcher tile is drawn as the list header, so it takes a slot of its own:
     // the container has to ask for room for it and the pointer maths has to skip it.
     readonly property bool launcherShown: Config.bar.dock.showLauncher
@@ -174,7 +176,7 @@ Item {
         target: bar
     }
 
-    Item {
+    StyledRect {
         id: container
 
         property int __itemCount: DockManager.dock(root.screenName).count + root.launcherSlots
@@ -241,8 +243,8 @@ Item {
         property int maxVerticalItems: Math.max(0, Math.floor((availableSize - padding * 2 - itemSize * 0.5) / (itemSize + spacing)))
         property real maxVerticalSize: maxVerticalItems >= 1 ? ((maxVerticalItems + 0.5) * itemSize + maxVerticalItems * spacing + padding * 2) : availableSize
 
-        // The dock draws no container: the icons stand on the bar itself, so the tiles'
-        // size is the only thing that says where the dock begins and ends.
+        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.dock.background && __itemCount > 0 ? Config.bar.widgetBackgroundOpacity : 0)
+        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         implicitWidth: bar.isHorizontal ? (__computedContentWidth + padding * 2) : bar.thickness
         implicitHeight: bar.isHorizontal ? bar.thickness : (__computedContentWidth + padding * 2)
         width: bar.isHorizontal ? Math.min(implicitWidth, maxHorizontalSize) : implicitWidth
@@ -379,7 +381,7 @@ Item {
                     x: root.bar.isHorizontal ? Math.round((container.itemSize - width) / 2) : Math.round((parent.width - width) / 2)
                     y: root.bar.isHorizontal ? Math.round((parent.height - height) / 2) : Math.round((container.itemSize - height) / 2)
                     bar: root.bar
-                    iconSize: Math.round(root.configuredItemSize * 0.62)
+                    iconSize: root.iconSize
                 }
 
                 // The launcher is not an app, so it has nothing to preview: hovering it
@@ -413,6 +415,7 @@ Item {
                 recolourIcons: Config.bar.dock.recolourIcons
                 showBadges: Config.bar.dock.showBadges
                 launchingStyle: Config.bar.dock.launchingStyle ?? "circle"
+                previewOnHover: Config.bar.dock.previewOnHover
                 position: Config.bar.position
                 isHorizontal: bar.isHorizontal
                 sourcePanel: "bar"
