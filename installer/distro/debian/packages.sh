@@ -382,7 +382,14 @@ for pkg in "${FALLBACK_TARGETS[@]}"; do
             ;;
         wl-clip-persist)
             caelestia_sudo apt-get install -y build-essential curl git libwayland-dev || true
-            if ! command -v cargo >/dev/null 2>&1 || [ "$(rustc --version 2>/dev/null | awk '{print $2}' | cut -d. -f2 || echo 0)" -lt 85 ]; then
+            # rustc prints no version when it is missing, and comparing that with -lt is an
+            # integer error rather than a "too old" answer, so the minor is parsed first.
+            _rust_minor=0
+            if command -v rustc >/dev/null 2>&1; then
+                _rust_minor="$(rustc --version 2>/dev/null | awk '{print $2}' | cut -d. -f2)"
+                case "$_rust_minor" in ''|*[!0-9]*) _rust_minor=0 ;; esac
+            fi
+            if ! command -v cargo >/dev/null 2>&1 || (( _rust_minor < 85 )); then
                 info "Modern Rust toolchain (>= 1.85) required. Installing via rustup..."
                 _installer="$(mktemp)"
                 if fetch_asset https://sh.rustup.rs "$_installer" --proto '=https' --tlsv1.2 2>/dev/null; then

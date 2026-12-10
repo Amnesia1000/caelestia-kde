@@ -176,7 +176,7 @@ tweak_default_shell() {
 
         if [[ "$current_shell" == "$shell_path" ]]; then
             info "Shell is already set to $shell_path. Skipping chsh."
-        else
+        elif fresh_install_only "the login shell"; then
             caelestia_sudo_quiet chsh -s "$shell_path" "$(id -un)" 2>/dev/null || warn "Failed to change shell without prompting. You may need to run 'sudo chsh -s $shell_path $(id -un)' manually."
         fi
 
@@ -207,6 +207,14 @@ tweak_user_avatar_symlinks() {
     if [[ -e "$HOME/.face.icon" || -L "$HOME/.face.icon" ]]; then
         # shellcheck disable=SC2088
         info "~/.face.icon already exists. Skipping avatar setup."
+        return 0
+    fi
+
+    # A real ~/.face is the user's own avatar file; linking over it replaces the picture
+    # they chose with the AccountsService one.
+    if [[ -e "$HOME/.face" ]] && [[ ! -L "$HOME/.face" ]]; then
+        # shellcheck disable=SC2088
+        info "~/.face is a file of your own. Skipping avatar setup."
         return 0
     fi
 

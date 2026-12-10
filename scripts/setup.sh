@@ -19,8 +19,12 @@ caelestia_runtime_dir || {
     echo "Could not secure the runtime directory for the setup lock." >&2
     exit 1
 }
-exec 9>"$CAELESTIA_RUNTIME_DIR/setup.lock"
-flock -n 9 || { echo "Another Caelestia setup is already running."; exit 1; }
+if command -v flock >/dev/null 2>&1; then
+    exec 9>"$CAELESTIA_RUNTIME_DIR/setup.lock"
+    flock -n 9 || { echo "Another Caelestia setup is already running."; exit 1; }
+else
+    echo "Warning: flock is missing (util-linux); two setups started at once cannot be told apart." >&2
+fi
 
 # shellcheck source=scripts/lib/privileges.sh
 source "$SCRIPTS_DIR/lib/privileges.sh"

@@ -69,7 +69,7 @@ register_greeter_sync() {
     CLI_JSON="$HOME/.config/caelestia/cli.json"
 
     if command -v python3 &>/dev/null; then
-        python3 - "$CLI_JSON" "$POSTHOOK_CMD" <<'PYEOF'
+        if python3 - "$CLI_JSON" "$POSTHOOK_CMD" <<'PYEOF'
 import json, os, re, sys
 
 cli_path, hook_cmd = sys.argv[1], sys.argv[2]
@@ -78,6 +78,9 @@ config = {}
 if os.path.exists(cli_path):
     with open(cli_path) as f:
         config = json.load(f)
+if not isinstance(config, dict):
+    print(f"{cli_path} does not hold a JSON object", file=sys.stderr)
+    sys.exit(3)
 
 # Assign rather than append: any posthook of ours comes out first, then the
 # current one goes in once, so re-running does not stack copies and a path left by
@@ -95,18 +98,26 @@ ours = re.compile(
 )
 
 for section in ("wallpaper", "theme"):
-    config.setdefault(section, {})
-    existing = config[section].get("postHook", "")
+    block = config.setdefault(section, {})
+    if not isinstance(block, dict):
+        print(f"{cli_path}: {section} is not a JSON object", file=sys.stderr)
+        sys.exit(3)
+    existing = block.get("postHook", "")
     if isinstance(existing, str):
         cleaned = ours.sub("", existing).strip()
-        config[section]["postHook"] = f"{cleaned} && {hook_cmd}" if cleaned else hook_cmd
+        block["postHook"] = f"{cleaned} && {hook_cmd}" if cleaned else hook_cmd
 
 os.makedirs(os.path.dirname(cli_path), exist_ok=True)
 with open(cli_path, "w") as f:
     json.dump(config, f, indent=4)
     f.write("\n")
 PYEOF
-        ok "Posthook registered in cli.json"
+        then
+            ok "Posthook registered in cli.json"
+        else
+            warn "Could not update $CLI_JSON, so wallpaper and color changes will not auto-sync to the login screen."
+            ALL_OK=false
+        fi
     else
         warn "python3 not found, skipping posthook registration. Wallpaper and color changes will not auto-sync to the login screen."
         ALL_OK=false

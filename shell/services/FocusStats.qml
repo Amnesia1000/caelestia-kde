@@ -70,7 +70,7 @@ Singleton {
             const key = Qt.formatDate(d, "yyyy-MM-dd");
             out.push({
                 key: key,
-                label: Qt.locale().dayName(d.getDay(), Locale.NarrowFormat),
+                label: Qt.locale().dayName(d.getDay() || 7, Locale.NarrowFormat),
                 minutes: days[key]?.minutes ?? 0,
                 sessions: days[key]?.sessions ?? 0,
                 today: key === todayKey

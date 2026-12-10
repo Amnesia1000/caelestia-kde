@@ -18,13 +18,11 @@ import qs.utils
 Singleton {
     id: root
 
-    // Set a two-letter code here (or with the installer's --country) to skip detection,
-    // or "NONE" to turn holidays off.
+    // Set a two-letter code here to skip detection, or "NONE" to turn holidays off.
     readonly property string countryOverride: ""
     readonly property bool disabled: countryOverride === "NONE"
 
-    // How old a cached year can get before it's fetched again. The installer's
-    // --refresh-days sets this.
+    // How old a cached year can get before it's fetched again.
     readonly property int refreshDays: 30
     readonly property real dayMs: 86400000
 
@@ -62,40 +60,56 @@ Singleton {
         return !!entry && Date.now() - entry.fetched < refreshDays * dayMs;
     }
 
+    function clearPending(year: int): void {
+        const i = pending.indexOf(year);
+        if (i >= 0)
+            pending.splice(i, 1);
+    }
+
     function ensureYear(year: int): void {
         if (!loaded || !country || isFresh(year) || pending.includes(year))
             return;
         pending.push(year);
+
+        const failed = () => {
+            clearPending(year);
+            const y = Object.assign({}, root.years);
+            // Offline, or a country Nager.Date doesn't cover. Keep whatever we had and
+            // try again in a day rather than on every hover.
+            y[year] = {
+                fetched: Date.now() - Math.max(0, root.refreshDays - 1) * root.dayMs,
+                days: root.years[year]?.days ?? []
+            };
+            root.years = y;
+            root.save();
+        };
+
         Requests.get(`https://date.nager.at/api/v3/PublicHolidays/${year}/${country}`, text => {
-            pending.splice(pending.indexOf(year), 1);
+            clearPending(year);
             let list;
             try {
                 list = JSON.parse(text);
             } catch (e) {}
 
-            const y = Object.assign({}, root.years);
             if (!Array.isArray(list)) {
-                // Offline, or a country Nager.Date doesn't cover. Keep whatever we had and
-                // try again in a day rather than on every hover.
-                y[year] = {
-                    fetched: Date.now() - Math.max(0, root.refreshDays - 1) * root.dayMs,
-                    days: root.years[year]?.days ?? []
-                };
-            } else {
-                const english = Qt.locale().name.startsWith("en");
-                // Nationwide ones only; regional holidays would be wrong for most of the country.
-                y[year] = {
-                    fetched: Date.now(),
-                    days: list.filter(h => h.global !== false).map(h => ({
-                                date: h.date,
-                                name: english ? h.name : (h.localName || h.name)
-                            }))
-                };
+                failed();
+                return;
             }
+
+            const english = Qt.locale().name.startsWith("en");
+            const y = Object.assign({}, root.years);
+            // Nationwide ones only; regional holidays would be wrong for most of the country.
+            y[year] = {
+                fetched: Date.now(),
+                days: list.filter(h => h.global !== false).map(h => ({
+                            date: h.date,
+                            name: english ? h.name : (h.localName || h.name)
+                        }))
+            };
             root.years = y;
             root.rebuild();
             root.save();
-        });
+        }, failed);
     }
 
     function rebuild(): void {

@@ -15,6 +15,15 @@ Popup {
     property int timeout: 0
 
     property real _maxContentWidth: 360
+    property bool tooltipVisible: false
+    property Timer showTimer: Timer {
+        interval: root.delay
+        onTriggered: root.tooltipVisible = true
+    }
+    property Timer hideTimer: Timer {
+        interval: root.timeout
+        onTriggered: root.tooltipVisible = false
+    }
 
     function _updateMaxContentWidth(): void {
         const parentWidth = root.parent ? root.parent.width : 0;
@@ -24,16 +33,6 @@ Popup {
         }
         const padding = Tokens.padding.medium;
         root._maxContentWidth = Math.max(padding, Math.min(parentWidth - padding * 4, 360));
-    }
-
-    property bool tooltipVisible: false
-    property Timer showTimer: Timer {
-        interval: root.delay
-        onTriggered: root.tooltipVisible = true
-    }
-    property Timer hideTimer: Timer {
-        interval: root.timeout
-        onTriggered: root.tooltipVisible = false
     }
 
     function updatePosition() {
@@ -93,14 +92,6 @@ Popup {
     background: Item {}
 
     onParentChanged: root._updateMaxContentWidth()
-
-    Connections {
-        target: root.parent
-
-        function onWidthChanged(): void {
-            root._updateMaxContentWidth();
-        }
-    }
 
     onTooltipVisibleChanged: {
         if (tooltipVisible) {
@@ -212,5 +203,13 @@ Popup {
         }
 
         target: root.target
+    }
+
+    Connections {
+        function onWidthChanged(): void {
+            root._updateMaxContentWidth();
+        }
+
+        target: root.parent
     }
 }

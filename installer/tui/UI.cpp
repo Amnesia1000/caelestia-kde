@@ -605,6 +605,8 @@ namespace UI {
         string log_path = cache_dir + "/install.log";
 
         while (true) {
+            if (g_quit)
+                break;
             if (g_resized) { Term::get_size(); g_resized = false; }
             cout << Draw::sync_start() << Draw::clear();
 

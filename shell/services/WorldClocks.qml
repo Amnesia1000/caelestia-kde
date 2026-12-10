@@ -19,6 +19,9 @@ Singleton {
     property var cities: []
     // zone -> UTC offset in minutes
     property var offsets: ({})
+    // Set when a city is added while the offset process is still running; the process
+    // reads the city list when it starts, so a rerun is needed to pick the new one up.
+    property bool offsetsDirty: false
     // True while the add field is open (feeds the popout's keyboard focus).
     property bool adding
 
@@ -176,8 +179,13 @@ Singleton {
     }
 
     function refreshOffsets(): void {
-        if (cities.length === 0 || offsetProc.running)
+        if (cities.length === 0)
             return;
+        if (offsetProc.running) {
+            offsetsDirty = true;
+            return;
+        }
+        offsetsDirty = false;
         offsetProc.command = ["sh", "-c", "for z in \"$@\"; do printf '%s %s\\n' \"$z\" \"$(TZ=\"$z\" date +%z)\"; done", "sh", ...cities];
         offsetProc.running = true;
     }
@@ -221,6 +229,11 @@ Singleton {
 
     Process {
         id: offsetProc
+
+        onRunningChanged: {
+            if (!running && root.offsetsDirty)
+                root.refreshOffsets();
+        }
 
         stdout: StdioCollector {
             onStreamFinished: {

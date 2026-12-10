@@ -155,6 +155,9 @@ if [ -d "$BUNDLE_DIR/.git" ]; then
             BRANCHES="main dev"
             echo
             info "Available remote branches (default: main):"
+            # select leaves BRANCH unset when the input ends before a choice is made, and
+            # the checks below read it, so it is set to the default before the loop.
+            BRANCH=""
             select BRANCH in $BRANCHES; do
                 if [ -z "$REPLY" ]; then
                     BRANCH="main"
@@ -167,6 +170,10 @@ if [ -d "$BUNDLE_DIR/.git" ]; then
                     warn "Invalid selection. Please enter a valid number or press Enter for main."
                 fi
             done
+            if [ -z "$BRANCH" ]; then
+                BRANCH="main"
+                info "Defaulted to branch: $BRANCH"
+            fi
         else
             BRANCH=$(git -C "$BUNDLE_DIR" rev-parse --abbrev-ref HEAD)
             if [ -z "$BRANCH" ] || [ "$BRANCH" == "HEAD" ]; then

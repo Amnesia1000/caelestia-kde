@@ -29,6 +29,10 @@ Item {
     readonly property bool currentIsContext: (content.item as Content)?.currentIsContext ?? false
     // A popout that draws its own surface asks the drawer for nothing behind it.
     readonly property bool currentOwnsSurface: (content.item as Content)?.currentOwnsSurface ?? false
+    // The room the frame leaves around what it holds. It comes from the popout's entry,
+    // which knows it before the item is loaded, so the box's own background follows the
+    // frame from its first frame instead of from the moment the item turns up.
+    readonly property real currentMargin: (content.item as Content)?.popoutMargin ?? Tokens.padding.large
     // An open popout sits where a name drawn over a bar icon would land, so the names stay
     // back while one is open. The tray's box hangs clear of the bar, so it is no reason
     // to keep them back.

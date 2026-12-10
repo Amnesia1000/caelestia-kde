@@ -44,8 +44,8 @@ ColumnLayout {
     // The Focus shortcut while the popout is already open.
     Connections {
         function onOpenRequested(page: int): void {
-            if (page === 1 && Chrono.requestFocus && !root.plainBusy)
-                root.mode = 1;
+            if (page === 1 && !root.plainBusy && !Chrono.pomoActive)
+                root.mode = Chrono.requestFocus ? 1 : 0;
             Chrono.requestFocus = false;
         }
 

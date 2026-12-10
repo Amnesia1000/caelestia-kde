@@ -106,6 +106,48 @@ test_the_editor_labels_every_registered_widget() {
     assert_same_lines "the taskbar editor's label table and the registry disagree" "$registry" "$editor"
 }
 
+# The rows of `bar.entries` as they are written in the schema: id, enabled, zone.
+default_rows() {
+    python3 - "$CONFIG" <<'PY'
+import re, sys
+
+text = open(sys.argv[1]).read()
+block = text[text.index('QVariantList, entries') :]
+block = block[: block.index('excludedScreens')]
+for row in re.findall(r"vmap\(\{(.*?)\}\)", block, re.S):
+    rid = re.search(r'u"id"_s, u"([^"]+)"_s', row)
+    enabled = re.search(r'u"enabled"_s, (true|false)', row)
+    zone = re.search(r'u"zone"_s, u"([^"]+)"_s', row)
+    if rid and enabled and zone:
+        print(rid.group(1), enabled.group(1), zone.group(1))
+PY
+}
+
+# The bar a fresh install draws, and the one the reset button restores: the tray's arrow,
+# the four icons that answer what the machine is doing, the clock and the power button, in
+# that order, and nothing else. The rows are drawn in list order, so this list's order is
+# the order on the bar.
+test_the_default_bar_is_the_tray_four_icons_the_clock_and_power() {
+    local on_bar
+    on_bar="$(default_rows | awk '$2 == "true" && $3 == "right" { print $1 }' | paste -sd' ' -)"
+
+    assert_eq "tray statusIcon:battery statusIcon:audio statusIcon:bluetooth statusIcon:network statusIcons clock power" \
+        "$on_bar" \
+        "the bar itself is the tray, four icons, the clock and power, in that order"
+}
+
+# Everything that answers a question rather than tells the time of day waits behind the
+# arrow, so it is one click away instead of gone: the box is the only place the install
+# puts the icons the bar does not carry.
+test_the_rest_of_the_icons_wait_in_the_arrow_s_box() {
+    local boxed
+    boxed="$(default_rows | awk '$2 == "true" && $3 == "tray" { print $1 }' | paste -sd' ' -)"
+
+    assert_eq "statusIcon:lockStatus statusIcon:privacy statusIcon:microphone statusIcon:kbLayout statusIcon:ethernet statusIcon:peripheralBattery statusIcon:nightlight statusIcon:notifications statusIcon:clipboard" \
+        "$boxed" \
+        "the icons off the bar belong in the tray's box, not switched off"
+}
+
 test_resetting_the_layout_asks_the_schema_for_its_defaults() {
     assert_file_contains "$EDITOR" 'BarPlacements.resetToDefaults()' \
         "the reset button has to go back to the schema's own defaults"
@@ -113,6 +155,22 @@ test_resetting_the_layout_asks_the_schema_for_its_defaults() {
         "and must not grow another copy of the default layout - that copy is how resetting lost media"
     assert_file_contains "$EDITOR" 'BarPlacements.declaredZone(id)' \
         "a widget dragged out of the bar keeps the zone it had, or it comes back on the left"
+}
+
+# A place is not held in the row list alone: a status icon switched off is off through its
+# own switch in the icons list, and a tray app moved out of the box is held by the tray's
+# lists. Resetting the rows only would bring the bar's own widgets back and leave the pill
+# empty, which is what the reset button was reported to do.
+test_resetting_the_layout_resets_the_icon_switches_and_the_tray_lists() {
+    local body
+    body="$(sed -n '/function resetToDefaults/,/^    }$/p' "$PLACEMENT")"
+
+    assert_contains "$body" 'resetOption("entries")' "the row list goes back to the schema's defaults"
+    assert_contains "$body" 'resetOption("statusIcons")' \
+        "and so do the switches a status icon is turned off with"
+    assert_contains "$body" 'alwaysVisible' "a tray app pinned on the bar is let go again"
+    assert_contains "$body" 'hiddenIcons' "a tray app hidden from the settings is not left hidden"
+    assert_contains "$body" 'resetOption("order")' "and the tray's own order comes back too"
 }
 
 test_nothing_else_writes_the_entry_list_by_hand() {
@@ -457,8 +515,8 @@ test_a_tray_icon_is_a_bar_icon() {
         "which is where the second action a tray app offers lives"
     assert_file_contains "$icon" 'onDropped: root.suppressClick = true' \
         "and the release that ends a drag is not read as a click on the icon"
-    assert_file_contains "$icon" 'readonly property real iconScale: (root.insidePopout ? 1.45 : 1.2) * root.barScale' \
-        "a bar made thinner shrinks its icons with it, instead of drawing them past its edge"
+    assert_file_contains "$icon" 'readonly property real iconScale: 1.2 * root.barScale' \
+        "a bar made thinner shrinks its icons with it, instead of drawing them past its edge - and the tray's box draws its icons at that same size"
     assert_file_not_contains "$icon" 'scale: root.iconScale' \
         "the glyph is drawn at that size instead of being scaled into it, which would stretch a glyph rendered smaller"
     assert_file_contains "$TRAY_ITEM" 'Math.round(Tokens.font.icon.small.pointSize * 1.33 * root.iconScale)' \
@@ -539,8 +597,13 @@ test_the_box_is_the_size_its_cells_are() {
         "in both directions, so one icon is not a hole the size of one icon"
     assert_file_contains "$TRAY_OVERFLOW" 'readonly property real gap: Tokens.spacing.small * root.scaleOffset' \
         "the cells are spaced to be read apart from each other"
-    assert_file_contains "$TRAY_OVERFLOW" 'readonly property real popoutMargin: Tokens.padding.small' \
-        "its frame is only the room the glyphs need"
+    assert_file_not_contains "$TRAY_OVERFLOW" 'popoutMargin' \
+        "its frame is only the room the glyphs need, and the entry that opens it says so: an item is not loaded when its frame is first laid out"
+    local popouts_content="$REPO_ROOT/shell/modules/bar/popouts/Content.qml"
+    assert_file_contains "$popouts_content" 'contentMargin: Tokens.padding.small' \
+        "so the box opens at that margin instead of at a panel's, and does not shrink to it mid-animation"
+    assert_file_contains "$popouts_content" 'fadeType: Anim.DefaultSpatial' \
+        "and its icons fade in on the same curve as the frame that is opening around them"
     local content_window="$REPO_ROOT/shell/modules/drawers/ContentWindow.qml"
     assert_file_contains "$content_window" 'readonly property bool isFloatingTray: panels.popouts.currentName === "trayOverflow"' \
         "the box uses popoutBg in blobGroup with a floating inset when open"
