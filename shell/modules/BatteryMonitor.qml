@@ -6,6 +6,7 @@ import Quickshell.Services.UPower
 import Caelestia
 import Caelestia.Config
 import Caelestia.Services
+import qs.services
 
 Scope {
     id: root
@@ -24,7 +25,7 @@ Scope {
     Connections {
         function onOnBatteryChanged(): void {
             const notify = root.settled && GlobalConfig.utilities.toasts.chargingChanged;
-            if (UPower.onBattery) {
+            if (PowerState.onBattery) {
                 if (notify)
                     Toaster.toast(qsTr("Charger unplugged"), qsTr("Battery is discharging"), "power_off");
             } else {
@@ -35,12 +36,12 @@ Scope {
             }
         }
 
-        target: UPower
+        target: PowerState
     }
 
     Connections {
         function onPercentageChanged(): void {
-            if (!UPower.onBattery)
+            if (!PowerState.onBattery)
                 return;
 
             const p = UPower.displayDevice.percentage * 100;

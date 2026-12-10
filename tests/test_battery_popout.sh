@@ -19,7 +19,7 @@ test_the_popout_still_takes_what_the_bar_hands_it() {
 }
 
 test_plugged_in_turns_the_tank_green() {
-    assert_contains "$SRC" 'readonly property bool pluggedIn: UPower.displayDevice.isLaptopBattery && !UPower.onBattery' "plugged in is the laptop battery off battery power"
+    assert_contains "$SRC" 'readonly property bool pluggedIn: PowerState.pluggedIn' "plugged in is the machine's power state, which reads the battery rather than the charger"
     assert_contains "$SRC" 'fillColour: pluggedIn ? Colours.palette.m3success' "the fill is the success colour while plugged in"
     assert_contains "$SRC" 'trackColour: pluggedIn ? Colours.palette.m3successContainer' "the track is the success container while plugged in"
     assert_contains "$SRC" 'onFillText: pluggedIn ? Colours.palette.m3onSuccess' "the text over the fill is legible on it"
@@ -27,7 +27,7 @@ test_plugged_in_turns_the_tank_green() {
 
 test_low_charge_turns_red_on_battery() {
     assert_contains "$SRC" 'readonly property real lowThreshold: 0.15' "the low threshold is 15 percent"
-    assert_contains "$SRC" 'readonly property bool low: UPower.displayDevice.isLaptopBattery && UPower.onBattery && UPower.displayDevice.percentage <= lowThreshold' "only on battery power does a low charge count"
+    assert_contains "$SRC" 'readonly property bool low: PowerState.onBattery && UPower.displayDevice.percentage <= lowThreshold' "only on battery power does a low charge count"
     assert_contains "$SRC" ': low ? Colours.palette.m3error : Colours.palette.m3secondary' "a low charge is the error colour, otherwise the secondary one"
 }
 
@@ -41,8 +41,8 @@ test_the_pulse_only_runs_while_current_goes_in() {
 test_the_time_label_covers_every_state() {
     assert_contains "$SRC" 'return qsTr("Full");' "a full battery says so"
     assert_contains "$SRC" 'return qsTr("Holding at %1").arg(Strings.percentOne(dev.percentage));' "a charge limit reads as holding, not charging"
-    assert_contains "$SRC" '(UPower.onBattery ? qsTr("%1 left") : qsTr("%1 to full")).arg(dur)' "the time reads as left or to full"
-    assert_contains "$SRC" 'const secs = UPower.onBattery ? dev.timeToEmpty : dev.timeToFull;' "each side counts the time that belongs to it"
+    assert_contains "$SRC" '(PowerState.onBattery ? qsTr("%1 left") : qsTr("%1 to full")).arg(dur)' "the time reads as left or to full"
+    assert_contains "$SRC" 'const secs = PowerState.onBattery ? dev.timeToEmpty : dev.timeToFull;' "each side counts the time that belongs to it"
 }
 
 test_the_clock_style_follows_the_shell() {

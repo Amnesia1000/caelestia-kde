@@ -282,13 +282,13 @@ Singleton {
     }
 
     function getVolumeIcon(volume: real, isMuted: bool): string {
-        if (isMuted)
+        // A sink turned all the way down is silent whatever its mute flag says: the flag
+        // only reports the mute button, and turning the volume to zero does not set it.
+        if (isMuted || volume <= 0)
             return "no_sound";
         if (volume >= 0.5)
             return "volume_up";
-        if (volume > 0)
-            return "volume_down";
-        return "volume_mute";
+        return "volume_down";
     }
 
     function getMicVolumeIcon(volume: real, isMuted: bool): string {
@@ -359,10 +359,12 @@ Singleton {
         return icon;
     }
 
+    // The bar reads as full until the battery is down to 95%, and the bars step through
+    // what is left below that: a machine at 97% has nothing to tell you.
     function getBatteryIcon(percentage: real, charging = false): string {
-        if (percentage === 1)
+        if (percentage >= 0.95)
             return charging ? "battery_charging_full" : "battery_full";
-        let level = Math.round(percentage * 6);
+        let level = Math.round(percentage / 0.95 * 6);
         if (charging && (level === 4 || level === 1))
             level--;
         return charging ? `battery_charging_${(level + 3) * 10}` : `battery_${level}_bar`;

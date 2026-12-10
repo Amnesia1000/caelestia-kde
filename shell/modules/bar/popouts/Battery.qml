@@ -23,10 +23,10 @@ Item {
 
     // Plugged in turns the tank green. Charging (current actually going in) adds the
     // pulse and the bolt, so a full battery or one held at a charge limit stays still.
-    readonly property bool pluggedIn: UPower.displayDevice.isLaptopBattery && !UPower.onBattery
+    readonly property bool pluggedIn: PowerState.pluggedIn
     readonly property bool charging: UPower.displayDevice.state === UPowerDeviceState.Charging
     readonly property bool full: UPower.displayDevice.state === UPowerDeviceState.FullyCharged || (pluggedIn && Math.round(UPower.displayDevice.percentage * 100) === 100)
-    readonly property bool low: UPower.displayDevice.isLaptopBattery && UPower.onBattery && UPower.displayDevice.percentage <= lowThreshold
+    readonly property bool low: PowerState.onBattery && UPower.displayDevice.percentage <= lowThreshold
 
     readonly property color fillColour: pluggedIn ? Colours.palette.m3success : low ? Colours.palette.m3error : Colours.palette.m3secondary
     readonly property color trackColour: pluggedIn ? Colours.palette.m3successContainer : low ? Colours.palette.m3errorContainer : Colours.palette.m3secondaryContainer
@@ -53,20 +53,20 @@ Item {
         if (pluggedIn && !charging)
             return qsTr("Holding at %1").arg(Strings.percentOne(dev.percentage));
 
-        const secs = UPower.onBattery ? dev.timeToEmpty : dev.timeToFull;
+        const secs = PowerState.onBattery ? dev.timeToEmpty : dev.timeToFull;
         if (secs <= 0)
             return "";
 
         if (useClockTime) {
             const end = new Date(Date.now() + secs * 1000);
             const at = clockFormat === "auto" ? Time.clockTime(end) : end.toLocaleString(Time.locale, clockFormat === "12" ? "h:mm A" : "HH:mm");
-            return (UPower.onBattery ? qsTr("until %1") : qsTr("full at %1")).arg(at);
+            return (PowerState.onBattery ? qsTr("until %1") : qsTr("full at %1")).arg(at);
         }
 
         const h = Math.floor(secs / 3600);
         const m = Math.floor(secs / 60) % 60;
         const dur = h > 0 ? (m > 0 ? qsTr("%1h %2m").arg(h).arg(m) : qsTr("%1h").arg(h)) : qsTr("%1m").arg(Math.max(1, m));
-        return (UPower.onBattery ? qsTr("%1 left") : qsTr("%1 to full")).arg(dur);
+        return (PowerState.onBattery ? qsTr("%1 left") : qsTr("%1 to full")).arg(dur);
     }
 
     property real scaleOffset: 1.0

@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.Services
+import qs.components
 import qs.services
 import qs.modules.bar
 import qs.modules.bar.components
@@ -81,8 +82,6 @@ DelegateChooser {
             sourceComponent: Tray {
                 popouts: root.popouts
                 zone: trayLoader.zone
-                showTrayIcons: true
-                widgetEntries: trayLoader.systemTray ? root.bar.trayEntriesFor(trayLoader.zone) : []
                 widgetDelegate: trayLoader.systemTray ? root : null
             }
         }
@@ -311,8 +310,16 @@ DelegateChooser {
         required property string kind
         readonly property string widgetId: id
         readonly property bool dragging: trayDrag.active
+        // The bar writes its rows to their places itself. The flag the bar sets is what says
+        // this item is one of them: it stays false until the row has been placed once, so a
+        // row does not fly in from the corner when the bar starts, and it stays false for the
+        // rows other components place, which move when their own parent says so.
+        property bool barZonePlaced: false
 
         asynchronous: false
+        // These are for the rows a layout places — the status pill, the expanded inline
+        // tray and the box each hand theirs to one. A row of the bar is placed by its
+        // BarZone instead, and inside a plain Item these attached properties do nothing.
         Layout.alignment: (root.bar ? root.bar.isHorizontal : true) ? Qt.AlignVCenter : Qt.AlignHCenter
         Layout.preferredWidth: implicitWidth
         Layout.preferredHeight: implicitHeight
@@ -327,6 +334,22 @@ DelegateChooser {
 
         visible: enabled
         active: enabled
+
+        Behavior on x {
+            enabled: wrapper.barZonePlaced
+
+            Anim {
+                type: Anim.DefaultSpatial
+            }
+        }
+
+        Behavior on y {
+            enabled: wrapper.barZonePlaced
+
+            Anim {
+                type: Anim.DefaultSpatial
+            }
+        }
 
         TrayDragGesture {
             id: trayDrag

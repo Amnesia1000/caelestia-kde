@@ -116,15 +116,12 @@ FloatingWindow {
         root.loaded = true;
         if (root.unreadCount > 0 && root.showAfterUpdate)
             root.reveal(true);
-        else
-            root.applyVisibility();
     }
 
     function reveal(animate: bool): void {
         if (!animate || !Tokens.anim.enabled)
             root.hasAnimated = true;
         root.shown = true;
-        root.applyVisibility();
     }
 
     function skipIntro(): void {
@@ -140,7 +137,6 @@ FloatingWindow {
     function close(): void {
         root.acknowledgeAll();
         root.shown = false;
-        root.applyVisibility();
     }
 
     function toggle(): void {
@@ -150,9 +146,10 @@ FloatingWindow {
             root.reveal(false);
     }
 
-    function applyVisibility(): void {
-        root.visible = root.loaded && root.shown;
-    }
+    // A window is visible unless it is told otherwise, so this has to be a binding: set from
+    // the state file instead, the window maps for the moment it takes to read that file and
+    // anyone with everything already read sees a flash of it at every start.
+    visible: root.loaded && root.shown
 
     color: Colours.tPalette.m3surface
     surfaceFormat.opaque: false

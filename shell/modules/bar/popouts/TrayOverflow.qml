@@ -8,11 +8,9 @@ import qs.components
 import qs.services
 import qs.modules.bar
 import qs.modules.bar.components as BarComponents
+import "../../../services/trayplacement.js" as Placement
+import "../components/rows.js" as Rows
 
-// The tray's box: the icons that are not on the bar, laid out as one grid. The grid
-// is four rows tall and as wide as the icons need, in whole columns, so it never
-// turns into a strip of one row. Nothing is reserved, so the box is exactly the cells
-// its icons need.
 Item {
     id: root
 
@@ -21,20 +19,33 @@ Item {
     property real fontScale: 1.0
     property bool ready: false
     property bool _isSidebarOpen: false
-    // The frame's room around the glyphs is the entry's to set (Content.qml), so the
-    // box does not open at a panel's margin and shrink to its own.
     readonly property real radius: Tokens.rounding.large * root.scaleOffset
 
     readonly property var items: TrayRegistry.overflowItems
-    // The icon under the pointer and what it is called. The box is a popout of its own,
-    // and a tooltip is a window: one opened over a box this small takes the hover away
-    // from the icon it was describing, so the name and the icon take turns appearing for
-    // as long as the pointer rests. The box draws the name instead, on the icon itself.
     property Item hoveredItem: null
     property string hoveredLabel: ""
-    // Every widget the box holds, in the order the bar gives them: status icons and the
-    // rest are one sequence, so a drag can put any of them in any cell.
     readonly property var widgets: BarWidgets.overflowWidgets(GlobalConfig.bar)
+
+    readonly property var cells: {
+        const list = [];
+        for (const item of root.items) {
+            const key = TrayRegistry.keyOfItem(item);
+            list.push({
+                kind: "trayItem",
+                item: item,
+                key: key,
+                id: TrayRegistry.rowOf(key)
+            });
+        }
+        for (const widget of root.widgets)
+            list.push({
+                kind: "widget",
+                item: widget,
+                key: "",
+                id: widget.id
+            });
+        return Rows.ordered(list, (GlobalConfig.bar.entries ?? []).map(entry => entry.id), cell => cell.id);
+    }
 
     // The grid is as square as the icons in it, never more than four rows, and a column
     // wider once those are full. A box is a place to put things, so it keeps room for a
@@ -74,13 +85,31 @@ Item {
         return p.x >= 0 && p.y >= 0 && p.x <= root.width && p.y <= root.height;
     }
 
-    // The cell a drop lands in, as the entry it holds: a tray icon answers with its
-    // key, a widget with its id. The nearest cell answers when the pointer is between
-    // cells, so an icon dropped onto the box always lands somewhere.
+    // The cell a drop lands in, as the entry it holds: a tray icon answers with its key, a
+    // widget with its id.
+    //
+    // The slot comes from the grid as it is drawn, carried cell and all, and the order
+    // written is the one that puts the carried icon in that slot: the box keeps still while
+    // an icon is in the air, so counting only the other cells would read one place short of
+    // where the pointer is. A tray icon is ordered by the tray's own list, which only its
+    // own icons are in, so it can only be put in front of another of them.
     function entryAt(x: real, y: real): var {
+        const cell = root.dropCell(x, y);
+        if (!cell)
+            return null;
+        return cell.key.length > 0 ? {
+            key: cell.key
+        } : {
+            id: cell.id
+        };
+    }
+
+    // The cell the drop goes in front of, or nothing for the end of the box: the slot the
+    // carried icon would take, counted over the grid as it is drawn. Emptiness is not the
+    // same as "nothing to write" — the caller writes the end of the box for it.
+    function dropCell(x: real, y: real): var {
         const own = TrayDrag.toLocal(root.Window.window, x, y);
-        let best = null;
-        let bestDist = Infinity;
+        const cells = [];
         for (let i = 0; i < grid.children.length; i++) {
             const child = grid.children[i];
             if (!child || child.width <= 0 || !child.visible)
@@ -90,21 +119,40 @@ Item {
             const id = child.widgetId ?? child.id ?? "";
             if (key.length === 0 && (typeof id !== "string" || id.length === 0))
                 continue;
+            cells.push({
+                child: child,
+                key: key,
+                id: id,
+                origin: child.mapToItem(null, 0, 0)
+            });
+        }
+        if (cells.length === 0)
+            return undefined;
 
-            const origin = child.mapToItem(null, 0, 0);
-            const dx = own.x - (origin.x + child.width / 2);
-            const dy = own.y - (origin.y + child.height / 2);
+        const carried = cell => cell.key.length > 0 ? cell.key === TrayDrag.key : cell.id === TrayDrag.widgetId;
+
+        let best = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < cells.length; i++) {
+            const dx = own.x - (cells[i].origin.x + cells[i].child.width / 2);
+            const dy = own.y - (cells[i].origin.y + cells[i].child.height / 2);
             const dist = dx * dx + dy * dy;
             if (dist < bestDist) {
                 bestDist = dist;
-                best = key.length > 0 ? {
-                    key: key
-                } : {
-                    id: id
-                };
+                best = i;
             }
         }
-        return best;
+
+        // The box reads left to right, so the half that decides is the horizontal one; a
+        // single column is read top to bottom.
+        const nearest = cells[best];
+        const pastMiddle = root.columns > 1 ? own.x > nearest.origin.x + nearest.child.width / 2 : own.y > nearest.origin.y + nearest.child.height / 2;
+        const slot = pastMiddle ? best + 1 : best;
+        // Put back in at that slot, the carried icon takes exactly the place the pointer is
+        // over, and everything after it shifts along. The carried icon is still drawn, so
+        // its own place has to come out of the count first.
+        const rest = cells.filter(cell => !carried(cell));
+        return rest[Placement.dropIndex(slot, cells.findIndex(carried))];
     }
 
     function trayDrop(source: var, x: real, y: real): void {
@@ -206,15 +254,21 @@ Item {
 
         Repeater {
             model: ScriptModel {
-                values: root.items
+                values: root.cells
             }
 
             delegate: Item {
-                id: tile
+                id: cell
 
                 required property var modelData
-                // What a drop read back from the cell: the key the tray orders by.
-                readonly property string trayKey: TrayRegistry.keyOfItem(tile.modelData)
+
+                readonly property bool isTrayItem: cell.modelData.kind === "trayItem"
+                readonly property bool isIcon: !cell.isTrayItem && cell.modelData.item.kind === "statusIcon"
+                // What a drop reads back from the cell: a tray icon says which one it is by
+                // its key, everything else by the row it holds.
+                readonly property string trayKey: cell.isTrayItem ? cell.modelData.key : ""
+                readonly property string widgetId: cell.isTrayItem ? "" : cell.modelData.id
+                readonly property bool hovered: trayIcon.item ? trayIcon.item.hovered : icon.item ? icon.item.hovered : false
 
                 implicitWidth: root.cell
                 implicitHeight: root.cell
@@ -223,91 +277,95 @@ Item {
                     anchors.fill: parent
                     radius: Tokens.rounding.medium * root.scaleOffset
                     color: Colours.palette.m3surfaceContainerHighest
-                    opacity: tileIcon.hovered ? 0.65 : 0
+                    opacity: cell.hovered ? 0.65 : 0
 
                     Behavior on opacity {
                         Anim {}
                     }
                 }
 
-                BarComponents.TrayItem {
-                    id: tileIcon
+                // One cell draws whatever it holds: the tray's own app, a status icon, or the
+                // live widget the bar would draw. They share a cell rather than a list each so
+                // that a drag can put any of them in any place.
+                Loader {
+                    id: trayIcon
 
                     anchors.centerIn: parent
-                    modelData: tile.modelData
-                    popouts: root.popouts
-                    insidePopout: true
+                    active: cell.isTrayItem
 
-                    onHoveredChanged: root.setHoveredIcon(this, hovered)
-                }
-            }
-        }
+                    sourceComponent: Component {
+                        BarComponents.TrayItem {
+                            modelData: cell.modelData.item
+                            popouts: root.popouts
+                            insidePopout: true
 
-        // Every widget the box holds, in the one order the bar gives them: a status icon
-        // is one glyph and draws as a cell, anything else stays live and is drawn by the
-        // same delegate the bar uses. One row of cells rather than one per kind is what
-        // lets a drag put any of them in any cell.
-        Repeater {
-            model: ScriptModel {
-                values: root.widgets
-            }
-
-            delegate: Item {
-                id: widgetCell
-
-                required property var modelData
-
-                readonly property string widgetId: widgetCell.modelData.id
-                readonly property bool isIcon: widgetCell.modelData.kind === "statusIcon"
-
-                // A cell is always a cell: the grid is the icons it holds, and an entry
-                // that has nothing to say is left out of the list rather than drawn as a
-                // hole.
-                implicitWidth: root.cell
-                implicitHeight: root.cell
-
-                StyledRect {
-                    anchors.fill: parent
-                    radius: Tokens.rounding.medium * root.scaleOffset
-                    color: Colours.palette.m3surfaceContainerHighest
-                    opacity: icon.hovered ? 0.65 : 0
-
-                    Behavior on opacity {
-                        Anim {}
+                            onHoveredChanged: root.setHoveredIcon(this, hovered)
+                        }
                     }
                 }
 
-                BarComponents.StatusIcon {
+                Loader {
                     id: icon
 
                     anchors.centerIn: parent
-                    visible: widgetCell.isIcon
-                    entryId: widgetCell.widgetId
-                    popouts: root.popouts
-                    draggable: true
-                    insidePopout: true
+                    active: cell.isIcon
 
-                    onHoveredChanged: root.setHoveredIcon(this, hovered)
+                    sourceComponent: Component {
+                        BarComponents.StatusIcon {
+                            entryId: cell.widgetId
+                            popouts: root.popouts
+                            draggable: true
+                            insidePopout: true
+
+                            onHoveredChanged: root.setHoveredIcon(this, hovered)
+                        }
+                    }
                 }
 
                 // A cell is one cell whatever it holds: a widget drawn wider than that
                 // is fitted into it, the way a thumbnail is, rather than being allowed
                 // to push the box open.
-                    BarComponents.BarWidgetCell {
-                        readonly property real fit: Math.min(1, root.cell / Math.max(1, implicitWidth, implicitHeight))
+                Loader {
+                    id: widget
 
-                        anchors.centerIn: parent
-                        visible: !widgetCell.isIcon
-                        entry: widgetCell.modelData
-                        popouts: root.popouts
-                        scale: fit
-                        smooth: true
+                    anchors.centerIn: parent
+                    active: !cell.isTrayItem && !cell.isIcon
+
+                    sourceComponent: Component {
+                        BarComponents.BarWidgetCell {
+                            readonly property real fit: Math.min(1, root.cell / Math.max(1, implicitWidth, implicitHeight))
+
+                            entry: cell.modelData.item
+                            popouts: root.popouts
+                            scale: fit
+                            smooth: true
+                        }
                     }
+                }
             }
         }
 
         // An empty box is just the room it keeps: a cell standing in for the icons that
         // will fill it reads as something to press, and there is nothing there to press.
+    }
+
+    // Where a drag would land: the same line the bar draws, in the gap before the cell the
+    // icon would take, so it is clear which place it is going to. It reads the drop the
+    // same way the drop itself does, so the line and the result cannot disagree.
+    StyledRect {
+        id: dropMarker
+
+        readonly property var cell: root.targeted ? root.dropCell(TrayDrag.pos.x, TrayDrag.pos.y) : undefined
+        readonly property bool across: root.columns > 1
+        readonly property point lead: dropMarker.cell ? dropMarker.cell.child.mapToItem(root, 0, 0) : Qt.point(root.gridWidth - root.innerPadding / 2, root.gridHeight)
+
+        visible: root.targeted
+        width: dropMarker.across ? Tokens.padding.extraSmall : Math.round(root.cell * 0.6)
+        height: dropMarker.across ? (dropMarker.cell ? Math.round(dropMarker.cell.child.height) : Math.round(root.gridHeight)) : Tokens.padding.extraSmall
+        radius: Tokens.rounding.full
+        color: Colours.palette.m3primary
+        x: Math.round(dropMarker.across ? dropMarker.lead.x - root.gap / 2 - dropMarker.width / 2 : (root.width - dropMarker.width) / 2)
+        y: Math.round(dropMarker.across ? dropMarker.lead.y : dropMarker.lead.y - root.gap / 2 - dropMarker.height / 2)
     }
 
     // What the pointer is over, in words. It is drawn on the window's own content item

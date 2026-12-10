@@ -141,6 +141,12 @@ function movedBefore(rows, id, beforeId, widgets, zones, anchorOf) {
     return rest.slice(0, target).concat([moving], rest.slice(target));
 }
 
+function dropIndex(slot, carriedAt) {
+    if (carriedAt >= 0 && carriedAt < slot)
+        return slot - 1;
+    return slot;
+}
+
 function indexOfRow(rows, id) {
     var list = rows || [];
     for (var i = 0; i < list.length; i++) {
@@ -176,12 +182,22 @@ function plan(request) {
     if (request.kind === "trayItem") {
         // The tray's own lists decide which of its icons exist and where; a row is the
         // override a drag writes. Shown without a place of its own is a state, not a row.
-        if (place === TRAY)
+        if (place === TRAY) {
+            // A drag into the box can say where in it the icon goes, and the box draws what
+            // it holds in the order the rows give: a row is what makes that place sayable,
+            // so an app can be put between the bar's own icons rather than only among the
+            // tray's.
+            var inBox = withRow(rows, id, {
+                id: id,
+                enabled: true,
+                zone: TRAY_ZONE
+            }, widgets, anchorOf(id));
             return {
-                rows: withoutRow(rows, id),
+                rows: beforeId ? movedBefore(inBox, id, beforeId, widgets, zones, anchorOf) : inBox,
                 trayState: "collapsed",
                 trayKey: request.trayKey
             };
+        }
         if (place === OFF)
             return {
                 rows: withRow(rows, id, {
@@ -217,16 +233,20 @@ function plan(request) {
     }
 
     // In the box: a row that says so, shown again whatever it said before. A status icon
-    // keeps its place in the icons list, so it is switched back on there.
-    if (place === TRAY)
+    // keeps its place in the icons list, so it is switched back on there. The box draws
+    // what it holds in the order the rows give, so a drop on another cell moves the row in
+    // front of that one rather than only writing the place it already had.
+    if (place === TRAY) {
+        var boxed = withRow(rows, id, {
+            id: id,
+            enabled: true,
+            zone: TRAY_ZONE
+        }, widgets, anchorOf(id));
         return {
-            rows: withRow(rows, id, {
-                id: id,
-                enabled: true,
-                zone: TRAY_ZONE
-            }, widgets, anchorOf(id)),
+            rows: beforeId ? movedBefore(boxed, id, beforeId, widgets, zones, anchorOf) : boxed,
             iconEnabled: request.kind === "statusIcon" ? true : null
         };
+    }
 
     if (request.kind === "statusIcon") {
         // The icons list is whether the icon exists at all; its row only says where.

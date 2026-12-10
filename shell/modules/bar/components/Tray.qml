@@ -17,7 +17,6 @@ Item {
     readonly property int padding: root.hasBackground && widgetItems.count > 0 ? Tokens.padding.large : (widgetItems.count > 0 ? Tokens.padding.small : 0)
     readonly property int spacing: Tokens.spacing.small
 
-    property var widgetEntries: []
     property var widgetDelegate: null
     property bool showTrayIcons: true
     property string zone: "right"
@@ -30,8 +29,6 @@ Item {
             return [];
         const extra = [];
         const seen = {};
-        for (const entry of root.widgetEntries)
-            seen[entry.id] = true;
         if (root.showTrayIcons) {
             for (const item of TrayRegistry.overflowItems) {
                 const key = TrayRegistry.keyOfItem(item);
@@ -56,7 +53,6 @@ Item {
         }
         return extra;
     }
-    readonly property var effectiveEntries: root.widgetEntries.concat(root.inlineExtraEntries)
 
     property var popouts
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
@@ -67,13 +63,13 @@ Item {
     // dragging off the bar opens the box as a drop target on its own.
     readonly property bool showArrow: Config.bar.tray.compact && root.hasOverflow
 
-    readonly property bool dropTargetActive: TrayDrag.active && BarWidgets.isContainerAllowed(TrayDrag.kind === "icon" ? TrayRegistry.rowOf(TrayDrag.key) : TrayDrag.widgetId)
-
+    // A drag no longer opens a slot of its own on the bar: it draws the line where what it
+    // carries would land, and the bar takes the drop anywhere the groups do not.
     readonly property real nonAnimHeight: {
         if (isHorizontal)
             return barThickness;
         if (widgetItems.count === 0 && !root.showArrow)
-            return root.dropTargetActive ? barThickness : 0;
+            return 0;
         return arrowSize + arrowGap + layout.implicitHeight + padding * 2;
     }
 
@@ -81,7 +77,7 @@ Item {
         if (!isHorizontal)
             return barThickness;
         if (widgetItems.count === 0 && !root.showArrow)
-            return root.dropTargetActive ? barThickness : 0;
+            return 0;
         return arrowSize + arrowGap + layout.implicitWidth + padding * 2;
     }
 
@@ -93,6 +89,10 @@ Item {
     // only thing that makes the surface start further in.
     readonly property real arrowSize: root.showArrow && expandIcon.item ? (root.isHorizontal ? expandIcon.item.implicitWidth : expandIcon.item.implicitHeight) : 0
     readonly property real arrowGap: root.showArrow && expandIcon.item && widgetItems.count > 0 ? root.spacing : 0
+    // The chevron's box is wider than the mark it draws, so it leaves more air in front of
+    // the icons than they leave each other. The arrow steps into that air by the same step
+    // the bar's icons now take between themselves.
+    readonly property real arrowInset: root.showArrow ? Tokens.spacing.extraSmall : 0
 
     // The child of the row nearest the point, among the ones that can take the drop:
     // dropping between two icons still has somewhere to go.
@@ -122,9 +122,10 @@ Item {
     }
 
     // Where the widget a drag carries would land, or null when the row is empty: the
-    // tray's icons and the bar's own share one row now, so any cell can take a drop.
-    function dropTarget(kind: string, id: string, x: real, y: real): var {
-        return root.closestChild(widgetItems, x, y);
+    // tray's icons and the bar's own share one row now, so any cell can take a drop. The
+    // one being carried is not a place: dropping on its neighbour must read as a move.
+    function dropTarget(id: string, x: real, y: real): var {
+        return root.closestChild(widgetItems, x, y, child => child.id !== id);
     }
 
     // Hit test for the bar's hover routing: the positioner owns the layout, so it also
@@ -279,12 +280,17 @@ Item {
         // arrives in the window's space. The nearest cell takes the drop, so landing
         // between two icons still moves something. A tray icon now holds a row like any
         // other, so it is moved the same way.
-        const target = root.dropTarget(source.kind, source.kind === "icon" ? source.key : source.widgetId, x, y);
+        const target = root.dropTarget(source.kind === "icon" ? source.key : source.widgetId, x, y);
         const id = source.kind === "icon" ? TrayRegistry.rowOf(source.key) : source.widgetId;
         const beforeId = target?.id ?? "";
         if (source.kind !== "icon") {
-            BarPlacements.setPlacement(id, BarPlacements.trayZone, {
+            // Only the tray's own icons are drawn in the tray, so anything else dropped
+            // here stays on the bar, beside the tray rather than inside it.
+            const isTrayRow = TrayRegistry.keyOfRow(id).length > 0;
+            BarPlacements.setPlacement(id, isTrayRow ? BarPlacements.trayZone : "bar", {
+                zone: isTrayRow ? undefined : root.zone,
                 beforeId: beforeId,
+                beforeKey: TrayRegistry.keyOfRow(beforeId),
                 inStatusPill: false
             });
             if (root.inlineMode)
@@ -296,11 +302,15 @@ Item {
         BarPlacements.setPlacement(id, "bar", {
             zone: beforeId ? root.zone : undefined,
             beforeId: beforeId,
+            // The tray draws its icons from its own list, so an icon landing on another
+            // one is ordered there as well: without this a tray icon dropped on its
+            // neighbour does not move at all.
+            beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : "",
             inStatusPill: false
         });
     }
 
-    visible: (implicitWidth > 0 && implicitHeight > 0) || root.dropTargetActive
+    visible: implicitWidth > 0 && implicitHeight > 0
 
     implicitWidth: isHorizontal ? nonAnimWidth : barThickness
     implicitHeight: isHorizontal ? barThickness : nonAnimHeight
@@ -377,8 +387,8 @@ Item {
         visible: root.showArrow
         active: root.showArrow
 
-        x: root.isHorizontal ? (root.inlineMode ? root.width - width : 0) : Math.round((root.width - width) / 2)
-        y: root.isHorizontal ? Math.round((root.height - height) / 2) : (root.inlineMode ? root.height - height : 0)
+        x: root.isHorizontal ? (root.inlineMode ? root.width - width : root.arrowInset) : Math.round((root.width - width) / 2)
+        y: root.isHorizontal ? Math.round((root.height - height) / 2) : (root.inlineMode ? root.height - height : root.arrowInset)
 
         sourceComponent: Item {
             id: arrowContainer
@@ -392,6 +402,10 @@ Item {
             implicitHeight: iconDimension
 
             HoverHandler {
+                // A hover handler reports the arrow by default, which would leave the
+                // chevron as the one bar control that does not offer a hand.
+                cursorShape: Qt.PointingHandCursor
+
                 onHoveredChanged: arrowContainer.hovered = hovered
             }
 
@@ -452,9 +466,7 @@ Item {
         height: root.isHorizontal ? root.height : Math.max(0, root.height - root.arrowSize - root.arrowGap)
         clip: true
 
-        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, (surface.filled || (root.dropTargetActive && widgetItems.count === 0)) ? Colours.tPalette.m3surfaceContainer.a : 0)
-        border.width: root.dropTargetActive && widgetItems.count === 0 ? 1 : 0
-        border.color: Colours.palette.m3primary
+        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, surface.filled ? Colours.tPalette.m3surfaceContainer.a : 0)
         radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
         // icon-level
@@ -508,27 +520,29 @@ Item {
             Repeater {
                 id: widgetItems
 
-                model: root.effectiveEntries
+                model: root.inlineExtraEntries
                 delegate: root.widgetDelegate
             }
         }
     }
 
     // Where a dragged icon would land: a bar between two icons, so a drop reads as a
-    // move before the button is let go.
+    // move before the button is let go. An empty tray has no icons to sit between, so
+    // the line marks the space the first one would take instead.
     StyledRect {
         id: dropMarker
 
-        readonly property var slot: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y) ? root.dropTarget(TrayDrag.kind, TrayDrag.kind === "icon" ? TrayDrag.key : TrayDrag.widgetId, TrayDrag.pos.x, TrayDrag.pos.y) : null
+        readonly property bool active: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y)
+        readonly property var slot: dropMarker.active ? root.dropTarget(TrayDrag.kind === "icon" ? TrayDrag.key : TrayDrag.widgetId, TrayDrag.pos.x, TrayDrag.pos.y) : null
 
-        visible: root.isHorizontal && dropMarker.slot !== null
+        visible: root.isHorizontal && dropMarker.active
         width: Tokens.padding.extraSmall
         height: Math.round(root.barThickness * 0.6)
         radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         color: Colours.palette.m3primary
         // In the gap before the icon, which is where the dragged one would be put: on
         // top of an icon it reads as a highlight rather than a place.
-        x: dropMarker.slot ? Math.round(dropMarker.slot.mapToItem(root, 0, 0).x - root.spacing / 2 - width / 2) : 0
+        x: dropMarker.slot ? Math.round(dropMarker.slot.mapToItem(root, 0, 0).x - root.spacing / 2 - width / 2) : Math.round(surface.x + surface.width / 2 - width / 2)
         y: Math.round((root.height - height) / 2)
     }
 }
