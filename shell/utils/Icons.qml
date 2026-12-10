@@ -282,13 +282,13 @@ Singleton {
     }
 
     function getVolumeIcon(volume: real, isMuted: bool): string {
-        if (isMuted)
+        // A sink turned all the way down is silent whatever its mute flag says: the flag
+        // only reports the mute button, and turning the volume to zero does not set it.
+        if (isMuted || volume <= 0)
             return "no_sound";
         if (volume >= 0.5)
             return "volume_up";
-        if (volume > 0)
-            return "volume_down";
-        return "volume_mute";
+        return "volume_down";
     }
 
     function getMicVolumeIcon(volume: real, isMuted: bool): string {
