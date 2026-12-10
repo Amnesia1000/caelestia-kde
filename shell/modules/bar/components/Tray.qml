@@ -411,8 +411,8 @@ Item {
 
             StyledRect {
                 anchors.fill: parent
+                color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.widgetBackgroundOpacity)
                 radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
-                color: Colours.tPalette.m3surfaceContainer
                 opacity: arrowContainer.hovered ? 0.9 : 0
 
                 Behavior on opacity {
@@ -466,7 +466,7 @@ Item {
         height: root.isHorizontal ? root.height : Math.max(0, root.height - root.arrowSize - root.arrowGap)
         clip: true
 
-        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, surface.filled ? Colours.tPalette.m3surfaceContainer.a : 0)
+        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, surface.filled ? Config.bar.widgetBackgroundOpacity : 0)
         radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
         // icon-level

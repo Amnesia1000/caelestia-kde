@@ -81,7 +81,7 @@ Item {
 
         implicitWidth: isHorizontal ? (layout.implicitWidth + Tokens.padding.small) : barThickness
         implicitHeight: isHorizontal ? barThickness : (layout.implicitHeight + Tokens.padding.small)
-        color: Colours.tPalette.m3surfaceContainer
+        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.widgetBackgroundOpacity)
         radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
         Connections {
