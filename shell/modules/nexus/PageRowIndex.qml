@@ -3165,7 +3165,6 @@ QtObject {
         },
         {
             label: qsTr("Widget background opacity"),
-            description: qsTr("Use rounded rectangles instead of pill shapes for bar widget containers"),
             section: qsTr("Taskbar"),
             pageIdx: 2,
             subPage: "taskbar"
