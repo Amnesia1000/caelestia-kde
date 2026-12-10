@@ -362,7 +362,7 @@ Singleton {
     function getBatteryIcon(percentage: real, charging = false): string {
         if (percentage === 1)
             return charging ? "battery_charging_full" : "battery_full";
-        let level = Math.floor(percentage * 7);
+        let level = Math.round(percentage * 6);
         if (charging && (level === 4 || level === 1))
             level--;
         return charging ? `battery_charging_${(level + 3) * 10}` : `battery_${level}_bar`;
