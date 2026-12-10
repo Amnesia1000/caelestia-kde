@@ -141,6 +141,12 @@ function movedBefore(rows, id, beforeId, widgets, zones, anchorOf) {
     return rest.slice(0, target).concat([moving], rest.slice(target));
 }
 
+function dropIndex(slot, carriedAt) {
+    if (carriedAt >= 0 && carriedAt < slot)
+        return slot - 1;
+    return slot;
+}
+
 function indexOfRow(rows, id) {
     var list = rows || [];
     for (var i = 0; i < list.length; i++) {

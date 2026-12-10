@@ -731,6 +731,37 @@ test_the_tray_marks_a_drop_with_a_bar_not_a_ring() {
         "and marks a drop the same way"
 }
 
+test_a_drop_in_the_box_lands_before_the_cell_it_marks() {
+    if ! command -v node >/dev/null 2>&1; then
+        skip_test "node is not available"
+        return 0
+    fi
+
+    # The grid keeps still while an icon is in the air, so a slot is counted with the
+    # carried icon still drawn and has to come out of the count before it names a cell.
+    check_js "a drop to the left of where the icon was lands in front of the cell it marks" "$PLACEMENT_JS" Placement '
+const cells = ["a", "b", "c", "d"];
+const rest = id => cells.filter(other => other !== id);
+const before = (carried, slot) => rest(carried)[Placement.dropIndex(slot, cells.indexOf(carried))];
+
+assert.equal(before("b", 2), "c", "carried left of the slot: the places after it shift back one");
+assert.equal(before("a", 1), "b");
+assert.equal(before("a", 0), "b", "dropped on itself, it stays where it was");
+assert.equal(before("d", 1), "b", "carried right of the slot: nothing shifted, so nothing is taken off");
+'
+
+    check_js "a drop past the last cell is the end of the box" "$PLACEMENT_JS" Placement '
+const cells = ["a", "b", "c"];
+assert.equal(Placement.dropIndex(3, 0), 2, "the carried cell came out, so the end is one place in");
+assert.equal(cells.filter(id => id !== "a")[Placement.dropIndex(3, 0)], undefined);
+assert.equal(Placement.dropIndex(1, -1), 1, "a grid that does not hold the carried icon counts as it is");
+'
+
+    assert_file_contains "$REPO_ROOT/shell/modules/bar/popouts/TrayOverflow.qml" \
+        'rest[Placement.dropIndex(slot, cells.findIndex(carried))]' \
+        "and the box reads its cell that way rather than indexing the drawn grid"
+}
+
 test_a_move_lands_without_redrawing_the_row() {
     assert_file_not_contains "$TRAY" 'from: 0' \
         "one icon moving must not scale every icon in the tray in from nothing"

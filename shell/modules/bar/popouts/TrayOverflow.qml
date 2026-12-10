@@ -8,6 +8,7 @@ import qs.components
 import qs.services
 import qs.modules.bar
 import qs.modules.bar.components as BarComponents
+import "../../../services/trayplacement.js" as Placement
 
 // The tray's box: the icons that are not on the bar, laid out as one grid. The grid
 // is four rows tall and as wide as the icons need, in whole columns, so it never
@@ -130,7 +131,7 @@ Item {
         };
     }
 
-    // The cell the drop goes in front of, or null for the end of the box: the slot the
+    // The cell the drop goes in front of, or nothing for the end of the box: the slot the
     // carried icon would take, counted over the grid as it is drawn. Emptiness is not the
     // same as "nothing to write" — the caller writes the end of the box for it.
     function dropCell(x: real, y: real): var {
@@ -175,8 +176,10 @@ Item {
         const pastMiddle = root.columns > 1 ? own.x > nearest.origin.x + nearest.child.width / 2 : own.y > nearest.origin.y + nearest.child.height / 2;
         const slot = pastMiddle ? best + 1 : best;
         // Put back in at that slot, the carried icon takes exactly the place the pointer is
-        // over, and everything after it shifts along.
-        return cells.filter(cell => !carried(cell))[slot];
+        // over, and everything after it shifts along. The carried icon is still drawn, so
+        // its own place has to come out of the count first.
+        const rest = cells.filter(cell => !carried(cell));
+        return rest[Placement.dropIndex(slot, cells.findIndex(carried))];
     }
 
     function trayDrop(source: var, x: real, y: real): void {

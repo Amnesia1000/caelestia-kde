@@ -366,7 +366,7 @@ QtObject {
 
         // The tray's icons that hold no row of their own stand where the tray is, unless
         // compact mode is waiting them in the box.
-        if (!GlobalConfig.bar.tray.compact && zone === root.trayZone()) {
+        if (!GlobalConfig.bar.tray.compact && zone === root.trayCellZone()) {
             const placed = {};
             for (const entry of root.viewEntries(node)) {
                 const key = TrayRegistry.keyOfRow(entry.id ?? "");
@@ -378,9 +378,7 @@ QtObject {
         return model;
     }
 
-    // Where the bar keeps its tray cell: the tray's icons without a row of their own take
-    // their places beside it.
-    function trayZone(): string {
+    function trayCellZone(): string {
         const tray = (GlobalConfig.bar.entries ?? []).find(entry => entry.id === "tray" && entry.enabled !== false);
         return tray ? (tray.zone ?? "right") : "right";
     }
