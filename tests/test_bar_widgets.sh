@@ -480,7 +480,18 @@ const boxed = Placement.plan(Object.assign({}, request, {
     place: "tray"
 }));
 assert.equal(boxed.trayState, "collapsed", "compact mode waits in the box");
-assert.deepEqual(boxed.rows.map(entry => entry.id), ["tray"], "and the row goes, so the state decides again");
+assert.deepEqual(boxed.rows.map(entry => entry.id), ["tray", "tray:cachy-update"],
+    "and holds a row saying it waits there, so a drag can put it anywhere in the box");
+assert.equal(boxed.rows[1].zone, "tray", "which is the box and not the bar");
+
+const boxedBefore = Placement.plan(Object.assign({}, request, {
+    rows: [{ id: "clock", enabled: true, zone: "right" }, { id: "statusIcon:battery", enabled: true, zone: "right" }],
+    place: "tray",
+    beforeId: "clock"
+}));
+assert.deepEqual(boxedBefore.rows.map(entry => entry.id), ["tray:cachy-update", "clock", "statusIcon:battery"],
+    "dropped among the icons waiting in the box, it goes where it was put");
+assert.equal(boxedBefore.rows[0].zone, "tray");
 
 const pinned = Placement.plan(Object.assign({}, request, {
     rows: [{ id: "tray", enabled: true, zone: "right" }, { id: "clock", enabled: true, zone: "right" }],
