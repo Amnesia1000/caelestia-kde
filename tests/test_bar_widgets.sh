@@ -560,6 +560,22 @@ test_the_hidden_icons_box_is_icons_only() {
         "and reports where the pointer is on the screen, so the drop can be resolved"
 }
 
+test_the_tray_marks_a_drop_with_a_bar_not_a_ring() {
+    assert_file_not_contains "$TRAY" 'border.width: root.dropTargetActive' \
+        "an empty tray marks where a drop lands with the same bar as a full one, not a ring around the hole it leaves"
+    assert_file_contains "$TRAY" 'visible: root.isHorizontal && dropMarker.active' \
+        "the marker shows wherever a drop would land, including the empty tray"
+    assert_file_contains "$TRAY" 'dropMarker.slot ? Math.round(dropMarker.slot.mapToItem(root, 0, 0).x - root.spacing / 2 - width / 2)' \
+        "between two icons it sits in the gap before the one it would take the place of"
+    assert_file_contains "$TRAY" ': Math.round(surface.x + surface.width / 2 - width / 2)' \
+        "and with no icons to sit between, in the space the first one would take"
+    local status_icons="$REPO_ROOT/shell/modules/bar/components/StatusIcons.qml"
+    assert_file_not_contains "$status_icons" 'border.width: root.dropTargetActive' \
+        "the status icons container drops the same ring"
+    assert_file_contains "$status_icons" 'visible: root.isHorizontal && dropMarker.active' \
+        "and marks a drop the same way"
+}
+
 test_a_move_lands_without_redrawing_the_row() {
     assert_file_not_contains "$TRAY" 'from: 0' \
         "one icon moving must not scale every icon in the tray in from nothing"

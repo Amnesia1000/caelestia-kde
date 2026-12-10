@@ -452,9 +452,7 @@ Item {
         height: root.isHorizontal ? root.height : Math.max(0, root.height - root.arrowSize - root.arrowGap)
         clip: true
 
-        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, (surface.filled || (root.dropTargetActive && widgetItems.count === 0)) ? Colours.tPalette.m3surfaceContainer.a : 0)
-        border.width: root.dropTargetActive && widgetItems.count === 0 ? 1 : 0
-        border.color: Colours.palette.m3primary
+        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, surface.filled ? Colours.tPalette.m3surfaceContainer.a : 0)
         radius: Tokens.rounding.full
 
         // icon-level
@@ -515,20 +513,22 @@ Item {
     }
 
     // Where a dragged icon would land: a bar between two icons, so a drop reads as a
-    // move before the button is let go.
+    // move before the button is let go. An empty tray has no icons to sit between, so
+    // the line marks the space the first one would take instead.
     StyledRect {
         id: dropMarker
 
-        readonly property var slot: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y) ? root.dropTarget(TrayDrag.kind, TrayDrag.kind === "icon" ? TrayDrag.key : TrayDrag.widgetId, TrayDrag.pos.x, TrayDrag.pos.y) : null
+        readonly property bool active: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y)
+        readonly property var slot: dropMarker.active ? root.dropTarget(TrayDrag.kind, TrayDrag.kind === "icon" ? TrayDrag.key : TrayDrag.widgetId, TrayDrag.pos.x, TrayDrag.pos.y) : null
 
-        visible: root.isHorizontal && dropMarker.slot !== null
+        visible: root.isHorizontal && dropMarker.active
         width: Tokens.padding.extraSmall
         height: Math.round(root.barThickness * 0.6)
         radius: Tokens.rounding.full
         color: Colours.palette.m3primary
         // In the gap before the icon, which is where the dragged one would be put: on
         // top of an icon it reads as a highlight rather than a place.
-        x: dropMarker.slot ? Math.round(dropMarker.slot.mapToItem(root, 0, 0).x - root.spacing / 2 - width / 2) : 0
+        x: dropMarker.slot ? Math.round(dropMarker.slot.mapToItem(root, 0, 0).x - root.spacing / 2 - width / 2) : Math.round(surface.x + surface.width / 2 - width / 2)
         y: Math.round((root.height - height) / 2)
     }
 }
