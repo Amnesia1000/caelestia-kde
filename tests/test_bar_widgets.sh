@@ -569,6 +569,10 @@ test_the_bar_row_is_as_tight_as_its_icons_allow() {
         "no zone keeps a wider gap of its own"
     assert_file_contains "$BAR" 'property real minX: leftLayout.x + leftLayout.width + Tokens.spacing.medium' \
         "while the room between the three zones stays as it was"
+    assert_file_contains "$TRAY" 'readonly property real arrowInset: root.showArrow ? Tokens.spacing.extraSmall : 0' \
+        "the chevron steps into the air its wider glyph box leaves, by the same step"
+    assert_file_contains "$TRAY" '(root.inlineMode ? root.width - width : root.arrowInset)' \
+        "and it is drawn from there rather than from the cell's own edge"
 }
 
 test_the_tray_marks_a_drop_with_a_bar_not_a_ring() {

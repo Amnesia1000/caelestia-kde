@@ -93,6 +93,10 @@ Item {
     // only thing that makes the surface start further in.
     readonly property real arrowSize: root.showArrow && expandIcon.item ? (root.isHorizontal ? expandIcon.item.implicitWidth : expandIcon.item.implicitHeight) : 0
     readonly property real arrowGap: root.showArrow && expandIcon.item && widgetItems.count > 0 ? root.spacing : 0
+    // The chevron's box is wider than the mark it draws, so it leaves more air in front of
+    // the icons than they leave each other. The arrow steps into that air by the same step
+    // the bar's icons now take between themselves.
+    readonly property real arrowInset: root.showArrow ? Tokens.spacing.extraSmall : 0
 
     // The child of the row nearest the point, among the ones that can take the drop:
     // dropping between two icons still has somewhere to go.
@@ -377,8 +381,8 @@ Item {
         visible: root.showArrow
         active: root.showArrow
 
-        x: root.isHorizontal ? (root.inlineMode ? root.width - width : 0) : Math.round((root.width - width) / 2)
-        y: root.isHorizontal ? Math.round((root.height - height) / 2) : (root.inlineMode ? root.height - height : 0)
+        x: root.isHorizontal ? (root.inlineMode ? root.width - width : root.arrowInset) : Math.round((root.width - width) / 2)
+        y: root.isHorizontal ? Math.round((root.height - height) / 2) : (root.inlineMode ? root.height - height : root.arrowInset)
 
         sourceComponent: Item {
             id: arrowContainer
