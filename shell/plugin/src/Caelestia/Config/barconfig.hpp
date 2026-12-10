@@ -276,6 +276,7 @@ class BarConfig : public settings::ObjectNode {
     CONFIG_SUBOBJECT(BarPreviewFontScales, previewFontScales)
     CONFIG_PROPERTY(bool, persistent, true)
     CONFIG_PROPERTY(bool, islands, false)
+    CONFIG_PROPERTY(bool, roundedWidgets, false)
     CONFIG_PROPERTY(bool, dodgeWindows, false)
     CONFIG_PROPERTY(bool, dodgeFocusedOnly, false)
     CONFIG_PROPERTY(bool, showOnHover, true)

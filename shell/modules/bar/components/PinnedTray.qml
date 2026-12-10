@@ -35,7 +35,7 @@ StyledRect {
     implicitWidth: root.isHorizontal ? (items.count > 0 ? layout.implicitWidth + root.padding * 2 : 0) : root.barThickness
     implicitHeight: root.isHorizontal ? root.barThickness : (items.count > 0 ? layout.implicitHeight + root.padding * 2 : 0)
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, root.showPill && items.count > 0 ? Colours.tPalette.m3surfaceContainer.a : 0)
-    radius: Tokens.rounding.full
+    radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
     clip: true
 
     GridLayout {

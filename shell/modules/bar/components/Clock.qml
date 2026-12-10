@@ -114,7 +114,7 @@ StyledRect {
     implicitHeight: isHorizontal ? barThickness : (verticalLayout.implicitHeight + root.padding * 2 + (countdown ? countdownCompartment.height + root.padding : 0))
 
     color: countdown ? Qt.alpha(root.countdownTrack, 0.9) : Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.clock.background ? Colours.tPalette.m3surfaceContainer.a : 0)
-    radius: Tokens.rounding.full
+    radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
     Timer {
         running: root.timerMode && Chrono.timerRunning
@@ -319,7 +319,7 @@ StyledRect {
         anchors.rightMargin: Math.round(root.height * 0.3)
         anchors.bottomMargin: Math.round(root.height * 0.2)
         implicitHeight: Math.max(3, Math.round(root.textSize * 0.16))
-        radius: Tokens.rounding.full
+        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         color: Qt.alpha(root.countdownTextColour, 0.2)
 
         // A full bar on a finished timer, and a minute's worth on the stopwatch.
@@ -344,7 +344,7 @@ StyledRect {
 
         StyledRect {
             anchors.fill: parent
-            radius: Tokens.rounding.full
+            radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
             color: root.countdownFill
         }
 

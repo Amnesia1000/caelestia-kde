@@ -15,7 +15,7 @@ StyledRect {
     readonly property int barThickness: BarWidgets.barThickness
 
     color: Colours.tPalette.m3surfaceContainer
-    radius: Tokens.rounding.full
+    radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
     implicitWidth: isHorizontal ? (layoutLabel.implicitWidth + Tokens.padding.medium * 2) : barThickness
     implicitHeight: isHorizontal ? barThickness : (layoutLabel.implicitHeight + Tokens.padding.medium * 2)

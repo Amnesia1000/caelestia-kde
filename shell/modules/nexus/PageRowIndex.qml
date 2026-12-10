@@ -3142,6 +3142,13 @@ QtObject {
             subPage: "taskbar"
         },
         {
+            label: qsTr("Rounded rectangle widgets"),
+            description: qsTr("Use rounded rectangles instead of pill shapes for bar widget containers"),
+            section: qsTr("Taskbar"),
+            pageIdx: 2,
+            subPage: "taskbar"
+        },
+        {
             label: qsTr("Dodge windows"),
             description: qsTr("Retract the bar while a window covers it, and let windows sit underneath"),
             section: qsTr("Taskbar"),
