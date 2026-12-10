@@ -20,6 +20,8 @@ Scope {
     required property var fileModified
     required property var fileSize
 
+    // Name this entry is filed under in DesktopIcons.files.
+    property string registeredName: ""
     readonly property string key: DesktopLayout.fileKey(fileName)
     readonly property string path: filePath.replace("file://", "")
     readonly property string url: "file://" + path.split("/").map(encodeURIComponent).join("/")

@@ -33,7 +33,7 @@ Item {
         anchors.centerIn: parent
         implicitWidth: root.isHorizontal ? strip.across : root.thickness - Tokens.spacing.large
         implicitHeight: root.isHorizontal ? root.thickness - Tokens.spacing.large : strip.across
-        radius: Tokens.rounding.full
+        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         color: Qt.alpha(Colours.palette.m3onSurface, root.showing ? 0.32 : root.hovered ? 0.22 : 0.1)
 
         Behavior on implicitWidth {

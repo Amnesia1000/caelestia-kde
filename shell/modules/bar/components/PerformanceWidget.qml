@@ -52,7 +52,7 @@ StyledRect {
     implicitHeight: isHorizontal ? root.barThickness : (root.effectiveIcon ? root.barThickness : Math.max(root.barThickness, pillLoader.implicitHeight))
 
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, 0)
-    radius: Tokens.rounding.full
+    radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
     visible: enabled
 

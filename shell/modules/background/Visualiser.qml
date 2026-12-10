@@ -13,9 +13,11 @@ Item {
     id: root
 
     required property ShellScreen screen
-    readonly property bool circularModeActive: Config.background.visualiser.immersiveMusic
-        && (Players.active?.isPlaying ?? false)
-        && MusicScene.hasMediaShape(DesktopLayout.widgets, DesktopLayout.positions, Screens.screens, root.screen?.name ?? "")
+    readonly property bool circularModeActive: MusicScene.replacesBottomBars(
+        Config.background.visualiser.immersiveMusic,
+        Config.background.visualiser.vinylRecord,
+        Players.active?.isPlaying ?? false,
+        MusicScene.hasMediaShape(DesktopLayout.widgets, DesktopLayout.positions, Screens.screens, root.screen?.name ?? ""))
     readonly property bool windowHidesVisualiser: Kwin.windowHidesDesktopWidgets(root.screen ? root.screen.name : "", Config.background.visualiser.hideOnAllMonitors)
     readonly property bool shouldBeActive: Config.background.visualiser.enabled && !circularModeActive && !Audio.muted && !(GameMode.enabled && GlobalConfig.utilities.gameMode.disableVisualizer) && (!Config.background.visualiser.autoHide || !windowHidesVisualiser)
     property real offset: shouldBeActive ? 0 : screen.height * 0.2

@@ -598,7 +598,7 @@ QtObject {
             subPage: "barDock"
         },
         {
-            label: qsTr("Filter by current desktop"),
+            label: qsTr("Filter by current virtual desktop"),
             description: qsTr("Only show applications and windows belonging to the active virtual desktop"),
             section: qsTr("Dock"),
             pageIdx: 2,
@@ -3137,6 +3137,13 @@ QtObject {
         {
             label: qsTr("Island mode"),
             description: qsTr("Detach the bar from screen edges into a floating island pill"),
+            section: qsTr("Taskbar"),
+            pageIdx: 2,
+            subPage: "taskbar"
+        },
+        {
+            label: qsTr("Rounded rectangle widgets"),
+            description: qsTr("Use rounded rectangles instead of pill shapes for bar widget containers"),
             section: qsTr("Taskbar"),
             pageIdx: 2,
             subPage: "taskbar"

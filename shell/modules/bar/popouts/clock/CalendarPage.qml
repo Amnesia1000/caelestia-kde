@@ -70,6 +70,10 @@ ColumnLayout {
     // the agenda are one control.
     property date selectedDate: new Date()
 
+    // Not bound to Time.date: the handler needs the day that just ended, and a binding
+    // would hand it the new one instead.
+    property date previousToday
+
     readonly property var selectedEvents: CalendarEvents.eventsOn(root.selectedDate)
 
     readonly property string selectedLabel: root.isToday(root.selectedDate) ? qsTr("Today") : Time.locale.toString(root.selectedDate, "ddd d MMM")
@@ -152,9 +156,13 @@ ColumnLayout {
     property int hovered: -1
 
 
+    function sameDay(a: date, b: date): bool {
+        return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    }
+
+
     function isToday(d: date): bool {
-        const now = new Date();
-        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+        return root.sameDay(d, Time.date);
     }
 
 
@@ -264,6 +272,7 @@ ColumnLayout {
         // Opening the calendar is the moment its contents matter, so that is when a
         // stale event list is re-read rather than only on the service's own timer.
         CalendarEvents.refresh();
+        root.previousToday = Time.date;
     }
 
 
@@ -271,6 +280,27 @@ ColumnLayout {
 
 
     spacing: Tokens.spacing.small
+
+
+    // The popout can be left open past midnight; move the day on when it was still the
+    // one the calendar opened on. A day picked by hand stays where it was.
+    Connections {
+        function onDateChanged(): void {
+            const now = Time.date;
+            const previous = root.previousToday;
+            if (root.sameDay(now, previous))
+                return;
+            if (root.sameDay(root.selectedDate, previous))
+                root.selectedDate = now;
+            if (root.sameDay(root.composeDate, previous))
+                root.composeDate = now;
+            if (root.shown.getFullYear() === previous.getFullYear() && root.shown.getMonth() === previous.getMonth())
+                root.shown = new Date(now.getFullYear(), now.getMonth(), 1);
+            root.previousToday = now;
+        }
+
+        target: Time
+    }
 
 
     Timer {

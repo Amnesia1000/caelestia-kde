@@ -14,6 +14,9 @@ CustomMouseArea {
     required property ScreenState screenState
 
     property date currentDate: screenState.dashboardDate
+    // Not bound to Time.date: the handler needs the day that just ended, and a binding
+    // would hand it the new one instead.
+    property date previousToday
     readonly property int currMonth: currentDate.getMonth()
     readonly property int currYear: currentDate.getFullYear()
 
@@ -32,12 +35,34 @@ CustomMouseArea {
             shiftMonth(1);
     }
 
+    function isSameDay(a: date, b: date): bool {
+        return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    }
+
+    Component.onCompleted: root.previousToday = Time.date
+
     anchors.left: parent.left
     anchors.right: parent.right
     implicitHeight: calendar.implicitHeight + Tokens.padding.large * 2
 
     acceptedButtons: Qt.MiddleButton
     onClicked: root.goToToday()
+
+    // Kept alive with the dashboard, so a month that was following today has to move on
+    // at midnight; a month browsed to by hand stays put.
+    Connections {
+        function onDateChanged(): void {
+            const now = Time.date;
+            const previous = root.previousToday;
+            if (root.isSameDay(now, previous))
+                return;
+            if (root.currentDate.getFullYear() === previous.getFullYear() && root.currentDate.getMonth() === previous.getMonth())
+                root.screenState.dashboardDate = now;
+            root.previousToday = now;
+        }
+
+        target: Time
+    }
 
     CalendarMonth {
         id: calendar

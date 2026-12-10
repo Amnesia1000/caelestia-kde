@@ -92,7 +92,7 @@ StyledRect {
     implicitHeight: isHorizontal ? barThickness : (cells.implicitHeight + root.padding * 2)
 
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.github.background ? Colours.tPalette.m3surfaceContainer.a : 0)
-    radius: Tokens.rounding.full
+    radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
     PopoutMouseArea {
         target: root

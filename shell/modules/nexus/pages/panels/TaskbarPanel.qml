@@ -93,6 +93,14 @@ PageBase {
         }
 
         ToggleRow {
+            text: qsTr("Rounded rectangle widgets")
+            subtext: qsTr("Use rounded rectangles instead of pill shapes for bar widget containers")
+            reset: ({ node: GlobalConfig.bar, setting: "roundedWidgets" })
+            checked: GlobalConfig.bar.roundedWidgets
+            onToggled: GlobalConfig.bar.roundedWidgets = checked
+        }
+
+        ToggleRow {
             text: qsTr("Dodge windows")
             subtext: qsTr("Retract the bar while a window covers it, and let windows sit underneath")
             enabled: GlobalConfig.bar.persistent

@@ -29,7 +29,7 @@ ColumnLayout {
 
     readonly property int currMonth: root.viewDate.getMonth()
     readonly property int currYear: root.viewDate.getFullYear()
-    readonly property date markedDate: isNaN(root.highlightedDate?.getTime() ?? NaN) ? new Date() : root.highlightedDate
+    readonly property date markedDate: isNaN(root.highlightedDate?.getTime() ?? NaN) ? Time.date : root.highlightedDate
     // Built on the root once: inside the delegates the builder chain ran 49 times per month.
     readonly property font dayNumberFont: Tokens.font.body.builders.small.size(Tokens.font.body.small.pointSize * root.fontScale).build()
     readonly property font weekdayHeaderFont: Tokens.font.body.builders.small.weight(Font.Medium).size(Tokens.font.body.small.pointSize * root.fontScale).build()
@@ -49,11 +49,11 @@ ColumnLayout {
     }
 
     function isToday(date: date): bool {
-        return root.isSameDay(date, new Date());
+        return root.isSameDay(date, Time.date);
     }
 
     function isCurrentMonth(): bool {
-        const now = new Date();
+        const now = Time.date;
         return root.currMonth === now.getMonth() && root.currYear === now.getFullYear();
     }
 

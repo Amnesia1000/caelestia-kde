@@ -21,13 +21,13 @@ test_a_device_that_stops_reporting_is_kept_for_a_moment() {
 
 test_the_list_only_changes_when_a_device_does() {
     assert_contains "$SRC" 'if (!same)' "the list keeps its identity between sweeps, so the bar is not rebuilt on a timer"
-    assert_contains "$SRC" 'root.batteries.length === next.length && next.every((d, i) => root.batteries[i].nativePath === d.nativePath' \
+    assert_contains "$SRC" 'store.batteries.length === next.length && next.every((d, i) => store.batteries[i].nativePath === d.nativePath' \
         "it is compared device by device before being written"
 }
 
 test_a_reading_that_is_already_going_cannot_win() {
     assert_contains "$SRC" 'if (device.percentage > 0)' "upower zeroes a device just before dropping it, so only a real reading is remembered"
-    assert_contains "$SRC" 'root.lastSeen[d.nativePath] ?? root.snapshotOf(d)' "and the last real one is what the icon keeps showing"
+    assert_contains "$SRC" 'store.lastSeen[d.nativePath] ?? root.snapshotOf(d)' "and the last real one is what the icon keeps showing"
 }
 
 test_a_device_is_named_by_its_own_glyph() {

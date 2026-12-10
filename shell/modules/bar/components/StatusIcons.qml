@@ -103,7 +103,7 @@ StyledRect {
     implicitWidth: root.isHorizontal ? (widgetItems.count > 0 ? layout.implicitWidth + root.padding * 2 : 0) : root.barThickness
     implicitHeight: root.isHorizontal ? root.barThickness : (widgetItems.count > 0 ? layout.implicitHeight + root.padding * 2 : 0)
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, root.showPill ? Colours.tPalette.m3surfaceContainer.a : 0)
-    radius: Tokens.rounding.full
+    radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
     clip: true
 
     Component.onCompleted: TrayDrag.register(root)
@@ -138,7 +138,7 @@ StyledRect {
         visible: root.isHorizontal && dropMarker.active
         width: Tokens.padding.extraSmall
         height: Math.round(root.barThickness * 0.6)
-        radius: Tokens.rounding.full
+        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         color: Colours.palette.m3primary
         x: dropMarker.slot ? Math.round(dropMarker.slot.mapToItem(root, 0, 0).x - root.spacing / 2 - width / 2) : Math.round(root.width / 2 - width / 2)
         y: Math.round((root.height - height) / 2)

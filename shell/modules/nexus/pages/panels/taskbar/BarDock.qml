@@ -87,7 +87,7 @@ PageBase {
 
         ToggleRow {
             Layout.fillWidth: true
-            text: qsTr("Filter by current desktop")
+            text: qsTr("Filter by current virtual desktop")
             subtext: qsTr("Only show applications and windows belonging to the active virtual desktop")
             reset: ({ node: GlobalConfig.bar.dock, setting: "currentDesktopOnly" })
             checked: Config.bar.dock.currentDesktopOnly

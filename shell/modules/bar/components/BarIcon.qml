@@ -108,7 +108,7 @@ Item {
         anchors.centerIn: parent
         width: root.glyphSize
         height: root.glyphSize
-        radius: Tokens.rounding.full
+        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         color: Colours.tPalette.m3surfaceContainer
         opacity: area.containsMouse ? 0.9 : 0
 

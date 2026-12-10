@@ -508,7 +508,7 @@ Item {
         visible: root.dropActive
         width: root.isHorizontal ? Tokens.padding.extraSmall : Math.round(root.thickness * 0.6)
         height: root.isHorizontal ? Math.round(root.thickness * 0.6) : Tokens.padding.extraSmall
-        radius: Tokens.rounding.full
+        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         color: Colours.palette.m3primary
         x: Math.round(root.isHorizontal ? dropMarker.lead.x - dropMarker.width / 2 : (root.width - dropMarker.width) / 2)
         y: Math.round(root.isHorizontal ? (root.height - dropMarker.height) / 2 : dropMarker.lead.y - dropMarker.height / 2)

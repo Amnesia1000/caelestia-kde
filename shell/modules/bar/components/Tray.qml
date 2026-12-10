@@ -411,7 +411,7 @@ Item {
 
             StyledRect {
                 anchors.fill: parent
-                radius: Tokens.rounding.full
+                radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
                 color: Colours.tPalette.m3surfaceContainer
                 opacity: arrowContainer.hovered ? 0.9 : 0
 
@@ -467,7 +467,7 @@ Item {
         clip: true
 
         color: Qt.alpha(Colours.tPalette.m3surfaceContainer, surface.filled ? Colours.tPalette.m3surfaceContainer.a : 0)
-        radius: Tokens.rounding.full
+        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
         // icon-level
         // right-clicks stay with the icons themselves (their own handlers sit on top
@@ -538,7 +538,7 @@ Item {
         visible: root.isHorizontal && dropMarker.active
         width: Tokens.padding.extraSmall
         height: Math.round(root.barThickness * 0.6)
-        radius: Tokens.rounding.full
+        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         color: Colours.palette.m3primary
         // In the gap before the icon, which is where the dragged one would be put: on
         // top of an icon it reads as a highlight rather than a place.
