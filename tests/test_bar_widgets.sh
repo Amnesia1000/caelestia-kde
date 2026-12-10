@@ -576,9 +576,9 @@ test_the_hidden_icons_box_is_icons_only() {
 test_the_bar_row_is_as_tight_as_its_icons_allow() {
     assert_file_contains "$BAR" 'readonly property real iconSpacing: Tokens.spacing.small' \
         "the gap between two icons is one number"
-    assert_file_contains "$BAR" 'along += (isHorizontal ? item.implicitWidth : item.implicitHeight) + root.iconSpacing' \
+    assert_file_contains "$BAR" 'along += (isHorizontal ? row.item.implicitWidth : row.item.implicitHeight) + root.iconSpacing' \
         "and every row is placed with that same gap after it"
-    assert_file_contains "$BAR" 'along: Math.max(0, along - (rows > 0 ? root.iconSpacing : 0))' \
+    assert_file_contains "$BAR" 'const length = Math.max(0, along - (rows.length > 0 ? root.iconSpacing : 0))' \
         "the zone's own length is its rows and the gaps between them, never a gap past the last"
     assert_file_not_contains "$BAR" 'columnSpacing: Tokens.spacing.medium' \
         "no zone keeps a wider gap of its own"
@@ -842,10 +842,11 @@ assert.deepEqual(ops.map(o => o.op), ["set", "set", "set"]);
 assert.deepEqual(ops.map(o => o.index), [0, 1, 2]);
 '
 
-    check_js "a moved row is a move, so it keeps the item it was drawn with" "$ROW_SYNC_JS" RowSync '
+    check_js "the model is never reordered: a row that is drawn elsewhere is rewritten where it is" "$ROW_SYNC_JS" RowSync '
 const ops = RowSync.plan(["a", "b", "c"], [{ id: "c" }, { id: "a" }, { id: "b" }]);
-assert.deepEqual(ops.map(o => o.op), ["move", "set", "set"], "only the carried row moves");
-assert.deepEqual([ops[0].from, ops[0].to], [2, 0]);
+assert.deepEqual(ops.map(o => o.op + ":" + o.index), ["set:2", "set:0", "set:1"],
+    "every row is written in place, so the view never has to follow a reordering");
+assert.deepEqual(RowSync.plan(["a", "b", "c"], [{ id: "a" }, { id: "b" }, { id: "c" }]).map(o => o.op), ["set", "set", "set"]);
 '
 
     check_js "rows that are gone are removed, and new ones inserted where they belong" "$ROW_SYNC_JS" RowSync '
@@ -857,9 +858,20 @@ assert.deepEqual(added.map(o => o.op + ":" + o.index), ["set:0", "insert:1", "in
 assert.deepEqual(added.filter(o => o.op === "insert").map(o => o.entry.id), ["x", "y"]);
 '
 
-    check_js "a row carried past several others moves once, to where it ended up" "$ROW_SYNC_JS" RowSync '
+    check_js "a row carried past several others is only rewritten, never added or taken out" "$ROW_SYNC_JS" RowSync '
 const ops = RowSync.plan(["a", "b", "c", "d"], [{ id: "d" }, { id: "a" }, { id: "b" }, { id: "c" }]);
-assert.deepEqual(ops.filter(o => o.op === "move").map(o => o.from + ">" + o.to), ["3>0"]);
+assert.deepEqual(ops.filter(o => o.op !== "set"), [], "the row keeps the item it was drawn with");
+assert.deepEqual(ops.map(o => o.index).sort(), [0, 1, 2, 3]);
+'
+
+    check_js "a second row for the same icon is removed, not left to draw the icon twice" "$ROW_SYNC_JS" RowSync '
+const dupes = RowSync.plan(["a", "a", "b"], [{ id: "a" }, { id: "b" }]);
+assert.deepEqual(dupes.map(o => o.op + ":" + o.index), ["remove:0", "set:0", "set:1"],
+    "the earlier copy goes, and the rows that stay keep their order");
+const triples = RowSync.plan(["a", "b", "a", "b"], [{ id: "b" }, { id: "a" }]);
+assert.deepEqual(triples.filter(o => o.op === "remove").map(o => o.index).sort(), [0, 1]);
+assert.deepEqual(triples.filter(o => o.op !== "remove").map(o => o.op + ":" + o.index), ["set:1", "set:0"],
+    "what is left is written where it stands");
 '
 
     check_js "an empty zone and a dropped row both end with no writes" "$ROW_SYNC_JS" RowSync '
@@ -882,10 +894,14 @@ assert.deepEqual(RowSync.plan([], [{ id: "a" }]), [{ op: "insert", index: 0, ent
 test_a_row_is_written_to_its_place_so_it_can_be_taken_there() {
     assert_file_not_contains "$BAR" 'GridLayout {' \
         "no zone hands its rows to a layout, which would rebuild them where they land"
-    assert_file_contains "$BAR" 'implicitWidth: isHorizontal ? root.zonePlaces.left.along : root.zonePlaces.left.across' \
+    assert_file_contains "$BAR" 'layout.implicitWidth = isHorizontal ? length : across' \
         "a zone is as long as the places it hands out"
-    assert_file_contains "$BAR" 'onZonePlacesChanged: root.placeAll()' \
+    assert_file_contains "$BAR" 'onRowLayoutChanged: root.placeAll()' \
         "a change in where the rows go is what moves them"
+    # A row the entries do not name still gets a place after them, so no row can be left where
+    # another one now goes and end up drawn on top of it.
+    assert_file_contains "$BAR" 'at: at < 0 ? order.length : at' \
+        "every row the bar can see is placed, named by the entries or not"
     assert_file_contains "$BAR" 'item.barZonePlaced = true' \
         "a row the bar placed says so, so it is animated when it moves next"
     assert_file_contains "$DELEGATE" 'enabled: wrapper.barZonePlaced' \

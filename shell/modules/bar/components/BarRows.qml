@@ -11,6 +11,13 @@ import "rowsync.js" as RowSync
 QtObject {
     id: root
 
+    // Writes to the model reach the view while they are being made, and the view can ask for
+    // another sync before this one has finished. Two passes over the same model would each
+    // work from what they saw when they started, and the second would add a row the first had
+    // already added. A pass that arrives mid-write waits and runs after.
+    property bool syncing: false
+    property var waiting: null
+
     required property ListModel model
 
     readonly property var ids: {
@@ -21,14 +28,30 @@ QtObject {
     }
 
     function sync(entries: var): void {
-        const ops = RowSync.plan(root.ids, entries ?? []);
+        if (root.syncing) {
+            root.waiting = entries ?? [];
+            return;
+        }
+        root.syncing = true;
+        try {
+            root.apply(entries ?? []);
+        } finally {
+            root.syncing = false;
+        }
+        if (root.waiting !== null) {
+            const next = root.waiting;
+            root.waiting = null;
+            root.sync(next);
+        }
+    }
+
+    function apply(entries: var): void {
+        const ops = RowSync.plan(root.ids, entries);
         for (const op of ops) {
             if (op.op === "insert")
                 root.model.insert(op.index, op.entry);
             else if (op.op === "remove")
                 root.model.remove(op.index);
-            else if (op.op === "move")
-                root.model.move(op.from, op.to, 1);
             else
                 root.model.set(op.index, op.entry);
         }

@@ -58,13 +58,22 @@ Item {
     readonly property string dropZone: root.dropActive ? root.zoneAt(TrayDrag.pos.x, TrayDrag.pos.y) : ""
     readonly property var dropSlot: root.dropActive ? root.slotAt(root.dropZone, TrayDrag.pos.x, TrayDrag.pos.y) : null
 
-    // Where every zone puts its rows and how big each zone is. Read as one value, so a row
-    // that is written into place can also be animated to it.
-    readonly property var zonePlaces: {
-        const out = {};
-        for (const zone of ["left", "middle", "right"])
-            out[zone] = root.rowPlaces(zone);
-        return out;
+    // Everything that decides where the rows go: the order the entries ask for, and each row
+    // the bar has drawn with how big it is. It is read for its changes — the placing itself is
+    // done by placeZone, which never leaves a row behind.
+    readonly property var rowLayout: {
+        const signature = [];
+        for (const zone of ["left", "middle", "right"]) {
+            const repeater = root.zoneRepeaterFor(zone);
+            signature.push(zone, zoneEntriesFor(zone).map(entry => entry.id).join("|"));
+            for (let i = 0; i < repeater.count; i++) {
+                const item = repeater.itemAt(i);
+                if (!item)
+                    continue;
+                signature.push(item.widgetId, item.visible, item.implicitWidth, item.implicitHeight);
+            }
+        }
+        return signature.join(",");
     }
 
     function trayEntriesFor(zone: string): var {
@@ -122,70 +131,62 @@ Item {
         }
     }
 
-    // The row the bar has drawn for an id, or null while the view has not built it yet.
-    function entryItem(zone: string, id: string): var {
-        const repeater = root.zoneRepeaterFor(zone);
-        for (let i = 0; i < repeater.count; i++) {
-            const item = repeater.itemAt(i);
-            if (item && item.widgetId === id)
-                return item;
-        }
-        return null;
-    }
-
     // Where a zone puts each of its rows and how big the zone is, measured the way the rows
     // are drawn: along the bar by the icon's own length, across it by the longest one.
-    function rowPlaces(zone: string): var {
-        const placement = {};
-        let along = 0;
-        let across = 0;
-        let rows = 0;
-        for (const entry of root.zoneEntriesFor(zone)) {
-            const item = root.entryItem(zone, entry.id);
-            if (!item || !item.visible)
-                continue;
-            placement[entry.id] = along;
-            along += (isHorizontal ? item.implicitWidth : item.implicitHeight) + root.iconSpacing;
-            across = Math.max(across, isHorizontal ? item.implicitHeight : item.implicitWidth);
-            rows++;
-        }
-        return {
-            placement: placement,
-            along: Math.max(0, along - (rows > 0 ? root.iconSpacing : 0)),
-            across: across
-        };
-    }
-
+    //
     // The bar draws its own rows, so a row is written to its place rather than left to a
     // layout: it keeps the item it was drawn with and slides from where it was to where it
-    // went. The first place is written without a slide, so a row does not fly in from the
+    // went. Every row the bar can see is placed, ordered by the entries and with any row the
+    // entries do not name after them, so a row is never left sitting where another one now
+    // goes. The first place is written without a slide, so a row does not fly in from the
     // corner when the bar starts.
     function placeZone(zone: string): void {
-        const place = root.zonePlaces[zone];
         const repeater = root.zoneRepeaterFor(zone);
-        if (!place || !repeater)
+        const layout = root.zoneLayoutFor(zone);
+        if (!repeater || !layout)
             return;
+
+        const order = root.zoneEntriesFor(zone).map(entry => entry.id);
+        const rows = [];
         for (let i = 0; i < repeater.count; i++) {
             const item = repeater.itemAt(i);
-            if (!item)
+            if (!item || !item.visible)
                 continue;
-            const at = place.placement[item.widgetId];
-            if (at === undefined) {
-                item.barZonePlaced = false;
-                continue;
-            }
-            const cross = Math.max(0, Math.round((place.across - (isHorizontal ? item.implicitHeight : item.implicitWidth)) / 2));
+            const at = order.indexOf(item.widgetId);
+            rows.push({
+                item: item,
+                at: at < 0 ? order.length : at
+            });
+        }
+        rows.sort((a, b) => a.at - b.at);
+
+        let along = 0;
+        let across = 0;
+        for (const row of rows) {
+            across = Math.max(across, isHorizontal ? row.item.implicitHeight : row.item.implicitWidth);
+            along += (isHorizontal ? row.item.implicitWidth : row.item.implicitHeight) + root.iconSpacing;
+        }
+        const length = Math.max(0, along - (rows.length > 0 ? root.iconSpacing : 0));
+        layout.implicitWidth = isHorizontal ? length : across;
+        layout.implicitHeight = isHorizontal ? across : length;
+
+        along = 0;
+        for (const row of rows) {
+            const item = row.item;
+            const breadth = isHorizontal ? item.implicitHeight : item.implicitWidth;
+            const cross = Math.max(0, Math.round((across - breadth) / 2));
             if (isHorizontal) {
-                item.x = Math.round(at);
+                item.x = Math.round(along);
                 item.y = cross;
+                along += item.implicitWidth + root.iconSpacing;
             } else {
-                item.y = Math.round(at);
                 item.x = cross;
+                item.y = Math.round(along);
+                along += item.implicitHeight + root.iconSpacing;
             }
             item.barZonePlaced = true;
         }
     }
-
     // The pointer travels between windows, so it reaches the bar as a point in the scene
     // rather than as one of the bar's own: read it that way before anything here measures
     // it against the bar's size.
@@ -221,12 +222,18 @@ Item {
     // The icon the drop goes in front of, or null for the end of the zone. The icon being
     // carried is not a place of its own: it is still drawn where it was picked up from, and
     // against its own edge every small move would read as "no move".
+    //
+    // The rows are held in the order they were added rather than the order they are drawn, so
+    // the one the drop goes in front of is the nearest of those ending past the pointer, and
+    // the end of the zone when the pointer is past them all.
     function slotAt(zone: string, x: real, y: real): var {
         const layout = root.zoneLayoutFor(zone);
         const repeater = root.zoneRepeaterFor(zone);
         const scene = TrayDrag.toLocal(root.Window.window, x, y);
         const p = layout.mapFromItem(null, scene.x, scene.y);
         const along = root.isHorizontal ? p.x : p.y;
+        let best = null;
+        let bestStart = Infinity;
         for (let i = 0; i < repeater.count; i++) {
             const child = repeater.itemAt(i);
             if (!child || !child.visible || child.id === root.draggedRow())
@@ -235,10 +242,12 @@ Item {
             const size = root.isHorizontal ? child.width : child.height;
             // On an icon, or in the gap before it: either way the drop goes in front of
             // that icon.
-            if (along <= start + size)
-                return child;
+            if (along > start + size || start >= bestStart)
+                continue;
+            best = child;
+            bestStart = start;
         }
-        return null;
+        return best;
     }
 
     // The bar's tray cell: the chevron that opens the box. It holds no icons of its own now
@@ -602,7 +611,7 @@ Item {
         root.placeAll();
     }
 
-    onZonePlacesChanged: root.placeAll()
+    onRowLayoutChanged: root.placeAll()
 
     Component.onCompleted: {
         Logger.mark("bar-ready");
@@ -666,8 +675,6 @@ Item {
         anchors.leftMargin: isHorizontal ? root.vPadding : 0
         anchors.topMargin: !isHorizontal ? root.vPadding : 0
 
-        implicitWidth: isHorizontal ? root.zonePlaces.left.along : root.zonePlaces.left.across
-        implicitHeight: isHorizontal ? root.zonePlaces.left.across : root.zonePlaces.left.along
 
         Repeater {
             id: leftRepeater
@@ -690,8 +697,6 @@ Item {
         anchors.verticalCenter: isHorizontal ? parent.verticalCenter : undefined
         anchors.horizontalCenter: !isHorizontal ? parent.horizontalCenter : undefined
 
-        implicitWidth: isHorizontal ? root.zonePlaces.middle.along : root.zonePlaces.middle.across
-        implicitHeight: isHorizontal ? root.zonePlaces.middle.across : root.zonePlaces.middle.along
 
         Binding on x {
             when: isHorizontal
@@ -722,8 +727,6 @@ Item {
         anchors.rightMargin: isHorizontal ? root.vPadding + showDesktop.implicitWidth : 0
         anchors.bottomMargin: !isHorizontal ? root.vPadding + showDesktop.implicitHeight : 0
 
-        implicitWidth: isHorizontal ? root.zonePlaces.right.along : root.zonePlaces.right.across
-        implicitHeight: isHorizontal ? root.zonePlaces.right.across : root.zonePlaces.right.along
 
         Repeater {
             id: rightRepeater
