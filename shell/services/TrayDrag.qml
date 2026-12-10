@@ -31,8 +31,8 @@ Singleton {
     // carried by the part of it that was grabbed.
     property point ghostOffset: Qt.point(0, 0)
 
-    // The surfaces that take a drop, in the order they were created. Anything that
-    // wants one registers itself and answers the two calls below.
+    // The surfaces that take a drop, in the order they registered. Anything that wants one
+    // registers itself and answers the two calls below.
     readonly property var targets: []
 
     function begin(kind: string, key: string, widgetId: string, window: var): void {

@@ -19,8 +19,8 @@ POPOUTS="$REPO_ROOT/shell/modules/bar/popouts/Content.qml"
 STATUS_ICON="$REPO_ROOT/shell/modules/bar/components/StatusIcon.qml"
 BAR_ICON="$REPO_ROOT/shell/modules/bar/components/BarIcon.qml"
 KEEP_AWAKE="$REPO_ROOT/shell/modules/bar/components/KeepAwakeWidget.qml"
-BAR_ROWS="$REPO_ROOT/shell/modules/bar/components/BarRows.qml"
-ROW_SYNC_JS="$REPO_ROOT/shell/modules/bar/components/rowsync.js"
+BAR_ZONE="$REPO_ROOT/shell/modules/bar/components/BarZone.qml"
+ROWS_JS="$REPO_ROOT/shell/modules/bar/components/rows.js"
 GESTURE="$REPO_ROOT/shell/modules/bar/components/TrayDragGesture.qml"
 CONFIG="$REPO_ROOT/shell/plugin/src/Caelestia/Config/barconfig.hpp"
 EDITOR="$REPO_ROOT/shell/modules/nexus/pages/panels/taskbar/BarComponents.qml"
@@ -191,18 +191,18 @@ test_nothing_else_writes_the_entry_list_by_hand() {
 }
 
 test_the_right_zone_is_one_system_tray_plus_the_clock() {
-    assert_file_contains "$BAR" 'BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, "right")' \
-        "the bar should ask the registry for each zone's layout"
-    assert_file_contains "$DELEGATE" 'widgetEntries: trayLoader.systemTray ? root.bar.trayEntriesFor(trayLoader.zone) : []' \
-        "the tray should own its zone's pinned tray items"
-    assert_file_contains "$TRAY" 'property var widgetEntries: []' \
-        "the tray needs somewhere to put the items it owns"
+    assert_file_contains "$BAR_ZONE" 'BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, root.zone)' \
+        "each zone asks the registry for its own layout"
+    assert_file_contains "$BAR_ZONE" 'required property string zone' \
+        "a zone names itself rather than being switched on, so the bar holds no list of zones"
     assert_file_contains "$TRAY" 'GridLayout {' \
         "the tray must use GridLayout so WrappedLoader Layout.* sizing prevents overlap"
     assert_file_contains "$TRAY" 'delegate: root.widgetDelegate' \
         "the tray must draw those items with the bar's own delegate"
     assert_file_contains "$TRAY" 'function widgetAt(barItem' \
         "the bar must still be able to route hover and clicks to a nested widget"
+    assert_file_not_contains "$TRAY" 'property var widgetEntries' \
+        "nothing hands the tray a row list any more: its icons hold rows of the bar"
     assert_file_contains "$STATUS_ICON" 'readonly property string iconId: BarWidgets.statusIconId(root.entryId)' \
         "one status icon per widget, named by the entry that carries it"
     assert_file_contains "$STATUS_ICON" 'tooltip: BarIconMeta.nameOf(root.iconId)' \
@@ -576,13 +576,13 @@ test_the_hidden_icons_box_is_icons_only() {
 test_the_bar_row_is_as_tight_as_its_icons_allow() {
     assert_file_contains "$BAR" 'readonly property real iconSpacing: Tokens.spacing.small' \
         "the gap between two icons is one number"
-    assert_file_contains "$BAR" 'along += root.rowLength(row.item) + root.iconSpacing' \
+    assert_file_contains "$ROWS_JS" 'along += row.length + spacing' \
         "and every row is placed with that same gap after it"
-    assert_file_contains "$BAR" 'const length = Math.max(0, along - (rows.length > 0 ? root.iconSpacing : 0))' \
+    assert_file_contains "$ROWS_JS" 'length: Math.max(0, along - (count > 0 ? spacing : 0))' \
         "the zone's own length is its rows and the gaps between them, never a gap past the last"
     assert_file_not_contains "$BAR" 'columnSpacing: Tokens.spacing.medium' \
         "no zone keeps a wider gap of its own"
-    assert_file_contains "$BAR" 'property real minX: leftLayout.x + leftLayout.width + Tokens.spacing.medium' \
+    assert_file_contains "$BAR" 'readonly property real minX: leftZone.x + leftZone.width + Tokens.spacing.medium' \
         "while the room between the three zones stays as it was"
     assert_file_contains "$TRAY" 'readonly property real arrowInset: root.showArrow ? Tokens.spacing.extraSmall : 0' \
         "the chevron steps into the air its wider glyph box leaves, by the same step"
@@ -622,13 +622,15 @@ test_a_drag_does_not_outlive_the_icon_that_started_it() {
 }
 
 test_a_drop_lands_anywhere_on_the_bar() {
-    assert_file_contains "$BAR" 'TrayDrag.register(root, true)' \
-        "the bar takes drops of its own, asked after the groups it holds rather than instead of them"
-    assert_file_contains "$BAR" 'root.groupTakesDrop(x, y)' \
-        "so a group that will take the drop keeps it, and keeps the marker that says so"
+    assert_file_contains "$BAR" 'TrayDrag.register(root)' \
+        "the bar takes drops of its own"
+    assert_file_contains "$BAR" 'TrayDrag.claimedByAnother(root, x, y)' \
+        "and leaves a point to a group that will take the drop, along with the marker that says so"
+    assert_file_not_contains "$BAR" 'groupTakesDrop' \
+        "asking each target itself was the bar re-deriving the dispatcher's own order"
     assert_file_contains "$BAR" 'BarPlacements.setPlacement(id, "bar", {' \
         "a drop on the bar writes a place like any other"
-    assert_file_contains "$BAR" 'zone: zone,' \
+    assert_file_contains "$BAR" 'zone: zone ? zone.zone : "right",' \
         "in the zone the pointer was in, so an icon can be put left, middle or right"
     assert_file_contains "$BAR" 'const beforeId = slot?.id ?? "";' \
         "and in front of the icon the line marks, or at the end of that zone"
@@ -867,76 +869,134 @@ test_a_zone_rewrites_only_the_rows_that_changed() {
         return 0
     fi
 
-    check_js "a row that stays where it is gets rewritten, never rebuilt" "$ROW_SYNC_JS" RowSync '
-const ops = RowSync.plan(["a", "b", "c"], [{ id: "a" }, { id: "b" }, { id: "c" }]);
+    check_js "a row that stays where it is gets rewritten, never rebuilt" "$ROWS_JS" Rows '
+const ops = Rows.plan(["a", "b", "c"], [{ id: "a" }, { id: "b" }, { id: "c" }]);
 assert.deepEqual(ops.map(o => o.op), ["set", "set", "set"]);
 assert.deepEqual(ops.map(o => o.index), [0, 1, 2]);
 '
 
-    check_js "the model is never reordered: a row that is drawn elsewhere is rewritten where it is" "$ROW_SYNC_JS" RowSync '
-const ops = RowSync.plan(["a", "b", "c"], [{ id: "c" }, { id: "a" }, { id: "b" }]);
+    check_js "the model is never reordered: a row that is drawn elsewhere is rewritten where it is" "$ROWS_JS" Rows '
+const ops = Rows.plan(["a", "b", "c"], [{ id: "c" }, { id: "a" }, { id: "b" }]);
 assert.deepEqual(ops.map(o => o.op + ":" + o.index), ["set:2", "set:0", "set:1"],
     "every row is written in place, so the view never has to follow a reordering");
-assert.deepEqual(RowSync.plan(["a", "b", "c"], [{ id: "a" }, { id: "b" }, { id: "c" }]).map(o => o.op), ["set", "set", "set"]);
+assert.deepEqual(Rows.plan(["a", "b", "c"], [{ id: "a" }, { id: "b" }, { id: "c" }]).map(o => o.op), ["set", "set", "set"]);
 '
 
-    check_js "rows that are gone are removed, and new ones inserted where they belong" "$ROW_SYNC_JS" RowSync '
-const gone = RowSync.plan(["a", "b", "c"], [{ id: "b" }]);
+    check_js "rows that are gone are removed, and new ones inserted where they belong" "$ROWS_JS" Rows '
+const gone = Rows.plan(["a", "b", "c"], [{ id: "b" }]);
 assert.deepEqual(gone.map(o => o.op + ":" + o.index), ["remove:2", "remove:0", "set:0"],
     "removals run from the end so the surviving row keeps its index");
-const added = RowSync.plan(["a"], [{ id: "a" }, { id: "x" }, { id: "y" }]);
+const added = Rows.plan(["a"], [{ id: "a" }, { id: "x" }, { id: "y" }]);
 assert.deepEqual(added.map(o => o.op + ":" + o.index), ["set:0", "insert:1", "insert:2"]);
 assert.deepEqual(added.filter(o => o.op === "insert").map(o => o.entry.id), ["x", "y"]);
 '
 
-    check_js "a row carried past several others is only rewritten, never added or taken out" "$ROW_SYNC_JS" RowSync '
-const ops = RowSync.plan(["a", "b", "c", "d"], [{ id: "d" }, { id: "a" }, { id: "b" }, { id: "c" }]);
+    check_js "a row carried past several others is only rewritten, never added or taken out" "$ROWS_JS" Rows '
+const ops = Rows.plan(["a", "b", "c", "d"], [{ id: "d" }, { id: "a" }, { id: "b" }, { id: "c" }]);
 assert.deepEqual(ops.filter(o => o.op !== "set"), [], "the row keeps the item it was drawn with");
 assert.deepEqual(ops.map(o => o.index).sort(), [0, 1, 2, 3]);
 '
 
-    check_js "a second row for the same icon is removed, not left to draw the icon twice" "$ROW_SYNC_JS" RowSync '
-const dupes = RowSync.plan(["a", "a", "b"], [{ id: "a" }, { id: "b" }]);
+    check_js "a second row for the same icon is removed, not left to draw the icon twice" "$ROWS_JS" Rows '
+const dupes = Rows.plan(["a", "a", "b"], [{ id: "a" }, { id: "b" }]);
 assert.deepEqual(dupes.map(o => o.op + ":" + o.index), ["remove:0", "set:0", "set:1"],
     "the earlier copy goes, and the rows that stay keep their order");
-const triples = RowSync.plan(["a", "b", "a", "b"], [{ id: "b" }, { id: "a" }]);
+const triples = Rows.plan(["a", "b", "a", "b"], [{ id: "b" }, { id: "a" }]);
 assert.deepEqual(triples.filter(o => o.op === "remove").map(o => o.index).sort(), [0, 1]);
 assert.deepEqual(triples.filter(o => o.op !== "remove").map(o => o.op + ":" + o.index), ["set:1", "set:0"],
     "what is left is written where it stands");
 '
 
-    check_js "an empty zone and a dropped row both end with no writes" "$ROW_SYNC_JS" RowSync '
-assert.deepEqual(RowSync.plan([], []), []);
-assert.deepEqual(RowSync.plan(["a"], []), [{ op: "remove", index: 0 }]);
-assert.deepEqual(RowSync.plan([], [{ id: "a" }]), [{ op: "insert", index: 0, entry: { id: "a" } }]);
+    check_js "an empty zone and a dropped row both end with no writes" "$ROWS_JS" Rows '
+assert.deepEqual(Rows.plan([], []), []);
+assert.deepEqual(Rows.plan(["a"], []), [{ op: "remove", index: 0 }]);
+assert.deepEqual(Rows.plan([], [{ id: "a" }]), [{ op: "insert", index: 0, entry: { id: "a" } }]);
 '
 
     # The writes have to be applied in the order they are planned, and the zone has to be
     # drawn from the model rather than from the list, or there is nothing incremental about it.
-    assert_file_contains "$BAR_ROWS" 'RowSync.plan(root.ids, entries' \
+    assert_file_contains "$BAR_ZONE" 'for (const op of Rows.plan(root.rowIds(), root.entries ?? []))' \
         "the zone's rows are diffed against the ids the model holds"
-    assert_file_contains "$BAR" 'model: leftRows' "the left zone is drawn from its row model"
-    assert_file_contains "$BAR" 'model: middleRows' "the middle zone is drawn from its row model"
-    assert_file_contains "$BAR" 'model: rightRows' "the right zone is drawn from its row model"
-    assert_file_contains "$BAR" 'onRightEntriesChanged: {' \
+    assert_file_contains "$BAR_ZONE" 'model: rowModel' "the zone is drawn from its row model"
+    assert_file_contains "$BAR_ZONE" 'onEntriesChanged: root.sync()' \
         "every write to the entries reaches the row model"
+}
+
+test_a_zone_places_its_rows_the_way_it_draws_them() {
+    if ! command -v node >/dev/null 2>&1; then
+        skip_test "node is not available"
+        return 0
+    fi
+
+    check_js "a gap goes between two rows and never past the last" "$ROWS_JS" Rows '
+const placed = Rows.place([
+    { id: "a", length: 10, breadth: 20 },
+    { id: "b", length: 30, breadth: 10 }
+], ["a", "b"], 2);
+assert.equal(placed.length, 42, "10 + 2 + 30: the trailing gap is not in the zone");
+assert.equal(placed.breadth, 20, "the zone is as thick as its longest row");
+assert.deepEqual(placed.places.map(p => p.along), [0, 12]);
+assert.deepEqual(placed.places.map(p => p.cross), [0, 5], "each row is centred on the longest");
+'
+
+    check_js "a row the entries do not name stands after the ones they do" "$ROWS_JS" Rows '
+const placed = Rows.place([
+    { id: "unnamed", length: 5, breadth: 5 },
+    { id: "named", length: 5, breadth: 5 }
+], ["named"], 2);
+assert.deepEqual(placed.places.map(p => p.index), [1, 0],
+    "the place carries the row\x27s own index, so the caller can find the item it belongs to");
+'
+
+    check_js "a row with no length of its own takes no place, so an empty group leaves no gap" "$ROWS_JS" Rows '
+const placed = Rows.place([
+    { id: "a", length: 10, breadth: 10 },
+    { id: "empty", length: 0, breadth: 0, visible: true },
+    { id: "b", length: 10, breadth: 10 }
+], ["a", "empty", "b"], 2);
+assert.equal(placed.length, 22, "the two icons and the one gap between them, not two gaps");
+assert.deepEqual(placed.places.map(p => p.index), [0, 2], "and the empty row is handed no place");
+assert.deepEqual(placed.places.map(p => p.along), [0, 12]);
+'
+
+    check_js "an invisible row takes no place either" "$ROWS_JS" Rows '
+const placed = Rows.place([
+    { id: "a", length: 10, breadth: 10 },
+    { id: "hidden", length: 10, breadth: 10, visible: false }
+], ["a", "hidden"], 2);
+assert.equal(placed.length, 10);
+assert.deepEqual(placed.places.map(p => p.index), [0]);
+'
+
+    check_js "the order is one rule, shared with the box" "$ROWS_JS" Rows '
+const byId = cell => cell.id;
+assert.deepEqual(Rows.ordered([{ id: "c" }, { id: "a" }, { id: "b" }], ["b", "c"], byId).map(c => c.id), ["b", "c", "a"],
+    "the entries order the list and anything they do not name follows");
+assert.deepEqual(Rows.ordered([{ id: "z" }, { id: "y" }], [], byId).map(c => c.id), ["z", "y"],
+    "rows the entries rank the same keep the order they arrived in");
+assert.deepEqual(Rows.ordered([{ id: "b" }, { id: "a" }], ["a", "b"], byId).map(c => c.id), ["a", "b"]);
+'
+
+    assert_file_contains "$REPO_ROOT/shell/modules/bar/popouts/TrayOverflow.qml" \
+        'return Rows.ordered(list, (GlobalConfig.bar.entries ?? []).map(entry => entry.id), cell => cell.id);' \
+        "the box orders its cells with the same rule the bar places its rows with"
 }
 
 test_a_row_is_written_to_its_place_so_it_can_be_taken_there() {
     assert_file_not_contains "$BAR" 'GridLayout {' \
         "no zone hands its rows to a layout, which would rebuild them where they land"
-    assert_file_contains "$BAR" 'layout.implicitWidth = isHorizontal ? length : across' \
+    assert_file_contains "$BAR_ZONE" 'root.implicitWidth = root.isHorizontal ? placed.length : placed.breadth' \
         "a zone is as long as the places it hands out"
-    assert_file_contains "$BAR" 'onRowLayoutChanged: root.placeAll()' \
-        "a change in where the rows go is what moves them"
     # A row the entries do not name still gets a place after them, so no row can be left where
     # another one now goes and end up drawn on top of it.
-    assert_file_contains "$BAR" 'at: at < 0 ? order.length : at' \
-        "every row the bar can see is placed, named by the entries or not"
-    assert_file_contains "$BAR" 'if (!item || !item.visible || root.rowLength(item) <= 0)' \
+    assert_file_contains "$ROWS_JS" 'return at < 0 ? (ids || []).length : at;' \
+        "every row the zone can see is placed, named by the entries or not"
+    assert_file_contains "$ROWS_JS" 'return !!row && row.visible !== false && row.length > 0;' \
         "and a row with no length of its own takes no place, so an empty group leaves no gap"
-    assert_file_contains "$BAR" 'item.barZonePlaced = true' \
-        "a row the bar placed says so, so it is animated when it moves next"
+    assert_file_contains "$BAR_ZONE" 'item.barZonePlaced = true' \
+        "a row the zone placed says so, so it is animated when it moves next"
+    assert_file_contains "$BAR_ZONE" 'const watcher = rowWatcher.createObject(root, { row: item });' \
+        "a row that changes size reaches the placing from its own signal, not from a snapshot"
     assert_file_contains "$DELEGATE" 'enabled: wrapper.barZonePlaced' \
         "and only rows the bar places animate when they are moved"
     assert_contains "$(sed -n '/Behavior on x {/,/^        }/p' "$DELEGATE")" 'Anim {' \
