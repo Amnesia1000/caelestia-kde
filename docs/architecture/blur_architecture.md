@@ -51,8 +51,8 @@ A `Region` subtype that wraps four helpers:
 | Property | Source |
 |---|---|
 | `target` | The `Item` to blur behind (set to `null` when hidden) |
-| `contentItem` | `root.contentItem` — the layer shell's surface item |
-| `blurOffsetTop/Bottom/Left/Right` | `root.blurOffset*` — per-edge crop for the bar border |
+| `contentItem` | `root.contentItem`: the layer shell's surface item |
+| `blurOffsetTop/Bottom/Left/Right` | `root.blurOffset*`: per-edge crop for the bar border |
 
 **Optional properties** (pulled from `target` automatically if present):
 
@@ -69,7 +69,7 @@ A `Region` subtype that wraps four helpers:
 > `vAnchor` and `hAnchor` default to `"bottom"` and `"right"` if omitted on both `target` and `BlurMask`.
 > For floating panels or menus that need rounded corners, you must explicitly set `vAnchor` and `hAnchor` to `"none"` or the appropriate seam anchor.
 
-Setting `target: null` when the panel is closed is important — it collapses the
+Setting `target: null` when the panel is closed is important: it collapses the
 region to zero so KWin stops blurring that area immediately.
 
 ---
@@ -175,8 +175,8 @@ When `GlobalConfig.appearance.islands` is enabled, edge anchors do not collapse 
 ## Config guards
 
 `BlurMask` and `BlurCorners` internally respect `GlobalConfig.appearance.blur` and
-`GlobalConfig.appearance.blurMask`. You do **not** need to wrap your `BlurMask` in
-a condition — when the user disables blur the component emits zero-sized regions
+`GlobalConfig.appearance.blurMask`. You do not need to wrap your `BlurMask` in
+a condition: when the user disables blur the component emits zero-sized regions
 automatically.
 
 ---
