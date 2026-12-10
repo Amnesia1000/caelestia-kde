@@ -149,7 +149,7 @@ if [ "$CAELESTIA_PENDING" -gt "${OLD_C:-0}" ] || [ "$SYSTEM_PENDING" -gt "${OLD_
             NOTIF_ARGS+=( -r "$LAST_ID" )
         fi
 
-        NOTIF_ARGS+=( -A "run=Install Updates" -A "close=Close" )
+        NOTIF_ARGS+=( -A "run=Install Updates" )
 
         # -w blocks until an action is clicked or the toast is dismissed, and prints the key.
         NOTIF_OUT=$(notify-send "${NOTIF_ARGS[@]}" "$TITLE" "$BODY")
