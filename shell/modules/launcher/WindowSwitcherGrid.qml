@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 import Caelestia.Config
 import qs.components.controls
 import "items"
@@ -72,7 +73,10 @@ Item {
         anchors.margins: Tokens.padding.large
 
         Repeater {
-            model: root.values
+            model: ScriptModel {
+                objectProp: "address"
+                values: root.values
+            }
 
             delegate: WindowSwitcherTile {
                 id: tile
