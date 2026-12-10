@@ -166,6 +166,7 @@ StyledRect {
                 value: root.progress
                 fgColour: Colours.palette.m3primary
                 bgColour: Qt.alpha(Colours.palette.m3outlineVariant, 0.25)
+                hasEndIndicator: false
             }
         }
 
