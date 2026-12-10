@@ -32,7 +32,6 @@ QtObject {
         { id: "perfGpu", zone: "right" },
         { id: "perfBattery", zone: "right" },
         { id: "power", zone: "right" },
-        { id: "notes", zone: "right" },
         { id: "performance", zone: "right" },
         { id: "weather", zone: "right" },
         { id: "shortcuts", zone: "right" },
