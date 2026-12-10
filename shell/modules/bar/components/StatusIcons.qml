@@ -22,7 +22,6 @@ StyledRect {
     readonly property bool showPill: Config.bar.tray.background
     readonly property int padding: root.showPill ? Tokens.padding.large : 0
     readonly property int spacing: root.showPill ? Tokens.spacing.small : Tokens.spacing.extraSmall
-    readonly property bool dropTargetActive: TrayDrag.active && TrayDrag.kind !== "icon" && BarWidgets.isContainerAllowed(TrayDrag.widgetId)
 
     function widgetAt(barItem: var, x: real, y: real): var {
         const p = layout.mapFromItem(barItem, x, y);
@@ -98,9 +97,11 @@ StyledRect {
         });
     }
 
-    visible: widgetItems.count > 0 || root.dropTargetActive
-    implicitWidth: root.isHorizontal ? (widgetItems.count > 0 ? layout.implicitWidth + root.padding * 2 : (root.dropTargetActive ? root.barThickness : 0)) : root.barThickness
-    implicitHeight: root.isHorizontal ? root.barThickness : (widgetItems.count > 0 ? layout.implicitHeight + root.padding * 2 : (root.dropTargetActive ? root.barThickness : 0))
+    // A drag draws the line where what it carries would land rather than opening a slot
+    // of its own: an empty pill is not a place on the bar, so it has no width to offer.
+    visible: widgetItems.count > 0
+    implicitWidth: root.isHorizontal ? (widgetItems.count > 0 ? layout.implicitWidth + root.padding * 2 : 0) : root.barThickness
+    implicitHeight: root.isHorizontal ? root.barThickness : (widgetItems.count > 0 ? layout.implicitHeight + root.padding * 2 : 0)
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, root.showPill ? Colours.tPalette.m3surfaceContainer.a : 0)
     radius: Tokens.rounding.full
     clip: true

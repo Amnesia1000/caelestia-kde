@@ -56,6 +56,12 @@ Item {
     readonly property var middleStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "middle")
     readonly property var rightStatusEntries: BarWidgets.statusPillEntries({ entries: Config.bar.entries }, "right")
 
+    // Whether a drag would land on the bar itself, and where: the groups on the bar take
+    // their own drops, so this answers only for the rest of it.
+    readonly property bool dropActive: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y)
+    readonly property string dropZone: root.dropActive ? root.zoneAt(TrayDrag.pos.x, TrayDrag.pos.y) : ""
+    readonly property var dropSlot: root.dropActive ? root.slotAt(root.dropZone, TrayDrag.pos.x, TrayDrag.pos.y) : null
+
     function trayEntriesFor(zone: string): var {
         if (zone === "left")
             return leftTrayEntries;
@@ -70,6 +76,166 @@ Item {
         if (zone === "middle")
             return middleStatusEntries;
         return rightStatusEntries;
+    }
+
+    // ── Dropping something on the bar ───────────────────────────────────────────────
+    // The tray cell, the status pill and the box answer for their own icons. The rest of
+    // the bar is this: whatever is dropped lands before the icon it was dropped on, in
+    // the zone it was dropped in, so an icon can be put anywhere along the bar rather
+    // than only where a group happens to be.
+
+    function zoneLayoutFor(zone: string): var {
+        switch (zone) {
+        case "left":
+            return leftLayout;
+        case "middle":
+            return middleLayout;
+        default:
+            return rightLayout;
+        }
+    }
+
+    function zoneRepeaterFor(zone: string): var {
+        switch (zone) {
+        case "left":
+            return leftRepeater;
+        case "middle":
+            return middleRepeater;
+        default:
+            return rightRepeater;
+        }
+    }
+
+    // The pointer travels between windows, so it reaches the bar as a point in the scene
+    // rather than as one of the bar's own: read it that way before anything here measures
+    // it against the bar's size.
+    function barPoint(x: real, y: real): point {
+        const scene = TrayDrag.toLocal(root.Window.window, x, y);
+        return root.mapFromItem(null, scene.x, scene.y);
+    }
+
+    // The zone the pointer is in, or the nearest one when it is in none: an empty zone
+    // has no width to be inside of.
+    function zoneAt(x: real, y: real): string {
+        const own = root.barPoint(x, y);
+        const along = root.isHorizontal ? own.x : own.y;
+        let best = "right";
+        let bestDist = Infinity;
+        const zones = ["left", "middle", "right"];
+        for (const zone of zones) {
+            const layout = root.zoneLayoutFor(zone);
+            const origin = layout.mapToItem(root, 0, 0);
+            const start = root.isHorizontal ? origin.x : origin.y;
+            const size = root.isHorizontal ? layout.width : layout.height;
+            if (along >= start && along <= start + size)
+                return zone;
+            const distance = Math.abs(along - (start + size / 2));
+            if (distance < bestDist) {
+                bestDist = distance;
+                best = zone;
+            }
+        }
+        return best;
+    }
+
+    // The icon the drop goes in front of, or null for the end of the zone. The icon being
+    // carried is not a place of its own: it is still drawn where it was picked up from, and
+    // against its own edge every small move would read as "no move".
+    function slotAt(zone: string, x: real, y: real): var {
+        const layout = root.zoneLayoutFor(zone);
+        const repeater = root.zoneRepeaterFor(zone);
+        const scene = TrayDrag.toLocal(root.Window.window, x, y);
+        const p = layout.mapFromItem(null, scene.x, scene.y);
+        const along = root.isHorizontal ? p.x : p.y;
+        for (let i = 0; i < repeater.count; i++) {
+            const child = repeater.itemAt(i);
+            if (!child || !child.visible || child.id === root.draggedRow())
+                continue;
+            const start = root.isHorizontal ? child.x : child.y;
+            const size = root.isHorizontal ? child.width : child.height;
+            // On an icon, or in the gap before it: either way the drop goes in front of
+            // that icon.
+            if (along <= start + size)
+                return child;
+        }
+        return null;
+    }
+
+    // The row of whatever a drag is carrying, so it is not offered to itself as a place.
+    function draggedRow(): string {
+        if (TrayDrag.kind === "icon")
+            return TrayRegistry.rowOf(TrayDrag.key);
+        return TrayDrag.widgetId;
+    }
+
+    function onDragScreen(window: var): bool {
+        const mine = root.Window.window;
+        if (!window || !mine)
+            return false;
+        return !window.screen || !mine.screen || window.screen === mine.screen;
+    }
+
+    // A group that will take this drop keeps it, and keeps the marker that says so.
+    function groupTakesDrop(x: real, y: real): bool {
+        for (const target of TrayDrag.targets) {
+            if (!target || target === root)
+                continue;
+            if (target.trayDropAt(TrayDrag.window, x, y))
+                return true;
+        }
+        return false;
+    }
+
+    function trayDropAt(window: var, x: real, y: real): bool {
+        if (!root.onDragScreen(window) || root.groupTakesDrop(x, y))
+            return false;
+        const p = root.barPoint(x, y);
+        return p.x >= -2 && p.y >= -2 && p.x <= root.width + 2 && p.y <= root.height + 2;
+    }
+
+
+    // The tray is one row on the bar and a row of icons inside it, so a drop on the tray's
+    // cell asks the tray which icon it landed on: that icon is what says where in the tray
+    // the drop goes, the same way a drop elsewhere on the bar lands in front of the icon it
+    // landed on.
+    function trayIconAt(x: real, y: real): var {
+        const p = root.barPoint(x, y);
+        for (const zone of ["left", "middle", "right"]) {
+            const repeater = root.zoneRepeaterFor(zone);
+            for (let i = 0; i < repeater.count; i++) {
+                const child = repeater.itemAt(i);
+                if (!child || !child.visible || child.id !== "tray" || !child.item)
+                    continue;
+                const inner = child.item.widgetAt ? child.item.widgetAt(root, p.x, p.y) : null;
+                if (inner)
+                    return inner;
+            }
+        }
+        return null;
+    }
+
+    function trayDrop(source: var, x: real, y: real): void {
+        if (!source)
+            return;
+
+        const zone = root.zoneAt(x, y);
+        const slot = root.slotAt(zone, x, y);
+        const id = source.kind === "icon" ? TrayRegistry.rowOf(source.key) : source.widgetId;
+        // Dropped on the tray's own cell, a tray icon goes back into the tray rather than
+        // beside it: the tray is a place an icon can be put in, and it is the only way back
+        // to the one it came from once the cell has no icons of its own to aim at. Nothing
+        // else belongs in the tray, which draws the tray's own icons alone.
+        const intoTray = slot !== null && slot.id === "tray" && TrayRegistry.keyOfRow(id).length > 0;
+        const inner = intoTray ? root.trayIconAt(x, y) : null;
+        const beforeId = inner?.id ?? (intoTray ? "" : slot?.id ?? "");
+        BarPlacements.setPlacement(id, intoTray ? BarPlacements.trayZone : "bar", {
+            zone: intoTray ? undefined : zone,
+            beforeId: beforeId,
+            // A tray icon that lands on another tray icon is ordered by the tray's own
+            // list as well, which is what a row of icons beside each other is drawn from.
+            beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : "",
+            inStatusPill: false
+        });
     }
 
     function resetHover(): void {
@@ -341,7 +507,11 @@ Item {
 
     Component.onCompleted: {
         Logger.mark("bar-ready");
+        // First in, so the groups on the bar are asked before it is.
+        TrayDrag.register(root, true);
     }
+
+    Component.onDestruction: TrayDrag.unregister(root)
 
     clip: true
 
@@ -450,6 +620,30 @@ Item {
         anchors.bottom: !root.isHorizontal ? parent.bottom : undefined
         anchors.verticalCenter: root.isHorizontal ? parent.verticalCenter : undefined
         anchors.horizontalCenter: !root.isHorizontal ? parent.horizontalCenter : undefined
+    }
+
+    // Where a drag would land on the bar itself: the same line the tray draws, in the gap
+    // before the icon the drop goes in front of, or past the last icon of the zone.
+    StyledRect {
+        id: dropMarker
+
+        readonly property var slot: root.dropSlot
+        readonly property var layout: root.dropActive ? root.zoneLayoutFor(root.dropZone) : null
+        // The end of the zone, in the bar's own coordinates, for a drop past its last icon.
+        readonly property point zoneEnd: {
+            if (!dropMarker.layout)
+                return Qt.point(0, 0);
+            const origin = dropMarker.layout.mapToItem(root, 0, 0);
+            return Qt.point(origin.x + dropMarker.layout.width, origin.y + dropMarker.layout.height);
+        }
+
+        visible: root.dropActive
+        width: root.isHorizontal ? Tokens.padding.extraSmall : Math.round(root.thickness * 0.6)
+        height: root.isHorizontal ? Math.round(root.thickness * 0.6) : Tokens.padding.extraSmall
+        radius: Tokens.rounding.full
+        color: Colours.palette.m3primary
+        x: Math.round(root.isHorizontal ? (dropMarker.slot ? dropMarker.slot.mapToItem(root, 0, 0).x - root.iconSpacing / 2 : dropMarker.zoneEnd.x) - dropMarker.width / 2 : (root.width - dropMarker.width) / 2)
+        y: Math.round(root.isHorizontal ? (root.height - dropMarker.height) / 2 : (dropMarker.slot ? dropMarker.slot.mapToItem(root, 0, 0).y - root.iconSpacing / 2 : dropMarker.zoneEnd.y) - dropMarker.height / 2)
     }
 
     // Every entry of the bar is drawn by one chooser, which the tray's box shares so

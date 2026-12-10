@@ -311,12 +311,14 @@ QtObject {
     // A delegate can only require a role every entry provides, so the bar hands
     // the view entries that always carry the fields a tray needs. `kind` is what
     // the delegate chooser picks on: the widget id, unless an entry says otherwise.
+    // An entry the placement rules can move is one that can be picked up: the icons the
+    // tray and the pill hold, and the widgets that keep a row of their own.
     function normalizedEntries(entries: var, zone: string): var {
         return (entries ?? []).map(entry => Object.assign({}, entry, {
             kind: entry.kind ?? entry.id,
             zone: entry.zone ?? zone,
             systemTray: false,
-            draggable: false
+            draggable: root.isContainerAllowed(entry.id)
         }));
     }
 

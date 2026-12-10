@@ -606,6 +606,104 @@ test_a_drag_does_not_outlive_the_icon_that_started_it() {
         "and one left running anyway is cleared before the next drag begins, rather than refusing it"
 }
 
+test_a_drop_lands_anywhere_on_the_bar() {
+    assert_file_contains "$BAR" 'TrayDrag.register(root, true)' \
+        "the bar takes drops of its own, asked after the groups it holds rather than instead of them"
+    assert_file_contains "$BAR" 'root.groupTakesDrop(x, y)' \
+        "so a group that will take the drop keeps it, and keeps the marker that says so"
+    assert_file_contains "$BAR" 'BarPlacements.setPlacement(id, intoTray ? BarPlacements.trayZone : "bar", {' \
+        "a drop on the bar writes a place like any other"
+    assert_file_contains "$BAR" 'zone: intoTray ? undefined : zone,' \
+        "in the zone the pointer was in, so an icon can be put left, middle or right"
+    assert_file_contains "$BAR" 'const intoTray = slot !== null && slot.id === "tray" && TrayRegistry.keyOfRow(id).length > 0;' \
+        "while a drop on the tray's own cell goes back into the tray, which draws the tray's own icons alone"
+    assert_file_contains "$BAR" 'const beforeId = inner?.id ?? (intoTray ? "" : slot?.id ?? "");' \
+        "and every other drop lands in front of the icon it was dropped on, or at the end of that zone"
+    assert_file_contains "$BAR" 'function trayIconAt(x: real, y: real): var {' \
+        "a drop on the tray's cell asks the tray which of its icons it landed on, so the tray reorders the same way"
+    assert_file_contains "$BAR" 'id: dropMarker' \
+        "with the same insertion line the tray draws at the slot it would take"
+}
+
+test_a_tray_icon_dropped_on_its_neighbour_moves() {
+    assert_file_contains "$TRAY" 'beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : "",' \
+        "the tray draws its icons from its own order, so an icon landing on another one is ordered there too"
+    assert_file_contains "$TRAY" 'const beforeId = target?.id ?? "";' \
+        "which is the row of the icon it landed on"
+
+    check_js "a tray icon lands in front of the one it was dropped on" "$PLACEMENT_JS" Placement '
+const rows = [
+    { id: "trayItem:a", enabled: true, zone: "right" },
+    { id: "trayItem:b", enabled: true, zone: "right" },
+    { id: "trayItem:c", enabled: true, zone: "right" }
+];
+const widgets = [{ id: "tray" }, { id: "trayItem:a" }, { id: "trayItem:b" }, { id: "trayItem:c" }];
+const outcome = Placement.plan({
+    rows: rows,
+    id: "trayItem:c",
+    place: Placement.BAR,
+    zone: "right",
+    beforeId: "trayItem:a",
+    kind: "trayItem",
+    declaredZone: "right",
+    widgets: widgets,
+    zones: {},
+    anchorOf: function () { return "tray"; },
+    trayKey: "c",
+    compact: true
+});
+assert.deepEqual(outcome.rows.map(row => row.id), ["trayItem:c", "trayItem:a", "trayItem:b"], "c moved in front of a");
+assert.equal(outcome.trayState, "visible", "and stays on the bar");
+assert.equal(outcome.trayKey, "c", "for the tray list to order the same way");
+'
+
+    check_js "an icon dropped on another cell in the box is ordered there too" "$PLACEMENT_JS" Placement '
+const rows = [
+    { id: "statusIcon:microphone", enabled: true, zone: "tray" },
+    { id: "statusIcon:clipboard", enabled: true, zone: "tray" },
+    { id: "statusIcon:nightlight", enabled: true, zone: "tray" }
+];
+const widgets = [{ id: "statusIcon:microphone" }, { id: "statusIcon:clipboard" }, { id: "statusIcon:nightlight" }];
+const outcome = Placement.plan({
+    rows: rows,
+    id: "statusIcon:nightlight",
+    place: Placement.TRAY,
+    beforeId: "statusIcon:microphone",
+    kind: "statusIcon",
+    declaredZone: "right",
+    widgets: widgets,
+    zones: {},
+    anchorOf: function () { return ""; },
+    compact: true
+});
+assert.deepEqual(outcome.rows.map(row => row.id), ["statusIcon:nightlight", "statusIcon:microphone", "statusIcon:clipboard"], "in front of the one it was dropped on");
+assert.equal(outcome.rows[0].zone, "tray", "and still in the box");
+'
+
+    check_js "an icon dropped on itself keeps its place" "$PLACEMENT_JS" Placement '
+const rows = [
+    { id: "trayItem:a", enabled: true, zone: "right" },
+    { id: "trayItem:b", enabled: true, zone: "right" }
+];
+const widgets = [{ id: "tray" }, { id: "trayItem:a" }, { id: "trayItem:b" }];
+const outcome = Placement.plan({
+    rows: rows,
+    id: "trayItem:b",
+    place: Placement.BAR,
+    zone: "right",
+    beforeId: "trayItem:b",
+    kind: "trayItem",
+    declaredZone: "right",
+    widgets: widgets,
+    zones: {},
+    anchorOf: function () { return "tray"; },
+    trayKey: "b",
+    compact: true
+});
+assert.deepEqual(outcome.rows.map(row => row.id), ["trayItem:a", "trayItem:b"], "nothing moved");
+'
+}
+
 test_the_tray_marks_a_drop_with_a_bar_not_a_ring() {
     assert_file_not_contains "$TRAY" 'border.width: root.dropTargetActive' \
         "an empty tray marks where a drop lands with the same bar as a full one, not a ring around the hole it leaves"

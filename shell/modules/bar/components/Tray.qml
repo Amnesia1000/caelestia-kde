@@ -67,13 +67,13 @@ Item {
     // dragging off the bar opens the box as a drop target on its own.
     readonly property bool showArrow: Config.bar.tray.compact && root.hasOverflow
 
-    readonly property bool dropTargetActive: TrayDrag.active && BarWidgets.isContainerAllowed(TrayDrag.kind === "icon" ? TrayRegistry.rowOf(TrayDrag.key) : TrayDrag.widgetId)
-
+    // A drag no longer opens a slot of its own on the bar: it draws the line where what it
+    // carries would land, and the bar takes the drop anywhere the groups do not.
     readonly property real nonAnimHeight: {
         if (isHorizontal)
             return barThickness;
         if (widgetItems.count === 0 && !root.showArrow)
-            return root.dropTargetActive ? barThickness : 0;
+            return 0;
         return arrowSize + arrowGap + layout.implicitHeight + padding * 2;
     }
 
@@ -81,7 +81,7 @@ Item {
         if (!isHorizontal)
             return barThickness;
         if (widgetItems.count === 0 && !root.showArrow)
-            return root.dropTargetActive ? barThickness : 0;
+            return 0;
         return arrowSize + arrowGap + layout.implicitWidth + padding * 2;
     }
 
@@ -126,9 +126,10 @@ Item {
     }
 
     // Where the widget a drag carries would land, or null when the row is empty: the
-    // tray's icons and the bar's own share one row now, so any cell can take a drop.
+    // tray's icons and the bar's own share one row now, so any cell can take a drop. The
+    // one being carried is not a place: dropping on its neighbour must read as a move.
     function dropTarget(kind: string, id: string, x: real, y: real): var {
-        return root.closestChild(widgetItems, x, y);
+        return root.closestChild(widgetItems, x, y, child => child.id !== id);
     }
 
     // Hit test for the bar's hover routing: the positioner owns the layout, so it also
@@ -287,8 +288,13 @@ Item {
         const id = source.kind === "icon" ? TrayRegistry.rowOf(source.key) : source.widgetId;
         const beforeId = target?.id ?? "";
         if (source.kind !== "icon") {
-            BarPlacements.setPlacement(id, BarPlacements.trayZone, {
+            // Only the tray's own icons are drawn in the tray, so anything else dropped
+            // here stays on the bar, beside the tray rather than inside it.
+            const isTrayRow = TrayRegistry.keyOfRow(id).length > 0;
+            BarPlacements.setPlacement(id, isTrayRow ? BarPlacements.trayZone : "bar", {
+                zone: isTrayRow ? undefined : root.zone,
                 beforeId: beforeId,
+                beforeKey: TrayRegistry.keyOfRow(beforeId),
                 inStatusPill: false
             });
             if (root.inlineMode)
@@ -300,11 +306,15 @@ Item {
         BarPlacements.setPlacement(id, "bar", {
             zone: beforeId ? root.zone : undefined,
             beforeId: beforeId,
+            // The tray draws its icons from its own list, so an icon landing on another
+            // one is ordered there as well: without this a tray icon dropped on its
+            // neighbour does not move at all.
+            beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : "",
             inStatusPill: false
         });
     }
 
-    visible: (implicitWidth > 0 && implicitHeight > 0) || root.dropTargetActive
+    visible: implicitWidth > 0 && implicitHeight > 0
 
     implicitWidth: isHorizontal ? nonAnimWidth : barThickness
     implicitHeight: isHorizontal ? barThickness : nonAnimHeight

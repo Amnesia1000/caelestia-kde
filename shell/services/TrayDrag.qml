@@ -98,8 +98,14 @@ Singleton {
         root.window = null;
     }
 
-    function register(target: var): void {
-        if (!root.targets.includes(target))
+    function register(target: var, first: bool): void {
+        if (root.targets.includes(target))
+            return;
+        // A target that only catches what the others leave, like the bar around its own
+        // groups, asks to be tried last: the groups are read back to front.
+        if (first)
+            root.targets.unshift(target);
+        else
             root.targets.push(target);
     }
 
