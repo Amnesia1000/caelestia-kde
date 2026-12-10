@@ -63,7 +63,7 @@ bash ./uninstall.sh      # or: bash install.sh --uninstall
  </picture>
 </a>
 
-## Thanks to our talented community!
+## Credits
 
 - [caelestia-dots/shell](https://github.com/caelestia-dots/shell) and the [Caelestia dotfiles](https://github.com/caelestia-dots/caelestia) by [@soramanew](https://github.com/soramanew) - the design language, shell and dotfiles this port is built on
 - [ladybug-me](https://github.com/ladybug-me) - KDE port lead
