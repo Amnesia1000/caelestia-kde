@@ -597,8 +597,13 @@ test_the_box_is_the_size_its_cells_are() {
         "in both directions, so one icon is not a hole the size of one icon"
     assert_file_contains "$TRAY_OVERFLOW" 'readonly property real gap: Tokens.spacing.small * root.scaleOffset' \
         "the cells are spaced to be read apart from each other"
-    assert_file_contains "$TRAY_OVERFLOW" 'readonly property real popoutMargin: Tokens.padding.small' \
-        "its frame is only the room the glyphs need"
+    assert_file_not_contains "$TRAY_OVERFLOW" 'popoutMargin' \
+        "its frame is only the room the glyphs need, and the entry that opens it says so: an item is not loaded when its frame is first laid out"
+    local popouts_content="$REPO_ROOT/shell/modules/bar/popouts/Content.qml"
+    assert_file_contains "$popouts_content" 'contentMargin: Tokens.padding.small' \
+        "so the box opens at that margin instead of at a panel's, and does not shrink to it mid-animation"
+    assert_file_contains "$popouts_content" 'fadeType: Anim.DefaultSpatial' \
+        "and its icons fade in on the same curve as the frame that is opening around them"
     local content_window="$REPO_ROOT/shell/modules/drawers/ContentWindow.qml"
     assert_file_contains "$content_window" 'readonly property bool isFloatingTray: panels.popouts.currentName === "trayOverflow"' \
         "the box uses popoutBg in blobGroup with a floating inset when open"

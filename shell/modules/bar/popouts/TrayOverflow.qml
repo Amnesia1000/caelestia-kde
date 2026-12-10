@@ -21,9 +21,8 @@ Item {
     property real fontScale: 1.0
     property bool ready: false
     property bool _isSidebarOpen: false
-    // The box floats clear of the bar when open; its frame is only the room the glyphs
-    // need to not sit under the pointer's edge.
-    readonly property real popoutMargin: Tokens.padding.small
+    // The frame's room around the glyphs is the entry's to set (Content.qml), so the
+    // box does not open at a panel's margin and shrink to its own.
     readonly property real radius: Tokens.rounding.large * root.scaleOffset
 
     readonly property var items: TrayRegistry.overflowItems

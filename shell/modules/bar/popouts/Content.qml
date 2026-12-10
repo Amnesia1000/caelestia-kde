@@ -27,8 +27,15 @@ Item {
     readonly property bool currentOwnsSurface: currentPopout?.item?.popoutOwnSurface ?? false
 
     // A popout can ask for a tighter frame than the default: the hidden-icons box is
-    // a grid of glyphs, and needs less room around it than a panel of text does.
-    readonly property real contentMargin: (currentPopout?.item?.popoutMargin ?? Tokens.padding.large) * (currentPopout?.item?.scaleOffset ?? 1.0)
+    // a grid of glyphs, and needs less room around it than a panel of text does. It is
+    // read from the entry and not from the item it loads, because the frame is laid out
+    // before there is an item: asked once the item existed, the box opened at a panel's
+    // margin and shrank to its own while it was still animating in.
+    readonly property real popoutMargin: {
+        const declared = currentPopout?.contentMargin ?? NaN;
+        return isNaN(declared) ? (currentPopout?.item?.popoutMargin ?? Tokens.padding.large) : declared;
+    }
+    readonly property real contentMargin: root.popoutMargin * (currentPopout?.scaleOffset ?? 1.0)
     readonly property real framePadding: root.contentMargin * 2
     readonly property real availableWidth: Math.max(0, ((QsWindow.window as QsWindow)?.screen?.width ?? 0) - contentMargin * 2 - root.framePadding)
     readonly property real availableHeight: Math.max(0, ((QsWindow.window as QsWindow)?.screen?.height ?? 0) - contentMargin * 2 - root.framePadding)
@@ -363,6 +370,8 @@ Item {
         Popout {
             name: "trayOverflow"
             previewKey: "tray"
+            contentMargin: Tokens.padding.small
+            fadeType: Anim.DefaultSpatial
             sourceComponent: TrayOverflow {
                 popouts: root.popouts
             }
@@ -555,6 +564,13 @@ Item {
         property bool isContext: false
         property string previewKey: name
         property real minScale: 0.1
+        // Frame policy belongs to the entry: the frame around a popout is laid out before
+        // the popout's item exists, so an item cannot answer for the room it needs in
+        // time. Left unset, the item's own answer is used.
+        property real contentMargin: NaN
+        // What the content fades with when the popout opens. A bare grid of glyphs has no
+        // panel of its own behind it, so it comes in with the frame rather than ahead of it.
+        property int fadeType: Anim.SlowEffects
         readonly property bool shouldBeActive: root.popouts.currentName === name
 
         readonly property real masterScale: !isNaN(GlobalConfig.bar.previewScale) ? GlobalConfig.bar.previewScale : 1.0
@@ -607,7 +623,7 @@ Item {
                     }
                     Anim {
                         property: "opacity"
-                        type: Anim.SlowEffects
+                        type: popout.fadeType
                     }
                 }
             }

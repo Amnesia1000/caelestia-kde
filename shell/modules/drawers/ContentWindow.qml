@@ -576,7 +576,7 @@ StyledWindow {
             readonly property var activePanel: panels.popoutsWrapper.activePanel
             readonly property bool ownsSurface: panels.popouts.currentOwnsSurface
             readonly property bool isFloatingTray: panels.popouts.currentName === "trayOverflow"
-            readonly property real trayMargin: isFloatingTray ? ((panels.popouts.current?.popoutMargin ?? Tokens.padding.small) * (panels.popouts.current?.scaleOffset ?? 1)) : 0
+            readonly property real trayMargin: isFloatingTray ? (panels.popouts.currentMargin * (panels.popouts.current?.scaleOffset ?? 1)) : 0
             readonly property real trayHInset: isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayMargin : trayMargin * (1 - panels.popoutsWrapper.offsetScale)) : 0
             readonly property real trayVInset: isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayMargin * (1 - panels.popoutsWrapper.offsetScale) : trayMargin) : 0
             property real extraShift: (panels.popouts.isDetached || activePanel.isIsland) ? 0 : 0.2
@@ -1113,7 +1113,7 @@ StyledWindow {
             deformMatrix: dashBg.deformMatrix
         }
         BlurMask {
-            readonly property real trayInset: popoutBg.isFloatingTray ? ((panels.popouts.current?.popoutMargin ?? Tokens.padding.small) * (panels.popouts.current?.scaleOffset ?? 1)) : 0
+            readonly property real trayInset: popoutBg.isFloatingTray ? (panels.popouts.currentMargin * (panels.popouts.current?.scaleOffset ?? 1)) : 0
             readonly property real trayAnimScale: Math.max(0.01, 1 - panels.popoutsWrapper.offsetScale)
             readonly property real trayHInset: popoutBg.isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayInset / trayAnimScale : trayInset) : 0
             readonly property real trayVInset: popoutBg.isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayInset : trayInset / trayAnimScale) : 0
