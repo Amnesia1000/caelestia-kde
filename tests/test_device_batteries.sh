@@ -64,9 +64,16 @@ test_the_bar_draws_the_device_not_a_second_battery() {
     assert_contains "$(cat "$REGISTRY")" 'return DeviceBatteries.batteries.length > 0;' "the icon is offered while a device has something to say"
 }
 
+test_the_popout_can_build_its_rows() {
+    local count
+    count="$(grep -c 'required property var modelData' "$POPOUT")"
+
+    assert_eq "1" "$count" "the delegate takes modelData and its icon reads it from the row: a second required one has nothing to fill it, and the row fails to build"
+}
+
 test_the_popout_reads_the_same_list() {
     assert_contains "$(cat "$POPOUT")" 'values: DeviceBatteries.batteries' "the popout and the bar agree on which devices exist"
-    assert_contains "$(cat "$POPOUT")" 'text: DeviceBatteries.glyph(modelData.type)' "and on what each one looks like"
+    assert_contains "$(cat "$POPOUT")" 'text: DeviceBatteries.glyph(peripheralRow.modelData.type)' "and on what each one looks like"
 }
 
 run_tests

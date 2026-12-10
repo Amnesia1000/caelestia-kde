@@ -33,9 +33,7 @@ ColumnLayout {
             spacing: Tokens.spacing.small * root.scaleOffset
 
             MaterialIcon {
-                required property var modelData
-
-                text: DeviceBatteries.glyph(modelData.type)
+                text: DeviceBatteries.glyph(peripheralRow.modelData.type)
                 color: Colours.palette.m3onSurface
                 fontStyle.pointSize: Tokens.font.icon.medium.pointSize * root.fontScale
             }
