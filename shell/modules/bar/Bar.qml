@@ -60,7 +60,7 @@ Item {
     // their own drops, so this answers only for the rest of it.
     readonly property bool dropActive: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y)
     readonly property string dropZone: root.dropActive ? root.zoneAt(TrayDrag.pos.x, TrayDrag.pos.y) : ""
-    readonly property var dropSlot: root.dropActive ? root.slotAt(root.dropZone, TrayDrag.pos.x, TrayDrag.pos.y) : null
+    readonly property var dropSlot: root.dropActive ? root.targetSlot() : null
 
     function trayEntriesFor(zone: string): var {
         if (zone === "left")
@@ -140,8 +140,16 @@ Item {
 
     // The icon the drop goes in front of, or null for the end of the zone. The icon being
     // carried is not a place of its own: it is still drawn where it was picked up from, and
-    // against its own edge every small move would read as "no move".
+    // against its own edge every small move would read as "no move". A tray icon on the bar
+    // lives in the tray's cell, which is the one place the bar draws tray icons in, so that
+    // is where the line and the drop both point whatever zone the pointer is over.
     function slotAt(zone: string, x: real, y: real): var {
+        if (TrayDrag.kind === "icon") {
+            const tray = root.trayCell();
+            if (tray)
+                return tray;
+        }
+
         const layout = root.zoneLayoutFor(zone);
         const repeater = root.zoneRepeaterFor(zone);
         const scene = TrayDrag.toLocal(root.Window.window, x, y);
@@ -159,6 +167,31 @@ Item {
                 return child;
         }
         return null;
+    }
+
+    // The bar's tray cell, wherever the tray has been placed.
+    function trayCell(): var {
+        for (const zone of ["left", "middle", "right"]) {
+            const repeater = root.zoneRepeaterFor(zone);
+            for (let i = 0; i < repeater.count; i++) {
+                const child = repeater.itemAt(i);
+                if (child && child.visible && child.id === "tray")
+                    return child;
+            }
+        }
+        return null;
+    }
+
+    // What the line marks: the icon inside the tray when the drop goes in there, so it says
+    // which of the tray's icons it lands in front of rather than only naming the cell.
+    function targetSlot(): var {
+        const slot = root.slotAt(root.zoneAt(TrayDrag.pos.x, TrayDrag.pos.y), TrayDrag.pos.x, TrayDrag.pos.y);
+        if (slot && slot.id === "tray") {
+            const inner = root.trayIconAt(TrayDrag.pos.x, TrayDrag.pos.y);
+            if (inner)
+                return inner;
+        }
+        return slot;
     }
 
     // The row of whatever a drag is carrying, so it is not offered to itself as a place.
