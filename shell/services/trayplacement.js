@@ -217,16 +217,20 @@ function plan(request) {
     }
 
     // In the box: a row that says so, shown again whatever it said before. A status icon
-    // keeps its place in the icons list, so it is switched back on there.
-    if (place === TRAY)
+    // keeps its place in the icons list, so it is switched back on there. The box draws
+    // what it holds in the order the rows give, so a drop on another cell moves the row in
+    // front of that one rather than only writing the place it already had.
+    if (place === TRAY) {
+        var boxed = withRow(rows, id, {
+            id: id,
+            enabled: true,
+            zone: TRAY_ZONE
+        }, widgets, anchorOf(id));
         return {
-            rows: withRow(rows, id, {
-                id: id,
-                enabled: true,
-                zone: TRAY_ZONE
-            }, widgets, anchorOf(id)),
+            rows: beforeId ? movedBefore(boxed, id, beforeId, widgets, zones, anchorOf) : boxed,
             iconEnabled: request.kind === "statusIcon" ? true : null
         };
+    }
 
     if (request.kind === "statusIcon") {
         // The icons list is whether the icon exists at all; its row only says where.

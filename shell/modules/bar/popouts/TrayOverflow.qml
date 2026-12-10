@@ -76,11 +76,16 @@ Item {
 
     // The cell a drop lands in, as the entry it holds: a tray icon answers with its
     // key, a widget with its id. The nearest cell answers when the pointer is between
-    // cells, so an icon dropped onto the box always lands somewhere.
+    // cells, and its nearer half says which side of it the icon goes: released past its
+    // middle, the icon belongs after it, which is in front of the cell that follows. The
+    // cell being carried is not a place to land: against its own centre a drop on the
+    // neighbour reads as "no move" and nothing happens. A tray icon is ordered by the
+    // tray's own list, which only its own icons are in, so a drop on a widget beside it
+    // goes to the nearest icon instead of writing nothing.
     function entryAt(x: real, y: real): var {
         const own = TrayDrag.toLocal(root.Window.window, x, y);
-        let best = null;
-        let bestDist = Infinity;
+        const wantsKey = TrayDrag.kind === "icon";
+        const cells = [];
         for (let i = 0; i < grid.children.length; i++) {
             const child = grid.children[i];
             if (!child || child.width <= 0 || !child.visible)
@@ -90,21 +95,46 @@ Item {
             const id = child.widgetId ?? child.id ?? "";
             if (key.length === 0 && (typeof id !== "string" || id.length === 0))
                 continue;
+            if (key.length > 0 ? key === TrayDrag.key : id === TrayDrag.widgetId)
+                continue;
+            if (wantsKey && key.length === 0)
+                continue;
+            cells.push({
+                child: child,
+                key: key,
+                id: id,
+                origin: child.mapToItem(null, 0, 0)
+            });
+        }
+        if (cells.length === 0)
+            return null;
 
-            const origin = child.mapToItem(null, 0, 0);
-            const dx = own.x - (origin.x + child.width / 2);
-            const dy = own.y - (origin.y + child.height / 2);
+        let best = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < cells.length; i++) {
+            const cell = cells[i];
+            const dx = own.x - (cell.origin.x + cell.child.width / 2);
+            const dy = own.y - (cell.origin.y + cell.child.height / 2);
             const dist = dx * dx + dy * dy;
             if (dist < bestDist) {
                 bestDist = dist;
-                best = key.length > 0 ? {
-                    key: key
-                } : {
-                    id: id
-                };
+                best = i;
             }
         }
-        return best;
+
+        // The box reads left to right, so the half that decides is the horizontal one; a
+        // single column is read top to bottom.
+        const nearest = cells[best];
+        const pastMiddle = root.columns > 1 ? own.x > nearest.origin.x + nearest.child.width / 2 : own.y > nearest.origin.y + nearest.child.height / 2;
+        const pick = pastMiddle ? cells[best + 1] : nearest;
+        // Past the last cell there is nothing to go in front of: that is the end of the box.
+        if (!pick)
+            return null;
+        return pick.key.length > 0 ? {
+            key: pick.key
+        } : {
+            id: pick.id
+        };
     }
 
     function trayDrop(source: var, x: real, y: real): void {
