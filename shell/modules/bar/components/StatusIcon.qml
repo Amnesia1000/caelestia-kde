@@ -351,7 +351,7 @@ BarIcon {
                 }
                 return Icons.getBatteryIcon(UPower.displayDevice.percentage, [UPowerDeviceState.Charging, UPowerDeviceState.FullyCharged, UPowerDeviceState.PendingCharge].includes(UPower.displayDevice.state));
             }
-            color: !UPower.onBattery || UPower.displayDevice.percentage > 0.2 ? root.colour : Colours.palette.m3error
+            color: PowerState.onBattery && UPower.displayDevice.percentage <= 0.2 ? Colours.palette.m3error : root.colour
             fill: 1
             fontScale: root.iconScale
         }
