@@ -9,7 +9,7 @@ import qs.services
 import qs.modules.bar
 import qs.modules.bar.components as BarComponents
 import "../../../services/trayplacement.js" as Placement
-import "../../components/rows.js" as Rows
+import "../components/rows.js" as Rows
 
 Item {
     id: root
