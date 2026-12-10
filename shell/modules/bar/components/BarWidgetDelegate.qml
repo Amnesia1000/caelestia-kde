@@ -226,14 +226,6 @@ DelegateChooser {
         }
     }
     DelegateChoice {
-        roleValue: "notes"
-        delegate: WrappedLoader {
-            sourceComponent: Notes {
-                popouts: root.popouts
-            }
-        }
-    }
-    DelegateChoice {
         roleValue: "weather"
         delegate: WrappedLoader {
             sourceComponent: WeatherWidget {

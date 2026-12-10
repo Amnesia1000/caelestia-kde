@@ -48,7 +48,6 @@ PageBase {
             "shortcuts": { icon: "toggle_on", name: qsTr("Shortcuts"), category: "utilities" },
             "screencapture": { icon: "screenshot_region", name: qsTr("Screen Capture"), category: "utilities" },
             "keepawake": { icon: "coffee", name: qsTr("Keep Awake"), category: "utilities" },
-            "notes": { icon: "sticky_note_2", name: qsTr("Notes"), category: "utilities" },
             "performance": { icon: "speed", name: qsTr("Performance"), category: "utilities" },
             "weather": { icon: "cloud", name: qsTr("Weather"), category: "utilities" },
             "statusIcon:clipboard": { icon: "content_paste", name: qsTr("Clipboard"), category: "utilities" }

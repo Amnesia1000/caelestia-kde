@@ -239,9 +239,7 @@ Item {
             Component {
                 id: notesComponent
 
-                NotesTab {
-                    dashboardOpen: root.visibilities.dashboard
-                }
+                NotesTab {}
             }
 
             Component {

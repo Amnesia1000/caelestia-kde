@@ -117,7 +117,6 @@ Item {
         case "github":
         case "keepawake":
         case "media":
-        case "notes":
         case "performance":
         case "shortcuts":
         case "screencapture":
