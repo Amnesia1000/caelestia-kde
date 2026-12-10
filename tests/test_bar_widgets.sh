@@ -575,6 +575,28 @@ test_the_bar_row_is_as_tight_as_its_icons_allow() {
         "and it is drawn from there rather than from the cell's own edge"
 }
 
+test_the_chevron_offers_the_same_hand_as_the_icons() {
+    local hover
+    hover="$(awk '/HoverHandler \{/,/^            \}/' "$TRAY")"
+
+    assert_contains "$hover" 'cursorShape: Qt.PointingHandCursor' \
+        "a hover handler reports the arrow by default, which is the one cursor the chevron was showing"
+}
+
+test_every_bar_icon_answers_the_pointer_like_the_chevron() {
+    local icon
+    icon="$(cat "$BAR_ICON")"
+
+    assert_contains "$icon" 'color: Colours.tPalette.m3surfaceContainer' \
+        "an icon on the bar takes the same wash the tray's chevron draws under the pointer"
+    assert_contains "$icon" 'opacity: area.containsMouse ? 0.9 : 0' \
+        "and shows it at the same strength, from the pointer being over the glyph"
+    assert_contains "$icon" 'width: root.glyphSize' \
+        "sized to the glyph rather than to the bar's thickness, so it reads as a pill around the icon"
+    assert_file_contains "$TRAY" 'opacity: arrowContainer.hovered ? 0.9 : 0' \
+        "the chevron still draws the wash these icons copy"
+}
+
 test_the_tray_marks_a_drop_with_a_bar_not_a_ring() {
     assert_file_not_contains "$TRAY" 'border.width: root.dropTargetActive' \
         "an empty tray marks where a drop lands with the same bar as a full one, not a ring around the hole it leaves"

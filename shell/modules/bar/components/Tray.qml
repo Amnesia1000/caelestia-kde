@@ -396,6 +396,10 @@ Item {
             implicitHeight: iconDimension
 
             HoverHandler {
+                // A hover handler reports the arrow by default, which would leave the
+                // chevron as the one bar control that does not offer a hand.
+                cursorShape: Qt.PointingHandCursor
+
                 onHoveredChanged: arrowContainer.hovered = hovered
             }
 

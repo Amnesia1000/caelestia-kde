@@ -54,6 +54,9 @@ Item {
     readonly property bool dragging: dragGesture.active
     readonly property bool hovered: area.containsMouse && (root.insidePopout || !(root.popouts?.blocksHoverNames ?? false))
     readonly property Item glyph: glyphLoader.item
+    // The glyph fits itself into a square, and the wash behind it is that square: the same
+    // pill the tray's chevron takes, so every icon on the bar answers the pointer alike.
+    readonly property real glyphSize: Math.max(glyphLoader.implicitWidth, glyphLoader.implicitHeight)
 
     // A left click does what the widget does; a right click asks for its menu, and a
     // middle click does whatever the widget offers beside that (an app's second action).
@@ -99,6 +102,19 @@ Item {
         ghostSource: glyphLoader
 
         onDropped: root.suppressClick = true
+    }
+
+    StyledRect {
+        anchors.centerIn: parent
+        width: root.glyphSize
+        height: root.glyphSize
+        radius: Tokens.rounding.full
+        color: Colours.tPalette.m3surfaceContainer
+        opacity: area.containsMouse ? 0.9 : 0
+
+        Behavior on opacity {
+            Anim {}
+        }
     }
 
     Loader {
