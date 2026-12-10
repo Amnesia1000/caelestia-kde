@@ -92,6 +92,13 @@ PageBase {
             onToggled: GlobalConfig.bar.islands = checked
         }
 
+        SliderRow {
+            label: qsTr("Widget background opacity")
+            valueLabel: Math.round(value * 100) + "%"
+            value: GlobalConfig.bar.widgetBackgroundOpacity
+            onMoved: value => GlobalConfig.bar.widgetBackgroundOpacity = value
+        }
+
         ToggleRow {
             text: qsTr("Rounded rectangle widgets")
             subtext: qsTr("Use rounded rectangles instead of pill shapes for bar widget containers")

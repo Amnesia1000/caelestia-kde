@@ -102,7 +102,7 @@ StyledRect {
     visible: widgetItems.count > 0
     implicitWidth: root.isHorizontal ? (widgetItems.count > 0 ? layout.implicitWidth + root.padding * 2 : 0) : root.barThickness
     implicitHeight: root.isHorizontal ? root.barThickness : (widgetItems.count > 0 ? layout.implicitHeight + root.padding * 2 : 0)
-    color: Qt.alpha(Colours.tPalette.m3surfaceContainer, root.showPill ? Colours.tPalette.m3surfaceContainer.a : 0)
+    color: Qt.alpha(Colours.tPalette.m3surfaceContainer, root.showPill ? Config.bar.widgetBackgroundOpacity : 0)
     radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
     clip: true
 

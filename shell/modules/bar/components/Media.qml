@@ -48,7 +48,7 @@ StyledRect {
     implicitWidth: isHorizontal ? (root.hasContent && root.showText ? contentWidth + Tokens.padding.medium * 2 : Math.max(root.barThickness, contentWidth + Tokens.padding.medium * 2)) : root.barThickness
     implicitHeight: isHorizontal ? root.barThickness : (root.hasContent && root.showText ? contentHeight + Tokens.padding.medium * 2 : Math.max(root.barThickness, contentHeight + Tokens.padding.medium * 2))
 
-    color: Config.bar.media.background ? Colours.tPalette.m3surfaceContainer : Qt.alpha(Colours.tPalette.m3surfaceContainer, 0)
+    color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.media.background ? Config.bar.widgetBackgroundOpacity : 0)
     radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
     ServiceRef {

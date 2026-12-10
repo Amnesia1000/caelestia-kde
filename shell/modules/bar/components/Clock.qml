@@ -113,7 +113,7 @@ StyledRect {
     implicitWidth: isHorizontal ? (countdown ? (horizontalCountdown.implicitWidth + root.padding * 2) : (horizontalLayout.implicitWidth + root.padding * 2)) : barThickness
     implicitHeight: isHorizontal ? barThickness : (verticalLayout.implicitHeight + root.padding * 2 + (countdown ? countdownCompartment.height + root.padding : 0))
 
-    color: countdown ? Qt.alpha(root.countdownTrack, 0.9) : Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.clock.background ? Colours.tPalette.m3surfaceContainer.a : 0)
+    color: countdown ? Qt.alpha(root.countdownTrack, 0.9) : Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.clock.background ? Config.bar.widgetBackgroundOpacity : 0)
     radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
     Timer {
