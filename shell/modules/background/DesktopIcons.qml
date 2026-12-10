@@ -267,18 +267,25 @@ Item {
 
     // ---- Syncing files, groups and positions ------------------------------
 
+    // An entry is filed under the name it had when registered: a file renamed
+    // in place keeps its delegate and only changes fileName, so the old name
+    // has to be dropped here or its tile stays on the desktop for good.
     function registerFile(entry: var): void {
         const next = Object.assign({}, files);
+        if (entry.registeredName !== "" && next[entry.registeredName] === entry)
+            delete next[entry.registeredName];
         next[entry.fileName] = entry;
+        entry.registeredName = entry.fileName;
         files = next;
         Qt.callLater(syncEntries);
     }
 
     function unregisterFile(entry: var): void {
-        if (files[entry.fileName] !== entry)
+        const name = entry.registeredName !== "" ? entry.registeredName : entry.fileName;
+        if (files[name] !== entry)
             return;
         const next = Object.assign({}, files);
-        delete next[entry.fileName];
+        delete next[name];
         files = next;
         Qt.callLater(syncEntries);
     }
@@ -1858,7 +1865,10 @@ Item {
             nameFilters: ["*"]
         }
         delegate: FileEntry {}
-        onObjectAdded: (index, object) => root.registerFile(object)
+        onObjectAdded: (index, object) => {
+            root.registerFile(object);
+            object.fileNameChanged.connect(() => root.registerFile(object));
+        }
         onObjectRemoved: (index, object) => root.unregisterFile(object)
     }
 
