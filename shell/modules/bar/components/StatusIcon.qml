@@ -357,13 +357,14 @@ BarIcon {
         }
     }
 
+    // A peripheral's own glyph rather than a battery: the bar already has one battery, and
+    // a mouse's charge drawn as a second battery read as a duplicate of it. The list is the
+    // one that keeps a device for a moment after it stops reporting, so it stays put.
     Component {
         id: peripheralBatteryComp
 
         GridLayout {
             id: peripheralColumn
-
-            readonly property var excluded: Config.bar.status.peripheralBatteryExcluded
 
             columns: root.isHorizontal ? -1 : 1
             rows: root.isHorizontal ? 1 : -1
@@ -373,22 +374,16 @@ BarIcon {
 
             Repeater {
                 model: ScriptModel {
-                    values: UPower.devices.values.filter(d => !d.isLaptopBattery && d.type !== UPowerDeviceType.LinePower && d.isPresent && !peripheralColumn.excluded.some(e => e === d.model || e === d.nativePath)) // qmllint disable unresolved-type
+                    values: DeviceBatteries.batteries
                 }
 
                 MaterialIcon {
-                    required property UPowerDevice modelData
+                    required property var modelData
 
                     animate: true
-                    text: {
-                        if (modelData.state === UPowerDeviceState.Charging || modelData.state === UPowerDeviceState.PendingCharge)
-                            return "battery_charging_full";
-                        if (modelData.state === UPowerDeviceState.FullyCharged)
-                            return "battery_full";
-                        return Icons.getBatteryIcon(modelData.percentage, false);
-                    }
+                    text: DeviceBatteries.glyph(modelData.type)
                     color: modelData.percentage > 0.2 ? root.colour : Colours.palette.m3error
-                    fill: 1
+                    fill: modelData.state === UPowerDeviceState.Charging || modelData.state === UPowerDeviceState.FullyCharged ? 1 : 0
                     fontScale: root.iconScale
                 }
             }
