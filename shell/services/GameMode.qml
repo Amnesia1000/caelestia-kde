@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Services.UPower
 import Caelestia
 import Caelestia.Config
 import qs.services
@@ -17,9 +18,42 @@ Singleton {
 
     property bool restoreVideoWallpaper: false
 
-    property bool autoEnabled: false
+    property alias autoEnabled: props.autoEnabled
 
     readonly property var _windows: Kwin.windowList
+
+    readonly property bool _windowRuleMatched: {
+        if (!GlobalConfig.utilities.gameMode.autoEnable)
+            return false;
+        const wins = root._windows || [];
+        for (let i = 0; i < wins.length; i++)
+            if (root._matchesRule(wins[i]))
+                return true;
+        return false;
+    }
+
+    // CachyOS's game-performance wrapper (`game-performance %command%`) runs the game
+    // under `powerprofilesctl launch`, which holds the performance profile in
+    // power-profiles-daemon for as long as the game runs. That hold is CachyOS's
+    // "game mode": follow it. Only its own reason is matched, so a performance hold
+    // taken by anything else (a manual switch, another tool) does not count.
+    readonly property string cachyHoldReason: "CachyOS game-performance"
+    readonly property bool cachyGameModeActive: {
+        if (!GlobalConfig.utilities.gameMode.autoEnable)
+            return false;
+        const holds = PowerProfiles.holds || [];
+        for (let i = 0; i < holds.length; i++)
+            if (String(holds[i].reason || "").indexOf(root.cachyHoldReason) !== -1)
+                return true;
+        return false;
+    }
+
+    readonly property bool _wantAuto: _windowRuleMatched || cachyGameModeActive
+
+    // Set when the user turns game mode off while an auto trigger is still active, so
+    // the next window-list or hold change does not switch it straight back on. Cleared
+    // once every trigger has ended.
+    property alias _autoSuppressed: props.autoSuppressed
 
     function _matchesRule(w): bool {
         const rules = GlobalConfig.utilities.gameMode.autoEnableRegexes || [];
@@ -43,20 +77,18 @@ Singleton {
         return false;
     }
 
-    on_WindowsChanged: {
-        const wins = root._windows || [];
-        let matched = false;
-        for (let i = 0; i < wins.length; i++)
-            if (root._matchesRule(wins[i])) { matched = true; break; }
-
-        if (matched && !root.enabled) {
+    function _updateAuto(): void {
+        if (!root._wantAuto) {
+            root._autoSuppressed = false;
+            if (root.enabled && root.autoEnabled)
+                root.enabled = false;
+        } else if (!root.enabled && !root._autoSuppressed) {
             root.autoEnabled = true;
             root.enabled = true;
-        } else if (!matched && root.enabled && root.autoEnabled) {
-            root.autoEnabled = false;
-            root.enabled = false;
         }
     }
+
+    on_WantAutoChanged: _updateAuto()
 
     function setDynamicConfs(): void {
         Kwin.extras.applyOptions({
@@ -86,6 +118,7 @@ Singleton {
         } else {
             Quickshell.execDetached(["sh", "-c",
                 `p="${stateFile}"; ` +
+                '[ -e "$p" ] || exit 0; ' +
                 'blur="$(sed -n 1p "$p" 2>/dev/null)"; anim="$(sed -n 2p "$p" 2>/dev/null)"; ' +
                 '[ -n "$blur" ] || blur=true; [ -n "$anim" ] || anim=1; ' +
                 'kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled "$blur"; ' +
@@ -96,8 +129,13 @@ Singleton {
     }
 
     onEnabledChanged: {
-        if (!enabled)
+        if (!enabled) {
             root.autoEnabled = false;
+            if (root._wantAuto)
+                root._autoSuppressed = true;
+        } else {
+            root._autoSuppressed = false;
+        }
 
         if (enabled) {
             root.restoreVideoWallpaper = !GlobalConfig.background.videoWallpaperPaused;
@@ -134,13 +172,27 @@ Singleton {
         id: props
 
         property bool enabled: false
+        property bool autoEnabled: false
+        property bool autoSuppressed: false
 
         reloadableId: "gameMode"
+
+        // Runs on first start and after every reload, once the persisted values above
+        // are back: a game already holding performance turns game mode on here.
+        onLoaded: {
+            const wasEnabled = props.enabled;
+            root._updateAuto();
+            // Game mode being on, before or after that update, means onEnabledChanged
+            // owns the saved state. Only otherwise is a leftover state file stale.
+            if (!wasEnabled && !props.enabled)
+                stateRecovery.path = `${Paths.cache}/gamemode-state`;
+        }
     }
 
-
     FileView {
-        path: `${Paths.cache}/gamemode-state`
+        id: stateRecovery
+
+        path: ""
         printErrors: false
         onLoaded: {
             if (props.enabled)
