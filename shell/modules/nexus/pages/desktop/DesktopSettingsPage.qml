@@ -48,7 +48,7 @@ PageBase {
             Layout.fillWidth: true
             first: true
             text: qsTr("Disable Quickshell Desktop")
-            subtext: qsTr("Completely disable quickshell desktop features and use plasma desktop.")
+            subtext: qsTr("Turn off desktop icons, widgets and the wallpaper so Plasma's own desktop takes over")
             checked: Config.background.disableQuickshellDesktop
             onToggled: {
                 GlobalConfig.background.disableQuickshellDesktop = checked;
@@ -107,7 +107,7 @@ PageBase {
         ToggleRow {
             Layout.fillWidth: true
             text: qsTr("Vibrant Icons")
-            subtext: qsTr("Boost saturation of Material You icons for extra vibrancy")
+            subtext: qsTr("Sets icon saturation to the Icon Vibrancy slider below")
             reset: ({
                 node: GlobalConfig.background,
                 setting: "materialYouIconsVibrant"

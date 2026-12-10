@@ -258,8 +258,8 @@
     </message>
     <message>
         <location line="+0"/>
-        <source>Orca is not installed — install the orca package to use it</source>
-        <translation>未安装 Orca — 安装 orca 包即可使用</translation>
+        <source>Orca is not installed. Install the orca package to use it</source>
+        <translation type="unfinished">未安装 Orca — 安装 orca 包即可使用</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -555,8 +555,8 @@
     </message>
     <message>
         <location line="+1"/>
-        <source>Connection failed — check the password</source>
-        <translation>连接失败——请检查密码</translation>
+        <source>Connection failed. Check the password</source>
+        <translation type="unfinished">连接失败——请检查密码</translation>
     </message>
     <message>
         <location line="+0"/>
@@ -1002,8 +1002,8 @@
     </message>
     <message>
         <location line="+38"/>
-        <source>Daemon not running - start it with: sudo systemctl start ollama</source>
-        <translation>守护进程未运行 — 请先启动：sudo systemctl start ollama</translation>
+        <source>Daemon not running. Start it with sudo systemctl start ollama</source>
+        <translation type="unfinished">守护进程未运行 — 请先启动：sudo systemctl start ollama</translation>
     </message>
     <message>
         <location line="+73"/>
@@ -3760,8 +3760,8 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>Every icon stays on the bar while Compact is off, so Collapse applies once it is on.</source>
-        <translation>关闭紧凑模式时所有图标都留在栏上，开启后折叠才会生效。</translation>
+        <source>While Compact is off, every icon stays on the bar. Collapse only applies once Compact is on.</source>
+        <translation type="unfinished">关闭紧凑模式时所有图标都留在栏上，开启后折叠才会生效。</translation>
     </message>
     <message>
         <location line="+14"/>
@@ -5963,8 +5963,8 @@
     </message>
     <message>
         <location line="+1"/>
-        <source>Completely disable quickshell desktop features and use plasma desktop.</source>
-        <translation>完全禁用 Quickshell 桌面功能，改用 Plasma 桌面。</translation>
+        <source>Turn off desktop icons, widgets and the wallpaper so Plasma's own desktop takes over</source>
+        <translation type="unfinished">完全禁用 Quickshell 桌面功能，改用 Plasma 桌面。</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -5993,8 +5993,8 @@
     </message>
     <message>
         <location line="+1"/>
-        <source>Boost saturation of Material You icons for extra vibrancy</source>
-        <translation>提高 Material You 图标饱和度以增强鲜艳度</translation>
+        <source>Sets icon saturation to the Icon Vibrancy slider below</source>
+        <translation type="unfinished">提高 Material You 图标饱和度以增强鲜艳度</translation>
     </message>
     <message>
         <location line="+19"/>
@@ -6356,8 +6356,8 @@ Click to continue</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Going back to the setup that was there before in %1 seconds unless this one is kept.</source>
-        <translation>若不保留当前设置，%1 秒后自动恢复为之前的设置。</translation>
+        <source>Reverts to the previous setup in %1 seconds unless you keep this one.</source>
+        <translation type="unfinished">若不保留当前设置，%1 秒后自动恢复为之前的设置。</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -14489,8 +14489,8 @@ Click to continue</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Completely disable quickshell desktop features and use plasma desktop.</source>
-        <translation>完全禁用 Quickshell 桌面功能，改用 Plasma 桌面。</translation>
+        <source>Turn off desktop icons, widgets and the wallpaper so Plasma's own desktop takes over</source>
+        <translation type="unfinished">完全禁用 Quickshell 桌面功能，改用 Plasma 桌面。</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -14530,8 +14530,8 @@ Click to continue</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Boost saturation of Material You icons for extra vibrancy</source>
-        <translation>提高 Material You 图标饱和度以增强鲜艳度</translation>
+        <source>Sets icon saturation to the Icon Vibrancy slider below</source>
+        <translation type="unfinished">提高 Material You 图标饱和度以增强鲜艳度</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -21653,8 +21653,8 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
     <message>
         <location line="+5"/>
-        <source>Search, preview, and set wallpapers instantly</source>
-        <translation>立即搜索、预览并设置壁纸</translation>
+        <source>Find a wallpaper here and set it without leaving this panel</source>
+        <translation type="unfinished">立即搜索、预览并设置壁纸</translation>
     </message>
     <message>
         <location line="+21"/>

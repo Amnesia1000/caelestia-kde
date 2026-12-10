@@ -88,7 +88,7 @@ PageBase {
 
         SelectRow {
             label: qsTr("Launcher style")
-            subtext: qsTr("Modern brings flair while Classic keeps minimalism.")
+            subtext: qsTr("Modern adds an avatar header, sort controls and a power menu at the top")
             active: root.styleItems.find(item => item.value === Style.launcherStyle) ?? root.styleItems[0]
             menuItems: root.styleItems
             onSelected: item => Style.setLauncherStyle(item.value)
@@ -248,7 +248,7 @@ PageBase {
 
         SelectRow {
             label: qsTr("App browser layout")
-            subtext: qsTr("Default gives categories, Simple gives all apps & Compact follows minimalism.");
+            subtext: qsTr("Default groups apps by category, Simple shows one flat grid, and Compact lists them in rows");
             active: root.browseLayoutItems.find(item => item.value === Config.launcher.browseLayout) ?? root.browseLayoutItems[0]
             menuItems: root.browseLayoutItems
             onSelected: item => GlobalConfig.launcher.browseLayout = item.value
@@ -256,7 +256,7 @@ PageBase {
 
         SelectRow {
             label: qsTr("Truncated app names")
-            subtext: qsTr("Chooste how to show app names that are too long for the tile.")
+            subtext: qsTr("Tooltip shows the full name on hover, Shrink icon makes room for more lines, and Flip icon turns the tile over")
             active: root.nameOverflowItems.find(item => item.value === Config.launcher.nameOverflow) ?? root.nameOverflowItems[0]
             menuItems: root.nameOverflowItems
             onSelected: item => GlobalConfig.launcher.nameOverflow = item.value

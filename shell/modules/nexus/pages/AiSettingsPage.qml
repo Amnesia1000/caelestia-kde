@@ -184,7 +184,7 @@ PageBase {
         if (ollamaInstallStatus !== "")
             return ollamaInstallStatus;
         if (ollamaInstalled && (ollamaService === "inactive" || ollamaService === "failed"))
-            return qsTr("Daemon not running - start it with: sudo systemctl start ollama");
+            return qsTr("Daemon not running. Start it with sudo systemctl start ollama");
         return "";
     }
 

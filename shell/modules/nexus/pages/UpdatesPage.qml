@@ -594,7 +594,7 @@ PageBase {
             ].concat(GlobalConfig.general.apps.explorer)
             onExited: code => {
                 if (code !== 0)
-                    root.backupError = qsTr("Couldn't open the folder — it is at ~/.config/caelestia-update/backups");
+                    root.backupError = qsTr("Couldn't open the folder. It is at ~/.config/caelestia-update/backups");
             }
         }
 

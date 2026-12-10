@@ -206,7 +206,7 @@ PageBase {
                 leadingIcon: "key"
                 echoMode: TextInput.Password
                 supportingText: qsTr("WPA passwords are at least 8 characters")
-                errorText: root.failed ? qsTr("Connection failed — check the password") : qsTr("Password must be at least 8 characters")
+                errorText: root.failed ? qsTr("Connection failed. Check the password") : qsTr("Password must be at least 8 characters")
 
                 onAccepted: root.submit()
             }

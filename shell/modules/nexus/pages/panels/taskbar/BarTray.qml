@@ -84,7 +84,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.leftMargin: Tokens.padding.small
             visible: !Config.bar.tray.compact
-            text: qsTr("Every icon stays on the bar while Compact is off, so Collapse applies once it is on.")
+            text: qsTr("While Compact is off, every icon stays on the bar. Collapse only applies once Compact is on.")
             color: Colours.palette.m3onSurfaceVariant
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap

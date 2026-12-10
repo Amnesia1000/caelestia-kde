@@ -1438,7 +1438,7 @@ QtObject {
         },
         {
             label: qsTr("Disable Quickshell Desktop"),
-            description: qsTr("Completely disable quickshell desktop features and use plasma desktop."),
+            description: qsTr("Turn off desktop icons, widgets and the wallpaper so Plasma's own desktop takes over"),
             section: qsTr("Desktop"),
             pageIdx: 1,
             subPage: "desktop"
@@ -1459,7 +1459,7 @@ QtObject {
         },
         {
             label: qsTr("Vibrant Icons"),
-            description: qsTr("Boost saturation of Material You icons for extra vibrancy"),
+            description: qsTr("Sets icon saturation to the Icon Vibrancy slider below"),
             section: qsTr("Desktop"),
             pageIdx: 1,
             subPage: "desktop"
@@ -2046,7 +2046,7 @@ QtObject {
         },
         {
             label: qsTr("Launcher style"),
-            description: qsTr("Modern brings flair while Classic keeps minimalism."),
+            description: qsTr("Modern adds an avatar header, sort controls and a power menu at the top"),
             section: qsTr("Launcher"),
             pageIdx: 2,
             subPage: "launcher"
@@ -2119,14 +2119,14 @@ QtObject {
         },
         {
             label: qsTr("App browser layout"),
-            description: qsTr("Default gives categories, Simple gives all apps & Compact follows minimalism."),
+            description: qsTr("Default groups apps by category, Simple shows one flat grid, and Compact lists them in rows"),
             section: qsTr("Launcher"),
             pageIdx: 2,
             subPage: "launcher"
         },
         {
             label: qsTr("Truncated app names"),
-            description: qsTr("Chooste how to show app names that are too long for the tile."),
+            description: qsTr("Tooltip shows the full name on hover, Shrink icon makes room for more lines, and Flip icon turns the tile over"),
             section: qsTr("Launcher"),
             pageIdx: 2,
             subPage: "launcher"
@@ -3165,7 +3165,6 @@ QtObject {
         },
         {
             label: qsTr("Widget background opacity"),
-            description: qsTr("Use rounded rectangles instead of pill shapes for bar widget containers"),
             section: qsTr("Taskbar"),
             pageIdx: 2,
             subPage: "taskbar"

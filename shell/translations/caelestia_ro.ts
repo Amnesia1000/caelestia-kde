@@ -258,7 +258,7 @@
     </message>
     <message>
       <location line="+0"/>
-      <source>Orca is not installed — install the orca package to use it</source>
+      <source>Orca is not installed. Install the orca package to use it</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -555,8 +555,8 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Connection failed — check the password</source>
-      <translation>Conexiune eșuată - verificați parola</translation>
+      <source>Connection failed. Check the password</source>
+      <translation type="unfinished">Conexiune eșuată - verificați parola</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -1125,8 +1125,8 @@
     </message>
     <message>
       <location line="-524"/>
-      <source>Daemon not running - start it with: sudo systemctl start ollama</source>
-      <translation>Daemon nu funcționează - începeți cu: sudo systemctl start ollama</translation>
+      <source>Daemon not running. Start it with sudo systemctl start ollama</source>
+      <translation type="unfinished">Daemon nu funcționează - începeți cu: sudo systemctl start ollama</translation>
     </message>
     <message>
       <location line="+73"/>
@@ -3935,8 +3935,8 @@
     </message>
     <message>
       <location line="+7"/>
-      <source>Every icon stays on the bar while Compact is off, so Collapse applies once it is on.</source>
-      <translation>Fiecare pictogramă rămâne pe bară în timp ce Compact este închis, astfel încât Restrâns se aplică odată ce este pornit.</translation>
+      <source>While Compact is off, every icon stays on the bar. Collapse only applies once Compact is on.</source>
+      <translation type="unfinished">Fiecare pictogramă rămâne pe bară în timp ce Compact este închis, astfel încât Restrâns se aplică odată ce este pornit.</translation>
     </message>
     <message>
       <location line="+14"/>
@@ -6338,7 +6338,7 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Completely disable quickshell desktop features and use plasma desktop.</source>
+      <source>Turn off desktop icons, widgets and the wallpaper so Plasma's own desktop takes over</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -6368,7 +6368,7 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Boost saturation of Material You icons for extra vibrancy</source>
+      <source>Sets icon saturation to the Icon Vibrancy slider below</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -6733,7 +6733,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+1"/>
-      <source>Going back to the setup that was there before in %1 seconds unless this one is kept.</source>
+      <source>Reverts to the previous setup in %1 seconds unless you keep this one.</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -9190,7 +9190,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+1"/>
-      <source>Modern brings flair while Classic keeps minimalism.</source>
+      <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -9321,7 +9321,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+1"/>
-      <source>Default gives categories, Simple gives all apps &amp; Compact follows minimalism.</source>
+      <source>Default groups apps by category, Simple shows one flat grid, and Compact lists them in rows</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -9331,7 +9331,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+1"/>
-      <source>Chooste how to show app names that are too long for the tile.</source>
+      <source>Tooltip shows the full name on hover, Shrink icon makes room for more lines, and Flip icon turns the tile over</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -12121,7 +12121,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="-344"/>
-      <source>Preset active — restore available</source>
+      <source>Preset active, restore available</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -15154,7 +15154,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+1"/>
-      <source>Completely disable quickshell desktop features and use plasma desktop.</source>
+      <source>Turn off desktop icons, widgets and the wallpaper so Plasma's own desktop takes over</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -15195,7 +15195,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+1"/>
-      <source>Boost saturation of Material You icons for extra vibrancy</source>
+      <source>Sets icon saturation to the Icon Vibrancy slider below</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -15955,7 +15955,7 @@ Click to continue</source>
     <message>
       <location line="+7"/>
       <location line="+7"/>
-      <source>Modern brings flair while Classic keeps minimalism.</source>
+      <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -16067,7 +16067,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+1"/>
-      <source>Default gives categories, Simple gives all apps &amp; Compact follows minimalism.</source>
+      <source>Default groups apps by category, Simple shows one flat grid, and Compact lists them in rows</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -16077,7 +16077,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+1"/>
-      <source>Chooste how to show app names that are too long for the tile.</source>
+      <source>Tooltip shows the full name on hover, Shrink icon makes room for more lines, and Flip icon turns the tile over</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -22646,8 +22646,8 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
     <message>
       <location line="+5"/>
-      <source>Search, preview, and set wallpapers instantly</source>
-      <translation>Căutați, previzualizați și setați imagini de fundal instant</translation>
+      <source>Find a wallpaper here and set it without leaving this panel</source>
+      <translation type="unfinished">Căutați, previzualizați și setați imagini de fundal instant</translation>
     </message>
     <message>
       <location line="+21"/>

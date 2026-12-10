@@ -258,8 +258,8 @@
     </message>
     <message>
       <location line="+0"/>
-      <source>Orca is not installed — install the orca package to use it</source>
-      <translation>Orca n&apos;est pas installé — installez le paquet orca pour l&apos;utiliser</translation>
+      <source>Orca is not installed. Install the orca package to use it</source>
+      <translation type="unfinished">Orca n&apos;est pas installé — installez le paquet orca pour l&apos;utiliser</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -555,8 +555,8 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Connection failed — check the password</source>
-      <translation>Échec de la connexion — vérifiez le mot de passe</translation>
+      <source>Connection failed. Check the password</source>
+      <translation type="unfinished">Échec de la connexion — vérifiez le mot de passe</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -1125,8 +1125,8 @@
     </message>
     <message>
       <location line="-524"/>
-      <source>Daemon not running - start it with: sudo systemctl start ollama</source>
-      <translation>Le démon ne fonctionne pas - démarrez-le avec : sudo systemctl start ollama</translation>
+      <source>Daemon not running. Start it with sudo systemctl start ollama</source>
+      <translation type="unfinished">Le démon ne fonctionne pas - démarrez-le avec : sudo systemctl start ollama</translation>
     </message>
     <message>
       <location line="+73"/>
@@ -3943,8 +3943,8 @@
     </message>
     <message>
       <location line="+7"/>
-      <source>Every icon stays on the bar while Compact is off, so Collapse applies once it is on.</source>
-      <translation>Toutes les icônes restent dans la barre tant que Compact est désactivé ; l&apos;option Replier ne s&apos;applique donc qu&apos;une fois Compact activé.</translation>
+      <source>While Compact is off, every icon stays on the bar. Collapse only applies once Compact is on.</source>
+      <translation type="unfinished">Toutes les icônes restent dans la barre tant que Compact est désactivé ; l&apos;option Replier ne s&apos;applique donc qu&apos;une fois Compact activé.</translation>
     </message>
     <message>
       <location line="+14"/>
@@ -6361,8 +6361,8 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Completely disable quickshell desktop features and use plasma desktop.</source>
-      <translation>Désactiver complètement les fonctions de bureau de Quickshell et utiliser le bureau Plasma.</translation>
+      <source>Turn off desktop icons, widgets and the wallpaper so Plasma's own desktop takes over</source>
+      <translation type="unfinished">Désactiver complètement les fonctions de bureau de Quickshell et utiliser le bureau Plasma.</translation>
     </message>
     <message>
       <location line="+16"/>
@@ -6391,8 +6391,8 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Boost saturation of Material You icons for extra vibrancy</source>
-      <translation>Augmenter la saturation des icônes Material You pour plus de vivacité</translation>
+      <source>Sets icon saturation to the Icon Vibrancy slider below</source>
+      <translation type="unfinished">Augmenter la saturation des icônes Material You pour plus de vivacité</translation>
     </message>
     <message>
       <location line="+19"/>
@@ -6757,8 +6757,8 @@ Cliquez pour continuer</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Going back to the setup that was there before in %1 seconds unless this one is kept.</source>
-      <translation>Retour à la configuration précédente dans %1 secondes, sauf si celle-ci est conservée.</translation>
+      <source>Reverts to the previous setup in %1 seconds unless you keep this one.</source>
+      <translation type="unfinished">Retour à la configuration précédente dans %1 secondes, sauf si celle-ci est conservée.</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -9214,8 +9214,8 @@ Cliquez pour continuer</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Modern brings flair while Classic keeps minimalism.</source>
-      <translation>Moderne apporte du style, Classique reste minimaliste.</translation>
+      <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
+      <translation type="unfinished">Moderne apporte du style, Classique reste minimaliste.</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -9345,8 +9345,8 @@ Cliquez pour continuer</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Default gives categories, Simple gives all apps &amp; Compact follows minimalism.</source>
-      <translation>Par défaut affiche les catégories, Simple toutes les applications et Compact reste minimaliste.</translation>
+      <source>Default groups apps by category, Simple shows one flat grid, and Compact lists them in rows</source>
+      <translation type="unfinished">Par défaut affiche les catégories, Simple toutes les applications et Compact reste minimaliste.</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -9355,8 +9355,8 @@ Cliquez pour continuer</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Chooste how to show app names that are too long for the tile.</source>
-      <translation>Choisir comment afficher les noms d&apos;application trop longs pour la tuile.</translation>
+      <source>Tooltip shows the full name on hover, Shrink icon makes room for more lines, and Flip icon turns the tile over</source>
+      <translation type="unfinished">Choisir comment afficher les noms d&apos;application trop longs pour la tuile.</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -12145,8 +12145,8 @@ Cliquez pour continuer</translation>
     </message>
     <message>
       <location line="-344"/>
-      <source>Preset active — restore available</source>
-      <translation>Préréglage actif — restauration disponible</translation>
+      <source>Preset active, restore available</source>
+      <translation type="unfinished">Préréglage actif — restauration disponible</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -15186,8 +15186,8 @@ Cliquez pour continuer</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Completely disable quickshell desktop features and use plasma desktop.</source>
-      <translation>Désactiver complètement les fonctions de bureau de Quickshell et utiliser le bureau Plasma.</translation>
+      <source>Turn off desktop icons, widgets and the wallpaper so Plasma's own desktop takes over</source>
+      <translation type="unfinished">Désactiver complètement les fonctions de bureau de Quickshell et utiliser le bureau Plasma.</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15227,8 +15227,8 @@ Cliquez pour continuer</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Boost saturation of Material You icons for extra vibrancy</source>
-      <translation>Augmenter la saturation des icônes Material You pour plus de vivacité</translation>
+      <source>Sets icon saturation to the Icon Vibrancy slider below</source>
+      <translation type="unfinished">Augmenter la saturation des icônes Material You pour plus de vivacité</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15987,8 +15987,8 @@ Cliquez pour continuer</translation>
     <message>
       <location line="+7"/>
       <location line="+7"/>
-      <source>Modern brings flair while Classic keeps minimalism.</source>
-      <translation>Moderne apporte du style, Classique reste minimaliste.</translation>
+      <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
+      <translation type="unfinished">Moderne apporte du style, Classique reste minimaliste.</translation>
     </message>
     <message>
       <location line="-6"/>
@@ -16099,8 +16099,8 @@ Cliquez pour continuer</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Default gives categories, Simple gives all apps &amp; Compact follows minimalism.</source>
-      <translation>Par défaut affiche les catégories, Simple toutes les applications et Compact reste minimaliste.</translation>
+      <source>Default groups apps by category, Simple shows one flat grid, and Compact lists them in rows</source>
+      <translation type="unfinished">Par défaut affiche les catégories, Simple toutes les applications et Compact reste minimaliste.</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16109,8 +16109,8 @@ Cliquez pour continuer</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Chooste how to show app names that are too long for the tile.</source>
-      <translation>Choisir comment afficher les noms d&apos;application trop longs pour la tuile.</translation>
+      <source>Tooltip shows the full name on hover, Shrink icon makes room for more lines, and Flip icon turns the tile over</source>
+      <translation type="unfinished">Choisir comment afficher les noms d&apos;application trop longs pour la tuile.</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -22681,8 +22681,8 @@ La barre disparaît pendant son exécution : le bureau et le panneau de Plasma r
     </message>
     <message>
       <location line="+5"/>
-      <source>Search, preview, and set wallpapers instantly</source>
-      <translation>Recherchez, prévisualisez et définissez instantanément les fonds d&apos;écran</translation>
+      <source>Find a wallpaper here and set it without leaving this panel</source>
+      <translation type="unfinished">Recherchez, prévisualisez et définissez instantanément les fonds d&apos;écran</translation>
     </message>
     <message>
       <location line="+21"/>

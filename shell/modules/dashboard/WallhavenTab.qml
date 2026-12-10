@@ -138,7 +138,7 @@ Item {
                             }
 
                             StyledText {
-                                text: qsTr("Search, preview, and set wallpapers instantly")
+                                text: qsTr("Find a wallpaper here and set it without leaving this panel")
                                 font: Tokens.font.body.small
                                 color: Colours.palette.m3onSurfaceVariant
                             }
