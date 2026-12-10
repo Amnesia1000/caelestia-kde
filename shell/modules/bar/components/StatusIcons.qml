@@ -104,7 +104,7 @@ StyledRect {
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, root.showPill ? Colours.tPalette.m3surfaceContainer.a : 0)
     border.width: root.dropTargetActive && widgetItems.count === 0 ? 1 : 0
     border.color: Colours.palette.m3primary
-    radius: Tokens.rounding.full
+    radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
     clip: true
 
     Component.onCompleted: TrayDrag.register(root)
@@ -138,7 +138,7 @@ StyledRect {
         visible: root.isHorizontal && dropMarker.slot !== null
         width: Tokens.padding.extraSmall
         height: Math.round(root.barThickness * 0.6)
-        radius: Tokens.rounding.full
+        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         color: Colours.palette.m3primary
         x: dropMarker.slot ? Math.round(dropMarker.slot.mapToItem(root, 0, 0).x - root.spacing / 2 - width / 2) : 0
         y: Math.round((root.height - height) / 2)

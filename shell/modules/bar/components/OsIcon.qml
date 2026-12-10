@@ -21,7 +21,7 @@ Item {
         anchors.centerIn: parent
         implicitWidth: root.implicitWidth + Tokens.padding.medium
         implicitHeight: root.implicitHeight + Tokens.padding.medium
-        radius: Tokens.rounding.full
+        radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: mouse => {
             if (mouse.button === Qt.RightButton) {

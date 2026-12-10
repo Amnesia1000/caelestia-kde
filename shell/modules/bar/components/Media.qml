@@ -49,7 +49,7 @@ StyledRect {
     implicitHeight: isHorizontal ? root.barThickness : (root.hasContent && root.showText ? contentHeight + Tokens.padding.medium * 2 : Math.max(root.barThickness, contentHeight + Tokens.padding.medium * 2))
 
     color: Config.bar.media.background ? Colours.tPalette.m3surfaceContainer : Qt.alpha(Colours.tPalette.m3surfaceContainer, 0)
-    radius: Tokens.rounding.full
+    radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
     ServiceRef {
         service: Config.bar.media.showVisualiser ? Audio.cava : null

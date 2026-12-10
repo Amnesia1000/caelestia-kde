@@ -104,7 +104,7 @@ StyledRect {
     }
 
     visible: enabled && (!Config.bar.appmenu.autoHide || root.hasActiveWindow)
-    radius: Tokens.rounding.full
+    radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, 0.45)
     implicitWidth: isHorizontal
         ? Math.max(root.effectiveThickness, (contentLayout.implicitWidth + root.padding * 2))
