@@ -359,12 +359,12 @@ Singleton {
         return icon;
     }
 
-    // The bar reads as full until the battery is down to 90%, and the bars step through
-    // what is left below that: a machine at 95% has nothing to tell you.
+    // The bar reads as full until the battery is down to 95%, and the bars step through
+    // what is left below that: a machine at 97% has nothing to tell you.
     function getBatteryIcon(percentage: real, charging = false): string {
-        if (percentage >= 0.9)
+        if (percentage >= 0.95)
             return charging ? "battery_charging_full" : "battery_full";
-        let level = Math.round(percentage / 0.9 * 6);
+        let level = Math.round(percentage / 0.95 * 6);
         if (charging && (level === 4 || level === 1))
             level--;
         return charging ? `battery_charging_${(level + 3) * 10}` : `battery_${level}_bar`;
