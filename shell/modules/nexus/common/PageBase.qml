@@ -61,7 +61,6 @@ ColumnLayout {
                       (typeof item.toggle === "function") ||
                       (typeof item.toggled === "function") ||
                       (item.first !== undefined && item.last !== undefined) ||
-                      (item.spacious !== undefined) ||
                       (item.menuItems !== undefined) ||
                       (item.field !== undefined && item.smallField !== undefined) ||
                       (item.popup !== undefined && item.keepPopupAsChild !== undefined) ||
@@ -258,7 +257,11 @@ ColumnLayout {
         if (!root.selectionActive || !root.selectedItem)
             return;
         const item = root.selectedItem;
-        if (item.splitButton !== undefined) {
+        // Rows say what activating them means; the duck typing below only
+        // remains for the composites that are not rows.
+        if (typeof item.activate === "function") {
+            item.activate();
+        } else if (item.splitButton !== undefined) {
             if (item.splitButton.expanded) {
                 if (typeof item.closeMenu === "function")
                     item.closeMenu(false);
@@ -346,7 +349,7 @@ ColumnLayout {
 
             Loader {
                 visible: active
-                active: root.isSubPage && (root.nState ? root.nState.subPageKeyStack.length > 0 : false)
+                active: root.isSubPage && (root.nState ? root.nState.hasOpenPages : false)
                 asynchronous: true
                 sourceComponent: IconButton {
                     icon: "arrow_back"

@@ -354,6 +354,7 @@ ColumnLayout {
             first: true
             last: true
             iconClickable: true
+            compact: true
             icon: Icons.getMicVolumeIcon(Audio.sourceVolume, Audio.sourceMuted)
             label: qsTr("Input volume")
             valueLabel: Audio.sourceMuted ? qsTr("Muted") : Math.round(Audio.sourceVolume * 100) + "%"

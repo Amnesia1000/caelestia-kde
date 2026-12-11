@@ -84,7 +84,7 @@ test_the_installed_plugin_is_the_one_the_row_named() {
 }
 
 test_the_person_installing_is_told_what_a_plugin_is() {
-    assert_file_contains "$PAGE" 'A plugin runs inside the shell, so it can do anything this session can.' \
+    assert_file_contains "$PAGE" 'A plugin runs inside the shell with the same access as this session.' \
         "the index is not signed, so the trust has to be visible where the choice is made"
 }
 

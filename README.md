@@ -70,7 +70,7 @@ You can also update from the TUI installer or by running `update.sh` in your che
 
 ## Uninstall
 
-In Nexus, open System & Services, then About, and press Uninstall Caelestia. The uninstaller opens in a terminal and asks you to confirm. It can restore the backups it made during install.
+In Nexus, open System, then About, and press Uninstall Caelestia. The uninstaller opens in a terminal and asks you to confirm. It can restore the backups it made during install.
 
 If the shell is not running, run `uninstall.sh` from your checkout, or choose Uninstall in the TUI installer.
 

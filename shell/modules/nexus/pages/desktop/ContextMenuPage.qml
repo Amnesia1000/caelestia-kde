@@ -351,7 +351,7 @@ PageBase {
         }
     }
 
-    title: qsTr("Right Click Menu")
+    title: qsTr("Right-click menu")
     isSubPage: true
     scrollable: true
 

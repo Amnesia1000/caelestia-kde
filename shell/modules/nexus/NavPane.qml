@@ -14,6 +14,7 @@ ColumnLayout {
     readonly property bool isSearchActive: searchField.activeFocus
 
     signal searchResultSelected(var entry)
+    signal pageSelected
 
     // Rapid keystrokes are batched with a brief debounce before publishing.
     function publishQuery(): void {
@@ -27,8 +28,6 @@ ColumnLayout {
     }
 
     function focusSearchBar(): void {
-        if (root.nState.compact && root.nState.compactSubcategories)
-            root.nState.exitCompactPage();
         navLocations.selectionActive = false;
         searchField.forceActiveFocus();
         searchField.selectAll();
@@ -193,6 +192,8 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         nState: root.nState
+
+        onPageOpened: root.pageSelected()
     }
 
     SearchResults {

@@ -1,16 +1,16 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
-import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
 import qs.components.controls
-import qs.services
 import qs.modules.nexus.common
 
-ConnectedRect {
+// A row whose value is one of a discrete list: the current value is the
+// trailing control, the alternatives live in its menu.
+SettingsRow {
     id: root
 
-    property alias label: label.text
-    property string subtext
     property alias menuItems: splitButton.menuItems
     property alias active: splitButton.active
     property alias recommended: splitButton.recommended
@@ -20,6 +20,7 @@ ConnectedRect {
     readonly property alias splitButton: splitButton
     readonly property alias menu: splitButton.menu
     property alias expanded: splitButton.expanded
+
     property var _savedActive: null
 
     signal selected(item: MenuItem)
@@ -89,48 +90,20 @@ ConnectedRect {
         cycleNext();
     }
 
-    Layout.fillWidth: true
-    implicitHeight: rowLayout.implicitHeight + rowLayout.anchors.margins * 2
-    clip: false
-    z: splitButton.expanded ? 1 : 0
+    function activate(): void {
+        if (splitButton.expanded)
+            root.closeMenu(false);
+        else
+            root.openMenu();
+    }
 
-    RowLayout {
-        id: rowLayout
+    onClicked: root.openMenu()
 
-        anchors.fill: parent
-        anchors.margins: Tokens.padding.medium
-        anchors.leftMargin: Tokens.padding.largeIncreased
-        anchors.rightMargin: Tokens.padding.largeIncreased
-        spacing: Tokens.spacing.medium
+    SplitButton {
+        id: splitButton
 
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 0
-
-            StyledText {
-                id: label
-
-                Layout.fillWidth: true
-                font: Tokens.font.body.small
-                elide: Text.ElideRight
-            }
-
-            StyledText {
-                Layout.fillWidth: true
-                visible: root.subtext
-                text: root.subtext
-                color: Colours.palette.m3onSurfaceVariant
-                font: NexusStyle.secondaryFont
-                wrapMode: Text.Wrap
-            }
-        }
-
-        SplitButton {
-            id: splitButton
-
-            type: SplitButton.Tonal
-            stateLayer.onClicked: splitButton.expanded = !splitButton.expanded
-            menu.onItemSelected: item => root.selected(item)
-        }
+        type: SplitButton.Tonal
+        stateLayer.onClicked: splitButton.expanded = !splitButton.expanded
+        menu.onItemSelected: item => root.selected(item)
     }
 }

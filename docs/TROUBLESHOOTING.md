@@ -224,7 +224,7 @@ audio, or camera) using the same KWin subsystem via xdg-desktop-portal-kde,
 causing that app to freeze or crash.
 
 **Fix:** Disable live window previews:
-- Nexus -> Taskbar -> "Live window previews" toggle, or
+- Nexus → Panels → Taskbar → "Live window previews" toggle, or
 - Set `"bar": { "livePreviews": false }` in `shell.json` and reload
 
 This falls back to static app icons for thumbnails instead of live video and
@@ -495,7 +495,7 @@ It lives in the clock popout: hover the clock or click it. The month grid marks 
 days that have events, and the list under it shows the day you have selected: click
 any day to see its events, with times and locations. If the popout says
 *No calendars yet*, nothing is configured: click that row, or go to
-*Nexus → Services → Calendars & agenda*. For Google Calendar the address is
+*Nexus → Services → Calendar*. For Google Calendar the address is
 **Settings → the calendar → "Secret address in iCal format"**; Nextcloud, Fastmail
 and KOrganizer all hand out an equivalent export link, and a local `.ics` path works
 too.
@@ -533,7 +533,7 @@ Do Not Disturb on itself. A window whose end is before its start runs overnight 
 belongs to the day it started on: `22:00–07:00` on a Monday covers Tuesday morning.
 
 * If DND will not clear, check whether a session is still running:
-  *Nexus → Notifications → Focus sessions* names the window and the time it ends.
+  *Nexus → Services → Notifications → Focus sessions* names the window and the time it ends.
 * Turning DND off by hand during a session keeps it off until the window ends; the
   shell only clears a DND it turned on itself.
 * An app that should still reach you goes in *Allowed through*; the name has to match
@@ -543,7 +543,7 @@ belongs to the day it started on: `22:00–07:00` on a Monday covers Tuesday mor
 ### 3.12.1 An Application's Notifications Stopped Arriving
 
 Two per-app lists can silence an application, and they answer different questions.
-*Nexus → Audio → Muted notification apps* shows both:
+*Nexus → Connections & Devices → Audio → Muted notification apps* shows both:
 
 * **Notifications turned off** means nothing arrives: no banner, no sound, nothing added to
   the notification list, and nothing counted as unread. This is what the bell-with-a-slash
@@ -565,13 +565,13 @@ caelestia shell notifs search invoice              # what the search box would s
 ```
 
 The list in the sidebar can be searched: the magnifier beside "Notifications" narrows the
-history (kept across restarts, up to *Nexus → Notifications → Max stored notifications*) by
+history (kept across restarts, up to *Nexus → Services → Notifications → Max stored notifications*) by
 application name, summary and body text.
 
 ### 3.13 Shell Text Does Not Follow the System Text Size
 
 The shell draws with its own type tokens, so KDE's font size does not reach it
-unless *Nexus → Accessibility → Follow system text size* is on (it is by default).
+unless *Nexus → System → Accessibility → KDE text size* is on (it is by default).
 With it on, the shell reads `[General] font` from `~/.config/kdeglobals` and uses its
 point size as the scale, against a 10 pt base:
 
@@ -622,20 +622,19 @@ would drift.
 
 ### 3.16 A Startup Program Does Not Run
 
-Log-in programs are XDG autostart desktop files. The shell lists `~/.config/autostart` and
-every `XDG_CONFIG_DIRS` directory (usually `/etc/xdg/autostart`), and switches a *system*
-entry off by keeping a copy of its own in `~/.config/autostart` with `Hidden=true`, the same
-mechanism System Settings uses, so the two never disagree about what starts:
+Log-in programs are XDG autostart desktop files, which Plasma owns: **System Settings →
+Autostart** lists and edits them, and the shell deliberately does not keep a second editor
+for the same files. Nexus → Services → System services links straight to that page.
+
+To look at them from a terminal instead:
 
 ```bash
-python3 ~/.config/quickshell/caelestia/scripts/autostart.py --list
 grep -H Hidden ~/.config/autostart/*.desktop
 ```
 
 A program that shows as enabled but never starts usually has an `Exec` line that needs a full
 path, or an entry restricted with `OnlyShowIn=` to a desktop the session does not advertise.
-Removing the user's copy (`--remove NAME`, or the bin icon in Nexus, which only appears for
-entries the user owns) restores whatever the package shipped.
+Removing the user's copy in `~/.config/autostart` restores whatever the package shipped.
 
 ### 3.17 The Privacy Indicator Does Not Appear
 
@@ -696,7 +695,7 @@ nmcli -t -f CONNECTIVITY general                            # full | portal | li
 curl -sS -m 6 -o /dev/null -w '%{url_effective}' http://networkcheck.kde.org/
 ```
 
-The **Open sign-in page** row in *Nexus → Network* only appears while NetworkManager reports
+The **Open sign-in page** row in *Nexus → Connections & Devices → Network* only appears while NetworkManager reports
 `portal`. If it appears and nothing opens, the second command above tells you why: a URL that
 is still the check URL means nothing intercepted the request (so there is no page to open), and
 the row's own status line then shows curl's message. A hotspot that gates traffic on a DNS
@@ -746,7 +745,7 @@ whose end passed while the shell was not running comes back finished rather than
 late.
 
 A timer that finishes raises a shell notification as *Timers*, so it follows the same rules
-as any other: a banner and a chime, unless Do Not Disturb is on. *Nexus → System Services →
+as any other: a banner and a chime, unless Do Not Disturb is on. *Nexus → Services → System services →
 Timers* sets which of the system's own sounds it plays. The sounds are KDE's, read from
 `/usr/share/sounds`, so the list is whatever that machine has installed; a sound that is no
 longer there falls back to the shell's notification chime.
@@ -872,7 +871,7 @@ The inhibitor is a Wayland idle inhibitor, so it shows up in neither `systemd-in
 settings; only the shell knows about it.
 
 ### 5.6 The Proxy Page Changes Nothing for a Program
-*Nexus → Network → Proxy* writes `[Proxy Settings]` in `${XDG_CONFIG_HOME:-~/.config}/kioslaverc`,
+*Nexus → Connections & Devices → Network → Proxy* writes `[Proxy Settings]` in `${XDG_CONFIG_HOME:-~/.config}/kioslaverc`,
 because that is the file KIO applications read (Plasma, Dolphin, Konsole and everything else
 built on KIO):
 
@@ -889,7 +888,7 @@ leaves the old `kioslaverc` intact and says so on the page instead of emptying i
 
 ### 5.7 Toasts Appear in the Wrong Corner
 
-Toasts stack in one corner of the focused screen. *Nexus → Notifications → Toasts →
+Toasts stack in one corner of the focused screen. *Nexus → Services → Notifications → Toasts →
 Corner* offers **automatic**, top-left, top-right, bottom-left and bottom-right;
 **automatic** is the corner the shell has always used (the bottom, on the left when the
 bar runs along the bottom, and away from the bar when it runs along a side), so nothing
@@ -1232,7 +1231,7 @@ behind the user's back. There, the first time Quick Share is switched on the she
 checks the system through
 `/usr/lib/caelestia/scripts/quickshare_setup.sh --status`, and if something is missing
 asks through `pkexec` to put it right. The same helper is behind **Quick Share setup**
-on the Quick Share settings page (Nexus → Services → Quick Share), which is the way
+on the Quick Share settings page (Nexus → Connections & Devices → Quick Share), which is the way
 back if the check was declined, if the firewall changed later, or if the report reads
 `SETUP=unknown` because the rule set cannot be read without root. The row says what it
 knows: where the report cannot see the port, it reports that the port could not be

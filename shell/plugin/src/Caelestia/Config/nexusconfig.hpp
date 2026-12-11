@@ -10,10 +10,9 @@ class NexusConfig : public settings::ObjectNode {
 
     CONFIG_PROPERTY(int, wallpapersPerRow, 4)
 
-    // Show a section's subcategories in their own pane, between the section
-    // list and the page. Off by default, so a section opens on its own list;
-    // turning it on restores the three-pane layout.
-    CONFIG_GLOBAL_PROPERTY(bool, sidePane, false)
+    // The page the window was last on, so reopening it lands where the user
+    // left off instead of back at the top of the list.
+    CONFIG_GLOBAL_PROPERTY(QString, lastPageKey, QString())
     CONFIG_GLOBAL_PROPERTY(int, networkRescanInterval, 15000)
     CONFIG_PROPERTY(int, maxNetworksShown, 5)
 };
