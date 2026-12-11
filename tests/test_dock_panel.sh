@@ -162,7 +162,7 @@ test_the_two_docks_keep_their_own_tiles() {
         "one global pinned list would let one dock rewrite the other's order"
     assert_contains "$manager" 'return `${root.dockId(source)}|${screen || ""}`;' \
         "each dock's tiles must be stored under their own key"
-    assert_contains "$manager" '"bar" or "dockPanel", the same word the rest of the shell uses' \
+    assert_contains "$manager" 'return source === "bar" || source === "dockPanel" ? source : root.configuredDock;' \
         "a dock must be named with the popout source the rest of the shell already uses"
     assert_not_contains "$manager" 'return "panel";' \
         "a third name for the floating dock would need translating at every call"
