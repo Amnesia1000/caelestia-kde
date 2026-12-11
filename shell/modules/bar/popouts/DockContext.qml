@@ -20,7 +20,7 @@ ColumnLayout {
     property bool isPinned: {
         if (!model)
             return false;
-        return DockManager.isPinned(model.id) || (model.entry && DockManager.isPinned(model.entry.id));
+        return DockManager.isPinned(model.id, root.popouts.sourcePanel) || (model.entry && DockManager.isPinned(model.entry.id, root.popouts.sourcePanel));
     }
 
     readonly property bool isNexus: {
@@ -110,11 +110,11 @@ ColumnLayout {
                     const idToPin = model.entry ? model.entry.id : model.id;
 
                     if (root.isPinned) {
-                        DockManager.unpinApp(model.id);
+                        DockManager.unpinApp(model.id, root.popouts.sourcePanel);
                         if (idToPin !== model.id)
-                            DockManager.unpinApp(idToPin);
+                            DockManager.unpinApp(idToPin, root.popouts.sourcePanel);
                     } else {
-                        DockManager.pinApp(idToPin);
+                        DockManager.pinApp(idToPin, root.popouts.sourcePanel);
                     }
 
                     root.popouts.hasCurrent = false;

@@ -31,11 +31,7 @@ Item {
     readonly property int barThickness: Math.round(Tokens.sizes.bar.innerWidth * scaleFactor)
     // A tile never grows past the bar it sits in, or its icons would spill out of the bar.
     readonly property real configuredItemSize: Math.max(16, Math.min(barThickness, Config.bar.dock.iconSize))
-    // Icon size of a dock item. Derived from the configured item size rather than the
-    // delegate's laid-out width, which is still 0 while the delegate is being created.
-    // An icon takes three quarters of its tile, and less when magnification has to fit
-    // the grown icon inside that same tile.
-    readonly property real iconRatio: Math.min(0.75, Config.bar.dock.magnification ? 1 / Math.max(1, Config.bar.dock.maxMagnification) : 1)
+    readonly property real iconRatio: Config.bar.dock.magnification ? Math.min(0.75, 1 / Math.max(1, Config.bar.dock.maxMagnification)) : 0.85
     // Rounded down to an even number: crisp on pixel boundaries and still inside the tile.
     readonly property real iconSize: Math.floor(configuredItemSize * iconRatio / 2) * 2
     // The launcher tile is drawn as the list header, so it takes a slot of its own:
@@ -61,7 +57,8 @@ Item {
             root.spacing,
             bar.isHorizontal ? listView.width : listView.height,
             bar.isHorizontal ? listView.contentX : listView.contentY,
-            Config.bar.position
+            Config.bar.position,
+            "bar"
         );
     }
 
@@ -179,7 +176,7 @@ Item {
     StyledRect {
         id: container
 
-        property int __itemCount: DockManager.dock(root.screenName).count + root.launcherSlots
+        property int __itemCount: DockManager.dock(root.screenName, "bar").count + root.launcherSlots
         property real itemSize: root.configuredItemSize
         property real __computedContentWidth: __itemCount > 0 ? __itemCount * itemSize + (__itemCount - 1) * root.spacing : 0
 
@@ -335,7 +332,7 @@ Item {
                 model: DelegateModel {
                     id: visualModel
 
-                    model: DockManager.dock(root.screenName).model
+                    model: DockManager.dock(root.screenName, "bar").model
                     delegate: dockDelegate
                 }
             }

@@ -19,7 +19,7 @@ Item {
     required property int index
     required property string appId
     property string screenName: ""
-    property var tile: DockManager.tileFor(root.screenName, root.appId)
+    property var tile: DockManager.tileFor(root.screenName, root.appId, root.sourcePanel)
 
     property real itemSize: 48
     property real iconSize: 32
@@ -244,7 +244,7 @@ Item {
             const from = drag.source.delegateIndex;
             const to = root.index;
             if (from !== undefined && to !== undefined && from !== to) {
-                DockManager.moveTile(root.screenName, from, to);
+                DockManager.moveTile(root.screenName, from, to, root.sourcePanel);
             }
         }
     }
@@ -354,7 +354,7 @@ Item {
 
             onPressed: mouse => {
                 held = true;
-                DockManager.beginReorder(root.screenName);
+                DockManager.beginReorder(root.screenName, root.sourcePanel);
                 stateLayer.press(mouse.x, mouse.y);
             }
 
@@ -382,14 +382,14 @@ Item {
                 held = false;
                 delegateItem.x = 0;
                 delegateItem.y = 0;
-                DockManager.endReorder(root.screenName);
+                DockManager.endReorder(root.screenName, root.sourcePanel);
             }
 
             onCanceled: {
                 held = false;
                 delegateItem.x = 0;
                 delegateItem.y = 0;
-                DockManager.cancelReorder(root.screenName);
+                DockManager.cancelReorder(root.screenName, root.sourcePanel);
             }
         }
 

@@ -120,15 +120,15 @@ test_dock_manager_exposes_one_record_per_screen() {
 
     assert_contains "$manager" 'pragma Singleton' \
         "DockManager must be a singleton service"
-    assert_contains "$manager" 'function dock(screen: string): var' \
-        "the dock must answer with one record per screen"
+    assert_contains "$manager" 'function dock(screen: string, source: string): var' \
+        "the dock must answer with one record per screen and dock"
     assert_contains "$manager" 'readonly property bool reordering:' \
         "a reorder session must be readable as one flag"
     assert_not_contains "$manager" 'function modelFor(' \
         "the per-fact accessors must be gone"
     assert_not_contains "$manager" 'modelUpdateTrigger' \
         "tiles are replaced, so no invalidation counter is needed"
-    assert_contains "$manager" 'function tileFor(screen: string, id: string): var' \
+    assert_contains "$manager" 'function tileFor(screen: string, id: string, source: string): var' \
         "the dock must resolve a tile by its id"
     assert_contains "$item" 'DockManager.tileFor(' \
         "the delegate must ask for its own tile"
@@ -137,12 +137,28 @@ test_dock_manager_exposes_one_record_per_screen() {
 
     assert_contains "$bar_dock" 'DockItem {' \
         "bar dock must delegate tile rendering to shared DockItem component"
-    assert_contains "$bar_dock" 'model: DockManager.dock(root.screenName).model' \
-        "bar dock must read its own screen's record"
-    assert_contains "$wrapper" 'model: DockManager.dock(root.screen.name).model' \
-        "dock panel must read its own screen's record"
+    assert_contains "$bar_dock" 'model: DockManager.dock(root.screenName, "bar").model' \
+        "bar dock must read the bar record of its screen"
+    assert_contains "$wrapper" 'model: DockManager.dock(root.screen.name, "panel").model' \
+        "dock panel must read the panel record of its screen"
     assert_not_contains "$bar_dock" 'activeIndicators: Config.bar.dock' \
         "bar dock must not reference obsolete Config.bar.dock properties"
+}
+
+test_the_two_docks_keep_their_own_tiles() {
+    local manager
+    manager="$(cat "$DOCK_MANAGER")"
+
+    assert_contains "$manager" 'function _pinnedAppsFor(panel: string): var' \
+        "pinned apps must be read for the dock that asks, not for whichever dock is enabled"
+    assert_contains "$manager" 'function _groupingFor(panel: string): int' \
+        "window grouping must be read for the dock that asks"
+    assert_contains "$manager" 'function _currentDesktopOnlyFor(panel: string): bool' \
+        "the desktop filter must be read for the dock that asks"
+    assert_not_contains "$manager" 'readonly property var _pinnedApps:' \
+        "one global pinned list would let one dock rewrite the other's order"
+    assert_contains "$manager" 'return `${root._source(panel)}|${screen || ""}`;' \
+        "each dock's tiles must be stored under their own key"
 }
 
 test_tiles_keep_the_order_and_follow_pinned_changes() {

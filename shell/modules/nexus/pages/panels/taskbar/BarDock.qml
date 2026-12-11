@@ -40,11 +40,11 @@ PageBase {
         StepperRow {
             Layout.fillWidth: true
             label: qsTr("Icon size")
-            subtext: qsTr("Size of app icons in the dock")
+            subtext: qsTr("Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room")
             reset: ({ node: GlobalConfig.bar.dock, setting: "iconSize" })
             value: Config.bar.dock.iconSize
             from: 20
-            to: Math.max(20, Tokens.sizes.bar.innerWidth)
+            to: Math.max(20, Math.round(Tokens.sizes.bar.innerWidth * (Config.bar.scale > 1 ? Config.bar.scale : 1)))
             stepSize: 2
             onMoved: v => GlobalConfig.bar.dock.iconSize = v
         }

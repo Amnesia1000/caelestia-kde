@@ -567,7 +567,7 @@ QtObject {
         },
         {
             label: qsTr("Icon size"),
-            description: qsTr("Size of app icons in the dock"),
+            description: qsTr("Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "barDock"
