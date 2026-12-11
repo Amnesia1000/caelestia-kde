@@ -56,12 +56,12 @@ test_long_row_descriptions_wrap_instead_of_eliding() {
 
 test_the_notification_page_uses_the_same_words_as_its_card() {
     local prefs="$REPO_ROOT/shell/modules/nexus/pages/services/NotificationPreferencesPage.qml"
-    assert_file_contains "$prefs" 'title: qsTr("Notification Behaviour")' \
+    assert_file_contains "$prefs" 'title: qsTr("Notification Behavior")' \
         "the content header matches the subcategory card"
     assert_file_contains "$prefs" 'text: qsTr("Open notifications expanded")' \
         "the toggle says what it expands"
-    assert_file_contains "$prefs" 'title: qsTr("Behaviour")' \
-        "the behaviour settings sit under their own section"
+    assert_file_contains "$prefs" 'title: qsTr("Behavior")' \
+        "the behavior settings sit under their own section"
 }
 
 test_the_session_icon_fields_show_what_they_change() {

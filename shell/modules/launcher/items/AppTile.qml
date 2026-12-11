@@ -267,7 +267,7 @@ Item {
             }
 
             ToolTip.visible: favArea.containsMouse && root.favouriteByRegex
-            ToolTip.text: qsTr("Matched by a regex in favouriteApps - edit the config file to change")
+            ToolTip.text: qsTr("Pinned by a pattern in your favorites")
         }
     }
 

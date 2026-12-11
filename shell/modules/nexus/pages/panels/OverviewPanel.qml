@@ -178,7 +178,7 @@ PageBase {
 
             SelectRow {
                 label: qsTr("Window layout style")
-                subtext: qsTr("Choose the layout algorithm used in the overview")
+                subtext: qsTr("How window previews are arranged")
                 fallbackIcon: "grid_view"
                 fallbackText: qsTr("GNOME Grid")
                 active: {
@@ -202,7 +202,7 @@ PageBase {
             }
             ToggleRow {
                 text: qsTr("Enable overview blur")
-                subtext: qsTr("Enable QuickShell-based blur effect on overview wallpaper")
+                subtext: qsTr("Blur the overview wallpaper")
                 reset: ({ node: GlobalConfig.overview, setting: "enableOverviewBlur" })
                 checked: GlobalConfig.overview.enableOverviewBlur
                 onToggled: GlobalConfig.overview.enableOverviewBlur = checked
@@ -280,7 +280,7 @@ PageBase {
             }
             StepperRow {
                 label: qsTr("Grid fade speed")
-                subtext: qsTr("Fade speed modifier for the window grid")
+                subtext: qsTr("How fast the window grid fades")
                 reset: ({ node: GlobalConfig.overview, setting: "gridFadeSpeed" })
                 value: GlobalConfig.overview.gridFadeSpeed
                 from: 0.1

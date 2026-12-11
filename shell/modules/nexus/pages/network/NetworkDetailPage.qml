@@ -99,7 +99,7 @@ PageBase {
                 label: qsTr("Signal")
                 // The connection's own strength, from the same reading the bar's icon uses:
                 // NetworkManager's snapshot of the associated access point reads low on 6 GHz.
-                value: root.ap ? qsTr("%1%").arg(root.isActive ? WifiSignal.strength : root.ap.strength) : qsTr("—")
+                value: root.ap ? qsTr("%1%").arg(root.isActive ? WifiSignal.strength : root.ap.strength) : qsTr("Unavailable")
                 visible: root.isActive
             }
 
@@ -113,34 +113,34 @@ PageBase {
             InfoRow {
                 icon: "graphic_eq"
                 label: qsTr("Frequency")
-                value: root.ap && root.ap.frequency > 0 ? qsTr("%1 MHz").arg(root.ap.frequency) : qsTr("—")
+                value: root.ap && root.ap.frequency > 0 ? qsTr("%1 MHz").arg(root.ap.frequency) : qsTr("Unavailable")
                 visible: root.isActive
             }
 
             InfoRow {
                 icon: "lan"
                 label: qsTr("IP address")
-                value: root.details?.ipAddress || qsTr("—")
+                value: root.details?.ipAddress || qsTr("Unavailable")
                 visible: root.isActive
             }
 
             InfoRow {
                 icon: "router"
                 label: qsTr("Gateway")
-                value: root.details?.gateway || qsTr("—")
+                value: root.details?.gateway || qsTr("Unavailable")
                 visible: root.isActive
             }
 
             InfoRow {
                 icon: "memory"
                 label: qsTr("MAC address")
-                value: root.details?.macAddress || qsTr("—")
+                value: root.details?.macAddress || qsTr("Unavailable")
                 visible: root.isActive
             }
         }
 
         SettingsSection {
-            title: qsTr("Behaviour")
+            title: qsTr("Behavior")
             first: !root.isActive
 
             ToggleRow {

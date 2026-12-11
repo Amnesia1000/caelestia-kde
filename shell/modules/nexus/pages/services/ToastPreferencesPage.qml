@@ -83,7 +83,7 @@ PageBase {
 
             SelectRow {
                 label: qsTr("Corner")
-                subtext: qsTr("Where the stack grows from. Automatic keeps the corner the shell has always used")
+                subtext: qsTr("Where the stack grows from. Automatic keeps the current corner")
                 menuItems: root.cornerItems
                 active: root.cornerItems[Corner.index(GlobalConfig.utilities.toasts.position)]
                 onSelected: item => GlobalConfig.utilities.toasts.position = root.cornerValues[root.cornerItems.indexOf(item)]

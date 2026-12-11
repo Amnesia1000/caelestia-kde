@@ -80,7 +80,7 @@ PageBase {
             NavRow {
                 icon: "graphic_eq"
                 label: qsTr("Now playing")
-                status: qsTr("Media widget, visualiser, volume")
+                status: qsTr("Media widget, visualizer, volume")
                 onClicked: root.nState.openSubPage("barMedia")
             }
 

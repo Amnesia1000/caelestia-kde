@@ -105,7 +105,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Enable dock panel")
-                subtext: qsTr("Standalone dock panel; different from bar's dock component.")
+                subtext: qsTr("A dock of its own, separate from the taskbar")
                 reset: ({ node: GlobalConfig.dockPanel, setting: "enabled" })
                 checked: Config.dockPanel.enabled
                 onToggled: GlobalConfig.dockPanel.enabled = checked
@@ -169,7 +169,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Dodge focused window only")
-                subtext: qsTr("Only hide when the active, focused window intersects with the dock")
+                subtext: qsTr("Only hide when the focused window overlaps the dock")
                 reset: ({ node: GlobalConfig.dockPanel, setting: "dodgeFocusedOnly" })
                 checked: Config.dockPanel.dodgeFocusedOnly
                 enabled: !Config.dockPanel.persistent && Config.dockPanel.dodgeWindows
@@ -213,7 +213,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Reserve screen space")
-                subtext: qsTr("Prevent maximized windows from covering the dock area (exclusive zone)")
+                subtext: qsTr("Keep maximized windows out of the dock's area")
                 reset: ({ node: GlobalConfig.dockPanel, setting: "reserveSpace" })
                 checked: Config.dockPanel.reserveSpace
                 onToggled: GlobalConfig.dockPanel.reserveSpace = checked
@@ -283,7 +283,7 @@ PageBase {
 
             StepperRow {
                 label: qsTr("Dock size")
-                subtext: qsTr("Height or width dimension of the dock container")
+                subtext: qsTr("Thickness of the dock")
                 reset: ({ node: GlobalConfig.dockPanel, setting: "size" })
                 value: Config.dockPanel.size
                 from: 8
@@ -305,7 +305,7 @@ PageBase {
 
             StepperRow {
                 label: qsTr("Floating distance")
-                subtext: qsTr("Margin separating the dock pill from the screen boundary")
+                subtext: qsTr("Gap between the dock pill and the screen edge")
                 reset: ({ node: GlobalConfig.dockPanel, setting: "floatingMargin" })
                 value: Config.dockPanel.floatingMargin
                 from: 0
@@ -342,7 +342,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Icon magnification on hover")
-                subtext: qsTr("Smoothly magnify icons and their neighbours under the mouse pointer")
+                subtext: qsTr("Smoothly magnify icons and their neighbors under the mouse pointer")
                 reset: ({ node: GlobalConfig.dockPanel, setting: "magnification" })
                 checked: Config.dockPanel.magnification
                 onToggled: GlobalConfig.dockPanel.magnification = checked

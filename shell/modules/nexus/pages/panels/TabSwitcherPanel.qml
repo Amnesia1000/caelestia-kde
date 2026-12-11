@@ -155,7 +155,7 @@ PageBase {
 
             SelectRow {
                 label: qsTr("Layout")
-                subtext: qsTr("Carousel: a single horizontally scrolling row of previews. Grid: previews arranged like the overview, keeping each window's shape and position")
+                subtext: qsTr("Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position")
                 active: root.layoutItems.find(item => item.value === Config.tabSwitch.layout) ?? root.layoutItems[0]
                 menuItems: root.layoutItems
                 onSelected: item => GlobalConfig.tabSwitch.layout = item.value

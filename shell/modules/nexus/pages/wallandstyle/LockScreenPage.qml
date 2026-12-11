@@ -181,7 +181,7 @@ PageBase {
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Blur wallpaper")
-                subtext: qsTr("Blur the entire wallpaper, not just behind the widgets")
+                subtext: qsTr("Blur the whole wallpaper instead of only the area behind the widgets")
                 reset: ({ node: GlobalConfig.lock, setting: "blurWallpaper" })
                 checked: Config.lock.blurWallpaper
                 onToggled: {

@@ -203,7 +203,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Live window previews")
-                subtext: qsTr("Live thumbnails in hover/overview/alt-tab. Disable if screen sharing or camera in other apps (e.g. Vesktop) freezes")
+                subtext: qsTr("Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes")
                 reset: ({ node: GlobalConfig.bar, setting: "livePreviews" })
                 checked: GlobalConfig.bar.livePreviews
                 onToggled: GlobalConfig.bar.livePreviews = checked

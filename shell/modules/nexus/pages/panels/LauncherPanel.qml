@@ -227,7 +227,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Browse apps when search is empty")
-                subtext: qsTr("Show the categorized app grid in the launcher when the search field is empty.")
+                subtext: qsTr("Show the categorized app grid in the launcher when the search field is empty")
                 reset: ({ node: GlobalConfig.launcher, setting: "showBrowseOnEmpty" })
                 checked: Config.launcher.showBrowseOnEmpty
                 onToggled: GlobalConfig.launcher.showBrowseOnEmpty = checked
@@ -259,7 +259,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Show power menu")
-                subtext: qsTr("Shutdown, sleep, logout, restart right from the launcher.")
+                subtext: qsTr("Shutdown, sleep, logout, and restart from the launcher")
                 reset: ({ node: GlobalConfig.launcher, setting: "showPowerMenu" })
                 checked: Config.launcher.showPowerMenu
                 onToggled: GlobalConfig.launcher.showPowerMenu = checked

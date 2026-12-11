@@ -71,7 +71,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Pin to dock")
-                subtext: root.pinnedToDockByRegex ? qsTr("Matched by a regex in pinnedApps - edit the config file to change") : qsTr("Show on the dock even when not running")
+                subtext: root.pinnedToDockByRegex ? qsTr("Pinned by a pattern instead of this switch") : qsTr("Show on the dock even when not running")
                 enabled: !root.pinnedToDockByRegex
                 checked: root.app && DockManager.isPinned(root.app.id)
                 onToggled: {
@@ -90,7 +90,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Favorite")
-                subtext: root.favouriteByRegex ? qsTr("Matched by a regex in favouriteApps - edit the config file to change") : qsTr("Pin to the top of the launcher")
+                subtext: root.favouriteByRegex ? qsTr("Pinned by a pattern instead of this switch") : qsTr("Pin to the top of the launcher")
                 enabled: !root.favouriteByRegex
                 checked: root.app && Strings.testRegexList(GlobalConfig.launcher.favouriteApps, root.app.id)
                 onToggled: {
@@ -101,7 +101,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Hidden")
-                subtext: root.hiddenByRegex ? qsTr("Matched by a regex in hiddenApps - edit the config file to change") : qsTr("Hide from the launcher")
+                subtext: root.hiddenByRegex ? qsTr("Hidden by a pattern instead of this switch") : qsTr("Hide from the launcher")
                 enabled: !root.hiddenByRegex
                 checked: root.app && Strings.testRegexList(GlobalConfig.launcher.hiddenApps, root.app.id)
                 onToggled: {

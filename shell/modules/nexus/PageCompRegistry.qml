@@ -41,7 +41,7 @@ QtObject {
                 label: qsTr("Wallpapers")
                 icon: "wallpaper"
                 status: qsTr("Browse and select wallpapers")
-                description: qsTr("Browse local wallpapers, online sources, and collections")
+                description: qsTr("Local wallpapers, online sources, and collections")
                 keywords: ["wallpaper", "background", "image", "photo"]
                 component: Component { WallpaperSelect {} }
 
@@ -73,8 +73,8 @@ QtObject {
                 key: "wallpaperSettings"
                 label: qsTr("Wallpaper Settings")
                 icon: "settings_suggest"
-                status: Wallpapers.hasSkwd ? qsTr("Configure wallpaper engine, mixer, and effects") : qsTr("Configure scaling, recoloring, video playback, and slideshows")
-                description: qsTr("Configure wallpaper engine, scaling, slideshow timing, and video playback")
+                status: Wallpapers.hasSkwd ? qsTr("Configure wallpaper engine, mixer, and effects") : qsTr("Wallpaper scaling, recoloring, video playback, and slideshows")
+                description: qsTr("Wallpaper engine, scaling, slideshow timing, and video playback")
                 keywords: ["filters", "thumbnails", "scaling", "video", "slideshow"]
                 component: Component { WallpaperSettingsPage {} }
             }
@@ -83,7 +83,7 @@ QtObject {
                 key: "colourSelect"
                 label: qsTr("Colors")
                 icon: "palette"
-                status: qsTr("Scheme, accent colour, and contrast")
+                status: qsTr("Scheme, accent color, and contrast")
                 description: qsTr("Material You color palette, scheme styles, and accent colors")
                 keywords: ["accent", "palette", "scheme", "theme", "color"]
                 component: Component { ColourSelect {} }
@@ -111,7 +111,7 @@ QtObject {
                 label: qsTr("Theme & Effects")
                 icon: "style"
                 status: qsTr("Islands, Pitch Black, Transparency")
-                description: qsTr("UI blur, opacity, pitch black bezel mode, fonts, and corner radius")
+                description: qsTr("Blur, opacity, pitch black bezel mode, and corner radius")
                 keywords: ["theme", "effects", "blur", "opacity", "corner radius", "font", "monospace", "bezel"]
                 component: Component { AppearancePage {} }
             }
@@ -131,7 +131,7 @@ QtObject {
                 label: qsTr("Lock Screen")
                 icon: "lock"
                 status: qsTr("Wallpaper sync and lock screen settings")
-                description: qsTr("Configure lock screen wallpaper sync and biometric fingerprint unlocking")
+                description: qsTr("Lock screen wallpaper sync and fingerprint unlock")
                 keywords: ["lock", "wallpaper sync", "screen lock", "fingerprint", "biometric"]
                 component: Component { LockScreenPage {} }
             }
@@ -159,7 +159,7 @@ QtObject {
                 key: "desktopAddons"
                 label: qsTr("Desktop Addons")
                 icon: "extension"
-                status: qsTr("Visualiser, auto-hide, styling")
+                status: qsTr("Visualizer, auto-hide, styling")
                 description: qsTr("Audio visualizer, wallpaper clock, auto-hide, and desktop widgets")
                 enabled: !Config.background.disableQuickshellDesktop
                 keywords: ["visualiser", "addons", "widgets", "clock"]
@@ -171,7 +171,7 @@ QtObject {
                 label: qsTr("Right-click menu")
                 icon: "menu_open"
                 status: qsTr("Configure desktop right click menu")
-                description: qsTr("Customize desktop context menu entries, actions, and tools")
+                description: qsTr("Desktop context menu entries, actions, and tools")
                 enabled: !Config.background.disableQuickshellDesktop
                 keywords: ["menu", "context", "right click", "desktop actions"]
                 component: Component { ContextMenuPage {} }
@@ -353,7 +353,7 @@ QtObject {
                 label: qsTr("All Networks")
                 icon: "network_check"
                 status: qsTr("%1 available").arg(Nmcli.networks.length)
-                description: qsTr("Scan and connect to available Wi-Fi access points")
+                description: qsTr("Wi-Fi access points in range")
                 keywords: ["list", "available", "scan", "wifi"]
                 component: Component { AllNetworksPage {} }
             }
@@ -363,7 +363,7 @@ QtObject {
                 label: qsTr("Saved Networks")
                 icon: "history"
                 status: qsTr("Manage known connections")
-                description: qsTr("Manage remembered Wi-Fi profiles and stored credentials")
+                description: qsTr("Remembered Wi-Fi profiles and stored credentials")
                 keywords: ["remembered", "forget", "profiles"]
                 component: Component { SavedNetworksPage {} }
             }
@@ -373,7 +373,7 @@ QtObject {
                 label: qsTr("Hotspot")
                 icon: "wifi_tethering"
                 status: Nmcli.hotspot.active ? qsTr("Active") : qsTr("Inactive")
-                description: qsTr("Share network connection with other devices via Wi-Fi hotspot")
+                description: qsTr("Wi-Fi hotspot sharing with other devices")
                 keywords: ["hotspot", "tethering", "access point", "share connection"]
                 component: Component { HotspotPage {} }
             }
@@ -383,7 +383,7 @@ QtObject {
                 label: qsTr("Bluetooth")
                 icon: "bluetooth"
                 status: (Bluetooth.defaultAdapter?.enabled ?? false) ? qsTr("Enabled") : qsTr("Disabled")
-                description: qsTr("Manage paired Bluetooth accessories, discoverable visibility, and audio sinks")
+                description: qsTr("Paired Bluetooth accessories, discoverable visibility, and audio sinks")
                 keywords: ["wireless", "devices", "accessories", "bluetooth", "discoverable", "pairable"]
                 component: Component { BluetoothPage {} }
 
@@ -448,7 +448,7 @@ QtObject {
 
             Page {
                 key: "notificationPreferences"
-                label: qsTr("Notification Behaviour")
+                label: qsTr("Notification Behavior")
                 icon: "notifications"
                 status: qsTr("Popup corner, timeout, and display behavior")
                 description: qsTr("Notification banners, positions, timeouts, toasts, and focus sessions")
@@ -476,7 +476,7 @@ QtObject {
                 label: qsTr("Discord Rich Presence")
                 icon: "sports_esports"
                 status: qsTr("Broadcast your activity to Discord")
-                description: qsTr("Connect system media playback and active games to Discord rich presence")
+                description: qsTr("System media playback and active games on Discord")
                 keywords: ["discord", "steamgriddb", "activity", "arpc", "rpc"]
                 component: Component { ArpcPage {} }
             }
@@ -539,7 +539,7 @@ QtObject {
                 icon: "accessibility_new"
                 status: qsTr("Vision, hearing, and interaction aids")
                 description: qsTr("Font scale, motion reduction, color filters, and screen reader assistance")
-                keywords: ["font scale", "reduce motion", "magnifier", "invert colours", "colour filters", "screen reader", "a11y"]
+                keywords: ["font scale", "reduce motion", "magnifier", "invert colors", "color filters", "screen reader", "a11y"]
                 component: Component { AccessibilityPage {} }
             }
 
@@ -548,7 +548,7 @@ QtObject {
                 label: qsTr("Storage")
                 icon: "storage"
                 status: qsTr("Mount points, free space, and drives")
-                description: qsTr("Inspect disks, partition free space, mount points, and eject removable drives")
+                description: qsTr("Disks, partition free space, mount points, and removable drives")
                 keywords: ["mount", "usb", "disk", "partition", "filesystem", "drive", "unmount", "eject"]
                 component: Component { StoragePage {} }
             }
@@ -558,7 +558,7 @@ QtObject {
                 label: qsTr("About")
                 icon: "info"
                 status: qsTr("System specifications and versions")
-                description: qsTr("Hardware specs, kernel release, Quickshell shell version, and license details")
+                description: qsTr("Hardware specs, kernel release, Quickshell version, and license details")
                 keywords: ["hardware", "specs", "cpu", "ram", "caelestia", "quickshell", "release", "uninstall"]
                 component: Component { AboutPage {} }
             }
@@ -587,7 +587,7 @@ QtObject {
                 label: qsTr("All Apps")
                 icon: "list_alt"
                 status: qsTr("Browse and manage desktop apps")
-                description: qsTr("Inspect installed applications, launcher favorites, and uninstalled items")
+                description: qsTr("Installed applications, launcher favorites, and uninstalled items")
                 keywords: ["installed", "list", "all apps", "uninstall", "favorites", "hidden"]
                 component: Component { AllApps {} }
 
@@ -599,7 +599,7 @@ QtObject {
                 label: qsTr("Keyboard Shortcuts")
                 icon: "keyboard"
                 status: qsTr("View and configure shell keybindings")
-                description: qsTr("Configure system hotkeys, window management keys, and custom scripts")
+                description: qsTr("System hotkeys, window management keys, and custom scripts")
                 keywords: ["global", "keys", "hotkeys", "keybinds", "shortcuts", "custom keybinds"]
                 component: Component { ShortcutManagerPage {} }
             }
@@ -639,7 +639,7 @@ QtObject {
                 label: qsTr("Plugins")
                 icon: "extension"
                 status: qsTr("Manage installed extensions and add-ons")
-                description: qsTr("Configure, enable, or disable Caelestia shell plugins and extensions")
+                description: qsTr("Caelestia shell plugins and extensions")
                 keywords: ["extensions", "addons", "plugins"]
                 component: Component { PluginsPage {} }
             }

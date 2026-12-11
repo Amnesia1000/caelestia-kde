@@ -90,7 +90,7 @@ PageBase {
             InfoRow {
                 icon: "settings_ethernet"
                 label: qsTr("Interface")
-                value: root.ifaceName || qsTr("—")
+                value: root.ifaceName || qsTr("Unavailable")
             }
 
             InfoRow {
@@ -103,19 +103,19 @@ PageBase {
             InfoRow {
                 icon: "lan"
                 label: qsTr("IP address")
-                value: root.details?.ipAddress || qsTr("—")
+                value: root.details?.ipAddress || qsTr("Unavailable")
             }
 
             InfoRow {
                 icon: "router"
                 label: qsTr("Gateway")
-                value: root.details?.gateway || qsTr("—")
+                value: root.details?.gateway || qsTr("Unavailable")
             }
 
             InfoRow {
                 icon: "memory"
                 label: qsTr("MAC address")
-                value: root.details?.macAddress || qsTr("—")
+                value: root.details?.macAddress || qsTr("Unavailable")
             }
 
             Ipv4ConfigSection {

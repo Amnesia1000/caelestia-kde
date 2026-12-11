@@ -221,8 +221,8 @@ PageBase {
             }
 
             StepperRow {
-                label: qsTr("Visualiser bars")
-                subtext: qsTr("Number of bars in the audio visualisers")
+                label: qsTr("Visualizer bars")
+                subtext: qsTr("Number of bars in the audio visualizers")
                 reset: ({ node: GlobalConfig.services, setting: "visualiserBars" })
                 value: GlobalConfig.services.visualiserBars
                 from: 10
@@ -232,8 +232,8 @@ PageBase {
             }
 
             SelectRow {
-                label: qsTr("Visualiser input")
-                subtext: qsTr("Audio the visualisers react to")
+                label: qsTr("Visualizer input")
+                subtext: qsTr("Audio the visualizers react to")
                 menuItems: root.visualiserInputItems
                 active: root.visualiserInputItems.find(i => i.value === GlobalConfig.services.visualiserInput)
                 onSelected: item => GlobalConfig.services.visualiserInput = item.value

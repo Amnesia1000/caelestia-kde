@@ -84,7 +84,7 @@ PageBase {
                     anchors.margins: Tokens.padding.medium
                     anchors.leftMargin: Tokens.padding.largeIncreased
                     anchors.rightMargin: Tokens.padding.largeIncreased
-                    text: qsTr("Add the calendar's iCal address. In Google Calendar that is Settings -> your calendar -> \"Secret address in iCal format\"; Nextcloud and Fastmail call it an export or subscription link, and a local .ics file works too. The address is read only and re-read every few minutes, so changes made in Google appear here without doing anything.")
+                    text: qsTr("Add the calendar's iCal address. In Google Calendar it is under Settings, then your calendar, then Secret address in iCal format. Nextcloud and Fastmail call it an export or subscription link, and a local .ics file works too. The address is read only and refreshed every few minutes, so changes in Google show up here on their own.")
                     color: Colours.palette.m3onSurfaceVariant
                     font: NexusStyle.secondaryFont
                     wrapMode: Text.Wrap

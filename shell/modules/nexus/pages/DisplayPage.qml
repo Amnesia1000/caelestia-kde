@@ -136,7 +136,7 @@ PageBase {
         StyledText {
             Layout.fillWidth: true
             visible: !Displays.available
-            text: qsTr("This machine has no kscreen-doctor, so the shell can neither read nor change the screen setup. Install Plasma's kscreen package to manage displays here.")
+            text: qsTr("Screen settings need Plasma's kscreen package. Install it to manage displays here.")
             color: Colours.palette.m3onSurfaceVariant
             font: NexusStyle.secondaryFont
             wrapMode: Text.Wrap
@@ -198,7 +198,7 @@ PageBase {
                 ToggleRow {
                     visible: Displays.supportsHdr(outputSection.output)
                     text: qsTr("HDR")
-                    subtext: qsTr("High dynamic range, and the wide colour gamut that goes with it")
+                    subtext: qsTr("High dynamic range, and the wide color gamut that goes with it")
                     checked: outputSection.output.hdr
                     onToggled: Displays.setHdr(outputSection.output.name, checked)
                 }

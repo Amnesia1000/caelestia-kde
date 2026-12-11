@@ -79,7 +79,7 @@ PageBase {
         ToggleRow {
             Layout.fillWidth: true
             text: qsTr("Show app badges")
-            subtext: qsTr("Show the count, progress and urgency an app publishes for its dock icon")
+            subtext: qsTr("Show the badge count, progress, and urgency an app publishes on its icon")
             reset: ({ node: GlobalConfig.bar.dock, setting: "showBadges" })
             checked: Config.bar.dock.showBadges
             onToggled: GlobalConfig.bar.dock.showBadges = checked
@@ -113,7 +113,7 @@ PageBase {
         SelectRow {
             Layout.fillWidth: true
             label: qsTr("Window grouping")
-            subtext: qsTr("How windows of one app share a dock icon: grouped, pinned icon holds the first window only, or every window on its own icon")
+            subtext: qsTr("Whether an app's windows share one icon, put only the first window on the pinned icon, or each get their own")
             active: Config.bar.dock.windowGrouping === DockWindowGrouping.Ungrouped ? root.windowGroupingItems[2] : Config.bar.dock.windowGrouping === DockWindowGrouping.PinnedFirst ? root.windowGroupingItems[1] : root.windowGroupingItems[0]
             menuItems: root.windowGroupingItems
             onSelected: item => GlobalConfig.bar.dock.windowGrouping = item.value

@@ -19,7 +19,7 @@ PageBase {
 
             NavRow {
                 icon: "notifications"
-                label: qsTr("Notification Behaviour")
+                label: qsTr("Notification Behavior")
                 status: qsTr("Position, timeout, and display behavior")
                 onClicked: root.nState.openSubPage("notificationPreferences")
             }

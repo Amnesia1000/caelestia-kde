@@ -353,7 +353,7 @@ PageBase {
             TextFieldRow {
                 visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
                 label: qsTr("Slideshow greeting")
-                subtext: qsTr("Optional custom text on bar, supports {user}")
+                subtext: qsTr("Custom text in the bar; supports {user}")
                 placeholderText: qsTr("Blank for defaults")
                 value: Config.bar.greeter?.slideshowText || ""
                 onEditingFinished: text => {

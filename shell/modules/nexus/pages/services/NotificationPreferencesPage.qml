@@ -61,7 +61,7 @@ PageBase {
     ]
     readonly property list<string> positionValues: ["auto", "top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"]
 
-    title: qsTr("Notification Behaviour")
+    title: qsTr("Notification Behavior")
     isSubPage: true
 
     ColumnLayout {
@@ -99,7 +99,7 @@ PageBase {
         }
 
         SettingsSection {
-            title: qsTr("Behaviour")
+            title: qsTr("Behavior")
 
             ToggleRow {
                 text: qsTr("Expire automatically")

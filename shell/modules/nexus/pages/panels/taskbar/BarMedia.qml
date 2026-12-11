@@ -31,7 +31,7 @@ PageBase {
             }
 
             ToggleRow {
-                text: qsTr("Show visualiser")
+                text: qsTr("Show visualizer")
                 subtext: qsTr("Display animated frequency bars next to the title")
                 reset: ({ node: GlobalConfig.bar.media, setting: "showVisualiser" })
                 checked: Config.bar.media.showVisualiser

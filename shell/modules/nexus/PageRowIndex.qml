@@ -35,7 +35,7 @@ QtObject {
         },
         {
             label: qsTr("Shell font scale"),
-            description: qsTr("Only the shell, on top of KDE's text size"),
+            description: qsTr("Only affects the shell"),
             section: qsTr("Accessibility"),
             pageIdx: 5,
             subPage: "accessibility"
@@ -548,7 +548,7 @@ QtObject {
         },
         {
             label: qsTr("Show app badges"),
-            description: qsTr("Show the count, progress and urgency an app publishes for its dock icon"),
+            description: qsTr("Show the badge count, progress, and urgency an app publishes on its icon"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "barDock"
@@ -569,7 +569,7 @@ QtObject {
         },
         {
             label: qsTr("Window grouping"),
-            description: qsTr("How windows of one app share a dock icon: grouped, pinned icon holds the first window only, or every window on its own icon"),
+            description: qsTr("Whether an app's windows share one icon, put only the first window on the pinned icon, or each get their own"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "barDock"
@@ -709,7 +709,7 @@ QtObject {
         },
         {
             label: qsTr("Slideshow greeting"),
-            description: qsTr("Optional custom text on bar, supports {user}"),
+            description: qsTr("Custom text in the bar; supports {user}"),
             section: qsTr("Greeter"),
             pageIdx: 2,
             subPage: "barGreeter"
@@ -750,7 +750,7 @@ QtObject {
             subPage: "barMedia"
         },
         {
-            label: qsTr("Show visualiser"),
+            label: qsTr("Show visualizer"),
             description: qsTr("Display animated frequency bars next to the title"),
             section: qsTr("Media"),
             pageIdx: 2,
@@ -1341,8 +1341,8 @@ QtObject {
             subPage: "desktopAddons"
         },
         {
-            label: qsTr("Centre gap"),
-            description: qsTr("Space left between the two halves of the visualiser"),
+            label: qsTr("Center gap"),
+            description: qsTr("Space left between the two halves of the visualizer"),
             section: qsTr("Desktop Addons"),
             pageIdx: 1,
             subPage: "desktopAddons"
@@ -1466,7 +1466,7 @@ QtObject {
         },
         {
             label: qsTr("HDR"),
-            description: qsTr("High dynamic range, and the wide colour gamut that goes with it"),
+            description: qsTr("High dynamic range, and the wide color gamut that goes with it"),
             section: qsTr("Displays"),
             pageIdx: 3,
             subPage: "displays"
@@ -1487,7 +1487,7 @@ QtObject {
         },
         {
             label: qsTr("Enable dock panel"),
-            description: qsTr("Standalone dock panel; different from bar's dock component."),
+            description: qsTr("A dock of its own, separate from the taskbar"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"
@@ -1522,7 +1522,7 @@ QtObject {
         },
         {
             label: qsTr("Dodge focused window only"),
-            description: qsTr("Only hide when the active, focused window intersects with the dock"),
+            description: qsTr("Only hide when the focused window overlaps the dock"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"
@@ -1550,7 +1550,7 @@ QtObject {
         },
         {
             label: qsTr("Reserve screen space"),
-            description: qsTr("Prevent maximized windows from covering the dock area (exclusive zone)"),
+            description: qsTr("Keep maximized windows out of the dock's area"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"
@@ -1599,7 +1599,7 @@ QtObject {
         },
         {
             label: qsTr("Dock size"),
-            description: qsTr("Height or width dimension of the dock container"),
+            description: qsTr("Thickness of the dock"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"
@@ -1613,7 +1613,7 @@ QtObject {
         },
         {
             label: qsTr("Floating distance"),
-            description: qsTr("Margin separating the dock pill from the screen boundary"),
+            description: qsTr("Gap between the dock pill and the screen edge"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"
@@ -1634,7 +1634,7 @@ QtObject {
         },
         {
             label: qsTr("Icon magnification on hover"),
-            description: qsTr("Smoothly magnify icons and their neighbours under the mouse pointer"),
+            description: qsTr("Smoothly magnify icons and their neighbors under the mouse pointer"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"
@@ -2058,7 +2058,7 @@ QtObject {
         },
         {
             label: qsTr("Browse apps when search is empty"),
-            description: qsTr("Show the categorized app grid in the launcher when the search field is empty."),
+            description: qsTr("Show the categorized app grid in the launcher when the search field is empty"),
             section: qsTr("Launcher"),
             pageIdx: 2,
             subPage: "launcher"
@@ -2086,7 +2086,7 @@ QtObject {
         },
         {
             label: qsTr("Show power menu"),
-            description: qsTr("Shutdown, sleep, logout, restart right from the launcher."),
+            description: qsTr("Shutdown, sleep, logout, and restart from the launcher"),
             section: qsTr("Launcher"),
             pageIdx: 2,
             subPage: "launcher"
@@ -2211,7 +2211,7 @@ QtObject {
         },
         {
             label: qsTr("Blur wallpaper"),
-            description: qsTr("Blur the entire wallpaper, not just behind the widgets"),
+            description: qsTr("Blur the whole wallpaper instead of only the area behind the widgets"),
             section: qsTr("Lock Screen"),
             pageIdx: 0,
             subPage: "lockScreen"
@@ -2367,103 +2367,103 @@ QtObject {
         {
             label: qsTr("Show popups in fullscreen"),
             description: qsTr("Allow notifications over fullscreen apps"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Display on screen"),
             description: qsTr("Which screens show notification popups"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Popup corner"),
             description: qsTr("Where notification popups appear"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Expire automatically"),
             description: qsTr("Dismiss notifications after their timeout"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Open notifications expanded"),
             description: qsTr("Show notifications expanded by default"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Do not disturb while sharing"),
             description: qsTr("Mute notifications while the screen is being shared or recorded"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Default timeout"),
             description: qsTr("Seconds before a notification dismisses"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Group preview count"),
             description: qsTr("Notifications shown before a group collapses"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Max popup notifications"),
             description: qsTr("Only the newest popups are shown; the rest stay in the sidebar"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Max stored notifications"),
             description: qsTr("Older notifications are dropped when the limit is reached"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Click to activate"),
             description: qsTr("Run the notification action or open its app on click"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Expand threshold"),
             description: qsTr("Hover pixels before a docked notification expands"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Fullscreen timeout"),
             description: qsTr("Milliseconds a notification stays over a fullscreen app"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
             label: qsTr("Clear threshold"),
             description: qsTr("Swipe distance before a notification is dismissed"),
-            section: qsTr("Notification Behaviour"),
+            section: qsTr("Notification Behavior"),
             pageIdx: 4,
             subPage: "notificationPreferences"
         },
         {
-            label: qsTr("Notification Behaviour"),
+            label: qsTr("Notification Behavior"),
             description: qsTr("Position, timeout, and display behavior"),
             section: qsTr("Notifications"),
             pageIdx: 4,
@@ -2626,7 +2626,7 @@ QtObject {
         },
         {
             label: qsTr("Window layout style"),
-            description: qsTr("Choose the layout algorithm used in the overview"),
+            description: qsTr("How window previews are arranged"),
             section: qsTr("Overview"),
             pageIdx: 1,
             subPage: "overview"
@@ -2640,7 +2640,7 @@ QtObject {
         },
         {
             label: qsTr("Enable overview blur"),
-            description: qsTr("Enable QuickShell-based blur effect on overview wallpaper"),
+            description: qsTr("Blur the overview wallpaper"),
             section: qsTr("Overview"),
             pageIdx: 1,
             subPage: "overview"
@@ -2687,7 +2687,7 @@ QtObject {
         },
         {
             label: qsTr("Grid fade speed"),
-            description: qsTr("Fade speed modifier for the window grid"),
+            description: qsTr("How fast the window grid fades"),
             section: qsTr("Overview"),
             pageIdx: 1,
             subPage: "overview"
@@ -2775,15 +2775,15 @@ QtObject {
             subPage: "services"
         },
         {
-            label: qsTr("Visualiser bars"),
-            description: qsTr("Number of bars in the audio visualisers"),
+            label: qsTr("Visualizer bars"),
+            description: qsTr("Number of bars in the audio visualizers"),
             section: qsTr("System Services"),
             pageIdx: 4,
             subPage: "services"
         },
         {
-            label: qsTr("Visualiser input"),
-            description: qsTr("Audio the visualisers react to"),
+            label: qsTr("Visualizer input"),
+            description: qsTr("Audio the visualizers react to"),
             section: qsTr("System Services"),
             pageIdx: 4,
             subPage: "services"
@@ -2990,7 +2990,7 @@ QtObject {
         },
         {
             label: qsTr("Layout"),
-            description: qsTr("Carousel: a single horizontally scrolling row of previews. Grid: previews arranged like the overview, keeping each window's shape and position"),
+            description: qsTr("Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position"),
             section: qsTr("Window Switcher"),
             pageIdx: 2,
             subPage: "tabSwitcher"
@@ -3067,7 +3067,7 @@ QtObject {
         },
         {
             label: qsTr("Now playing"),
-            description: qsTr("Media widget, visualiser, volume"),
+            description: qsTr("Media widget, visualizer, volume"),
             section: qsTr("Elements & Modules"),
             pageIdx: 2,
             subPage: "taskbarElements"
@@ -3164,7 +3164,7 @@ QtObject {
         },
         {
             label: qsTr("Live window previews"),
-            description: qsTr("Live thumbnails in hover/overview/alt-tab. Disable if screen sharing or camera in other apps (e.g. Vesktop) freezes"),
+            description: qsTr("Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes"),
             section: qsTr("Taskbar"),
             pageIdx: 2,
             subPage: "taskbar"
@@ -3332,7 +3332,7 @@ QtObject {
         },
         {
             label: qsTr("Corner"),
-            description: qsTr("Where the stack grows from. Automatic keeps the corner the shell has always used"),
+            description: qsTr("Where the stack grows from. Automatic keeps the current corner"),
             section: qsTr("System toasts"),
             pageIdx: 4,
             subPage: "toastPreferences"
@@ -3380,7 +3380,7 @@ QtObject {
         },
         {
             label: qsTr("Font scale"),
-            description: qsTr("Multiplier applied to every piece of text the shell draws"),
+            description: qsTr("Multiplies every text size in the shell"),
             section: qsTr("Typography"),
             pageIdx: 0,
             subPage: "typography"

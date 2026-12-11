@@ -169,7 +169,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Scale")
-            description: qsTr("Multipliers applied on top of the type sizes the shell ships with.")
+            description: qsTr("Multipliers applied on top of the built-in type sizes.")
 
             ToggleRow {
                 text: qsTr("Follow system text size")
@@ -185,7 +185,7 @@ PageBase {
             StepperRow {
                 reset: ({ node: GlobalConfig.appearance.font, setting: "scale" })
                 label: qsTr("Font scale")
-                subtext: qsTr("Multiplier applied to every piece of text the shell draws")
+                subtext: qsTr("Multiplies every text size in the shell")
                 value: GlobalConfig.appearance.font.scale
                 from: 0.5
                 to: 2

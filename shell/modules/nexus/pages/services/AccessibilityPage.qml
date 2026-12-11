@@ -19,27 +19,27 @@ PageBase {
         {
             id: "zoom",
             label: qsTr("Magnifier"),
-            subtext: qsTr("Load KWin's zoom effect (Meta+= by default)")
+            subtext: qsTr("Zoom into part of the screen with Meta+=")
         },
         {
             id: "invert",
-            label: qsTr("Invert colours"),
-            subtext: qsTr("Load KWin's colour inversion effect")
+            label: qsTr("Invert colors"),
+            subtext: qsTr("Flip every color on screen")
         },
         {
             id: "colorblindnesscorrection",
-            label: qsTr("Colour filters"),
-            subtext: qsTr("Load KWin's colour blindness correction effect")
+            label: qsTr("Color filters"),
+            subtext: qsTr("Correct for color blindness")
         }
     ]
 
     function systemTextStatus(): string {
         if (!Accessibility.followSystem)
-            return qsTr("The shell has its own scale, so KDE's text size does not reach it");
+            return qsTr("The shell uses its own scale");
         if (Accessibility.systemPointSize > 0)
-            return qsTr("KDE's text is %1 pt, so the shell follows at %2%").arg(Accessibility.systemPointSize).arg(Math.round(Accessibility.systemScale * 100));
+            return qsTr("Following KDE at %1 pt (%2%)").arg(Accessibility.systemPointSize).arg(Math.round(Accessibility.systemScale * 100));
 
-        return qsTr("KDE is using its default text size, so the shell stays at 100%");
+        return qsTr("Following KDE's default size");
     }
 
     title: qsTr("Accessibility")
@@ -52,7 +52,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Text")
-            description: qsTr("KDE owns text size. The shell follows it, so setting it twice would only let the two disagree.")
+            description: qsTr("KDE sets the base text size. The shell scale adjusts it further.")
 
             NavRow {
                 icon: "font_download"
@@ -64,7 +64,7 @@ PageBase {
             NavRow {
                 icon: "format_size"
                 label: qsTr("Shell font scale")
-                status: qsTr("Only the shell, on top of KDE's text size")
+                status: qsTr("Only affects the shell")
                 onClicked: root.nState.goToSubPage(PageRegistry.indexForKey("typography"), "typography")
             }
         }
@@ -86,7 +86,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Screen")
-            description: qsTr("These load KWin's effects. Their shortcuts and the filter itself are set in System Settings, so they keep working outside the shell.")
+            description: qsTr("Shortcuts and filter settings live in System Settings.")
 
             Repeater {
                 model: root.effectRows

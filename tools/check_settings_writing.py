@@ -8,6 +8,7 @@ Rules, each traceable to a guideline:
   * no negative phrasing (Don't, Do not, Never)
   * no developer notes in user-facing strings
   * "requires restart" is a badge, not a sentence in the supporting text
+  * American spelling, since the shell's text is written in US English
 """
 
 from __future__ import annotations
@@ -24,6 +25,52 @@ GENERIC_VERBS = ("Set ", "Change ", "Edit ", "Modify ", "Manage ", "Use ", "Sele
                  "Set the", "Change the")
 NEGATIVE = ("Don't ", "Never ")
 DEVELOPER_TERMS = ("TODO", "FIXME", "WIP", "XXX")
+# A reader of the settings window is not reading the source. These name the
+# plumbing behind the control, or argue for a design decision instead of saying
+# what the control does.
+DEVELOPER_NOTES = (
+    (re.compile(r"\bconfig (file|directory|folder)\b", re.I), "points at a config file"),
+    (re.compile(r"\b\w+\.(json|conf|ini)\b", re.I), "names a config file"),
+    (re.compile(r"\b[a-z]+[A-Z][A-Za-z]*\b"), "names a config key"),
+    (re.compile(r"\b(the two disagree|the shell follows|does not reach|would only)\b", re.I), "explains the implementation"),
+)
+# Words that look like a config key but are names.
+NOT_CONFIG_KEYS = {"iCal"}
+# The UI text is written in US English; these are the British spellings that
+# tend to creep back in.
+BRITISH = {
+    "colour": "color",
+    "colours": "colors",
+    "behaviour": "behavior",
+    "behaviours": "behaviors",
+    "centre": "center",
+    "centres": "centers",
+    "favourite": "favorite",
+    "favourites": "favorites",
+    "visualiser": "visualizer",
+    "visualisers": "visualizers",
+    "neighbour": "neighbor",
+    "neighbours": "neighbors",
+    "recognise": "recognize",
+    "customise": "customize",
+    "organise": "organize",
+    "initialise": "initialize",
+    "normalise": "normalize",
+    "optimise": "optimize",
+    "minimise": "minimize",
+    "maximise": "maximize",
+    "prioritise": "prioritize",
+    "analyse": "analyze",
+    "licence": "license",
+    "catalogue": "catalog",
+    "dialogue": "dialog",
+    "grey": "gray",
+    "whilst": "while",
+    "amongst": "among",
+    "towards": "toward",
+    "cancelled": "canceled",
+    "labelled": "labeled",
+}
 # Names own their capitalisation; the guidance is about labels we write.
 ALLOWED_LABELS = {
     "Discord Rich Presence",
@@ -70,6 +117,11 @@ def check_file(path: Path) -> list[str]:
             problems.append(f'{where}: label is phrased negatively: "{value}"')
         if is_title_case(value):
             problems.append(f'{where}: label is Title Case, not sentence case: "{value}"')
+        for word in re.findall(r"[A-Za-z]+", value):
+            if word.lower() in BRITISH:
+                problems.append(
+                    f'{where}: British spelling "{word}" (use "{BRITISH[word.lower()]}"): "{value}"'
+                )
         for term in DEVELOPER_TERMS:
             if term in value.lower() and term not in ("blur", "better"):
                 problems.append(f'{where}: developer term in user-facing text: "{value}"')
@@ -82,6 +134,15 @@ def check_file(path: Path) -> list[str]:
         for term in DEVELOPER_TERMS:
             if term in value.lower() and term not in ("blur", "better"):
                 problems.append(f'{where}: developer term in user-facing text: "{value}"')
+        for pattern, reason in DEVELOPER_NOTES:
+            found = [m.group(0) for m in pattern.finditer(value) if m.group(0) not in NOT_CONFIG_KEYS]
+            if found:
+                problems.append(f'{where}: developer note ({reason}: {found[0]}): "{value}"')
+        for word in re.findall(r"[A-Za-z]+", value):
+            if word.lower() in BRITISH:
+                problems.append(
+                    f'{where}: British spelling "{word}" (use "{BRITISH[word.lower()]}"): "{value}"'
+                )
         if RESTART_PROSE.search(value):
             problems.append(f'{where}: "requires restart" belongs in a badge, not in text: "{value}"')
     return problems
