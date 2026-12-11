@@ -8,6 +8,8 @@ import Quickshell.Bluetooth
 // written in one step, so nothing has to observe a half-applied navigation and
 // no view has to guess whether a notification is meant for it.
 QtObject {
+    id: root
+
     property ShellScreen screen
     property bool isWindow
     property bool animatingContainer
@@ -17,7 +19,7 @@ QtObject {
     property int initialPageIdx: -1
     property string initialPageKey: ""
     // Pages opened from the current page, outermost last.
-    property list<string> openPages: []
+    property var openPages: []
     property bool searchOpen
     property string searchQuery
 
