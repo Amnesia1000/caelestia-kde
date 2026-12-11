@@ -296,9 +296,6 @@ PageBase {
         SettingsSection {
             title: qsTr("Per-screen wallpapers")
             visible: root.isQuickshell
-            visible: root.isQuickshell
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.extraSmall / 2
 
             ToggleRow {
                 text: qsTr("Enable per-screen wallpapers")
@@ -353,9 +350,6 @@ PageBase {
         SettingsSection {
             title: qsTr("Shaders & Effects")
             visible: root.isQuickshell
-            visible: root.isQuickshell
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.extraSmall / 2
 
             ToggleRow {
                 text: qsTr("Recolor wallpaper")
@@ -379,9 +373,6 @@ PageBase {
         SettingsSection {
             title: qsTr("Video Wallpapers")
             visible: root.isQuickshell
-            visible: root.isQuickshell
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.extraSmall / 2
 
             ToggleRow {
                 text: qsTr("Pause video wallpapers")
@@ -479,8 +470,6 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Shortcuts")
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.extraSmall / 2
 
             ShortcutRow {
                 actionName: "skwd-wall"

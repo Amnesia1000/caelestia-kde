@@ -11,7 +11,7 @@ SettingsRow {
 
     property alias text: root.label
     property bool beta: false
-    readonly property alias checked: toggle.checked
+    property alias checked: toggle.checked
     readonly property alias indicator: toggle
 
     signal toggled

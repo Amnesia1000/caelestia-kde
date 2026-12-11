@@ -25,6 +25,11 @@ ConnectedRect {
     property color iconColour: Colours.palette.m3onSurfaceVariant
     property color subtextColour: Colours.palette.m3onSurfaceVariant
     property var reset
+    // Rows that are a page's primary control (Wi-Fi, Bluetooth) ask for a larger
+    // label; rows that need more air ask for more padding.
+    property font font: Tokens.font.body.small
+    property real horizontalPadding: Tokens.padding.largeIncreased
+    property real verticalPadding: Tokens.padding.medium
     property bool rowClickable: false
     // Rows that are the control themselves (a destination, an action) join the
     // tab order. Rows that carry a control do not: the control is the tab stop.
@@ -71,9 +76,9 @@ ConnectedRect {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        anchors.margins: Tokens.padding.medium
-        anchors.leftMargin: Tokens.padding.largeIncreased
-        anchors.rightMargin: Tokens.padding.largeIncreased
+        anchors.margins: root.verticalPadding
+        anchors.leftMargin: root.horizontalPadding
+        anchors.rightMargin: root.horizontalPadding
         spacing: Tokens.spacing.medium
 
         MaterialIcon {
@@ -96,7 +101,7 @@ ConnectedRect {
                     visible: text.length > 0
                     text: root.label
                     color: root.enabled ? Colours.palette.m3onSurface : Colours.disabledContent
-                    font: Tokens.font.body.small
+                    font: root.font
                     elide: Text.ElideRight
                 }
 
