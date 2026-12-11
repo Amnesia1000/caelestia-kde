@@ -73,7 +73,7 @@ PageBase {
                 readonly property var disk: diskSection.modelData
 
                 Layout.fillWidth: true
-                first: diskSection.index === 0
+                firstGroup: diskSection.index === 0
                 title: root.diskTitle(diskSection.disk)
 
                 Repeater {

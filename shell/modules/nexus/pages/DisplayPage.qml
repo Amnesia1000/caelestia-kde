@@ -154,7 +154,7 @@ PageBase {
                 readonly property var output: outputSection.modelData
 
                 Layout.fillWidth: true
-                first: index === 0
+                firstGroup: index === 0
                 title: outputSection.output.enabled ? outputSection.output.name : qsTr("%1 (off)").arg(outputSection.output.name)
 
                 ToggleRow {

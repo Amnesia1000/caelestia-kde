@@ -23,7 +23,7 @@ PageBase {
         spacing: Tokens.spacing.large
 
         SettingsSection {
-            first: true
+            firstGroup: true
 
             ToggleRow {
                 text: qsTr("Enable per-element offsets")
