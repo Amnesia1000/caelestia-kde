@@ -357,6 +357,7 @@ Item {
 
         readonly property string _notifV: root.notifPosition.split("-")[0]
         readonly property string _notifH: root.notifPosition.split("-")[1]
+        property real popoutInset: root.notifPopoutInset
         property string vAnchor: _notifV
         property string hAnchor: _notifH
 
@@ -374,11 +375,12 @@ Item {
             return Math.max(0, (parent.width - implicitWidth) / 2);
         }
         y: {
-            if (_notifV === "top") return root.notifPopoutInset;
-            return Math.max(0, parent.height - implicitHeight - root.notifPopoutInset);
+            if (_notifV === "top") return popoutInset;
+            return Math.max(0, parent.height - implicitHeight - popoutInset);
         }
 
-        Behavior on y {
+        // The bar and stack height already animate. Follow their positions every frame.
+        Behavior on popoutInset {
             Anim {}
         }
     }
