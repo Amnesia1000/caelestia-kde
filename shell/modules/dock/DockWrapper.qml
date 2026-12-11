@@ -30,8 +30,11 @@ Item {
     readonly property bool isHorizontal: root.position === "top" || root.position === "bottom"
     readonly property int padding: Config.dockPanel.padding
     readonly property int spacing: Config.dockPanel.spacing
-    readonly property real iconSize: Math.max(12, Config.dockPanel.iconSize)
-    readonly property real itemSize: Math.max(8, Math.max(Config.dockPanel.size, root.iconSize))
+    // The size setting is the tile the dock draws, and the icon sits inside that tile:
+    // the icon can never push the tile past the size that was asked for, or every size
+    // below the icon size would do nothing.
+    readonly property real itemSize: Math.max(24, Config.dockPanel.size)
+    readonly property real iconSize: Math.min(root.itemSize, Math.max(12, Config.dockPanel.iconSize))
     readonly property bool hasLauncher: Config.dockPanel.showLauncherIcon
     readonly property int itemCount: DockManager.dock(root.screen.name, "panel").count + (hasLauncher ? 1 : 0)
     readonly property real computedContentSpan: {

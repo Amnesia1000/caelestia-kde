@@ -305,7 +305,7 @@ PageBase {
             subtext: qsTr("Height or width dimension of the dock container")
             reset: ({ node: GlobalConfig.dockPanel, setting: "size" })
             value: Config.dockPanel.size
-            from: 8
+            from: 24
             to: 96
             stepSize: 2
             onMoved: v => GlobalConfig.dockPanel.size = v
