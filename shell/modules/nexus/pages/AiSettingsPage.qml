@@ -357,7 +357,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         Process {
             id: keyStoreProc
@@ -526,11 +526,11 @@ exit $status`]
                 onToggled: GlobalConfig.ai.enableOllama = checked
             }
 
-            InfoRow {
+            SettingsRow {
                 visible: GlobalConfig.ai.enableOllama
                 last: !root.ollamaActionVisible
                 label: qsTr("Status")
-                value: root.ollamaStatusText
+                readout: root.ollamaStatusText
                 subtext: root.ollamaHintText
             }
 
@@ -688,10 +688,10 @@ exit $status`]
             title: qsTr("Claude Code")
             visible: GlobalConfig.ai.enableClaudeCode
 
-            InfoRow {
+            SettingsRow {
                 visible: GlobalConfig.ai.enableClaudeCode
                 label: qsTr("Status")
-                value: {
+                readout: {
                     if (!root.claudeInstalled)
                         return qsTr("Not installed");
                     if (UpdateChecker.claudeCodeHasUpdate)
@@ -753,7 +753,7 @@ exit $status`]
 
                     visible: GlobalConfig.ai.enableClaudeCode
                     Layout.fillWidth: true
-                    first: index === 0
+                    firstGroup: index === 0
                     implicitHeight: accRow.implicitHeight + Tokens.padding.medium * 2
 
                     StateLayer {

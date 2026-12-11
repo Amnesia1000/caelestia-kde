@@ -6,7 +6,6 @@ import Caelestia.Config
 import qs.components
 import qs.components.controls
 import qs.services
-import qs.modules.nexus.common
 
 // One settings row: label, optional supporting text, an optional state readout,
 // a trailing control and an optional reset affordance. Every row type builds on
@@ -84,7 +83,7 @@ ConnectedRect {
         MaterialIcon {
             visible: text.length > 0
             text: root.icon
-            color: root.iconColour
+            color: root.enabled ? root.iconColour : Colours.disabledContent
             fontStyle: Tokens.font.icon.medium
         }
 
@@ -116,7 +115,7 @@ ConnectedRect {
                 visible: root.subtext.length > 0
                 text: root.subtext
                 color: root.enabled ? root.subtextColour : Colours.disabledContent
-                font: NexusStyle.secondaryFont
+                font: Tokens.font.label.small
                 wrapMode: root.wrapSubtext ? Text.Wrap : Text.NoWrap
                 elide: root.wrapSubtext ? Text.ElideNone : Text.ElideRight
             }
@@ -125,8 +124,8 @@ ConnectedRect {
         StyledText {
             visible: root.hasReadout
             text: root.readout
-            color: Colours.palette.m3onSurfaceVariant
-            font: NexusStyle.secondaryFont
+            color: root.enabled ? Colours.palette.m3onSurfaceVariant : Colours.disabledContent
+            font: Tokens.font.label.small
             elide: Text.ElideRight
         }
 

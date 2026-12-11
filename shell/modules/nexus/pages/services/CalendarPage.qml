@@ -68,7 +68,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         SettingsSection {
             title: qsTr("Calendars")
@@ -147,7 +147,7 @@ PageBase {
                     required property int index
 
                     Layout.fillWidth: true
-                    first: index === 0
+                    firstGroup: index === 0
                     last: index === root.sources.length - 1
                     implicitHeight: sourceLayout.implicitHeight + Tokens.padding.medium * 2
 

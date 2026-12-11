@@ -86,7 +86,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         Component.onCompleted: updateLists()
 
@@ -163,7 +163,7 @@ PageBase {
                     required property var modelData
                     required property int index
 
-                    first: index === 0
+                    firstGroup: index === 0
                     last: index === root.shellShortcuts.length - 1
                     actionName: modelData.name
                     label: modelData.description
@@ -180,7 +180,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Applications")
-            first: root.shellShortcuts.length === 0
+            firstGroup: root.shellShortcuts.length === 0
             visible: root.appShortcuts.length > 0
 
             Repeater {
@@ -189,7 +189,7 @@ PageBase {
                     required property var modelData
                     required property int index
 
-                    first: index === 0
+                    firstGroup: index === 0
                     last: index === root.appShortcuts.length - 1
                     actionName: modelData.name
                     label: modelData.description
@@ -205,7 +205,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Workspaces")
-            first: root.shellShortcuts.length === 0 && root.appShortcuts.length === 0
+            firstGroup: root.shellShortcuts.length === 0 && root.appShortcuts.length === 0
             visible: root.workspaceShortcuts.length > 0
 
             Repeater {
@@ -214,7 +214,7 @@ PageBase {
                     required property var modelData
                     required property int index
 
-                    first: index === 0
+                    firstGroup: index === 0
                     last: index === root.workspaceShortcuts.length - 1
                     actionName: modelData.name
                     label: modelData.description
@@ -230,7 +230,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Window tiling")
-            first: root.shellShortcuts.length === 0 && root.appShortcuts.length === 0 && root.workspaceShortcuts.length === 0
+            firstGroup: root.shellShortcuts.length === 0 && root.appShortcuts.length === 0 && root.workspaceShortcuts.length === 0
             visible: Config.general.krohnkiteEnabled && root.tilingShortcuts.length > 0
 
             Repeater {
@@ -239,7 +239,7 @@ PageBase {
                     required property var modelData
                     required property int index
 
-                    first: index === 0
+                    firstGroup: index === 0
                     last: index === root.tilingShortcuts.length - 1
                     actionName: modelData.name
                     label: modelData.description

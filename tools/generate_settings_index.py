@@ -31,6 +31,9 @@ OUTPUT = NEXUS / "PageRowIndex.qml"
 
 # Components that render a single setting or a menu entry. Each one is a row a
 # query should be able to find, so its label is what the user will type.
+# Every row type that is not here must be listed in SEARCH_EXCLUDED, and
+# check_row_coverage() fails when a new row type is in neither, so a component
+# cannot silently fall out of search.
 ROW_COMPONENTS = (
     "ToggleRow",
     "StepperRow",
@@ -39,11 +42,33 @@ ROW_COMPONENTS = (
     "TextFieldRow",
     "NavRow",
     "SliderRow",
+    "ShortcutRow",
 )
+
+# Rows that exist but should not be searchable on their own: they are list
+# entries reached from the page that owns them, not settings a query names.
+SEARCH_EXCLUDED = {
+    "RelatedRow",       # a link inside another row's detail
+    "RowButton",        # an action, not a setting
+    "PopupRow",         # a value shown in a popup
+    "ItemList",         # a container, its entries are not settings
+    "SessionEntryList", # the session menu editor
+    "ListEditor",       # the tray icon editor
+    "EthernetSection",  # a device list
+    "NetworkList",      # a network list
+    "AudioDeviceList",  # an audio device list
+    "AppPickerRow",     # a picker inside another row
+    "FontPickerRow",    # a picker inside another row
+    "WindowPickerRow",  # a picker inside another row
+    "ExpandablePluginRow",  # a plugin entry, reached from the Plugins page
+    "DialogRowButton",  # a dialog trigger
+    "SectionAction",    # a heading link
+    "StepperRowDelegate",
+}
 
 # A row states its descriptive line in a different property depending on the
 # component: menu entries use `status`, single settings use `subtext`.
-DESCRIPTION_PROPERTY = {"NavRow": "status"}
+DESCRIPTION_PROPERTY = {"NavRow": "status", "ShortcutRow": "status"}
 DEFAULT_DESCRIPTION_PROPERTY = "subtext"
 
 PAGE_BLOCK = re.compile(r"^ {8}Component \{$")
@@ -118,6 +143,32 @@ def context_slots() -> set[tuple[int, int]]:
         for page, slot in targets
         if name in excluded
     }
+
+
+def check_row_coverage() -> None:
+    """Fail when a row component is neither indexed nor deliberately excluded.
+
+    The index is built from ROW_COMPONENTS, so a new row type would otherwise
+    drop out of search without anyone noticing. Classifying it here is the
+    price of adding one.
+    """
+    root_re = re.compile(r"(?m)^([A-Z][\w.]*)\s*\{")
+    unclassified = []
+    for path in sorted((NEXUS / "common").glob("*.qml")):
+        match = root_re.search(path.read_text(encoding="utf-8"))
+        if not match:
+            continue
+        if match.group(1) not in ("SettingsRow", "ConnectedRect"):
+            continue
+        name = path.stem
+        if name in ROW_COMPONENTS or name in SEARCH_EXCLUDED:
+            continue
+        unclassified.append(name)
+    if unclassified:
+        raise SystemExit(
+            "Row components must be listed in ROW_COMPONENTS or SEARCH_EXCLUDED: "
+            + ", ".join(sorted(unclassified))
+        )
 
 
 def rows_in(path: Path) -> list[tuple[str, str]]:
@@ -221,6 +272,7 @@ def render(rows: list[dict[str, object]]) -> str:
 
 
 def main() -> int:
+    check_row_coverage()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check",

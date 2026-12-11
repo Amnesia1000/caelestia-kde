@@ -3003,6 +3003,18 @@ QtObject {
             subPage: "tabSwitcher"
         },
         {
+            label: qsTr("Forward"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Backward"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
             label: qsTr("Filter by current desktop"),
             description: qsTr("Only show windows belonging to the active virtual desktop"),
             section: qsTr("Window Switcher"),
@@ -3666,6 +3678,20 @@ QtObject {
         },
         {
             label: qsTr("Random order"),
+            section: qsTr("Wallpaper Settings"),
+            pageIdx: 0,
+            subPage: "wallpaperSettings"
+        },
+        {
+            label: qsTr("skwd-wall"),
+            description: qsTr("Launch skwd-wall wallpaper changer"),
+            section: qsTr("Wallpaper Settings"),
+            pageIdx: 0,
+            subPage: "wallpaperSettings"
+        },
+        {
+            label: qsTr("Caelestia"),
+            description: qsTr("Launch Caelestia wallpaper changer"),
             section: qsTr("Wallpaper Settings"),
             pageIdx: 0,
             subPage: "wallpaperSettings"

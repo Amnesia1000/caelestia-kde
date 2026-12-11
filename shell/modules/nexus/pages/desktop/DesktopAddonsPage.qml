@@ -150,11 +150,14 @@ PageBase {
                 checked: Config.background.desktopLyrics.autoHide
                 onToggled: GlobalConfig.background.desktopLyrics.autoHide = checked
             }
+        }
 
-            SectionHeaderAction {
-                text: qsTr("Visualizer")
-                actionText: qsTr("Troubleshooting")
-                onActionClicked: Qt.openUrlExternally("https://github.com/caelestia-kde/caelestia/blob/main/docs/TROUBLESHOOTING.md#79-desktop-audio-visualizer")
+        SettingsSection {
+            title: qsTr("Visualizer")
+
+            SectionAction {
+                text: qsTr("Troubleshooting")
+                onClicked: Qt.openUrlExternally("https://github.com/caelestia-kde/caelestia/blob/main/docs/TROUBLESHOOTING.md#79-desktop-audio-visualizer")
             }
 
             ToggleRow {
@@ -260,7 +263,7 @@ PageBase {
                 onToggled: GlobalConfig.background.visualiser.hideOnAllMonitors = checked
             }
 
-            InfoRow {
+            SettingsRow {
                 Layout.fillWidth: true
                 enabled: root.visualizerAvailable && Config.background.visualiser.enabled
                 opacity: enabled ? 1 : 0.5

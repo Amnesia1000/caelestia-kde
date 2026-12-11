@@ -80,7 +80,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         SettingsSection {
             title: qsTr("Trigger")
@@ -266,7 +266,7 @@ PageBase {
                 model: root.drawerEnabled && !root.customOrder ? root.connectivityToggles : []
 
                 delegate: QuickToggleRow {
-                    first: index === 0
+                    firstGroup: index === 0
                     last: index === connectivityRepeater.count - 1
                 }
             }
@@ -282,7 +282,7 @@ PageBase {
                 model: root.drawerEnabled && !root.customOrder ? root.toolToggles : []
 
                 delegate: QuickToggleRow {
-                    first: index === 0
+                    firstGroup: index === 0
                     last: index === toolRepeater.count - 1
                 }
             }
@@ -298,7 +298,7 @@ PageBase {
                 model: root.drawerEnabled && !root.customOrder ? root.systemToggles : []
 
                 delegate: QuickToggleRow {
-                    first: index === 0
+                    firstGroup: index === 0
                     last: index === systemRepeater.count - 1
                 }
             }

@@ -202,7 +202,7 @@ PageBase {
         SettingsSection {
             visible: root.isSkwd
 
-            InfoRow {
+            SettingsRow {
                 icon: "info"
                 wrapSubtext: true
                 label: qsTr("Managed by skwd-wall")
@@ -234,7 +234,7 @@ PageBase {
         SettingsSection {
             visible: root.isPlasma
 
-            InfoRow {
+            SettingsRow {
                 icon: "info"
                 wrapSubtext: true
                 label: qsTr("Managed by KDE Plasma")
@@ -245,7 +245,7 @@ PageBase {
         SettingsSection {
             visible: root.isQuickshell
 
-            InfoRow {
+            SettingsRow {
                 icon: "info"
                 wrapSubtext: true
                 label: qsTr("Managed by Quickshell")

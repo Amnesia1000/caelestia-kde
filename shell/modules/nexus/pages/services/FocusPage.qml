@@ -98,7 +98,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         SettingsSection {
             title: qsTr("Focus")
@@ -123,7 +123,7 @@ PageBase {
                 }
             }
 
-            InfoRow {
+            SettingsRow {
                 subtext: root.statusText()
                 subtextColour: Focus.active ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
                 icon: Focus.active ? "do_not_disturb_on" : "do_not_disturb"
@@ -145,7 +145,7 @@ PageBase {
                     required property int index
 
                     Layout.fillWidth: true
-                    first: index === 0 && root.schedules.length > 0
+                    firstGroup: index === 0 && root.schedules.length > 0
                     implicitHeight: scheduleLayout.implicitHeight + Tokens.padding.medium * 2
 
                     RowLayout {
@@ -189,7 +189,7 @@ PageBase {
             TextFieldRow {
                 id: nameField
 
-                first: root.schedules.length === 0
+                firstGroup: root.schedules.length === 0
                 label: qsTr("Name")
                 placeholderText: qsTr("Deep work")
             }
@@ -304,7 +304,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Allowed through")
 
-            InfoRow {
+            SettingsRow {
                 icon: "info"
                 subtext: qsTr("Notifications from these apps still pop up during a focus session.")
                 wrapSubtext: true

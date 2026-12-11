@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
+import qs.components.controls
 import qs.services
 import qs.modules.nexus.common
 
@@ -59,7 +60,7 @@ PageBase {
 
                     readonly property bool active: PerformancePresets.isActive(modelData.id)
 
-                    first: index === 0
+                    firstGroup: index === 0
                     last: index === PerformancePresets.presets.length - 1
                     isSelected: active
                     icon: modelData.icon

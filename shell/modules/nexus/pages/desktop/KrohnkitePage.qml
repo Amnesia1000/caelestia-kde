@@ -197,20 +197,12 @@ PageBase {
             gapRight: KrohnkiteConfig.screenGapRight
         }
 
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.topMargin: Tokens.spacing.medium
-
-            SectionHeader {
-                Layout.fillWidth: true
-                Layout.topMargin: 0
-                text: qsTr("Gaps")
-            }
+        SettingsSection {
+            title: qsTr("Gaps")
 
             IconButton {
                 icon: "settings_backup_restore"
                 type: IconButton.Text
-                Layout.alignment: Qt.AlignBottom
                 onClicked: {
                     KrohnkiteConfig.screenGapBetween = 4
                     KrohnkiteConfig.screenGapTop = 4
@@ -219,53 +211,53 @@ PageBase {
                     KrohnkiteConfig.screenGapRight = 4
                 }
             }
-        }
 
-        StepperRow {
-            first: true
-            label: qsTr("Gap between windows")
-            subtext: qsTr("Space between tiled windows")
-            from: 0
-            to: 80
-            value: KrohnkiteConfig.screenGapBetween
-            onMoved: v => KrohnkiteConfig.screenGapBetween = v
-        }
+            StepperRow {
+                first: true
+                label: qsTr("Gap between windows")
+                subtext: qsTr("Space between tiled windows")
+                from: 0
+                to: 80
+                value: KrohnkiteConfig.screenGapBetween
+                onMoved: v => KrohnkiteConfig.screenGapBetween = v
+            }
 
-        StepperRow {
-            label: qsTr("Top Gap")
-            subtext: qsTr("Distance from the top screen edge")
-            from: 0
-            to: 80
-            value: KrohnkiteConfig.screenGapTop
-            onMoved: v => KrohnkiteConfig.screenGapTop = v
-        }
+            StepperRow {
+                label: qsTr("Top Gap")
+                subtext: qsTr("Distance from the top screen edge")
+                from: 0
+                to: 80
+                value: KrohnkiteConfig.screenGapTop
+                onMoved: v => KrohnkiteConfig.screenGapTop = v
+            }
 
-        StepperRow {
-            label: qsTr("Bottom Gap")
-            subtext: qsTr("Distance from the bottom screen edge")
-            from: 0
-            to: 80
-            value: KrohnkiteConfig.screenGapBottom
-            onMoved: v => KrohnkiteConfig.screenGapBottom = v
-        }
+            StepperRow {
+                label: qsTr("Bottom Gap")
+                subtext: qsTr("Distance from the bottom screen edge")
+                from: 0
+                to: 80
+                value: KrohnkiteConfig.screenGapBottom
+                onMoved: v => KrohnkiteConfig.screenGapBottom = v
+            }
 
-        StepperRow {
-            label: qsTr("Left Gap")
-            subtext: qsTr("Distance from the left screen edge")
-            from: 0
-            to: 80
-            value: KrohnkiteConfig.screenGapLeft
-            onMoved: v => KrohnkiteConfig.screenGapLeft = v
-        }
+            StepperRow {
+                label: qsTr("Left Gap")
+                subtext: qsTr("Distance from the left screen edge")
+                from: 0
+                to: 80
+                value: KrohnkiteConfig.screenGapLeft
+                onMoved: v => KrohnkiteConfig.screenGapLeft = v
+            }
 
-        StepperRow {
-            last: true
-            label: qsTr("Right Gap")
-            subtext: qsTr("Distance from the right screen edge")
-            from: 0
-            to: 80
-            value: KrohnkiteConfig.screenGapRight
-            onMoved: v => KrohnkiteConfig.screenGapRight = v
+            StepperRow {
+                last: true
+                label: qsTr("Right Gap")
+                subtext: qsTr("Distance from the right screen edge")
+                from: 0
+                to: 80
+                value: KrohnkiteConfig.screenGapRight
+                onMoved: v => KrohnkiteConfig.screenGapRight = v
+            }
         }
 
         SettingsSection {

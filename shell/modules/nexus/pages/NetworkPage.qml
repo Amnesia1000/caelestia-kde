@@ -19,7 +19,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         Timer {
             running: root.visible && Nmcli.wifiEnabled
@@ -74,7 +74,7 @@ PageBase {
 
             ToggleRow {
                 Layout.topMargin: Nmcli.hasAvailableEthernet ? Tokens.spacing.large : 0
-                first: !Connectivity.portal
+                firstGroup: !Connectivity.portal
                 text: qsTr("Wi-Fi")
                 font: Tokens.font.body.medium
                 horizontalPadding: Tokens.padding.largeIncreased

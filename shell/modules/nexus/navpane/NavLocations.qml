@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
+import qs.components.controls
 import qs.components.containers
 import qs.services
 import qs.modules.nexus
@@ -164,7 +165,7 @@ VerticalFadeFlickable {
                 readonly property var category: section.modelData
 
                 Layout.fillWidth: true
-                first: section.index === 0
+                firstGroup: section.index === 0
                 title: section.category.label
 
                 Repeater {

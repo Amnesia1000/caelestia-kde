@@ -30,7 +30,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         RowLayout {
             Layout.fillWidth: true
@@ -114,62 +114,14 @@ PageBase {
         SettingsSection {
             title: qsTr("Details")
 
-            WrapInfoRow {
-                id: appId
-
+            SettingsRow {
                 label: qsTr("App ID")
-                value: root.app?.id ?? ""
-                labelComp.Layout.preferredWidth: Math.max(labelComp.implicitWidth, command.labelComp.implicitWidth)
+                subtext: root.app?.id ?? ""
             }
 
-            WrapInfoRow {
-                id: command
-
+            SettingsRow {
                 label: qsTr("Command")
-                value: (root.app?.command ?? []).join(" ")
-                labelComp.Layout.preferredWidth: Math.max(labelComp.implicitWidth, appId.labelComp.implicitWidth)
-            }
-        }
-    }
-
-    component WrapInfoRow: ConnectedRect {
-        id: row
-
-        property alias label: label.text
-        property alias value: value.text
-        readonly property alias labelComp: label
-
-        Layout.fillWidth: true
-        implicitHeight: rowLayout.implicitHeight + rowLayout.anchors.margins * 2
-
-        RowLayout {
-            id: rowLayout
-
-            anchors.fill: parent
-            anchors.margins: Tokens.padding.medium
-            anchors.leftMargin: Tokens.padding.largeIncreased
-            anchors.rightMargin: Tokens.padding.largeIncreased
-            spacing: Tokens.spacing.medium
-
-            StyledText {
-                id: label
-
-                Layout.alignment: Qt.AlignTop
-                font: Tokens.font.body.small
-            }
-
-            Item {
-                Layout.fillWidth: true
-            }
-
-            StyledText {
-                id: value
-
-                Layout.fillWidth: true
-                Layout.maximumWidth: implicitWidth + 1
-                color: Colours.palette.m3onSurfaceVariant
-                font: Tokens.font.body.small
-                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                subtext: (root.app?.command ?? []).join(" ")
             }
         }
     }

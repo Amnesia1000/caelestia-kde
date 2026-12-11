@@ -65,7 +65,7 @@ Singleton {
         if (!root.openWindow)
             return;
         const state = root.openWindow.nexus.nState;
-        if (state.subPageKeyStack.length > 0)
+        if (state.hasOpenPages)
             state.closeSubPage();
     }
 

@@ -90,7 +90,7 @@ ColumnLayout {
         root.loadIpConfig();
     }
 
-    spacing: Tokens.spacing.extraSmall / 2
+    spacing: Tokens.spacing.large
 
     Component.onCompleted: root.loadIpConfig()
 

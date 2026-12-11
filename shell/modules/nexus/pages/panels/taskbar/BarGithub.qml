@@ -80,12 +80,12 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         SettingsSection {
             title: qsTr("Configuration")
 
-            InfoRow {
+            SettingsRow {
                 icon: root.githubStatusIcon
                 iconColour: root.githubStatusColour
                 label: root.githubStatusLabel

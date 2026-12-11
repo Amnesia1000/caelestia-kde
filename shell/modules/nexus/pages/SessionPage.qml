@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
+import qs.components.controls
 import qs.services
 import qs.modules.nexus.common
 
@@ -41,7 +42,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         SettingsSection {
             title: qsTr("General")
@@ -75,22 +76,15 @@ PageBase {
                 stepSize: 0.1
                 onMoved: v => GlobalConfig.general.sessionGifSpeed = v
             }
+        }
 
-            SectionHeaderAction {
-                text: qsTr("Menu entries")
-                actionText: qsTr("Reset defaults")
-                onActionClicked: resetDialog.open()
-            }
+        SettingsSection {
+            title: qsTr("Menu entries")
+            description: qsTr("Drag entries to rearrange the session menu. Predefined actions keep their shared Launcher commands; custom entries and media are fully configurable.")
 
-            StyledText {
-                Layout.fillWidth: true
-                Layout.leftMargin: Tokens.padding.small
-                Layout.rightMargin: Tokens.padding.small
-                Layout.bottomMargin: Tokens.spacing.extraSmall
-                text: qsTr("Drag entries to rearrange the session menu. Predefined actions keep their shared Launcher commands; custom entries and media are fully configurable.")
-                color: Colours.palette.m3onSurfaceVariant
-                font: NexusStyle.secondaryFont
-                wrapMode: Text.Wrap
+            SectionAction {
+                text: qsTr("Reset defaults")
+                onClicked: resetDialog.open()
             }
 
             SessionEntryList {

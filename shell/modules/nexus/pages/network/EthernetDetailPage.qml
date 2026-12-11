@@ -29,7 +29,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         ButtonRow {
             Layout.bottomMargin: Tokens.spacing.large - parent.spacing
@@ -81,41 +81,41 @@ PageBase {
         SettingsSection {
             title: qsTr("Connection")
 
-            InfoRow {
+            SettingsRow {
                 icon: "link"
                 label: qsTr("Status")
-                value: root.device?.connected ? qsTr("Connected") : qsTr("Not connected")
+                readout: root.device?.connected ? qsTr("Connected") : qsTr("Not connected")
             }
 
-            InfoRow {
+            SettingsRow {
                 icon: "settings_ethernet"
                 label: qsTr("Interface")
-                value: root.ifaceName || qsTr("Unavailable")
+                readout: root.ifaceName || qsTr("Unavailable")
             }
 
-            InfoRow {
+            SettingsRow {
                 icon: "speed"
                 label: qsTr("Speed")
                 visible: Nmcli.ethernetSpeed.length > 0
-                value: Nmcli.ethernetSpeed
+                readout: Nmcli.ethernetSpeed
             }
 
-            InfoRow {
+            SettingsRow {
                 icon: "lan"
                 label: qsTr("IP address")
-                value: root.details?.ipAddress || qsTr("Unavailable")
+                readout: root.details?.ipAddress || qsTr("Unavailable")
             }
 
-            InfoRow {
+            SettingsRow {
                 icon: "router"
                 label: qsTr("Gateway")
-                value: root.details?.gateway || qsTr("Unavailable")
+                readout: root.details?.gateway || qsTr("Unavailable")
             }
 
-            InfoRow {
+            SettingsRow {
                 icon: "memory"
                 label: qsTr("MAC address")
-                value: root.details?.macAddress || qsTr("Unavailable")
+                readout: root.details?.macAddress || qsTr("Unavailable")
             }
 
             Ipv4ConfigSection {

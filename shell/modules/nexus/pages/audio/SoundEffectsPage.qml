@@ -102,7 +102,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         Variants {
             id: soundVariants
@@ -164,7 +164,7 @@ PageBase {
                 icon: "play_arrow"
                 text: qsTr("Preview sound")
                 subtext: qsTr("Play current notification sound")
-                disabled: GlobalConfig.audio.sounds.notificationVolume === 0
+                enabled: GlobalConfig.audio.sounds.notificationVolume > 0
                 onClicked: Audio.playNotification()
             }
         }

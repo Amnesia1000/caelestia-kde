@@ -13,6 +13,14 @@ StyledRect {
     // two rows of the same group.
     property bool showDivider: false
 
+    // Called by the group a row belongs to. The row does not know whether it is
+    // first, last or in between; the container is the only thing that does.
+    function attachToGroup(index: int, count: int): void {
+        first = index === 0;
+        last = index === count - 1;
+        showDivider = index > 0;
+    }
+
     color: isSelected ? Colours.layer(Colours.palette.m3surfaceContainerHigh, 4) : Colours.tPalette.m3surfaceContainer
     border.width: isSelected ? 2 : 0
     border.color: Colours.palette.m3primary

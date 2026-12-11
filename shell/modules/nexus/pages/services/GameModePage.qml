@@ -25,7 +25,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         SettingsSection {
             title: qsTr("Auto-enable rules")
@@ -87,21 +87,21 @@ PageBase {
             description: qsTr("Game mode switches these off for as long as it is on.")
             visible: !GameMode.onHyprland
 
-            InfoRow {
+            SettingsRow {
                 icon: "animation"
                 label: qsTr("Animations")
                 subtext: qsTr("Disabled while game mode is on")
                 wrapSubtext: true
             }
 
-            InfoRow {
+            SettingsRow {
                 icon: "blur_on"
                 label: qsTr("Blur")
                 subtext: qsTr("Disabled while game mode is on")
                 wrapSubtext: true
             }
 
-            InfoRow {
+            SettingsRow {
                 icon: "video_settings"
                 label: qsTr("Video wallpaper")
                 subtext: qsTr("Paused while game mode is on")

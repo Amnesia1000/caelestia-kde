@@ -68,7 +68,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         SettingsSection {
             title: qsTr("Behavior")
@@ -159,7 +159,7 @@ PageBase {
                     readonly property var screenConfig: GlobalConfig.forScreen(modelData.name)
                     readonly property bool hasOverride: screenConfig.bar.overrides.includes("position")
 
-                    first: index === 0
+                    firstGroup: index === 0
                     last: index === perMonitorRepeater.count - 1
                     Layout.fillWidth: true
                     label: modelData.name

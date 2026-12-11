@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.Services.QuickShare
 import qs.components
+import qs.components.controls
 import qs.services
 import qs.modules.nexus.common
 
@@ -16,7 +17,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         SettingsSection {
             title: qsTr("Status")
@@ -38,7 +39,7 @@ PageBase {
                 onToggled: QuickShareService.isVisible = checked
             }
 
-            InfoRow {
+            SettingsRow {
                 icon: "wifi"
                 label: qsTr("Same network")
                 subtext: qsTr("Nearby devices have to be on the same network, which for a phone means the same Wi-Fi")
@@ -73,7 +74,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Transfers")
 
-            InfoRow {
+            SettingsRow {
                 icon: "download"
                 label: qsTr("Received files")
                 subtext: qsTr("Saved to your Downloads folder")

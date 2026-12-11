@@ -61,7 +61,6 @@ ColumnLayout {
                       (typeof item.toggle === "function") ||
                       (typeof item.toggled === "function") ||
                       (item.first !== undefined && item.last !== undefined) ||
-                      (item.spacious !== undefined) ||
                       (item.menuItems !== undefined) ||
                       (item.field !== undefined && item.smallField !== undefined) ||
                       (item.popup !== undefined && item.keepPopupAsChild !== undefined) ||
@@ -350,7 +349,7 @@ ColumnLayout {
 
             Loader {
                 visible: active
-                active: root.isSubPage && (root.nState ? root.nState.subPageKeyStack.length > 0 : false)
+                active: root.isSubPage && (root.nState ? root.nState.hasOpenPages : false)
                 asynchronous: true
                 sourceComponent: IconButton {
                     icon: "arrow_back"

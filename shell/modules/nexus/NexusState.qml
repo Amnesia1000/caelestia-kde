@@ -4,14 +4,20 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 
-// Where the window is: one page, and a stack of pages opened from it. Neither
-// the layout nor the fold belongs here, because there is only one layout.
+// Where the window is: one page, and the pages opened from it. The location is
+// written in one step, so nothing has to observe a half-applied navigation and
+// no view has to guess whether a notification is meant for it.
 QtObject {
     property ShellScreen screen
     property bool isWindow
     property bool animatingContainer
     property int currentPageIdx: -1
-    property var subPageKeyStack: []
+    // Where the window opens. Resolved once, here, so every view that reads the
+    // location sees a complete one.
+    property int initialPageIdx: -1
+    property string initialPageKey: ""
+    // Pages opened from the current page, outermost last.
+    property list<string> openPages: []
     property bool searchOpen
     property string searchQuery
 
@@ -27,110 +33,62 @@ QtObject {
 
     property string pendingNetworkSsid: ""
 
-    property string pendingSubPageKey: ""
-    property string activeSubPageKey: ""
+    readonly property string rootPageKey: root.currentPageIdx >= 0 ? PageCompRegistry.defaultPageForCategory(root.currentPageIdx) : ""
+    // The page the pane shows: the deepest page opened from the root, or the root.
+    readonly property string activeSubPageKey: root.openPages.length > 0 ? root.openPages[root.openPages.length - 1] : root.rootPageKey
+    readonly property bool hasOpenPages: root.openPages.length > 0
 
     signal close
-    signal subPageOpened(target: string)
+    signal pageSelected(int pageIdx, string pageKey)
+    signal subPageOpened(string pageKey)
     signal subPageClosed
-    signal subPagesCleared
-    signal subCategorySelected(target: string)
 
-    function defaultPageForCategory(pageIdx: int): string {
-        return PageCompRegistry.defaultPageForCategory(pageIdx);
-    }
-
-    function parentSubCategory(pageIdx: int, key: string): string {
-        return PageCompRegistry.parentPageFor(pageIdx, key);
-    }
-
-    function rootPageFor(pageIdx: int, target: string): string {
-        if (PageCompRegistry.isSinglePageCategory(pageIdx))
-            return PageCompRegistry.defaultPageForCategory(pageIdx);
-        return parentSubCategory(pageIdx, target);
-    }
-
-    function selectSubCategory(key: string): void {
-        activeSubPageKey = key;
-        pendingSubPageKey = "";
-        subPageKeyStack.length = 0;
-        subCategorySelected(key);
-    }
-
-    function openSubPage(target: string): void {
-        subPageKeyStack.push(target);
-        subPageOpened(target);
+    function goTo(pageIdx: int, pageKey: string): void {
+        if (pageIdx < 0)
+            return;
+        const rootKey = PageCompRegistry.defaultPageForCategory(pageIdx);
+        const target = pageKey !== "" ? pageKey : rootKey;
+        root.currentPageIdx = pageIdx;
+        root.openPages = target === rootKey ? [] : [target];
+        root.pageSelected(pageIdx, target);
     }
 
     function goToPage(pageIdx: int): void {
-        if (pageIdx !== currentPageIdx) {
-            currentPageIdx = pageIdx;
-            return;
-        }
-        pendingSubPageKey = "";
-        activeSubPageKey = defaultPageForCategory(currentPageIdx);
-        subCategorySelected(activeSubPageKey);
-        if (subPageKeyStack.length === 0)
-            return;
-        subPageKeyStack.length = 0;
-        subPagesCleared();
+        root.goTo(pageIdx, "");
     }
 
-    function goToSubPage(pageIdx: int, subPageKey: string): void {
-        if (pageIdx !== currentPageIdx) {
-            pendingSubPageKey = subPageKey;
-            currentPageIdx = pageIdx;
-            return;
-        }
-        goToPage(pageIdx);
-        // A single-page category is already showing its only page.
-        if (subPageKey !== "" && subPageKey !== defaultPageForCategory(pageIdx))
-            openSubPage(subPageKey);
+    function goToSubPage(pageIdx: int, pageKey: string): void {
+        root.goTo(pageIdx, pageKey);
+    }
+
+    function openSubPage(pageKey: string): void {
+        root.openPages = root.openPages.concat([pageKey]);
+        root.subPageOpened(pageKey);
     }
 
     function closeSubPage(): void {
-        subPageClosed();
-        subPageKeyStack.pop();
+        if (root.openPages.length === 0)
+            return;
+        root.openPages = root.openPages.slice(0, -1);
+        root.subPageClosed();
+    }
+
+    function resetToRoot(): void {
+        if (root.openPages.length === 0)
+            return;
+        root.openPages = [];
+        root.pageSelected(root.currentPageIdx, root.rootPageKey);
     }
 
     function openNetworkDetail(ssid: string, uuid: string, fromSaved: bool): void {
-        selectedNetworkSsid = ssid;
-        selectedNetworkUuid = uuid;
-        networkDetailsFromSaved = fromSaved;
-        openSubPage("networkDetail");
+        root.selectedNetworkSsid = ssid;
+        root.selectedNetworkUuid = uuid;
+        root.networkDetailsFromSaved = fromSaved;
+        root.openSubPage("networkDetail");
     }
 
     Component.onCompleted: {
-        if (currentPageIdx < 0) {
-            currentPageIdx = 0;
-        } else if (activeSubPageKey === "") {
-            if (pendingSubPageKey !== "") {
-                const target = pendingSubPageKey;
-                pendingSubPageKey = "";
-                activeSubPageKey = rootPageFor(currentPageIdx, target);
-                subPageKeyStack.length = 0;
-                if (target !== activeSubPageKey)
-                    subPageKeyStack.push(target);
-            } else {
-                activeSubPageKey = defaultPageForCategory(currentPageIdx);
-            }
-            subCategorySelected(activeSubPageKey);
-        }
-    }
-
-    onCurrentPageIdxChanged: {
-        if (currentPageIdx < 0)
-            return;
-        subPageKeyStack.length = 0;
-        if (pendingSubPageKey !== "") {
-            const target = pendingSubPageKey;
-            pendingSubPageKey = "";
-            activeSubPageKey = rootPageFor(currentPageIdx, target);
-            if (target !== activeSubPageKey)
-                subPageKeyStack.push(target);
-        } else {
-            activeSubPageKey = defaultPageForCategory(currentPageIdx);
-        }
-        subCategorySelected(activeSubPageKey);
+        if (root.currentPageIdx < 0)
+            root.goTo(root.initialPageIdx >= 0 ? root.initialPageIdx : 0, root.initialPageKey);
     }
 }

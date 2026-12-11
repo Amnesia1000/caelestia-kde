@@ -25,8 +25,8 @@ Item {
     readonly property NexusState nState: NexusState {
         id: nState
 
-        pendingSubPageKey: root.initialSubPage || ""
-        currentPageIdx: root.initialPageIdx
+        initialPageIdx: root.initialPageIdx
+        initialPageKey: root.initialSubPage || ""
 
         onClose: root.requestClose()
         onCurrentPageIdxChanged: {
@@ -100,7 +100,7 @@ Item {
             return;
         if (pages.stepLeft())
             return;
-        if (root.nState.subPageKeyStack.length > 0)
+        if (root.nState.hasOpenPages)
             WindowFactory.goBack();
         else
             root.leaveContent();
@@ -329,7 +329,7 @@ Item {
         onActivated: {
             if (pages.handleEscape())
                 return;
-            if (root.nState.subPageKeyStack.length > 0)
+            if (root.nState.hasOpenPages)
                 WindowFactory.goBack();
             else if (root.activePane === 1)
                 root.leaveContent();
@@ -340,13 +340,13 @@ Item {
 
     Shortcut {
         sequence: "Backspace"
-        enabled: root.windowActive && !root.hasActiveInputField && (root.nState.subPageKeyStack.length > 0 || root.activePane > 0)
+        enabled: root.windowActive && !root.hasActiveInputField && (root.nState.hasOpenPages || root.activePane > 0)
         autoRepeat: false
 
         onActivated: {
             if (pages.handleEscape())
                 return;
-            if (root.nState.subPageKeyStack.length > 0)
+            if (root.nState.hasOpenPages)
                 WindowFactory.goBack();
             else if (root.activePane === 1)
                 root.leaveContent();

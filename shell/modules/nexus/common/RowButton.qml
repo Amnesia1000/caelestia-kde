@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Caelestia.Config
 import qs.components
+import qs.components.controls
 import qs.services
 import qs.modules.nexus.common
 
@@ -12,16 +13,14 @@ SettingsRow {
 
     property alias text: root.label
     property string trailingIcon
-    property bool disabled: false
 
     function activate(): void {
-        if (!root.disabled)
+        if (root.enabled)
             root.clicked(null);
     }
 
-    rowClickable: !root.disabled
-    rowActivatable: !root.disabled
-    opacity: root.disabled ? 0.5 : 1
+    rowClickable: root.enabled
+    rowActivatable: root.enabled
 
     MaterialIcon {
         visible: root.trailingIcon.length > 0

@@ -122,7 +122,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         // Kept inside the page content so the popup is part of the window the page is shown
         // in; declared outside of it the popup never gets a window and open() does nothing.
@@ -141,7 +141,7 @@ PageBase {
             }
         }
 
-        InfoRow {
+        SettingsRow {
             Layout.fillWidth: true
             first: true
             last: true
@@ -212,7 +212,7 @@ PageBase {
         ColumnLayout {
             Layout.fillWidth: true
             visible: root.currentTab === 0
-            spacing: Tokens.spacing.extraSmall / 2
+            spacing: Tokens.spacing.large
 
             SettingsSection {
                 title: qsTr("Shell Plugins")
@@ -289,7 +289,7 @@ PageBase {
 
             SettingsSection {
                 title: qsTr("User Installed")
-                first: root.bundledCount === 0
+                firstGroup: root.bundledCount === 0
                 visible: root.userCount > 0
 
                 Repeater {

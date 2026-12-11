@@ -5,6 +5,7 @@ import Quickshell.Io
 import Caelestia
 import Caelestia.Config
 import qs.components
+import qs.components.controls
 import qs.services
 import qs.services.api
 import qs.utils
@@ -26,7 +27,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         Process {
             running: true
@@ -93,53 +94,53 @@ PageBase {
         SettingsSection {
             title: qsTr("System")
 
-            InfoRow {
+            SettingsRow {
                 label: qsTr("Hostname")
-                value: SysInfo.hostname
+                readout: SysInfo.hostname
             }
 
-            InfoRow {
+            SettingsRow {
                 label: qsTr("Device")
-                value: SysInfo.device
+                readout: SysInfo.device
             }
 
-            InfoRow {
+            SettingsRow {
                 label: qsTr("Distro")
-                value: SysInfo.osPrettyName || SysInfo.osName
+                readout: SysInfo.osPrettyName || SysInfo.osName
             }
 
-            InfoRow {
+            SettingsRow {
                 label: qsTr("Kernel")
-                value: SysInfo.kernel
+                readout: SysInfo.kernel
             }
 
-            InfoRow {
+            SettingsRow {
                 label: qsTr("Firmware")
-                value: SysInfo.firmware
+                readout: SysInfo.firmware
             }
         }
 
         SettingsSection {
             title: qsTr("Software")
 
-            InfoRow {
+            SettingsRow {
                 label: qsTr("Shell")
-                value: CUtils.version || "…"
+                readout: CUtils.version || "…"
             }
 
-            InfoRow {
+            SettingsRow {
                 label: qsTr("CLI")
-                value: root.cliVersion || "…"
+                readout: root.cliVersion || "…"
             }
 
-            InfoRow {
+            SettingsRow {
                 label: qsTr("Quickshell")
-                value: root.quickshellVersion || "…"
+                readout: root.quickshellVersion || "…"
             }
 
-            InfoRow {
+            SettingsRow {
                 label: qsTr("Qt")
-                value: CUtils.qtVersion || "…"
+                readout: CUtils.qtVersion || "…"
             }
 
             NavRow {
