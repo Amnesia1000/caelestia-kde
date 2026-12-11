@@ -57,8 +57,10 @@ Singleton {
     /// keyboard and the accessibility options stay KDE's to own: the shell gives them a
     /// front door, and says so when the module is missing rather than opening a dead page.
     function kcmAvailable(name: string): bool {
-        const dirs = ["/usr/lib/qt6/plugins/plasma/kcms/systemsettings", "/usr/lib64/qt6/plugins/plasma/kcms/systemsettings"];
-        return dirs.some(dir => IUtils.fileExists(`${dir}/${name}.so`));
+        // Plasma keeps some modules (proxy, for one) in the qwidgets directory.
+        const roots = ["/usr/lib/qt6/plugins/plasma/kcms", "/usr/lib64/qt6/plugins/plasma/kcms"];
+        const subdirs = ["systemsettings", "systemsettings_qwidgets"];
+        return roots.some(root => subdirs.some(sub => IUtils.fileExists(`${root}/${sub}/${name}.so`)));
     }
 
     /// Opens one of those modules.
