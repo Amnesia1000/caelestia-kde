@@ -16,11 +16,12 @@ ColumnLayout {
 
     required property PopoutState popouts
     property var model: popouts.dockModel
+    readonly property string dock: DockManager.dockId(root.popouts.sourcePanel)
 
     property bool isPinned: {
         if (!model)
             return false;
-        return DockManager.isPinned(model.id, root.popouts.sourcePanel) || (model.entry && DockManager.isPinned(model.entry.id, root.popouts.sourcePanel));
+        return DockManager.isPinned(model.id, root.dock) || (model.entry && DockManager.isPinned(model.entry.id, root.dock));
     }
 
     readonly property bool isNexus: {
@@ -110,11 +111,11 @@ ColumnLayout {
                     const idToPin = model.entry ? model.entry.id : model.id;
 
                     if (root.isPinned) {
-                        DockManager.unpinApp(model.id, root.popouts.sourcePanel);
+                        DockManager.unpinApp(model.id, root.dock);
                         if (idToPin !== model.id)
-                            DockManager.unpinApp(idToPin, root.popouts.sourcePanel);
+                            DockManager.unpinApp(idToPin, root.dock);
                     } else {
-                        DockManager.pinApp(idToPin, root.popouts.sourcePanel);
+                        DockManager.pinApp(idToPin, root.dock);
                     }
 
                     root.popouts.hasCurrent = false;

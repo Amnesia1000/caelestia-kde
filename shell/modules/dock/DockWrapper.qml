@@ -30,13 +30,10 @@ Item {
     readonly property bool isHorizontal: root.position === "top" || root.position === "bottom"
     readonly property int padding: Config.dockPanel.padding
     readonly property int spacing: Config.dockPanel.spacing
-    // The size setting is the tile the dock draws, and the icon sits inside that tile:
-    // the icon can never push the tile past the size that was asked for, or every size
-    // below the icon size would do nothing.
     readonly property real itemSize: Math.max(24, Config.dockPanel.size)
     readonly property real iconSize: Math.min(root.itemSize, Math.max(12, Config.dockPanel.iconSize))
     readonly property bool hasLauncher: Config.dockPanel.showLauncherIcon
-    readonly property int itemCount: DockManager.dock(root.screen.name, "panel").count + (hasLauncher ? 1 : 0)
+    readonly property int itemCount: DockManager.dock(root.screen.name, "dockPanel").count + (hasLauncher ? 1 : 0)
     readonly property real computedContentSpan: {
         if (itemCount <= 0)
             return 0;
@@ -118,7 +115,7 @@ Item {
             root.isHorizontal ? listView.width : listView.height,
             root.isHorizontal ? listView.contentX : listView.contentY,
             root.position,
-            "panel"
+            "dockPanel"
         );
     }
 
@@ -252,7 +249,7 @@ Item {
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.RightButton
-                enabled: DockManager.dock(root.screen.name, "panel").count > 0
+                enabled: DockManager.dock(root.screen.name, "dockPanel").count > 0
 
                 onClicked: mouse => {
                     if (!root.popouts)
@@ -474,7 +471,7 @@ Item {
                     model: DelegateModel {
                         id: visualModel
 
-                        model: DockManager.dock(root.screen.name, "panel").model
+                        model: DockManager.dock(root.screen.name, "dockPanel").model
                         delegate: dockDelegate
                     }
                 }
@@ -521,7 +518,6 @@ Item {
             maxMagnification: Config.dockPanel.magnification ? (Config.dockPanel.maxMagnification ?? 1.0) : 1.0
             recolourIcons: Config.dockPanel.recolourIcons
             showBadges: Config.dockPanel.showBadges
-            previewOnHover: Config.dockPanel.previewOnHover === true
             activeIndicators: Config.dockPanel.activeIndicators
             indicatorStyle: Config.dockPanel.indicatorStyle
             position: root.position
@@ -598,7 +594,7 @@ Item {
     Timer {
         interval: 500
         repeat: true
-        running: root.visible && DockManager.dock(root.screen.name, "panel").count > 0
+        running: root.visible && DockManager.dock(root.screen.name, "dockPanel").count > 0
         onTriggered: root.publishMinimizeGeometry()
     }
 

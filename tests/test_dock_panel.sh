@@ -18,6 +18,9 @@ WINICONS="$REPO_ROOT/shell/services/WinIcons.qml"
 BAR_DOCK="$REPO_ROOT/shell/modules/bar/components/Dock.qml"
 DOCK_HOVER="$REPO_ROOT/shell/modules/bar/popouts/DockHover.qml"
 EXCLUSIONS="$REPO_ROOT/shell/modules/drawers/Exclusions.qml"
+LAUNCHER_MENU="$REPO_ROOT/shell/modules/launcher/items/AppContextMenu.qml"
+NEXUS_APP_INFO="$REPO_ROOT/shell/modules/nexus/pages/apps/AppInfo.qml"
+DESKTOP_MENU="$REPO_ROOT/shell/modules/background/DesktopIconContextMenu.qml"
 
 check_tiles() { check_js "$1" "$DOCK_TILES" DockTiles "$2"; }
 
@@ -139,7 +142,7 @@ test_dock_manager_exposes_one_record_per_screen() {
         "bar dock must delegate tile rendering to shared DockItem component"
     assert_contains "$bar_dock" 'model: DockManager.dock(root.screenName, "bar").model' \
         "bar dock must read the bar record of its screen"
-    assert_contains "$wrapper" 'model: DockManager.dock(root.screen.name, "panel").model' \
+    assert_contains "$wrapper" 'model: DockManager.dock(root.screen.name, "dockPanel").model' \
         "dock panel must read the panel record of its screen"
     assert_not_contains "$bar_dock" 'activeIndicators: Config.bar.dock' \
         "bar dock must not reference obsolete Config.bar.dock properties"
@@ -149,16 +152,58 @@ test_the_two_docks_keep_their_own_tiles() {
     local manager
     manager="$(cat "$DOCK_MANAGER")"
 
-    assert_contains "$manager" 'function _pinnedAppsFor(panel: string): var' \
+    assert_contains "$manager" 'function _pinnedAppsFor(source: string): var' \
         "pinned apps must be read for the dock that asks, not for whichever dock is enabled"
-    assert_contains "$manager" 'function _groupingFor(panel: string): int' \
+    assert_contains "$manager" 'function _groupingFor(source: string): int' \
         "window grouping must be read for the dock that asks"
-    assert_contains "$manager" 'function _currentDesktopOnlyFor(panel: string): bool' \
+    assert_contains "$manager" 'function _currentDesktopOnlyFor(source: string): bool' \
         "the desktop filter must be read for the dock that asks"
     assert_not_contains "$manager" 'readonly property var _pinnedApps:' \
         "one global pinned list would let one dock rewrite the other's order"
-    assert_contains "$manager" 'return `${root._source(panel)}|${screen || ""}`;' \
+    assert_contains "$manager" 'return `${root.dockId(source)}|${screen || ""}`;' \
         "each dock's tiles must be stored under their own key"
+    assert_contains "$manager" '"bar" or "dockPanel", the same word the rest of the shell uses' \
+        "a dock must be named with the popout source the rest of the shell already uses"
+    assert_not_contains "$manager" 'return "panel";' \
+        "a third name for the floating dock would need translating at every call"
+    assert_not_contains "$manager" '_watchGrouping' \
+        "change detection must not be encoded as arithmetic on config values"
+}
+
+test_a_surface_without_a_dock_names_the_configured_one() {
+    local manager menu app_info desktop_menu
+    manager="$(cat "$DOCK_MANAGER")"
+    menu="$(cat "$LAUNCHER_MENU")"
+    app_info="$(cat "$NEXUS_APP_INFO")"
+    desktop_menu="$(cat "$DESKTOP_MENU")"
+
+    assert_contains "$manager" 'readonly property string configuredDock:' \
+        "the dock a context-free surface means must be stated once, not inferred"
+    assert_contains "$manager" 'return source === "bar" || source === "dockPanel" ? source : root.configuredDock;' \
+        "a missing dock context must resolve through the one named rule"
+
+    assert_contains "$menu" 'DockManager.isPinned(app.id, DockManager.configuredDock)' \
+        "the launcher menu must ask the configured dock whether the app is pinned"
+    assert_contains "$menu" 'DockManager.pinApp(root.app.id, DockManager.configuredDock)' \
+        "the launcher menu must pin to a named dock"
+    assert_contains "$menu" 'DockManager.unpinApp(root.app.id, DockManager.configuredDock)' \
+        "the launcher menu must unpin from a named dock"
+
+    assert_contains "$app_info" 'DockManager.pinnedByPattern(app.id, DockManager.configuredDock)' \
+        "nexus must report regex pins for a named dock"
+    assert_contains "$app_info" 'DockManager.isPinned(root.app.id, DockManager.configuredDock)' \
+        "nexus must read the pin state of a named dock"
+    assert_contains "$app_info" 'DockManager.pinApp(root.app.id, DockManager.configuredDock)' \
+        "nexus must pin to a named dock"
+    assert_contains "$app_info" 'DockManager.unpinApp(root.app.id, DockManager.configuredDock)' \
+        "nexus must unpin from a named dock"
+
+    assert_contains "$desktop_menu" 'DockManager.isPinned(appEntry.id, DockManager.configuredDock)' \
+        "the desktop menu must read the pin state of a named dock"
+    assert_contains "$desktop_menu" 'DockManager.pinApp(appEntry.id, DockManager.configuredDock)' \
+        "the desktop menu must pin to a named dock"
+    assert_contains "$desktop_menu" 'DockManager.unpinApp(appEntry.id, DockManager.configuredDock)' \
+        "the desktop menu must unpin from a named dock"
 }
 
 test_tiles_keep_the_order_and_follow_pinned_changes() {

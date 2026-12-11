@@ -26,11 +26,7 @@ Item {
 
     property real padding: Tokens.padding.medium
 
-    readonly property real rawScale: !isNaN(Config.bar.scale) ? Config.bar.scale : 1.0
-    readonly property real scaleFactor: rawScale < 1.0 ? Math.sqrt(Math.max(0.1, rawScale)) : rawScale
-    readonly property int barThickness: Math.round(Tokens.sizes.bar.innerWidth * scaleFactor)
-    // A tile never grows past the bar it sits in, or its icons would spill out of the bar.
-    readonly property real configuredItemSize: Math.max(16, Math.min(barThickness, Config.bar.dock.iconSize))
+    readonly property real configuredItemSize: Math.max(16, Math.min(bar.thickness, Config.bar.dock.iconSize))
     readonly property real iconRatio: Config.bar.dock.magnification ? Math.min(0.75, 1 / Math.max(1, Config.bar.dock.maxMagnification)) : 0.85
     // Rounded down to an even number: crisp on pixel boundaries and still inside the tile.
     readonly property real iconSize: Math.floor(configuredItemSize * iconRatio / 2) * 2
@@ -183,8 +179,7 @@ Item {
         // The bar draws its rows zone by zone; ask each zone what it holds rather than
         // for a list the bar never had, or the dock would read as middle wherever it sits.
         property string currentZone: {
-            if (!bar || !bar.zones) return "middle";
-            const zone = bar.zones.find(z => (z.entries || []).some(e => e.id === "dock"));
+            const zone = bar.zones.find(z => z.entries.some(e => e.id === "dock"));
             return zone ? zone.zone : "middle";
         }
 
@@ -413,7 +408,6 @@ Item {
                 recolourIcons: Config.bar.dock.recolourIcons
                 showBadges: Config.bar.dock.showBadges
                 launchingStyle: Config.bar.dock.launchingStyle ?? "circle"
-                previewOnHover: Config.bar.dock.previewOnHover === true
                 position: Config.bar.position
                 isHorizontal: bar.isHorizontal
                 sourcePanel: "bar"
