@@ -133,11 +133,11 @@ PageBase {
                 to: 23
                 onMoved: h => GlobalConfig.services.autoSchemeDarkTime = root.withHour(GlobalConfig.services.autoSchemeDarkTime, h)
             }
-        
         }
 
         SettingsSection {
             title: qsTr("Theme mode")
+
             SelectRow {
                 enabled: !GlobalConfig.services.autoSchemeEnabled
                 label: qsTr("Mode")
@@ -150,6 +150,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Palette")
+
             SliderRow {
                 enabled: Colours.scheme === "dynamic"
                 label: qsTr("Color intensity")

@@ -17,6 +17,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("System")
+
             ToggleRow {
                 text: qsTr("Charging changes")
                 reset: ({ node: GlobalConfig.utilities.toasts, setting: "chargingChanged" })
@@ -48,6 +49,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Audio")
+
             ToggleRow {
                 text: qsTr("Audio output changes")
                 reset: ({ node: GlobalConfig.utilities.toasts, setting: "audioOutputChanged" })
@@ -72,6 +74,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Input")
+
             ToggleRow {
                 text: qsTr("Caps lock changes")
                 reset: ({ node: GlobalConfig.utilities.toasts, setting: "capsLockChanged" })
@@ -103,6 +106,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Other")
+
             ToggleRow {
                 text: qsTr("Do not disturb changes")
                 reset: ({ node: GlobalConfig.utilities.toasts, setting: "dndChanged" })

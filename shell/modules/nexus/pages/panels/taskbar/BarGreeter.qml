@@ -61,6 +61,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("General Settings")
+
             ToggleRow {
                 text: qsTr("Enable component")
                 checked: BarPlacements.placementOf("greeter") !== "off"
@@ -116,6 +117,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Animation Mechanism")
+
             SelectRow {
                 label: qsTr("Mode")
                 subtext: qsTr("Switch media according to time of day or cycle through a slideshow")
@@ -131,6 +133,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Time of Day Periods & Media")
             visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+
             NavRow {
                 visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 icon: "wb_twilight"
@@ -319,6 +322,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Slideshow timing & order")
             visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
+
             StepperRow {
                 visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
                 label: qsTr("Slide interval")
@@ -374,6 +378,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Slideshow Folders")
             visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
+
             NavRow {
                 visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
                 last: (Config.bar.greeter?.slideshowFolders || []).length === 0
@@ -450,6 +455,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Slideshow media")
             visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
+
             NavRow {
                 visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
                 last: (Config.bar.greeter?.slideshowGifs || []).length === 0

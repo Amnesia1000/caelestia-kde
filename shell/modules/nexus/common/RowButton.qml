@@ -13,14 +13,14 @@ SettingsRow {
     property string trailingIcon
     property bool disabled: false
 
-    rowClickable: !root.disabled
-    rowActivatable: !root.disabled
-    opacity: root.disabled ? 0.5 : 1
-
     function activate(): void {
         if (!root.disabled)
             root.clicked(null);
     }
+
+    rowClickable: !root.disabled
+    rowActivatable: !root.disabled
+    opacity: root.disabled ? 0.5 : 1
 
     MaterialIcon {
         visible: root.trailingIcon.length > 0

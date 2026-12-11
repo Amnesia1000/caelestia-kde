@@ -27,6 +27,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Connected Devices")
+
             ToggleRow {
                 text: qsTr("Bluetooth")
                 font: Tokens.font.body.medium

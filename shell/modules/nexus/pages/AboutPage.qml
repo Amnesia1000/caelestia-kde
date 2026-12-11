@@ -87,6 +87,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("System")
+
             InfoRow {
                 label: qsTr("Hostname")
                 value: SysInfo.hostname
@@ -115,6 +116,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Software")
+
             InfoRow {
                 label: qsTr("Shell")
                 value: CUtils.version || "…"
@@ -138,6 +140,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Advanced")
+
             ToggleRow {
                 text: qsTr("Debug Mode")
                 subtext: qsTr("Enable verbose debug logging for troubleshooting. Run 'caelestia shell -l' to view.")
@@ -158,6 +161,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Uninstall")
+
             NavRow {
                 icon: "delete_forever"
                 label: qsTr("Uninstall Caelestia")

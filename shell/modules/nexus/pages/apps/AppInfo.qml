@@ -68,6 +68,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Taskbar & Dock")
+
             ToggleRow {
                 text: qsTr("Pin to dock")
                 subtext: root.pinnedToDockByRegex ? qsTr("Matched by a regex in pinnedApps - edit the config file to change") : qsTr("Show on the dock even when not running")
@@ -86,6 +87,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Launcher")
+
             ToggleRow {
                 text: qsTr("Favorite")
                 subtext: root.favouriteByRegex ? qsTr("Matched by a regex in favouriteApps - edit the config file to change") : qsTr("Pin to the top of the launcher")
@@ -111,6 +113,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Details")
+
             WrapInfoRow {
                 id: appId
 

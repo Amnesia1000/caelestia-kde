@@ -20,6 +20,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Status")
+
             ToggleRow {
                 text: qsTr("Quick Share")
                 subtext: QuickShareService.isEnabled ? qsTr("Listening for nearby devices")
@@ -46,6 +47,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Setup")
+
             RowButton {
                 icon: "security"
                 text: qsTr("Quick Share setup")
@@ -58,6 +60,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Startup")
+
             ToggleRow {
                 text: qsTr("Start automatically")
                 subtext: qsTr("Turn Quick Share on when the shell starts")
@@ -69,6 +72,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Transfers")
+
             InfoRow {
                 icon: "download"
                 label: qsTr("Received files")

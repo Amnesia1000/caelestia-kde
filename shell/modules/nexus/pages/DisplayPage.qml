@@ -207,6 +207,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Input")
+
             NavRow {
                 icon: "mouse"
                 label: qsTr("Mouse & touchpad")

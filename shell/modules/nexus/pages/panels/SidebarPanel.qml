@@ -31,6 +31,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("General")
+
             ToggleRow {
                 text: qsTr("Enabled")
                 subtext: qsTr("Show the sidebar at the edge of the screen")
@@ -89,6 +90,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Sidebar Tabs")
+
             SelectRow {
                 label: qsTr("Open on")
                 subtext: qsTr("Tab shown when the sidebar opens")

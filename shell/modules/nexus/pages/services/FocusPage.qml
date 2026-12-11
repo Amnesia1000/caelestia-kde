@@ -102,6 +102,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Focus")
+
             ToggleRow {
                 text: qsTr("Focus sessions")
                 subtext: qsTr("Turn notifications off by themselves on a schedule")
@@ -133,6 +134,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Schedules")
+
             Repeater {
                 model: root.schedules
 
@@ -301,6 +303,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Allowed through")
+
             InfoRow {
                 icon: "info"
                 subtext: qsTr("Notifications from these apps still pop up during a focus session.")

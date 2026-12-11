@@ -72,6 +72,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Calendars")
+
             ConnectedRect {
                 Layout.fillWidth: true
                 implicitHeight: helper.implicitHeight + Tokens.padding.medium * 2
@@ -196,6 +197,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Agenda")
+
             SelectRow {
                 Layout.fillWidth: true
                 label: qsTr("Look ahead")

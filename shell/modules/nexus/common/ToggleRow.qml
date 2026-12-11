@@ -14,10 +14,6 @@ SettingsRow {
     readonly property alias checked: toggle.checked
     readonly property alias indicator: toggle
 
-    // The whole row is the target, not just the switch.
-    rowClickable: true
-    badge: root.beta ? qsTr("Beta") : ""
-
     signal toggled
 
     function toggle(): void {
@@ -27,6 +23,10 @@ SettingsRow {
     function activate(): void {
         root.toggle();
     }
+
+    // The whole row is the target, not just the switch.
+    rowClickable: true
+    badge: root.beta ? qsTr("Beta") : ""
 
     onClicked: root.toggle()
 

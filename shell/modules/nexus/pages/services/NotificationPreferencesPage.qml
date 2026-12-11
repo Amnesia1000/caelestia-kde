@@ -72,6 +72,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Display")
+
             SelectRow {
                 label: qsTr("Show popups in fullscreen")
                 subtext: qsTr("Allow notifications over fullscreen apps")
@@ -99,6 +100,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Behaviour")
+
             ToggleRow {
                 text: qsTr("Expire automatically")
                 subtext: qsTr("Dismiss notifications after their timeout")
@@ -173,6 +175,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Interaction")
+
             ToggleRow {
                 text: qsTr("Click to activate")
                 subtext: qsTr("Run the notification action or open its app on click")
@@ -214,6 +217,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Related settings")
+
             RelatedRow {
                 nState: root.nState
                 pageKey: "audio"

@@ -20,6 +20,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Main sections")
+
             NavRow {
                 icon: "workspaces"
                 label: qsTr("Workspaces")

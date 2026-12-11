@@ -55,6 +55,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Specific widgets")
+
             SelectRow {
                 label: qsTr("Pill style")
                 subtext: qsTr("Choose the shape of the specific pills")
@@ -80,6 +81,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Panel widget")
+
             SelectRow {
                 label: qsTr("Style")
                 subtext: qsTr("Speed icon or a stat pill in the panel")

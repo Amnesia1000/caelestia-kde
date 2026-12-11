@@ -29,6 +29,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Add target window")
+
             Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: contentRow.implicitHeight + Tokens.padding.medium * 2
@@ -131,6 +132,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Target window list")
+
             StyledRect {
                 Layout.fillWidth: true
                 Layout.fillHeight: true

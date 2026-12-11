@@ -115,11 +115,11 @@ PageBase {
                 checked: Config.background.desktopClock.invertColors
                 onToggled: GlobalConfig.background.desktopClock.invertColors = checked
             }
-        
         }
 
         SettingsSection {
             title: qsTr("Desktop lyrics")
+
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 0
@@ -297,7 +297,6 @@ PageBase {
                 checked: Config.background.musicSnowfall.enabled
                 onToggled: GlobalConfig.background.musicSnowfall.enabled = checked
             }
-        
         }
 
         SettingsSection {
@@ -313,7 +312,6 @@ PageBase {
                 checked: Config.background.desktopShapes.autoHide
                 onToggled: GlobalConfig.background.desktopShapes.autoHide = checked
             }
-        
         }
     }
 }

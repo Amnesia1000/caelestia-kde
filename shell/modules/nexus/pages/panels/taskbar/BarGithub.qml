@@ -84,6 +84,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Configuration")
+
             InfoRow {
                 icon: root.githubStatusIcon
                 iconColour: root.githubStatusColour

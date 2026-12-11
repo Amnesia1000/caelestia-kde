@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import "../../session/sessionLabels.js" as SessionLabels
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
@@ -10,7 +11,6 @@ import qs.components.images
 import qs.services
 import qs.utils
 import qs.modules.nexus.common
-import "../../session/sessionLabels.js" as SessionLabels
 
 ColumnLayout {
     id: root

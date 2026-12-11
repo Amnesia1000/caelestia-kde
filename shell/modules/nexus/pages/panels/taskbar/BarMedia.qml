@@ -18,6 +18,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Configuration")
+
             ToggleRow {
                 text: qsTr("Background")
                 subtext: qsTr("Render a solid background behind the widget")
@@ -76,6 +77,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Widget")
+
             StepperRow {
                 label: qsTr("Max title length")
                 subtext: qsTr("Character count before the track title is cut off")

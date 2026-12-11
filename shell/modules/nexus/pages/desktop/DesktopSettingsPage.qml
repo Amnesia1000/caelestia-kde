@@ -41,6 +41,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Desktop Settings")
+
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Disable Quickshell desktop")

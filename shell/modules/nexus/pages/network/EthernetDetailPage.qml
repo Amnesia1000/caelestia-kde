@@ -80,6 +80,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Connection")
+
             InfoRow {
                 icon: "link"
                 label: qsTr("Status")

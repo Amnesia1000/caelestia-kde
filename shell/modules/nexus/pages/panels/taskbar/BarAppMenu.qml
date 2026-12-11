@@ -19,6 +19,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("General Settings")
+
             ToggleRow {
                 text: qsTr("Enable component")
                 subtext: qsTr("Display the focused application's menu in the bar")
@@ -106,6 +107,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Display")
+
             StepperRow {
                 label: qsTr("Max title length")
                 subtext: qsTr("Maximum characters to display for the application name")

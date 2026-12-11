@@ -102,6 +102,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("General")
+
             ToggleRow {
                 text: qsTr("Enable dock panel")
                 subtext: qsTr("Standalone dock panel; different from bar's dock component.")
@@ -113,6 +114,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Position & Alignment")
+
             SelectRow {
                 label: qsTr("Screen edge")
                 subtext: qsTr("Position of the floating dock on the screen")
@@ -146,6 +148,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Behavior & Visibility")
+
             ToggleRow {
                 text: qsTr("Always visible")
                 subtext: qsTr("Keep the dock visible on screen at all times instead of auto-hiding")
@@ -219,6 +222,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Window Management")
+
             SelectRow {
                 label: qsTr("Window grouping")
                 subtext: qsTr("How multiple windows of the same app share a dock icon")
@@ -247,6 +251,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Dimensions & Sizing")
+
             ToggleRow {
                 text: qsTr("Island mode")
                 subtext: qsTr("Detach the dock from screen edges into a floating island pill")
@@ -334,6 +339,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Appearance & Magnification")
+
             ToggleRow {
                 text: qsTr("Icon magnification on hover")
                 subtext: qsTr("Smoothly magnify icons and their neighbours under the mouse pointer")
@@ -420,6 +426,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Labels")
+
             SelectRow {
                 label: qsTr("Show labels")
                 subtext: qsTr("Display text label next to each dock application icon")

@@ -9,8 +9,8 @@ import qs.components
 import qs.components.controls
 import qs.components.filedialog
 import qs.utils
-import qs.modules.nexus.common
 import qs.modules.launcher.services
+import qs.modules.nexus.common
 
 PageBase {
     id: root
@@ -75,6 +75,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("General")
+
             ToggleRow {
                 text: qsTr("Enabled")
                 reset: ({ node: GlobalConfig.launcher, setting: "enabled" })
@@ -223,6 +224,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Display")
+
             ToggleRow {
                 text: qsTr("Browse apps when search is empty")
                 subtext: qsTr("Show the categorized app grid in the launcher when the search field is empty.")
@@ -319,6 +321,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Behavior")
+
             ToggleRow {
                 text: qsTr("Vim keybinds")
                 subtext: qsTr("Navigate results with Ctrl+hjkl")
@@ -338,6 +341,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Fuzzy search")
+
             ToggleRow {
                 text: qsTr("Apps")
                 reset: ({ node: GlobalConfig.launcher.useFuzzy, setting: "apps" })

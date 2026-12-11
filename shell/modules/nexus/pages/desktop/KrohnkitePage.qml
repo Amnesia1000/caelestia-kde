@@ -266,6 +266,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Ignored window classes")
+
             ConnectedRect {
                 Layout.fillWidth: true
                 implicitHeight: colLayout.implicitHeight + colLayout.anchors.margins * 2
@@ -323,6 +324,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Enabled Layouts")
+
             ToggleRow {
                 text: qsTr("Binary Tree")
                 subtext: qsTr("Splits the screen in half recursively")

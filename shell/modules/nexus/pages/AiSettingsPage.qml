@@ -515,6 +515,7 @@ exit $status`]
 
         SettingsSection {
             title: qsTr("Local provider")
+
             ToggleRow {
                 last: !GlobalConfig.ai.enableOllama
                 text: qsTr("Ollama")
@@ -555,6 +556,7 @@ exit $status`]
 
         SettingsSection {
             title: qsTr("Claude")
+
             ToggleRow {
                 text: qsTr("Claude Code")
                 subtext: qsTr("Uses the Claude CLI and your Claude login")
@@ -583,6 +585,7 @@ exit $status`]
 
         SettingsSection {
             title: qsTr("Other providers")
+
             ToggleRow {
                 text: qsTr("OpenAI")
                 subtext: qsTr("Pay-per-token API with an OpenAI key")
@@ -635,6 +638,7 @@ exit $status`]
         SettingsSection {
             title: qsTr("API keys")
             visible: GlobalConfig.ai.enableClaude
+
             ApiKeyField {
                 visible: GlobalConfig.ai.enableClaude
                 value: root.apiKeyFor("claude")
@@ -681,6 +685,7 @@ exit $status`]
         SettingsSection {
             title: qsTr("Claude Code")
             visible: GlobalConfig.ai.enableClaudeCode
+
             InfoRow {
                 visible: GlobalConfig.ai.enableClaudeCode
                 label: qsTr("Status")
@@ -731,6 +736,7 @@ exit $status`]
         SettingsSection {
             title: qsTr("Claude accounts")
             visible: GlobalConfig.ai.enableClaudeCode
+
             Repeater {
                 model: root.accounts()
 
@@ -830,6 +836,7 @@ exit $status`]
 
         SettingsSection {
             title: qsTr("Sidebar integration")
+
             ToggleRow {
                 text: qsTr("Show News tab")
                 subtext: qsTr("Show the News tab in the sidebar")
@@ -849,6 +856,7 @@ exit $status`]
 
         SettingsSection {
             title: qsTr("History")
+
             ToggleRow {
                 text: qsTr("Save chat history")
                 subtext: qsTr("Keep conversations between sessions; the sidebar's clear button removes what was already saved")

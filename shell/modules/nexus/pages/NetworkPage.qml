@@ -62,6 +62,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Sign-in required")
             visible: Connectivity.portal
+
             NavRow {
                 visible: Connectivity.portal
                 icon: "wifi_tethering"
@@ -133,6 +134,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("VPN connections")
+
             ItemList {
                 id: vpnList
 
@@ -495,6 +497,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Advanced")
+
             StepperRow {
                 label: qsTr("Wi-Fi rescan")
                 subtext: qsTr("How often available networks are rescanned (seconds)")

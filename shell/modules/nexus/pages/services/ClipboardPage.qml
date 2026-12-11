@@ -35,6 +35,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Behavior")
+
             SelectRow {
                 label: qsTr("Default clipboard")
                 subtext: qsTr("Which clipboard panel Meta+V opens")

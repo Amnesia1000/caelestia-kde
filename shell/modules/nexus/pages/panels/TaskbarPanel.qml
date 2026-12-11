@@ -72,6 +72,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Behavior")
+
             ToggleRow {
                 text: qsTr("Persistent")
                 subtext: qsTr("Keep the bar visible at all times")
@@ -156,6 +157,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Per-monitor position")
             visible: root.perMonitorRows.length > 0
+
             Repeater {
                 id: perMonitorRepeater
 
@@ -187,6 +189,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Scaling")
+
             StepperRow {
                 label: qsTr("Bar scale")
                 subtext: qsTr("Scales taskbar thickness and component sizing")
@@ -244,6 +247,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Components")
+
             NavRow {
                 icon: "view_agenda"
                 label: qsTr("Toggle & Rearrange")
@@ -261,6 +265,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Scroll actions")
+
             ToggleRow {
                 text: qsTr("Workspaces")
                 subtext: qsTr("Scroll over the workspace indicator to switch workspaces")

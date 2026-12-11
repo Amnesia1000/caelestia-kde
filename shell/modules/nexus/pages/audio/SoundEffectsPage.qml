@@ -133,6 +133,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Notifications")
+
             StepperRow {
                 label: qsTr("Notification volume")
                 subtext: Math.round(value * 100) + "%"
@@ -170,6 +171,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Interface")
+
             ToggleRow {
                 text: qsTr("Enable sound effects")
                 reset: ({ node: GlobalConfig.audio.sounds, setting: "enabled" })

@@ -93,6 +93,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Connection")
             visible: root.isActive
+
             InfoRow {
                 icon: "signal_wifi_4_bar"
                 label: qsTr("Signal")
@@ -141,6 +142,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Behaviour")
             first: !root.isActive
+
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Connect automatically")

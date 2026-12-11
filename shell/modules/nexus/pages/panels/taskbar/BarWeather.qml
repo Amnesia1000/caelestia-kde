@@ -36,6 +36,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Units")
+
             SelectRow {
                 label: qsTr("Temperature")
                 subtext: qsTr("Units for weather temperatures")

@@ -104,6 +104,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Activation")
+
             ToggleRow {
                 text: qsTr("Enable overview")
                 reset: ({ node: GlobalConfig.overview, setting: "enabled" })
@@ -145,6 +146,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Corners")
+
             ToggleRow {
                 text: qsTr("Top-Left corner")
                 reset: ({ node: GlobalConfig.overview, setting: "hoverTopLeft" })
@@ -173,6 +175,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Behavior")
+
             SelectRow {
                 label: qsTr("Window layout style")
                 subtext: qsTr("Choose the layout algorithm used in the overview")
@@ -227,6 +230,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Animations")
+
             SelectRow {
                 label: qsTr("Animation easing type")
                 subtext: qsTr("Choose the easing curve for overview animations")

@@ -140,6 +140,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Custom commands")
+
             StyledTextField {
                 id: connectField
 

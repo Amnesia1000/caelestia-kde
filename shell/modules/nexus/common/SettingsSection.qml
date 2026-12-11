@@ -26,8 +26,34 @@ ColumnLayout {
 
     default property alias content: inner.data
 
+    // Rows are created late (repeaters, loaders), so the outer radii and the
+    // dividers are derived from whatever is actually in the group rather than
+    // passed in by every call site.
+    function syncRows(): void {
+        if (!inner)
+            return;
+
+        const rows = [];
+        for (let i = 0; i < inner.children.length; i++) {
+            const child = inner.children[i];
+            if (!child || child.first === undefined || child.last === undefined)
+                continue;
+            if (!child.visible)
+                continue;
+            rows.push(child);
+        }
+
+        for (let i = 0; i < rows.length; i++) {
+            rows[i].first = i === 0;
+            rows[i].last = i === rows.length - 1;
+            rows[i].showDivider = i > 0;
+        }
+    }
+
     Layout.fillWidth: true
     spacing: Tokens.spacing.extraSmall
+    onChildrenChanged: Qt.callLater(root.syncRows)
+    Component.onCompleted: root.syncRows()
 
     StyledText {
         visible: root.hasHeading
@@ -74,32 +100,5 @@ ColumnLayout {
         color: Colours.palette.m3onSurfaceVariant
         font: NexusStyle.secondaryFont
         wrapMode: Text.Wrap
-    }
-
-    onChildrenChanged: Qt.callLater(root.syncRows)
-    Component.onCompleted: root.syncRows()
-
-    // Rows are created late (repeaters, loaders), so the outer radii and the
-    // dividers are derived from whatever is actually in the group rather than
-    // passed in by every call site.
-    function syncRows(): void {
-        if (!inner)
-            return;
-
-        const rows = [];
-        for (let i = 0; i < inner.children.length; i++) {
-            const child = inner.children[i];
-            if (!child || child.first === undefined || child.last === undefined)
-                continue;
-            if (!child.visible)
-                continue;
-            rows.push(child);
-        }
-
-        for (let i = 0; i < rows.length; i++) {
-            rows[i].first = i === 0;
-            rows[i].last = i === rows.length - 1;
-            rows[i].showDivider = i > 0;
-        }
     }
 }

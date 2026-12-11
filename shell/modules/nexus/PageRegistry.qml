@@ -1,8 +1,8 @@
 pragma Singleton
 
+import "../../utils/scripts/fzf.js" as Fzf
 import QtQuick
 import qs.utils
-import "../../utils/scripts/fzf.js" as Fzf
 import qs.modules.nexus
 
 QtObject {

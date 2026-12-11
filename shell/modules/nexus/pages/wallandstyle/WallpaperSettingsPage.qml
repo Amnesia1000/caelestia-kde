@@ -348,7 +348,6 @@ PageBase {
                 status: qsTr("Use the shared wallpaper on every monitor again")
                 onClicked: Wallpapers.clearScreenWallpapers()
             }
-        
         }
 
         SettingsSection {
@@ -375,7 +374,6 @@ PageBase {
                 onMoved: v => root.setFallbackOption("wallpaperRecolorStrength", v, false)
                 onReleased: () => GlobalConfig.save()
             }
-        
         }
 
         SettingsSection {
@@ -421,12 +419,12 @@ PageBase {
                 checked: Config.background.videoWallpaperMuteOnMedia
                 onToggled: root.setFallbackOption("videoWallpaperMuteOnMedia", checked)
             }
-        
         }
 
         SettingsSection {
             title: qsTr("Playlists & Automation")
             visible: !root.isPlasma
+
             ColumnLayout {
                 visible: root.isSkwd
                 Layout.fillWidth: true
@@ -509,7 +507,6 @@ PageBase {
                 onKeybindEdited: newKey => KeybindsModel.setKey("wallpaper", newKey)
                 onResetClicked: KeybindsModel.resetKey("wallpaper")
             }
-        
         }
     }
 }

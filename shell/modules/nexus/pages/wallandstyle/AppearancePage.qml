@@ -20,13 +20,13 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    isSubPage: true
-    title: qsTr("Theme & Effects")
-
     readonly property bool dirty: {
         const nodes = [GlobalConfig.appearance, GlobalConfig.border, GlobalConfig.appearance.rounding, GlobalConfig.appearance.transparency, GlobalConfig.appearance.anim.durations];
         return nodes.some(n => n.overrides.length > 0);
     }
+
+    isSubPage: true
+    title: qsTr("Theme & Effects")
 
     headerActions: [
         IconTextButton {
@@ -74,8 +74,9 @@ PageBase {
         SettingsSection {
             id: bbdxContainer
 
-            title: qsTr("Theme")
             property bool isBbdxEnabled: false
+
+            title: qsTr("Theme")
 
             Process {
                 id: bbdxCheck

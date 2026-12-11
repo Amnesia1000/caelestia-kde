@@ -213,6 +213,7 @@ PageBase {
             SettingsSection {
                 title: qsTr("Shell Plugins")
                 visible: root.bundledCount > 0
+
                 Repeater {
                     id: bundledRepeater
 
@@ -286,6 +287,7 @@ PageBase {
                 title: qsTr("User Installed")
                 first: root.bundledCount === 0
                 visible: root.userCount > 0
+
                 Repeater {
                     id: userRepeater
 
@@ -395,6 +397,7 @@ PageBase {
 
             SettingsSection {
                 title: qsTr("Install from source")
+
                 TextFieldRow {
                     id: sourceUrlField
 
@@ -477,6 +480,7 @@ PageBase {
             SettingsSection {
                 title: qsTr("Available Plugins")
                 visible: storeRepeater.count > 0 && !PluginStore.error
+
                 Repeater {
                     id: storeRepeater
 

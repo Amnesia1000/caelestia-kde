@@ -102,6 +102,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Design & Style")
+
             SelectRow {
                 label: qsTr("Design")
                 subtext: qsTr("Visual style for hardware buttons (volume, brightness)")
@@ -153,6 +154,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Monitors")
+
             ToggleRow {
                 text: qsTr("Enabled")
                 subtext: qsTr("Enable on-screen display popups")
@@ -196,6 +198,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Timing")
+
             StepperRow {
                 label: qsTr("Hide delay")
                 subtext: qsTr("Seconds before the indicator hides")
@@ -225,6 +228,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Edge drawer")
+
             ToggleRow {
                 text: qsTr("Show on hover")
                 subtext: qsTr("Reveal the edge drawer when the cursor reaches the screen edge")

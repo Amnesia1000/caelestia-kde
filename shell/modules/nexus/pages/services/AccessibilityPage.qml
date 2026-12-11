@@ -71,6 +71,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Motion")
+
             ToggleRow {
                 text: qsTr("Reduce motion")
                 subtext: qsTr("Land every animation immediately instead of animating it")
@@ -110,6 +111,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Screen reader")
+
             ConnectedRect {
                 Layout.fillWidth: true
                 implicitHeight: readerRow.implicitHeight + Tokens.padding.medium * 2

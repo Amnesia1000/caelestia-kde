@@ -1,10 +1,10 @@
+import "../../../utilities/toasts/corner.js" as Corner
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import qs.components.controls
 import qs.services
 import qs.modules.nexus.common
-import "../../../utilities/toasts/corner.js" as Corner
 
 PageBase {
     id: root
@@ -62,6 +62,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Appearance")
+
             SelectRow {
                 label: qsTr("Show toasts in fullscreen")
                 subtext: qsTr("Allow toasts over fullscreen apps")
@@ -106,6 +107,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Sound")
+
             NavRow {
                 icon: "volume_up"
                 label: qsTr("Notification sounds")

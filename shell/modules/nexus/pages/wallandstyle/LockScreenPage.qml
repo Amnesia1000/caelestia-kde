@@ -140,6 +140,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Wallpaper")
+
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Sync with desktop wallpaper")
@@ -192,6 +193,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Authentication")
+
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Fingerprint unlock")
@@ -225,6 +227,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("General")
+
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Lock screen transitions")
@@ -308,6 +311,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Session icons")
+
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Sleep")

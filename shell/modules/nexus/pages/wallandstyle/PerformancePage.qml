@@ -69,12 +69,12 @@ PageBase {
                     onClicked: root.requestPreset(modelData.id)
                 }
             }
-        
         }
 
         SettingsSection {
             title: qsTr("Your settings")
             visible: PerformancePresets.hasSnapshot
+
             RowButton {
                 visible: PerformancePresets.hasSnapshot
                 icon: "settings_backup_restore"

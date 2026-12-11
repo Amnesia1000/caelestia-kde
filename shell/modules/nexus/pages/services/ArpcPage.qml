@@ -56,6 +56,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Broadcast settings")
+
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Enable rich presence")
@@ -98,6 +99,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("SteamGridDB integration")
+
             Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: contentRow.implicitHeight + Tokens.padding.medium * 2
@@ -178,6 +180,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Target windows picker")
+
             WindowPickerRow {
                 Layout.fillWidth: true
                 icon: "touch_app"
@@ -330,6 +333,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Hidden Steam games")
+
             WindowPickerRow {
                 Layout.fillWidth: true
                 icon: "visibility_off"
@@ -430,6 +434,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Manual custom presence")
+
             ToggleRow {
                 text: qsTr("Enable manual override")
                 subtext: qsTr("Force broadcast this custom presence and ignore all other apps")

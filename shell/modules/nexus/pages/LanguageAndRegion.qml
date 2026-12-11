@@ -105,6 +105,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Language")
+
             Variants {
                 id: languageVariants
 
@@ -134,6 +135,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Weather")
+
             ConnectedRect {
                 Layout.fillWidth: true
                 implicitHeight: weatherContent.implicitHeight + Tokens.padding.largeIncreased * 2
@@ -369,6 +371,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Units")
+
             SelectRow {
                 label: qsTr("Temperature")
                 subtext: qsTr("Units for weather temperatures")
@@ -396,6 +399,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Time & date")
+
             SelectRow {
                 label: qsTr("Clock format")
                 subtext: qsTr("How times are shown across the shell")

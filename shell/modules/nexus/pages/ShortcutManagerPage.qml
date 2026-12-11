@@ -156,6 +156,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Shell UI")
             visible: root.shellShortcuts.length > 0
+
             Repeater {
                 model: root.shellShortcuts
                 delegate: ShortcutRow {
@@ -181,6 +182,7 @@ PageBase {
             title: qsTr("Applications")
             first: root.shellShortcuts.length === 0
             visible: root.appShortcuts.length > 0
+
             Repeater {
                 model: root.appShortcuts
                 delegate: ShortcutRow {
@@ -205,6 +207,7 @@ PageBase {
             title: qsTr("Workspaces")
             first: root.shellShortcuts.length === 0 && root.appShortcuts.length === 0
             visible: root.workspaceShortcuts.length > 0
+
             Repeater {
                 model: root.workspaceShortcuts
                 delegate: ShortcutRow {
@@ -229,6 +232,7 @@ PageBase {
             title: qsTr("Window tiling")
             first: root.shellShortcuts.length === 0 && root.appShortcuts.length === 0 && root.workspaceShortcuts.length === 0
             visible: Config.general.krohnkiteEnabled && root.tilingShortcuts.length > 0
+
             Repeater {
                 model: Config.general.krohnkiteEnabled ? root.tilingShortcuts : []
                 delegate: ShortcutRow {

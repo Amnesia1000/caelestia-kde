@@ -39,6 +39,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Default applications")
+
             ToggleRow {
                 id: systemDefaultsToggle
 
@@ -114,6 +115,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Library")
+
             NavRow {
                 icon: "apps"
                 label: qsTr("All apps")
@@ -124,6 +126,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Search")
+
             SelectRow {
                 Layout.fillWidth: true
                 label: qsTr("Web search engine")

@@ -96,6 +96,7 @@ ColumnLayout {
 
     SettingsSection {
         title: qsTr("IPv4")
+
         SelectRow {
             id: methodSelect
 

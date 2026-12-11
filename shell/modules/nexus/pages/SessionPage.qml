@@ -45,6 +45,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("General")
+
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Enabled")

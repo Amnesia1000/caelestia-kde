@@ -18,6 +18,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Configuration")
+
             ToggleRow {
                 text: qsTr("Show screenshot buttons")
                 subtext: qsTr("Show region/window/screen capture buttons")

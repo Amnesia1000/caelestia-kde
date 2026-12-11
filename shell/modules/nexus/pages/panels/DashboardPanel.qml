@@ -88,6 +88,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("General")
+
             ToggleRow {
                 text: qsTr("Enabled")
                 reset: ({ node: GlobalConfig.dashboard, setting: "enabled" })
@@ -134,6 +135,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Tabs")
+
             ToggleRow {
                 text: qsTr("Dashboard")
                 reset: ({ node: GlobalConfig.dashboard, setting: "showDashboard" })
@@ -232,6 +234,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Performance widgets")
+
             ToggleRow {
                 text: qsTr("Battery")
                 reset: ({ node: GlobalConfig.dashboard.performance, setting: "showBattery" })
@@ -277,6 +280,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Behavior")
+
             StepperRow {
                 label: qsTr("Hover trigger depth")
                 subtext: qsTr("Distance in from the screen edge that opens the dashboard")
@@ -313,6 +317,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Refresh")
+
             StepperRow {
                 label: qsTr("Media refresh")
                 subtext: qsTr("How often the media position updates (ms)")

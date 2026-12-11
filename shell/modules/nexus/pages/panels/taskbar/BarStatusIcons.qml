@@ -18,6 +18,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Layout")
+
             NavRow {
                 icon: "reorder"
                 label: qsTr("Toggle & rearrange")
@@ -28,6 +29,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Network")
+
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Wi-Fi")

@@ -17,12 +17,12 @@ SettingsRow {
     property string pageKey: ""
     property int pageIdx: -1
 
-    rowClickable: true
-    rowActivatable: true
-
     function activate(): void {
         root.clicked(null);
     }
+
+    rowClickable: true
+    rowActivatable: true
 
     MaterialIcon {
         Layout.alignment: Qt.AlignVCenter

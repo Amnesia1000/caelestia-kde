@@ -84,6 +84,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Trigger")
+
             ToggleRow {
                 text: qsTr("Enabled")
                 reset: ({ node: GlobalConfig.utilities, setting: "enabled" })
@@ -142,6 +143,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Panel content")
             visible: root.drawerEnabled
+
             ToggleRow {
                 visible: root.drawerEnabled
                 text: qsTr("Screen Capture")
@@ -182,6 +184,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Quick toggle content")
             visible: root.drawerEnabled
+
             ToggleRow {
                 visible: root.drawerEnabled
                 text: qsTr("Custom order")
@@ -256,6 +259,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Connectivity")
             visible: root.drawerEnabled && !root.customOrder
+
             Repeater {
                 id: connectivityRepeater
 
@@ -271,6 +275,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Tools")
             visible: root.drawerEnabled && !root.customOrder
+
             Repeater {
                 id: toolRepeater
 
@@ -286,6 +291,7 @@ PageBase {
         SettingsSection {
             title: qsTr("System")
             visible: root.drawerEnabled && !root.customOrder
+
             Repeater {
                 id: systemRepeater
 

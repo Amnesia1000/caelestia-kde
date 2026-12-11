@@ -24,6 +24,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Output")
+
             SliderRow {
                 icon: Icons.getVolumeIcon(Audio.volume, Audio.muted)
                 label: qsTr("Output")
@@ -58,6 +59,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Input")
+
             SliderRow {
                 icon: Icons.getMicVolumeIcon(Audio.sourceVolume, Audio.sourceMuted)
                 label: qsTr("Input")
@@ -86,6 +88,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Device Profiles")
+
             Repeater {
                 model: Audio.cards
 
@@ -118,6 +121,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Apps")
+
             NavRow {
                 icon: "tune"
                 label: qsTr("App volumes")
@@ -128,6 +132,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Customization")
+
             NavRow {
                 icon: "volume_up"
                 label: qsTr("Sounds")

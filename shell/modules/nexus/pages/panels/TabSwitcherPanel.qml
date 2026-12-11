@@ -78,6 +78,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("General")
+
             ToggleRow {
                 last: !Config.tabSwitch.enabled
                 text: qsTr("Window switcher")
@@ -117,6 +118,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Behavior")
+
             ToggleRow {
                 text: qsTr("Filter by current desktop")
                 subtext: qsTr("Only show windows belonging to the active virtual desktop")
@@ -150,6 +152,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Display")
+
             SelectRow {
                 label: qsTr("Layout")
                 subtext: qsTr("Carousel: a single horizontally scrolling row of previews. Grid: previews arranged like the overview, keeping each window's shape and position")

@@ -67,10 +67,13 @@ PageBase {
             type: root.dirty ? TextButton.Filled : TextButton.Tonal
             enabled: root.dirty
             onClicked: {
-                GlobalConfig.appearance.font.resetOption("followSystemScale");
-                GlobalConfig.appearance.font.resetOption("scale");
-                GlobalConfig.appearance.spacing.resetOption("scale");
-                GlobalConfig.appearance.padding.resetOption("scale");
+                const font = GlobalConfig.appearance.font;
+                const spacing = GlobalConfig.appearance.spacing;
+                const padding = GlobalConfig.appearance.padding;
+                font.resetOption("followSystemScale");
+                font.resetOption("scale");
+                spacing.resetOption("scale");
+                padding.resetOption("scale");
             }
         }
     ]

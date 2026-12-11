@@ -76,6 +76,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Icons")
+
             StyledText {
                 Layout.fillWidth: true
                 Layout.leftMargin: Tokens.padding.small

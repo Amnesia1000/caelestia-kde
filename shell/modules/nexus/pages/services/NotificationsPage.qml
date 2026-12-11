@@ -16,6 +16,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Delivery")
+
             NavRow {
                 icon: "notifications"
                 label: qsTr("Notification Behaviour")
@@ -33,6 +34,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Automation")
+
             NavRow {
                 icon: "tune"
                 label: qsTr("System toast events")

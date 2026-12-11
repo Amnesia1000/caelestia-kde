@@ -25,6 +25,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("At log-in")
+
             StyledText {
                 Layout.fillWidth: true
                 visible: root.entries.length === 0

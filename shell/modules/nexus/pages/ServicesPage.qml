@@ -101,6 +101,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Media & lyrics")
+
             SelectRow {
                 label: qsTr("Lyrics backend")
                 subtext: qsTr("Source used to fetch synced lyrics")
@@ -144,6 +145,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Input increments")
+
             StepperRow {
                 label: qsTr("Volume step")
                 subtext: qsTr("Amount the volume changes per scroll (%)")
@@ -180,6 +182,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Timers")
+
             Variants {
                 id: alarmSoundVariants
 
@@ -209,6 +212,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Service tuning")
+
             NavRow {
                 icon: "chat"
                 label: qsTr("Discord Rich Presence")
@@ -248,6 +252,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Calendar")
+
             NavRow {
                 icon: "calendar_month"
                 label: qsTr("Calendars & agenda")
@@ -258,6 +263,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("System")
+
             NavRow {
                 icon: "print"
                 label: qsTr("Printers")
