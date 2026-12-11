@@ -520,7 +520,14 @@ QtObject {
         },
         {
             label: qsTr("Icon size"),
-            description: qsTr("Size of app icons in the dock"),
+            description: qsTr("Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "barDock"
+        },
+        {
+            label: qsTr("Background"),
+            description: qsTr("Render a solid background behind the dock"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "barDock"
@@ -570,6 +577,13 @@ QtObject {
         {
             label: qsTr("Window grouping"),
             description: qsTr("Whether an app's windows share one icon, put only the first window on the pinned icon, or each get their own"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "barDock"
+        },
+        {
+            label: qsTr("Preview on hover"),
+            description: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "barDock"
@@ -1565,6 +1579,13 @@ QtObject {
         {
             label: qsTr("Filter by current desktop"),
             description: qsTr("Only show applications and windows belonging to the active virtual workspace"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Preview on hover"),
+            description: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"

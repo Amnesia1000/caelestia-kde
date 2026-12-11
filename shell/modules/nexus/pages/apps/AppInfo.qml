@@ -16,7 +16,7 @@ PageBase {
     readonly property DesktopEntry app: nState.selectedApp
     readonly property bool favouriteByRegex: app && Strings.testRegexPatterns(GlobalConfig.launcher.favouriteApps, app.id)
     readonly property bool hiddenByRegex: app && Strings.testRegexPatterns(GlobalConfig.launcher.hiddenApps, app.id)
-    readonly property bool pinnedToDockByRegex: app && DockManager.pinnedByPattern(app.id)
+    readonly property bool pinnedToDockByRegex: app && DockManager.pinnedByPattern(app.id, DockManager.configuredDock)
 
     onAppChanged: {
         if (!app)
@@ -73,14 +73,14 @@ PageBase {
                 text: qsTr("Pin to dock")
                 subtext: root.pinnedToDockByRegex ? qsTr("Pinned by a pattern instead of this switch") : qsTr("Show on the dock even when not running")
                 enabled: !root.pinnedToDockByRegex
-                checked: root.app && DockManager.isPinned(root.app.id)
+                checked: root.app && DockManager.isPinned(root.app.id, DockManager.configuredDock)
                 onToggled: {
                     if (!root.app?.id)
                         return;
                     if (checked)
-                        DockManager.pinApp(root.app.id);
+                        DockManager.pinApp(root.app.id, DockManager.configuredDock);
                     else
-                        DockManager.unpinApp(root.app.id);
+                        DockManager.unpinApp(root.app.id, DockManager.configuredDock);
                 }
             }
         }

@@ -26,15 +26,10 @@ Item {
 
     property real padding: Tokens.padding.medium
 
-    readonly property real rawScale: !isNaN(Config.bar.scale) ? Config.bar.scale : 1.0
-    readonly property real scaleFactor: rawScale < 1.0 ? Math.sqrt(Math.max(0.1, rawScale)) : rawScale
-    readonly property int barThickness: Math.round(Tokens.sizes.bar.innerWidth * scaleFactor)
-    readonly property int baseThickness: Tokens.sizes.bar.innerWidth
-    readonly property int effectiveThickness: rawScale < 1.0 ? baseThickness : barThickness
-    readonly property real configuredItemSize: Math.max(16, Math.min(effectiveThickness, Config.bar.dock.iconSize || 32))
-    // Icon size of a dock item. Derived from the configured item size rather than the
-    // delegate's laid-out width, which is still 0 while the delegate is being created.
-    readonly property real iconSize: Math.round(configuredItemSize * 0.7 / 2) * 2
+    readonly property real configuredItemSize: Math.max(16, Math.min(bar.thickness, Config.bar.dock.iconSize))
+    readonly property real iconRatio: Config.bar.dock.magnification ? Math.min(0.75, 1 / Math.max(1, Config.bar.dock.maxMagnification)) : 0.85
+    // Rounded down to an even number: crisp on pixel boundaries and still inside the tile.
+    readonly property real iconSize: Math.floor(configuredItemSize * iconRatio / 2) * 2
     // The launcher tile is drawn as the list header, so it takes a slot of its own:
     // the container has to ask for room for it and the pointer maths has to skip it.
     readonly property bool launcherShown: Config.bar.dock.showLauncher
@@ -58,7 +53,8 @@ Item {
             root.spacing,
             bar.isHorizontal ? listView.width : listView.height,
             bar.isHorizontal ? listView.contentX : listView.contentY,
-            Config.bar.position
+            Config.bar.position,
+            "bar"
         );
     }
 
@@ -176,15 +172,15 @@ Item {
     StyledRect {
         id: container
 
-        property int __itemCount: DockManager.dock(root.screenName).count + root.launcherSlots
+        property int __itemCount: DockManager.dock(root.screenName, "bar").count + root.launcherSlots
         property real itemSize: root.configuredItemSize
         property real __computedContentWidth: __itemCount > 0 ? __itemCount * itemSize + (__itemCount - 1) * root.spacing : 0
 
+        // The bar draws its rows zone by zone; ask each zone what it holds rather than
+        // for a list the bar never had, or the dock would read as middle wherever it sits.
         property string currentZone: {
-            if (!bar) return "middle";
-            if (bar.leftEntries.some(e => e.id === "dock")) return "left";
-            if (bar.rightEntries.some(e => e.id === "dock")) return "right";
-            return "middle";
+            const zone = bar.zones.find(z => z.entries.some(e => e.id === "dock"));
+            return zone ? zone.zone : "middle";
         }
 
         property real availableSize: {
@@ -240,7 +236,7 @@ Item {
         property int maxVerticalItems: Math.max(0, Math.floor((availableSize - padding * 2 - itemSize * 0.5) / (itemSize + spacing)))
         property real maxVerticalSize: maxVerticalItems >= 1 ? ((maxVerticalItems + 0.5) * itemSize + maxVerticalItems * spacing + padding * 2) : availableSize
 
-        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, __itemCount > 0 ? Config.bar.widgetBackgroundOpacity : 0)
+        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.dock.background && __itemCount > 0 ? Config.bar.widgetBackgroundOpacity : 0)
         radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         implicitWidth: bar.isHorizontal ? (__computedContentWidth + padding * 2) : bar.thickness
         implicitHeight: bar.isHorizontal ? bar.thickness : (__computedContentWidth + padding * 2)
@@ -332,7 +328,7 @@ Item {
                 model: DelegateModel {
                     id: visualModel
 
-                    model: DockManager.dock(root.screenName).model
+                    model: DockManager.dock(root.screenName, "bar").model
                     delegate: dockDelegate
                 }
             }
@@ -378,7 +374,7 @@ Item {
                     x: root.bar.isHorizontal ? Math.round((container.itemSize - width) / 2) : Math.round((parent.width - width) / 2)
                     y: root.bar.isHorizontal ? Math.round((parent.height - height) / 2) : Math.round((container.itemSize - height) / 2)
                     bar: root.bar
-                    iconSize: Math.round(root.configuredItemSize * 0.62)
+                    iconSize: root.iconSize
                 }
 
                 // The launcher is not an app, so it has nothing to preview: hovering it

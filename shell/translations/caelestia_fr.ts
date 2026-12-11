@@ -5431,7 +5431,7 @@
     <message>
       <location line="+1"/>
       <source>Icons</source>
-      <translation type="unfinished"/>
+      <translation>Icônes</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -5515,7 +5515,7 @@
     <message>
       <location line="+2"/>
       <source>Icons</source>
-      <translation type="unfinished"/>
+      <translation>Icônes</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -5576,7 +5576,7 @@
     <message>
       <location line="-46"/>
       <source>Icon</source>
-      <translation type="unfinished"/>
+      <translation>Icône</translation>
     </message>
   </context>
   <context>
@@ -7372,82 +7372,82 @@ Cliquez pour continuer</translation>
     <message>
       <location filename="../modules/whatsnew/Entries.qml" line="+16"/>
       <source>A Wallpaper for Each Screen</source>
-      <translation type="unfinished"/>
+      <translation>Un fond d&apos;écran par écran</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Share one wallpaper, span it across monitors, or set each screen separately. Quickshell engine only.</source>
-      <translation type="unfinished"/>
+      <translation>Partagez un fond d&apos;écran, étendez-le sur plusieurs moniteurs ou réglez chaque écran séparément. Moteur Quickshell uniquement.</translation>
     </message>
     <message>
       <location line="+8"/>
       <source>KRunner in the Launcher</source>
-      <translation type="unfinished"/>
+      <translation>KRunner dans le lanceur</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Files, places, web shortcuts, and unit conversions from KRunner appear in the launcher list as you type.</source>
-      <translation type="unfinished"/>
+      <translation>Les fichiers, emplacements, raccourcis web et conversions d&apos;unités de KRunner apparaissent dans la liste du lanceur pendant la saisie.</translation>
     </message>
     <message>
       <location line="+8"/>
       <source>Drag Pinned Apps Into Place</source>
-      <translation type="unfinished"/>
+      <translation>Placez les applications épinglées par glisser-déposer</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Pick up a pinned app in the launcher grid, drag it where you want, and the new order sticks.</source>
-      <translation type="unfinished"/>
+      <translation>Saisissez une application épinglée dans la grille du lanceur, faites-la glisser où vous voulez, et le nouvel ordre est conservé.</translation>
     </message>
     <message>
       <location line="+8"/>
       <source>Session Menu You Can Edit</source>
-      <translation type="unfinished"/>
+      <translation>Un menu de session modifiable</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Reorder the session entries, add your own command with a label and icon, or put an image or video in the menu.</source>
-      <translation type="unfinished"/>
+      <translation>Réorganisez les entrées de session, ajoutez votre propre commande avec un libellé et une icône, ou mettez une image ou une vidéo dans le menu.</translation>
     </message>
     <message>
       <location line="+8"/>
       <source>A Lock Screen That Moves</source>
-      <translation type="unfinished"/>
+      <translation>Un écran de verrouillage animé</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>The password pill scales and fades in, then the side cards follow, instead of the screen cutting to black.</source>
-      <translation type="unfinished"/>
+      <translation>Le champ du mot de passe s&apos;agrandit en fondu, puis les cartes latérales suivent, au lieu d&apos;un passage brutal au noir.</translation>
     </message>
     <message>
       <location line="+8"/>
       <source>Music on the Wallpaper</source>
-      <translation type="unfinished"/>
+      <translation>La musique sur le fond d&apos;écran</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Circular bars, a spinning vinyl record, or snowfall that reacts to music can sit on the wallpaper or a desktop widget.</source>
-      <translation type="unfinished"/>
+      <translation>Des barres circulaires, un vinyle qui tourne ou une chute de neige qui réagit à la musique peuvent s&apos;afficher sur le fond d&apos;écran ou dans un widget du bureau.</translation>
     </message>
     <message>
       <location line="+8"/>
       <source>Clipboard on Meta+V</source>
-      <translation type="unfinished"/>
+      <translation>Le presse-papiers sur Meta+V</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Meta+V or the status pill opens clipboard history in its own panel, with search, pinned entries, and a clear button.</source>
-      <translation type="unfinished"/>
+      <translation>Meta+V ou la pastille d&apos;état ouvre l&apos;historique du presse-papiers dans son propre panneau, avec recherche, entrées épinglées et bouton d&apos;effacement.</translation>
     </message>
     <message>
       <location line="+8"/>
       <source>A Bar You Can Rearrange</source>
-      <translation type="unfinished"/>
+      <translation>Une barre réorganisable</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Drag bar components from the library onto the bar, move them between zones, or drop one back to remove it.</source>
-      <translation type="unfinished"/>
+      <translation>Faites glisser des composants de la bibliothèque sur la barre, déplacez-les entre les zones, ou renvoyez-en un dans la bibliothèque pour le retirer.</translation>
     </message>
   </context>
   <context>
@@ -22608,12 +22608,12 @@ La barre disparaît pendant son exécution : le bureau et le panneau de Plasma r
     <message>
       <location line="+16"/>
       <source>Show previews</source>
-      <translation type="unfinished"/>
+      <translation>Afficher les aperçus</translation>
     </message>
     <message>
       <location line="+16"/>
       <source>Hide icons</source>
-      <translation type="unfinished"/>
+      <translation>Masquer les icônes</translation>
     </message>
     <message>
       <location line="+12"/>
@@ -23354,7 +23354,7 @@ La barre disparaît pendant son exécution : le bureau et le panneau de Plasma r
     <message>
       <location line="+16"/>
       <source>Release notes</source>
-      <translation type="unfinished"/>
+      <translation>Notes de version</translation>
     </message>
     <message>
       <location line="+9"/>
