@@ -412,7 +412,7 @@ Item {
                 recolourIcons: Config.bar.dock.recolourIcons
                 showBadges: Config.bar.dock.showBadges
                 launchingStyle: Config.bar.dock.launchingStyle ?? "circle"
-                previewOnHover: Config.bar.dock.previewOnHover
+                previewOnHover: Config.bar.dock.previewOnHover === true
                 position: Config.bar.position
                 isHorizontal: bar.isHorizontal
                 sourcePanel: "bar"

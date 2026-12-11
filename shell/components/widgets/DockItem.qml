@@ -39,7 +39,10 @@ Item {
     // under the pointer, which changes the hovered tile and makes the row flicker.
     property bool fixedTile: false
     property bool isHovered: false
-    property bool previewOnHover: true
+    // The window list waits for the context menu unless the dock asks for it on hover: a
+    // dock that has no opinion, or a config written before this setting existed, keeps it
+    // closed rather than open.
+    property bool previewOnHover: false
     property string sourcePanel: "dockPanel"
     property var popouts: null
     property var listView: null
