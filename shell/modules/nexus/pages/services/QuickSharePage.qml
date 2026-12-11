@@ -54,7 +54,7 @@ PageBase {
                 text: qsTr("Quick Share setup")
                 subtext: QuickShareSetup.status
                 trailingIcon: "chevron_right"
-                disabled: QuickShareSetup.busy
+                enabled: !(QuickShareSetup.busy)
                 onClicked: QuickShareSetup.run()
             }
         }
