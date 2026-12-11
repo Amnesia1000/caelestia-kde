@@ -244,9 +244,7 @@ Item {
             // Read here so a filter change re-runs the page, the way window changes do.
             readonly property var _appFilter: Visibilities.overviewAppFilter
 
-            // A new array rebuilds every card on the page, and a title or geometry change is
-            // enough for one. While the overview is hidden that happens for nothing, so the
-            // page catches up when it is shown instead.
+            // Skip window updates while the overview is hidden. Catch up when it opens.
             readonly property bool _shown: root.opacity > 0
 
             function _updateWsWindows(): void {
@@ -314,7 +312,12 @@ Item {
                 anchors.margins: (root.panels ? root.panels.overviewBorderThickness : Tokens.padding.extraLarge) + hoverHeadroom
 
                 Repeater {
-                    model: page.wsWindows
+                    model: ScriptModel {
+                        // Keep the live preview attached when a window's title or geometry changes.
+                        objectProp: "address"
+                        values: page.wsWindows
+                    }
+
                     delegate: StyledRect {
                         id: activeWin
 

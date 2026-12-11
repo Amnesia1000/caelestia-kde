@@ -223,6 +223,7 @@ StyledRect {
             id: repeater
 
             model: ScriptModel {
+                objectProp: "address"
                 values: {
                     const wsId = root.ws;
                     const _ = root.kwinWindowList;
