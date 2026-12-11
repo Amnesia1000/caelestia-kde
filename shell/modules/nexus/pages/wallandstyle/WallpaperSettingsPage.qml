@@ -191,8 +191,6 @@ PageBase {
             spacing: Tokens.spacing.extraSmall / 2
 
             SelectRow {
-                first: true
-                last: true
                 label: qsTr("Wallpaper engine")
                 subtext: qsTr("Select which engine renders the desktop wallpaper")
                 menuItems: root.engineItems
@@ -210,7 +208,6 @@ PageBase {
             visible: root.isSkwd
 
             InfoRow {
-                first: true
                 Layout.fillWidth: true
                 icon: "info"
                 wrapSubtext: true
@@ -233,7 +230,6 @@ PageBase {
             }
 
             NavRow {
-                last: true
                 icon: "auto_fix_high"
                 label: qsTr("Shaders & Effects")
                 status: qsTr("Post-processing, blur, and visual filters")
@@ -247,8 +243,6 @@ PageBase {
             visible: root.isPlasma
 
             InfoRow {
-                first: true
-                last: true
                 Layout.fillWidth: true
                 icon: "info"
                 wrapSubtext: true
@@ -263,7 +257,6 @@ PageBase {
             spacing: Tokens.spacing.extraSmall / 2
 
             InfoRow {
-                first: true
                 Layout.fillWidth: true
                 icon: "info"
                 wrapSubtext: true
@@ -290,7 +283,6 @@ PageBase {
                 subtext: qsTr("Draw one picture over the whole desktop instead of the same crop on every screen")
                 reset: ({ node: GlobalConfig.background, setting: "spanScreens" })
                 checked: Config.background.spanScreens
-                last: true
                 onToggled: {
                     root.setFallbackOption("spanScreens", checked, false);
                     // The two modes are exclusive: both decide what the shared desktop shows.
@@ -301,18 +293,14 @@ PageBase {
             }
         }
 
-        SectionHeader {
+        SettingsSection {
+            title: qsTr("Per-screen wallpapers")
             visible: root.isQuickshell
-            text: qsTr("Per-screen wallpapers")
-        }
-
-        ColumnLayout {
             visible: root.isQuickshell
             Layout.fillWidth: true
             spacing: Tokens.spacing.extraSmall / 2
 
             ToggleRow {
-                first: true
                 text: qsTr("Enable per-screen wallpapers")
                 subtext: qsTr("Give any monitor its own picture and scaling; the others keep the shared wallpaper")
                 reset: ({ node: GlobalConfig.background, setting: "perScreenWallpapers" })
@@ -355,20 +343,17 @@ PageBase {
 
             NavRow {
                 visible: Config.background.perScreenWallpapers && root.hasScreenWallpapers
-                last: true
                 icon: "restart_alt"
                 label: qsTr("Reset per-screen wallpapers")
                 status: qsTr("Use the shared wallpaper on every monitor again")
                 onClicked: Wallpapers.clearScreenWallpapers()
             }
+        
         }
 
-        SectionHeader {
+        SettingsSection {
+            title: qsTr("Shaders & Effects")
             visible: root.isQuickshell
-            text: qsTr("Shaders & Effects")
-        }
-
-        ColumnLayout {
             visible: root.isQuickshell
             Layout.fillWidth: true
             spacing: Tokens.spacing.extraSmall / 2
@@ -378,11 +363,9 @@ PageBase {
                 reset: ({ node: GlobalConfig.background, setting: "wallpaperRecolor" })
                 checked: Config.background.wallpaperRecolor
                 onToggled: root.setFallbackOption("wallpaperRecolor", checked)
-                first: true
             }
 
             SliderRow {
-                last: true
                 icon: ""
                 label: qsTr("Recolor strength")
                 valueLabel: Math.round(value * 100) + "%"
@@ -392,14 +375,12 @@ PageBase {
                 onMoved: v => root.setFallbackOption("wallpaperRecolorStrength", v, false)
                 onReleased: () => GlobalConfig.save()
             }
+        
         }
 
-        SectionHeader {
+        SettingsSection {
+            title: qsTr("Video Wallpapers")
             visible: root.isQuickshell
-            text: qsTr("Video Wallpapers")
-        }
-
-        ColumnLayout {
             visible: root.isQuickshell
             Layout.fillWidth: true
             spacing: Tokens.spacing.extraSmall / 2
@@ -409,7 +390,6 @@ PageBase {
                 reset: ({ node: GlobalConfig.background, setting: "videoWallpaperPaused" })
                 checked: Config.background.videoWallpaperPaused
                 onToggled: root.setFallbackOption("videoWallpaperPaused", checked)
-                first: true
             }
             ToggleRow {
                 text: qsTr("Enable video audio")
@@ -440,80 +420,71 @@ PageBase {
                 reset: ({ node: GlobalConfig.background, setting: "videoWallpaperMuteOnMedia" })
                 checked: Config.background.videoWallpaperMuteOnMedia
                 onToggled: root.setFallbackOption("videoWallpaperMuteOnMedia", checked)
-                last: true
             }
+        
         }
 
-        SectionHeader {
+        SettingsSection {
+            title: qsTr("Playlists & Automation")
             visible: !root.isPlasma
-            text: qsTr("Playlists & Automation")
-        }
+            ColumnLayout {
+                visible: root.isSkwd
+                Layout.fillWidth: true
+                spacing: Tokens.spacing.extraSmall / 2
 
-        ColumnLayout {
-            visible: root.isSkwd
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.extraSmall / 2
+                NavRow {
+                    icon: "slideshow"
+                    label: qsTr("Playlists & Slideshows")
+                    status: qsTr("Manage wallpaper playlists and transition intervals")
+                    onClicked: root.openSkwd("playlists")
+                }
 
-            NavRow {
-                first: true
-                icon: "slideshow"
-                label: qsTr("Playlists & Slideshows")
-                status: qsTr("Manage wallpaper playlists and transition intervals")
-                onClicked: root.openSkwd("playlists")
+                NavRow {
+                    icon: "schedule"
+                    label: qsTr("Schedule & Timers")
+                    status: qsTr("Time-based wallpaper rules and schedules")
+                    onClicked: root.openSkwd("schedule")
+                }
             }
 
-            NavRow {
-                last: true
-                icon: "schedule"
-                label: qsTr("Schedule & Timers")
-                status: qsTr("Time-based wallpaper rules and schedules")
-                onClicked: root.openSkwd("schedule")
-            }
-        }
+            ColumnLayout {
+                visible: root.isQuickshell
+                Layout.fillWidth: true
+                spacing: Tokens.spacing.extraSmall / 2
 
-        ColumnLayout {
-            visible: root.isQuickshell
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.extraSmall / 2
+                ToggleRow {
+                    text: qsTr("Wallpaper slideshow")
+                    reset: ({ node: GlobalConfig.background, setting: "slideshowEnabled" })
+                    checked: Config.background.slideshowEnabled
+                    onToggled: root.setFallbackOption("slideshowEnabled", checked)
+                }
 
-            ToggleRow {
-                text: qsTr("Wallpaper slideshow")
-                reset: ({ node: GlobalConfig.background, setting: "slideshowEnabled" })
-                checked: Config.background.slideshowEnabled
-                onToggled: root.setFallbackOption("slideshowEnabled", checked)
-                first: true
-            }
+                SliderRow {
+                    icon: ""
+                    label: qsTr("Slideshow interval")
+                    valueLabel: qsTr("%1 min").arg(Math.max(1, Math.round(value * 60)))
+                    reset: ({ node: GlobalConfig.background, setting: "slideshowInterval" })
+                    value: Config.background.slideshowInterval
+                    enabled: Config.background.slideshowEnabled
+                    onMoved: v => root.setFallbackOption("slideshowInterval", v, false)
+                    onReleased: () => GlobalConfig.save()
+                }
 
-            SliderRow {
-                icon: ""
-                label: qsTr("Slideshow interval")
-                valueLabel: qsTr("%1 min").arg(Math.max(1, Math.round(value * 60)))
-                reset: ({ node: GlobalConfig.background, setting: "slideshowInterval" })
-                value: Config.background.slideshowInterval
-                enabled: Config.background.slideshowEnabled
-                onMoved: v => root.setFallbackOption("slideshowInterval", v, false)
-                onReleased: () => GlobalConfig.save()
-            }
-
-            ToggleRow {
-                text: qsTr("Random order")
-                reset: ({ node: GlobalConfig.background, setting: "slideshowRandom" })
-                checked: Config.background.slideshowRandom
-                onToggled: root.setFallbackOption("slideshowRandom", checked)
-                last: true
+                ToggleRow {
+                    text: qsTr("Random order")
+                    reset: ({ node: GlobalConfig.background, setting: "slideshowRandom" })
+                    checked: Config.background.slideshowRandom
+                    onToggled: root.setFallbackOption("slideshowRandom", checked)
+                }
             }
         }
 
-        SectionHeader {
-            text: qsTr("Shortcuts")
-        }
-
-        ColumnLayout {
+        SettingsSection {
+            title: qsTr("Shortcuts")
             Layout.fillWidth: true
             spacing: Tokens.spacing.extraSmall / 2
 
             ShortcutRow {
-                first: true
                 actionName: "skwd-wall"
                 label: qsTr("skwd-wall")
                 status: qsTr("Launch skwd-wall wallpaper changer")
@@ -528,7 +499,6 @@ PageBase {
             }
 
             ShortcutRow {
-                last: true
                 actionName: "wallpaper"
                 label: qsTr("Caelestia")
                 status: qsTr("Launch Caelestia wallpaper changer")
@@ -539,6 +509,7 @@ PageBase {
                 onKeybindEdited: newKey => KeybindsModel.setKey("wallpaper", newKey)
                 onResetClicked: KeybindsModel.resetKey("wallpaper")
             }
+        
         }
     }
 }

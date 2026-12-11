@@ -82,234 +82,219 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.extraSmall / 2
 
-        SectionHeader {
-            first: true
-            text: qsTr("Trigger")
-        }
+        SettingsSection {
+            title: qsTr("Trigger")
+            ToggleRow {
+                text: qsTr("Enabled")
+                reset: ({ node: GlobalConfig.utilities, setting: "enabled" })
+                checked: Config.utilities.enabled
+                onToggled: GlobalConfig.utilities.enabled = checked
+            }
 
-        ToggleRow {
-            first: true
-            text: qsTr("Enabled")
-            reset: ({ node: GlobalConfig.utilities, setting: "enabled" })
-            checked: Config.utilities.enabled
-            onToggled: GlobalConfig.utilities.enabled = checked
-        }
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Show on hover")
+                subtext: qsTr("Reveal when the cursor reaches the screen edge")
+                reset: ({ node: GlobalConfig.utilities, setting: "showOnHover" })
+                checked: Config.utilities.showOnHover
+                onToggled: GlobalConfig.utilities.showOnHover = checked
+            }
 
-        ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Show on hover")
-            subtext: qsTr("Reveal when the cursor reaches the screen edge")
-            reset: ({ node: GlobalConfig.utilities, setting: "showOnHover" })
-            checked: Config.utilities.showOnHover
-            onToggled: GlobalConfig.utilities.showOnHover = checked
-        }
+            StepperRow {
+                Layout.fillWidth: true
+                label: qsTr("Hover trigger depth")
+                subtext: qsTr("Distance in from the screen edge that opens the quick toggles")
+                enabled: Config.utilities.showOnHover
+                reset: ({ node: GlobalConfig.utilities, setting: "hoverThickness" })
+                value: Config.utilities.hoverThickness
+                from: 1
+                to: 100
+                stepSize: 1
+                onMoved: v => GlobalConfig.utilities.hoverThickness = v
+            }
 
-        StepperRow {
-            Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
-            Layout.fillWidth: true
-            label: qsTr("Hover trigger depth")
-            subtext: qsTr("Distance in from the screen edge that opens the quick toggles")
-            enabled: Config.utilities.showOnHover
-            reset: ({ node: GlobalConfig.utilities, setting: "hoverThickness" })
-            value: Config.utilities.hoverThickness
-            from: 1
-            to: 100
-            stepSize: 1
-            onMoved: v => GlobalConfig.utilities.hoverThickness = v
-        }
+            StepperRow {
+                Layout.fillWidth: true
+                label: qsTr("Hover trigger width")
+                subtext: qsTr("How much of that edge opens the quick toggles, as a percentage of their width")
+                enabled: Config.utilities.showOnHover
+                reset: ({ node: GlobalConfig.utilities, setting: "hoverWidth" })
+                value: Config.utilities.hoverWidth
+                from: 10
+                to: 100
+                stepSize: 5
+                onMoved: v => GlobalConfig.utilities.hoverWidth = v
+            }
 
-        StepperRow {
-            Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
-            Layout.fillWidth: true
-            label: qsTr("Hover trigger width")
-            subtext: qsTr("How much of that edge opens the quick toggles, as a percentage of their width")
-            enabled: Config.utilities.showOnHover
-            reset: ({ node: GlobalConfig.utilities, setting: "hoverWidth" })
-            value: Config.utilities.hoverWidth
-            from: 10
-            to: 100
-            stepSize: 5
-            onMoved: v => GlobalConfig.utilities.hoverWidth = v
-        }
-
-        StepperRow {
-            Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
-            Layout.fillWidth: true
-            last: true
-            label: qsTr("Drag threshold")
-            subtext: qsTr("Pixels dragged before the quick toggle opens")
-            reset: ({ node: GlobalConfig.utilities, setting: "dragThreshold" })
-            value: Config.utilities.dragThreshold
-            from: 0
-            to: 200
-            stepSize: 5
-            onMoved: v => GlobalConfig.utilities.dragThreshold = v
-        }
-
-        SectionHeader {
-            visible: root.drawerEnabled
-            text: qsTr("Panel content")
-        }
-
-        ToggleRow {
-            visible: root.drawerEnabled
-            first: true
-            text: qsTr("Screen Capture")
-            subtext: qsTr("Show the screen capture card")
-            reset: ({ node: GlobalConfig.utilities, setting: "showScreenRecorder" })
-            checked: Config.utilities.showScreenRecorder
-            onToggled: GlobalConfig.utilities.showScreenRecorder = checked
-        }
-
-        ToggleRow {
-            visible: root.drawerEnabled
-            text: qsTr("GIF Recorder")
-            subtext: qsTr("Show the Record GIF option in the recorder menu")
-            reset: ({ node: GlobalConfig.utilities, setting: "showGifRecorder" })
-            checked: Config.utilities.showGifRecorder
-            onToggled: GlobalConfig.utilities.showGifRecorder = checked
-        }
-
-        ToggleRow {
-            visible: root.drawerEnabled
-            text: qsTr("Quick Share")
-            subtext: qsTr("Show the Quick Share card while it is enabled")
-            reset: ({ node: GlobalConfig.utilities, setting: "showQuickShare" })
-            checked: Config.utilities.showQuickShare
-            onToggled: GlobalConfig.utilities.showQuickShare = checked
-        }
-
-        ToggleRow {
-            visible: root.drawerEnabled
-            last: true
-            text: qsTr("Quick Toggles")
-            subtext: qsTr("Show the Quick Toggles card")
-            reset: ({ node: GlobalConfig.utilities, setting: "showQuickToggles" })
-            checked: Config.utilities.showQuickToggles
-            onToggled: GlobalConfig.utilities.showQuickToggles = checked
-        }
-
-        SectionHeader {
-            visible: root.drawerEnabled
-            text: qsTr("Quick toggle content")
-        }
-
-        ToggleRow {
-            visible: root.drawerEnabled
-            first: true
-            text: qsTr("Custom order")
-            subtext: qsTr("Rearrange toggles with drag handles")
-            // Custom reset: the row reads a local property, default is off
-            reset: ({
-                customGet: () => Config.utilities.quickTogglesCustomOrder ?? false,
-                customSet: v => {
-                    GlobalConfig.utilities.quickTogglesCustomOrder = v;
-                },
-                customDef: false
-            })
-            checked: root.customOrder
-            onToggled: {
-                GlobalConfig.utilities.quickTogglesCustomOrder = checked;
+            StepperRow {
+                Layout.fillWidth: true
+                label: qsTr("Drag threshold")
+                subtext: qsTr("Pixels dragged before the quick toggle opens")
+                reset: ({ node: GlobalConfig.utilities, setting: "dragThreshold" })
+                value: Config.utilities.dragThreshold
+                from: 0
+                to: 200
+                stepSize: 5
+                onMoved: v => GlobalConfig.utilities.dragThreshold = v
             }
         }
 
-        StepperRow {
+        SettingsSection {
+            title: qsTr("Panel content")
             visible: root.drawerEnabled
-            label: qsTr("Toggles per page")
-            subtext: qsTr("Entries shown on each page of the drawer")
-            reset: ({ node: GlobalConfig.utilities, setting: "quickTogglesPerPage" })
-            value: Config.utilities.quickTogglesPerPage ?? 6
-            from: 2
-            to: 12
-            stepSize: 1
-            onMoved: value => GlobalConfig.utilities.quickTogglesPerPage = Math.round(value)
+            ToggleRow {
+                visible: root.drawerEnabled
+                text: qsTr("Screen Capture")
+                subtext: qsTr("Show the screen capture card")
+                reset: ({ node: GlobalConfig.utilities, setting: "showScreenRecorder" })
+                checked: Config.utilities.showScreenRecorder
+                onToggled: GlobalConfig.utilities.showScreenRecorder = checked
+            }
+
+            ToggleRow {
+                visible: root.drawerEnabled
+                text: qsTr("GIF Recorder")
+                subtext: qsTr("Show the Record GIF option in the recorder menu")
+                reset: ({ node: GlobalConfig.utilities, setting: "showGifRecorder" })
+                checked: Config.utilities.showGifRecorder
+                onToggled: GlobalConfig.utilities.showGifRecorder = checked
+            }
+
+            ToggleRow {
+                visible: root.drawerEnabled
+                text: qsTr("Quick Share")
+                subtext: qsTr("Show the Quick Share card while it is enabled")
+                reset: ({ node: GlobalConfig.utilities, setting: "showQuickShare" })
+                checked: Config.utilities.showQuickShare
+                onToggled: GlobalConfig.utilities.showQuickShare = checked
+            }
+
+            ToggleRow {
+                visible: root.drawerEnabled
+                text: qsTr("Quick Toggles")
+                subtext: qsTr("Show the Quick Toggles card")
+                reset: ({ node: GlobalConfig.utilities, setting: "showQuickToggles" })
+                checked: Config.utilities.showQuickToggles
+                onToggled: GlobalConfig.utilities.showQuickToggles = checked
+            }
         }
 
-        ListEditor {
-            function labelFor(item: var): string {
-                return root.toggleLabel(item);
+        SettingsSection {
+            title: qsTr("Quick toggle content")
+            visible: root.drawerEnabled
+            ToggleRow {
+                visible: root.drawerEnabled
+                text: qsTr("Custom order")
+                subtext: qsTr("Rearrange toggles with drag handles")
+                // Custom reset: the row reads a local property, default is off
+                reset: ({
+                    customGet: () => Config.utilities.quickTogglesCustomOrder ?? false,
+                    customSet: v => {
+                        GlobalConfig.utilities.quickTogglesCustomOrder = v;
+                    },
+                    customDef: false
+                })
+                checked: root.customOrder
+                onToggled: {
+                    GlobalConfig.utilities.quickTogglesCustomOrder = checked;
+                }
             }
 
-            function toggledFor(item: var): bool {
-                return root.toggleEnabled(item);
+            StepperRow {
+                visible: root.drawerEnabled
+                label: qsTr("Toggles per page")
+                subtext: qsTr("Entries shown on each page of the drawer")
+                reset: ({ node: GlobalConfig.utilities, setting: "quickTogglesPerPage" })
+                value: Config.utilities.quickTogglesPerPage ?? 6
+                from: 2
+                to: 12
+                stepSize: 1
+                onMoved: value => GlobalConfig.utilities.quickTogglesPerPage = Math.round(value)
             }
 
-            visible: root.drawerEnabled && root.customOrder
-            allowRemove: false
-            values: root.orderedIds
-            onItemMoved: (from, to) => {
-                const ids = [...root.orderedIds];
-                const moved = ids.splice(from, 1)[0];
-                ids.splice(to, 0, moved);
-                root.writeOrder(ids);
-            }
-            onItemToggled: (index, checked) => {
-                const stored = Config.utilities.quickToggles || [];
-                const id = root.orderedIds[index];
-                const entry = stored.find(t => t.id === id);
-                if (entry) {
-                    const list = stored.map(t => ({
-                                id: t.id,
-                                enabled: t.id === id ? checked : (t.enabled !== false)
-                            }));
-                    GlobalConfig.utilities.quickToggles = list;
-                } else {
-                    GlobalConfig.utilities.quickToggles = [...stored.map(t => ({
-                                id: t.id,
-                                enabled: t.enabled !== false
-                            })), {
-                            id: id,
-                            enabled: checked
-                        }];
+            ListEditor {
+                function labelFor(item: var): string {
+                    return root.toggleLabel(item);
+                }
+
+                function toggledFor(item: var): bool {
+                    return root.toggleEnabled(item);
+                }
+
+                visible: root.drawerEnabled && root.customOrder
+                allowRemove: false
+                values: root.orderedIds
+                onItemMoved: (from, to) => {
+                    const ids = [...root.orderedIds];
+                    const moved = ids.splice(from, 1)[0];
+                    ids.splice(to, 0, moved);
+                    root.writeOrder(ids);
+                }
+                onItemToggled: (index, checked) => {
+                    const stored = Config.utilities.quickToggles || [];
+                    const id = root.orderedIds[index];
+                    const entry = stored.find(t => t.id === id);
+                    if (entry) {
+                        const list = stored.map(t => ({
+                                    id: t.id,
+                                    enabled: t.id === id ? checked : (t.enabled !== false)
+                                }));
+                        GlobalConfig.utilities.quickToggles = list;
+                    } else {
+                        GlobalConfig.utilities.quickToggles = [...stored.map(t => ({
+                                    id: t.id,
+                                    enabled: t.enabled !== false
+                                })), {
+                                id: id,
+                                enabled: checked
+                            }];
+                    }
                 }
             }
         }
 
-        SectionHeader {
+        SettingsSection {
+            title: qsTr("Connectivity")
             visible: root.drawerEnabled && !root.customOrder
-            text: qsTr("Connectivity")
-        }
+            Repeater {
+                id: connectivityRepeater
 
-        Repeater {
-            id: connectivityRepeater
+                model: root.drawerEnabled && !root.customOrder ? root.connectivityToggles : []
 
-            model: root.drawerEnabled && !root.customOrder ? root.connectivityToggles : []
-
-            delegate: QuickToggleRow {
-                first: index === 0
-                last: index === connectivityRepeater.count - 1
+                delegate: QuickToggleRow {
+                    first: index === 0
+                    last: index === connectivityRepeater.count - 1
+                }
             }
         }
 
-        SectionHeader {
+        SettingsSection {
+            title: qsTr("Tools")
             visible: root.drawerEnabled && !root.customOrder
-            text: qsTr("Tools")
-        }
+            Repeater {
+                id: toolRepeater
 
-        Repeater {
-            id: toolRepeater
+                model: root.drawerEnabled && !root.customOrder ? root.toolToggles : []
 
-            model: root.drawerEnabled && !root.customOrder ? root.toolToggles : []
-
-            delegate: QuickToggleRow {
-                first: index === 0
-                last: index === toolRepeater.count - 1
+                delegate: QuickToggleRow {
+                    first: index === 0
+                    last: index === toolRepeater.count - 1
+                }
             }
         }
 
-        SectionHeader {
+        SettingsSection {
+            title: qsTr("System")
             visible: root.drawerEnabled && !root.customOrder
-            text: qsTr("System")
-        }
+            Repeater {
+                id: systemRepeater
 
-        Repeater {
-            id: systemRepeater
+                model: root.drawerEnabled && !root.customOrder ? root.systemToggles : []
 
-            model: root.drawerEnabled && !root.customOrder ? root.systemToggles : []
-
-            delegate: QuickToggleRow {
-                first: index === 0
-                last: index === systemRepeater.count - 1
+                delegate: QuickToggleRow {
+                    first: index === 0
+                    last: index === systemRepeater.count - 1
+                }
             }
         }
     }

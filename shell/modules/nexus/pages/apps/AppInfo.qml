@@ -66,76 +66,66 @@ PageBase {
             }
         }
 
-        SectionHeader {
-            first: true
-            text: qsTr("Taskbar & Dock")
-        }
-
-        ToggleRow {
-            first: true
-            last: true
-            text: qsTr("Pin to dock")
-            subtext: root.pinnedToDockByRegex ? qsTr("Matched by a regex in pinnedApps - edit the config file to change") : qsTr("Show on the dock even when not running")
-            enabled: !root.pinnedToDockByRegex
-            checked: root.app && DockManager.isPinned(root.app.id)
-            onToggled: {
-                if (!root.app?.id)
-                    return;
-                if (checked)
-                    DockManager.pinApp(root.app.id);
-                else
-                    DockManager.unpinApp(root.app.id);
+        SettingsSection {
+            title: qsTr("Taskbar & Dock")
+            ToggleRow {
+                text: qsTr("Pin to dock")
+                subtext: root.pinnedToDockByRegex ? qsTr("Matched by a regex in pinnedApps - edit the config file to change") : qsTr("Show on the dock even when not running")
+                enabled: !root.pinnedToDockByRegex
+                checked: root.app && DockManager.isPinned(root.app.id)
+                onToggled: {
+                    if (!root.app?.id)
+                        return;
+                    if (checked)
+                        DockManager.pinApp(root.app.id);
+                    else
+                        DockManager.unpinApp(root.app.id);
+                }
             }
         }
 
-        SectionHeader {
-            text: qsTr("Launcher")
-        }
+        SettingsSection {
+            title: qsTr("Launcher")
+            ToggleRow {
+                text: qsTr("Favorite")
+                subtext: root.favouriteByRegex ? qsTr("Matched by a regex in favouriteApps - edit the config file to change") : qsTr("Pin to the top of the launcher")
+                enabled: !root.favouriteByRegex
+                checked: root.app && Strings.testRegexList(GlobalConfig.launcher.favouriteApps, root.app.id)
+                onToggled: {
+                    const apps = GlobalConfig.launcher.favouriteApps;
+                    GlobalConfig.launcher.favouriteApps = checked ? [...apps, root.app.id] : apps.filter(a => a !== root.app.id);
+                }
+            }
 
-        ToggleRow {
-            first: true
-            text: qsTr("Favorite")
-            subtext: root.favouriteByRegex ? qsTr("Matched by a regex in favouriteApps - edit the config file to change") : qsTr("Pin to the top of the launcher")
-            enabled: !root.favouriteByRegex
-            checked: root.app && Strings.testRegexList(GlobalConfig.launcher.favouriteApps, root.app.id)
-            onToggled: {
-                const apps = GlobalConfig.launcher.favouriteApps;
-                GlobalConfig.launcher.favouriteApps = checked ? [...apps, root.app.id] : apps.filter(a => a !== root.app.id);
+            ToggleRow {
+                text: qsTr("Hidden")
+                subtext: root.hiddenByRegex ? qsTr("Matched by a regex in hiddenApps - edit the config file to change") : qsTr("Hide from the launcher")
+                enabled: !root.hiddenByRegex
+                checked: root.app && Strings.testRegexList(GlobalConfig.launcher.hiddenApps, root.app.id)
+                onToggled: {
+                    const apps = GlobalConfig.launcher.hiddenApps;
+                    GlobalConfig.launcher.hiddenApps = checked ? [...apps, root.app.id] : apps.filter(a => a !== root.app.id);
+                }
             }
         }
 
-        ToggleRow {
-            last: true
-            text: qsTr("Hidden")
-            subtext: root.hiddenByRegex ? qsTr("Matched by a regex in hiddenApps - edit the config file to change") : qsTr("Hide from the launcher")
-            enabled: !root.hiddenByRegex
-            checked: root.app && Strings.testRegexList(GlobalConfig.launcher.hiddenApps, root.app.id)
-            onToggled: {
-                const apps = GlobalConfig.launcher.hiddenApps;
-                GlobalConfig.launcher.hiddenApps = checked ? [...apps, root.app.id] : apps.filter(a => a !== root.app.id);
+        SettingsSection {
+            title: qsTr("Details")
+            WrapInfoRow {
+                id: appId
+
+                label: qsTr("App ID")
+                value: root.app?.id ?? ""
+                labelComp.Layout.preferredWidth: Math.max(labelComp.implicitWidth, command.labelComp.implicitWidth)
             }
-        }
 
-        SectionHeader {
-            text: qsTr("Details")
-        }
+            WrapInfoRow {
+                id: command
 
-        WrapInfoRow {
-            id: appId
-
-            first: true
-            label: qsTr("App ID")
-            value: root.app?.id ?? ""
-            labelComp.Layout.preferredWidth: Math.max(labelComp.implicitWidth, command.labelComp.implicitWidth)
-        }
-
-        WrapInfoRow {
-            id: command
-
-            last: true
-            label: qsTr("Command")
-            value: (root.app?.command ?? []).join(" ")
-            labelComp.Layout.preferredWidth: Math.max(labelComp.implicitWidth, appId.labelComp.implicitWidth)
+                label: qsTr("Command")
+                value: (root.app?.command ?? []).join(" ")
+                labelComp.Layout.preferredWidth: Math.max(labelComp.implicitWidth, appId.labelComp.implicitWidth)
+            }
         }
     }
 

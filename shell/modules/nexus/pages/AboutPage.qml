@@ -13,8 +13,6 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    property string pluginCount
-
     property string quickshellVersion
     property string cliVersion
     property string exportStatus: qsTr("Save shell.json as YAML")
@@ -54,18 +52,8 @@ PageBase {
                 }
             }
         }
-        Process {
-            running: true
-            command: ["caelestia", "shell", "plugins", "count"]
-            stdout: StdioCollector {
-                onStreamFinished: root.pluginCount = text.trim()
-            }
-        }
-
         ConnectedRect {
             Layout.fillWidth: true
-            first: true
-            last: true
             implicitHeight: hero.implicitHeight + Tokens.padding.extraLarge * 2
 
             ColumnLayout {
@@ -97,128 +85,101 @@ PageBase {
             }
         }
 
-        SectionHeader {
-            text: qsTr("System")
-        }
+        SettingsSection {
+            title: qsTr("System")
+            InfoRow {
+                label: qsTr("Hostname")
+                value: SysInfo.hostname
+            }
 
-        InfoRow {
-            first: true
-            label: qsTr("Hostname")
-            value: SysInfo.hostname
-        }
+            InfoRow {
+                label: qsTr("Device")
+                value: SysInfo.device
+            }
 
-        InfoRow {
-            label: qsTr("Device")
-            value: SysInfo.device
-        }
+            InfoRow {
+                label: qsTr("Distro")
+                value: SysInfo.osPrettyName || SysInfo.osName
+            }
 
-        InfoRow {
-            label: qsTr("Distro")
-            value: SysInfo.osPrettyName || SysInfo.osName
-        }
+            InfoRow {
+                label: qsTr("Kernel")
+                value: SysInfo.kernel
+            }
 
-        InfoRow {
-            label: qsTr("Kernel")
-            value: SysInfo.kernel
-        }
-
-        InfoRow {
-            last: true
-            label: qsTr("Firmware")
-            value: SysInfo.firmware
-        }
-
-        SectionHeader {
-            text: qsTr("Software")
-        }
-
-        InfoRow {
-            first: true
-            label: qsTr("Shell")
-            value: CUtils.version || "…"
-        }
-
-        InfoRow {
-            label: qsTr("CLI")
-            value: root.cliVersion || "…"
-        }
-
-        InfoRow {
-            label: qsTr("Quickshell")
-            value: root.quickshellVersion || "…"
-        }
-
-        InfoRow {
-            last: true
-            label: qsTr("Qt")
-            value: CUtils.qtVersion || "…"
-        }
-
-        SectionHeader {
-            text: qsTr("Plugins")
-        }
-
-        NavRow {
-            first: true
-            last: true
-            icon: "extension"
-            label: qsTr("Enabled plugins")
-            status: root.pluginCount || "…"
-            onClicked: {
-                root.nState.selectSubCategory(9);
+            InfoRow {
+                label: qsTr("Firmware")
+                value: SysInfo.firmware
             }
         }
 
-        SectionHeader {
-            text: qsTr("Advanced")
-        }
+        SettingsSection {
+            title: qsTr("Software")
+            InfoRow {
+                label: qsTr("Shell")
+                value: CUtils.version || "…"
+            }
 
-        ToggleRow {
-            first: true
-            text: qsTr("Debug Mode")
-            subtext: qsTr("Enable verbose debug logging for troubleshooting. Run 'caelestia shell -l' to view.")
-            checked: GlobalConfig.general.debugLogs
-            onClicked: GlobalConfig.general.debugLogs = !GlobalConfig.general.debugLogs
-        }
+            InfoRow {
+                label: qsTr("CLI")
+                value: root.cliVersion || "…"
+            }
 
-        NavRow {
-            last: true
-            icon: "file_download"
-            label: qsTr("Export configuration")
-            status: root.exportStatus
-            onClicked: {
-                root.exportStatus = qsTr("Exporting...");
-                exportProc.running = true;
+            InfoRow {
+                label: qsTr("Quickshell")
+                value: root.quickshellVersion || "…"
+            }
+
+            InfoRow {
+                label: qsTr("Qt")
+                value: CUtils.qtVersion || "…"
             }
         }
 
-        SectionHeader {
-            text: qsTr("Uninstall")
-        }
-
-        NavRow {
-            first: true
-            last: true
-            icon: "delete_forever"
-            label: qsTr("Uninstall Caelestia")
-            status: {
-                if (Uninstaller.state === "probing")
-                    return qsTr("Checking for the uninstaller…");
-                if (Uninstaller.state === "script")
-                    return qsTr("Remove the shell, its configs and its services");
-                if (Uninstaller.state === "package")
-                    return qsTr("This install belongs to a package. Remove it with: %1").arg(Uninstaller.manualCommand);
-                return qsTr("No uninstaller was found. Remove the install with your package manager.");
+        SettingsSection {
+            title: qsTr("Advanced")
+            ToggleRow {
+                text: qsTr("Debug Mode")
+                subtext: qsTr("Enable verbose debug logging for troubleshooting. Run 'caelestia shell -l' to view.")
+                checked: GlobalConfig.general.debugLogs
+                onClicked: GlobalConfig.general.debugLogs = !GlobalConfig.general.debugLogs
             }
-            onClicked: uninstallDialog.open()
+
+            NavRow {
+                icon: "file_download"
+                label: qsTr("Export configuration")
+                status: root.exportStatus
+                onClicked: {
+                    root.exportStatus = qsTr("Exporting...");
+                    exportProc.running = true;
+                }
+            }
         }
 
-        UninstallDialog {
-            id: uninstallDialog
+        SettingsSection {
+            title: qsTr("Uninstall")
+            NavRow {
+                icon: "delete_forever"
+                label: qsTr("Uninstall Caelestia")
+                status: {
+                    if (Uninstaller.state === "probing")
+                        return qsTr("Checking for the uninstaller…");
+                    if (Uninstaller.state === "script")
+                        return qsTr("Remove the shell, its configs and its services");
+                    if (Uninstaller.state === "package")
+                        return qsTr("This install belongs to a package. Remove it with: %1").arg(Uninstaller.manualCommand);
+                    return qsTr("No uninstaller was found. Remove the install with your package manager.");
+                }
+                onClicked: uninstallDialog.open()
+            }
 
-            state: Uninstaller.state
-            manualCommand: Uninstaller.manualCommand
-            onConfirmed: Uninstaller.launch()
+            UninstallDialog {
+                id: uninstallDialog
+
+                state: Uninstaller.state
+                manualCommand: Uninstaller.manualCommand
+                onConfirmed: Uninstaller.launch()
+            }
         }
     }
 }

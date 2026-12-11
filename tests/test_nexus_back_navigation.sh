@@ -45,8 +45,8 @@ test_the_shortcuts_page_lists_the_back_binding() {
 }
 
 test_clicking_a_location_returns_to_its_root_page() {
-    assert_file_contains "$NEXUS/navpane/NavLocations.qml" 'root.nState.goToPage(item.pageIdx)' \
-        "a location click should go through goToPage, so the current page can reset too"
+    assert_file_contains "$NEXUS/navpane/NavLocations.qml" 'root.nState.goToSubPage(row.pageIdx, row.pageKey)' \
+        "a location click should go through goToSubPage, so the current page can reset too"
     assert_file_contains "$NEXUS/NexusState.qml" 'subPagesCleared()' \
         "resetting the current page should tell the stack view"
     assert_file_contains "$NEXUS/common/StackPage.qml" 'root.popToIndex(0, StackView.Immediate)' \

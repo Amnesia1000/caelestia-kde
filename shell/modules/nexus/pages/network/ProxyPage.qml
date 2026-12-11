@@ -21,7 +21,7 @@ PageBase {
             value: "manual"
         },
         MenuItem {
-            text: qsTr("Automatic (PAC script)")
+            text: qsTr("Automatic proxy")
             value: "pac"
         },
         MenuItem {
@@ -29,7 +29,7 @@ PageBase {
             value: "auto"
         },
         MenuItem {
-            text: qsTr("Use environment variables")
+            text: qsTr("Environment variables")
             value: "env"
         }
     ]

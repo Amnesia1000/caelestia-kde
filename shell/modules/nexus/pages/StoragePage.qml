@@ -63,7 +63,7 @@ PageBase {
         Repeater {
             model: Disks.disks
 
-            delegate: ColumnLayout {
+            delegate: SettingsSection {
                 id: diskSection
 
                 required property var modelData
@@ -72,12 +72,8 @@ PageBase {
                 readonly property var disk: diskSection.modelData
 
                 Layout.fillWidth: true
-                spacing: Tokens.spacing.extraSmall / 2
-
-                SectionHeader {
-                    first: diskSection.index === 0
-                    text: root.diskTitle(diskSection.disk)
-                }
+                first: diskSection.index === 0
+                title: root.diskTitle(diskSection.disk)
 
                 Repeater {
                     model: diskSection.disk.entries
@@ -88,8 +84,6 @@ PageBase {
                         required property var modelData
                         required property int index
 
-                        first: filesystemRow.index === 0
-                        last: filesystemRow.index === diskSection.disk.entries.length - 1 && !diskSection.disk.removable
                         text: root.entryTitle(filesystemRow.modelData)
                         subtext: root.entryStatus(filesystemRow.modelData)
                         checked: filesystemRow.modelData.mountpoints.length > 0
@@ -112,7 +106,6 @@ PageBase {
                 NavRow {
                     visible: diskSection.disk.removable
                     first: diskSection.disk.entries.length === 0
-                    last: true
                     icon: "eject"
                     label: qsTr("Eject")
                     status: diskSection.disk.mounted > 0 ? qsTr("Unmount everything on this disk first") : qsTr("Power the disk off before unplugging it")

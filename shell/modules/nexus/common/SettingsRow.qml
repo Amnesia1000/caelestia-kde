@@ -1,0 +1,140 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Layouts
+import Caelestia.Config
+import qs.components
+import qs.components.controls
+import qs.services
+import qs.modules.nexus.common
+
+// One settings row: label, optional supporting text, an optional state readout,
+// a trailing control and an optional reset affordance. Every row type builds on
+// this so the label column, the padding and the reset button land in the same
+// place in every group, whatever control the row carries.
+ConnectedRect {
+    id: root
+
+    property string label
+    property string subtext
+    // The setting's current value or state, shown when the row has no trailing
+    // control that already displays it. Sentences belong in subtext.
+    property string readout
+    property string icon
+    property string badge
+    property color iconColour: Colours.palette.m3onSurfaceVariant
+    property color subtextColour: Colours.palette.m3onSurfaceVariant
+    property var reset
+    property bool rowClickable: false
+    // Rows that are the control themselves (a destination, an action) join the
+    // tab order. Rows that carry a control do not: the control is the tab stop.
+    property bool rowActivatable: false
+    // Off for rows whose supporting text has to stay on one line.
+    property bool wrapSubtext: true
+
+    // The row's control: SettingsRow { StyledSwitch { checked: ... } }
+    default property alias trailing: trailingRow.data
+
+    readonly property bool hasReadout: root.readout.length > 0
+
+    signal clicked(event: var)
+
+    Layout.fillWidth: true
+    implicitHeight: rowLayout.implicitHeight + rowLayout.anchors.margins * 2
+
+    Accessible.role: root.rowClickable ? Accessible.Button : Accessible.NoRole
+    Accessible.name: root.rowClickable ? root.label + (root.hasReadout ? ", " + root.readout : "") : ""
+    Accessible.onPressAction: root.clicked(null)
+
+    border.width: root.activeFocus ? 2 : root.isSelected ? 2 : 0
+    border.color: Colours.palette.m3primary
+    activeFocusOnTab: root.rowActivatable
+
+    Keys.onPressed: event => {
+        if (!root.rowActivatable)
+            return;
+        if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            root.clicked(null);
+            event.accepted = true;
+        }
+    }
+
+    StateLayer {
+        disabled: !root.rowClickable
+        manualHoverOverride: root.isSelected
+        onClicked: e => root.clicked(e)
+    }
+
+    RowLayout {
+        id: rowLayout
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.margins: Tokens.padding.medium
+        anchors.leftMargin: Tokens.padding.largeIncreased
+        anchors.rightMargin: Tokens.padding.largeIncreased
+        spacing: Tokens.spacing.medium
+
+        MaterialIcon {
+            visible: text.length > 0
+            text: root.icon
+            color: root.iconColour
+            fontStyle: Tokens.font.icon.medium
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 0
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Tokens.spacing.small
+
+                StyledText {
+                    Layout.fillWidth: true
+                    visible: text.length > 0
+                    text: root.label
+                    color: root.enabled ? Colours.palette.m3onSurface : Colours.disabledContent
+                    font: Tokens.font.body.small
+                    elide: Text.ElideRight
+                }
+
+                Badge {
+                    visible: text.length > 0
+                    text: root.badge
+                }
+            }
+
+            StyledText {
+                Layout.fillWidth: true
+                visible: root.subtext.length > 0
+                text: root.subtext
+                color: root.enabled ? root.subtextColour : Colours.disabledContent
+                font: NexusStyle.secondaryFont
+                wrapMode: root.wrapSubtext ? Text.Wrap : Text.NoWrap
+                elide: root.wrapSubtext ? Text.ElideNone : Text.ElideRight
+            }
+        }
+
+        StyledText {
+            visible: root.hasReadout
+            text: root.readout
+            color: Colours.palette.m3onSurfaceVariant
+            font: NexusStyle.secondaryFont
+            elide: Text.ElideRight
+        }
+
+        RowLayout {
+            id: trailingRow
+
+            Layout.alignment: Qt.AlignVCenter
+            spacing: Tokens.spacing.small
+        }
+
+        SettingResetButton {
+            Layout.alignment: Qt.AlignVCenter
+            options: root.reset
+        }
+    }
+}

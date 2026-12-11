@@ -387,7 +387,7 @@ ColumnLayout {
                                     IconTextButton {
                                         type: TextButton.Tonal
                                         icon: "folder_open"
-                                        text: qsTr("Choose media")
+                                        text: qsTr("Media")
                                         onClicked: mediaDialog.open()
                                     }
 
@@ -401,7 +401,7 @@ ColumnLayout {
 
                                 StyledText {
                                     Layout.fillWidth: true
-                                    text: qsTr("Supports images, SVG, GIF, WebP, and videos (MP4, WebM, MKV, MOV, AVI)")
+                                    text: qsTr("Images, SVG, GIF, WebP or video")
                                     color: Colours.palette.m3onSurfaceVariant
                                     font: Tokens.font.label.small
                                     wrapMode: Text.WordWrap
@@ -412,7 +412,7 @@ ColumnLayout {
                         FileDialog {
                             id: mediaDialog
 
-                            title: qsTr("Select session media")
+                            title: qsTr("Session media")
                             filterLabel: qsTr("Multimedia files (Images, GIFs, Videos)")
                             filters: Images.validImageExtensions.concat(Images.validVideoExtensions)
                             onAccepted: path => root?.entryMediaChanged(editorHost.itemIndex, path)

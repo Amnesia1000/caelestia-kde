@@ -352,7 +352,7 @@ DialogRowButton {
                             IconTextButton {
                                 type: TextButton.Tonal
                                 icon: "folder_open"
-                                text: qsTr("Choose media")
+                                text: qsTr("Media")
                                 onClicked: addMediaDialog.open()
                             }
                         }
@@ -361,7 +361,7 @@ DialogRowButton {
                     FileDialog {
                         id: addMediaDialog
 
-                        title: qsTr("Select session media")
+                        title: qsTr("Session media")
                         filterLabel: qsTr("Multimedia files (Images, GIFs, Videos)")
                         filters: Images.validImageExtensions.concat(Images.validVideoExtensions)
                         onAccepted: path => root.customMediaPath = path

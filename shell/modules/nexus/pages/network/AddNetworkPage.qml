@@ -139,22 +139,21 @@ PageBase {
             id: securitySelect
 
             visible: !root.pendingMode
-            Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
             last: !root.secured
             label: qsTr("Security")
-            fallbackText: qsTr("WPA/WPA2/WPA3 Personal")
+            fallbackText: qsTr("WPA/WPA2/WPA3 personal")
             fallbackIcon: "lock"
 
             menuItems: [
                 MenuItem {
                     icon: "lock"
-                    text: qsTr("WPA/WPA2/WPA3 Personal")
+                    text: qsTr("WPA/WPA2/WPA3 personal")
                 },
                 MenuItem {
                     id: noneItem
 
                     icon: "lock_open"
-                    text: qsTr("None (open)")
+                    text: qsTr("Open network")
                 }
             ]
 

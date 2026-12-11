@@ -76,126 +76,116 @@ PageBase {
             }
         }
 
-        SectionHeader {
-            first: true
-            text: qsTr("General")
-        }
+        SettingsSection {
+            title: qsTr("General")
+            ToggleRow {
+                last: !Config.tabSwitch.enabled
+                text: qsTr("Window switcher")
+                subtext: qsTr("Use Caelestia's window switcher for Alt+Tab")
+                reset: ({ node: GlobalConfig.tabSwitch, setting: "enabled" })
+                checked: Config.tabSwitch.enabled
+                onToggled: {
+                    GlobalConfig.tabSwitch.enabled = checked;
+                    GlobalConfig.save();
+                }
+            }
 
-        ToggleRow {
-            first: true
-            last: !Config.tabSwitch.enabled
-            text: qsTr("Enable Window Switcher")
-            subtext: qsTr("Use Caelestia's window switcher for Alt+Tab")
-            reset: ({ node: GlobalConfig.tabSwitch, setting: "enabled" })
-            checked: Config.tabSwitch.enabled
-            onToggled: {
-                GlobalConfig.tabSwitch.enabled = checked;
-                GlobalConfig.save();
+            ShortcutRow {
+                visible: Config.tabSwitch.enabled
+                actionName: "windowSwitcher"
+                label: qsTr("Forward")
+                keybind: root.switcherKeybind
+                isOverridden: root.isSwitcherOverridden
+                isShell: true
+                onAddClicked: target => root.openCaptureDialog("windowSwitcher", root.switcherKeybind, target)
+                onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcher", newKey)
+                onResetClicked: KeybindsModel.resetKey("windowSwitcher")
+            }
+
+            ShortcutRow {
+                visible: Config.tabSwitch.enabled
+                actionName: "windowSwitcherReverse"
+                label: qsTr("Backward")
+                keybind: root.switcherReverseKeybind
+                isOverridden: root.isSwitcherReverseOverridden
+                isShell: true
+                onAddClicked: target => root.openCaptureDialog("windowSwitcherReverse", root.switcherReverseKeybind, target)
+                onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcherReverse", newKey)
+                onResetClicked: KeybindsModel.resetKey("windowSwitcherReverse")
             }
         }
 
-        ShortcutRow {
-            visible: Config.tabSwitch.enabled
-            actionName: "windowSwitcher"
-            label: qsTr("Forward")
-            keybind: root.switcherKeybind
-            isOverridden: root.isSwitcherOverridden
-            isShell: true
-            onAddClicked: target => root.openCaptureDialog("windowSwitcher", root.switcherKeybind, target)
-            onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcher", newKey)
-            onResetClicked: KeybindsModel.resetKey("windowSwitcher")
-        }
+        SettingsSection {
+            title: qsTr("Behavior")
+            ToggleRow {
+                text: qsTr("Filter by current desktop")
+                subtext: qsTr("Only show windows belonging to the active virtual desktop")
+                reset: ({ node: GlobalConfig.tabSwitch, setting: "currentDesktopOnly" })
+                checked: Config.tabSwitch.currentDesktopOnly
+                onToggled: {
+                    GlobalConfig.tabSwitch.currentDesktopOnly = checked;
+                    GlobalConfig.save();
+                    Quickshell.execDetached(["bash", "-c", `
+                        kwriteconfig6 --file kwinrc --group "TabBox" --key "DesktopMode" "${checked ? "1" : "0"}"
+                        qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
+                    `]);
+                }
+            }
 
-        ShortcutRow {
-            visible: Config.tabSwitch.enabled
-            last: true
-            actionName: "windowSwitcherReverse"
-            label: qsTr("Backward")
-            keybind: root.switcherReverseKeybind
-            isOverridden: root.isSwitcherReverseOverridden
-            isShell: true
-            onAddClicked: target => root.openCaptureDialog("windowSwitcherReverse", root.switcherReverseKeybind, target)
-            onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcherReverse", newKey)
-            onResetClicked: KeybindsModel.resetKey("windowSwitcherReverse")
-        }
-
-        SectionHeader {
-            text: qsTr("Behavior")
-        }
-
-        ToggleRow {
-            first: true
-            text: qsTr("Filter by current desktop")
-            subtext: qsTr("Only show windows belonging to the active virtual desktop")
-            reset: ({ node: GlobalConfig.tabSwitch, setting: "currentDesktopOnly" })
-            checked: Config.tabSwitch.currentDesktopOnly
-            onToggled: {
-                GlobalConfig.tabSwitch.currentDesktopOnly = checked;
-                GlobalConfig.save();
-                Quickshell.execDetached(["bash", "-c", `
-                    kwriteconfig6 --file kwinrc --group "TabBox" --key "DesktopMode" "${checked ? "1" : "0"}"
-                    qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
-                `]);
+            ToggleRow {
+                text: qsTr("Preview window on desktop")
+                subtext: qsTr("Highlight and show the window itself on the workspace while cycling Alt+Tab")
+                reset: ({ node: GlobalConfig.tabSwitch, setting: "previewOnDesktop" })
+                checked: Config.tabSwitch.previewOnDesktop
+                onToggled: {
+                    GlobalConfig.tabSwitch.previewOnDesktop = checked;
+                    GlobalConfig.save();
+                    Quickshell.execDetached(["bash", "-c", `
+                        kwriteconfig6 --file kwinrc --group "TabBox" --key "HighlightWindows" "${checked ? "true" : "false"}"
+                        qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
+                    `]);
+                }
             }
         }
 
-        ToggleRow {
-            last: true
-            text: qsTr("Preview window on desktop")
-            subtext: qsTr("Highlight and show the window itself on the workspace while cycling Alt+Tab")
-            reset: ({ node: GlobalConfig.tabSwitch, setting: "previewOnDesktop" })
-            checked: Config.tabSwitch.previewOnDesktop
-            onToggled: {
-                GlobalConfig.tabSwitch.previewOnDesktop = checked;
-                GlobalConfig.save();
-                Quickshell.execDetached(["bash", "-c", `
-                    kwriteconfig6 --file kwinrc --group "TabBox" --key "HighlightWindows" "${checked ? "true" : "false"}"
-                    qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
-                `]);
+        SettingsSection {
+            title: qsTr("Display")
+            SelectRow {
+                label: qsTr("Layout")
+                subtext: qsTr("Carousel: a single horizontally scrolling row of previews. Grid: previews arranged like the overview, keeping each window's shape and position")
+                active: root.layoutItems.find(item => item.value === Config.tabSwitch.layout) ?? root.layoutItems[0]
+                menuItems: root.layoutItems
+                onSelected: item => GlobalConfig.tabSwitch.layout = item.value
             }
-        }
 
-        SectionHeader {
-            text: qsTr("Display")
-        }
-
-        SelectRow {
-            first: true
-            label: qsTr("Layout")
-            subtext: qsTr("Carousel: a single horizontally scrolling row of previews. Grid: previews arranged like the overview, keeping each window's shape and position")
-            active: root.layoutItems.find(item => item.value === Config.tabSwitch.layout) ?? root.layoutItems[0]
-            menuItems: root.layoutItems
-            onSelected: item => GlobalConfig.tabSwitch.layout = item.value
-        }
-
-        ToggleRow {
-            text: qsTr("Show minimized windows")
-            subtext: qsTr("Include minimized windows in the window switcher")
-            reset: ({ node: GlobalConfig.tabSwitch, setting: "showMinimized" })
-            checked: Config.tabSwitch.showMinimized
-            onToggled: {
-                GlobalConfig.tabSwitch.showMinimized = checked;
-                GlobalConfig.save();
-                Quickshell.execDetached(["bash", "-c", `
-                    kwriteconfig6 --file kwinrc --group "TabBox" --key "MinMode" "${checked ? "0" : "1"}"
-                    qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
-                `]);
+            ToggleRow {
+                text: qsTr("Show minimized windows")
+                subtext: qsTr("Include minimized windows in the window switcher")
+                reset: ({ node: GlobalConfig.tabSwitch, setting: "showMinimized" })
+                checked: Config.tabSwitch.showMinimized
+                onToggled: {
+                    GlobalConfig.tabSwitch.showMinimized = checked;
+                    GlobalConfig.save();
+                    Quickshell.execDetached(["bash", "-c", `
+                        kwriteconfig6 --file kwinrc --group "TabBox" --key "MinMode" "${checked ? "0" : "1"}"
+                        qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
+                    `]);
+                }
             }
-        }
 
-        ToggleRow {
-            last: true
-            text: qsTr("Show windows from all screens")
-            subtext: qsTr("Include windows from all connected monitors")
-            reset: ({ node: GlobalConfig.tabSwitch, setting: "allScreens" })
-            checked: Config.tabSwitch.allScreens
-            onToggled: {
-                GlobalConfig.tabSwitch.allScreens = checked;
-                GlobalConfig.save();
-                Quickshell.execDetached(["bash", "-c", `
-                    kwriteconfig6 --file kwinrc --group "TabBox" --key "MultiScreenMode" "${checked ? "0" : "1"}"
-                    qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
-                `]);
+            ToggleRow {
+                text: qsTr("Show windows from all screens")
+                subtext: qsTr("Include windows from all connected monitors")
+                reset: ({ node: GlobalConfig.tabSwitch, setting: "allScreens" })
+                checked: Config.tabSwitch.allScreens
+                onToggled: {
+                    GlobalConfig.tabSwitch.allScreens = checked;
+                    GlobalConfig.save();
+                    Quickshell.execDetached(["bash", "-c", `
+                        kwriteconfig6 --file kwinrc --group "TabBox" --key "MultiScreenMode" "${checked ? "0" : "1"}"
+                        qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
+                    `]);
+                }
             }
         }
     }

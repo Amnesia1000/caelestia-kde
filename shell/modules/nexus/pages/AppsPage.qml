@@ -37,119 +37,109 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.extraSmall / 2
 
-        SectionHeader {
-            first: true
-            text: qsTr("Default applications")
-        }
+        SettingsSection {
+            title: qsTr("Default applications")
+            ToggleRow {
+                id: systemDefaultsToggle
 
-        ToggleRow {
-            id: systemDefaultsToggle
+                text: qsTr("Force system defaults")
+                subtext: qsTr("Override applications to use KDE system defaults")
 
-            first: true
-            text: qsTr("Force System Defaults (xdg-open)")
-            subtext: qsTr("Override applications to use KDE system defaults")
+                checked: GlobalConfig.general.apps.audio.join(" ") === "xdg-open" &&
+                         GlobalConfig.general.apps.playback.join(" ") === "xdg-open" &&
+                         GlobalConfig.general.apps.explorer.join(" ") === "xdg-open"
 
-            checked: GlobalConfig.general.apps.audio.join(" ") === "xdg-open" &&
-                     GlobalConfig.general.apps.playback.join(" ") === "xdg-open" &&
-                     GlobalConfig.general.apps.explorer.join(" ") === "xdg-open"
-
-            onToggled: {
-                if (checked) {
-                    GlobalConfig.general.apps.audio = ["xdg-open"];
-                    GlobalConfig.general.apps.playback = ["xdg-open"];
-                    GlobalConfig.general.apps.explorer = ["xdg-open"];
-                } else {
-                    GlobalConfig.general.apps.audio = ["pavucontrol"];
-                    GlobalConfig.general.apps.playback = ["mpv"];
-                    GlobalConfig.general.apps.explorer = ["thunar"];
+                onToggled: {
+                    if (checked) {
+                        GlobalConfig.general.apps.audio = ["xdg-open"];
+                        GlobalConfig.general.apps.playback = ["xdg-open"];
+                        GlobalConfig.general.apps.explorer = ["xdg-open"];
+                    } else {
+                        GlobalConfig.general.apps.audio = ["pavucontrol"];
+                        GlobalConfig.general.apps.playback = ["mpv"];
+                        GlobalConfig.general.apps.explorer = ["thunar"];
+                    }
                 }
             }
-        }
 
-        DefaultRow {
-            enabled: !systemDefaultsToggle.checked
-            icon: "terminal"
-            label: qsTr("Terminal")
-            status: GlobalConfig.general.apps.terminal.join(" ")
-            hideSystemDefault: true
-            onSelected: app => GlobalConfig.general.apps.terminal = app.command
-        }
-
-        DefaultRow {
-            enabled: !systemDefaultsToggle.checked
-            icon: "volume_up"
-            label: qsTr("Audio")
-            status: GlobalConfig.general.apps.audio.join(" ")
-            onSelected: app => GlobalConfig.general.apps.audio = app.command
-        }
-
-        DefaultRow {
-            enabled: !systemDefaultsToggle.checked
-            icon: "play_circle"
-            label: qsTr("Media playback")
-            status: GlobalConfig.general.apps.playback.join(" ")
-            onSelected: app => GlobalConfig.general.apps.playback = app.command
-        }
-
-        DefaultRow {
-            enabled: !systemDefaultsToggle.checked
-            icon: "web"
-            label: qsTr("Browser")
-            status: GlobalConfig.general.apps.browser.join(" ")
-            onSelected: app => GlobalConfig.general.apps.browser = app.command
-        }
-
-        DefaultRow {
-            enabled: !systemDefaultsToggle.checked
-            icon: "code"
-            label: qsTr("Editor")
-            status: GlobalConfig.general.apps.editor.join(" ")
-            onSelected: app => GlobalConfig.general.apps.editor = app.command
-        }
-
-        DefaultRow {
-            enabled: !systemDefaultsToggle.checked
-            last: true
-            icon: "folder"
-            label: qsTr("File manager")
-            status: GlobalConfig.general.apps.explorer.join(" ")
-            onSelected: app => GlobalConfig.general.apps.explorer = app.command
-        }
-
-        SectionHeader {
-            text: qsTr("Library")
-        }
-
-        NavRow {
-            first: true
-            last: true
-            icon: "apps"
-            label: qsTr("All apps")
-            status: qsTr("Browse installed apps, set favorites and hidden")
-            onClicked: root.nState.openSubPage("allApps")
-        }
-
-        SectionHeader {
-            text: qsTr("Search")
-        }
-
-        SelectRow {
-            first: true
-            last: true
-            Layout.fillWidth: true
-            label: qsTr("Web search engine")
-            subtext: qsTr("Engine behind the launcher's web search row")
-            fallbackIcon: "travel_explore"
-            fallbackText: WebSearch.currentName
-            active: {
-                const options = webSearchOptions.instances;
-                for (let i = 0; i < options.length; i++)
-                    if (options[i].value === WebSearch.currentId)
-                        return options[i];
-                return null;
+            DefaultRow {
+                enabled: !systemDefaultsToggle.checked
+                icon: "terminal"
+                label: qsTr("Terminal")
+                status: GlobalConfig.general.apps.terminal.join(" ")
+                hideSystemDefault: true
+                onSelected: app => GlobalConfig.general.apps.terminal = app.command
             }
-            menuItems: webSearchOptions.instances
-            onSelected: item => WebSearch.setProvider(item.value)
+
+            DefaultRow {
+                enabled: !systemDefaultsToggle.checked
+                icon: "volume_up"
+                label: qsTr("Audio")
+                status: GlobalConfig.general.apps.audio.join(" ")
+                onSelected: app => GlobalConfig.general.apps.audio = app.command
+            }
+
+            DefaultRow {
+                enabled: !systemDefaultsToggle.checked
+                icon: "play_circle"
+                label: qsTr("Media playback")
+                status: GlobalConfig.general.apps.playback.join(" ")
+                onSelected: app => GlobalConfig.general.apps.playback = app.command
+            }
+
+            DefaultRow {
+                enabled: !systemDefaultsToggle.checked
+                icon: "web"
+                label: qsTr("Browser")
+                status: GlobalConfig.general.apps.browser.join(" ")
+                onSelected: app => GlobalConfig.general.apps.browser = app.command
+            }
+
+            DefaultRow {
+                enabled: !systemDefaultsToggle.checked
+                icon: "code"
+                label: qsTr("Editor")
+                status: GlobalConfig.general.apps.editor.join(" ")
+                onSelected: app => GlobalConfig.general.apps.editor = app.command
+            }
+
+            DefaultRow {
+                enabled: !systemDefaultsToggle.checked
+                icon: "folder"
+                label: qsTr("File manager")
+                status: GlobalConfig.general.apps.explorer.join(" ")
+                onSelected: app => GlobalConfig.general.apps.explorer = app.command
+            }
+        }
+
+        SettingsSection {
+            title: qsTr("Library")
+            NavRow {
+                icon: "apps"
+                label: qsTr("All apps")
+                status: qsTr("Browse installed apps, set favorites and hidden")
+                onClicked: root.nState.openSubPage("allApps")
+            }
+        }
+
+        SettingsSection {
+            title: qsTr("Search")
+            SelectRow {
+                Layout.fillWidth: true
+                label: qsTr("Web search engine")
+                subtext: qsTr("Engine behind the launcher's web search row")
+                fallbackIcon: "travel_explore"
+                fallbackText: WebSearch.currentName
+                active: {
+                    const options = webSearchOptions.instances;
+                    for (let i = 0; i < options.length; i++)
+                        if (options[i].value === WebSearch.currentId)
+                            return options[i];
+                    return null;
+                }
+                menuItems: webSearchOptions.instances
+                onSelected: item => WebSearch.setProvider(item.value)
+            }
         }
     }
 
@@ -223,7 +213,7 @@ PageBase {
 
                             StyledText {
                                 Layout.fillWidth: true
-                                text: qsTr("Uses xdg-open (KDE Default)")
+                                text: qsTr("Uses xdg-open")
                                 color: Colours.palette.m3onSurfaceVariant
                                 font: NexusStyle.secondaryFont
                                 elide: Text.ElideRight

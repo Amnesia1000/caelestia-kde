@@ -16,33 +16,26 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.extraSmall / 2
 
-        SectionHeader {
-            first: true
-            text: qsTr("Layout")
+        SettingsSection {
+            title: qsTr("Layout")
+            NavRow {
+                icon: "reorder"
+                label: qsTr("Toggle & rearrange")
+                status: qsTr("Rearranging moved to Toggle & rearrange")
+                onClicked: root.nState.openSubPage("barComponents")
+            }
         }
 
-        NavRow {
-            first: true
-            last: true
-            icon: "reorder"
-            label: qsTr("Toggle & rearrange")
-            status: qsTr("Rearranging moved to Toggle & rearrange")
-            onClicked: root.nState.openSubPage("barComponents")
-        }
-
-        SectionHeader {
-            text: qsTr("Network")
-        }
-
-        ToggleRow {
-            Layout.fillWidth: true
-            first: true
-            last: true
-            text: qsTr("Wi-Fi")
-            subtext: qsTr("Show the Wi-Fi icon alongside the network icon")
-            reset: ({ node: GlobalConfig.bar.status, setting: "showWifi" })
-            checked: Config.bar.status.showWifi
-            onToggled: GlobalConfig.bar.status.showWifi = checked
+        SettingsSection {
+            title: qsTr("Network")
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Wi-Fi")
+                subtext: qsTr("Show the Wi-Fi icon alongside the network icon")
+                reset: ({ node: GlobalConfig.bar.status, setting: "showWifi" })
+                checked: Config.bar.status.showWifi
+                onToggled: GlobalConfig.bar.status.showWifi = checked
+            }
         }
     }
 }

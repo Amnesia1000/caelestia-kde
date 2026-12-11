@@ -82,101 +82,97 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.extraSmall / 2
 
-        SectionHeader {
-            first: true
-            text: qsTr("Configuration")
-        }
-
-        InfoRow {
-            first: true
-            icon: root.githubStatusIcon
-            iconColour: root.githubStatusColour
-            label: root.githubStatusLabel
-            subtext: root.githubStatusDetail
-        }
-
-        ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Component background")
-            subtext: qsTr("Render a solid background behind the GitHub activity widget")
-            reset: ({ node: GlobalConfig.bar.github, setting: "background" })
-            checked: Config.bar.github.background
-            onToggled: GlobalConfig.bar.github.background = checked
-        }
-
-        Item {
-            Layout.fillWidth: true
-            Layout.preferredHeight: contentRow.implicitHeight + Tokens.padding.medium * 2
-
-            ConnectedRect {
-                id: bg
-
-                anchors.fill: parent
-                last: true
+        SettingsSection {
+            title: qsTr("Configuration")
+            InfoRow {
+                icon: root.githubStatusIcon
+                iconColour: root.githubStatusColour
+                label: root.githubStatusLabel
+                subtext: root.githubStatusDetail
             }
 
-            RowLayout {
-                id: contentRow
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Component background")
+                subtext: qsTr("Render a solid background behind the GitHub activity widget")
+                reset: ({ node: GlobalConfig.bar.github, setting: "background" })
+                checked: Config.bar.github.background
+                onToggled: GlobalConfig.bar.github.background = checked
+            }
 
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.leftMargin: Tokens.padding.largeIncreased
-                anchors.rightMargin: Tokens.padding.medium
-                spacing: Tokens.spacing.medium
+            Item {
+                Layout.fillWidth: true
+                Layout.preferredHeight: contentRow.implicitHeight + Tokens.padding.medium * 2
 
-                Column {
-                    Layout.fillWidth: true
-                    spacing: 0
+                ConnectedRect {
+                    id: bg
 
-                    StyledText {
-                        text: qsTr("Personal Access Token")
-                        font: Tokens.font.body.small
-                        elide: Text.ElideRight
-                    }
-
-                    StyledText {
-                        text: qsTr("Used to fetch your contribution graph (read:user)")
-                        font: NexusStyle.secondaryFont
-                        color: Colours.palette.m3onSurfaceVariant
-                        elide: Text.ElideRight
-                    }
+                    anchors.fill: parent
                 }
 
-                StyledRect {
-                    Layout.preferredWidth: 200
-                    Layout.preferredHeight: 32
-                    radius: Tokens.rounding.small
-                    color: Colours.layer(Colours.palette.m3surfaceVariant, 2)
+                RowLayout {
+                    id: contentRow
 
-                    StyledTextField {
-                        id: tokenInput
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.leftMargin: Tokens.padding.largeIncreased
+                    anchors.rightMargin: Tokens.padding.medium
+                    spacing: Tokens.spacing.medium
 
-                        anchors.fill: parent
-                        anchors.leftMargin: Tokens.padding.medium
-                        anchors.rightMargin: Tokens.padding.medium
-                        verticalAlignment: TextInput.AlignVCenter
-                        placeholderText: "ghp_..."
-                        echoMode: TextInput.Password
-                        passwordCharacter: "•"
-                        onAccepted: root.saveToken(text)
+                    Column {
+                        Layout.fillWidth: true
+                        spacing: 0
+
+                        StyledText {
+                            text: qsTr("Personal access token")
+                            font: Tokens.font.body.small
+                            elide: Text.ElideRight
+                        }
+
+                        StyledText {
+                            text: qsTr("Needs the read:user scope")
+                            font: NexusStyle.secondaryFont
+                            color: Colours.palette.m3onSurfaceVariant
+                            elide: Text.ElideRight
+                        }
                     }
-                }
 
-                IconButton {
-                    Layout.preferredWidth: 32
-                    Layout.preferredHeight: 32
-                    icon: "save"
-                    onClicked: root.saveToken(tokenInput.text)
-                }
+                    StyledRect {
+                        Layout.preferredWidth: 200
+                        Layout.preferredHeight: 32
+                        radius: Tokens.rounding.small
+                        color: Colours.layer(Colours.palette.m3surfaceVariant, 2)
 
-                IconButton {
-                    Layout.preferredWidth: 32
-                    Layout.preferredHeight: 32
-                    icon: "close"
-                    onClicked: {
-                        tokenInput.text = ""
-                        root.saveToken("")
+                        StyledTextField {
+                            id: tokenInput
+
+                            anchors.fill: parent
+                            anchors.leftMargin: Tokens.padding.medium
+                            anchors.rightMargin: Tokens.padding.medium
+                            verticalAlignment: TextInput.AlignVCenter
+                            placeholderText: "ghp_..."
+                            echoMode: TextInput.Password
+                            passwordCharacter: "•"
+                            onAccepted: root.saveToken(text)
+                        }
+                    }
+
+                    IconButton {
+                        Layout.preferredWidth: 32
+                        Layout.preferredHeight: 32
+                        icon: "save"
+                        onClicked: root.saveToken(tokenInput.text)
+                    }
+
+                    IconButton {
+                        Layout.preferredWidth: 32
+                        Layout.preferredHeight: 32
+                        icon: "close"
+                        onClicked: {
+                            tokenInput.text = ""
+                            root.saveToken("")
+                        }
                     }
                 }
             }

@@ -13,7 +13,7 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    title: qsTr("Per Element Scaling Offset")
+    title: qsTr("Per-element scaling offset")
     isSubPage: true
 
     ColumnLayout {
@@ -22,24 +22,26 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.extraSmall / 2
 
-        ToggleRow {
+        SettingsSection {
             first: true
-            last: !GlobalConfig.bar.perElementPreviewScale && !GlobalConfig.bar.perElementFontScale
-            text: qsTr("Enable per-element offsets")
-            subtext: qsTr("Customize preview scale and font for each popout type")
-            checked: GlobalConfig.bar.perElementPreviewScale || GlobalConfig.bar.perElementFontScale
-            // Custom reset: turns both per-element flags off together
-            reset: ({
-                customGet: () => GlobalConfig.bar.perElementPreviewScale || GlobalConfig.bar.perElementFontScale,
-                customDef: false,
-                customSet: v => {
-                    GlobalConfig.bar.perElementPreviewScale = v;
-                    GlobalConfig.bar.perElementFontScale = v;
+
+            ToggleRow {
+                text: qsTr("Enable per-element offsets")
+                subtext: qsTr("Customize preview scale and font for each popout type")
+                checked: GlobalConfig.bar.perElementPreviewScale || GlobalConfig.bar.perElementFontScale
+                // Custom reset: turns both per-element flags off together
+                reset: ({
+                    customGet: () => GlobalConfig.bar.perElementPreviewScale || GlobalConfig.bar.perElementFontScale,
+                    customDef: false,
+                    customSet: v => {
+                        GlobalConfig.bar.perElementPreviewScale = v;
+                        GlobalConfig.bar.perElementFontScale = v;
+                    }
+                })
+                onToggled: {
+                    GlobalConfig.bar.perElementPreviewScale = checked;
+                    GlobalConfig.bar.perElementFontScale = checked;
                 }
-            })
-            onToggled: {
-                GlobalConfig.bar.perElementPreviewScale = checked;
-                GlobalConfig.bar.perElementFontScale = checked;
             }
         }
 

@@ -61,8 +61,8 @@ test_warm_reuse_race_condition_guard() {
     assert_contains "$body" 'pendingSubPageKey = subPageKey;' \
         "goToSubPage must stage pendingSubPageKey"
 
-    assert_contains "$body" $'pendingSubPageKey = subPageKey;\n                currentPageIdx = pageIdx;' \
-        "pendingSubPageKey must be staged before currentPageIdx in 2-panel mode"
+    assert_contains "$body" $'pendingSubPageKey = subPageKey;\n            currentPageIdx = pageIdx;' \
+        "pendingSubPageKey must be staged before currentPageIdx so the page that loads can pick it up"
 }
 
 test_stack_page_key_mapping_and_stack() {

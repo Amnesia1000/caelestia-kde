@@ -34,6 +34,11 @@ Singleton {
             return win;
         }
         const resolvedProps = Object.assign({}, props);
+        // Reopening the window lands on the page the user was last on, the way a
+        // settings window is expected to.
+        if (resolvedProps.initialPageIdx === undefined && GlobalConfig.nexus.lastPageKey !== "") {
+            resolvedProps.initialPageIdx = resolvedProps.initialSubPage === undefined ? GlobalConfig.nexus.lastPageKey : 0;
+        }
         if (typeof resolvedProps.initialPageIdx === "string") {
             const key = resolvedProps.initialPageIdx;
             resolvedProps.initialPageIdx = PageRegistry.indexForKey(key);

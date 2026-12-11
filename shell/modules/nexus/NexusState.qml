@@ -4,6 +4,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 
+// Where the window is: one page, and a stack of pages opened from it. Neither
+// the layout nor the fold belongs here, because there is only one layout.
 QtObject {
     property ShellScreen screen
     property bool isWindow
@@ -27,9 +29,6 @@ QtObject {
 
     property string pendingSubPageKey: ""
     property string activeSubPageKey: ""
-    property bool compact: false
-    property bool compactSubcategories: false
-    property bool sidePane: false
 
     signal close
     signal subPageOpened(target: string)
@@ -38,9 +37,6 @@ QtObject {
     signal subCategorySelected(target: string)
 
     function defaultPageForCategory(pageIdx: int): string {
-        if (!sidePane && !PageCompRegistry.isSinglePageCategory(pageIdx))
-            return "hub";
-
         return PageCompRegistry.defaultPageForCategory(pageIdx);
     }
 
@@ -51,7 +47,7 @@ QtObject {
     function rootPageFor(pageIdx: int, target: string): string {
         if (PageCompRegistry.isSinglePageCategory(pageIdx))
             return PageCompRegistry.defaultPageForCategory(pageIdx);
-        return sidePane ? parentSubCategory(pageIdx, target) : "hub";
+        return parentSubCategory(pageIdx, target);
     }
 
     function selectSubCategory(key: string): void {
@@ -62,8 +58,6 @@ QtObject {
     }
 
     function openSubPage(target: string): void {
-        if (sidePane && compact)
-            compactSubcategories = true;
         subPageKeyStack.push(target);
         subPageOpened(target);
     }
@@ -82,46 +76,16 @@ QtObject {
         subPagesCleared();
     }
 
-    function enterCompactPage(): void {
-        if (sidePane)
-            compactSubcategories = true;
-    }
-
-    function exitCompactPage(): void {
-        compactSubcategories = false;
-    }
-
     function goToSubPage(pageIdx: int, subPageKey: string): void {
-        if (!sidePane) {
-            if (pageIdx !== currentPageIdx) {
-                pendingSubPageKey = subPageKey;
-                currentPageIdx = pageIdx;
-            } else {
-                goToPage(pageIdx);
-                // A single-page category is already showing its only page.
-                if (subPageKey !== "" && subPageKey !== "hub" && subPageKey !== defaultPageForCategory(pageIdx))
-                    openSubPage(subPageKey);
-            }
+        if (pageIdx !== currentPageIdx) {
+            pendingSubPageKey = subPageKey;
+            currentPageIdx = pageIdx;
             return;
         }
-
-        if (pageIdx === currentPageIdx) {
-            pendingSubPageKey = "";
-            if (compact)
-                compactSubcategories = true;
-            if (subPageKey !== "") {
-                const parentKey = parentSubCategory(pageIdx, subPageKey);
-                selectSubCategory(parentKey);
-                if (subPageKey !== parentKey) {
-                    openSubPage(subPageKey);
-                }
-            } else {
-                goToPage(pageIdx);
-            }
-            return;
-        }
-        pendingSubPageKey = subPageKey;
-        currentPageIdx = pageIdx;
+        goToPage(pageIdx);
+        // A single-page category is already showing its only page.
+        if (subPageKey !== "" && subPageKey !== defaultPageForCategory(pageIdx))
+            openSubPage(subPageKey);
     }
 
     function closeSubPage(): void {
@@ -145,9 +109,8 @@ QtObject {
                 pendingSubPageKey = "";
                 activeSubPageKey = rootPageFor(currentPageIdx, target);
                 subPageKeyStack.length = 0;
-                if (target !== activeSubPageKey) {
+                if (target !== activeSubPageKey)
                     subPageKeyStack.push(target);
-                }
             } else {
                 activeSubPageKey = defaultPageForCategory(currentPageIdx);
             }
@@ -158,33 +121,16 @@ QtObject {
     onCurrentPageIdxChanged: {
         if (currentPageIdx < 0)
             return;
-        compactSubcategories = compact;
         subPageKeyStack.length = 0;
         if (pendingSubPageKey !== "") {
             const target = pendingSubPageKey;
             pendingSubPageKey = "";
             activeSubPageKey = rootPageFor(currentPageIdx, target);
-            if (target !== activeSubPageKey) {
+            if (target !== activeSubPageKey)
                 subPageKeyStack.push(target);
-            }
         } else {
             activeSubPageKey = defaultPageForCategory(currentPageIdx);
         }
-        subCategorySelected(activeSubPageKey);
-    }
-
-    onSearchOpenChanged: {
-        if (searchOpen && compact && compactSubcategories) {
-            exitCompactPage();
-        }
-    }
-
-    onSidePaneChanged: {
-        if (currentPageIdx < 0)
-            return;
-        compactSubcategories = false;
-        subPageKeyStack.length = 0;
-        activeSubPageKey = defaultPageForCategory(currentPageIdx);
         subCategorySelected(activeSubPageKey);
     }
 }

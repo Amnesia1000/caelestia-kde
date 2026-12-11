@@ -145,7 +145,7 @@ PageBase {
         Repeater {
             model: Displays.connected
 
-            delegate: ColumnLayout {
+            delegate: SettingsSection {
                 id: outputSection
 
                 required property var modelData
@@ -154,15 +154,10 @@ PageBase {
                 readonly property var output: outputSection.modelData
 
                 Layout.fillWidth: true
-                spacing: Tokens.spacing.extraSmall / 2
-
-                SectionHeader {
-                    first: index === 0
-                    text: outputSection.output.enabled ? outputSection.output.name : qsTr("%1 (off)").arg(outputSection.output.name)
-                }
+                first: index === 0
+                title: outputSection.output.enabled ? outputSection.output.name : qsTr("%1 (off)").arg(outputSection.output.name)
 
                 ToggleRow {
-                    first: true
                     text: qsTr("Enabled")
                     subtext: Displays.enabled.length > 1 || !outputSection.output.enabled ? qsTr("Drives a picture for this screen") : qsTr("The last enabled screen has to stay on")
                     checked: outputSection.output.enabled
@@ -201,7 +196,6 @@ PageBase {
                 }
 
                 ToggleRow {
-                    last: true
                     visible: Displays.supportsHdr(outputSection.output)
                     text: qsTr("HDR")
                     subtext: qsTr("High dynamic range, and the wide colour gamut that goes with it")
@@ -211,24 +205,21 @@ PageBase {
             }
         }
 
-        SectionHeader {
-            text: qsTr("Input")
-        }
+        SettingsSection {
+            title: qsTr("Input")
+            NavRow {
+                icon: "mouse"
+                label: qsTr("Mouse & touchpad")
+                status: qsTr("Speed, tap to click, natural scrolling")
+                onClicked: Launch.kcm("kcm_touchpad")
+            }
 
-        NavRow {
-            first: true
-            icon: "mouse"
-            label: qsTr("Mouse & touchpad")
-            status: qsTr("Speed, tap to click, natural scrolling")
-            onClicked: Launch.kcm("kcm_touchpad")
-        }
-
-        NavRow {
-            last: true
-            icon: "keyboard"
-            label: qsTr("Keyboard")
-            status: qsTr("Repeat rate, layouts, advanced settings")
-            onClicked: Launch.kcm("kcm_keyboard")
+            NavRow {
+                icon: "keyboard"
+                label: qsTr("Keyboard")
+                status: qsTr("Repeat rate, layouts, advanced settings")
+                onClicked: Launch.kcm("kcm_keyboard")
+            }
         }
     }
 }
