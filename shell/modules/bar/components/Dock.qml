@@ -180,11 +180,12 @@ Item {
         property real itemSize: root.configuredItemSize
         property real __computedContentWidth: __itemCount > 0 ? __itemCount * itemSize + (__itemCount - 1) * root.spacing : 0
 
+        // The bar draws its rows zone by zone; ask each zone what it holds rather than
+        // for a list the bar never had, or the dock would read as middle wherever it sits.
         property string currentZone: {
-            if (!bar) return "middle";
-            if (bar.leftEntries.some(e => e.id === "dock")) return "left";
-            if (bar.rightEntries.some(e => e.id === "dock")) return "right";
-            return "middle";
+            if (!bar || !bar.zones) return "middle";
+            const zone = bar.zones.find(z => (z.entries || []).some(e => e.id === "dock"));
+            return zone ? zone.zone : "middle";
         }
 
         property real availableSize: {
