@@ -425,13 +425,6 @@ QtObject {
             subPage: "audio"
         },
         {
-            label: qsTr("Add an application"),
-            description: qsTr("Pick it from the applications installed here"),
-            section: qsTr("Startup Applications"),
-            pageIdx: 4,
-            subPage: "startup"
-        },
-        {
             label: qsTr("Enable component"),
             description: qsTr("Display the focused application's menu in the bar"),
             section: qsTr("App menu"),
@@ -2706,13 +2699,6 @@ QtObject {
             subPage: "plugins"
         },
         {
-            label: qsTr("Mode"),
-            description: qsTr("How applications decide where to send requests"),
-            section: qsTr("Proxy"),
-            pageIdx: 3,
-            subPage: "proxy"
-        },
-        {
             label: qsTr("Quick Share"),
             section: qsTr("Quick Share"),
             pageIdx: 3,
@@ -2834,6 +2820,18 @@ QtObject {
             subPage: "services"
         },
         {
+            label: qsTr("System proxy"),
+            section: qsTr("System Services"),
+            pageIdx: 4,
+            subPage: "services"
+        },
+        {
+            label: qsTr("Startup applications"),
+            section: qsTr("System Services"),
+            pageIdx: 4,
+            subPage: "services"
+        },
+        {
             label: qsTr("Enabled"),
             description: qsTr("Show the session (power) menu"),
             section: qsTr("Session"),
@@ -2843,13 +2841,6 @@ QtObject {
         {
             label: qsTr("Vim keybinds"),
             description: qsTr("Navigate the session menu with hjkl"),
-            section: qsTr("Session"),
-            pageIdx: 5,
-            subPage: "session"
-        },
-        {
-            label: qsTr("Drag threshold"),
-            description: qsTr("Pixels to drag before the menu moves"),
             section: qsTr("Session"),
             pageIdx: 5,
             subPage: "session"
@@ -3153,13 +3144,6 @@ QtObject {
         {
             label: qsTr("Show on hover"),
             description: qsTr("Reveal the bar when the cursor reaches the screen edge"),
-            section: qsTr("Taskbar"),
-            pageIdx: 2,
-            subPage: "taskbar"
-        },
-        {
-            label: qsTr("Drag threshold"),
-            description: qsTr("Pixels dragged before the bar reveals"),
             section: qsTr("Taskbar"),
             pageIdx: 2,
             subPage: "taskbar"

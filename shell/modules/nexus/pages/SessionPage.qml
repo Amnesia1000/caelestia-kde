@@ -65,18 +65,6 @@ PageBase {
             }
 
             StepperRow {
-                last: !root.hasMediaEntry
-                label: qsTr("Drag threshold")
-                subtext: qsTr("Pixels to drag before the menu moves")
-                reset: ({ node: GlobalConfig.session, setting: "dragThreshold" })
-                value: Config.session.dragThreshold
-                from: 10
-                to: 200
-                stepSize: 5
-                onMoved: v => GlobalConfig.session.dragThreshold = v
-            }
-
-            StepperRow {
                 visible: root.hasMediaEntry
                 label: qsTr("Media speed")
                 subtext: qsTr("Playback speed multiplier for animated session media")

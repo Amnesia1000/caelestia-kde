@@ -284,6 +284,20 @@ PageBase {
                 status: qsTr("Screen reader, sticky keys, bounce keys")
                 onClicked: Launch.kcm("kcm_access")
             }
+
+            NavRow {
+                icon: "lan"
+                label: qsTr("System proxy")
+                status: Launch.kcmAvailable("kcm_proxy") ? qsTr("HTTP, HTTPS and SOCKS for every KDE application") : qsTr("Install plasma-desktop to set the system proxy")
+                onClicked: Launch.kcm("kcm_proxy")
+            }
+
+            NavRow {
+                icon: "rocket_launch"
+                label: qsTr("Startup applications")
+                status: Launch.kcmAvailable("kcm_autostart") ? qsTr("What runs when you log in") : qsTr("Install plasma-desktop to manage what starts at log-in")
+                onClicked: Launch.kcm("kcm_autostart")
+            }
         }
     }
 }

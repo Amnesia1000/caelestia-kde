@@ -380,16 +380,6 @@ QtObject {
             }
 
             Page {
-                key: "proxy"
-                label: qsTr("Proxy")
-                icon: "vpn_key"
-                status: qsTr("Network proxy settings")
-                description: qsTr("HTTP, HTTPS, SOCKS, and automatic PAC proxy configurations")
-                keywords: ["proxy", "http", "socks", "pac", "kioslaverc"]
-                component: Component { ProxyPage {} }
-            }
-
-            Page {
                 key: "bluetooth"
                 label: qsTr("Bluetooth")
                 icon: "bluetooth"
@@ -514,17 +504,6 @@ QtObject {
                 SubPage { key: "gameModeTargets"; label: qsTr("Auto-enable rules"); keywords: ["game mode", "rules", "target windows"]; Component { GameModeTargetsPage {} } }
             }
 
-            Page {
-                key: "startup"
-                label: qsTr("Startup Applications")
-                icon: "rocket_launch"
-                status: qsTr("Manage apps launched upon login")
-                description: qsTr("Configure autostart programs, services, and background scripts on login")
-                keywords: ["login", "startup", "autostart", "boot", "session"]
-                component: Component { AutostartPage {} }
-
-                SubPage { key: "startupAppPicker"; label: qsTr("Add to startup"); keywords: ["add", "application", "login"]; Component { AutostartAppPicker {} } }
-            }
         },
 
         Category {

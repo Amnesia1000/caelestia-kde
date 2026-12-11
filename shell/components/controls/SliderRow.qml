@@ -20,6 +20,8 @@ StyledRect {
     property bool first
     property bool last
     property bool isSelected: false
+    // Drawn by the group, like every other row's.
+    property bool showDivider: false
     property bool iconClickable: false
     property bool spacious: false
     property bool roomyHeader: false
@@ -50,10 +52,22 @@ StyledRect {
     color: isSelected ? Colours.layer(Colours.palette.m3surfaceContainerHigh, 4) : Colours.tPalette.m3surfaceContainer
     border.width: isSelected ? 2 : 0
     border.color: Colours.palette.m3primary
-    topLeftRadius: isSelected ? Tokens.rounding.extraLargeIncreased : first ? (spacious ? Tokens.rounding.extraLarge : Tokens.rounding.large) : Tokens.rounding.extraSmall
-    topRightRadius: isSelected ? Tokens.rounding.extraLargeIncreased : first ? (spacious ? Tokens.rounding.extraLarge : Tokens.rounding.large) : Tokens.rounding.extraSmall
-    bottomLeftRadius: isSelected ? Tokens.rounding.extraLargeIncreased : last ? (spacious ? Tokens.rounding.extraLarge : Tokens.rounding.large) : Tokens.rounding.extraSmall
-    bottomRightRadius: isSelected ? Tokens.rounding.extraLargeIncreased : last ? (spacious ? Tokens.rounding.extraLarge : Tokens.rounding.large) : Tokens.rounding.extraSmall
+    topLeftRadius: isSelected ? Tokens.rounding.extraLargeIncreased : first ? (spacious ? Tokens.rounding.extraLarge : Tokens.rounding.large) : 0
+    topRightRadius: isSelected ? Tokens.rounding.extraLargeIncreased : first ? (spacious ? Tokens.rounding.extraLarge : Tokens.rounding.large) : 0
+    bottomLeftRadius: isSelected ? Tokens.rounding.extraLargeIncreased : last ? (spacious ? Tokens.rounding.extraLarge : Tokens.rounding.large) : 0
+    bottomRightRadius: isSelected ? Tokens.rounding.extraLargeIncreased : last ? (spacious ? Tokens.rounding.extraLarge : Tokens.rounding.large) : 0
+
+    StyledRect {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.leftMargin: Tokens.padding.largeIncreased
+        anchors.rightMargin: Tokens.padding.largeIncreased
+        height: 1
+        color: Colours.palette.m3outlineVariant
+        opacity: 0.5
+        visible: root.showDivider && !root.isSelected
+    }
 
     Behavior on topLeftRadius {
         Anim {}

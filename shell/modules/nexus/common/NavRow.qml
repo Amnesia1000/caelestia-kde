@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Caelestia.Config
 import qs.components
+import qs.services
 import qs.modules.nexus.common
 
 // A row that goes somewhere: another page, a sub-page, a different section.

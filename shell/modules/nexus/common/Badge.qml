@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Caelestia.Config
 import qs.components
+import qs.services
 
 // A short label for a row or a page: "Beta", "Restart", "New". Keeps every
 // badge in the window the same shape and weight.

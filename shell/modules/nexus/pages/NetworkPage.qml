@@ -7,6 +7,7 @@ import Caelestia.Config
 import qs.components
 import qs.components.controls
 import qs.services
+import qs.utils
 import qs.modules.nexus.common
 
 PageBase {
@@ -512,8 +513,8 @@ PageBase {
             NavRow {
                 icon: "lan"
                 label: qsTr("Proxy")
-                status: Proxy.summary
-                onClicked: root.nState.openSubPage("proxy")
+                status: Launch.kcmAvailable("kcm_proxy") ? Proxy.summary : qsTr("Install plasma-desktop to set the system proxy")
+                onClicked: Launch.kcm("kcm_proxy")
             }
         }
     }

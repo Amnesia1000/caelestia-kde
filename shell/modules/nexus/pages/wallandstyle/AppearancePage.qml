@@ -114,6 +114,14 @@ PageBase {
                     }
                 }
             }
+        }
+
+        // The parent switch lives above, so the controls it governs can say
+        // why they are unavailable instead of just greying out.
+        SettingsSection {
+            title: qsTr("Blur & opacity")
+            enabled: GlobalConfig.appearance.transparency.enabled
+            disabledReason: qsTr("Turn on Transparency above to change these.")
 
             StepperRow {
                 reset: ({ node: GlobalConfig.appearance.transparency, setting: "base" })
@@ -122,7 +130,6 @@ PageBase {
                 from: 0.0
                 to: 1.0
                 stepSize: 0.05
-                enabled: GlobalConfig.appearance.transparency.enabled
                 onMoved: v => GlobalConfig.appearance.transparency.base = v
             }
 
@@ -134,7 +141,6 @@ PageBase {
                 from: 0.0
                 to: 1.0
                 stepSize: 0.05
-                enabled: GlobalConfig.appearance.transparency.enabled
                 onMoved: v => GlobalConfig.appearance.transparency.layers = v
             }
 

@@ -141,17 +141,6 @@ PageBase {
                 checked: GlobalConfig.bar.showOnHover
                 onToggled: GlobalConfig.bar.showOnHover = checked
             }
-
-            StepperRow {
-                label: qsTr("Drag threshold")
-                subtext: qsTr("Pixels dragged before the bar reveals")
-                reset: ({ node: GlobalConfig.bar, setting: "dragThreshold" })
-                value: GlobalConfig.bar.dragThreshold
-                from: 0
-                to: 200
-                stepSize: 5
-                onMoved: v => GlobalConfig.bar.dragThreshold = v
-            }
         }
 
         SettingsSection {

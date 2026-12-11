@@ -46,7 +46,8 @@ ColumnLayout {
         for (let i = 0; i < rows.length; i++) {
             rows[i].first = i === 0;
             rows[i].last = i === rows.length - 1;
-            rows[i].showDivider = i > 0;
+            if (rows[i].showDivider !== undefined)
+                rows[i].showDivider = i > 0;
         }
     }
 

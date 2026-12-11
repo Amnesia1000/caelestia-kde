@@ -622,20 +622,19 @@ would drift.
 
 ### 3.16 A Startup Program Does Not Run
 
-Log-in programs are XDG autostart desktop files. The shell lists `~/.config/autostart` and
-every `XDG_CONFIG_DIRS` directory (usually `/etc/xdg/autostart`), and switches a *system*
-entry off by keeping a copy of its own in `~/.config/autostart` with `Hidden=true`, the same
-mechanism System Settings uses, so the two never disagree about what starts:
+Log-in programs are XDG autostart desktop files, which Plasma owns: **System Settings →
+Autostart** lists and edits them, and the shell deliberately does not keep a second editor
+for the same files. Nexus → Services → System services links straight to that page.
+
+To look at them from a terminal instead:
 
 ```bash
-python3 ~/.config/quickshell/caelestia/scripts/autostart.py --list
 grep -H Hidden ~/.config/autostart/*.desktop
 ```
 
 A program that shows as enabled but never starts usually has an `Exec` line that needs a full
 path, or an entry restricted with `OnlyShowIn=` to a desktop the session does not advertise.
-Removing the user's copy (`--remove NAME`, or the bin icon in Nexus, which only appears for
-entries the user owns) restores whatever the package shipped.
+Removing the user's copy in `~/.config/autostart` restores whatever the package shipped.
 
 ### 3.17 The Privacy Indicator Does Not Appear
 
