@@ -24,9 +24,6 @@ Singleton {
 
     readonly property string configuredDock: root._useDockPanel ? "dockPanel" : "bar"
 
-    function dockId(source: string): string {
-        return source === "bar" || source === "dockPanel" ? source : root.configuredDock;
-    }
     readonly property var _tileSettings: [
         GlobalConfig.bar.dock.pinnedApps,
         GlobalConfig.bar.dock.windowGrouping,
@@ -43,6 +40,10 @@ Singleton {
 
     readonly property bool reordering: _reorderActive
     readonly property var _screenNames: Screens.screens.map(s => s.name)
+
+    function dockId(source: string): string {
+        return source === "bar" || source === "dockPanel" ? source : root.configuredDock;
+    }
 
     function _shown(source: string): bool {
         return root.dockId(source) === "dockPanel" ? root._useDockPanel : root._barDockShown;
