@@ -24,7 +24,6 @@ SettingsRow {
 
     MaterialIcon {
         visible: root.trailingIcon.length > 0
-        Layout.alignment: Qt.AlignVCenter
         text: root.trailingIcon
         color: Colours.palette.m3onSurfaceVariant
         fontStyle: Tokens.font.icon.medium

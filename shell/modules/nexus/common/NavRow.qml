@@ -25,7 +25,6 @@ SettingsRow {
     rowActivatable: true
 
     MaterialIcon {
-        Layout.alignment: Qt.AlignVCenter
         text: "chevron_right"
         color: Colours.palette.m3onSurfaceVariant
         fontStyle: Tokens.font.icon.medium
