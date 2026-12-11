@@ -163,7 +163,7 @@ PageBase {
                     required property var modelData
                     required property int index
 
-                    firstGroup: index === 0
+                    first: index === 0
                     last: index === root.shellShortcuts.length - 1
                     actionName: modelData.name
                     label: modelData.description
@@ -189,7 +189,7 @@ PageBase {
                     required property var modelData
                     required property int index
 
-                    firstGroup: index === 0
+                    first: index === 0
                     last: index === root.appShortcuts.length - 1
                     actionName: modelData.name
                     label: modelData.description
@@ -214,7 +214,7 @@ PageBase {
                     required property var modelData
                     required property int index
 
-                    firstGroup: index === 0
+                    first: index === 0
                     last: index === root.workspaceShortcuts.length - 1
                     actionName: modelData.name
                     label: modelData.description
@@ -239,7 +239,7 @@ PageBase {
                     required property var modelData
                     required property int index
 
-                    firstGroup: index === 0
+                    first: index === 0
                     last: index === root.tilingShortcuts.length - 1
                     actionName: modelData.name
                     label: modelData.description

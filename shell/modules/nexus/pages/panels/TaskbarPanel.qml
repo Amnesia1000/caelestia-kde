@@ -159,7 +159,7 @@ PageBase {
                     readonly property var screenConfig: GlobalConfig.forScreen(modelData.name)
                     readonly property bool hasOverride: screenConfig.bar.overrides.includes("position")
 
-                    firstGroup: index === 0
+                    first: index === 0
                     last: index === perMonitorRepeater.count - 1
                     Layout.fillWidth: true
                     label: modelData.name

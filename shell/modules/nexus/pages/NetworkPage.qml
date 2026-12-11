@@ -74,7 +74,7 @@ PageBase {
 
             ToggleRow {
                 Layout.topMargin: Nmcli.hasAvailableEthernet ? Tokens.spacing.large : 0
-                firstGroup: !Connectivity.portal
+                first: !Connectivity.portal
                 text: qsTr("Wi-Fi")
                 font: Tokens.font.body.medium
                 horizontalPadding: Tokens.padding.largeIncreased

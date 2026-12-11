@@ -60,7 +60,7 @@ PageBase {
 
                     readonly property bool active: PerformancePresets.isActive(modelData.id)
 
-                    firstGroup: index === 0
+                    first: index === 0
                     last: index === PerformancePresets.presets.length - 1
                     isSelected: active
                     icon: modelData.icon

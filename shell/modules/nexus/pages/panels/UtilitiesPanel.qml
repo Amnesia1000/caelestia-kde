@@ -266,7 +266,7 @@ PageBase {
                 model: root.drawerEnabled && !root.customOrder ? root.connectivityToggles : []
 
                 delegate: QuickToggleRow {
-                    firstGroup: index === 0
+                    first: index === 0
                     last: index === connectivityRepeater.count - 1
                 }
             }
@@ -282,7 +282,7 @@ PageBase {
                 model: root.drawerEnabled && !root.customOrder ? root.toolToggles : []
 
                 delegate: QuickToggleRow {
-                    firstGroup: index === 0
+                    first: index === 0
                     last: index === toolRepeater.count - 1
                 }
             }
@@ -298,7 +298,7 @@ PageBase {
                 model: root.drawerEnabled && !root.customOrder ? root.systemToggles : []
 
                 delegate: QuickToggleRow {
-                    firstGroup: index === 0
+                    first: index === 0
                     last: index === systemRepeater.count - 1
                 }
             }

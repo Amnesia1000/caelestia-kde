@@ -147,7 +147,7 @@ PageBase {
                     required property int index
 
                     Layout.fillWidth: true
-                    firstGroup: index === 0
+                    first: index === 0
                     last: index === root.sources.length - 1
                     implicitHeight: sourceLayout.implicitHeight + Tokens.padding.medium * 2
 

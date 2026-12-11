@@ -145,7 +145,7 @@ PageBase {
                     required property int index
 
                     Layout.fillWidth: true
-                    firstGroup: index === 0 && root.schedules.length > 0
+                    first: index === 0 && root.schedules.length > 0
                     implicitHeight: scheduleLayout.implicitHeight + Tokens.padding.medium * 2
 
                     RowLayout {
@@ -189,7 +189,7 @@ PageBase {
             TextFieldRow {
                 id: nameField
 
-                firstGroup: root.schedules.length === 0
+                first: root.schedules.length === 0
                 label: qsTr("Name")
                 placeholderText: qsTr("Deep work")
             }

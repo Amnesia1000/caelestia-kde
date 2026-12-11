@@ -753,7 +753,7 @@ exit $status`]
 
                     visible: GlobalConfig.ai.enableClaudeCode
                     Layout.fillWidth: true
-                    firstGroup: index === 0
+                    first: index === 0
                     implicitHeight: accRow.implicitHeight + Tokens.padding.medium * 2
 
                     StateLayer {
