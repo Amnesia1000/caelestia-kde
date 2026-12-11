@@ -253,8 +253,8 @@ test_the_updates_entry_opens_the_page_without_a_hub() {
     assert_file_contains "$REGISTRY" 'singlePage: true' "the Updates category is a single page"
     assert_file_contains "$REGISTRY" 'const list = [];' \
         "so its stack starts at the page, with no hub in front of it"
-    assert_file_contains "$NEXUS_STATE" 'isSinglePageCategory(pageIdx)' \
-        "and the entry resolves straight to the page"
+    assert_file_contains "$NEXUS_STATE" 'const rootKey = PageCompRegistry.defaultPageForCategory(pageIdx)' \
+        "and the entry resolves straight to the page, with no hub in front of it"
 }
 
 test_the_page_hands_the_updater_its_arguments_exactly_once() {

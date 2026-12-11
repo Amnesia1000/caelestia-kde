@@ -21,7 +21,7 @@ test_labels_follow_the_settings_guidance() {
 }
 
 test_a_restart_is_a_badge_not_a_sentence() {
-    local row="$REPO_ROOT/shell/modules/nexus/common/SettingsRow.qml"
+    local row="$REPO_ROOT/shell/components/controls/SettingsRow.qml"
     assert_file_contains "$row" 'property string badge' \
         "a row needs somewhere to put a badge"
     assert_file_contains "$row" 'Badge {' \

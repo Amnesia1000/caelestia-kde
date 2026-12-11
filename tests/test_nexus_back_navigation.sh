@@ -26,7 +26,7 @@ test_the_shortcut_only_closes_a_sub_page() {
         "the settings window should report whether it is focused"
     assert_file_contains "$NEXUS/WindowFactory.qml" 'function goBack(): void' \
         "the settings window should expose a back action"
-    assert_file_contains "$NEXUS/WindowFactory.qml" 'subPageKeyStack.length > 0' \
+    assert_file_contains "$NEXUS/WindowFactory.qml" 'state.hasOpenPages' \
         "the back action should do nothing at the page root"
     assert_file_contains "$NEXUS/WindowFactory.qml" 'state.closeSubPage()' \
         "the back action should pop one sub-page"
@@ -47,8 +47,8 @@ test_the_shortcuts_page_lists_the_back_binding() {
 test_clicking_a_location_returns_to_its_root_page() {
     assert_file_contains "$NEXUS/navpane/NavLocations.qml" 'root.nState.goToSubPage(row.pageIdx, row.pageKey)' \
         "a location click should go through goToSubPage, so the current page can reset too"
-    assert_file_contains "$NEXUS/NexusState.qml" 'subPagesCleared()' \
-        "resetting the current page should tell the stack view"
+    assert_file_contains "$NEXUS/NexusState.qml" 'root.openPages = target === rootKey ? [] : [target]' \
+        "resetting the current page should replace the whole stack in one write"
     assert_file_contains "$NEXUS/common/StackPage.qml" 'root.popToIndex(0, StackView.Immediate)' \
         "the stack view should drop every sub-page in one operation"
 }
@@ -59,8 +59,12 @@ test_go_to_page_still_switches_pages() {
 }
 
 test_a_search_result_for_the_main_page_returns_to_its_root() {
-    assert_file_contains "$NEXUS/NexusState.qml" 'goToPage(pageIdx)' \
-        "goToSubPage should route main-page hits through goToPage"
+    assert_file_contains "$NEXUS/NexusState.qml" 'function goToPage(pageIdx: int)' \
+        "goToPage should open the main page"
+    assert_file_contains "$NEXUS/NexusState.qml" 'root.goTo(pageIdx, "");' \
+        "through the same navigation the sub-page hits use"
+    assert_file_contains "$NEXUS/NexusState.qml" 'root.goTo(pageIdx, pageKey);' \
+        "so a main-page hit and a sub-page hit resolve the same way"
 }
 
 test_a_shortcut_without_a_key_keeps_its_default() {

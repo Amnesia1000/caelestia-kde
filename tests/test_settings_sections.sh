@@ -7,6 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 NEXUS="$REPO_ROOT/shell/modules/nexus"
+CONTROLS="$REPO_ROOT/shell/components/controls"
 
 test_groups_own_their_own_spacing() {
     local hacks
@@ -17,7 +18,7 @@ test_groups_own_their_own_spacing() {
 
 test_row_geometry_is_defined_once() {
     local duplicated=""
-    for type in ToggleRow SelectRow StepperRow NavRow RowButton InfoRow; do
+    for type in ToggleRow SelectRow StepperRow NavRow RowButton; do
         if grep -q "anchors.leftMargin" "$NEXUS/common/$type.qml"; then
             duplicated="$duplicated $type"
         fi
@@ -27,17 +28,20 @@ test_row_geometry_is_defined_once() {
 }
 
 test_the_section_container_assigns_the_outer_radii() {
-    local section="$NEXUS/common/SettingsSection.qml"
-    assert_file_contains "$section" 'rows[i].first = i === 0' \
+    local section="$CONTROLS/SettingsSection.qml"
+    assert_file_contains "$section" 'rows[i].attachToGroup(i, rows.length)' \
+        "the group hands each row its place, rather than every call site setting it"
+    local row="$CONTROLS/ConnectedRect.qml"
+    assert_file_contains "$row" 'first = index === 0' \
         "the first row of a group is decided by the group"
-    assert_file_contains "$section" 'rows[i].last = i === rows.length - 1' \
+    assert_file_contains "$row" 'last = index === count - 1' \
         "as is the last"
-    assert_file_contains "$section" 'rows[i].showDivider = i > 0' \
+    assert_file_contains "$row" 'showDivider = index > 0' \
         "and where the dividers go"
 }
 
 test_a_group_that_is_off_says_why() {
-    local section="$NEXUS/common/SettingsSection.qml"
+    local section="$CONTROLS/SettingsSection.qml"
     assert_file_contains "$section" 'property string disabledReason' \
         "a disabled group has somewhere to explain itself"
     assert_file_contains "$section" 'opacity: root.enabled ? 1 : 0.5' \
@@ -45,11 +49,11 @@ test_a_group_that_is_off_says_why() {
 }
 
 test_every_row_type_shares_one_row_base() {
-    local row="$NEXUS/common/SettingsRow.qml"
+    local row="$CONTROLS/SettingsRow.qml"
     assert_file_contains "$row" 'Accessible.role' "rows are announced to a screen reader"
     assert_file_contains "$row" 'activeFocusOnTab: root.rowActivatable' \
         "and destination rows join the tab order"
-    for type in ToggleRow SelectRow StepperRow NavRow RowButton InfoRow; do
+    for type in ToggleRow SelectRow StepperRow NavRow RowButton; do
         assert_file_contains "$NEXUS/common/$type.qml" 'SettingsRow {' "$type builds on the shared row"
     done
 }

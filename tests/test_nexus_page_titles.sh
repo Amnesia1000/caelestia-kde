@@ -47,7 +47,7 @@ test_a_reset_is_hidden_until_it_has_something_to_do() {
 }
 
 test_long_row_descriptions_wrap_instead_of_eliding() {
-    local row="$REPO_ROOT/shell/modules/nexus/common/SettingsRow.qml"
+    local row="$REPO_ROOT/shell/components/controls/SettingsRow.qml"
     assert_file_contains "$row" 'wrapMode: root.wrapSubtext ? Text.Wrap : Text.NoWrap' \
         "every row's description wraps unless the row asks it not to"
     assert_file_contains "$row" 'property bool wrapSubtext: true' \
