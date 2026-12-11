@@ -6,6 +6,7 @@ import Caelestia
 import Caelestia.Config
 import qs.components
 import qs.services
+import qs.services.api
 import qs.utils
 import qs.modules.nexus
 import qs.modules.nexus.common
@@ -16,6 +17,8 @@ PageBase {
     property string quickshellVersion
     property string cliVersion
     property string exportStatus: qsTr("Save shell.json as YAML")
+
+    readonly property int pluginCount: CaelestiaApi.plugins.available.count
 
     title: qsTr("About")
 
@@ -137,6 +140,14 @@ PageBase {
             InfoRow {
                 label: qsTr("Qt")
                 value: CUtils.qtVersion || "…"
+            }
+
+            NavRow {
+                icon: "extension"
+                label: qsTr("Plugins")
+                status: qsTr("%1 installed").arg(root.pluginCount)
+                pageKey: "plugins"
+                onClicked: root.nState.goToSubPage(PageRegistry.indexForKey("plugins"), "plugins")
             }
         }
 

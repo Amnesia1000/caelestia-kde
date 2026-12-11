@@ -9,6 +9,13 @@ import QtQuick
 QtObject {
     readonly property list<var> rows: [
         {
+            label: qsTr("Plugins"),
+            description: qsTr("%1 installed"),
+            section: qsTr("About"),
+            pageIdx: 5,
+            subPage: "about"
+        },
+        {
             label: qsTr("Debug Mode"),
             description: qsTr("Enable verbose debug logging for troubleshooting. Run 'caelestia shell -l' to view."),
             section: qsTr("About"),
