@@ -40,13 +40,22 @@ PageBase {
         StepperRow {
             Layout.fillWidth: true
             label: qsTr("Icon size")
-            subtext: qsTr("Size of app icons in the dock")
+            subtext: qsTr("Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room")
             reset: ({ node: GlobalConfig.bar.dock, setting: "iconSize" })
             value: Config.bar.dock.iconSize
             from: 20
-            to: Math.max(20, Tokens.sizes.bar.innerWidth)
+            to: Math.max(20, Math.round(Tokens.sizes.bar.innerWidth * (Config.bar.scale < 1 ? Math.sqrt(Math.max(0.1, Config.bar.scale)) : Config.bar.scale)))
             stepSize: 2
             onMoved: v => GlobalConfig.bar.dock.iconSize = v
+        }
+
+        ToggleRow {
+            Layout.fillWidth: true
+            text: qsTr("Background")
+            subtext: qsTr("Render a solid background behind the dock")
+            reset: ({ node: GlobalConfig.bar.dock, setting: "background" })
+            checked: Config.bar.dock.background
+            onToggled: GlobalConfig.bar.dock.background = checked
         }
 
         ToggleRow {
@@ -117,6 +126,15 @@ PageBase {
             active: Config.bar.dock.windowGrouping === DockWindowGrouping.Ungrouped ? root.windowGroupingItems[2] : Config.bar.dock.windowGrouping === DockWindowGrouping.PinnedFirst ? root.windowGroupingItems[1] : root.windowGroupingItems[0]
             menuItems: root.windowGroupingItems
             onSelected: item => GlobalConfig.bar.dock.windowGrouping = item.value
+        }
+
+        ToggleRow {
+            Layout.fillWidth: true
+            text: qsTr("Preview on hover")
+            subtext: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu")
+            reset: ({ node: GlobalConfig.bar.dock, setting: "previewOnHover" })
+            checked: Config.bar.dock.previewOnHover
+            onToggled: GlobalConfig.bar.dock.previewOnHover = checked
         }
 
         ToggleRow {

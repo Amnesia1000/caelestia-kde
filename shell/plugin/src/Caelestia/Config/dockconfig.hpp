@@ -39,6 +39,7 @@ class DockConfig : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, currentDesktopOnly, false)
     CONFIG_ENUM_PROPERTY(DockWindowGrouping, windowGrouping, DockWindowGrouping::Combined)
     CONFIG_PROPERTY(bool, previewOnDesktop, true)
+    CONFIG_PROPERTY(bool, previewOnHover, true)
     CONFIG_GLOBAL_PROPERTY(QStringList, pinnedApps, QStringList({ u"firefox"_s, u"org.kde.dolphin"_s }))
     CONFIG_PROPERTY(bool, reserveSpace, true)
     CONFIG_PROPERTY(bool, activeIndicators, true)
