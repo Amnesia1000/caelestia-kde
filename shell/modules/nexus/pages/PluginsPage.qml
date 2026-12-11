@@ -143,6 +143,8 @@ PageBase {
 
         InfoRow {
             Layout.fillWidth: true
+            first: true
+            last: true
             visible: PluginLoader.safeMode
             icon: "info"
             label: qsTr("Plugin safe mode is active")
@@ -178,6 +180,8 @@ PageBase {
         ConnectedRect {
             visible: PluginStore.restartRequired
             Layout.fillWidth: true
+            first: true
+            last: true
             implicitHeight: restartStatus.implicitHeight + Tokens.padding.largeIncreased * 2
 
             RowLayout {
@@ -425,7 +429,7 @@ PageBase {
                             // place the person choosing it sees it.
                             text: PluginStore.installError !== "" ? PluginStore.installError
                                 : PluginStore.installing ? PluginStore.installProgress
-                                : qsTr("The repository root must contain metadata.json. A plugin runs inside the shell, so it can do anything this session can.")
+                                : qsTr("The repository root must contain metadata.json. A plugin runs inside the shell with the same access as this session.")
                             color: PluginStore.installError !== "" ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
                             font: NexusStyle.secondaryFont
                             elide: Text.ElideRight
@@ -450,6 +454,8 @@ PageBase {
             ConnectedRect {
                 visible: PluginStore.loading || PluginStore.installing || PluginStore.error
                 Layout.fillWidth: true
+                first: true
+                last: true
                 implicitHeight: storeStatusInst.implicitHeight + Tokens.padding.largeIncreased * 2
 
                 RowLayout {

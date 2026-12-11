@@ -101,79 +101,44 @@ PageBase {
                 onToggled: GlobalConfig.bar.github.background = checked
             }
 
-            Item {
-                Layout.fillWidth: true
-                Layout.preferredHeight: contentRow.implicitHeight + Tokens.padding.medium * 2
+            SettingsRow {
+                label: qsTr("Personal access token")
+                subtext: qsTr("Needs the read:user scope")
 
-                ConnectedRect {
-                    id: bg
+                StyledRect {
+                    Layout.preferredWidth: 200
+                    Layout.preferredHeight: 32
+                    radius: Tokens.rounding.small
+                    color: Colours.layer(Colours.palette.m3surfaceVariant, 2)
 
-                    anchors.fill: parent
+                    StyledTextField {
+                        id: tokenInput
+
+                        anchors.fill: parent
+                        anchors.leftMargin: Tokens.padding.medium
+                        anchors.rightMargin: Tokens.padding.medium
+                        verticalAlignment: TextInput.AlignVCenter
+                        placeholderText: "ghp_..."
+                        echoMode: TextInput.Password
+                        passwordCharacter: "•"
+                        onAccepted: root.saveToken(text)
+                    }
                 }
 
-                RowLayout {
-                    id: contentRow
+                IconButton {
+                    Layout.preferredWidth: 32
+                    Layout.preferredHeight: 32
+                    icon: "save"
+                    onClicked: root.saveToken(tokenInput.text)
+                }
 
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.leftMargin: Tokens.padding.largeIncreased
-                    anchors.rightMargin: Tokens.padding.medium
-                    spacing: Tokens.spacing.medium
-
-                    Column {
-                        Layout.fillWidth: true
-                        spacing: 0
-
-                        StyledText {
-                            text: qsTr("Personal access token")
-                            font: Tokens.font.body.small
-                            elide: Text.ElideRight
-                        }
-
-                        StyledText {
-                            text: qsTr("Needs the read:user scope")
-                            font: NexusStyle.secondaryFont
-                            color: Colours.palette.m3onSurfaceVariant
-                            elide: Text.ElideRight
-                        }
-                    }
-
-                    StyledRect {
-                        Layout.preferredWidth: 200
-                        Layout.preferredHeight: 32
-                        radius: Tokens.rounding.small
-                        color: Colours.layer(Colours.palette.m3surfaceVariant, 2)
-
-                        StyledTextField {
-                            id: tokenInput
-
-                            anchors.fill: parent
-                            anchors.leftMargin: Tokens.padding.medium
-                            anchors.rightMargin: Tokens.padding.medium
-                            verticalAlignment: TextInput.AlignVCenter
-                            placeholderText: "ghp_..."
-                            echoMode: TextInput.Password
-                            passwordCharacter: "•"
-                            onAccepted: root.saveToken(text)
-                        }
-                    }
-
-                    IconButton {
-                        Layout.preferredWidth: 32
-                        Layout.preferredHeight: 32
-                        icon: "save"
-                        onClicked: root.saveToken(tokenInput.text)
-                    }
-
-                    IconButton {
-                        Layout.preferredWidth: 32
-                        Layout.preferredHeight: 32
-                        icon: "close"
-                        onClicked: {
-                            tokenInput.text = ""
-                            root.saveToken("")
-                        }
+                IconButton {
+                    Layout.preferredWidth: 32
+                    Layout.preferredHeight: 32
+                    icon: "close"
+                    onClicked: {
+                        tokenInput.text = "";
+                        root.saveToken("");
                     }
                 }
             }

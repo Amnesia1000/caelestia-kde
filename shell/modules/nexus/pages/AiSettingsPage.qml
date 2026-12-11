@@ -30,6 +30,8 @@ PageBase {
 
         ConnectedRect {
             Layout.fillWidth: true
+            first: true
+            last: true
             implicitHeight: keyRow.implicitHeight + Tokens.padding.medium * 2
 
             RowLayout {
@@ -62,7 +64,7 @@ PageBase {
         StyledText {
             Layout.fillWidth: true
             Layout.leftMargin: Tokens.padding.largeIncreased
-            text: qsTr("Stored in your session keyring, not in shell.json. The %1 environment variable overrides it.").arg(keyField.envName)
+            text: qsTr("Stored in your session keyring. The %1 environment variable overrides it.").arg(keyField.envName)
             color: Colours.palette.m3onSurfaceVariant
             font: NexusStyle.secondaryFont
             wrapMode: Text.Wrap
@@ -466,7 +468,7 @@ exit $status`]
                 if (code === 0)
                     root.ollamaInstallStatus = qsTr("Installed.");
                 else if (code === 126)
-                    root.ollamaInstallStatus = qsTr("Cancelled.");
+                    root.ollamaInstallStatus = qsTr("Canceled.");
                 else
                     root.ollamaInstallStatus = qsTr("Ollama install failed (%1)").arg(code);
                 root.refreshOllamaStatus();

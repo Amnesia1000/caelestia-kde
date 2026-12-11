@@ -54,6 +54,8 @@ PageBase {
         }
         ConnectedRect {
             Layout.fillWidth: true
+            first: true
+            last: true
             implicitHeight: hero.implicitHeight + Tokens.padding.extraLarge * 2
 
             ColumnLayout {

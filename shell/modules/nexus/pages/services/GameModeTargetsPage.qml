@@ -30,85 +30,52 @@ PageBase {
         SettingsSection {
             title: qsTr("Add target window")
 
-            Item {
-                Layout.fillWidth: true
-                Layout.preferredHeight: contentRow.implicitHeight + Tokens.padding.medium * 2
+            SettingsRow {
+                label: qsTr("Custom regex")
+                subtext: qsTr("Add a custom class or regex pattern")
                 z: 1
 
-                ConnectedRect {
-                    anchors.fill: parent
-                }
+                StyledRect {
+                    Layout.preferredWidth: 200
+                    Layout.preferredHeight: 32
+                    radius: Tokens.rounding.small
+                    color: Colours.layer(Colours.palette.m3surfaceVariant, 2)
 
-                RowLayout {
-                    id: contentRow
+                    StyledTextField {
+                        id: customInput
 
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.leftMargin: Tokens.padding.largeIncreased
-                    anchors.rightMargin: Tokens.padding.medium
-                    spacing: Tokens.spacing.medium
-
-                    Column {
-                        Layout.fillWidth: true
-                        spacing: 0
-
-                        StyledText {
-                            text: qsTr("Custom regex")
-                            font: Tokens.font.body.small
-                            elide: Text.ElideRight
-                        }
-
-                        StyledText {
-                            text: qsTr("Add a custom class or regex pattern")
-                            font: NexusStyle.secondaryFont
-                            color: Colours.palette.m3onSurfaceVariant
-                            elide: Text.ElideRight
-                        }
-                    }
-
-                    StyledRect {
-                        Layout.preferredWidth: 200
-                        Layout.preferredHeight: 32
-                        radius: Tokens.rounding.small
-                        color: Colours.layer(Colours.palette.m3surfaceVariant, 2)
-
-                        StyledTextField {
-                            id: customInput
-
-                            anchors.fill: parent
-                            anchors.leftMargin: Tokens.padding.medium
-                            anchors.rightMargin: Tokens.padding.medium
-                            verticalAlignment: TextInput.AlignVCenter
-                            placeholderText: "^steam_app_.*$"
-                            onAccepted: {
-                                if (text) {
-                                    let list = Array.from(GlobalConfig.utilities.gameMode.autoEnableRegexes);
-                                    if (!list.includes(text)) {
-                                        list.push(text);
-                                        GlobalConfig.utilities.gameMode.autoEnableRegexes = list;
-                                        GlobalConfig.save();
-                                    }
-                                    text = "";
-                                }
-                            }
-                        }
-                    }
-
-                    IconButton {
-                        Layout.preferredWidth: 32
-                        Layout.preferredHeight: 32
-                        icon: "add"
-                        onClicked: {
-                            if (customInput.text) {
+                        anchors.fill: parent
+                        anchors.leftMargin: Tokens.padding.medium
+                        anchors.rightMargin: Tokens.padding.medium
+                        verticalAlignment: TextInput.AlignVCenter
+                        placeholderText: "^steam_app_.*$"
+                        onAccepted: {
+                            if (text) {
                                 let list = Array.from(GlobalConfig.utilities.gameMode.autoEnableRegexes);
-                                if (!list.includes(customInput.text)) {
-                                    list.push(customInput.text);
+                                if (!list.includes(text)) {
+                                    list.push(text);
                                     GlobalConfig.utilities.gameMode.autoEnableRegexes = list;
                                     GlobalConfig.save();
                                 }
-                                customInput.text = "";
+                                text = "";
                             }
+                        }
+                    }
+                }
+
+                IconButton {
+                    Layout.preferredWidth: 32
+                    Layout.preferredHeight: 32
+                    icon: "add"
+                    onClicked: {
+                        if (customInput.text) {
+                            let list = Array.from(GlobalConfig.utilities.gameMode.autoEnableRegexes);
+                            if (!list.includes(customInput.text)) {
+                                list.push(customInput.text);
+                                GlobalConfig.utilities.gameMode.autoEnableRegexes = list;
+                                GlobalConfig.save();
+                            }
+                            customInput.text = "";
                         }
                     }
                 }

@@ -127,6 +127,7 @@ PageBase {
 
         ToggleRow {
             Layout.fillWidth: true
+            first: true
             text: qsTr("Window Tiling")
             subtext: qsTr("Automatically tile windows using Krohnkite")
             checked: Config.general.krohnkiteEnabled
@@ -161,6 +162,7 @@ PageBase {
 
         ToggleRow {
             Layout.fillWidth: true
+            last: true
             text: qsTr("Magic lamp minimize")
             subtext: qsTr("Enable the magic lamp effect when minimizing windows")
             reset: ({
@@ -220,6 +222,7 @@ PageBase {
         }
 
         StepperRow {
+            first: true
             label: qsTr("Gap between windows")
             subtext: qsTr("Space between tiled windows")
             from: 0
@@ -256,6 +259,7 @@ PageBase {
         }
 
         StepperRow {
+            last: true
             label: qsTr("Right Gap")
             subtext: qsTr("Distance from the right screen edge")
             from: 0

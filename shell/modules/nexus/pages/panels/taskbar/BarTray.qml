@@ -23,6 +23,7 @@ PageBase {
         spacing: Tokens.spacing.extraSmall / 2
 
         SelectRow {
+            first: true
             enabled: Config.bar.tray.compact
             opacity: enabled ? 1.0 : 0.5
             label: qsTr("Tray style")
@@ -67,6 +68,7 @@ PageBase {
         }
 
         ToggleRow {
+            last: true
             text: qsTr("Popout on hover")
             subtext: qsTr("Show the tray menu popout when hovering")
             reset: ({ node: GlobalConfig.bar.popouts, setting: "tray" })

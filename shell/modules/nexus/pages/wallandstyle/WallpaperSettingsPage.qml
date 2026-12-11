@@ -186,10 +186,7 @@ PageBase {
             }
         }
 
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.extraSmall / 2
-
+        SettingsSection {
             SelectRow {
                 label: qsTr("Wallpaper engine")
                 subtext: qsTr("Select which engine renders the desktop wallpaper")
@@ -202,13 +199,10 @@ PageBase {
             }
         }
 
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.extraSmall / 2
+        SettingsSection {
             visible: root.isSkwd
 
             InfoRow {
-                Layout.fillWidth: true
                 icon: "info"
                 wrapSubtext: true
                 label: qsTr("Managed by skwd-wall")
@@ -237,13 +231,10 @@ PageBase {
             }
         }
 
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.extraSmall / 2
+        SettingsSection {
             visible: root.isPlasma
 
             InfoRow {
-                Layout.fillWidth: true
                 icon: "info"
                 wrapSubtext: true
                 label: qsTr("Managed by KDE Plasma")
@@ -251,13 +242,10 @@ PageBase {
             }
         }
 
-        ColumnLayout {
+        SettingsSection {
             visible: root.isQuickshell
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.extraSmall / 2
 
             InfoRow {
-                Layout.fillWidth: true
                 icon: "info"
                 wrapSubtext: true
                 label: qsTr("Managed by Quickshell")
@@ -302,7 +290,6 @@ PageBase {
                 subtext: qsTr("Give any monitor its own picture and scaling; the others keep the shared wallpaper")
                 reset: ({ node: GlobalConfig.background, setting: "perScreenWallpapers" })
                 checked: Config.background.perScreenWallpapers
-                last: !Config.background.perScreenWallpapers
                 onToggled: {
                     root.setFallbackOption("perScreenWallpapers", checked, false);
                     // The two modes are exclusive: both decide what the shared desktop shows.
@@ -315,11 +302,11 @@ PageBase {
             Repeater {
                 model: Config.background.perScreenWallpapers ? Quickshell.screens : []
 
-                ColumnLayout {
+                SettingsSection {
                     required property var modelData
 
-                    Layout.fillWidth: true
-                    spacing: Tokens.spacing.extraSmall / 2
+                    Layout.topMargin: Tokens.spacing.extraSmall
+                    Layout.bottomMargin: Tokens.spacing.extraSmall
 
                     NavRow {
                         icon: "monitor"
@@ -416,55 +403,48 @@ PageBase {
             title: qsTr("Playlists & Automation")
             visible: !root.isPlasma
 
-            ColumnLayout {
+            NavRow {
                 visible: root.isSkwd
-                Layout.fillWidth: true
-                spacing: Tokens.spacing.extraSmall / 2
-
-                NavRow {
-                    icon: "slideshow"
-                    label: qsTr("Playlists & Slideshows")
-                    status: qsTr("Manage wallpaper playlists and transition intervals")
-                    onClicked: root.openSkwd("playlists")
-                }
-
-                NavRow {
-                    icon: "schedule"
-                    label: qsTr("Schedule & Timers")
-                    status: qsTr("Time-based wallpaper rules and schedules")
-                    onClicked: root.openSkwd("schedule")
-                }
+                icon: "slideshow"
+                label: qsTr("Playlists & Slideshows")
+                status: qsTr("Manage wallpaper playlists and transition intervals")
+                onClicked: root.openSkwd("playlists")
             }
 
-            ColumnLayout {
+            NavRow {
+                visible: root.isSkwd
+                icon: "schedule"
+                label: qsTr("Schedule & Timers")
+                status: qsTr("Time-based wallpaper rules and schedules")
+                onClicked: root.openSkwd("schedule")
+            }
+
+            ToggleRow {
                 visible: root.isQuickshell
-                Layout.fillWidth: true
-                spacing: Tokens.spacing.extraSmall / 2
+                text: qsTr("Wallpaper slideshow")
+                reset: ({ node: GlobalConfig.background, setting: "slideshowEnabled" })
+                checked: Config.background.slideshowEnabled
+                onToggled: root.setFallbackOption("slideshowEnabled", checked)
+            }
 
-                ToggleRow {
-                    text: qsTr("Wallpaper slideshow")
-                    reset: ({ node: GlobalConfig.background, setting: "slideshowEnabled" })
-                    checked: Config.background.slideshowEnabled
-                    onToggled: root.setFallbackOption("slideshowEnabled", checked)
-                }
+            SliderRow {
+                visible: root.isQuickshell
+                icon: ""
+                label: qsTr("Slideshow interval")
+                valueLabel: qsTr("%1 min").arg(Math.max(1, Math.round(value * 60)))
+                reset: ({ node: GlobalConfig.background, setting: "slideshowInterval" })
+                value: Config.background.slideshowInterval
+                enabled: Config.background.slideshowEnabled
+                onMoved: v => root.setFallbackOption("slideshowInterval", v, false)
+                onReleased: () => GlobalConfig.save()
+            }
 
-                SliderRow {
-                    icon: ""
-                    label: qsTr("Slideshow interval")
-                    valueLabel: qsTr("%1 min").arg(Math.max(1, Math.round(value * 60)))
-                    reset: ({ node: GlobalConfig.background, setting: "slideshowInterval" })
-                    value: Config.background.slideshowInterval
-                    enabled: Config.background.slideshowEnabled
-                    onMoved: v => root.setFallbackOption("slideshowInterval", v, false)
-                    onReleased: () => GlobalConfig.save()
-                }
-
-                ToggleRow {
-                    text: qsTr("Random order")
-                    reset: ({ node: GlobalConfig.background, setting: "slideshowRandom" })
-                    checked: Config.background.slideshowRandom
-                    onToggled: root.setFallbackOption("slideshowRandom", checked)
-                }
+            ToggleRow {
+                visible: root.isQuickshell
+                text: qsTr("Random order")
+                reset: ({ node: GlobalConfig.background, setting: "slideshowRandom" })
+                checked: Config.background.slideshowRandom
+                onToggled: root.setFallbackOption("slideshowRandom", checked)
             }
         }
 
