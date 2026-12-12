@@ -53,7 +53,6 @@ caelestia-shell-ipc log
 - Run `touch ~/.config/quickshell/caelestia/.qmlls.ini` for QML language server support
 - In VS Code, install the "Qt Qml" extension and set the `qmlls` path to `/usr/bin/qmlls6`
 
-
 ### For C++ plugin changes
 
 ```bash
@@ -109,8 +108,7 @@ tools/update-translations.sh es       # start a new one (Spanish here)
 ```
 
 Translate `shell/translations/caelestia_<code>.ts`, rebuild the shell, then pick
-the language in Nexus -> Language & region. See
-[Translations](../docs/translations.md) for the full guide.
+the language in Nexus -> Language & region.
 
 ### For creating plugins
 
@@ -149,10 +147,12 @@ Head to [plugins](https://github.com/caelestia-kde/plugins) for the plugin templ
 
 ## Architecture docs
 
-- [Brand rules](../docs/brand.md) - the name, palette, logo and voice every user-facing change must follow
-- [KWin port architecture](../docs/architecture/kwin_port_architecture.md) - C++ plugin design and QML APIs
-- [Lock screen architecture](../docs/architecture/lockscreen_architecture.md) - native Plasma 6 greeter design and component structure
-- [Translations](../docs/translations.md) - i18n pipeline and how to add a language
+- [Blur architecture](/docs/architecture/blur_architecture.md) - KWin background blur via `BlurMask` surface regions
+- [KWin port architecture](/docs/architecture/kwin_port_architecture.md) - C++ plugin design and QML APIs
+- [Lock screen architecture](/docs/architecture/lockscreen_architecture.md) - native Plasma 6 greeter design and component structure
+- [Shortcut system architecture](/docs/architecture/shortcut_architecture.md) - how key sequences reach Caelestia actions
+- [Troubleshooting](/docs/TROUBLESHOOTING.md) - known failure modes and repair commands
+- [Upstream sync](/docs/upstream-sync.md) - process for syncing `shell/` with `caelestia-dots/shell`
 
 ## Stuck?
 
