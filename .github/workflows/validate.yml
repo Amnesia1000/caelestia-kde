@@ -407,7 +407,7 @@ jobs:
       - name: Restore compiler cache
         uses: actions/cache@v4
         with:
-          path: /root/.cache/ccache
+          path: ${{ github.workspace }}/.ccache
           key: ccache-source-${{ runner.os }}-${{ hashFiles('shell/CMakeLists.txt', 'shell/CMakePresets.json', 'shell/plugin/CMakeLists.txt', 'scripts/m3shapes-revision') }}
           restore-keys: |
             ccache-source-${{ runner.os }}-
@@ -415,6 +415,7 @@ jobs:
       - name: Build and stage source layout offline
         env:
           CAELESTIA_DEPS_DIR: ${{ github.workspace }}/.ci-deps
+          CCACHE_DIR: ${{ github.workspace }}/.ccache
           CCACHE_MAXSIZE: 2G
           http_proxy: http://127.0.0.1:9
           https_proxy: http://127.0.0.1:9
@@ -432,6 +433,7 @@ jobs:
       - name: Build and stage package layout offline
         env:
           CAELESTIA_DEPS_DIR: ${{ github.workspace }}/.ci-deps
+          CCACHE_DIR: ${{ github.workspace }}/.ccache
           CCACHE_MAXSIZE: 2G
           http_proxy: http://127.0.0.1:9
           https_proxy: http://127.0.0.1:9
@@ -546,7 +548,7 @@ jobs:
       - name: Restore compiler cache
         uses: actions/cache@v4
         with:
-          path: /root/.cache/ccache
+          path: ${{ github.workspace }}/.ccache
           key: ccache-sanitizers-${{ runner.os }}-${{ hashFiles('shell/CMakeLists.txt', 'shell/CMakePresets.json', 'shell/plugin/CMakeLists.txt', 'scripts/m3shapes-revision') }}
           restore-keys: |
             ccache-sanitizers-${{ runner.os }}-
@@ -554,6 +556,7 @@ jobs:
       - name: Configure sanitizer build
         env:
           CAELESTIA_DEPS_DIR: ${{ github.workspace }}/.ci-deps
+          CCACHE_DIR: ${{ github.workspace }}/.ccache
           CCACHE_MAXSIZE: 2G
           http_proxy: http://127.0.0.1:9
           https_proxy: http://127.0.0.1:9
@@ -565,6 +568,7 @@ jobs:
 
       - name: Build sanitized shell plugins
         env:
+          CCACHE_DIR: ${{ github.workspace }}/.ccache
           CCACHE_MAXSIZE: 2G
         run: cmake --build --preset sanitizers --parallel
 
