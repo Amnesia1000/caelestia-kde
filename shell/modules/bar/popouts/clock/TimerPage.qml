@@ -15,6 +15,8 @@ ColumnLayout {
     // False while the popout opens or switches pages; the wave and the turning face
     // hold still then so they don't fight the transition for frames.
     property bool settled: true
+    property real fontScale: 1.0
+    property real scaleOffset: 1.0
     readonly property list<int> presets: [1, 5, 10, 25, 60]
 
     // 0 plain timer, 1 Pomodoro. They share the one countdown, so whichever is in use
@@ -76,6 +78,7 @@ ColumnLayout {
 
                 icon: modelData.icon
                 text: modelData.label
+                font: Tokens.font.label.builders.large.size(Tokens.font.label.large.pointSize * root.fontScale).build()
                 type: IconTextButton.Tonal
                 internalChecked: picked
                 isRound: true
@@ -260,7 +263,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
                 animate: true
                 text: Chrono.formatTimer(Chrono.timerFinished ? 0 : root.focusMode && !Chrono.pomoActive ? Chrono.pomoLength("focus") : Chrono.timerLeft)
-                font: Tokens.font.clock.size(Chrono.timerLeft >= 3600000 ? 30 : 38).weight(Font.Bold).build()
+                font: Tokens.font.clock.size((Chrono.timerLeft >= 3600000 ? 30 : 38) * root.fontScale).weight(Font.Bold).build()
                 colour: Chrono.timerFinished ? Colours.palette.m3onErrorContainer : Chrono.timerRunning ? root.textOnAccent : Colours.palette.m3onSurface
             }
 
@@ -286,7 +289,7 @@ ColumnLayout {
                     return Chrono.scrollHintSeen ? qsTr("Ready") : qsTr("Scroll minutes or seconds");
                 }
                 color: Chrono.timerFinished ? Colours.palette.m3onErrorContainer : Chrono.timerRunning ? root.textOnAccent : Colours.palette.m3onSurfaceVariant
-                font: Tokens.font.body.small
+                font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
             }
         }
 
@@ -343,7 +346,7 @@ ColumnLayout {
                 isRound: true
                 activeColour: Colours.palette.m3primary
                 activeOnColour: Colours.palette.m3onPrimary
-                font: picked ? Tokens.font.label.builders.large.weight(Font.Bold).build() : Tokens.font.label.large
+                font: picked ? Tokens.font.label.builders.large.size(Tokens.font.label.large.pointSize * root.fontScale).weight(Font.Bold).build() : Tokens.font.label.builders.large.size(Tokens.font.label.large.pointSize * root.fontScale).build()
                 horizontalPadding: Tokens.padding.medium
                 verticalPadding: Tokens.padding.small
                 onClicked: Chrono.setTimerDuration(modelData * 60000)
@@ -367,6 +370,8 @@ ColumnLayout {
         }
 
         PlayButton {
+            fontScale: root.fontScale
+            scaleOffset: root.scaleOffset
             running: Chrono.timerRunning
             icon: Chrono.timerRunning ? "pause" : Chrono.timerFinished ? "replay" : "play_arrow"
             onClicked: Chrono.timerRunning ? Chrono.pauseTimer() : Chrono.startTimer()
@@ -447,7 +452,7 @@ ColumnLayout {
         animate: true
         text: Chrono.pomoLine
         color: Chrono.pomoBreak ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
-        font: Tokens.font.body.medium
+        font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
     }
 
     RowLayout {
@@ -458,7 +463,7 @@ ColumnLayout {
         StyledText {
             text: qsTr("Do Not Disturb while focusing")
             color: Colours.palette.m3onSurfaceVariant
-            font: Tokens.font.body.small
+            font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
         }
 
         StyledSwitch {
@@ -478,7 +483,7 @@ ColumnLayout {
         StyledText {
             text: qsTr("Start the next phase automatically")
             color: Colours.palette.m3onSurfaceVariant
-            font: Tokens.font.body.small
+            font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
         }
 
         StyledSwitch {
@@ -505,6 +510,8 @@ ColumnLayout {
         }
 
         PlayButton {
+            fontScale: root.fontScale
+            scaleOffset: root.scaleOffset
             running: Chrono.timerRunning
             icon: Chrono.timerRunning ? "pause" : "play_arrow"
             onClicked: {
@@ -548,7 +555,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
                 animate: true
                 text: qsTr("%1m").arg(chip.minutes)
-                font: Tokens.font.title.builders.small.weight(Font.Bold).build()
+                font: Tokens.font.title.builders.small.size(Tokens.font.title.small.pointSize * root.fontScale).weight(Font.Bold).build()
                 colour: Colours.palette.m3onSecondaryContainer
             }
 
@@ -556,7 +563,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
                 text: chip.label
                 color: Colours.palette.m3onSecondaryContainer
-                font: Tokens.font.label.small
+                font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
             }
         }
 

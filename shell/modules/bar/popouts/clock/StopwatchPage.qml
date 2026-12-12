@@ -11,6 +11,8 @@ ColumnLayout {
     id: root
 
     property real elapsed: Chrono.swElapsed()
+    property real fontScale: 1.0
+    property real scaleOffset: 1.0
     readonly property string text: Chrono.formatStopwatch(elapsed)
     readonly property int dot: text.lastIndexOf(".")
 
@@ -111,7 +113,7 @@ ColumnLayout {
                     anchors.baseline: cs.baseline
                     animate: true
                     text: root.text.slice(0, root.dot)
-                    font: Tokens.font.clock.size(root.elapsed >= 3600000 ? 26 : 34).weight(Font.Bold).build()
+                    font: Tokens.font.clock.size((root.elapsed >= 3600000 ? 26 : 34) * root.fontScale).weight(Font.Bold).build()
                     colour: Chrono.swStarted && !Chrono.swRunning ? Colours.palette.m3onSurfaceVariant : Colours.palette.m3onSurface
                 }
 
@@ -119,7 +121,7 @@ ColumnLayout {
                     id: cs
 
                     text: root.text.slice(root.dot)
-                    font: Tokens.font.clock.size(20).weight(Font.Medium).build()
+                    font: Tokens.font.clock.size(20 * root.fontScale).weight(Font.Medium).build()
                     colour: Colours.palette.m3tertiary
                 }
             }
@@ -128,7 +130,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
                 text: Chrono.laps.length > 0 ? qsTr("Lap %1  %2").arg(Chrono.laps.length + 1).arg(Chrono.formatStopwatch(root.elapsed - root.lapStart)) : Chrono.swStarted && !Chrono.swRunning ? qsTr("Paused") : qsTr("Ready")
                 color: Colours.palette.m3onSurfaceVariant
-                font: Tokens.font.body.small
+                font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
             }
         }
     }
@@ -149,6 +151,8 @@ ColumnLayout {
         }
 
         PlayButton {
+            fontScale: root.fontScale
+            scaleOffset: root.scaleOffset
             running: Chrono.swRunning
             icon: Chrono.swRunning ? "pause" : "play_arrow"
             onClicked: Chrono.swRunning ? Chrono.pauseStopwatch() : Chrono.startStopwatch()
@@ -182,7 +186,7 @@ ColumnLayout {
         TextMetrics {
             id: lapMetrics
 
-            font: Tokens.font.body.medium
+            font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
             text: "0"
         }
 
@@ -258,27 +262,27 @@ ColumnLayout {
                         Layout.preferredWidth: lapMetrics.width * 6
                         text: qsTr("Lap %1").arg(lapRow.modelData.n)
                         color: Colours.palette.m3onSurfaceVariant
-                        font: Tokens.font.body.medium
+                        font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
                     }
 
                     Digits {
                         Layout.fillWidth: true
                         text: Chrono.formatStopwatch(lapRow.modelData.split)
-                        font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
+                        font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).weight(Font.DemiBold).build()
                         colour: lapRow.accent
                     }
 
                     MaterialIcon {
                         text: lapRow.modelData.fastest ? "arrow_upward" : "arrow_downward"
                         color: lapRow.accent
-                        fontStyle: Tokens.font.icon.small
+                        fontStyle.pointSize: Tokens.font.icon.small.pointSize * root.fontScale
                         visible: !!(lapRow.modelData.fastest || lapRow.modelData.slowest)
                     }
 
                     Digits {
                         Layout.rightMargin: Tokens.padding.medium
                         text: Chrono.formatStopwatch(lapRow.modelData.total)
-                        font: Tokens.font.body.medium
+                        font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
                         colour: Colours.palette.m3onSurfaceVariant
                     }
                 }

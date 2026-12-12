@@ -16,6 +16,8 @@ ColumnLayout {
     // cellSize is the row height. Columns stretch to fill the card, so the grid
     // uses the popout's width without getting any taller.
     required property real cellSize
+    property real fontScale: 1.0
+    property real scaleOffset: 1.0
 
     // False while the popout opens or switches pages; looping animations hold still
     // then so they don't fight the transition for frames.
@@ -342,7 +344,7 @@ ColumnLayout {
             isRound: true
             icon: "chevron_left"
             type: IconButton.Text
-            font: Tokens.font.icon.builders.small.weight(Font.Bold).build()
+            font: Tokens.font.icon.builders.small.size(Tokens.font.icon.small.pointSize * root.fontScale).weight(Font.Bold).build()
             padding: Tokens.padding.small
             onClicked: root.go(-1)
         }
@@ -373,7 +375,7 @@ ColumnLayout {
                 animate: true
                 text: `${Qt.locale().standaloneMonthName(root.month)} ${root.year}`
                 color: Colours.palette.m3primary
-                font: Tokens.font.title.builders.small.capitalisation(Font.Capitalize).weight(Font.DemiBold).build()
+                font: Tokens.font.title.builders.small.size(Tokens.font.title.small.pointSize * root.fontScale).capitalisation(Font.Capitalize).weight(Font.DemiBold).build()
             }
         }
 
@@ -396,7 +398,7 @@ ColumnLayout {
                 isRound: true
                 icon: "today"
                 type: IconButton.Tonal
-                font: Tokens.font.icon.small
+                font: Tokens.font.icon.builders.small.size(Tokens.font.icon.small.pointSize * root.fontScale).build()
                 padding: Tokens.padding.small
                 scale: root.onCurrentMonth ? 0.4 : 1
                 opacity: root.onCurrentMonth ? 0 : 1
@@ -420,7 +422,7 @@ ColumnLayout {
             isRound: true
             icon: "chevron_right"
             type: IconButton.Text
-            font: Tokens.font.icon.builders.small.weight(Font.Bold).build()
+            font: Tokens.font.icon.builders.small.size(Tokens.font.icon.small.pointSize * root.fontScale).weight(Font.Bold).build()
             padding: Tokens.padding.small
             onClicked: root.go(1)
         }
@@ -460,7 +462,7 @@ ColumnLayout {
                         verticalAlignment: Text.AlignVCenter
                         text: Qt.locale().dayName(day, Locale.NarrowFormat)
                         color: day === 6 || day === 7 ? Colours.palette.m3tertiary : Colours.palette.m3onSurface
-                        font: Tokens.font.body.builders.small.weight(Font.Bold).build()
+                        font: Tokens.font.body.builders.small.size(Tokens.font.body.small.pointSize * root.fontScale).weight(Font.Bold).build()
                     }
                 }
             }
@@ -624,7 +626,7 @@ ColumnLayout {
                                         text: cell.c.num ?? ""
                                         color: cell.today ? Colours.palette.m3onPrimary : root.hovered === cell.gridIndex ? Colours.palette.m3onSecondaryContainer : cell.weekend || cell.holiday ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
                                         opacity: cell.inMonth || cell.today ? 1 : 0.38
-                                        font: cell.today || cell.holiday ? Tokens.font.body.builders.medium.weight(Font.Bold).build() : Tokens.font.body.medium
+                                        font: cell.today || cell.holiday ? Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).weight(Font.Bold).build() : Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).build()
                                     }
 
                                     // Markers under the number: primary for your countdowns,
@@ -679,7 +681,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 text: root.selectedLabel
                 color: Colours.palette.m3primary
-                font: Tokens.font.label.builders.medium.weight(Font.Bold).build()
+                font: Tokens.font.label.builders.medium.size(Tokens.font.label.medium.pointSize * root.fontScale).weight(Font.Bold).build()
                 elide: Text.ElideRight
             }
 
@@ -689,7 +691,7 @@ ColumnLayout {
                 isRound: true
                 icon: "event"
                 type: IconButton.Text
-                font: Tokens.font.icon.builders.small.build()
+                font: Tokens.font.icon.builders.small.size(Tokens.font.icon.small.pointSize * root.fontScale).build()
                 padding: Tokens.padding.extraSmall
                 disabled: Qt.formatDate(root.selectedDate, "yyyy-MM-dd") < root.todayKey
                 onClicked: root.beginAdd(root.selectedDate)
@@ -722,7 +724,7 @@ ColumnLayout {
                             width: 74
                             text: eventRow.modelData ? root.eventTime(eventRow.modelData) : ""
                             color: Colours.palette.m3primary
-                            font: Tokens.font.label.small
+                            font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
                             elide: Text.ElideRight
                         }
 
@@ -730,7 +732,7 @@ ColumnLayout {
                             width: parent.width - 74 - parent.spacing
                             text: eventRow.modelData?.summary ?? ""
                             color: Colours.palette.m3onSurface
-                            font: Tokens.font.body.small
+                            font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
                             elide: Text.ElideRight
                         }
                     }
@@ -740,7 +742,7 @@ ColumnLayout {
                         x: 74 + Tokens.spacing.small
                         text: eventRow.modelData?.location ?? ""
                         color: Colours.palette.m3onSurfaceVariant
-                        font: Tokens.font.label.small
+                        font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
                         elide: Text.ElideRight
                         visible: text.length > 0
                     }
@@ -753,7 +755,7 @@ ColumnLayout {
                     visible: eventRow.modelData === null
                     text: root.agendaHint()
                     color: Colours.palette.m3onSurfaceVariant
-                    font: Tokens.font.body.small
+                    font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
                     wrapMode: Text.Wrap
                 }
 
@@ -830,7 +832,7 @@ ColumnLayout {
                             color: Colours.palette.m3onPrimaryContainer
                             selectionColor: Colours.palette.m3primary
                             selectedTextColor: Colours.palette.m3onPrimary
-                            font: Tokens.font.body.builders.medium.weight(Font.Medium).build()
+                            font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).weight(Font.Medium).build()
                             maximumLength: 40
                             clip: true
                             onAccepted: {
@@ -848,7 +850,7 @@ ColumnLayout {
                             visible: !nameInput.text
                             text: qsTr("What's on %1?").arg(Qt.formatDate(root.composeDate, "ddd d MMM"))
                             color: Qt.alpha(Colours.palette.m3onPrimaryContainer, 0.6)
-                            font: Tokens.font.body.medium
+                            font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
                         }
                     }
 
@@ -885,7 +887,7 @@ ColumnLayout {
             visible: !Chrono.dayHintSeen && Countdowns.upcoming.length === 0 && !Countdowns.adding
             text: qsTr("Tip: click a day to see its events")
             color: Colours.palette.m3outline
-            font: Tokens.font.label.medium
+            font.pointSize: Tokens.font.label.medium.pointSize * root.fontScale
         }
     }
 
@@ -967,7 +969,7 @@ ColumnLayout {
                     elide: Text.ElideRight
                     text: row.modelData.name
                     color: Colours.palette.m3onSurface
-                    font: Tokens.font.body.builders.medium.weight(Font.Medium).build()
+                    font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).weight(Font.Medium).build()
                 }
 
                 StyledText {
@@ -979,7 +981,7 @@ ColumnLayout {
                         return row.mine ? when : qsTr("%1 · Public holiday").arg(when);
                     }
                     color: Colours.palette.m3onSurfaceVariant
-                    font: Tokens.font.body.small
+                    font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
                 }
 
                 // Progress since it was added, as a short pill.
@@ -1045,14 +1047,14 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
                 text: !badge.showDays ? badge.day.getDate() : badge.daysLeft >= 1000 ? Math.round(badge.daysLeft / 365) : badge.daysLeft
                 color: badge.ink
-                font: Tokens.font.title.builders.medium.weight(Font.Bold).build()
+                font: Tokens.font.title.builders.medium.size(Tokens.font.title.medium.pointSize * root.fontScale).weight(Font.Bold).build()
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
                 text: !badge.showDays ? Qt.formatDate(badge.day, "MMM") : badge.daysLeft >= 1000 ? qsTr("years") : badge.daysLeft === 1 ? qsTr("day") : qsTr("days")
                 color: badge.ink
-                font: Tokens.font.label.small
+                font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
             }
         }
 
@@ -1062,7 +1064,7 @@ ColumnLayout {
             text: "celebration"
             color: badge.ink
             fill: 1
-            fontStyle: Tokens.font.icon.medium
+            fontStyle.pointSize: Tokens.font.icon.medium.pointSize * root.fontScale
         }
     }
 }

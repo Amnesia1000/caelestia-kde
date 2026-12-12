@@ -16,6 +16,8 @@ ColumnLayout {
 
     property bool active
     property real reveal: 0
+    property real fontScale: 1.0
+    property real scaleOffset: 1.0
     readonly property bool empty: FocusStats.totalSessions === 0
     readonly property real weekMax: Math.max(25, ...FocusStats.week.map(d => d.minutes))
     readonly property int weekMinutes: FocusStats.week.reduce((n, d) => n + d.minutes, 0)
@@ -76,7 +78,7 @@ ColumnLayout {
             Layout.fillWidth: true
             text: qsTr("Focus stats")
             color: Colours.palette.m3onSurface
-            font: Tokens.font.title.builders.medium.weight(Font.Bold).build()
+            font: Tokens.font.title.builders.medium.size(Tokens.font.title.medium.pointSize * root.fontScale).weight(Font.Bold).build()
         }
     }
 
@@ -119,14 +121,14 @@ ColumnLayout {
                     Layout.alignment: Qt.AlignHCenter
                     text: Math.round(FocusStats.streak * hero.s)
                     color: Colours.palette.m3onPrimaryContainer
-                    font: Tokens.font.clock.size(40).weight(Font.Bold).build()
+                    font: Tokens.font.clock.size(40 * root.fontScale).weight(Font.Bold).build()
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: FocusStats.streak === 1 ? qsTr("day streak") : qsTr("days streak")
                     color: Colours.palette.m3onPrimaryContainer
-                    font: Tokens.font.label.medium
+                    font.pointSize: Tokens.font.label.medium.pointSize * root.fontScale
                 }
             }
 
@@ -212,13 +214,13 @@ ColumnLayout {
                     Layout.fillWidth: true
                     text: qsTr("Last 7 days")
                     color: Colours.palette.m3onSurface
-                    font: Tokens.font.body.builders.medium.weight(Font.Medium).build()
+                    font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).weight(Font.Medium).build()
                 }
 
                 StyledText {
                     text: root.hm(root.weekMinutes)
                     color: Colours.palette.m3primary
-                    font: Tokens.font.body.builders.medium.weight(Font.Bold).build()
+                    font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).weight(Font.Bold).build()
                 }
             }
 
@@ -251,7 +253,7 @@ ColumnLayout {
                                 visible: dayHover.hovered || (day.modelData.today && day.modelData.minutes > 0)
                                 text: root.hm(day.modelData.minutes)
                                 color: day.modelData.today ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
-                                font: Tokens.font.label.small
+                                font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
                             }
 
                             StyledRect {
@@ -281,7 +283,7 @@ ColumnLayout {
                             Layout.alignment: Qt.AlignHCenter
                             text: day.modelData.label
                             color: day.modelData.today ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
-                            font: day.modelData.today ? Tokens.font.label.builders.medium.weight(Font.Bold).build() : Tokens.font.label.medium
+                            font: day.modelData.today ? Tokens.font.label.builders.medium.size(Tokens.font.label.medium.pointSize * root.fontScale).weight(Font.Bold).build() : Tokens.font.label.builders.medium.size(Tokens.font.label.medium.pointSize * root.fontScale).build()
                         }
                     }
                 }
@@ -293,7 +295,7 @@ ColumnLayout {
             visible: root.empty
             text: qsTr("Finish a focus session to start your stats")
             color: Colours.palette.m3outline
-            font: Tokens.font.body.small
+            font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
         }
     }
 
@@ -345,7 +347,7 @@ ColumnLayout {
                     text: tile.icon
                     fill: 1
                     color: tile.ink
-                    fontStyle: Tokens.font.icon.small
+                    fontStyle.pointSize: Tokens.font.icon.small.pointSize * root.fontScale
                 }
             }
 
@@ -356,7 +358,7 @@ ColumnLayout {
                 StyledText {
                     text: Math.round(tile.value * tile.s)
                     color: Colours.palette.m3onSurface
-                    font: Tokens.font.title.builders.medium.weight(Font.Bold).build()
+                    font: Tokens.font.title.builders.medium.size(Tokens.font.title.medium.pointSize * root.fontScale).weight(Font.Bold).build()
                 }
 
                 StyledText {
@@ -364,7 +366,7 @@ ColumnLayout {
                     elide: Text.ElideRight
                     text: tile.text
                     color: Colours.palette.m3onSurfaceVariant
-                    font: Tokens.font.label.small
+                    font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
                 }
             }
         }
@@ -404,14 +406,14 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
                 text: total.display
                 color: Colours.palette.m3primary
-                font: Tokens.font.title.builders.medium.weight(Font.Bold).build()
+                font: Tokens.font.title.builders.medium.size(Tokens.font.title.medium.pointSize * root.fontScale).weight(Font.Bold).build()
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
                 text: total.label
                 color: Colours.palette.m3onSurfaceVariant
-                font: Tokens.font.label.small
+                font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
             }
         }
     }
