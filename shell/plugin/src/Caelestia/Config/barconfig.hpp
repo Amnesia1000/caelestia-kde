@@ -157,6 +157,7 @@ class BarDock : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, magnification, false)
     CONFIG_PROPERTY(qreal, maxMagnification, 1.35)
     CONFIG_PROPERTY(QString, launchingStyle, u"circle"_s)
+    CONFIG_PROPERTY(QString, indicatorStyle, u"pill"_s)
     CONFIG_PROPERTY(bool, showBadges, true)
     CONFIG_PROPERTY(int, iconSize, 40)
     CONFIG_PROPERTY(bool, currentDesktopOnly, false)
@@ -165,6 +166,11 @@ class BarDock : public settings::ObjectNode {
     CONFIG_ENUM_PROPERTY(DockWindowGrouping, windowGrouping, DockWindowGrouping::Combined)
     CONFIG_PROPERTY(bool, previewOnDesktop, true)
     CONFIG_PROPERTY(bool, previewOnHover, true)
+    CONFIG_PROPERTY(QString, labelMode, u"none"_s)
+    CONFIG_PROPERTY(bool, fixedLabelWidth, false)
+    CONFIG_PROPERTY(int, labelWidth, 120)
+    CONFIG_PROPERTY(int, maxLabelWidth, 180)
+    CONFIG_PROPERTY(int, labelSize, 12)
     CONFIG_GLOBAL_PROPERTY(QStringList, pinnedApps, QStringList({ u"firefox"_s, u"org.kde.dolphin"_s }))
 };
 

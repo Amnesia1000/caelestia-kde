@@ -471,7 +471,7 @@ Item {
             sourceComponent: BarComponentContext {
                 popouts: root.popouts
                 label: qsTr("Dock settings")
-                subPage: "barDock"
+                subPage: "dockPanel"
                 secondLabel: qsTr("Elements & Modules")
                 secondSubPage: "taskbarElements"
             }

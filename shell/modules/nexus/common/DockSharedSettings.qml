@@ -54,4 +54,45 @@ Singleton {
             text: qsTr("No grouping")
         }
     ]
+
+    readonly property list<MenuItem> labelModeItems: [
+        MenuItem {
+            property string value: "none"
+
+            text: qsTr("None")
+        },
+        MenuItem {
+            property string value: "name"
+
+            text: qsTr("Application name")
+        },
+        MenuItem {
+            property string value: "title"
+
+            text: qsTr("Window title")
+        }
+    ]
+
+    readonly property list<MenuItem> indicatorStyleItems: [
+        MenuItem {
+            property string value: "pill"
+
+            text: qsTr("Pill / Dash")
+        },
+        MenuItem {
+            property string value: "dot"
+
+            text: qsTr("Dot")
+        },
+        MenuItem {
+            property string value: "bar"
+
+            text: qsTr("Line / Bar")
+        },
+        MenuItem {
+            property string value: "none"
+
+            text: qsTr("None")
+        }
+    ]
 }

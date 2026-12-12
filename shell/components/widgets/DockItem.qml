@@ -34,10 +34,6 @@ Item {
     property bool isHorizontal: root.position === "top" || root.position === "bottom"
     property real magnificationScale: 1.0
     property real maxMagnification: 1.0
-    // The bar's dock has no room to grow into: its tiles keep their size and only the
-    // icon grows inside them. Growing the tiles would also push the neighbours along
-    // under the pointer, which changes the hovered tile and makes the row flicker.
-    property bool fixedTile: false
     property bool isHovered: false
     property string sourcePanel: "dockPanel"
     property var popouts: null
@@ -46,12 +42,12 @@ Item {
     property string launchingStyle: Config.dockPanel.launchingStyle ?? "circle"
     readonly property bool isLaunching: root.tile?.isLaunching ?? false
 
-    property string labelMode: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelMode : "none"
+    property string labelMode: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelMode : Config.bar.dock.labelMode
     readonly property bool previewOnHover: root.sourcePanel === "dockPanel" ? Config.dockPanel.previewOnHover : Config.bar.dock.previewOnHover
-    property bool fixedLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.fixedLabelWidth : false
-    property int labelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelWidth : 0
-    property int maxLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.maxLabelWidth : 0
-    property int labelSize: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelSize : 12
+    property bool fixedLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.fixedLabelWidth : Config.bar.dock.fixedLabelWidth
+    property int labelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelWidth : Config.bar.dock.labelWidth
+    property int maxLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.maxLabelWidth : Config.bar.dock.maxLabelWidth
+    property int labelSize: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelSize : Config.bar.dock.labelSize
 
     readonly property string labelText: {
         if (!root.tile || root.labelMode === "none")
@@ -87,7 +83,7 @@ Item {
         : root.itemSize
     readonly property real baseHeight: root.itemSize
     property real currentScale: root.magnificationScale
-    readonly property real tileScale: root.fixedTile ? 1.0 : root.currentScale
+    readonly property real tileScale: root.currentScale
 
     signal activateRequested()
 
@@ -96,7 +92,7 @@ Item {
     function openDockHover(): void {
         if (!root.popouts || root.popouts.hoverSuppressed || !root.previewOnHover)
             return;
-        if (root.popouts.hasCurrent && root.popouts.currentName === "dockcontext")
+        if (root.popouts.hasCurrent && (root.popouts.currentName === "dockcontext" || root.popouts.currentName === "dockbgcontext" || root.popouts.currentName === "osiconcontext"))
             return;
         root.popouts.sourcePanel = root.sourcePanel;
         root.popouts.currentName = "dockhover";
@@ -364,7 +360,7 @@ Item {
                         bounceAnim.start();
                     }
                     if (root.tile) {
-                        DockManager.activate(root.tile);
+                        DockManager.activate(root.tile, root.sourcePanel);
                     }
                     root.activateRequested();
                 } else if (mouse.button === Qt.RightButton && root.popouts) {
@@ -539,7 +535,7 @@ Item {
         Item {
             id: indicatorContainer
 
-            visible: root.activeIndicators && delegateItem.hasWindows
+            visible: root.activeIndicators && root.indicatorStyle !== "none" && delegateItem.hasWindows
             height: root.isHorizontal ? root.indicatorThickness : undefined
             width: !root.isHorizontal ? root.indicatorThickness : undefined
 
@@ -554,7 +550,7 @@ Item {
                 height: root.isHorizontal ? root.indicatorThickness : contentHeight
 
                 model: {
-                    if (!root.tile) return 0;
+                    if (!root.tile || root.indicatorStyle === "none") return 0;
                     if (root.indicatorStyle === "bar") return 1;
                     return Math.min(3, root.tile.toplevels.length);
                 }

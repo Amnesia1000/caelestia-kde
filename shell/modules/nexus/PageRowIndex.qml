@@ -526,90 +526,6 @@ QtObject {
             subPage: "barDock"
         },
         {
-            label: qsTr("Icon size"),
-            description: qsTr("Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Background"),
-            description: qsTr("Render a solid background behind the dock"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Launcher button"),
-            description: qsTr("Pin a launcher tile to the start of the dock"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Magnify on hover"),
-            description: qsTr("Grow the icons under the pointer, like the floating dock"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Recolor icons"),
-            description: qsTr("Recolor application icons using the system theme"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Show app badges"),
-            description: qsTr("Show the badge count, progress, and urgency an app publishes on its icon"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Filter by current virtual desktop"),
-            description: qsTr("Only show applications and windows belonging to the active virtual desktop"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Show apps from all monitors"),
-            description: qsTr("List open windows from every monitor in this dock, instead of only the ones on its own monitor"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Launch animation style"),
-            description: qsTr("Animation or indicator style when an application is launching"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Window grouping"),
-            description: qsTr("Whether an app's windows share one icon, put only the first window on the pinned icon, or each get their own"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Preview on hover"),
-            description: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Preview window on desktop"),
-            description: qsTr("Highlight and show the window itself on the workspace while hovering over dock previews"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
             label: qsTr("Component background"),
             description: qsTr("Render a solid background behind the GitHub activity widget"),
             section: qsTr("GitHub"),
@@ -1507,8 +1423,116 @@ QtObject {
             subPage: "displays"
         },
         {
-            label: qsTr("Enable dock panel"),
-            description: qsTr("A dock of its own, separate from the taskbar"),
+            label: qsTr("Window grouping"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Filter by current desktop"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Show apps from all monitors"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Preview on hover"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Preview window on desktop"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Icon size"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Show app launcher icon"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Icon magnification on hover"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Maximum magnification"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Launch animation style"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Running indicator style"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Show unread badges"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Recolor icons"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Show labels"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Label size"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Fixed label width"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Label width"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Maximum label width"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Sync pinned apps"),
+            description: qsTr("Share the same pinned applications list between Dock Panel and Bar Dock"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"
@@ -1516,247 +1540,114 @@ QtObject {
         {
             label: qsTr("Screen edge"),
             description: qsTr("Position of the floating dock on the screen"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Alignment"),
             description: qsTr("Placement along the chosen screen edge"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Always visible"),
             description: qsTr("Keep the dock visible on screen at all times instead of auto-hiding"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Intelligent auto-hide"),
             description: qsTr("Only hide the dock when an open window overlaps its area"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Dodge focused window only"),
             description: qsTr("Only hide when the focused window overlaps the dock"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Reveal on mouse hover"),
             description: qsTr("Show the auto-hidden dock when hovering over the screen edge"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Hover reveal delay"),
             description: qsTr("Milliseconds to wait before revealing the hidden dock on mouse hover"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Drag threshold"),
             description: qsTr("Pixels dragged across the edge before the dock reveals or hides"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Reserve screen space"),
             description: qsTr("Keep maximized windows out of the dock's area"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Window grouping"),
-            description: qsTr("How multiple windows of the same app share a dock icon"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Filter by current desktop"),
-            description: qsTr("Only show applications and windows belonging to the active virtual workspace"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Show apps from all monitors"),
-            description: qsTr("List open windows from every monitor in this dock, instead of only the ones on its own monitor"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Preview on hover"),
-            description: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Preview window on desktop"),
-            description: qsTr("Highlight and show the window itself on the workspace while hovering over dock previews"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Island mode"),
             description: qsTr("Detach the dock from screen edges into a floating island pill"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Fixed length"),
             description: qsTr("Set a fixed panel length instead of sizing automatically to content"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Length percentage"),
             description: qsTr("Length of the dock as a percentage of the screen edge"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Dock size"),
             description: qsTr("Thickness of the dock"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Icon size"),
-            description: qsTr("Size of application icons in the dock"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Floating distance"),
             description: qsTr("Gap between the dock pill and the screen edge"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Inner padding"),
             description: qsTr("Padding around icons inside the dock container"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Item spacing"),
             description: qsTr("Distance between adjacent icons"),
-            section: qsTr("Dock"),
+            section: qsTr("Dock panel settings"),
             pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Icon magnification on hover"),
-            description: qsTr("Smoothly magnify icons and their neighbors under the mouse pointer"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Maximum magnification"),
-            description: qsTr("Peak scale multiplier for hovered dock icons"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Launch animation style"),
-            description: qsTr("Animation or indicator style when an application is launching"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Running indicator style"),
-            description: qsTr("Visual shape for active and running application indicators"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Show running indicators"),
-            description: qsTr("Display pips or bars below running applications"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Show unread badges"),
-            description: qsTr("Display notification count, progress, and urgency badges on app icons"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Show app launcher icon"),
-            description: qsTr("Display an application launcher button directly on the dock"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Recolor icons"),
-            description: qsTr("Apply system theme palette colors to monochrome and app icons"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Show labels"),
-            description: qsTr("Display text label next to each dock application icon"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Label size"),
-            description: qsTr("Font size in pixels for application labels"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Fixed label width"),
-            description: qsTr("Use a uniform fixed width instead of adapting to text length"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Label width"),
-            description: qsTr("Fixed width in pixels for application labels"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Maximum label width"),
-            description: qsTr("Maximum width cap in pixels before truncating with ellipsis"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Focus sessions"),

@@ -252,6 +252,8 @@ QtObject {
                 description: qsTr("Independent floating pill dock, magnification, intellihide, and pinned apps")
                 keywords: ["dock", "floating dock", "magnification", "intellihide", "pinned", "pill"]
                 component: Component { DockPanel {} }
+
+                SubPage { key: "dockPanelSettings"; label: qsTr("Panel Settings"); keywords: ["position", "alignment", "dodge", "autohide", "islands", "size"]; Component { DockPanelSettings {} } }
             }
 
             Page {
