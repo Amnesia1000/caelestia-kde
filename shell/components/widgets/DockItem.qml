@@ -29,7 +29,9 @@ Item {
     property string indicatorStyle: "pill"
     readonly property real indicatorThickness: Math.max(2, Math.round(root.iconSize * 0.08 * root.currentScale))
     readonly property real dpr: (QsWindow.window as QsWindow)?.devicePixelRatio ?? 1
-    readonly property int iconCacheExtent: Math.round(root.iconSize * Math.max(1, root.maxMagnification) * root.dpr)
+    readonly property real maxMag: Math.max(1, root.maxMagnification)
+    readonly property int iconMaxSize: Math.round(root.iconSize * root.maxMag)
+    readonly property int iconCacheExtent: Math.round(root.iconMaxSize * root.dpr)
     property string position: "bottom"
     property bool isHorizontal: root.position === "top" || root.position === "bottom"
     property real magnificationScale: 1.0
@@ -413,9 +415,10 @@ Item {
                 id: icon
 
                 anchors.centerIn: parent
-                implicitSize: Math.round(root.iconSize * root.currentScale)
-                width: Math.round(root.iconSize * root.currentScale)
-                height: Math.round(root.iconSize * root.currentScale)
+                implicitSize: root.iconMaxSize
+                width: root.iconMaxSize
+                height: root.iconMaxSize
+                scale: root.currentScale / root.maxMag
                 cacheSourceSize: Qt.size(root.iconCacheExtent, root.iconCacheExtent)
                 source: root.tile ? WinIcons.sourceFor(root.tile.entry, root.tile.appClass, root.tile.iconName, root.tile.pid ?? 0) : ""
                 visible: !root.recolourIcons
@@ -442,9 +445,10 @@ Item {
 
             ColouredIcon {
                 anchors.centerIn: parent
-                implicitSize: Math.round(root.iconSize * root.currentScale)
-                width: Math.round(root.iconSize * root.currentScale)
-                height: Math.round(root.iconSize * root.currentScale)
+                implicitSize: root.iconMaxSize
+                width: root.iconMaxSize
+                height: root.iconMaxSize
+                scale: root.currentScale / root.maxMag
                 source: visible ? icon.source : ""
                 colour: Colours.palette.m3secondary
                 layer.enabled: visible
