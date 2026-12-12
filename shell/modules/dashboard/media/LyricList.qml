@@ -18,13 +18,28 @@ Item {
     readonly property real fadeAmount: 0.1
     property list<string> lyricList: Lyrics.lyrics
 
+    // The player whose lyrics to show. Defaults to the active one, so the
+    // dashboard renders exactly as before; embedders (e.g. the bar media
+    // popout) pass the player they follow instead.
+    property var player: Players.active
+    property real scaleOffset: 1.0
+    property real fontScale: 1.0
+
     function reloadTrack() {
-        const p = Players.active;
+        if (!root.visible)
+            return;
+        const p = root.player;
         if (p) {
             Lyrics.setTrack(p.trackArtist, p.trackTitle, p.trackAlbum, p.length);
         } else {
             Lyrics.clearTrack();
         }
+    }
+
+    onPlayerChanged: root.reloadTrack()
+    onVisibleChanged: {
+        if (root.visible)
+            root.reloadTrack();
     }
 
     Component.onCompleted: {
@@ -156,14 +171,6 @@ Item {
     ]
 
     Connections {
-        function onActiveChanged() {
-            root.reloadTrack();
-        }
-
-        target: Players
-    }
-
-    Connections {
         function onPostTrackChanged() {
             root.reloadTrack();
         }
@@ -174,7 +181,7 @@ Item {
         function onTrackAlbumChanged() { root.reloadTrack(); }
         function onLengthChanged() { root.reloadTrack(); }
 
-        target: Players.active
+        target: root.player
         ignoreUnknownSignals: true
     }
 
@@ -187,12 +194,12 @@ Item {
         opacity: 0
 
         sourceComponent: ColumnLayout {
-            spacing: Tokens.spacing.large
+            spacing: Tokens.spacing.large * root.scaleOffset
 
             StyledRect {
                 Layout.alignment: Qt.AlignHCenter
-                implicitWidth: shape.implicitSize + Tokens.padding.medium * 2
-                implicitHeight: shape.implicitSize + Tokens.padding.medium * 2
+                implicitWidth: shape.implicitSize + Tokens.padding.medium * 2 * root.scaleOffset
+                implicitHeight: shape.implicitSize + Tokens.padding.medium * 2 * root.scaleOffset
                 color: Colours.palette.m3primaryContainer
                 radius: Tokens.rounding.full
 
@@ -200,7 +207,7 @@ Item {
                     id: shape
 
                     anchors.centerIn: parent
-                    implicitSize: Math.round(Tokens.sizes.dashboard.mediaSectionWidth / 5)
+                    implicitSize: Math.round(Tokens.sizes.dashboard.mediaSectionWidth / 5 * root.scaleOffset)
                     containsIcon: true
                 }
             }
@@ -208,7 +215,11 @@ Item {
             StyledText {
                 text: qsTr("Loading lyrics...")
                 color: Colours.palette.m3outline
-                font: Tokens.font.title.medium
+                font: Qt.font({
+                    family: Tokens.font.title.medium.family,
+                    pointSize: Tokens.font.title.medium.pointSize * root.fontScale,
+                    weight: Tokens.font.title.medium.weight
+                })
             }
         }
 
@@ -228,19 +239,23 @@ Item {
         opacity: 0
 
         sourceComponent: ColumnLayout {
-            spacing: Tokens.spacing.small
+            spacing: Tokens.spacing.small * root.scaleOffset
 
             MaterialIcon {
                 Layout.alignment: Qt.AlignHCenter
                 text: "sentiment_sad"
-                fontStyle: Tokens.font.icon.builders.large.scale(2).build()
+                fontStyle: Tokens.font.icon.builders.large.scale(2 * root.scaleOffset).build()
                 color: Colours.palette.m3outline
             }
 
             StyledText {
                 text: qsTr("No lyrics found")
                 color: Colours.palette.m3outline
-                font: Tokens.font.title.medium
+                font: Qt.font({
+                    family: Tokens.font.title.medium.family,
+                    pointSize: Tokens.font.title.medium.pointSize * root.fontScale,
+                    weight: Tokens.font.title.medium.weight
+                })
             }
         }
     }
@@ -259,7 +274,7 @@ Item {
         Component.onCompleted: {
             currentIndex = Qt.binding(() => {
                 model;
-                return Lyrics.indexForTime(Players.active?.position ?? 0);
+                return Lyrics.indexForTime(root.player?.position ?? 0);
             });
             positionViewAtIndex(currentIndex, ListView.Center);
         }
@@ -271,7 +286,7 @@ Item {
         preferredHighlightBegin: (height - (currentItem?.implicitHeight ?? 0)) / 2
         preferredHighlightEnd: (height + (currentItem?.implicitHeight ?? 0)) / 2
 
-        spacing: Tokens.spacing.small
+        spacing: Tokens.spacing.small * root.scaleOffset
         opacity: 0
 
         delegate: StyledText {
@@ -286,7 +301,7 @@ Item {
 
             text: modelData || ". . ."
             color: ListView.isCurrentItem ? Colours.palette.m3primary : mouse.containsMouse ? Colours.palette.m3onSurface : Colours.palette.m3outline
-            font: Qt.font({ family: LyricFonts.familyForText(text, Tokens.font.body.medium.family), pointSize: Tokens.font.body.medium.pointSize, weight: Tokens.font.body.medium.weight })
+            font: Qt.font({ family: LyricFonts.familyForText(text, Tokens.font.body.medium.family), pointSize: Tokens.font.body.medium.pointSize * root.fontScale, weight: Tokens.font.body.medium.weight })
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
 
             layer.enabled: effectScale > 0
@@ -305,10 +320,10 @@ Item {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
-                    if (Players.active) {
+                    if (root.player) {
                         const time = Lyrics.timeForIndex(lyric.index);
                         if (time >= 0) {
-                            Players.active.position = time + Lyrics.offset + 0.01;
+                            root.player.position = time + Lyrics.offset + 0.01;
                         }
                     }
                 }

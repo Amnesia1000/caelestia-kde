@@ -778,20 +778,6 @@ QtObject {
             subPage: "barMedia"
         },
         {
-            label: qsTr("Show visualizer"),
-            description: qsTr("Display animated frequency bars next to the title"),
-            section: qsTr("Media"),
-            pageIdx: 2,
-            subPage: "barMedia"
-        },
-        {
-            label: qsTr("Inverted text direction"),
-            description: qsTr("Rotate the title the opposite way when the bar is vertical"),
-            section: qsTr("Media"),
-            pageIdx: 2,
-            subPage: "barMedia"
-        },
-        {
             label: qsTr("Auto-hide"),
             description: qsTr("Hide the widget when no media source is available"),
             section: qsTr("Media"),
@@ -800,7 +786,14 @@ QtObject {
         },
         {
             label: qsTr("Show title"),
-            description: qsTr("Show the track title in the bar, otherwise show an icon"),
+            description: qsTr("Show the track title and source in the horizontal bar"),
+            section: qsTr("Media"),
+            pageIdx: 2,
+            subPage: "barMedia"
+        },
+        {
+            label: qsTr("Show controls"),
+            description: qsTr("Show previous, play/pause, and next buttons in the bar"),
             section: qsTr("Media"),
             pageIdx: 2,
             subPage: "barMedia"

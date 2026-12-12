@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import qs.components
 import qs.modules.bar
 import "rows.js" as Rows
 
@@ -31,6 +32,7 @@ Item {
 
     // One watcher per row, so a row that changes size moves the ones after it.
     property var watchers: []
+    property bool placedOnce: false
 
     function rowIds(): var {
         const ids = [];
@@ -98,6 +100,7 @@ Item {
             }
             item.barZonePlaced = true;
         }
+        root.placedOnce = true;
     }
 
     // A row changes size when the widget it draws does, and every row after it moves with
@@ -214,6 +217,22 @@ Item {
         onItemRemoved: (index, item) => {
             root.unwatch(item);
             root.place();
+        }
+    }
+
+    Behavior on implicitWidth {
+        enabled: root.placedOnce && root.visible
+
+        Anim {
+            type: Anim.DefaultSpatial
+        }
+    }
+
+    Behavior on implicitHeight {
+        enabled: root.placedOnce && root.visible
+
+        Anim {
+            type: Anim.DefaultSpatial
         }
     }
 }

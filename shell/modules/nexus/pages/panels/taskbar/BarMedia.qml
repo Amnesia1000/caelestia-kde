@@ -32,28 +32,6 @@ PageBase {
             }
 
             ToggleRow {
-                text: qsTr("Show visualizer")
-                subtext: qsTr("Display animated frequency bars next to the title")
-                reset: ({ node: GlobalConfig.bar.media, setting: "showVisualiser" })
-                checked: Config.bar.media.showVisualiser
-                onToggled: {
-                    GlobalConfig.bar.media.showVisualiser = checked;
-                    GlobalConfig.save();
-                }
-            }
-
-            ToggleRow {
-                text: qsTr("Inverted text direction")
-                subtext: qsTr("Rotate the title the opposite way when the bar is vertical")
-                reset: ({ node: GlobalConfig.bar.media, setting: "inverted" })
-                checked: Config.bar.media.inverted
-                onToggled: {
-                    GlobalConfig.bar.media.inverted = checked;
-                    GlobalConfig.save();
-                }
-            }
-
-            ToggleRow {
                 text: qsTr("Auto-hide")
                 subtext: qsTr("Hide the widget when no media source is available")
                 reset: ({ node: GlobalConfig.bar.media, setting: "autoHide" })
@@ -66,11 +44,22 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Show title")
-                subtext: qsTr("Show the track title in the bar, otherwise show an icon")
+                subtext: qsTr("Show the track title and source in the horizontal bar")
                 reset: ({ node: GlobalConfig.bar.media, setting: "showTitle" })
                 checked: Config.bar.media.showTitle
                 onToggled: {
                     GlobalConfig.bar.media.showTitle = checked;
+                    GlobalConfig.save();
+                }
+            }
+
+            ToggleRow {
+                text: qsTr("Show controls")
+                subtext: qsTr("Show previous, play/pause, and next buttons in the bar")
+                reset: ({ node: GlobalConfig.bar.media, setting: "showControls" })
+                checked: Config.bar.media.showControls
+                onToggled: {
+                    GlobalConfig.bar.media.showControls = checked;
                     GlobalConfig.save();
                 }
             }
