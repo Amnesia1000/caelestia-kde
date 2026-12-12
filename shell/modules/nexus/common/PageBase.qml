@@ -349,7 +349,7 @@ ColumnLayout {
 
             Loader {
                 visible: active
-                active: root.isSubPage && (root.nState ? root.nState.hasOpenPages : false)
+                active: root.isSubPage && (root.nState ? root.nState.hasOpenPages && !PageCompRegistry.isRootPage(root.nState.currentPageIdx, root.nState.activeSubPageKey) : false)
                 asynchronous: true
                 sourceComponent: IconButton {
                     icon: "arrow_back"

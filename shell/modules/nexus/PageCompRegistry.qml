@@ -682,6 +682,17 @@ QtObject {
         return (idx >= 0 && idx < categories.length) ? categories[idx].defaultPage : "";
     }
 
+    function isRootPage(catIdx: int, pageKey: string): bool {
+        const cat = categories[catIdx];
+        if (!cat || !pageKey)
+            return false;
+        for (let i = 0; i < cat.pages.length; i++) {
+            if (cat.pages[i].key === pageKey)
+                return true;
+        }
+        return false;
+    }
+
     function parentPageFor(catIdx: int, pageKey: string): string {
         const cat = categories[catIdx];
         if (!cat || !pageKey) return pageKey;
