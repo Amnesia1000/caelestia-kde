@@ -55,9 +55,11 @@ ConnectedRect {
 
     function resetProps(props: var): void {
         if (root.paired) {
+            const panelNode = GlobalConfig.dockPanel;
+            const barNode = GlobalConfig.bar.dock;
             for (const p of props) {
-                GlobalConfig.dockPanel.resetOption(p.panel ?? p);
-                GlobalConfig.bar.dock.resetOption(p.bar ?? p);
+                panelNode.resetOption(p.panel ?? p);
+                barNode.resetOption(p.bar ?? p);
             }
             return;
         }
