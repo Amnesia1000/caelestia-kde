@@ -38,6 +38,7 @@ DelegateChooser {
         delegate: WrappedLoader {
             sourceComponent: OsIcon {
                 bar: root.bar
+                registerForLauncher: true
             }
         }
     }

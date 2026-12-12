@@ -83,6 +83,14 @@ PageBase {
                 onToggled: GlobalConfig.launcher.enabled = checked
             }
 
+            ToggleRow {
+                text: qsTr("Open at OS logo")
+                subtext: qsTr("Open the launcher anchored to the OS logo button position")
+                reset: ({ node: GlobalConfig.launcher, setting: "openAtOsLogo" })
+                checked: Config.launcher.openAtOsLogo
+                onToggled: GlobalConfig.launcher.openAtOsLogo = checked
+            }
+
             SelectRow {
                 label: qsTr("Launcher style")
                 subtext: qsTr("Modern adds an avatar header, sort controls and a power menu at the top")

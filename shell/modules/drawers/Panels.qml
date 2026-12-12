@@ -88,6 +88,8 @@ Item {
     /// The Alt+Tab grid layout is a free-floating card rather than a bottom drawer, so
     /// it keeps the overview's detached look instead of sitting on the screen edge.
     readonly property bool launcherDetached: visibilities.launcher && Visibilities.launcherMode === "windows" && Config.tabSwitch.layout === TabSwitchLayout.Grid
+    readonly property bool launcherAtOsLogo: Config.launcher.openAtOsLogo && !root.launcherDetached && root.bar.osIconItem !== null
+    property point osLogoPos: Qt.point(0, 0)
 
     /// Whether this window has to take the keyboard: a panel that owns text fields is
     /// open. The OSD is deliberately absent, because it only ever shows things, and so is
@@ -171,6 +173,13 @@ Item {
     readonly property real barBottomOffset: bar.position === "bottom" ? (bar.visible ? bar.implicitHeight + (bar.isIsland ? bar.islandMargin : 0) : defaultBorder) : defaultBorder
     readonly property real dockBottomOffset: (dockPanel && dockPanel.position === "bottom" && !dockPanel.disabled && (dockPanel.visible || dockPanel.shouldBeVisible)) ? dockPanel.visualThickness : 0
 
+    function updateOsLogoPos(): void {
+        const item = root.bar?.osIconItem;
+        if (!item)
+            return;
+        root.osLogoPos = item.mapToItem(root, item.implicitWidth / 2, item.implicitHeight / 2);
+    }
+
     anchors.fill: parent
     anchors.leftMargin: barLeftOffset + dockLeftOffset
     anchors.rightMargin: barRightOffset + dockRightOffset
@@ -236,6 +245,29 @@ Item {
         }
     ]
 
+    onLauncherAtOsLogoChanged: {
+        if (launcherAtOsLogo)
+            updateOsLogoPos();
+    }
+
+    Connections {
+        function onLauncherChanged(): void {
+            if (root.visibilities.launcher && root.launcherAtOsLogo)
+                root.updateOsLogoPos();
+        }
+
+        target: root.visibilities
+    }
+
+    Connections {
+        function onPositionChanged(): void {
+            if (root.launcherAtOsLogo)
+                Qt.callLater(root.updateOsLogoPos);
+        }
+
+        target: root.bar
+    }
+
     Item {
         id: osdWrapper
 
@@ -288,15 +320,52 @@ Item {
     Launcher.Wrapper {
         id: launcher
 
-        property string vAnchor: root.launcherDetached ? "center" : "bottom"
-        property string hAnchor: "center"
+        property string vAnchor: {
+            if (root.launcherDetached)
+                return "center";
+            if (root.launcherAtOsLogo)
+                return (bar.position === "top" || bar.position === "bottom") ? bar.position : "none";
+            return "bottom";
+        }
+        property string hAnchor: {
+            if (root.launcherAtOsLogo)
+                return (bar.position === "left" || bar.position === "right") ? bar.position : "none";
+            return "center";
+        }
 
         screen: root.screen
         visibilities: root.visibilities
         panels: root
         detached: root.launcherDetached
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
+        anchoredToOsLogo: root.launcherAtOsLogo
+        anchors.horizontalCenter: root.launcherAtOsLogo ? undefined : parent.horizontalCenter
+        anchors.bottom: root.launcherAtOsLogo ? undefined : parent.bottom
+
+        Binding {
+            when: root.launcherAtOsLogo
+            target: launcher
+            property: "x"
+            value: {
+                if (bar.position === "left")
+                    return -launcher.width * launcher.offsetScale;
+                if (bar.position === "right")
+                    return root.width - launcher.width * (1 - launcher.offsetScale);
+                return Math.max(0, Math.min(root.width - launcher.width, root.osLogoPos.x - launcher.width / 2));
+            }
+        }
+
+        Binding {
+            when: root.launcherAtOsLogo
+            target: launcher
+            property: "y"
+            value: {
+                if (bar.position === "top")
+                    return -launcher.height * launcher.offsetScale;
+                if (bar.position === "bottom")
+                    return root.height - launcher.height * (1 - launcher.offsetScale);
+                return Math.max(0, Math.min(root.height - launcher.height, root.osLogoPos.y - launcher.height / 2));
+            }
+        }
     }
     // Geometry for the circle the launcher's profile picture sits in. The
     // background is drawn in the window around this rect, so it can join the
