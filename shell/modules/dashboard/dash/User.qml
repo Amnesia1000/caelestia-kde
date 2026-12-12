@@ -38,12 +38,12 @@ Item {
     }
 
     Connections {
-        target: root.facePicker
-
         function onAccepted(): void {
             pfp.path = "";
             pfp.path = `${Paths.home}/.face`;
         }
+
+        target: root.facePicker
     }
 
     Item {
@@ -58,11 +58,11 @@ Item {
         Item {
             id: pfpContainer
 
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.left: logoShape.right
-        anchors.leftMargin: -(Tokens.padding.largeIncreased + Tokens.padding.extraLarge) / 2
-        implicitWidth: height
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.left: logoShape.right
+            anchors.leftMargin: -(Tokens.padding.largeIncreased + Tokens.padding.extraLarge) / 2
+            implicitWidth: height
 
         MaterialShape {
             id: shape
