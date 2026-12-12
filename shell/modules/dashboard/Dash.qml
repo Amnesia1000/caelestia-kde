@@ -82,9 +82,7 @@ GridLayout {
         Layout.column: 5
         Layout.rowSpan: 2
         Layout.preferredWidth: media.implicitWidth
-        Layout.preferredHeight: media.implicitHeight
-        Layout.fillHeight: media.showVisual
-        Layout.alignment: Qt.AlignTop
+        Layout.fillHeight: true
 
         radius: Tokens.rounding.large
 
