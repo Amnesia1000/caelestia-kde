@@ -1448,63 +1448,63 @@ QtObject {
             description: qsTr("Position of the floating dock on the screen"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Alignment"),
             description: qsTr("Placement along the chosen screen edge"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Always visible"),
             description: qsTr("Keep the dock visible on screen at all times instead of auto-hiding"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Intelligent auto-hide"),
             description: qsTr("Only hide the dock when an open window overlaps its area"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Dodge focused window only"),
             description: qsTr("Only hide when the focused window overlaps the dock"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Reveal on mouse hover"),
             description: qsTr("Show the auto-hidden dock when hovering over the screen edge"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Hover reveal delay"),
             description: qsTr("Milliseconds to wait before revealing the hidden dock on mouse hover"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Drag threshold"),
             description: qsTr("Pixels dragged across the edge before the dock reveals or hides"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Reserve screen space"),
             description: qsTr("Keep maximized windows out of the dock's area"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Window grouping"),
@@ -1546,28 +1546,28 @@ QtObject {
             description: qsTr("Detach the dock from screen edges into a floating island pill"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Fixed length"),
             description: qsTr("Set a fixed panel length instead of sizing automatically to content"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Length percentage"),
             description: qsTr("Length of the dock as a percentage of the screen edge"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Dock size"),
             description: qsTr("Thickness of the dock"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Icon size"),
@@ -1581,21 +1581,21 @@ QtObject {
             description: qsTr("Gap between the dock pill and the screen edge"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Inner padding"),
             description: qsTr("Padding around icons inside the dock container"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Item spacing"),
             description: qsTr("Distance between adjacent icons"),
             section: qsTr("Dock"),
             pageIdx: 2,
-            subPage: "dockPanel"
+            subPage: "dockPanelSettings"
         },
         {
             label: qsTr("Icon magnification on hover"),
