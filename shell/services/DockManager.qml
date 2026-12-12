@@ -19,6 +19,8 @@ Singleton {
     property var _launchTimestamps: ({})
     property var _pinnedCache: ({})
     property var _entryCache: ({})
+    property var _geometries: ({})
+    property var _preferredSource: ({})
 
     readonly property bool _useDockPanel: Boolean(Config.dockPanel && Config.dockPanel.enabled)
 
@@ -312,9 +314,11 @@ Singleton {
         return resolved;
     }
 
-    function activate(tile: var): void {
+    function activate(tile: var, source: string): void {
         if (!tile)
             return;
+
+        const src = root.dockId(source || "");
 
         if (tile.toplevels && tile.toplevels.length > 0) {
             let activeIdx = -1;
@@ -330,18 +334,31 @@ Singleton {
 
             if (tile.toplevels.length === 1) {
                 const addr = String(tile.toplevels[0].address);
+                root._useMinimizeSource(addr, src);
                 if (activeIdx === 0)
                     Kwin.minimizeWindow(addr);
                 else
                     Kwin.focusWindow(addr);
             } else {
                 const nextIdx = activeIdx !== -1 ? (activeIdx + 1) % tile.toplevels.length : 0;
-                Kwin.focusWindow(String(tile.toplevels[nextIdx].address));
+                const addr = String(tile.toplevels[nextIdx].address);
+                root._useMinimizeSource(addr, src);
+                Kwin.focusWindow(addr);
             }
         } else if (tile.entry) {
             _trackLaunch(tile.appClass || tile.id);
             Launch.launchEntry(tile.entry);
         }
+    }
+
+    function _useMinimizeSource(address: string, source: string): void {
+        if (!address)
+            return;
+        const src = root.dockId(source);
+        root._preferredSource[address] = src;
+        const geom = root._geometries[`${src}|${address}`];
+        if (geom)
+            MinimizeGeometry.setGeometry(geom.sourceItem, address, geom.x, geom.y, geom.w, geom.h);
     }
 
     function _trackLaunch(key: string): void {
@@ -505,6 +522,7 @@ Singleton {
         const rec = _screens[root._key(screen, source)];
         if (!rec) return;
 
+        const src = root.dockId(source);
         const size = Math.round(itemSize);
         const step = itemSize + spacing;
 
@@ -536,8 +554,13 @@ Singleton {
 
             for (let j = 0; j < tops.length; j++) {
                 const address = tops[j] && tops[j].address;
-                if (address)
-                    MinimizeGeometry.setGeometry(sourceItem, String(address), x, y, w, h);
+                if (address) {
+                    const addr = String(address);
+                    root._geometries[`${src}|${addr}`] = { sourceItem: sourceItem, x: x, y: y, w: w, h: h };
+                    const preferred = root._preferredSource[addr];
+                    if (!preferred ? (src === root.configuredDock || !root._geometries[`${root.configuredDock}|${addr}`]) : preferred === src)
+                        MinimizeGeometry.setGeometry(sourceItem, addr, x, y, w, h);
+                }
             }
         }
     }

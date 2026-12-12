@@ -360,7 +360,7 @@ Item {
                         bounceAnim.start();
                     }
                     if (root.tile) {
-                        DockManager.activate(root.tile);
+                        DockManager.activate(root.tile, root.sourcePanel);
                     }
                     root.activateRequested();
                 } else if (mouse.button === Qt.RightButton && root.popouts) {
