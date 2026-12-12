@@ -290,6 +290,7 @@ Controls.Menu {
     onExpandedChanged: {
         if (expanded) {
             DesktopLayout.refreshClipboard();
+            NewFileTemplates.refresh();
             refresh();
         }
     }

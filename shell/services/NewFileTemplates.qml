@@ -13,6 +13,7 @@ Singleton {
     id: root
 
     property list<var> templates: []
+    property bool scanned: false
     readonly property list<var> items: builtins().concat(templates)
 
     function builtins(): var {
@@ -41,6 +42,16 @@ Singleton {
         return "draft";
     }
 
+    function decodeSource(raw: string): string {
+        if (!raw.startsWith("file://"))
+            return raw;
+        try {
+            return decodeURIComponent(raw.substring(7));
+        } catch (e) {
+            return raw.substring(7);
+        }
+    }
+
     function parse(text: string): void {
         const next = [];
         const lines = text.split("\n");
@@ -48,8 +59,10 @@ Singleton {
             const parts = line.split("\t");
             if (parts.length < 3 || !parts[2])
                 continue;
-            const source = parts[2];
+            const source = decodeSource(parts[2]);
             const fileName = source.split("/").pop();
+            if (!fileName || fileName === "." || fileName === "..")
+                continue;
             const label = parts[1].replace(/[\s.…]+$/, "");
             if (!label)
                 continue;
@@ -69,10 +82,10 @@ Singleton {
     }
 
     function refresh(): void {
+        if (scanned || scanProc.running)
+            return;
         scanProc.running = true;
     }
-
-    Component.onCompleted: refresh()
 
     Process {
         id: scanProc
@@ -89,6 +102,7 @@ Singleton {
                     case "$seen" in *" $base "*) continue ;; esac
                     seen="$seen$base "
                     awk -F= -v lang="$lang" -v short="$short" -v dir="\${f%/*}" '
+                        { sub(/\\r$/, "") }
                         /^\\[/ { main = ($0 == "[Desktop Entry]"); next }
                         !main { next }
                         $1 == "Type" { type = $2 }
@@ -99,23 +113,33 @@ Singleton {
                         $1 == "Name[" short "]" && local == "" { local = substr($0, length($1) + 2) }
                         END {
                             if (type != "Link" || hidden || url == "") exit
-                            if (substr(url, 1, 1) != "/") url = dir "/" url
-                            printf "D\\t%s\\t%s\\n", (local != "" ? local : name), url
+                            if (substr(url, 1, 1) != "/" && substr(url, 1, 7) != "file://") url = dir "/" url
+                            outName = (local != "" ? local : name)
+                            gsub(/[\\t\\r\\n]/, "", outName)
+                            gsub(/[\\t\\r\\n]/, "", url)
+                            printf "D\\t%s\\t%s\\n", outName, url
                         }' "$f"
                 done
             done
             tdir=$(xdg-user-dir TEMPLATES 2>/dev/null)
             if [ -n "$tdir" ] && [ "$tdir" != "$HOME" ] && [ -d "$tdir" ]; then
+                tab=$(printf '\\t')
+                nl=$(printf '\\n_')
+                nl=\${nl%_}
                 for f in "$tdir"/*; do
                     [ -f "$f" ] || continue
                     n=\${f##*/}
+                    case "$n" in *"$tab"*|*"$nl"*) continue ;; esac
                     printf "F\\t%s\\t%s\\n" "\${n%.*}" "$f"
                 done
             fi
         `, "sh", Qt.locale().name]
 
         stdout: StdioCollector {
-            onStreamFinished: root.parse(text)
+            onStreamFinished: {
+                root.scanned = true;
+                root.parse(text);
+            }
         }
     }
 }

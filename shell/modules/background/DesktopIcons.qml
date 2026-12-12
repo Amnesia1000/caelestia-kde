@@ -1287,12 +1287,23 @@ Item {
         pendingPlacements = placements;
         pendingNewName = name;
         const path = desktopDir + "/" + name;
-        if (template.kind === "folder")
-            runFileOp(["mkdir", "--", path], qsTr("Could not create the folder"), null);
-        else if (template.source)
-            runFileOp(["cp", "--no-clobber", "--", template.source, path], qsTr("Could not create the file"), null);
-        else
-            runFileOp(["sh", "-c", "set -C; : > \"$1\"", "sh", path], qsTr("Could not create the file"), null);
+        const cmd = template.kind === "folder"
+            ? ["mkdir", "--", path]
+            : template.source
+                ? ["cp", "--no-clobber", "--", template.source, path]
+                : ["sh", "-c", "set -C; : > \"$1\"", "sh", path];
+        const failTitle = template.kind === "folder" ? qsTr("Could not create the folder") : qsTr("Could not create the file");
+        runFileOp(cmd, failTitle, exitCode => {
+            if (exitCode === 0)
+                return;
+            if (pendingNewName === name)
+                pendingNewName = "";
+            if (pendingPlacements[name]) {
+                const next = Object.assign({}, pendingPlacements);
+                delete next[name];
+                pendingPlacements = next;
+            }
+        });
     }
 
     function paste(cell: var): void {
@@ -1930,7 +1941,7 @@ Item {
             if (exitCode !== 0 && op)
                 Toaster.toast(op.failTitle, fileOpErr.text.trim().length > 0 ? fileOpErr.text.trim() : qsTr("%1 could not complete the request").arg(op.command[0]), "error");
             if (op?.done)
-                op.done();
+                op.done(exitCode);
             current = null;
             root.nextFileOp();
         }
