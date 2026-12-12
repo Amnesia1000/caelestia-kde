@@ -72,4 +72,27 @@ Singleton {
             text: qsTr("Window title")
         }
     ]
+
+    readonly property list<MenuItem> indicatorStyleItems: [
+        MenuItem {
+            property string value: "pill"
+
+            text: qsTr("Pill / Dash")
+        },
+        MenuItem {
+            property string value: "dot"
+
+            text: qsTr("Dot")
+        },
+        MenuItem {
+            property string value: "bar"
+
+            text: qsTr("Line / Bar")
+        },
+        MenuItem {
+            property string value: "none"
+
+            text: qsTr("None")
+        }
+    ]
 }

@@ -431,6 +431,7 @@ Item {
                 maxMagnification: Config.bar.dock.magnification ? (Config.bar.dock.maxMagnification ?? 1.0) : 1.0
                 recolourIcons: Config.bar.dock.recolourIcons
                 showBadges: Config.bar.dock.showBadges
+                indicatorStyle: Config.bar.dock.indicatorStyle
                 launchingStyle: Config.bar.dock.launchingStyle ?? "circle"
                 position: Config.bar.position
                 isHorizontal: bar.isHorizontal

@@ -596,6 +596,13 @@ QtObject {
             subPage: "barDock"
         },
         {
+            label: qsTr("Running indicator style"),
+            description: qsTr("Visual shape for active and running application indicators"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "barDock"
+        },
+        {
             label: qsTr("Window grouping"),
             description: qsTr("Whether an app's windows share one icon, put only the first window on the pinned icon, or each get their own"),
             section: qsTr("Dock"),
@@ -1733,13 +1740,6 @@ QtObject {
         {
             label: qsTr("Running indicator style"),
             description: qsTr("Visual shape for active and running application indicators"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "dockPanel"
-        },
-        {
-            label: qsTr("Show running indicators"),
-            description: qsTr("Display pips or bars below running applications"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"

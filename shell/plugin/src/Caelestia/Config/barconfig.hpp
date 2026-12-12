@@ -157,6 +157,7 @@ class BarDock : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, magnification, false)
     CONFIG_PROPERTY(qreal, maxMagnification, 1.35)
     CONFIG_PROPERTY(QString, launchingStyle, u"circle"_s)
+    CONFIG_PROPERTY(QString, indicatorStyle, u"pill"_s)
     CONFIG_PROPERTY(bool, showBadges, true)
     CONFIG_PROPERTY(int, iconSize, 40)
     CONFIG_PROPERTY(bool, currentDesktopOnly, false)

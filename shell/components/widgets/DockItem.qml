@@ -535,7 +535,7 @@ Item {
         Item {
             id: indicatorContainer
 
-            visible: root.activeIndicators && delegateItem.hasWindows
+            visible: root.activeIndicators && root.indicatorStyle !== "none" && delegateItem.hasWindows
             height: root.isHorizontal ? root.indicatorThickness : undefined
             width: !root.isHorizontal ? root.indicatorThickness : undefined
 
@@ -550,7 +550,7 @@ Item {
                 height: root.isHorizontal ? root.indicatorThickness : contentHeight
 
                 model: {
-                    if (!root.tile) return 0;
+                    if (!root.tile || root.indicatorStyle === "none") return 0;
                     if (root.indicatorStyle === "bar") return 1;
                     return Math.min(3, root.tile.toplevels.length);
                 }

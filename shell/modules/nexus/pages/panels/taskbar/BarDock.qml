@@ -14,6 +14,8 @@ PageBase {
 
     readonly property list<MenuItem> windowGroupingItems: DockSharedSettings.windowGroupingItems
 
+    readonly property list<MenuItem> indicatorStyleItems: DockSharedSettings.indicatorStyleItems
+
     title: qsTr("Dock")
     isSubPage: true
 
@@ -140,6 +142,22 @@ PageBase {
                 }
                 fallbackIcon: "motion_photos_on"
                 onSelected: item => GlobalConfig.bar.dock.launchingStyle = item.value
+            }
+
+            SelectRow {
+                Layout.fillWidth: true
+                label: qsTr("Running indicator style")
+                subtext: qsTr("Visual shape for active and running application indicators")
+                menuItems: root.indicatorStyleItems
+                active: {
+                    for (let i = 0; i < root.indicatorStyleItems.length; i++) {
+                        if (root.indicatorStyleItems[i].value === (Config.bar.dock.indicatorStyle || "pill"))
+                            return root.indicatorStyleItems[i];
+                    }
+                    return root.indicatorStyleItems[0];
+                }
+                fallbackIcon: "more_horiz"
+                onSelected: item => GlobalConfig.bar.dock.indicatorStyle = item.value
             }
 
             SelectRow {

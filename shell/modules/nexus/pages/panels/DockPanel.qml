@@ -51,23 +51,7 @@ PageBase {
         }
     ]
 
-    readonly property list<MenuItem> indicatorStyleItems: [
-        MenuItem {
-            property string value: "pill"
-
-            text: qsTr("Pill / Dash")
-        },
-        MenuItem {
-            property string value: "dot"
-
-            text: qsTr("Dot")
-        },
-        MenuItem {
-            property string value: "bar"
-
-            text: qsTr("Line / Bar")
-        }
-    ]
+    readonly property list<MenuItem> indicatorStyleItems: DockSharedSettings.indicatorStyleItems
 
     readonly property list<MenuItem> launchingStyleItems: DockSharedSettings.launchingStyleItems
 
@@ -387,14 +371,6 @@ PageBase {
                 }
                 fallbackIcon: "more_horiz"
                 onSelected: item => GlobalConfig.dockPanel.indicatorStyle = item.value
-            }
-
-            ToggleRow {
-                text: qsTr("Show running indicators")
-                subtext: qsTr("Display pips or bars below running applications")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "activeIndicators" })
-                checked: Config.dockPanel.activeIndicators
-                onToggled: GlobalConfig.dockPanel.activeIndicators = checked
             }
 
             ToggleRow {
