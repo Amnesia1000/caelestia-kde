@@ -53,7 +53,10 @@ ColumnLayout {
             return 0;
         if (list.rowHeight <= 0)
             return list.contentHeight;
-        return rows * list.rowHeight + (rows - 1) * list.spacing;
+        const capped = rows * list.rowHeight + (rows - 1) * list.spacing;
+        if (list.count <= 5)
+            return Math.max(list.contentHeight, capped);
+        return capped;
     }
 
     // Joining a network is the menu's job: the row that opens it is how a network is looked
