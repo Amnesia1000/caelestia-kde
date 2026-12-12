@@ -24,6 +24,8 @@ Item {
     property var player: Players.active
 
     function reloadTrack() {
+        if (!root.visible)
+            return;
         const p = root.player;
         if (p) {
             Lyrics.setTrack(p.trackArtist, p.trackTitle, p.trackAlbum, p.length);
@@ -33,6 +35,10 @@ Item {
     }
 
     onPlayerChanged: root.reloadTrack()
+    onVisibleChanged: {
+        if (root.visible)
+            root.reloadTrack();
+    }
 
     Component.onCompleted: {
         root.reloadTrack();
@@ -161,14 +167,6 @@ Item {
             }
         }
     ]
-
-    Connections {
-        function onActiveChanged() {
-            root.reloadTrack();
-        }
-
-        target: Players
-    }
 
     Connections {
         function onPostTrackChanged() {

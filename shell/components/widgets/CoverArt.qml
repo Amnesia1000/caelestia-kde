@@ -15,11 +15,6 @@ Item {
 
     readonly property alias shape: shape
 
-    // The player whose cover to show. Defaults to the active one, so the
-    // dashboard renders exactly as before; embedders (e.g. the bar media
-    // popout) pass the player they follow instead.
-    property var player: Players.active
-
     property bool hadPrevious
     property color fallbackColour: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
 
@@ -52,7 +47,7 @@ Item {
             Anim on rotation {
                 running: true
                 // Hidden covers (a closed dashboard) hold still instead of redrawing.
-                paused: !root.player?.isPlaying || !root.visible || !Tokens.anim.enabled
+                paused: !Players.active?.isPlaying || !root.visible || !Tokens.anim.enabled
                 from: 360
                 to: 0
                 duration: 23500
@@ -102,7 +97,7 @@ Item {
 
         anchors.fill: parent
 
-        source: Players.getArtUrl(root.player)
+        source: Players.getArtUrl(Players.active)
 
         layer.enabled: true
         layer.effect: Mask {

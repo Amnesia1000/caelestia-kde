@@ -32,7 +32,7 @@ Item {
     readonly property bool isPlaying: player?.isPlaying ?? false
     readonly property bool available: player !== null
     readonly property string artUrl: root.available ? Players.getArtUrl(root.player) : ""
-    readonly property real progress: (root.player?.length ?? 0) > 0 ? (root.player.position % root.player.length) / root.player.length : 0
+    readonly property real progress: (root.player?.length ?? 0) > 0 ? Math.min(1, Math.max(0, root.player.position / root.player.length)) : 0
     readonly property string trackTitle: root.player?.trackTitle || qsTr("Nothing playing")
     readonly property string trackSubtitle: {
         if (!root.player)
@@ -93,6 +93,7 @@ Item {
 
         BackgroundShapes {
             anchors.fill: parent
+            player: root.player
         }
     }
 
@@ -197,150 +198,14 @@ Item {
             Layout.alignment: Qt.AlignTop
             spacing: Tokens.spacing.small
 
-            Item {
+            MediaVinylCover {
                 id: coverStage
 
-                implicitWidth: root.coverSize + root.vinylOffset
-                implicitHeight: root.coverSize
                 Layout.alignment: Qt.AlignHCenter
-
-                Item {
-                    id: vinyl
-
-                    visible: root.available
-                    anchors.verticalCenter: parent.verticalCenter
-                    x: root.coverSize * 0.5
-                    width: root.coverSize
-                    height: width
-
-                    Item {
-                        id: vinylSpin
-
-                        anchors.fill: parent
-
-                        NumberAnimation on rotation {
-                            running: root.available && Tokens.anim.enabled
-                            from: 0
-                            to: 360
-                            duration: 16000
-                            loops: Animation.Infinite
-                        }
-
-                        Rectangle {
-                            anchors.fill: parent
-                            radius: Tokens.rounding.full
-                            color: "#17171b"
-                            border.width: 1
-                            border.color: Qt.alpha("#ffffff", 0.18)
-                        }
-
-                        Repeater {
-                            model: [0.92, 0.82, 0.72, 0.62, 0.52]
-
-                            Rectangle {
-                                required property real modelData
-
-                                anchors.centerIn: parent
-                                width: vinyl.width * modelData
-                                height: width
-                                radius: Tokens.rounding.full
-                                color: "transparent"
-                                border.width: 1
-                                border.color: Qt.alpha("#ffffff", 0.10)
-                            }
-                        }
-
-                        Item {
-                            id: labelClip
-
-                            anchors.centerIn: parent
-                            width: vinyl.width * 0.36
-                            height: width
-
-                            layer.enabled: true
-                            layer.effect: Mask {
-                                maskSource: labelMask
-
-                                Rectangle {
-                                    id: labelMask
-
-                                    layer.enabled: true
-                                    visible: false
-                                    implicitWidth: labelClip.width
-                                    implicitHeight: labelClip.height
-                                    radius: labelClip.width / 2
-                                }
-                            }
-
-                            Rectangle {
-                                anchors.fill: parent
-                                color: Colours.palette.m3surfaceContainerHighest
-                            }
-
-                            FadeImage {
-                                // Same overscan trick as the bar badge: the art has
-                                // to keep covering the label while the disc spins.
-                                anchors.centerIn: parent
-                                width: labelClip.width * 1.4143
-                                height: width
-                                source: root.artUrl
-                            }
-                        }
-
-                        // Spindle hole, the one thing a record label always has in
-                        // the middle.
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: Math.max(5, Math.round(vinyl.width * 0.035))
-                            height: width
-                            radius: Tokens.rounding.full
-                            color: Colours.palette.m3surfaceContainer
-                            border.width: 1
-                            border.color: Qt.alpha("#ffffff", 0.16)
-                        }
-                    }
-                }
-
-                Item {
-                    id: coverFrame
-
-                    anchors.left: parent.left
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: root.coverSize
-                    height: width
-
-                    layer.enabled: true
-                    layer.effect: Mask {
-                        maskSource: coverMask
-
-                        Rectangle {
-                            id: coverMask
-
-                            layer.enabled: true
-                            visible: false
-                            implicitWidth: coverFrame.width
-                            implicitHeight: coverFrame.height
-                            radius: Tokens.rounding.small
-                        }
-                    }
-
-                    Rectangle {
-                        anchors.fill: parent
-                        color: Colours.palette.m3surfaceContainerHighest
-                    }
-
-                    MaterialIcon {
-                        anchors.centerIn: parent
-                        text: "music_note"
-                        color: Colours.palette.m3onSurfaceVariant
-                        fontStyle: Tokens.font.icon.builders.large.scale(1.6).build()
-                    }
-
-                    FadeImage {
-                        anchors.fill: parent
-                        source: root.available ? Players.getArtUrl(root.player) : ""
-                    }
-                }
+                available: root.available
+                isPlaying: root.isPlaying
+                artUrl: root.artUrl
+                coverSize: root.coverSize
             }
 
             StyledText {
@@ -448,7 +313,10 @@ Item {
                 font: Tokens.font.icon.medium
                 disabled: !root.player?.shuffleSupported
                 accessibleName: qsTr("Shuffle")
-                onClicked: root.player.shuffle = !root.player?.shuffle
+                onClicked: {
+                    if (root.player)
+                        root.player.shuffle = !root.player.shuffle;
+                }
             }
 
             IconButton {
@@ -495,6 +363,8 @@ Item {
                 disabled: !root.player?.loopSupported
                 accessibleName: qsTr("Repeat")
                 onClicked: {
+                    if (!root.player)
+                        return;
                     const state = root.player.loopState;
                     if (state === MprisLoopState.None)
                         root.player.loopState = MprisLoopState.Track;

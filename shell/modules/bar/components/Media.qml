@@ -32,7 +32,7 @@ StyledRect {
     readonly property bool available: player !== null
     readonly property string artUrl: root.available ? Players.getArtUrl(root.player) : ""
     readonly property bool showTitle: Config.bar.media.showTitle
-    readonly property real progress: (root.player?.length ?? 0) > 0 ? (root.player.position % root.player.length) / root.player.length : 0
+    readonly property real progress: (root.player?.length ?? 0) > 0 ? Math.min(1, Math.max(0, root.player.position / root.player.length)) : 0
 
     readonly property real circleSize: Math.max(22, root.barThickness - Tokens.padding.extraSmall * 2)
     readonly property int textMaxWidth: Math.round(root.maxLen * 6.2)
@@ -61,7 +61,7 @@ StyledRect {
     implicitWidth: root.isHorizontal ? contentLayout.implicitWidth + Tokens.padding.medium * 2 : root.barThickness
     implicitHeight: root.isHorizontal ? root.barThickness : contentLayout.implicitHeight + Tokens.padding.medium * 2
 
-    color: Config.bar.media.background ? Colours.tPalette.m3surfaceContainerHigh : Colours.tPalette.m3surfaceContainer
+    color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.media.background ? Config.bar.widgetBackgroundOpacity : 0)
     radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
     // MPRIS players only publish position changes on request; without this the
@@ -138,7 +138,7 @@ StyledRect {
                         source: root.artUrl
 
                         NumberAnimation on rotation {
-                            running: root.artUrl !== "" && Tokens.anim.enabled
+                            running: root.visible && root.isPlaying && root.artUrl !== "" && Tokens.anim.enabled
                             from: 0
                             to: 360
                             duration: 24000
