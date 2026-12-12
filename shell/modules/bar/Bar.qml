@@ -26,6 +26,7 @@ Item {
     required property bool fullscreen
     property Item currentHoveredItem: null
     property Item hoveredTray: null
+    property Item osIconItem: null
 
     readonly property int vPadding: Tokens.padding.large
 

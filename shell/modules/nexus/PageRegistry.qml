@@ -1,8 +1,8 @@
 pragma Singleton
 
+import "../../utils/scripts/fzf.js" as Fzf
 import QtQuick
 import qs.utils
-import "../../utils/scripts/fzf.js" as Fzf
 import qs.modules.nexus
 
 QtObject {
@@ -33,8 +33,8 @@ QtObject {
                     settingLabel: cat.label,
                     settingDescription: cat.description || "",
                     pageIdx: cat.categoryIdx,
-                    subPage: "hub",
-                    pageLabel: qsTr("Main Page"),
+                    subPage: cat.defaultPage,
+                    pageLabel: cat.label,
                     pageIcon: cat.icon,
                     searchText: [cat.label, cat.description, cat.key].filter(Boolean).join(" ")
                 });
@@ -52,7 +52,7 @@ QtObject {
                     subPage: page.key,
                     pageLabel: cat.label,
                     pageIcon: cat.icon,
-                    sectionLabel: page.section || "",
+                    sectionLabel: cat.label,
                     searchText: [page.label, page.description, page.status, cat.label, pageKeywords].filter(Boolean).join(" ")
                 });
 

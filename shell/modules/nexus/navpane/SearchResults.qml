@@ -55,6 +55,26 @@ VerticalFadeListView {
     Keys.onDownPressed: moveDown()
     Keys.onReturnPressed: executeSelected()
 
+    // A query that matches nothing says so, instead of leaving the pane blank.
+    footer: Item {
+        width: root.width
+        height: root.count === 0 && root.normalizedQuery.length > 0 ? emptyLabel.implicitHeight + Tokens.padding.medium : 0
+        visible: height > 0
+
+        StyledText {
+            id: emptyLabel
+
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            text: qsTr("No setting matches \"%1\"").arg(root.nState.searchQuery.trim())
+            color: Colours.palette.m3onSurfaceVariant
+            font: NexusStyle.secondaryFont
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+        }
+    }
+
     delegate: StyledRect {
         id: item
 
@@ -84,22 +104,7 @@ VerticalFadeListView {
         border.color: Colours.palette.m3primary
 
         radius: isSelected ? Tokens.rounding.extraLargeIncreased : Tokens.rounding.large
-        opacity: 0
-
-        transform: Translate {
-            id: slideTrans
-
-            x: -24
-        }
-
-        Component.onCompleted: {
-            if (Tokens.anim.enabled && !root.moving && !root.dragging) {
-                slideAnim.start();
-            } else {
-                slideTrans.x = 0;
-                item.opacity = 1;
-            }
-        }
+        opacity: 1
 
         Behavior on radius {
             Anim {
@@ -197,32 +202,6 @@ VerticalFadeListView {
 
                 Behavior on color {
                     CAnim {}
-                }
-            }
-        }
-
-        SequentialAnimation {
-            id: slideAnim
-
-            PauseAnimation {
-                duration: Math.min(item.index * 24, 200)
-            }
-
-            ParallelAnimation {
-                Anim {
-                    target: slideTrans
-                    property: "x"
-                    from: -24
-                    to: 0
-                    type: Anim.FastSpatial
-                }
-
-                Anim {
-                    target: item
-                    property: "opacity"
-                    from: 0
-                    to: 1
-                    type: Anim.DefaultEffects
                 }
             }
         }

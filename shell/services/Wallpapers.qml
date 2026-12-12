@@ -9,6 +9,7 @@ import Caelestia.Config
 import Caelestia.Models
 import qs.services
 import qs.utils
+import "skwdrenderer.js" as SkwdRenderer
 
 Searcher {
     id: root
@@ -19,6 +20,11 @@ Searcher {
 
     property bool hasSkwd: false
     property bool previousWallpaperEnabledState: false
+    readonly property bool externalEngine: root.hasSkwd && root.actualCurrent !== "" && !GlobalConfig.background.wallpaperEnabled
+    property int rendererMisses: 0
+    property int repairAttempts: 0
+    property real lastRepairAt: 0
+    property bool repairing: false
     readonly property bool previewing: previewPath !== ""
     readonly property string current: previewing ? previewPath : actualCurrent
     property string previewPath
@@ -397,6 +403,37 @@ Searcher {
         }
     }
 
+    // The external engine's renderer is a child of plasmashell. Nothing restarts one that
+    // exits, and nothing reports it: the plugin keeps painting the last frame it received,
+    // and after a plasmashell restart there is no frame at all, so the desktop stays black
+    // while the shell is perfectly healthy. Asking the daemon to apply the wallpaper again
+    // is the one call that starts a fresh renderer, so watch for the renderer and re-apply.
+    function noteRendererSeen(seen: bool): void {
+        const decision = SkwdRenderer.decide({
+            external: root.externalEngine && !root.repairing,
+            rendererSeen: seen,
+            misses: root.rendererMisses,
+            repairing: root.repairing,
+            attempts: root.repairAttempts,
+            lastRepairAt: root.lastRepairAt,
+            now: Date.now()
+        });
+
+        if (decision === "reset") {
+            root.rendererMisses = 0;
+            root.repairAttempts = 0;
+        } else if (decision === "count") {
+            root.rendererMisses += 1;
+        } else if (decision === "repair") {
+            Logger.log("[wallpapers] the external wallpaper renderer is gone, re-applying");
+            root.rendererMisses = 0;
+            root.repairAttempts += 1;
+            root.lastRepairAt = Date.now();
+            root.repairing = true;
+            repairProcess.running = true;
+        }
+    }
+
     list: filteredList
     key: "relativePath"
     useFuzzy: GlobalConfig.launcher.useFuzzy.wallpapers
@@ -532,6 +569,41 @@ Searcher {
             const hasSkwd = (code === 0);
             root.hasSkwd = hasSkwd;
             root.applyWallpaperEngine();
+        }
+    }
+
+    // Polls the daemon's renderer; noteRendererSeen above decides what an empty poll means.
+    Timer {
+        // Long enough that an apply still handing over its renderer is never read as an
+        // outage, short enough that a black desktop heals while the user is looking at it.
+        interval: 10000
+        repeat: true
+        running: root.externalEngine
+        triggeredOnStart: true
+        onTriggered: probeProcess.running = true
+    }
+
+    Process {
+        id: probeProcess
+
+        // The renderer binaries the daemon starts, one per wallpaper type.
+        command: ["pgrep", "-x", "skwd-wall-(vk|still|scene|draw)"]
+        onExited: code => root.noteRendererSeen(code === 0)
+    }
+
+    Process {
+        id: repairProcess
+
+        // skwd-helm is the control client; a source build ships the same verbs in
+        // skwd-wall-v2, which is always present when skwd is.
+        command: ["sh", "-c", 'if command -v skwd-helm >/dev/null 2>&1; then exec skwd-helm apply "$1"; fi; exec skwd-wall-v2 apply "$1"', "--", root.actualCurrent]
+        onExited: code => {
+            root.repairing = false;
+            // The control client exits non-zero even when the new renderer does start, so
+            // whether the repair worked is left to the next poll. Only a client that is
+            // not there at all is worth saying out loud.
+            if (code === 127)
+                Logger.log("[wallpapers] no skwd control client, cannot restart the external wallpaper renderer");
         }
     }
 }

@@ -12,42 +12,33 @@ import qs.services
 import qs.modules.nexus
 import qs.modules.nexus.common
 
+// One list, one page. The list is every page the window has, grouped under its
+// section; the page is what the list picked, with anything it drills into
+// stacked on top of it.
 Item {
     id: root
 
     property int initialPageIdx: 0
     property string initialSubPage: ""
     readonly property bool windowActive: Window.window ? Window.window.active : false
-    readonly property bool sidePane: GlobalConfig.nexus.sidePane
-
-    // The fold is what the three-pane layout does when it runs out of width,
-    // so it is meaningless without the pane that gets folded away.
-    readonly property bool compact: root.width < 1120 && root.sidePane
 
     readonly property NexusState nState: NexusState {
         id: nState
 
-        compact: root.compact
-        sidePane: root.sidePane
-        pendingSubPageKey: root.initialSubPage || ""
-        currentPageIdx: root.initialPageIdx
+        initialPageIdx: root.initialPageIdx
+        initialPageKey: root.initialSubPage || ""
 
         onClose: root.requestClose()
         onCurrentPageIdxChanged: {
             if (root.navigatingFromSearch)
                 return;
             root.activePane = 0;
-            subcategoryPane.clearSelection();
             pages.clearSelection();
         }
-        onCompactSubcategoriesChanged: {
-            if (!compactSubcategories && root.compact && root.activePane === 1) {
-                root.activePane = 0;
-                subcategoryPane.clearSelection();
-            }
-        }
+        onActiveSubPageKeyChanged: GlobalConfig.nexus.lastPageKey = activeSubPageKey
     }
     property color blobColour: Colours.tPalette.m3surfaceContainerLow
+    // 0 is the list, 1 is the page.
     property int activePane: 0
     property bool navigatingFromSearch: false
     readonly property bool hasActiveInputField: root.isInputField(Window.window ? Window.window.activeFocusItem : null)
@@ -70,10 +61,7 @@ Item {
     }
 
     function focusSearchBar(): void {
-        if (root.compact && root.nState.compactSubcategories)
-            root.nState.exitCompactPage();
         root.activePane = 0;
-        subcategoryPane.clearSelection();
         pages.clearSelection();
         navPane.focusSearchBar();
     }
@@ -84,113 +72,64 @@ Item {
     }
 
     function navPaneWidth(): int {
-        if (root.compact)
-            return Math.min(340, Math.round(root.width * 0.45));
-        // Without the side pane the list carries the width it had before the
-        // three-pane layout took a slice of it.
-        if (!root.sidePane)
-            return Math.min(Tokens.sizes.nexus.maxNavWidth, Math.round(root.width / 3));
-        return Math.min(285, Math.round(root.width * 0.21));
+        return Math.min(Tokens.sizes.nexus.maxNavWidth, Math.max(280, Math.round(root.width * 0.32)));
     }
 
     function moveUp(): void {
-        if (root.activePane === 2)
+        if (root.activePane === 1)
             pages.moveUp();
-        else if (root.activePane === 1)
-            subcategoryPane.moveUp();
         else
             navPane.moveUp();
     }
 
     function moveDown(): void {
-        if (root.activePane === 2)
+        if (root.activePane === 1)
             pages.moveDown();
-        else if (root.activePane === 1)
-            subcategoryPane.moveDown();
         else
             navPane.moveDown();
     }
 
-    // Pane 1 is the subcategory pane. Without it the section list and the
-    // content are neighbours, so stepping in skips the middle pane and
-    // stepping out lands on the sections.
-    function enterSubcategories(): void {
-        if (root.sidePane) {
-            root.activePane = 1;
-            subcategoryPane.selectCurrentOrFirst();
-        } else {
-            root.activePane = 2;
-            pages.selectFirst();
-        }
-    }
-
-    function leaveSubcategories(): void {
-        if (root.compact)
-            root.nState.exitCompactPage();
-        subcategoryPane.clearSelection();
+    function leaveContent(): void {
+        pages.clearSelection();
         root.activePane = 0;
         navPane.selectCurrentOrFirst();
     }
 
-    function leaveContent(): void {
-        pages.clearSelection();
-        if (root.sidePane) {
+    function goLeft(): void {
+        if (root.activePane !== 1)
+            return;
+        if (pages.stepLeft())
+            return;
+        if (root.nState.hasOpenPages)
+            WindowFactory.goBack();
+        else
+            root.leaveContent();
+    }
+
+    function goRight(): void {
+        if (root.activePane === 1) {
+            if (!pages.stepRight())
+                pages.activateSelected();
+            return;
+        }
+        const wasSearchOpen = root.nState.searchOpen;
+        navPane.activateSelected();
+        if (!wasSearchOpen) {
             root.activePane = 1;
-            subcategoryPane.selectCurrentOrFirst();
-        } else {
-            root.activePane = 0;
-            navPane.selectCurrentOrFirst();
+            pages.selectFirst();
         }
     }
 
     function activateSelected(): void {
-        if (root.activePane === 2) {
+        if (root.activePane === 1) {
             pages.activateSelected();
-        } else if (root.activePane === 1) {
-            subcategoryPane.activateSelected();
-            root.activePane = 2;
-            pages.selectFirst();
-        } else {
-            const wasSearchOpen = root.nState.searchOpen;
-            navPane.activateSelected();
-            if (!wasSearchOpen) {
-                if (root.compact)
-                    root.nState.enterCompactPage();
-                root.enterSubcategories();
-            }
+            return;
         }
-    }
-
-    function goLeft(): void {
-        if (root.activePane === 2) {
-            if (pages.stepLeft())
-                return;
-            if (root.nState.subPageKeyStack.length > 0) {
-                WindowFactory.goBack();
-            } else {
-                root.leaveContent();
-            }
-        } else if (root.activePane === 1) {
-            root.leaveSubcategories();
-        }
-    }
-
-    function goRight(): void {
-        if (root.activePane === 2) {
-            if (!pages.stepRight())
-                pages.activateSelected();
-        } else if (root.activePane === 1) {
-            subcategoryPane.activateSelected();
-            root.activePane = 2;
+        const wasSearchOpen = root.nState.searchOpen;
+        navPane.activateSelected();
+        if (!wasSearchOpen) {
+            root.activePane = 1;
             pages.selectFirst();
-        } else {
-            const wasSearchOpen = root.nState.searchOpen;
-            navPane.activateSelected();
-            if (!wasSearchOpen) {
-                if (root.compact)
-                    root.nState.enterCompactPage();
-                root.enterSubcategories();
-            }
         }
     }
 
@@ -205,7 +144,7 @@ Item {
     }
 
     function scrollCurrentPage(event: var): bool {
-        if (event.x <= (root.sidePane ? subcategoryPane.x + subcategoryPane.width : navPane.x + navPane.width))
+        if (event.x <= navPane.x + navPane.width)
             return false;
 
         const f = root.currentFlickable();
@@ -244,7 +183,6 @@ Item {
         group: blobGroup
         opacity: root.blobColour.a
         radius: Tokens.rounding.large
-
         borderLeft: pages.x - Tokens.padding.small
         borderRight: Tokens.padding.medium
         borderTop: Tokens.padding.medium
@@ -261,53 +199,22 @@ Item {
 
         nState: nState
         width: root.navPaneWidth()
-        opacity: root.compact && root.nState.compactSubcategories ? 0 : 1
-        enabled: !root.compact || !root.nState.compactSubcategories
+
+        onPageSelected: root.activePane = 1
 
         onSearchResultSelected: (entry) => {
             root.navigatingFromSearch = true;
-            root.activePane = 2;
+            root.activePane = 1;
             navPane.clearSelection();
-            subcategoryPane.clearSelection();
             pages.selectEntry(entry);
             root.navigatingFromSearch = false;
-        }
-
-        Behavior on opacity {
-            Anim {
-                type: Anim.DefaultEffects
-            }
-        }
-    }
-
-    SubcategoryPane {
-        id: subcategoryPane
-
-        visible: root.sidePane
-        anchors.left: root.compact ? parent.left : navPane.right
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.leftMargin: Tokens.padding.large
-        anchors.topMargin: navPane.anchors.margins
-        anchors.bottomMargin: navPane.anchors.margins
-
-        width: root.compact ? Math.min(340, Math.round(root.width * 0.45)) : Math.min(300, Math.round(root.width * 0.22))
-        opacity: root.compact && !root.nState.compactSubcategories ? 0 : 1
-        enabled: root.sidePane && (!root.compact || root.nState.compactSubcategories)
-        z: 1
-        nState: nState
-
-        Behavior on opacity {
-            Anim {
-                type: Anim.DefaultEffects
-            }
         }
     }
 
     Pages {
         id: pages
 
-        anchors.left: root.sidePane ? subcategoryPane.right : navPane.right
+        anchors.left: navPane.right
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
@@ -401,17 +308,6 @@ Item {
 
         onTapped: {
             root.activePane = 0;
-            subcategoryPane.clearSelection();
-            pages.clearSelection();
-        }
-    }
-
-    TapHandler {
-        parent: subcategoryPane
-
-        onTapped: {
-            root.activePane = 1;
-            navPane.clearSelection();
             pages.clearSelection();
         }
     }
@@ -420,9 +316,8 @@ Item {
         parent: pages
 
         onTapped: {
-            root.activePane = 2;
+            root.activePane = 1;
             navPane.clearSelection();
-            subcategoryPane.clearSelection();
         }
     }
 
@@ -434,39 +329,33 @@ Item {
         onActivated: {
             if (pages.handleEscape())
                 return;
-            if (root.nState.subPageKeyStack.length > 0) {
+            if (root.nState.hasOpenPages)
                 WindowFactory.goBack();
-            } else if (root.activePane === 2) {
+            else if (root.activePane === 1)
                 root.leaveContent();
-            } else if (root.activePane === 1) {
-                root.leaveSubcategories();
-            } else {
+            else
                 root.requestClose();
-            }
         }
     }
 
     Shortcut {
         sequence: "Backspace"
-        enabled: root.windowActive && !root.hasActiveInputField && (root.nState.subPageKeyStack.length > 0 || root.activePane > 0)
+        enabled: root.windowActive && !root.hasActiveInputField && (root.nState.hasOpenPages || root.activePane > 0)
         autoRepeat: false
 
         onActivated: {
             if (pages.handleEscape())
                 return;
-            if (root.nState.subPageKeyStack.length > 0) {
+            if (root.nState.hasOpenPages)
                 WindowFactory.goBack();
-            } else if (root.activePane === 2) {
+            else if (root.activePane === 1)
                 root.leaveContent();
-            } else if (root.activePane === 1) {
-                root.leaveSubcategories();
-            }
         }
     }
 
     Shortcut {
         sequence: "Delete"
-        enabled: root.windowActive && !root.hasActiveInputField && root.activePane === 2
+        enabled: root.windowActive && !root.hasActiveInputField && root.activePane === 1
         autoRepeat: false
 
         onActivated: {

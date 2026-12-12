@@ -121,7 +121,7 @@ PageBase {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
-        spacing: Tokens.spacing.extraSmall / 2
+        spacing: Tokens.spacing.large
 
         Process {
             id: readWallpaperProc
@@ -138,259 +138,250 @@ PageBase {
             }
         }
 
-        SectionHeader {
-            first: true
-            text: qsTr("Wallpaper")
-        }
+        SettingsSection {
+            title: qsTr("Wallpaper")
 
-        ToggleRow {
-            first: true
-            Layout.fillWidth: true
-            text: qsTr("Sync with desktop wallpaper")
-            subtext: qsTr("Keep the lock screen wallpaper in sync with the desktop wallpaper")
-            reset: ({ node: GlobalConfig.lock, setting: "syncWallpaper" })
-            checked: Config.lock.syncWallpaper
-            onToggled: {
-                GlobalConfig.lock.syncWallpaper = checked;
-                GlobalConfig.save();
-                if (checked && Wallpapers.current && !Images.isVideo(Wallpapers.current))
-                    Wallpapers.syncPlasmaWallpaper(Wallpapers.current);
-                else if (!checked)
-                    readWallpaperProc.running = true;
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Sync with desktop wallpaper")
+                subtext: qsTr("Keep the lock screen wallpaper in sync with the desktop wallpaper")
+                reset: ({ node: GlobalConfig.lock, setting: "syncWallpaper" })
+                checked: Config.lock.syncWallpaper
+                onToggled: {
+                    GlobalConfig.lock.syncWallpaper = checked;
+                    GlobalConfig.save();
+                    if (checked && Wallpapers.current && !Images.isVideo(Wallpapers.current))
+                        Wallpapers.syncPlasmaWallpaper(Wallpapers.current);
+                    else if (!checked)
+                        readWallpaperProc.running = true;
+                }
             }
-        }
 
-        NavRow {
-            visible: !Config.lock.syncWallpaper
-            Layout.fillWidth: true
-            icon: "image"
-            label: qsTr("Lock screen wallpaper")
-            status: root.customWallpaperPath ? root.customWallpaperPath.split("/").pop() : qsTr("Select an image...")
-            onClicked: browseDialog.open()
+            NavRow {
+                visible: !Config.lock.syncWallpaper
+                Layout.fillWidth: true
+                icon: "image"
+                label: qsTr("Lock screen wallpaper")
+                status: root.customWallpaperPath ? root.customWallpaperPath.split("/").pop() : qsTr("Select an image...")
+                onClicked: browseDialog.open()
 
-            FileDialog {
-                id: browseDialog
+                FileDialog {
+                    id: browseDialog
 
-                title: qsTr("Select lock screen wallpaper")
-                filterLabel: qsTr("Image files")
-                filters: Images.validImageExtensions
-                onAccepted: path => {
-                    root.customWallpaperPath = path;
-                    Quickshell.execDetached(["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--group", "Wallpaper", "--group", "org.kde.image", "--group", "General", "--key", "Image", "file://" + path]);
+                    title: qsTr("Lock screen wallpaper")
+                    filterLabel: qsTr("Image files")
+                    filters: Images.validImageExtensions
+                    onAccepted: path => {
+                        root.customWallpaperPath = path;
+                        Quickshell.execDetached(["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--group", "Wallpaper", "--group", "org.kde.image", "--group", "General", "--key", "Image", "file://" + path]);
+                    }
+                }
+            }
+
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Blur wallpaper")
+                subtext: qsTr("Blur the whole wallpaper instead of only the area behind the widgets")
+                reset: ({ node: GlobalConfig.lock, setting: "blurWallpaper" })
+                checked: Config.lock.blurWallpaper
+                onToggled: {
+                    GlobalConfig.lock.blurWallpaper = checked;
+                    GlobalConfig.save();
                 }
             }
         }
 
-        ToggleRow {
-            last: true
-            Layout.fillWidth: true
-            text: qsTr("Blur wallpaper")
-            subtext: qsTr("Blur the entire wallpaper, not just behind the widgets")
-            reset: ({ node: GlobalConfig.lock, setting: "blurWallpaper" })
-            checked: Config.lock.blurWallpaper
-            onToggled: {
-                GlobalConfig.lock.blurWallpaper = checked;
-                GlobalConfig.save();
-            }
-        }
+        SettingsSection {
+            title: qsTr("Authentication")
 
-        SectionHeader {
-            text: qsTr("Authentication")
-        }
-
-        ToggleRow {
-            first: true
-            Layout.fillWidth: true
-            text: qsTr("Fingerprint unlock")
-            subtext: qsTr("Allow fingerprint authentication on the lock screen")
-            reset: ({ node: GlobalConfig.lock, setting: "enableFprint" })
-            checked: Config.lock.enableFprint
-            onToggled: {
-                GlobalConfig.lock.enableFprint = checked;
-                GlobalConfig.save();
-            }
-        }
-
-        SelectRow {
-            last: true
-            Layout.fillWidth: true
-            label: qsTr("Fingerprint attempts")
-            subtext: qsTr("Tries before falling back to password")
-            active: {
-                for (let i = 0; i < fprintTriesItems.length; i++) {
-                    if (fprintTriesItems[i].value === Config.lock.maxFprintTries)
-                        return fprintTriesItems[i];
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Fingerprint unlock")
+                subtext: qsTr("Allow fingerprint authentication on the lock screen")
+                reset: ({ node: GlobalConfig.lock, setting: "enableFprint" })
+                checked: Config.lock.enableFprint
+                onToggled: {
+                    GlobalConfig.lock.enableFprint = checked;
+                    GlobalConfig.save();
                 }
-                return fprintTriesItems[2];
             }
-            menuItems: fprintTriesItems
-            onSelected: item => {
-                GlobalConfig.lock.maxFprintTries = item.value;
-                GlobalConfig.save();
-            }
-        }
 
-        SectionHeader {
-            text: qsTr("General")
-        }
-
-        ToggleRow {
-            first: true
-            Layout.fillWidth: true
-            text: qsTr("Lock screen transitions")
-            subtext: qsTr("Animate when locking and unlocking")
-            reset: ({ node: GlobalConfig.lock, setting: "animateTransitions" })
-            checked: Config.lock.animateTransitions
-            onToggled: {
-                GlobalConfig.lock.animateTransitions = checked;
-                GlobalConfig.save();
-            }
-        }
-
-        SelectRow {
-            Layout.fillWidth: true
-            label: qsTr("Profile picture shape")
-            subtext: qsTr("Choose the shape of the profile picture on the lock screen")
-            fallbackIcon: "person"
-            fallbackText: qsTr("Pentagon")
-            active: {
-                for (let i = 0; i < lockShapeItems.length; i++) {
-                    if (lockShapeItems[i].value === GlobalConfig.lock.profilePicShape)
-                        return lockShapeItems[i];
+            SelectRow {
+                Layout.fillWidth: true
+                label: qsTr("Fingerprint attempts")
+                subtext: qsTr("Tries before falling back to password")
+                active: {
+                    for (let i = 0; i < fprintTriesItems.length; i++) {
+                        if (fprintTriesItems[i].value === Config.lock.maxFprintTries)
+                            return fprintTriesItems[i];
+                    }
+                    return fprintTriesItems[2];
                 }
-                return lockShapeItems[0];
-            }
-            menuItems: lockShapeItems
-            onSelected: item => {
-                GlobalConfig.lock.profilePicShape = item.value;
-                GlobalConfig.save();
-            }
-        }
-
-        ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Rotate profile picture shape")
-            subtext: qsTr("Continuously rotate the profile picture shape")
-            reset: ({ node: GlobalConfig.lock, setting: "rotateProfilePic" })
-            checked: Config.lock.rotateProfilePic
-            onToggled: {
-                GlobalConfig.lock.rotateProfilePic = checked;
-                GlobalConfig.save();
+                menuItems: fprintTriesItems
+                onSelected: item => {
+                    GlobalConfig.lock.maxFprintTries = item.value;
+                    GlobalConfig.save();
+                }
             }
         }
 
-        ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Lock on startup")
-            subtext: qsTr("Lock the session shortly after logging in")
-            reset: ({ node: GlobalConfig.lock, setting: "lockOnStartup" })
-            checked: Config.lock.lockOnStartup
-            onToggled: {
-                GlobalConfig.lock.lockOnStartup = checked;
-                GlobalConfig.save();
+        SettingsSection {
+            title: qsTr("General")
+
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Lock screen transitions")
+                subtext: qsTr("Animate when locking and unlocking")
+                reset: ({ node: GlobalConfig.lock, setting: "animateTransitions" })
+                checked: Config.lock.animateTransitions
+                onToggled: {
+                    GlobalConfig.lock.animateTransitions = checked;
+                    GlobalConfig.save();
+                }
+            }
+
+            SelectRow {
+                Layout.fillWidth: true
+                label: qsTr("Profile picture shape")
+                subtext: qsTr("Choose the shape of the profile picture on the lock screen")
+                fallbackIcon: "person"
+                fallbackText: qsTr("Pentagon")
+                active: {
+                    for (let i = 0; i < lockShapeItems.length; i++) {
+                        if (lockShapeItems[i].value === GlobalConfig.lock.profilePicShape)
+                            return lockShapeItems[i];
+                    }
+                    return lockShapeItems[0];
+                }
+                menuItems: lockShapeItems
+                onSelected: item => {
+                    GlobalConfig.lock.profilePicShape = item.value;
+                    GlobalConfig.save();
+                }
+            }
+
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Rotate profile picture shape")
+                subtext: qsTr("Continuously rotate the profile picture shape")
+                reset: ({ node: GlobalConfig.lock, setting: "rotateProfilePic" })
+                checked: Config.lock.rotateProfilePic
+                onToggled: {
+                    GlobalConfig.lock.rotateProfilePic = checked;
+                    GlobalConfig.save();
+                }
+            }
+
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Lock on startup")
+                subtext: qsTr("Lock the session shortly after logging in")
+                reset: ({ node: GlobalConfig.lock, setting: "lockOnStartup" })
+                checked: Config.lock.lockOnStartup
+                onToggled: {
+                    GlobalConfig.lock.lockOnStartup = checked;
+                    GlobalConfig.save();
+                }
+            }
+
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Hide notifications")
+                subtext: qsTr("Hide notification previews until you unlock")
+                reset: ({ node: GlobalConfig.lock, setting: "hideNotifs" })
+                checked: Config.lock.hideNotifs
+                onToggled: {
+                    GlobalConfig.lock.hideNotifs = checked;
+                    GlobalConfig.save();
+                }
+            }
+
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Recolor logo")
+                subtext: qsTr("Tint the lock screen artwork to match the palette")
+                reset: ({ node: GlobalConfig.lock, setting: "recolourLogo" })
+                checked: Config.lock.recolourLogo
+                onToggled: {
+                    GlobalConfig.lock.recolourLogo = checked;
+                    GlobalConfig.save();
+                }
             }
         }
 
-        ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Hide notifications")
-            subtext: qsTr("Hide notification previews until you unlock")
-            reset: ({ node: GlobalConfig.lock, setting: "hideNotifs" })
-            checked: Config.lock.hideNotifs
-            onToggled: {
-                GlobalConfig.lock.hideNotifs = checked;
-                GlobalConfig.save();
+        SettingsSection {
+            title: qsTr("Session icons")
+
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Sleep")
+                subtext: qsTr("Show sleep action on the lock screen")
+                reset: ({ node: GlobalConfig.lock, setting: "showSleep" })
+                checked: Config.lock.showSleep
+                onToggled: {
+                    GlobalConfig.lock.showSleep = checked;
+                    GlobalConfig.save();
+                }
             }
-        }
 
-        ToggleRow {
-            last: true
-            Layout.fillWidth: true
-            text: qsTr("Recolor logo")
-            subtext: qsTr("Tint the lock screen artwork to match the palette")
-            reset: ({ node: GlobalConfig.lock, setting: "recolourLogo" })
-            checked: Config.lock.recolourLogo
-            onToggled: {
-                GlobalConfig.lock.recolourLogo = checked;
-                GlobalConfig.save();
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Hibernate")
+                subtext: qsTr("Show hibernate action on the lock screen")
+                reset: ({ node: GlobalConfig.lock, setting: "showHibernate" })
+                checked: Config.lock.showHibernate
+                onToggled: {
+                    GlobalConfig.lock.showHibernate = checked;
+                    GlobalConfig.save();
+                }
             }
-        }
 
-        SectionHeader {
-            text: qsTr("Session icons")
-        }
-
-        ToggleRow {
-            first: true
-            Layout.fillWidth: true
-            text: qsTr("Sleep")
-            subtext: qsTr("Show sleep action on the lock screen")
-            reset: ({ node: GlobalConfig.lock, setting: "showSleep" })
-            checked: Config.lock.showSleep
-            onToggled: {
-                GlobalConfig.lock.showSleep = checked;
-                GlobalConfig.save();
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Switch user")
+                subtext: qsTr("Show switch user action on the lock screen")
+                reset: ({ node: GlobalConfig.lock, setting: "showSwitchUser" })
+                checked: Config.lock.showSwitchUser
+                onToggled: {
+                    GlobalConfig.lock.showSwitchUser = checked;
+                    GlobalConfig.save();
+                }
             }
-        }
 
-        ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Hibernate")
-            subtext: qsTr("Show hibernate action on the lock screen")
-            reset: ({ node: GlobalConfig.lock, setting: "showHibernate" })
-            checked: Config.lock.showHibernate
-            onToggled: {
-                GlobalConfig.lock.showHibernate = checked;
-                GlobalConfig.save();
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Log out")
+                subtext: qsTr("Show log out action on the lock screen")
+                reset: ({ node: GlobalConfig.lock, setting: "showLogout" })
+                checked: Config.lock.showLogout
+                onToggled: {
+                    GlobalConfig.lock.showLogout = checked;
+                    GlobalConfig.save();
+                }
             }
-        }
 
-        ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Switch user")
-            subtext: qsTr("Show switch user action on the lock screen")
-            reset: ({ node: GlobalConfig.lock, setting: "showSwitchUser" })
-            checked: Config.lock.showSwitchUser
-            onToggled: {
-                GlobalConfig.lock.showSwitchUser = checked;
-                GlobalConfig.save();
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Restart")
+                subtext: qsTr("Show restart action on the lock screen")
+                reset: ({ node: GlobalConfig.lock, setting: "showReboot" })
+                checked: Config.lock.showReboot
+                onToggled: {
+                    GlobalConfig.lock.showReboot = checked;
+                    GlobalConfig.save();
+                }
             }
-        }
 
-        ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Log out")
-            subtext: qsTr("Show log out action on the lock screen")
-            reset: ({ node: GlobalConfig.lock, setting: "showLogout" })
-            checked: Config.lock.showLogout
-            onToggled: {
-                GlobalConfig.lock.showLogout = checked;
-                GlobalConfig.save();
-            }
-        }
-
-        ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Restart")
-            subtext: qsTr("Show restart action on the lock screen")
-            reset: ({ node: GlobalConfig.lock, setting: "showReboot" })
-            checked: Config.lock.showReboot
-            onToggled: {
-                GlobalConfig.lock.showReboot = checked;
-                GlobalConfig.save();
-            }
-        }
-
-        ToggleRow {
-            last: true
-            Layout.fillWidth: true
-            text: qsTr("Shut down")
-            subtext: qsTr("Show shut down action on the lock screen")
-            reset: ({ node: GlobalConfig.lock, setting: "showShutdown" })
-            checked: Config.lock.showShutdown
-            onToggled: {
-                GlobalConfig.lock.showShutdown = checked;
-                GlobalConfig.save();
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Shut down")
+                subtext: qsTr("Show shut down action on the lock screen")
+                reset: ({ node: GlobalConfig.lock, setting: "showShutdown" })
+                checked: Config.lock.showShutdown
+                onToggled: {
+                    GlobalConfig.lock.showShutdown = checked;
+                    GlobalConfig.save();
+                }
             }
         }
     }

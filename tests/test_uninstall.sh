@@ -72,12 +72,19 @@ make_uninstall_sandbox() {
         > "$home/.local/share/applications/quickshell.desktop"
 
     local name
-    for name in systemctl pkill kwriteconfig6 kreadconfig6 kpackagetool6 \
+    for name in systemctl pkill kpackagetool6 \
                 qdbus6 qdbus kbuildsycoca6 update-desktop-database lookandfeeltool \
                 gpasswd udevadm pgrep dnf apt-get yay pacman rpm dpkg \
                 fc-cache update-mime-database xdg-desktop-menu; do
         stub_bin "$bin" "$name" 'exit 0'
     done
+    recording_stub "$bin" kwriteconfig6 "$tmp/kwriteconfig.log"
+    stub_bin "$bin" kreadconfig6 '
+case "$*" in
+    *"activate application launcher"*) printf "none,Meta,Activate Application Launcher\n" ;;
+    *KrohnkiteFocusUp*)               printf "none,Ctrl+Alt+Up,Focus Up\n" ;;
+    *)                                printf "\n" ;;
+esac'
     recording_stub "$bin" chsh "$tmp/chsh.log"
     stub_bin "$bin" getent "printf 'camus:x:1000:1000::/home/camus:/usr/bin/fish\n'"
     nopasswd_sudo_stub "$bin" "$tmp/sudo.log" >/dev/null
@@ -86,6 +93,7 @@ make_uninstall_sandbox() {
 
 run_uninstall_in_sandbox() {
     local tmp="$1"
+    shift
     local home="$tmp/home" bin="$tmp/bin"
 
     (
@@ -97,6 +105,7 @@ run_uninstall_in_sandbox() {
                 TMPDIR="$tmp" \
                 CAELESTIA_SUDO_PRIMED=1 \
                 CAELESTIA_SUDO_BIN="$bin/sudo" \
+                "$@" \
                 bash "$UNINSTALL_SCRIPT" >"$tmp/uninstall.log" 2>&1
     )
     printf '%s\n' "$?"
@@ -119,6 +128,96 @@ test_the_uninstaller_removes_stranded_shortcut_recovery_files() {
     assert_file_missing "$home/.cache/Caelestia"
     assert_file_missing "$home/.cache/caelestia-shell"
     assert_file_missing "$home/.config/Caelestia"
+
+    assert_not_contains "$(cat "$tmp/kwriteconfig.log" 2>/dev/null)" "kglobalshortcutsrc" \
+        "an empty record must not touch the global shortcuts"
+}
+
+test_the_uninstaller_restores_the_shortcuts_the_shell_took_over() {
+    local tmp status home writes
+    tmp="$(new_tmpdir)"
+    make_uninstall_sandbox "$tmp" >/dev/null
+    home="$tmp/home"
+
+    cat > "$home/.config/caelestia/stolen-shortcuts.json" <<'EOF'
+[
+    {
+        "action": "activate application launcher",
+        "actionFriendlyName": "Activate Application Launcher",
+        "component": "plasmashell",
+        "componentFriendlyName": "Plasma",
+        "keys": [
+            "Meta"
+        ]
+    },
+    {
+        "action": "KrohnkiteFocusUp",
+        "actionFriendlyName": "Focus Up",
+        "component": "kwin",
+        "componentFriendlyName": "KWin",
+        "keys": [
+            "Meta+Up",
+            "Meta+K"
+        ]
+    },
+    {
+        "action": "_launch",
+        "actionFriendlyName": "Launch",
+        "component": "krunner.desktop",
+        "componentFriendlyName": "KRunner",
+        "keys": [
+            "Meta+Space"
+        ]
+    }
+]
+EOF
+
+    status="$(run_uninstall_in_sandbox "$tmp")"
+    assert_status 0 "$status" "a plain uninstall should complete"
+
+    writes="$(cat "$tmp/kwriteconfig.log" 2>/dev/null)"
+    assert_contains "$writes" \
+        "--file kglobalshortcutsrc --group plasmashell --key activate application launcher Meta,Meta,Activate Application Launcher" \
+        "a cleared binding must come back with the action's own default and label"
+    assert_contains "$writes" \
+        "--file kglobalshortcutsrc --group kwin --key KrohnkiteFocusUp $(printf 'Meta+Up\tMeta+K')" \
+        "every recorded sequence must be restored, tab separated as kglobalaccel writes it"
+    assert_contains "$writes" \
+        "--file kglobalshortcutsrc --group services --group krunner.desktop --key _launch Meta+Space" \
+        "a service shortcut must go back under the services group"
+
+    assert_file_missing "$home/.config/caelestia/stolen-shortcuts.json"
+}
+
+test_the_uninstaller_finds_the_shortcut_record_under_xdg_config_home() {
+    local tmp status home xdg
+    tmp="$(new_tmpdir)"
+    make_uninstall_sandbox "$tmp" >/dev/null
+    home="$tmp/home"
+    xdg="$tmp/xdg-config"
+    mkdir -p "$xdg/caelestia"
+
+    cat > "$xdg/caelestia/stolen-shortcuts.json" <<'EOF'
+[
+    {
+        "action": "activate application launcher",
+        "actionFriendlyName": "Activate Application Launcher",
+        "component": "plasmashell",
+        "componentFriendlyName": "Plasma",
+        "keys": [
+            "Meta"
+        ]
+    }
+]
+EOF
+
+    status="$(run_uninstall_in_sandbox "$tmp" "XDG_CONFIG_HOME=$xdg")"
+    assert_status 0 "$status" "a plain uninstall should complete"
+
+    assert_contains "$(cat "$tmp/kwriteconfig.log" 2>/dev/null)" \
+        "--group plasmashell --key activate application launcher Meta,Meta,Activate Application Launcher" \
+        "the record under XDG_CONFIG_HOME must drive the restore"
+    assert_file_missing "$xdg/caelestia/stolen-shortcuts.json"
 }
 
 test_the_uninstaller_leaves_the_login_shell_alone_without_a_backup() {

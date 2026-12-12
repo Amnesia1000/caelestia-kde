@@ -107,6 +107,15 @@ CustomMouseArea {
         const b = spanBounds(panelX - Surface.panelRounding - panels.leftMargin, panelX + panelWidth + Surface.panelRounding + panels.rightMargin, span);
         return x >= b.x && x <= b.y;
     }
+    function inLauncherPanel(x: real, y: real): bool {
+        if (!panels.launcherAtOsLogo)
+            return (inBottomPanel(panels.launcher, x, y, false, Config.launcher.hoverThickness, Config.launcher.hoverWidth) && withinPanelWidth(panels.launcher, x, y)) || inLauncherAvatar(x, y);
+        const p = panels.launcher;
+        const px = panels.leftMargin + p.x;
+        const py = panels.topMargin + p.y;
+        return (x >= px && x <= px + p.width && y >= py && y <= py + p.height) || inLauncherAvatar(x, y);
+    }
+
     function inLeftPanel(panel: Item, x: real, y: real): bool {
         const panelWidth = panel.content ? panel.content.nonAnimWidth : panel.width;
         const panelHeight = panel.content ? panel.content.nonAnimHeight : panel.height;
@@ -201,7 +210,7 @@ CustomMouseArea {
             let inside = false;
 
             if (inBarArea(event.x, event.y) || inDockPanelArea(event.x, event.y, true)) inside = true;
-            else if (visibilities.launcher && ((inBottomPanel(panels.launcher, event.x, event.y, false, Config.launcher.hoverThickness, Config.launcher.hoverWidth) && withinPanelWidth(panels.launcher, event.x, event.y)) || inLauncherAvatar(event.x, event.y))) inside = true;
+            else if (visibilities.launcher && inLauncherPanel(event.x, event.y)) inside = true;
             else if (visibilities.session && inRightPanel(panels.sessionWrapper, event.x, event.y)) inside = true;
             else if (visibilities.sidebar && inRightPanel(panels.sidebar, event.x, event.y)) inside = true;
             else if (visibilities.dashboard && inTopPanel(panels.dashboard, event.x, event.y, Config.dashboard.hoverThickness, Config.dashboard.hoverWidth) && withinPanelWidth(panels.dashboard, event.x, event.y)) inside = true;

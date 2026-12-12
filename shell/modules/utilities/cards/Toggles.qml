@@ -142,14 +142,14 @@ StyledRect {
         case "bluetooth": return qsTr("Bluetooth");
         case "mic": return qsTr("Microphone");
         case "settings": return qsTr("Settings");
-        case "colorpicker": return qsTr("Colour picker");
+        case "colorpicker": return qsTr("Color picker");
         case "launcher": return qsTr("Launcher");
         case "overview": return qsTr("Overview");
         case "dashboard": return qsTr("Dashboard");
         case "wallpaper": return qsTr("Wallpaper");
         case "gameMode": return qsTr("Game mode");
         case "pauseWallpaper": return qsTr("Pause wallpaper");
-        case "visualiser": return qsTr("Audio visualiser");
+        case "visualiser": return qsTr("Audio visualizer");
         case "nightlight": return qsTr("Night light");
         case "easyeffects": return qsTr("EasyEffects");
         case "keepAwake": return qsTr("Keep awake");

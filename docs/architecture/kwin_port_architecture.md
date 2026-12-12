@@ -18,7 +18,7 @@ The current plugin talks to KWin and Wayland in-process:
 
 ## QML API
 
-The C++ singletons below are exposed to QML as `Caelestia.*`.
+The C++ singletons are exposed to QML as `Caelestia.*`.
 
 ### KWinActiveWindowBridge
 

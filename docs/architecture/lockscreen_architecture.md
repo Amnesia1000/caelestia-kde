@@ -59,7 +59,7 @@ The blurred wallpaper is mapped onto the container (`lockBg`) and the layout reg
 
 The greeter puts up its first frame the better part of a second after the lock request, and the session is already dark by then, so whatever the theme paints first is the first thing anyone sees. That first frame is the blurred wallpaper and nothing else: the content fades and settles in from 0.98 over `animSlow` while the frost thaws off the background.
 
-The thaw is keyed on rendered frames rather than on a timer from component creation, because a timer that starts while the screen is still black has usually run out before the first frame is composited. `ready` — which drives every part of the reveal — is set on the second `frameSwapped`, with a fallback timer that opens the lock screen anyway if a greeter never reports one.
+The thaw is keyed on rendered frames rather than on a timer from component creation, because a timer that starts while the screen is still black has usually run out before the first frame is composited. `ready` (which drives every part of the reveal) is set on the second `frameSwapped`, with a fallback timer that opens the lock screen anyway if a greeter never reports one.
 
 The frost is the same `wallpaperBlur` layer the cards use, plus a `clSurface` film that makes a blur read as glass rather than as an out-of-focus wallpaper. With `lock.blurWallpaper` on, the overlay stays at full opacity instead of thawing, and the film is left out so a deliberately blurred wallpaper stays a plain blur.
 

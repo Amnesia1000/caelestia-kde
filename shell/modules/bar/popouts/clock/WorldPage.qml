@@ -23,6 +23,8 @@ ColumnLayout {
 
     // Entrance: plays each time the page comes into view.
     property real reveal: 1
+    property real fontScale: 1.0
+    property real scaleOffset: 1.0
 
     function stage(offset: real): real {
         return Math.max(0, Math.min(1, (reveal - offset) / (1 - offset)));
@@ -132,7 +134,7 @@ ColumnLayout {
         StyledText {
             text: qsTr("World")
             color: Colours.palette.m3onSurface
-            font: Tokens.font.title.builders.medium.weight(Font.Bold).build()
+            font: Tokens.font.title.builders.medium.size(Tokens.font.title.medium.pointSize * root.fontScale).weight(Font.Bold).build()
         }
 
         StyledText {
@@ -140,7 +142,7 @@ ColumnLayout {
             visible: WorldClocks.cities.length > 0
             text: qsTr("%1 of %2").arg(WorldClocks.cities.length).arg(WorldClocks.maxCities)
             color: Colours.palette.m3onSurfaceVariant
-            font: Tokens.font.label.medium
+            font.pointSize: Tokens.font.label.medium.pointSize * root.fontScale
         }
 
         Item {
@@ -202,7 +204,7 @@ ColumnLayout {
                         Layout.leftMargin: Tokens.padding.small
                         text: "travel_explore"
                         color: Colours.palette.m3onPrimaryContainer
-                        fontStyle: Tokens.font.icon.small
+                        fontStyle.pointSize: Tokens.font.icon.small.pointSize * root.fontScale
                     }
 
                     Item {
@@ -218,7 +220,7 @@ ColumnLayout {
                             color: Colours.palette.m3onPrimaryContainer
                             selectionColor: Colours.palette.m3primary
                             selectedTextColor: Colours.palette.m3onPrimary
-                            font: Tokens.font.body.builders.medium.weight(Font.Medium).build()
+                            font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).weight(Font.Medium).build()
                             maximumLength: 40
                             clip: true
                             onTextChanged: root.picked = 0
@@ -236,7 +238,7 @@ ColumnLayout {
                             visible: !searchInput.text
                             text: qsTr("Search for a city")
                             color: Qt.alpha(Colours.palette.m3onPrimaryContainer, 0.6)
-                            font: Tokens.font.body.medium
+                            font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
                         }
                     }
 
@@ -276,7 +278,7 @@ ColumnLayout {
                             StyledText {
                                 text: sug.modelData.city
                                 color: Colours.palette.m3onPrimaryContainer
-                                font: Tokens.font.body.builders.medium.weight(Font.Bold).build()
+                                font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).weight(Font.Bold).build()
                             }
 
                             StyledText {
@@ -284,14 +286,14 @@ ColumnLayout {
                                 elide: Text.ElideRight
                                 text: `${sug.modelData.region} · ${sug.modelData.cc}`
                                 color: Qt.alpha(Colours.palette.m3onPrimaryContainer, 0.7)
-                                font: Tokens.font.body.small
+                                font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
                             }
 
                             MaterialIcon {
                                 visible: sug.current
                                 text: "keyboard_return"
                                 color: Colours.palette.m3onPrimaryContainer
-                                fontStyle: Tokens.font.icon.small
+                                fontStyle.pointSize: Tokens.font.icon.small.pointSize * root.fontScale
                             }
                         }
 
@@ -316,7 +318,7 @@ ColumnLayout {
                     visible: searchInput.text.trim().length > 0 && root.suggestions.length === 0
                     text: qsTr("No matching cities")
                     color: Qt.alpha(Colours.palette.m3onPrimaryContainer, 0.7)
-                    font: Tokens.font.body.small
+                    font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
                 }
             }
         }
@@ -417,7 +419,7 @@ ColumnLayout {
             TextMetrics {
                 id: tickMetrics
 
-                font: Tokens.font.label.small
+                font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
                 text: "00"
             }
 
@@ -430,7 +432,7 @@ ColumnLayout {
                     x: Math.max(0, Math.min(tickRow.width - width, tickRow.width * modelData / 24 - width / 2))
                     text: Units.twelveHourClock ? ["12a", "6a", "12p", "6p", "12a"][modelData / 6] : modelData.toString().padStart(2, "0")
                     color: Colours.palette.m3onSurfaceVariant
-                    font: Tokens.font.label.small
+                    font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
                 }
             }
         }
@@ -510,7 +512,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         text: marker.modelData.label
                         color: marker.modelData.home ? Colours.palette.m3onPrimary : marker.lit ? Colours.palette.m3onSecondary : Colours.palette.m3onSecondaryContainer
-                        font: Tokens.font.label.builders.medium.weight(Font.Bold).build()
+                        font: Tokens.font.label.builders.medium.size(Tokens.font.label.medium.pointSize * root.fontScale).weight(Font.Bold).build()
                     }
 
                     HoverHandler {
@@ -575,7 +577,7 @@ ColumnLayout {
                 text: "public"
                 fill: 1
                 color: Colours.palette.m3onSecondaryContainer
-                fontStyle: Tokens.font.icon.large
+                fontStyle.pointSize: Tokens.font.icon.large.pointSize * root.fontScale
             }
 
             HoverHandler {
@@ -587,20 +589,23 @@ ColumnLayout {
             Layout.alignment: Qt.AlignHCenter
             text: qsTr("See the time anywhere")
             color: Colours.palette.m3onSurface
-            font: Tokens.font.body.builders.large.weight(Font.Medium).build()
+            font: Tokens.font.body.builders.large.size(Tokens.font.body.large.pointSize * root.fontScale).weight(Font.Medium).build()
         }
 
         StyledText {
-            Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
             text: qsTr("Add up to %1 cities, with their sunrise and sunset").arg(WorldClocks.maxCities)
             color: Colours.palette.m3onSurfaceVariant
-            font: Tokens.font.body.small
+            font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
         }
 
         TextButton {
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: Tokens.padding.small
             text: qsTr("Add a city")
+            font: Tokens.font.label.builders.large.size(Tokens.font.label.large.pointSize * root.fontScale).build()
             type: TextButton.Filled
             isRound: true
             onClicked: root.beginAdd()
@@ -713,7 +718,7 @@ ColumnLayout {
                     text: parent.phase === "remove" ? "close" : parent.phase === "day" ? "light_mode" : parent.phase === "twilight" ? "wb_twilight" : "dark_mode"
                     fill: 1
                     color: parent.phase === "remove" ? Colours.palette.m3onErrorContainer : parent.phase === "day" ? Colours.palette.m3onTertiaryContainer : parent.phase === "twilight" ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSecondaryContainer
-                    fontStyle: Tokens.font.icon.small
+                    fontStyle.pointSize: Tokens.font.icon.small.pointSize * root.fontScale
                 }
 
                 HoverHandler {
@@ -742,7 +747,7 @@ ColumnLayout {
                     elide: Text.ElideRight
                     text: card.modelData.city
                     color: Colours.palette.m3onSurface
-                    font: Tokens.font.body.builders.large.weight(Font.Medium).build()
+                    font: Tokens.font.body.builders.large.size(Tokens.font.body.large.pointSize * root.fontScale).weight(Font.Medium).build()
                 }
 
                 // Another day there is the thing to notice, so it gets a small
@@ -764,7 +769,7 @@ ColumnLayout {
                             anchors.centerIn: parent
                             text: root.dayLabel(card.modelData.dayDiff)
                             color: Colours.palette.m3onTertiaryContainer
-                            font: Tokens.font.label.builders.medium.weight(Font.Bold).build()
+                            font: Tokens.font.label.builders.medium.size(Tokens.font.label.medium.pointSize * root.fontScale).weight(Font.Bold).build()
                         }
                     }
 
@@ -774,7 +779,7 @@ ColumnLayout {
                         elide: Text.ElideRight
                         text: root.diffLabel(card.modelData.diff)
                         color: Colours.palette.m3onSurfaceVariant
-                        font: Tokens.font.body.small
+                        font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
                     }
                 }
             }
@@ -791,7 +796,7 @@ ColumnLayout {
 
                         animate: true
                         text: root.clock(card.modelData.hours, card.modelData.mins)
-                        font: Tokens.font.clock.size(24).weight(Font.Bold).build()
+                        font: Tokens.font.clock.size(24 * root.fontScale).weight(Font.Bold).build()
                         colour: card.lit ? Colours.palette.m3primary : Colours.palette.m3onSurface
                     }
 
@@ -800,7 +805,7 @@ ColumnLayout {
                         visible: text.length > 0
                         text: root.ampm(card.modelData.hours)
                         color: Colours.palette.m3onSurfaceVariant
-                        font: Tokens.font.label.medium
+                        font.pointSize: Tokens.font.label.medium.pointSize * root.fontScale
                     }
                 }
 
@@ -809,7 +814,7 @@ ColumnLayout {
                     visible: text.length > 0
                     text: root.sunLabel(card.modelData)
                     color: Colours.palette.m3onSurfaceVariant
-                    font: Tokens.font.label.small
+                    font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
                 }
             }
         }

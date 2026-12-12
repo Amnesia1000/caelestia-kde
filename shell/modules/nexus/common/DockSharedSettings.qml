@@ -23,7 +23,7 @@ Singleton {
         MenuItem {
             property string value: "pulse"
 
-            text: qsTr("Breathing Glow / Aura")
+            text: qsTr("Breathing glow / aura")
         },
         MenuItem {
             property string value: "orbit"
@@ -33,7 +33,7 @@ Singleton {
         MenuItem {
             property string value: "dots"
 
-            text: qsTr("Pulsing Wave Dots")
+            text: qsTr("Pulsing wave dots")
         }
     ]
 

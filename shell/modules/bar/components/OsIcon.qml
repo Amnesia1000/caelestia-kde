@@ -12,9 +12,20 @@ Item {
     required property var bar
     // The dock's launcher tile asks for a larger logo than the bar's default.
     property real iconSize: Math.round(Tokens.font.body.large.pointSize * 1.2)
+    property bool registerForLauncher: false
 
     implicitWidth: Math.round(root.iconSize)
     implicitHeight: Math.round(root.iconSize)
+
+    Component.onCompleted: {
+        if (root.registerForLauncher && root.bar)
+            root.bar.osIconItem = root;
+    }
+
+    Component.onDestruction: {
+        if (root.bar && root.bar.osIconItem === root)
+            root.bar.osIconItem = null;
+    }
 
     StateLayer {
         anchors.fill: undefined

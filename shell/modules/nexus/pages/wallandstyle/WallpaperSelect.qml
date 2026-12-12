@@ -191,7 +191,7 @@ PageBase {
                         FileDialog {
                             id: browseDialog
 
-                            title: qsTr("Select an image")
+                            title: qsTr("Image")
                             filterLabel: qsTr("Image files")
                             filters: Images.validImageExtensions
                             onAccepted: path => {

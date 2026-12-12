@@ -137,7 +137,7 @@ test_the_page_is_registered_next_to_its_neighbours() {
     state="$(cat "$STATE")"
 
     assert_contains "$registry" 'key: "displays"' "the page has to exist in the registry"
-    assert_contains "$registry" 'label: qsTr("Display & Sound")' "and sit with the hardware pages"
+    assert_contains "$registry" 'label: qsTr("Connections & Devices")' "and sit with the hardware pages"
     assert_contains "$registry" 'function categoryIdxForKey(key: string): int' \
         "category indices are looked up, never hardcoded"
     assert_contains "$registry" 'Component { DisplayPage {} }' "the page has to be registered"

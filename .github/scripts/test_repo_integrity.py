@@ -352,13 +352,13 @@ class ShellSurfaceTests(unittest.TestCase):
         )
 
     def test_a_search_result_opens_its_subpage_on_the_first_try(self) -> None:
-        """Opening a sub-page of a page that has not been built yet has to be queued.
+        """A search result has to land on its setting, not on the page above it.
 
-        The page swap is animated, so openSubPage right after changing page still
-        reaches the page on its way out. When that page has no sub-page at that
-        index it calls closeSubPage, which pops the request, and the page that
-        arrives opens at the top: the first search lands on the page, and only a
-        second search, now that the page is already showing, lands on the section.
+        The page swap is animated, so anything the outgoing page is told to open
+        can be popped again on its way out. Navigation is a single write of the
+        whole location instead: the result updates the page and its stack
+        together, the incoming view builds that stack as it stands, and a
+        selection that arrives before the page is built waits in the view.
         """
         results = (
             ROOT / "shell" / "modules" / "nexus" / "navpane" / "SearchResults.qml"
@@ -376,23 +376,40 @@ class ShellSurfaceTests(unittest.TestCase):
 
         state = (ROOT / "shell" / "modules" / "nexus" / "NexusState.qml").read_text(encoding="utf-8")
         self.assertIn(
-            "property string pendingSubPageKey",
+            "function goTo(pageIdx: int, pageKey: string): void",
             state,
-            "the request has to outlive the page swap, so it needs somewhere to wait",
+            "page plus sub-page navigation needs one entry point that writes the location",
         )
         self.assertIn(
-            "function goToSubPage(pageIdx: int, subPageKey: string)",
+            "root.openPages = target === rootKey ? [] : [target];",
             state,
-            "page plus sub-page navigation needs one entry point that knows about the swap",
+            "the stack has to be written with the page, in the same step",
+        )
+        self.assertNotIn(
+            "pendingSubPageKey",
+            state,
+            "a half-applied location left for a later page to pick up is what lost the search hit",
         )
 
         stack = (
             ROOT / "shell" / "modules" / "nexus" / "common" / "StackPage.qml"
         ).read_text(encoding="utf-8")
         self.assertIn(
-            "nState.pendingSubPageKey",
+            "for (let i = 0; i < nState.openPages.length; i++)",
             stack,
-            "the incoming page is the only one that can open a queued sub-page",
+            "the incoming view opens the recorded stack as it stands",
+        )
+
+        pages = (ROOT / "shell" / "modules" / "nexus" / "Pages.qml").read_text(encoding="utf-8")
+        self.assertIn(
+            "property var pendingEntry: null",
+            pages,
+            "a selection that arrives before the page is built needs somewhere to wait",
+        )
+        self.assertIn(
+            "root.selectEntry(root.pendingEntry);",
+            pages,
+            "and the page applies it as soon as it is attached",
         )
 
     def test_the_font_controls_are_reachable_from_search(self) -> None:

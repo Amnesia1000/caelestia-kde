@@ -19,7 +19,7 @@ Item {
     required property int index
     required property string appId
     property string screenName: ""
-    property var tile: DockManager.tileFor(root.screenName, root.appId)
+    property var tile: DockManager.tileFor(root.screenName, root.appId, root.sourcePanel)
 
     property real itemSize: 48
     property real iconSize: 32
@@ -47,6 +47,7 @@ Item {
     readonly property bool isLaunching: root.tile?.isLaunching ?? false
 
     property string labelMode: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelMode : "none"
+    readonly property bool previewOnHover: root.sourcePanel === "dockPanel" ? Config.dockPanel.previewOnHover : Config.bar.dock.previewOnHover
     property bool fixedLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.fixedLabelWidth : false
     property int labelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelWidth : 0
     property int maxLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.maxLabelWidth : 0
@@ -93,7 +94,7 @@ Item {
     // Both the item's own hover state and the state layer's enter report the
     // pointer arriving, so the decision to open the preview lives in one place.
     function openDockHover(): void {
-        if (!root.popouts || root.popouts.hoverSuppressed)
+        if (!root.popouts || root.popouts.hoverSuppressed || !root.previewOnHover)
             return;
         if (root.popouts.hasCurrent && root.popouts.currentName === "dockcontext")
             return;
@@ -243,7 +244,7 @@ Item {
             const from = drag.source.delegateIndex;
             const to = root.index;
             if (from !== undefined && to !== undefined && from !== to) {
-                DockManager.moveTile(root.screenName, from, to);
+                DockManager.moveTile(root.screenName, from, to, root.sourcePanel);
             }
         }
     }
@@ -353,7 +354,7 @@ Item {
 
             onPressed: mouse => {
                 held = true;
-                DockManager.beginReorder(root.screenName);
+                DockManager.beginReorder(root.screenName, root.sourcePanel);
                 stateLayer.press(mouse.x, mouse.y);
             }
 
@@ -381,14 +382,14 @@ Item {
                 held = false;
                 delegateItem.x = 0;
                 delegateItem.y = 0;
-                DockManager.endReorder(root.screenName);
+                DockManager.endReorder(root.screenName, root.sourcePanel);
             }
 
             onCanceled: {
                 held = false;
                 delegateItem.x = 0;
                 delegateItem.y = 0;
-                DockManager.cancelReorder(root.screenName);
+                DockManager.cancelReorder(root.screenName, root.sourcePanel);
             }
         }
 

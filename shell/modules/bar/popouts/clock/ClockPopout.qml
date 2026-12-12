@@ -30,12 +30,12 @@ Item {
     readonly property real slideDistance: Tokens.padding.extraLarge * 2
 
 
-    // A fixed width keeps the layouts from fighting over it. The calendar cells are
-    // sized to fit inside it, capped so they don't get silly on big fonts.
-    readonly property real popoutWidth: 380 * root.scaleOffset
+    // A fixed minimum width keeps the layouts from fighting over it, while still
+    // growing if content needs more room so nothing clips on the right.
+    readonly property real popoutWidth: 400 * root.scaleOffset
 
     // Calendar row height. The columns stretch to the popout's width on their own.
-    readonly property real cellSize: Math.ceil(cellMetrics.height) + Tokens.padding.small * 2 + Tokens.padding.extraSmall
+    readonly property real cellSize: Math.ceil(cellMetrics.height) + (Tokens.padding.small * 2 + Tokens.padding.extraSmall) * root.scaleOffset
 
     readonly property list<var> tabs: [
         {
@@ -126,7 +126,7 @@ Item {
     }
 
 
-    implicitWidth: popoutWidth
+    implicitWidth: Math.max(popoutWidth, layout.implicitWidth)
 
     implicitHeight: layout.implicitHeight
 
@@ -163,7 +163,7 @@ Item {
     TextMetrics {
         id: cellMetrics
 
-        font: Tokens.font.body.builders.medium.weight(Font.Bold).build()
+        font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).weight(Font.Bold).build()
         text: "00"
     }
 
@@ -173,17 +173,17 @@ Item {
 
         anchors.left: parent.left
         anchors.right: parent.right
-        spacing: Tokens.spacing.large
+        spacing: Tokens.spacing.large * root.scaleOffset
 
         // Header: a date badge that ticks round once a minute, like a second hand.
         RowLayout {
             id: headerRow
 
             Layout.fillWidth: true
-            Layout.leftMargin: Tokens.padding.extraSmall
-            Layout.rightMargin: Tokens.padding.small
-            Layout.topMargin: Tokens.padding.extraSmall
-            spacing: Tokens.spacing.medium
+            Layout.leftMargin: Tokens.padding.extraSmall * root.scaleOffset
+            Layout.rightMargin: Tokens.padding.small * root.scaleOffset
+            Layout.topMargin: Tokens.padding.extraSmall * root.scaleOffset
+            spacing: Tokens.spacing.medium * root.scaleOffset
 
             Item {
                 id: badge
@@ -244,7 +244,7 @@ Item {
                         animate: true
                         text: Time.format("d")
                         color: Colours.palette.m3onPrimaryContainer
-                        font: Tokens.font.title.builders.large.weight(Font.Bold).build()
+                        font: Tokens.font.title.builders.large.size(Tokens.font.title.large.pointSize * root.fontScale).weight(Font.Bold).build()
                     }
 
                     StyledText {
@@ -264,7 +264,7 @@ Item {
                             return ["th", "st", "nd", "rd"][day % 10] ?? "th";
                         }
                         color: Colours.palette.m3onPrimaryContainer
-                        font: Tokens.font.label.builders.medium.weight(Font.Bold).build()
+                        font: Tokens.font.label.builders.medium.size(Tokens.font.label.medium.pointSize * root.fontScale).weight(Font.Bold).build()
                     }
                 }
 
@@ -340,7 +340,7 @@ Item {
 
                             animate: true
                             text: root.clockHead
-                            font: Tokens.font.clock.size(34).weight(Font.Bold).build()
+                            font: Tokens.font.clock.size(34 * root.fontScale).weight(Font.Bold).build()
                             colour: Colours.palette.m3tertiary
                         }
 
@@ -369,7 +369,7 @@ Item {
                                     anchors.centerIn: parent
                                     animate: Chrono.headerSeconds
                                     text: Time.format("ss")
-                                    font: Tokens.font.clock.size(16).weight(Font.Bold).build()
+                                    font: Tokens.font.clock.size(16 * root.fontScale).weight(Font.Bold).build()
                                     colour: Colours.palette.m3onTertiaryContainer
                                 }
                             }
@@ -381,7 +381,7 @@ Item {
                             visible: Units.twelveHourClock
                             text: Time.amPmStr.toLowerCase()
                             color: Colours.palette.m3onSurfaceVariant
-                            font: Tokens.font.label.builders.large.weight(Font.Bold).build()
+                            font: Tokens.font.label.builders.large.size(Tokens.font.label.large.pointSize * root.fontScale).weight(Font.Bold).build()
                         }
                     }
                 }
@@ -390,13 +390,13 @@ Item {
                     text: Time.format("dddd")
                     color: Colours.palette.m3primary
                     // Emphasized title: same size, heavier.
-                    font: Tokens.font.title.builders.medium.weight(Font.Bold).build()
+                    font: Tokens.font.title.builders.medium.size(Tokens.font.title.medium.pointSize * root.fontScale).weight(Font.Bold).build()
                 }
 
                 StyledText {
                     text: Time.format("MMMM yyyy")
                     color: Colours.palette.m3onSurfaceVariant
-                    font: Tokens.font.body.medium
+                    font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
                 }
             }
 
@@ -489,7 +489,7 @@ Item {
                     opacity: 1 - chip.f
                     text: qsTr("Week %1").arg(calendar.isoWeek(Time.date))
                     color: Colours.palette.m3onTertiaryContainer
-                    font: Tokens.font.label.builders.large.weight(Font.Bold).build()
+                    font: Tokens.font.label.builders.large.size(Tokens.font.label.large.pointSize * root.fontScale).weight(Font.Bold).build()
                 }
 
                 Item {
@@ -508,7 +508,7 @@ Item {
                         text: chip.today ? "celebration" : "event"
                         fill: 1
                         color: Colours.palette.m3onPrimaryContainer
-                        fontStyle: Tokens.font.icon.small
+                        fontStyle.pointSize: Tokens.font.icon.small.pointSize * root.fontScale
                     }
 
                     StyledText {
@@ -518,12 +518,12 @@ Item {
                         elide: Text.ElideRight
                         text: chip.next?.name ?? ""
                         color: Colours.palette.m3onPrimaryContainer
-                        font: Tokens.font.label.large
+                        font.pointSize: Tokens.font.label.large.pointSize * root.fontScale
 
                         TextMetrics {
                             id: nameMetrics
 
-                            font: Tokens.font.label.large
+                            font.pointSize: Tokens.font.label.large.pointSize * root.fontScale
                             text: chip.next?.name ?? ""
                         }
                     }
@@ -547,7 +547,7 @@ Item {
                             anchors.centerIn: parent
                             text: !chip.next ? "" : chip.daysLeft === 0 ? qsTr("Today") : chip.daysLeft === 1 ? qsTr("1 day") : qsTr("%1d").arg(chip.daysLeft)
                             color: chip.today ? Colours.palette.m3onTertiary : Colours.palette.m3onPrimary
-                            font: Tokens.font.label.builders.large.weight(Font.Bold).build()
+                            font: Tokens.font.label.builders.large.size(Tokens.font.label.large.pointSize * root.fontScale).weight(Font.Bold).build()
                         }
                     }
                 }
@@ -667,7 +667,7 @@ Item {
                             text: tab.modelData.icon
                             fill: tab.selected && tab.modelData.fillable !== false ? 1 : 0
                             color: tab.selected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
-                            fontStyle: Tokens.font.icon.small
+                            fontStyle.pointSize: Tokens.font.icon.small.pointSize * root.fontScale
 
                             Behavior on fill {
                                 Anim {
@@ -711,7 +711,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             text: tab.modelData.label
                             color: Colours.palette.m3onSecondaryContainer
-                            font: Tokens.font.label.builders.large.weight(Font.Bold).build()
+                            font: Tokens.font.label.builders.large.size(Tokens.font.label.large.pointSize * root.fontScale).weight(Font.Bold).build()
                             opacity: Math.max(0, Math.min(1, tab.reveal * 1.5 - 0.5))
                             // Slides in from under the icon as the tab opens.
                             transform: Translate {
@@ -739,6 +739,8 @@ Item {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 cellSize: root.cellSize
+                fontScale: root.fontScale
+                scaleOffset: root.scaleOffset
                 settled: root.settled
                 opacity: root.page === 0 ? 1 : 0
                 visible: opacity > 0
@@ -766,6 +768,8 @@ Item {
 
                 sourceComponent: TimerPage {
                     settled: root.settled
+                    fontScale: root.fontScale
+                    scaleOffset: root.scaleOffset
                     onStatsRequested: root.statsOpen = true
                 }
 
@@ -813,6 +817,8 @@ Item {
 
                 sourceComponent: StatsPage {
                     active: root.statsOpen
+                    fontScale: root.fontScale
+                    scaleOffset: root.scaleOffset
                     onBack: root.statsOpen = false
                 }
 
@@ -836,7 +842,10 @@ Item {
                     index: 2
                 }
 
-                sourceComponent: StopwatchPage {}
+                sourceComponent: StopwatchPage {
+                    fontScale: root.fontScale
+                    scaleOffset: root.scaleOffset
+                }
 
                 Behavior on opacity {
                     Anim {
@@ -858,7 +867,10 @@ Item {
                     index: 3
                 }
 
-                sourceComponent: WorldPage {}
+                sourceComponent: WorldPage {
+                    fontScale: root.fontScale
+                    scaleOffset: root.scaleOffset
+                }
 
                 Behavior on opacity {
                     Anim {

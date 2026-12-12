@@ -15,14 +15,13 @@ Item {
     property real blurOffsetBottom: 0
     property real blurOffsetLeft: 0
     property real blurOffsetRight: 0
-    property bool isActive: target && target.visible && target.opacity > 0 && GlobalConfig.appearance.transparency.enabled && GlobalConfig.appearance.blur
+    property bool live: true
+    property bool isActive: live && target && target.visible && target.opacity > 0 && GlobalConfig.appearance.transparency.enabled && GlobalConfig.appearance.blur
     property Settings blurSettings: Settings {
         property int blurQuality: 20
 
         category: "Blur"
     }
-    // The centered deformMatrix from the BlobRect (identity by default)
-    // m11 = horizontal scale, m22 = vertical scale, applied around the center of the target
     property matrix4x4 deformMatrix
     property real radius: (target && target["radius"] !== undefined) ? target["radius"] : Surface.panelRounding
     property real invertedRadius: 0

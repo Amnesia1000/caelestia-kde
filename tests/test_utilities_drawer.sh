@@ -71,7 +71,9 @@ test_a_popout_in_the_stack_s_corner_pushes_it_aside() {
 
     assert_contains "$panels" 'readonly property real notifPopoutInset:' \
         "the popout and the notification stack share a corner, so one of them has to give way"
-    assert_contains "$panels" 'return Math.max(0, parent.height - implicitHeight - root.notifPopoutInset);' \
+    assert_contains "$panels" 'property real popoutInset: root.notifPopoutInset' \
+        "the notification stack receives the measured popout clearance"
+    assert_contains "$panels" 'return Math.max(0, parent.height - implicitHeight - popoutInset);' \
         "the stack sits above the menu the user just opened instead of over it"
     assert_contains "$panels" 'const corner = root.notifCornerRect;' \
         "measured from the corner, not from where the stack has been pushed to, or the two chase each other"
