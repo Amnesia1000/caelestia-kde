@@ -30,6 +30,12 @@ StyledRect {
     bottomLeftRadius: isSelected ? Tokens.rounding.extraLargeIncreased : last ? Tokens.rounding.extraLarge : 0
     bottomRightRadius: isSelected ? Tokens.rounding.extraLargeIncreased : last ? Tokens.rounding.extraLarge : 0
 
+    onVisibleChanged: {
+        const section = root.parent?.parent;
+        if (section && section.visible && typeof section.syncRows === "function")
+            Qt.callLater(section.syncRows);
+    }
+
     StyledRect {
         anchors.left: parent.left
         anchors.right: parent.right

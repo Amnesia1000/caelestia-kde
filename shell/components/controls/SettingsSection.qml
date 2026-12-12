@@ -33,7 +33,7 @@ ColumnLayout {
     // dividers are derived from whatever is actually in the group rather than
     // passed in by every call site.
     function syncRows(): void {
-        if (!inner)
+        if (!inner || !root.visible)
             return;
 
         const rows = [];
@@ -50,8 +50,11 @@ ColumnLayout {
 
     Layout.fillWidth: true
     spacing: Tokens.spacing.extraSmall
-    onChildrenChanged: Qt.callLater(root.syncRows)
-    Component.onCompleted: root.syncRows()
+    onVisibleChanged: {
+        if (root.visible)
+            Qt.callLater(root.syncRows);
+    }
+    Component.onCompleted: Qt.callLater(root.syncRows)
 
     RowLayout {
         visible: root.hasHeading
@@ -94,6 +97,7 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: 0
         opacity: root.enabled ? 1 : 0.5
+        onChildrenChanged: Qt.callLater(root.syncRows)
 
         Behavior on opacity {
             Anim {}
