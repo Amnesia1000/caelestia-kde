@@ -180,7 +180,7 @@ class BarMedia : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, inverted, false)
     CONFIG_PROPERTY(bool, showTitle, true)
     CONFIG_PROPERTY(bool, showControls, true)
-    CONFIG_PROPERTY(bool, autoHide, false)
+    CONFIG_PROPERTY(bool, autoHide, true)
     // Player names (MPRIS identity fragments) the widget ignores, e.g.
     // a browser showing videos. Empty follows anything playing.
     CONFIG_PROPERTY(QStringList, excludedSources, QStringList())
