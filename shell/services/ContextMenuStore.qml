@@ -26,6 +26,7 @@ Singleton {
     function defaultEntries() {
         return [
             { id: "paste", label: qsTr("Paste"), icon: "content_paste", action: "Paste", enabled: true, type: "default" },
+            createNewEntry(),
             widgetGroupEntry(defaultWidgetEntries()),
             { id: "arrange_icons", label: qsTr("Icons"), icon: "apps", action: "ArrangeIcons", enabled: true, type: "default" },
             { id: "enter_edit_mode", label: qsTr("Edit Plasma Widgets"), icon: "dashboard", action: "EnterEditMode", enabled: true, type: "default" },
@@ -44,6 +45,10 @@ Singleton {
             { id: "toggle_widget_lock", label: qsTr("Lock Widgets"), icon: "lock", action: "ToggleWidgetLock", enabled: true, type: "default" },
             { id: "toggle_widget_outlines", label: qsTr("Widget Outlines"), icon: "check_box_outline_blank", action: "ToggleWidgetOutlines", enabled: true, type: "default" }
         ];
+    }
+
+    function createNewEntry() {
+        return { id: "create_new", label: qsTr("Create New"), icon: "add", action: "CreateNew", enabled: true, type: "default" };
     }
 
     function widgetGroupEntry(children) {
@@ -89,6 +94,12 @@ Singleton {
             }
 
             result.push(entry);
+        }
+
+        // Menus saved before "Create New" existed get it under Paste.
+        if (!result.some(e => e.action === "CreateNew")) {
+            const paste = result.findIndex(e => e.action === "Paste");
+            result.splice(paste + 1, 0, createNewEntry());
         }
 
         if (!group)

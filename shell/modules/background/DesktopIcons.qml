@@ -118,6 +118,8 @@ Item {
     // New file name -> cell, for files dropped or pasted at a spot.
     property var pendingPlacements: ({})
     property point lastPointer: Qt.point(0, 0)
+    // File made by "Create New", renamed inline as soon as its icon shows up.
+    property string pendingNewName: ""
 
     // Set while an inline rename editor is open; the background window raises
     // its layer-shell keyboard focus on this so the editor can type.
@@ -480,6 +482,17 @@ Item {
         if (openGroupId !== "" && !groups[openGroupId] && folderReady)
             closeGroup();
         pruneSelection();
+        if (pendingNewName !== "" && files[pendingNewName])
+            Qt.callLater(renameNewItem);
+    }
+
+    function renameNewItem(): void {
+        const key = DesktopLayout.fileKey(pendingNewName);
+        if (!tiles[key])
+            return;
+        pendingNewName = "";
+        setSelection([key]);
+        startRename(key);
     }
 
     function mirror(model: ListModel, keys: var): void {
@@ -1256,6 +1269,30 @@ Item {
             return;
         cutUris = cut ? urls : [];
         Quickshell.execDetached(["wl-copy", "--type", "text/uri-list", urls.join("\r\n") + "\r\n"]);
+    }
+
+    // Makes a folder or a file from a NewFileTemplates item at x, y, under a
+    // name that is not taken yet, then opens the rename editor on it.
+    function createNew(template: var, x: real, y: real): void {
+        if (!template)
+            return;
+        const dot = template.kind === "folder" ? -1 : template.name.lastIndexOf(".");
+        const base = dot > 0 ? template.name.substring(0, dot) : template.name;
+        const ext = dot > 0 ? template.name.substring(dot) : "";
+        let name = template.name;
+        for (let i = 2; files[name]; i++)
+            name = base + " " + i + ext;
+        const placements = Object.assign({}, pendingPlacements);
+        placements[name] = cellAt(x, y);
+        pendingPlacements = placements;
+        pendingNewName = name;
+        const path = desktopDir + "/" + name;
+        if (template.kind === "folder")
+            runFileOp(["mkdir", "--", path], qsTr("Could not create the folder"), null);
+        else if (template.source)
+            runFileOp(["cp", "--no-clobber", "--", template.source, path], qsTr("Could not create the file"), null);
+        else
+            runFileOp(["sh", "-c", "set -C; : > \"$1\"", "sh", path], qsTr("Could not create the file"), null);
     }
 
     function paste(cell: var): void {

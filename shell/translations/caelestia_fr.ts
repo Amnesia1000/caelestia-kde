@@ -5596,6 +5596,10 @@
       <source>Empty</source>
       <translation>Vide</translation>
     </message>
+    <message>
+      <source>Create New</source>
+      <translation>Créer un nouveau</translation>
+    </message>
   </context>
   <context>
     <name>ContextMenuStore</name>
@@ -5669,6 +5673,10 @@
       <location line="-46"/>
       <source>Icon</source>
       <translation>Icône</translation>
+    </message>
+    <message>
+      <source>Create New</source>
+      <translation>Créer un nouveau</translation>
     </message>
   </context>
   <context>
@@ -6412,6 +6420,14 @@
       <location line="+647"/>
       <source>%1 could not complete the request</source>
       <translation>%1 n&apos;a pas pu exécuter la requête</translation>
+    </message>
+    <message>
+      <source>Could not create the folder</source>
+      <translation>Impossible de créer le dossier</translation>
+    </message>
+    <message>
+      <source>Could not create the file</source>
+      <translation>Impossible de créer le fichier</translation>
     </message>
   </context>
   <context>
@@ -10489,6 +10505,45 @@
       <location line="+0"/>
       <source> • Saved</source>
       <translation> • Enregistré</translation>
+    </message>
+  </context>
+  <context>
+    <name>NewFileTemplates</name>
+    <message>
+      <source>Folder…</source>
+      <translation>Dossier…</translation>
+    </message>
+    <message>
+      <source>Text File…</source>
+      <translation>Fichier texte…</translation>
+    </message>
+    <message>
+      <source>Empty File…</source>
+      <translation>Fichier vide…</translation>
+    </message>
+    <message>
+      <source>HTML File…</source>
+      <translation>Fichier HTML…</translation>
+    </message>
+    <message>
+      <source>New Folder</source>
+      <translation>Nouveau dossier</translation>
+    </message>
+    <message>
+      <source>Text File</source>
+      <translation>Fichier texte</translation>
+    </message>
+    <message>
+      <source>Empty File</source>
+      <translation>Fichier vide</translation>
+    </message>
+    <message>
+      <source>HTML File</source>
+      <translation>Fichier HTML</translation>
+    </message>
+    <message>
+      <source>New Document</source>
+      <translation>Nouveau document</translation>
     </message>
   </context>
   <context>

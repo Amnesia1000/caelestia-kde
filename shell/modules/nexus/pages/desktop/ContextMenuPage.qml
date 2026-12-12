@@ -260,6 +260,7 @@ PageBase {
 
     property var componentMeta: ({
         "paste": { icon: "content_paste", name: qsTr("Paste") },
+        "create_new": { icon: "add", name: qsTr("Create New") },
         "add_widget": { icon: "widgets", name: qsTr("Add Widget") },
         "arrange_icons": { icon: "apps", name: qsTr("Icons") },
         "enter_edit_mode": { icon: "edit", name: qsTr("Enter edit mode") },
