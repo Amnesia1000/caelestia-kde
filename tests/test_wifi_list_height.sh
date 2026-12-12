@@ -17,8 +17,16 @@ test_the_height_is_counted_in_rows_not_in_the_list_s_own_estimate() {
     local network
     network="$(cat "$NETWORK")"
 
-    assert_contains "$network" 'return rows * list.rowHeight + (rows - 1) * list.spacing;' \
+    assert_contains "$network" 'const capped = rows * list.rowHeight + (rows - 1) * list.spacing;' \
         "the cap is five row heights, taken from a row"
+    assert_contains "$network" 'if (list.rowHeight <= 0)' \
+        "before a row has been measured the list still needs a height to start from"
+    # A list that already fits under the cap is never clipped by an estimate that has not
+    # caught up; a longer one is, because there contentHeight feeds back into itself.
+    assert_contains "$network" 'if (list.count <= 5)' \
+        "a list short enough to fit takes the larger of the measurement and the cap"
+    assert_contains "$network" 'return Math.max(list.contentHeight, capped);' \
+        "so its own measurement can only raise the height, never lower it"
     assert_not_contains "$network" 'const rowHeight = (list.contentHeight' \
         "not from contentHeight, which is an estimate the visible height feeds back into"
 }
