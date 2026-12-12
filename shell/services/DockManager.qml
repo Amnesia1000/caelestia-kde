@@ -19,6 +19,7 @@ Singleton {
     property var _launchTimestamps: ({})
     property var _pinnedCache: ({})
     property var _entryCache: ({})
+    property var _minimizeAnchors: ({})
     property var _geometries: ({})
     property var _preferredSource: ({})
 
@@ -336,6 +337,14 @@ Singleton {
         return resolved;
     }
 
+    function registerMinimizeAnchor(screen: string, source: string, item: var): void {
+        const key = `${screen || ""}|${root.dockId(source)}`;
+        if (item)
+            root._minimizeAnchors[key] = item;
+        else
+            delete root._minimizeAnchors[key];
+    }
+
     function activate(tile: var, source: string): void {
         if (!tile)
             return;
@@ -377,8 +386,13 @@ Singleton {
         if (!address)
             return;
         const src = root.dockId(source);
+        const other = src === "dockPanel" ? "bar" : "dockPanel";
+        const otherGeom = root._geometries[`${other}|${address}`];
+        if (otherGeom)
+            MinimizeGeometry.clearGeometry(otherGeom.sourceItem, address);
         root._preferredSource[address] = src;
         const geom = root._geometries[`${src}|${address}`];
+        console.debug("[DockManager] minimize target", address, "->", src, geom ? `${geom.x},${geom.y} ${geom.w}x${geom.h}` : "no-geom");
         if (geom)
             MinimizeGeometry.setGeometry(geom.sourceItem, address, geom.x, geom.y, geom.w, geom.h);
     }
@@ -545,6 +559,9 @@ Singleton {
         if (!rec) return;
 
         const src = root.dockId(source);
+        const rawAnchor = root._minimizeAnchors[`${screen || ""}|${src}`] ?? null;
+        const edgeAnchor = rawAnchor && rawAnchor.visible ? rawAnchor : null;
+        const targetItem = edgeAnchor || sourceItem;
         const size = Math.round(itemSize);
         const step = itemSize + spacing;
 
@@ -560,7 +577,15 @@ Singleton {
             let w = size;
             let h = size;
 
-            if (position === "left") {
+            if (edgeAnchor) {
+                if (position === "left" || position === "right") {
+                    x = 0;
+                    w = 1;
+                } else {
+                    y = 0;
+                    h = 1;
+                }
+            } else if (position === "left") {
                 w = x + size;
                 x = 0;
             } else if (position === "right") {
@@ -578,11 +603,11 @@ Singleton {
                 const address = tops[j] && tops[j].address;
                 if (address) {
                     const addr = String(address);
-                    root._geometries[`${src}|${addr}`] = { sourceItem: sourceItem, x: x, y: y, w: w, h: h };
+                    root._geometries[`${src}|${addr}`] = { sourceItem: targetItem, x: x, y: y, w: w, h: h };
                     const preferred = root._preferredSource[addr];
                     const activePreferred = preferred && root._shown(preferred) ? preferred : "";
                     if (!activePreferred ? (src === root.configuredDock || !root._shown(root.configuredDock) || !root._geometries[`${root.configuredDock}|${addr}`]) : activePreferred === src)
-                        MinimizeGeometry.setGeometry(sourceItem, addr, x, y, w, h);
+                        MinimizeGeometry.setGeometry(targetItem, addr, x, y, w, h);
                 }
             }
         }

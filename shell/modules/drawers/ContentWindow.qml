@@ -1197,6 +1197,54 @@ StyledWindow {
     // instead of disappearing underneath them.
     BarComponents.TrayDragGhost {}
 
+    DockEdgeAnchor {
+        screen: root.screen
+        source: "bar"
+        position: Config.bar.position
+        active: bar.visible && DockManager._shown("bar")
+    }
+
+    DockEdgeAnchor {
+        screen: root.screen
+        source: "dockPanel"
+        position: Config.dockPanel.position
+        active: dockPanel.visible
+    }
+
+    component DockEdgeAnchor: PanelWindow {
+        id: edgeWin
+
+        required property string source
+        required property string position
+        required property bool active
+
+        visible: edgeWin.active
+        WlrLayershell.namespace: "dock"
+        WlrLayershell.layer: WlrLayer.Bottom
+        WlrLayershell.exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        color: "transparent"
+        mask: Region {}
+        implicitWidth: 1
+        implicitHeight: 1
+
+        anchors {
+            left: edgeWin.position === "left" || edgeWin.position === "top" || edgeWin.position === "bottom"
+            right: edgeWin.position === "right" || edgeWin.position === "top" || edgeWin.position === "bottom"
+            top: edgeWin.position === "top" || edgeWin.position === "left" || edgeWin.position === "right"
+            bottom: edgeWin.position === "bottom" || edgeWin.position === "left" || edgeWin.position === "right"
+        }
+
+        Component.onCompleted: DockManager.registerMinimizeAnchor(edgeWin.screen.name, edgeWin.source, anchorItem)
+        Component.onDestruction: DockManager.registerMinimizeAnchor(edgeWin.screen.name, edgeWin.source, null)
+
+        Item {
+            id: anchorItem
+
+            anchors.fill: parent
+        }
+    }
+
     component PanelBg: BlobRect {
         required property Item panel
         property real deformAmount: 0.15

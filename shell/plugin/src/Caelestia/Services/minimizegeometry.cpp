@@ -34,14 +34,42 @@ MinimizeGeometry::MinimizeGeometry(QObject* parent)
     });
 }
 
+void MinimizeGeometry::purgeSurface(quintptr surfaceKey) {
+    for (auto it = m_published.begin(); it != m_published.end();) {
+        it->remove(surfaceKey);
+        if (it->isEmpty()) {
+            it = m_published.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
 void MinimizeGeometry::setGeometry(QQuickItem* anchor, const QString& uuid, int x, int y, int width, int height) {
     if (!anchor || uuid.isEmpty() || width <= 0 || height <= 0) {
         return;
     }
 
-    auto* surface = surfaceFor(anchor->window());
+    auto* win = anchor->window();
+    auto* surface = surfaceFor(win);
     if (!surface) {
         return;
+    }
+
+    const quintptr surfaceKey = reinterpret_cast<quintptr>(surface);
+    if (win && !m_watchedWindows.contains(win)) {
+        m_watchedWindows.insert(win);
+        connect(win, &QWindow::visibleChanged, this, [this, win, surfaceKey](bool visible) {
+            if (!visible) {
+                m_watchedWindows.remove(win);
+                win->disconnect(this);
+                purgeSurface(surfaceKey);
+            }
+        });
+        connect(win, &QObject::destroyed, this, [this, win, surfaceKey]() {
+            m_watchedWindows.remove(win);
+            purgeSurface(surfaceKey);
+        });
     }
 
     const auto key = PlasmaWindows::normaliseUuid(uuid);
@@ -49,7 +77,6 @@ void MinimizeGeometry::setGeometry(QQuickItem* anchor, const QString& uuid, int 
     // Key by surface too: two monitors with mirrored docks can compute the
     // same rect for the same window, and the dedupe must not drop the second
     // surface's publish.
-    const quintptr surfaceKey = reinterpret_cast<quintptr>(surface);
     if (m_published.value(key).value(surfaceKey) == rect) {
         return;
     }
