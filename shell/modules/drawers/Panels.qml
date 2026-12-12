@@ -338,33 +338,27 @@ Item {
         panels: root
         detached: root.launcherDetached
         anchoredToOsLogo: root.launcherAtOsLogo
-        anchors.horizontalCenter: root.launcherAtOsLogo ? undefined : parent.horizontalCenter
-        anchors.bottom: root.launcherAtOsLogo ? undefined : parent.bottom
-
-        Binding {
-            when: root.launcherAtOsLogo
-            target: launcher
-            property: "x"
-            value: {
-                if (bar.position === "left")
-                    return -launcher.width * launcher.offsetScale;
-                if (bar.position === "right")
-                    return root.width - launcher.width * (1 - launcher.offsetScale);
-                return Math.max(0, Math.min(root.width - launcher.width, root.osLogoPos.x - launcher.width / 2));
-            }
+        x: {
+            if (!root.launcherAtOsLogo)
+                return (parent.width - width) / 2 + (launcher.isLampActive ? (launcher.edgePanelCenterX - launcher.screenCenterX) * launcher.offsetScale : 0);
+            if (bar.position === "left")
+                return -width * offsetScale;
+            if (bar.position === "right")
+                return parent.width - width * (1 - offsetScale);
+            return Math.max(0, Math.min(parent.width - width, root.osLogoPos.x - width / 2));
         }
-
-        Binding {
-            when: root.launcherAtOsLogo
-            target: launcher
-            property: "y"
-            value: {
-                if (bar.position === "top")
-                    return -launcher.height * launcher.offsetScale;
-                if (bar.position === "bottom")
-                    return root.height - launcher.height * (1 - launcher.offsetScale);
-                return Math.max(0, Math.min(root.height - launcher.height, root.osLogoPos.y - launcher.height / 2));
+        y: {
+            if (!root.launcherAtOsLogo) {
+                const bottomMargin = root.launcherDetached
+                    ? Math.max(0, (parent.height - implicitHeight) / 2)
+                    : (launcher.hasEdgePanelBottom ? 0 : -implicitHeight - 5) * offsetScale;
+                return parent.height - height - bottomMargin;
             }
+            if (bar.position === "top")
+                return -height * offsetScale;
+            if (bar.position === "bottom")
+                return parent.height - height * (1 - offsetScale);
+            return Math.max(0, Math.min(parent.height - height, root.osLogoPos.y - height / 2));
         }
     }
     // Geometry for the circle the launcher's profile picture sits in. The
@@ -379,7 +373,9 @@ Item {
         width: launcher.avatarSize
         height: width
         x: launcher.x + (launcher.width - width) / 2
-        y: launcher.y + 4 - (height / 2 + 4) * launcher.avatarOpenScale
+        y: launcher.vAnchor === "top"
+            ? (launcher.y + launcher.height - 4 + (4 - height / 2) * launcher.avatarOpenScale)
+            : (launcher.y + 4 - (height / 2 + 4) * launcher.avatarOpenScale)
     }
     Dashboard.Wrapper {
         id: dashboard

@@ -58,10 +58,6 @@ Item {
     // profile picture deliberately overhangs the top edge of the card.
     clip: !anchoredToOsLogo && hasEdgePanelBottom && !root.avatarVisible
     visible: offsetScale < 1
-    // Detached, the card floats in the middle of the window: with a bottom
-    // anchor that is a bottom margin of half the leftover space.
-    anchors.bottomMargin: anchoredToOsLogo ? 0 : (root.detached ? Math.max(0, (parent.height - implicitHeight) / 2) : (hasEdgePanelBottom ? 0 : -implicitHeight - 5) * offsetScale)
-    anchors.horizontalCenterOffset: isLampActive ? ((edgePanelCenterX - screenCenterX) * offsetScale) : 0
     width: isLampActive ? (implicitWidth - (implicitWidth - edgePanelWidth) * offsetScale) : implicitWidth
     height: (!anchoredToOsLogo && hasEdgePanelBottom && !root.detached) ? implicitHeight * (1 - offsetScale) : implicitHeight
     implicitHeight: content.implicitHeight

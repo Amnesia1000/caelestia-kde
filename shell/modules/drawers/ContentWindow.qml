@@ -462,7 +462,7 @@ StyledWindow {
             id: launcherBg
 
             panel: panels.launcher
-            deformAmount: 0.1
+            deformAmount: panels.launcher.offsetScale > 0 ? 0.1 : 0
         }
         PanelBg {
             id: sessionBg
