@@ -18,6 +18,7 @@ SettingsRow {
 
     function toggle(): void {
         toggle.toggle();
+        toggle.toggled();
     }
 
     function activate(): void {
