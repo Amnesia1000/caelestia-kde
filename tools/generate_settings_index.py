@@ -49,6 +49,7 @@ ROW_COMPONENTS = (
 # entries reached from the page that owns them, not settings a query names.
 SEARCH_EXCLUDED = {
     "RelatedRow",       # a link inside another row's detail
+    "DockMultiRow",     # a container grouping ToggleRow/SelectRow/StepperRow entries
     "RowButton",        # an action, not a setting
     "PopupRow",         # a value shown in a popup
     "ItemList",         # a container, its entries are not settings

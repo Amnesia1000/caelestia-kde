@@ -51,7 +51,7 @@ PageBase {
         }
     ]
 
-    title: qsTr("Dock Panel Settings")
+    title: qsTr("Dock panel settings")
     isSubPage: true
 
     ColumnLayout {
