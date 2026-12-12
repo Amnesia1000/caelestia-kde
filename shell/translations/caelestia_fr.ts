@@ -24461,4 +24461,4 @@ La barre disparaît pendant son exécution : le bureau et le panneau de Plasma r
         <translation>Inconnu</translation>
     </message>
 </context>
-</TS>
+<context><name>ScreenshotAction</name><message><source>Screenshot</source><translation>Capture d'écran</translation></message><message><source>Screenshot Captured</source><translation>Capture d'écran enregistrée</translation></message><message><source>Saved to %1</source><translation>Enregistrée dans %1</translation></message><message><source>Open</source><translation>Ouvrir</translation></message><message><source>Open Folder</source><translation>Ouvrir le dossier</translation></message><message><source>Text Recognized</source><translation>Texte reconnu</translation></message></context></TS>
