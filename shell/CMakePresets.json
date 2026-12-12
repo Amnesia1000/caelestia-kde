@@ -13,6 +13,11 @@
       "cacheVariables": {
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "CAELESTIA_CACHE_DEPS": "ON"
+      },
+      "environment": {
+        "CCACHE_BASEDIR": "${sourceParentDir}",
+        "CCACHE_SLOPPINESS": "pch_defines,time_macros",
+        "CCACHE_COMPILERCHECK": "content"
       }
     },
     {
@@ -26,11 +31,6 @@
         "CMAKE_C_COMPILER": "clang",
         "CMAKE_CXX_COMPILER": "clang++",
         "CAELESTIA_FAST_LINKER": "ON"
-      },
-      "environment": {
-        "CCACHE_BASEDIR": "${sourceDir}",
-        "CCACHE_SLOPPINESS": "pch_defines,time_macros",
-        "CCACHE_COMPILERCHECK": "content"
       }
     },
     {
@@ -70,6 +70,7 @@
         "CAELESTIA_CACHE_DEPS": "ON",
         "CAELESTIA_OFFLINE": "ON",
         "CAELESTIA_PACKAGE": "OFF",
+        "CAELESTIA_FAST_LINKER": "ON",
         "CAELESTIA_STRICT_WARNINGS": "OFF",
         "CMAKE_INSTALL_PREFIX": "/",
         "INSTALL_DATADIR": "usr/share/caelestia"
@@ -85,6 +86,7 @@
         "CMAKE_BUILD_TYPE": "Release",
         "CAELESTIA_OFFLINE": "ON",
         "CAELESTIA_PACKAGE": "ON",
+        "CAELESTIA_FAST_LINKER": "ON",
         "CAELESTIA_STRICT_WARNINGS": "OFF",
         "CMAKE_INSTALL_PREFIX": "/",
         "INSTALL_DATADIR": "usr/share/caelestia"

@@ -80,7 +80,10 @@ the shell. Measured cold builds of this tree: gcc `-O2` 280 s, clang `-O2` 113 s
 clang `-O0` 69 s.
 
 `ci`, `package`, `sanitizers` and `tidy` are the configurations CI uses; they
-match the install layouts and offline settings the workflows pass.
+match the install layouts and offline settings the workflows pass. CI restores a
+`ccache` directory around each build job, so a rerun compiles only what changed:
+the `source` and `package` builds in `build-parity` take ~185 s and ~19 s cold,
+and ~19 s each once the cache is warm.
 
 The compiler cache is `ccache` when installed, then `sccache`. Point
 `CAELESTIA_COMPILER_CACHE` at either binary to be explicit, and export

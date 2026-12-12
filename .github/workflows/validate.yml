@@ -408,7 +408,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.ccache
-          key: ccache-source-${{ runner.os }}-${{ hashFiles('shell/CMakeLists.txt', 'shell/CMakePresets.json', 'shell/plugin/CMakeLists.txt', 'scripts/m3shapes-revision') }}
+          key: ccache-source-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
             ccache-source-${{ runner.os }}-
 
@@ -521,7 +521,18 @@ jobs:
           export CAELESTIA_DEPS_DIR="$PWD/.ci-deps"
           bash scripts/fetch-dependencies.sh
 
+      - name: Restore compiler cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-runtime-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            ccache-runtime-${{ runner.os }}-
+
       - name: Build and run the installed runtime smoke
+        env:
+          CCACHE_DIR: ${{ github.workspace }}/.ccache
+          CCACHE_MAXSIZE: 1G
         uses: ./.github/actions/runtime-smoke
         with:
           deps-dir: .ci-deps
@@ -549,7 +560,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.ccache
-          key: ccache-sanitizers-${{ runner.os }}-${{ hashFiles('shell/CMakeLists.txt', 'shell/CMakePresets.json', 'shell/plugin/CMakeLists.txt', 'scripts/m3shapes-revision') }}
+          key: ccache-sanitizers-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
             ccache-sanitizers-${{ runner.os }}-
 
