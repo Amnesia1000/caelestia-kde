@@ -2,6 +2,7 @@
 
 #include "../Settings/objectnode.hpp"
 #include "common.hpp"
+#include "enums.hpp"
 
 namespace caelestia::config {
 
@@ -29,7 +30,10 @@ class DashboardConfig : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, showTerminal, false)
     CONFIG_PROPERTY(bool, showHyprlandSplash, false)
     CONFIG_PROPERTY(bool, colorizeMediaGif, true)
+    // Was the boolean `useMediaShapes`; the migration turns its override into a
+    // mediaVisual one. Kept declared so the old key can still be read and reset.
     CONFIG_PROPERTY(bool, useMediaShapes, false)
+    CONFIG_ENUM_PROPERTY(DashboardMediaVisual, mediaVisual, DashboardMediaVisual::Media)
     CONFIG_PROPERTY(bool, showClockSeconds, false)
     CONFIG_PROPERTY(bool, ambientColor, true)
     CONFIG_PROPERTY(qreal, ambientOpacity, 0.30)

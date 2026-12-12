@@ -77,6 +77,29 @@ PageBase {
         }
     ]
 
+    readonly property list<MenuItem> mediaVisualItems: [
+        MenuItem {
+            property int value: DashboardMediaVisual.None
+
+            text: qsTr("None")
+        },
+        MenuItem {
+            property int value: DashboardMediaVisual.Media
+
+            text: qsTr("GIF")
+        },
+        MenuItem {
+            property int value: DashboardMediaVisual.Shapes
+
+            text: qsTr("Shapes")
+        },
+        MenuItem {
+            property int value: DashboardMediaVisual.Vinyl
+
+            text: qsTr("Vinyl")
+        }
+    ]
+
     title: qsTr("Dashboard")
     isSubPage: true
 
@@ -181,22 +204,34 @@ PageBase {
                 onToggled: GlobalConfig.dashboard.showTerminal = checked
             }
 
+            SelectRow {
+                Layout.fillWidth: true
+                label: qsTr("Media visual")
+                subtext: qsTr("Show under the media player: nothing, the animated GIF, audio-reactive shapes or a spinning vinyl")
+                fallbackIcon: "music_note"
+                fallbackText: qsTr("GIF")
+                menuItems: root.mediaVisualItems
+                active: {
+                    for (let i = 0; i < root.mediaVisualItems.length; i++) {
+                        if (root.mediaVisualItems[i].value === Config.dashboard.mediaVisual)
+                            return root.mediaVisualItems[i];
+                    }
+                    return root.mediaVisualItems[1];
+                }
+                onSelected: item => {
+                    GlobalConfig.dashboard.mediaVisual = item.value;
+                    GlobalConfig.save();
+                }
+            }
+
             ToggleRow {
                 Layout.fillWidth: true
+                visible: Config.dashboard.mediaVisual === DashboardMediaVisual.Media
                 text: qsTr("Recolor media GIF")
                 subtext: qsTr("Apply system theme colors to the media GIF")
                 reset: ({ node: GlobalConfig.dashboard, setting: "colorizeMediaGif" })
                 checked: Config.dashboard.colorizeMediaGif
                 onToggled: GlobalConfig.dashboard.colorizeMediaGif = checked
-            }
-
-            ToggleRow {
-                Layout.fillWidth: true
-                text: qsTr("Material shapes")
-                subtext: qsTr("Replace the media GIF with audio-reactive material shapes")
-                reset: ({ node: GlobalConfig.dashboard, setting: "useMediaShapes" })
-                checked: Config.dashboard.useMediaShapes
-                onToggled: GlobalConfig.dashboard.useMediaShapes = checked
             }
 
             ToggleRow {

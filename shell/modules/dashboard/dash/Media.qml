@@ -32,13 +32,16 @@ Item {
     // as before.
     property bool extraButtons: false
 
-    // Lets embedders hide the gif block to compact the player.
+    // Lets embedders hide the visual block to compact the player.
     // Defaults to true, so the dashboard renders exactly as before.
     property bool showGif: true
 
+    readonly property int mediaVisual: Config.dashboard.mediaVisual
+    readonly property bool showVisual: root.showGif && root.mediaVisual !== DashboardMediaVisual.None
+
     anchors.top: parent ? parent.top : undefined
-    anchors.bottom: (root.showGif && parent) ? parent.bottom : undefined
-    height: root.showGif ? undefined : implicitHeight
+    anchors.bottom: (root.showVisual && parent) ? parent.bottom : undefined
+    height: root.showVisual ? undefined : implicitHeight
     implicitWidth: Tokens.sizes.dashboard.mediaWidth
     implicitHeight: Math.max(355, controls.y + controls.implicitHeight + Tokens.padding.large)
 
@@ -221,7 +224,7 @@ Item {
     Item {
         id: bongocat
 
-        visible: root.showGif
+        visible: root.showVisual
         anchors.top: controls.bottom
         anchors.bottom: parent.bottom
         anchors.left: parent.left
@@ -240,22 +243,27 @@ Item {
             source: Paths.absolutePath(Config.paths.mediaGif)
             asynchronous: true
             fillMode: AnimatedImage.PreserveAspectFit
-            visible: !Config.dashboard.useMediaShapes
+            visible: root.mediaVisual === DashboardMediaVisual.Media
         }
 
         MultiEffect {
             anchors.fill: gif
             source: gif
 
-            visible: Config.dashboard.colorizeMediaGif && !Config.dashboard.useMediaShapes
+            visible: Config.dashboard.colorizeMediaGif && root.mediaVisual === DashboardMediaVisual.Media
             colorization: 1
             colorizationColor: Colours.palette.m3primary
         }
 
         MediaShapes {
             anchors.fill: parent
-            visible: Config.dashboard.useMediaShapes
-            active: Config.dashboard.useMediaShapes
+            visible: root.mediaVisual === DashboardMediaVisual.Shapes
+            active: root.mediaVisual === DashboardMediaVisual.Shapes
+        }
+
+        MediaVinyl {
+            anchors.fill: parent
+            visible: root.mediaVisual === DashboardMediaVisual.Vinyl
         }
     }
 }

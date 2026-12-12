@@ -32,6 +32,7 @@ ENUM(TemperatureUnit, Auto, Celsius, Fahrenheit, Kelvin)
 ENUM(DataUnit, Binary, Decimal)
 ENUM(ClockFormat, Auto, TwelveHour, TwentyFourHour)
 ENUM(VisualiserInput, Output, Input)
+ENUM(DashboardMediaVisual, None, Media, Shapes, Vinyl)
 
 #undef ENUM
 

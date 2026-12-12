@@ -1227,15 +1227,15 @@ QtObject {
             subPage: "dashboard"
         },
         {
-            label: qsTr("Recolor media GIF"),
-            description: qsTr("Apply system theme colors to the media GIF"),
+            label: qsTr("Media visual"),
+            description: qsTr("Show under the media player: nothing, the animated GIF, audio-reactive shapes or a spinning vinyl"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
-            label: qsTr("Material shapes"),
-            description: qsTr("Replace the media GIF with audio-reactive material shapes"),
+            label: qsTr("Recolor media GIF"),
+            description: qsTr("Apply system theme colors to the media GIF"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
