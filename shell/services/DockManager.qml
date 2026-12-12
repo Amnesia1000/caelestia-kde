@@ -28,11 +28,13 @@ Singleton {
         GlobalConfig.bar.dock.pinnedApps,
         GlobalConfig.bar.dock.windowGrouping,
         GlobalConfig.bar.dock.currentDesktopOnly,
+        GlobalConfig.bar.dock.allMonitors,
         GlobalConfig.bar.entries,
         GlobalConfig.dockPanel.enabled,
         GlobalConfig.dockPanel.pinnedApps,
         GlobalConfig.dockPanel.windowGrouping,
-        GlobalConfig.dockPanel.currentDesktopOnly
+        GlobalConfig.dockPanel.currentDesktopOnly,
+        GlobalConfig.dockPanel.allMonitors
     ]
 
     // A dock is only worth rebuilding while something draws it.
@@ -67,6 +69,10 @@ Singleton {
 
     function _currentDesktopOnlyFor(source: string): bool {
         return root._configNodeFor(source).currentDesktopOnly;
+    }
+
+    function _allMonitorsFor(source: string): bool {
+        return root._configNodeFor(source).allMonitors;
     }
 
     function dock(screen: string, source: string): var {
@@ -128,14 +134,14 @@ Singleton {
         Qt.callLater(root._rebuildAll);
     }
 
-    // The two docks read the same window list and usually the same pinned list, so those
-    // are resolved once per pass and handed to each record instead of once per record.
+    // Both docks usually pin the same apps, so that list is resolved once per source
+    // instead of once per record. Which windows a dock lists differs per dock, so each
+    // record selects its own.
     function _rebuildAll(): void {
         if (_reorderActive)
             return;
 
         const pinned = {};
-        const toplevels = {};
 
         for (const key of Object.keys(_screens)) {
             const rec = _screens[key];
@@ -145,12 +151,7 @@ Singleton {
             if (pinned[rec.source] === undefined)
                 pinned[rec.source] = root._resolvePinned(root._pinnedAppsFor(rec.source));
 
-            const filter = root._currentDesktopOnlyFor(rec.source);
-            const toplevelsKey = `${rec.screen}|${filter}`;
-            if (toplevels[toplevelsKey] === undefined)
-                toplevels[toplevelsKey] = root._toplevelsFor(rec.screen, filter);
-
-            root._rebuild(rec, pinned[rec.source], toplevels[toplevelsKey]);
+            root._rebuild(rec, pinned[rec.source], root._toplevelsFor(rec.screen, rec.source));
         }
     }
 
@@ -238,11 +239,13 @@ Singleton {
         return tiles;
     }
 
-    function _toplevelsFor(screen: string, currentDesktopOnly: bool): var {
-        const list = Kwin.windowList || [];
-        const onlyOutput = !screen || Quickshell.screens.length <= 1;
+    // Which windows one dock lists. Free of singletons so the monitor and desktop rules
+    // can be exercised directly; Kwin supplies the workspace lookups.
+    function _selectToplevels(list: var, screen: string, screenCount: int, allMonitors: bool, currentDesktopOnly: bool): var {
+        const singleScreen = !screen || screenCount <= 1;
 
-        const onScreen = onlyOutput ? list : list.filter(w => {
+        // Only the dock's own monitor narrows the list; allMonitors keeps every window.
+        const onScreen = allMonitors || singleScreen ? list : list.filter(w => {
             const out = w.output || w.monitor;
             return !out || out === screen;
         });
@@ -250,7 +253,16 @@ Singleton {
         if (!currentDesktopOnly)
             return onScreen;
 
-        return Kwin.filterWindows(onScreen, Kwin.activeWorkspaceFor(screen || null), onlyOutput ? "" : screen, true);
+        // With per-output virtual desktops each monitor shows its own desktop, so a window
+        // counts as current when it is on the desktop its own monitor shows, not the dock's.
+        if (allMonitors && !singleScreen)
+            return onScreen.filter(w => Kwin.isWindowOnWorkspace(w, Kwin.activeWorkspaceFor(w.output || w.monitor || screen), true));
+
+        return Kwin.filterWindows(onScreen, Kwin.activeWorkspaceFor(screen || null), singleScreen ? "" : screen, true);
+    }
+
+    function _toplevelsFor(screen: string, source: string): var {
+        return root._selectToplevels(Kwin.windowList || [], screen, Quickshell.screens.length, root._allMonitorsFor(source), root._currentDesktopOnlyFor(source));
     }
 
     // Keyed by the pinned list rather than a single slot: the two docks usually pin

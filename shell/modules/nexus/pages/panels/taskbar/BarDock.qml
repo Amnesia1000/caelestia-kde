@@ -103,6 +103,15 @@ PageBase {
                 onToggled: GlobalConfig.bar.dock.currentDesktopOnly = checked
             }
 
+            ToggleRow {
+                Layout.fillWidth: true
+                text: qsTr("Show apps from all monitors")
+                subtext: qsTr("List open windows from every monitor in this dock, instead of only the ones on its own monitor")
+                reset: ({ node: GlobalConfig.bar.dock, setting: "allMonitors" })
+                checked: Config.bar.dock.allMonitors
+                onToggled: GlobalConfig.bar.dock.allMonitors = checked
+            }
+
             SelectRow {
                 Layout.fillWidth: true
                 label: qsTr("Launch animation style")
