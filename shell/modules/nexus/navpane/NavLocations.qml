@@ -27,6 +27,20 @@ VerticalFadeFlickable {
     // the keyboard focus into the content, the way a list-detail pane does.
     signal pageOpened
 
+    function isPageCurrent(pageIdx: int, pageData: var): bool {
+        if (root.nState.currentPageIdx !== pageIdx)
+            return false;
+        const activeKey = root.nState.activeSubPageKey;
+        if (activeKey === pageData.key)
+            return true;
+        const subs = pageData.subPages || [];
+        for (let i = 0; i < subs.length; i++) {
+            if (subs[i].key === activeKey)
+                return true;
+        }
+        return false;
+    }
+
     function pageRows(): var {
         const rows = [];
         collect(contentColumn, rows);
@@ -182,6 +196,7 @@ VerticalFadeFlickable {
                         icon: row.modelData.icon
                         label: row.modelData.label
                         status: row.modelData.status
+                        isCurrent: root.isPageCurrent(row.pageIdx, row.modelData)
                         enabled: row.modelData.enabled
                         opacity: row.modelData.enabled ? 1 : 0.5
 
@@ -213,6 +228,7 @@ VerticalFadeFlickable {
                     icon: footerRow.page.icon
                     label: footerRow.page.label
                     status: footerRow.page.status
+                    isCurrent: root.nState.currentPageIdx === footerRow.pageIdx
 
                     onClicked: {
                         root.clearSelection();
