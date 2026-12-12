@@ -376,13 +376,132 @@ if [[ -d "$HOME/.local/share/caelestia" ]]; then
     ok "Removed ~/.local/share/caelestia"
 fi
 
+shortcut_records() {
+    awk '
+        function string(obj, key,   re, rest) {
+            re = "\"" key "\"[ \t]*:[ \t]*\""
+            if (!match(obj, re))
+                return ""
+            rest = substr(obj, RSTART + RLENGTH)
+            if (!match(rest, /^[^"]*/))
+                return ""
+            return substr(rest, 1, RLENGTH)
+        }
+        function keys(obj,   re, rest, out, key) {
+            re = "\"keys\"[ \t]*:[ \t]*\\["
+            if (!match(obj, re))
+                return ""
+            rest = substr(obj, RSTART + RLENGTH)
+            out = ""
+            while (match(rest, /"[^"]*"/)) {
+                key = substr(rest, RSTART + 1, RLENGTH - 2)
+                out = out (out == "" ? "" : sprintf("%c", 31)) key
+                rest = substr(rest, RSTART + RLENGTH)
+            }
+            return out
+        }
+        { doc = doc $0 " " }
+        END {
+            while (match(doc, /\{[^{}]*\}/)) {
+                start = RSTART
+                len = RLENGTH
+                obj = substr(doc, start, len)
+                component = string(obj, "component")
+                action = string(obj, "action")
+                if (component != "" && action != "")
+                    print component "\t" action "\t" string(obj, "componentFriendlyName") \
+                        "\t" string(obj, "actionFriendlyName") "\t" keys(obj)
+                doc = substr(doc, start + len)
+            }
+        }
+    ' "$1"
+}
+
+# Everything after the first unescaped comma of a shortcut entry: the default keys and
+# the label, kept exactly as kglobalaccel serialised them.
+shortcut_entry_tail() {
+    awk '{
+        for (i = 1; i <= length($0); i++) {
+            c = substr($0, i, 1)
+            if (c == "\\") { i++; continue }
+            if (c == ",") { print substr($0, i + 1); exit }
+        }
+    }' <<< "$1"
+}
+
+restore_stolen_shortcuts() {
+    local stolen="${XDG_CONFIG_HOME:-$HOME/.config}/caelestia/stolen-shortcuts.json"
+    if [[ ! -f "$stolen" && -f "$HOME/.config/caelestia/stolen-shortcuts.json" ]]; then
+        stolen="$HOME/.config/caelestia/stolen-shortcuts.json"
+    fi
+    [[ -f "$stolen" ]] || return 0
+
+    local records
+    records="$(shortcut_records "$stolen" 2>/dev/null || true)"
+    [[ -n "$records" ]] || return 0
+
+    if ! command -v kwriteconfig6 >/dev/null 2>&1; then
+        warn "kwriteconfig6 is missing - the shortcuts the shell took over cannot be restored"
+        return 0
+    fi
+
+    systemctl --user stop plasma-kglobalaccel.service >/dev/null 2>&1 || true
+
+    local component action component_friendly action_friendly recorded keys value existing tail label
+    local restored=0
+    local -a group
+    while IFS=$'\t' read -r component action component_friendly action_friendly recorded; do
+        [[ -n "$component" && -n "$action" ]] || continue
+
+        keys="${recorded//$'\x1f'/$'\t'}"
+        [[ -n "$keys" ]] || keys="none"
+
+        group=(--group "$component")
+        if [[ "$component" == *.desktop ]]; then
+            group=(--group services --group "$component")
+            value="$keys"
+        else
+            existing=""
+            if command -v kreadconfig6 >/dev/null 2>&1; then
+                existing="$(kreadconfig6 --file kglobalshortcutsrc "${group[@]}" --key "$action" 2>/dev/null || true)"
+            fi
+            value="${keys//\\/\\\\}"
+            value="${value//,/\\,}"
+            tail="$(shortcut_entry_tail "$existing")"
+            if [[ -n "$tail" ]]; then
+                value="$value,$tail"
+            else
+                label="${action_friendly:-$action}"
+                label="${label//\\/\\\\}"
+                value="$value,none,${label//,/\\,}"
+                kwriteconfig6 --file kglobalshortcutsrc "${group[@]}" --key "_k_friendly_name" \
+                    "${component_friendly:-$component}" 2>/dev/null || true
+            fi
+        fi
+
+        if kwriteconfig6 --file kglobalshortcutsrc "${group[@]}" --key "$action" "$value" 2>/dev/null; then
+            restored=$((restored + 1))
+        fi
+    done <<< "$records"
+
+    systemctl --user start plasma-kglobalaccel.service >/dev/null 2>&1 || true
+
+    if (( restored > 0 )); then
+        ok "Restored $restored KDE shortcut(s) the shell had taken over"
+    fi
+}
+
 section "Step 3b - Remove Shell State"
 
-for stolen_file in stolen-shortcuts.json stolen-screen-edges.json; do
-    if [[ -f "$HOME/.config/caelestia/$stolen_file" ]]; then
-        rm -f "$HOME/.config/caelestia/$stolen_file"
-        ok "Removed stranded recovery file: ~/.config/caelestia/$stolen_file"
-    fi
+restore_stolen_shortcuts
+
+for stolen_dir in "${XDG_CONFIG_HOME:-$HOME/.config}/caelestia" "$HOME/.config/caelestia"; do
+    for stolen_file in stolen-shortcuts.json stolen-screen-edges.json; do
+        if [[ -f "$stolen_dir/$stolen_file" ]]; then
+            rm -f "$stolen_dir/$stolen_file"
+            ok "Removed stranded recovery file: ${stolen_dir/#$HOME/~}/$stolen_file"
+        fi
+    done
 done
 
 rm -f "$HOME/.config/caelestia/status_icons_order.txt"
