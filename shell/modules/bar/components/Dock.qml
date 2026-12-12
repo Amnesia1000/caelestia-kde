@@ -151,10 +151,24 @@ Item {
             Visibilities.unregisterDock(root.bar.screen);
     }
 
-    HoverHandler {
-        id: dockHover
+    Item {
+        id: hoverArea
 
-        enabled: !root.contextMenuOpen
+        readonly property real crossMargin: bar.isHorizontal
+            ? Math.max(0, (bar.height - container.height) / 2)
+            : Math.max(0, (bar.width - container.width) / 2)
+
+        z: 1000
+        x: bar.isHorizontal ? container.x : -crossMargin
+        y: bar.isHorizontal ? -crossMargin : container.y
+        width: bar.isHorizontal ? container.width : Math.max(container.width, bar.width)
+        height: bar.isHorizontal ? Math.max(container.height, bar.height) : container.height
+
+        HoverHandler {
+            id: dockHover
+
+            enabled: !root.contextMenuOpen
+        }
     }
 
     Timer {
@@ -445,11 +459,11 @@ Item {
                 isHovered: {
                     if (!dockHover.hovered || root.contextMenuOpen)
                         return false;
-                    const p = root.mapToItem(container, dockHover.point.position.x, dockHover.point.position.y);
-                    const crossPos = bar.isHorizontal ? p.y : p.x;
-                    const crossMax = bar.isHorizontal ? container.height : container.width;
+                    const crossPos = bar.isHorizontal ? dockHover.point.position.y : dockHover.point.position.x;
+                    const crossMax = bar.isHorizontal ? hoverArea.height : hoverArea.width;
                     if (crossPos < 0 || crossPos > crossMax)
                         return false;
+                    const p = hoverArea.mapToItem(container, dockHover.point.position.x, dockHover.point.position.y);
                     const cursorPos = bar.isHorizontal ? p.x : p.y;
                     const origin = itemDelegate.mapToItem(container, 0, 0);
                     const itemStart = bar.isHorizontal ? origin.x : origin.y;
@@ -462,11 +476,11 @@ Item {
                 magnificationScale: {
                     if (!Config.bar.dock.magnification || !dockHover.hovered || root.contextMenuOpen)
                         return 1.0;
-                    const p = root.mapToItem(container, dockHover.point.position.x, dockHover.point.position.y);
-                    const crossPos = bar.isHorizontal ? p.y : p.x;
-                    const crossMax = bar.isHorizontal ? container.height : container.width;
+                    const crossPos = bar.isHorizontal ? dockHover.point.position.y : dockHover.point.position.x;
+                    const crossMax = bar.isHorizontal ? hoverArea.height : hoverArea.width;
                     if (crossPos < 0 || crossPos > crossMax)
                         return 1.0;
+                    const p = hoverArea.mapToItem(container, dockHover.point.position.x, dockHover.point.position.y);
                     const cursorPos = bar.isHorizontal ? p.x : p.y;
                     const origin = itemDelegate.mapToItem(container, 0, 0);
                     const itemStart = bar.isHorizontal ? origin.x : origin.y;
