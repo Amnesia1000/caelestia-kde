@@ -674,10 +674,6 @@ QtObject {
         return list;
     }
 
-    function isSinglePageCategory(idx: int): bool {
-        return idx >= 0 && idx < categories.length && categories[idx].singlePage;
-    }
-
     function defaultPageForCategory(idx: int): string {
         return (idx >= 0 && idx < categories.length) ? categories[idx].defaultPage : "";
     }
@@ -691,20 +687,6 @@ QtObject {
                 return true;
         }
         return false;
-    }
-
-    function parentPageFor(catIdx: int, pageKey: string): string {
-        const cat = categories[catIdx];
-        if (!cat || !pageKey) return pageKey;
-        for (let i = 0; i < cat.pages.length; i++) {
-            const page = cat.pages[i];
-            if (page.key === pageKey) return pageKey;
-            const subs = page.subPages || [];
-            for (let j = 0; j < subs.length; j++) {
-                if (subs[j].key === pageKey) return page.key;
-            }
-        }
-        return pageKey;
     }
 
     function categoryIdxForKey(key: string): int {
