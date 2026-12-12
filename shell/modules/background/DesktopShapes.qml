@@ -81,6 +81,7 @@ Item {
         anchors.centerIn: parent
         width: Math.min(root.width, root.height) * 0.72
         height: width
+        z: 1
         active: root.recordMode && root.visible && !root.windowHidesShapes
         visible: active
 
@@ -88,6 +89,7 @@ Item {
             id: recordPlayer
 
             readonly property string artwork: Players.getArtUrl(Players.active)
+            readonly property bool canControl: visible && !root.shouldHide && !(root.controller?.widgetEditMode ?? false) && (Players.active?.canTogglePlaying ?? false)
 
             Item {
                 id: spinningRecord
@@ -200,8 +202,17 @@ Item {
             MouseArea {
                 id: recordMouse
 
+                containmentMask: QtObject {
+                    function contains(pt: point): bool {
+                        const r = recordMouse.width / 2;
+                        const dx = pt.x - r;
+                        const dy = pt.y - r;
+                        return dx * dx + dy * dy <= r * r;
+                    }
+                }
+
                 anchors.fill: spinningRecord
-                enabled: recordPlayer.visible && !(root.controller?.widgetEditMode ?? false) && (Players.active?.canTogglePlaying ?? false)
+                enabled: recordPlayer.canControl
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: Players.active?.togglePlaying()
@@ -210,15 +221,49 @@ Item {
             Item {
                 id: tonearm
 
+                readonly property real restAngle: -18
+                readonly property real playAngle: 20
+                readonly property real thresholdAngle: 1
+                property int pendingPlayState: -1
+                readonly property real targetAngle: (pendingPlayState === 1 || (pendingPlayState === -1 && root.isPlaying)) ? playAngle : restAngle
+
+                function angleForPoint(px: real, py: real): real {
+                    const pt = tonearmArea.mapToItem(recordPlayer, px, py);
+                    const dx = pt.x - (tonearm.x + tonearm.width / 2);
+                    const dy = pt.y - tonearm.y;
+                    return Math.atan2(-dx, dy) * 180 / Math.PI;
+                }
+
                 x: parent.width * 0.82
                 y: parent.height * 0.09
                 width: parent.width * 0.12
                 height: parent.height * 0.56
                 transformOrigin: Item.Top
-                rotation: root.isPlaying ? 20 : -18
+                rotation: (tonearmArea.dragging || tonearmArea.settling) ? tonearmArea.dragAngle : targetAngle
 
+                Connections {
+                    function onIsPlayingChanged(): void {
+                        if (tonearm.pendingPlayState === (root.isPlaying ? 1 : 0)) {
+                            tonearm.pendingPlayState = -1;
+                            pendingResetTimer.stop();
+                        }
+                    }
+
+                    target: root
+                }
+                Timer {
+                    id: pendingResetTimer
+
+                    interval: 600
+                    onTriggered: tonearm.pendingPlayState = -1
+                }
                 Behavior on rotation {
-                    NumberAnimation { duration: Tokens.anim.enabled ? 650 : 0; easing.type: Easing.InOutCubic }
+                    enabled: !tonearmArea.dragging
+
+                    NumberAnimation {
+                        duration: Tokens.anim.enabled ? 480 : 0
+                        easing.type: Easing.OutCubic
+                    }
                 }
                 Rectangle {
                     x: (parent.width - width) / 2
@@ -249,6 +294,79 @@ Item {
                     color: "#afb7bd"
                     border.color: "#50565b"
                     border.width: 2
+                }
+                MouseArea {
+                    id: tonearmArea
+
+                    property bool dragging: false
+                    property bool settling: false
+                    property bool moved: false
+                    property real pressX: 0
+                    property real pressY: 0
+                    property real pressRotation: tonearm.restAngle
+                    property real pressPointerAngle: 0
+                    property real dragAngle: tonearm.restAngle
+
+                    anchors.fill: parent
+                    enabled: recordPlayer.canControl
+                    hoverEnabled: true
+                    preventStealing: true
+                    cursorShape: dragging ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                    onEnabledChanged: {
+                        if (!enabled) {
+                            dragging = false;
+                            settling = false;
+                            moved = false;
+                        }
+                    }
+                    onPressed: mouse => {
+                        settling = false;
+                        pressX = mouse.x;
+                        pressY = mouse.y;
+                        moved = false;
+                        pressRotation = tonearm.rotation;
+                        pressPointerAngle = tonearm.angleForPoint(mouse.x, mouse.y);
+                        dragAngle = pressRotation;
+                        dragging = true;
+                    }
+                    onPositionChanged: mouse => {
+                        if (!dragging)
+                            return;
+                        if (!moved && Math.hypot(mouse.x - pressX, mouse.y - pressY) >= 4)
+                            moved = true;
+                        if (moved) {
+                            const delta = tonearm.angleForPoint(mouse.x, mouse.y) - pressPointerAngle;
+                            dragAngle = Math.max(-28, Math.min(32, pressRotation + delta));
+                        }
+                    }
+                    onReleased: {
+                        if (!dragging)
+                            return;
+                        const wasMoved = moved;
+                        const targetPlay = dragAngle >= tonearm.thresholdAngle;
+                        const shouldToggle = !wasMoved || targetPlay !== root.isPlaying;
+                        if (shouldToggle) {
+                            tonearm.pendingPlayState = wasMoved ? (targetPlay ? 1 : 0) : (root.isPlaying ? 0 : 1);
+                            pendingResetTimer.restart();
+                            Players.active?.togglePlaying();
+                        }
+                        settling = true;
+                        dragging = false;
+                        moved = false;
+                        Qt.callLater(() => {
+                            if (!tonearmArea.dragging)
+                                tonearmArea.settling = false;
+                        });
+                    }
+                    onCanceled: {
+                        settling = true;
+                        dragging = false;
+                        moved = false;
+                        Qt.callLater(() => {
+                            if (!tonearmArea.dragging)
+                                tonearmArea.settling = false;
+                        });
+                    }
                 }
             }
         }
