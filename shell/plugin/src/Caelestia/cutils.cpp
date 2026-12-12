@@ -1,7 +1,5 @@
 #include "cutils.hpp"
 
-#include "caelestia_build.h"
-
 #include <QtConcurrent/qtconcurrentrun.h>
 #include <QtQuick/qquickitemgrabresult.h>
 #include <QtQuick/qquickwindow.h>
@@ -22,6 +20,7 @@
 #include <QStandardPaths>
 
 #include "util/metaenum.hpp"
+#include "caelestia_build.h"
 
 Q_LOGGING_CATEGORY(lcCUtils, "caelestia.cutils", QtInfoMsg)
 
@@ -80,7 +79,6 @@ void CUtils::saveItem(QQuickItem* target, const QUrl& path, const QRect& rect, Q
     this->saveItem(target, path, rect, onSaved, QJSValue());
 }
 
-// NOLINTNEXTLINE(readability-function-cognitive-complexity): guards, grab and completion in one entry point
 void CUtils::saveItem(QQuickItem* target, const QUrl& path, const QRect& rect, QJSValue onSaved, QJSValue onFailed) {
     if (!target) {
         qCWarning(lcCUtils) << "saveItem: a target is required";
@@ -115,11 +113,12 @@ void CUtils::saveItem(QQuickItem* target, const QUrl& path, const QRect& rect, Q
     QObject::connect(
         grabResult.data(), &QQuickItemGrabResult::ready, this,
         [grabResult, scaledRect, path, onSaved, onFailed, this]() {
-            const auto future = QtConcurrent::run([image = grabResult->image(), scaledRect, file = path.toLocalFile()] {
-                const auto scaled = scaledRect.isValid() ? image.copy(scaledRect) : image;
-                const QString parent = QFileInfo(file).absolutePath();
-                return QDir().mkpath(parent) && scaled.save(file);
-            });
+            const auto future =
+                QtConcurrent::run([image = grabResult->image(), scaledRect, file = path.toLocalFile()]() {
+                    const auto scaled = scaledRect.isValid() ? image.copy(scaledRect) : image;
+                    const QString parent = QFileInfo(file).absolutePath();
+                    return QDir().mkpath(parent) && scaled.save(file);
+                });
 
             auto* watcher = new QFutureWatcher<bool>(this);
             auto* engine = qmlEngine(this);

@@ -1,7 +1,5 @@
 #include "translations.hpp"
 
-#include "caelestia_build.h"
-
 #include <QtQml/qqmlengine.h>
 #include <qcoreapplication.h>
 #include <qdir.h>
@@ -10,6 +8,8 @@
 
 #include <algorithm>
 #include <utility>
+
+#include "caelestia_build.h"
 
 namespace caelestia {
 

@@ -1,7 +1,5 @@
 #include "lyrics.hpp"
 
-#include "lyricslogging.hpp"
-
 #include <qfileinfo.h>
 #include <qjsonarray.h>
 #include <qnetworkcookiejar.h>
@@ -14,6 +12,7 @@
 #include "../Config/rootnodes.hpp"
 #include "../Config/serviceconfig.hpp"
 #include "../Config/userpaths.hpp"
+#include "lyricslogging.hpp"
 #include "lyricsmatching.hpp"
 #include "lyricsromanization.hpp"
 
