@@ -2040,6 +2040,13 @@ QtObject {
             subPage: "launcher"
         },
         {
+            label: qsTr("Open at OS logo"),
+            description: qsTr("Open the launcher anchored to the OS logo button position"),
+            section: qsTr("Launcher"),
+            pageIdx: 2,
+            subPage: "launcher"
+        },
+        {
             label: qsTr("Launcher style"),
             description: qsTr("Modern adds an avatar header, sort controls and a power menu at the top"),
             section: qsTr("Launcher"),
