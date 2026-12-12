@@ -23,16 +23,16 @@ bool available() {
 
 QString romanize(const QString& text) {
 #ifdef CAELESTIA_HAVE_ICU
-    thread_local std::unique_ptr<icu::Transliterator> devanagari;
-    thread_local std::unique_ptr<icu::Transliterator> ascii;
-    auto create = [](const char* id, std::unique_ptr<icu::Transliterator>& transliterator) {
+    thread_local std::unique_ptr<icu::Transliterator> s_devanagari;
+    thread_local std::unique_ptr<icu::Transliterator> s_ascii;
+    const auto create = [](const char* id, std::unique_ptr<icu::Transliterator>& transliterator) {
         if (!transliterator) {
             UErrorCode status = U_ZERO_ERROR;
             transliterator.reset(icu::Transliterator::createInstance(id, UTRANS_FORWARD, status));
             if (U_FAILURE(status))
                 transliterator.reset();
         }
-        return bool(transliterator);
+        return static_cast<bool>(transliterator);
     };
     QString result;
     result.reserve(text.size());
@@ -46,9 +46,9 @@ QString romanize(const QString& text) {
         while (i < text.size() && text.at(i).script() == script)
             ++i;
         QString word = text.mid(start, i - start);
-        auto& transliterator = devanagari;
+        auto& transliterator = s_devanagari;
         const char* id = "Devanagari-Latin";
-        if (!create(id, transliterator) || !create("Latin-ASCII", ascii)) {
+        if (!create(id, transliterator) || !create("Latin-ASCII", s_ascii)) {
             result += word;
             continue;
         }
@@ -66,10 +66,10 @@ QString romanize(const QString& text) {
         word.replace(QChar(0x1e63), QStringLiteral("sh"));
         word.replace(QChar(0x1e41), QStringLiteral("n"));
         converted = icu::UnicodeString::fromUTF8(word.toStdString());
-        ascii->transliterate(converted);
+        s_ascii->transliterate(converted);
         utf8.clear();
         converted.toUTF8String(utf8);
-        QString roman = QString::fromStdString(utf8);
+        const QString roman = QString::fromStdString(utf8);
         result += roman;
     }
     return result;

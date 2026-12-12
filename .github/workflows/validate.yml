@@ -581,7 +581,10 @@ jobs:
         env:
           CCACHE_DIR: ${{ github.workspace }}/.ccache
           CCACHE_MAXSIZE: 2G
-        run: cmake --build --preset sanitizers --parallel
+        run: |
+          set -euo pipefail
+          cd shell
+          cmake --build --preset sanitizers --parallel
 
   validate-gate:
     needs:

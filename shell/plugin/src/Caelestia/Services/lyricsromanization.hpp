@@ -1,6 +1,6 @@
 #pragma once
 
-#include <QString>
+#include <qstring.h>
 
 namespace caelestia::services::lyricsromanization {
 

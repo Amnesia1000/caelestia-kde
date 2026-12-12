@@ -9,6 +9,8 @@
 #include <qregularexpression.h>
 #include <qsavefile.h>
 
+#include <algorithm>
+
 namespace caelestia::services {
 
 using Qt::StringLiterals::operator""_s;
@@ -35,25 +37,25 @@ namespace {
 } // namespace
 
 const QString& Lyrics::stateDir() {
-    static const QString s_dir = [] {
+    static const QString s_stateDir = [] {
         QString state = qEnvironmentVariable("XDG_STATE_HOME");
         if (state.isEmpty()) {
             state = QDir::homePath() + u"/.local/state"_s;
         }
         return state + u"/caelestia/lyrics"_s;
     }();
-    return s_dir;
+    return s_stateDir;
 }
 
 const QString& Lyrics::cacheDir() {
-    static const QString s_dir = [] {
+    static const QString s_cacheDir = [] {
         QString cache = qEnvironmentVariable("XDG_CACHE_HOME");
         if (cache.isEmpty()) {
             cache = QDir::homePath() + u"/.cache"_s;
         }
         return cache + u"/caelestia/lyrics"_s;
     }();
-    return s_dir;
+    return s_cacheDir;
 }
 
 QString Lyrics::cachePathFor(LyricsBackend::Backend backend, const QString& id) {
@@ -135,8 +137,8 @@ QVector<LyricLine> Lyrics::parseLrc(const QString& text) {
         return result;
     }
 
-    static const QRegularExpression timeRegex(u"\\[(\\d+):(\\d+(?:\\.\\d+)?)\\]"_s);
-    static const QStringList creditKeywords = {
+    static const QRegularExpression s_timeRegex(u"\\[(\\d+):(\\d+(?:\\.\\d+)?)\\]"_s);
+    static const QStringList s_creditKeywords = {
         u"作词"_s,
         u"作曲"_s,
         u"编曲"_s,
@@ -156,7 +158,7 @@ QVector<LyricLine> Lyrics::parseLrc(const QString& text) {
     const QStringList lines = text.split(QLatin1Char('\n'));
     for (const QString& line : lines) {
         QList<QRegularExpressionMatch> matches;
-        auto it = timeRegex.globalMatch(line);
+        auto it = s_timeRegex.globalMatch(line);
         while (it.hasNext()) {
             matches.append(it.next());
         }
@@ -165,14 +167,14 @@ QVector<LyricLine> Lyrics::parseLrc(const QString& text) {
         }
 
         QString lyric = line;
-        lyric.replace(timeRegex, QString());
+        lyric.replace(s_timeRegex, QString());
         lyric = lyric.trimmed();
 
         const qreal firstTime = matches.first().captured(1).toInt() * 60.0 + matches.first().captured(2).toDouble();
 
         if (firstTime < 20.0) {
             bool isCredit = false;
-            for (const QString& k : creditKeywords) {
+            for (const QString& k : s_creditKeywords) {
                 if (lyric.contains(k, Qt::CaseInsensitive)) {
                     isCredit = true;
                     break;
@@ -185,11 +187,11 @@ QVector<LyricLine> Lyrics::parseLrc(const QString& text) {
 
         for (const auto& m : matches) {
             const qreal t = m.captured(1).toInt() * 60.0 + m.captured(2).toDouble();
-            result.append(LyricLine{ t, lyric });
+            result.append(LyricLine{ .time = t, .text = lyric });
         }
     }
 
-    std::sort(result.begin(), result.end(), [](const LyricLine& a, const LyricLine& b) {
+    std::ranges::sort(result, [](const LyricLine& a, const LyricLine& b) {
         return a.time < b.time;
     });
 
