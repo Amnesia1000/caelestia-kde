@@ -160,6 +160,28 @@ Singleton {
 
             root._rebuild(rec, pinned[rec.source], root._toplevelsFor(rec.screen, rec.source));
         }
+
+        root._pruneGeometries();
+    }
+
+    function _pruneGeometries(): void {
+        const live = {};
+        const wins = Kwin.windowList || [];
+        for (let i = 0; i < wins.length; i++) {
+            if (wins[i] && wins[i].address)
+                live[String(wins[i].address)] = true;
+        }
+        for (const addr of Object.keys(root._preferredSource)) {
+            if (!live[addr] || !root._shown(root._preferredSource[addr]))
+                delete root._preferredSource[addr];
+        }
+        for (const key of Object.keys(root._geometries)) {
+            const sep = key.indexOf("|");
+            const src = sep >= 0 ? key.slice(0, sep) : "";
+            const addr = sep >= 0 ? key.slice(sep + 1) : key;
+            if (!live[addr] || !root._shown(src))
+                delete root._geometries[key];
+        }
     }
 
     function _rebuild(rec: var, pinned: var, toplevels: var): void {
@@ -558,7 +580,8 @@ Singleton {
                     const addr = String(address);
                     root._geometries[`${src}|${addr}`] = { sourceItem: sourceItem, x: x, y: y, w: w, h: h };
                     const preferred = root._preferredSource[addr];
-                    if (!preferred ? (src === root.configuredDock || !root._geometries[`${root.configuredDock}|${addr}`]) : preferred === src)
+                    const activePreferred = preferred && root._shown(preferred) ? preferred : "";
+                    if (!activePreferred ? (src === root.configuredDock || !root._shown(root.configuredDock) || !root._geometries[`${root.configuredDock}|${addr}`]) : activePreferred === src)
                         MinimizeGeometry.setGeometry(sourceItem, addr, x, y, w, h);
                 }
             }

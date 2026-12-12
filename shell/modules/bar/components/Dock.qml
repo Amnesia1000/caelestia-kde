@@ -35,6 +35,9 @@ Item {
     readonly property int launcherSlots: launcherShown ? 1 : 0
     readonly property real launcherAdvance: launcherShown ? container.itemSize + root.spacing : 0
     readonly property bool contextMenuOpen: Boolean(bar.popouts && bar.popouts.hasCurrent && (bar.popouts.currentName === "dockcontext" || bar.popouts.currentName === "dockbgcontext" || bar.popouts.currentName === "osiconcontext"))
+    // The dock lists the windows of its own monitor, so every consumer asks the manager
+    // for the model of this screen instead of a single shared one.
+    readonly property string screenName: (root.bar && root.bar.screen) ? root.bar.screen.name : ""
 
     function publishMinimizeGeometry(): void {
         const win = QsWindow.window;
@@ -137,10 +140,6 @@ Item {
 
     implicitWidth: bar.isHorizontal ? container.width : container.implicitWidth
     implicitHeight: bar.isHorizontal ? container.implicitHeight : container.height
-
-    // The dock lists the windows of its own monitor, so every consumer asks the manager
-    // for the model of this screen instead of a single shared one.
-    readonly property string screenName: (root.bar && root.bar.screen) ? root.bar.screen.name : ""
 
     Component.onCompleted: {
         if (root.bar && root.bar.screen)

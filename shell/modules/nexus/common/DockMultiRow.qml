@@ -26,22 +26,13 @@ ConnectedRect {
     readonly property bool isDirty: {
         if (!root.showReset || !root.resetProperties || root.resetProperties.length === 0)
             return false;
-        const checkNode = (node, prop) => {
-            if (!node)
-                return false;
-            const cur = node[prop];
-            const def = node.descriptorFor(prop).defaultValue;
-            if (typeof cur === "number" && typeof def === "number")
-                return Math.abs(cur - def) > 0.005;
-            return cur !== def;
-        };
         for (const p of root.resetProperties) {
             const pName = typeof p === "string" ? p : p.panel;
             const bName = typeof p === "string" ? p : p.bar;
             if (root.paired) {
-                if (checkNode(Config.dockPanel, pName) || checkNode(Config.bar.dock, bName))
+                if (root._propDirty(Config.dockPanel, pName) || root._propDirty(Config.bar.dock, bName))
                     return true;
-            } else if (checkNode(root.activeConfig, root.isBarTarget ? bName : pName)) {
+            } else if (root._propDirty(root.activeConfig, root.isBarTarget ? bName : pName)) {
                 return true;
             }
         }
@@ -52,6 +43,36 @@ ConnectedRect {
 
     signal syncPair(string fromDock)
     signal resetRequested(string targetDock)
+
+    function _propDirty(node: var, prop: string): bool {
+        if (!node)
+            return false;
+        const cur = node[prop];
+        const def = node.descriptorFor(prop).defaultValue;
+        if (typeof cur === "number" && typeof def === "number")
+            return Math.abs(cur - def) > 0.005;
+        return cur !== def;
+    }
+
+    function resetFor(panelProp: string, barProp: string): var {
+        const bProp = barProp || panelProp;
+        if (root.paired) {
+            const pNode = GlobalConfig.dockPanel;
+            const bNode = GlobalConfig.bar.dock;
+            return {
+                customGet: () => root._propDirty(pNode, panelProp) || root._propDirty(bNode, bProp),
+                customDef: false,
+                customSet: () => {
+                    pNode.resetOption(panelProp);
+                    bNode.resetOption(bProp);
+                }
+            };
+        }
+        return {
+            node: root.activeGlobalConfig,
+            setting: root.isBarTarget ? bProp : panelProp
+        };
+    }
 
     function resetProps(props: var): void {
         if (root.paired) {

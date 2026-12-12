@@ -112,7 +112,7 @@ PageBase {
                 ToggleRow {
                     Layout.fillWidth: true
                     text: qsTr("Filter by current desktop")
-                    reset: ({ node: windowMgmtRow.activeGlobalConfig, setting: "currentDesktopOnly" })
+                    reset: windowMgmtRow.resetFor("currentDesktopOnly", "")
                     checked: windowMgmtRow.activeConfig.currentDesktopOnly
                     onToggled: windowMgmtRow.setSetting("currentDesktopOnly", checked, "")
                 }
@@ -120,7 +120,7 @@ PageBase {
                 ToggleRow {
                     Layout.fillWidth: true
                     text: qsTr("Show apps from all monitors")
-                    reset: ({ node: windowMgmtRow.activeGlobalConfig, setting: "allMonitors" })
+                    reset: windowMgmtRow.resetFor("allMonitors", "")
                     checked: windowMgmtRow.activeConfig.allMonitors
                     onToggled: windowMgmtRow.setSetting("allMonitors", checked, "")
                 }
@@ -128,7 +128,7 @@ PageBase {
                 ToggleRow {
                     Layout.fillWidth: true
                     text: qsTr("Preview on hover")
-                    reset: ({ node: windowMgmtRow.activeGlobalConfig, setting: "previewOnHover" })
+                    reset: windowMgmtRow.resetFor("previewOnHover", "")
                     checked: windowMgmtRow.activeConfig.previewOnHover
                     onToggled: windowMgmtRow.setSetting("previewOnHover", checked, "")
                 }
@@ -136,7 +136,7 @@ PageBase {
                 ToggleRow {
                     Layout.fillWidth: true
                     text: qsTr("Preview window on desktop")
-                    reset: ({ node: windowMgmtRow.activeGlobalConfig, setting: "previewOnDesktop" })
+                    reset: windowMgmtRow.resetFor("previewOnDesktop", "")
                     checked: windowMgmtRow.activeConfig.previewOnDesktop
                     onToggled: windowMgmtRow.setSetting("previewOnDesktop", checked, "")
                 }
@@ -163,7 +163,7 @@ PageBase {
                 StepperRow {
                     Layout.fillWidth: true
                     label: qsTr("Icon size")
-                    reset: ({ node: iconsRow.activeGlobalConfig, setting: "iconSize" })
+                    reset: iconsRow.resetFor("iconSize", "")
                     value: iconsRow.activeConfig.iconSize
                     from: 12
                     to: 72
@@ -174,7 +174,7 @@ PageBase {
                 ToggleRow {
                     Layout.fillWidth: true
                     text: qsTr("Show app launcher icon")
-                    reset: ({ node: iconsRow.activeGlobalConfig, setting: iconsRow.isBarTarget ? "showLauncher" : "showLauncherIcon" })
+                    reset: iconsRow.resetFor("showLauncherIcon", "showLauncher")
                     checked: iconsRow.isBarTarget ? iconsRow.activeConfig.showLauncher : iconsRow.activeConfig.showLauncherIcon
                     onToggled: iconsRow.setSetting("showLauncherIcon", checked, "showLauncher")
                 }
@@ -202,7 +202,7 @@ PageBase {
                 ToggleRow {
                     Layout.fillWidth: true
                     text: qsTr("Icon magnification on hover")
-                    reset: ({ node: appearanceRow.activeGlobalConfig, setting: "magnification" })
+                    reset: appearanceRow.resetFor("magnification", "")
                     checked: appearanceRow.activeConfig.magnification
                     onToggled: appearanceRow.setSetting("magnification", checked, "")
                 }
@@ -210,7 +210,7 @@ PageBase {
                 StepperRow {
                     Layout.fillWidth: true
                     label: qsTr("Maximum magnification")
-                    reset: ({ node: appearanceRow.activeGlobalConfig, setting: "maxMagnification" })
+                    reset: appearanceRow.resetFor("maxMagnification", "")
                     value: appearanceRow.activeConfig.maxMagnification
                     from: 1.1
                     to: 1.8
@@ -253,7 +253,7 @@ PageBase {
                 ToggleRow {
                     Layout.fillWidth: true
                     text: qsTr("Show unread badges")
-                    reset: ({ node: appearanceRow.activeGlobalConfig, setting: "showBadges" })
+                    reset: appearanceRow.resetFor("showBadges", "")
                     checked: appearanceRow.activeConfig.showBadges
                     onToggled: appearanceRow.setSetting("showBadges", checked, "")
                 }
@@ -261,7 +261,7 @@ PageBase {
                 ToggleRow {
                     Layout.fillWidth: true
                     text: qsTr("Recolor icons")
-                    reset: ({ node: appearanceRow.activeGlobalConfig, setting: "recolourIcons" })
+                    reset: appearanceRow.resetFor("recolourIcons", "")
                     checked: appearanceRow.activeConfig.recolourIcons
                     onToggled: appearanceRow.setSetting("recolourIcons", checked, "")
                 }
@@ -304,7 +304,7 @@ PageBase {
                     Layout.fillWidth: true
                     visible: labelsRow.activeConfig.labelMode !== "none"
                     label: qsTr("Label size")
-                    reset: ({ node: labelsRow.activeGlobalConfig, setting: "labelSize" })
+                    reset: labelsRow.resetFor("labelSize", "")
                     value: labelsRow.activeConfig.labelSize
                     from: 8
                     to: 32
@@ -317,7 +317,7 @@ PageBase {
                     enabled: labelsRow.activeConfig.labelMode !== "none"
                     opacity: enabled ? 1.0 : 0.5
                     text: qsTr("Fixed label width")
-                    reset: ({ node: labelsRow.activeGlobalConfig, setting: "fixedLabelWidth" })
+                    reset: labelsRow.resetFor("fixedLabelWidth", "")
                     checked: labelsRow.activeConfig.fixedLabelWidth
                     onToggled: labelsRow.setSetting("fixedLabelWidth", checked, "")
                 }
@@ -326,7 +326,7 @@ PageBase {
                     Layout.fillWidth: true
                     visible: labelsRow.activeConfig.labelMode !== "none" && labelsRow.activeConfig.fixedLabelWidth
                     label: qsTr("Label width")
-                    reset: ({ node: labelsRow.activeGlobalConfig, setting: "labelWidth" })
+                    reset: labelsRow.resetFor("labelWidth", "")
                     value: labelsRow.activeConfig.labelWidth
                     from: 40
                     to: 300
@@ -338,7 +338,7 @@ PageBase {
                     Layout.fillWidth: true
                     visible: labelsRow.activeConfig.labelMode !== "none" && !labelsRow.activeConfig.fixedLabelWidth
                     label: qsTr("Maximum label width")
-                    reset: ({ node: labelsRow.activeGlobalConfig, setting: "maxLabelWidth" })
+                    reset: labelsRow.resetFor("maxLabelWidth", "")
                     value: labelsRow.activeConfig.maxLabelWidth
                     from: 40
                     to: 400
