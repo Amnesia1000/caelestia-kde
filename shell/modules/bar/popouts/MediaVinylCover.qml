@@ -14,7 +14,8 @@ Item {
     required property bool isPlaying
     required property string artUrl
 
-    property real coverSize: 188
+    property real scaleOffset: 1.0
+    property real coverSize: 188 * root.scaleOffset
     readonly property real vinylOffset: Math.round(root.coverSize * 0.5)
 
     implicitWidth: root.coverSize + root.vinylOffset
@@ -132,7 +133,7 @@ Item {
                 visible: false
                 implicitWidth: coverFrame.width
                 implicitHeight: coverFrame.height
-                radius: Tokens.rounding.small
+                radius: Tokens.rounding.small * root.scaleOffset
             }
         }
 
@@ -145,7 +146,7 @@ Item {
             anchors.centerIn: parent
             text: "music_note"
             color: Colours.palette.m3onSurfaceVariant
-            fontStyle: Tokens.font.icon.builders.large.scale(1.6).build()
+            fontStyle: Tokens.font.icon.builders.large.scale(1.6 * root.scaleOffset).build()
         }
 
         FadeImage {

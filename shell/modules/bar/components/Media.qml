@@ -150,7 +150,7 @@ StyledRect {
                 MaterialIcon {
                     anchors.centerIn: parent
                     visible: root.artUrl === ""
-                    text: (Config.bar.media.showVisualiser && root.isPlaying) ? "graphic_eq" : "music_note"
+                    text: root.isPlaying ? "graphic_eq" : "music_note"
                     color: root.available ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
                     fontStyle: Tokens.font.icon.builders.medium.scale(root.circleSize / 34).build()
                 }
@@ -184,18 +184,21 @@ StyledRect {
             text: root.sourceName
         }
 
-        Column {
+        ColumnLayout {
             id: textColumn
+
+            readonly property real textWidth: Math.min(root.textMaxWidth, Math.max(titleMetrics.advanceWidth, sourceMetrics.advanceWidth))
 
             visible: root.isHorizontal && root.showTitle
             Layout.alignment: Qt.AlignVCenter
-            width: visible ? Math.min(root.textMaxWidth, Math.max(titleMetrics.advanceWidth, sourceMetrics.advanceWidth)) : 0
+            Layout.preferredWidth: visible ? textWidth : 0
+            Layout.maximumWidth: visible ? textWidth : 0
             spacing: 0
 
             StyledText {
                 id: titleText
 
-                width: textColumn.width
+                Layout.fillWidth: true
                 text: root.trackTitle
                 font: root.titleFont
                 color: Colours.palette.m3onSurface
@@ -206,7 +209,7 @@ StyledRect {
             StyledText {
                 id: sourceText
 
-                width: textColumn.width
+                Layout.fillWidth: true
                 text: root.sourceName
                 font: root.sourceFont
                 color: Colours.palette.m3onSurfaceVariant
@@ -216,6 +219,7 @@ StyledRect {
         }
 
         GridLayout {
+            visible: Config.bar.media.showControls
             Layout.alignment: Qt.AlignCenter
             flow: root.isHorizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
             rowSpacing: 0

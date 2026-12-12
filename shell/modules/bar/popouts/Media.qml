@@ -41,9 +41,9 @@ Item {
         return root.player.trackAlbum ? `${artist} · ${root.player.trackAlbum}` : artist;
     }
 
-    readonly property real coverSize: 188
+    readonly property real coverSize: 188 * root.scaleOffset
     readonly property real vinylOffset: Math.round(root.coverSize * 0.5)
-    readonly property real topHeight: root.coverSize + Tokens.spacing.extraLarge
+    readonly property real topHeight: root.coverSize + Tokens.spacing.extraLarge * root.scaleOffset
 
     // Same scroll volume as the bar icon: matching PipeWire stream app
     // volume, global sink when nothing is playing.
@@ -54,8 +54,8 @@ Item {
         Players.setPlayerVolume(root.player, root.playerStream, Audio, v);
     }
 
-    width: 640
-    height: 400
+    width: 640 * root.scaleOffset
+    height: 400 * root.scaleOffset
 
     // The dashboard's media tab tints its surface with the album art and lets
     // a few shapes drift across it; the popout mirrors that so the two feel
@@ -77,7 +77,7 @@ Item {
                 visible: false
                 implicitWidth: ambientCard.width
                 implicitHeight: ambientCard.height
-                radius: Tokens.rounding.large
+                radius: Tokens.rounding.large * root.scaleOffset
             }
         }
 
@@ -87,7 +87,7 @@ Item {
             active: Config.dashboard.ambientColor && !Colours.light
             glowOpacity: Config.dashboard.ambientOpacity
             useFallback: false
-            radius: Tokens.rounding.large
+            radius: Tokens.rounding.large * root.scaleOffset
             clip: true
         }
 
@@ -101,8 +101,8 @@ Item {
         id: layout
 
         anchors.fill: parent
-        anchors.margins: Tokens.padding.small
-        spacing: Tokens.spacing.small
+        anchors.margins: Tokens.padding.small * root.scaleOffset
+        spacing: Tokens.spacing.small * root.scaleOffset
 
     // MPRIS players only publish position changes on request; the seek bar and
     // the lyric highlight would freeze without this.
@@ -126,7 +126,7 @@ Item {
 
             anchors.right: parent.right
             implicitWidth: sourceRow.implicitWidth
-            implicitHeight: sourceRow.implicitHeight + Tokens.padding.extraSmall
+            implicitHeight: sourceRow.implicitHeight + Tokens.padding.extraSmall * root.scaleOffset
             cursorShape: Players.list.length > 1 ? Qt.PointingHandCursor : Qt.ArrowCursor
             hoverEnabled: true
 
@@ -139,13 +139,17 @@ Item {
                 id: sourceRow
 
                 anchors.centerIn: parent
-                spacing: Tokens.spacing.extraSmall
+                spacing: Tokens.spacing.extraSmall * root.scaleOffset
 
                 StyledText {
                     id: sourceLabel
 
                     text: root.sourceName || qsTr("No media")
-                    font: Tokens.font.label.small
+                    font: Qt.font({
+                        family: Tokens.font.label.small.family,
+                        pointSize: Tokens.font.label.small.pointSize * root.fontScale,
+                        weight: Tokens.font.label.small.weight
+                    })
                     color: sourceClickArea.containsMouse && Players.list.length > 1 ? Colours.palette.m3primary : Colours.palette.m3outline
                     elide: Text.ElideRight
                 }
@@ -155,7 +159,7 @@ Item {
 
                     visible: Players.list.length > 1
                     text: "expand_more"
-                    fontStyle: Tokens.font.icon.small
+                    fontStyle: Tokens.font.icon.builders.small.scale(root.fontScale).build()
                     color: sourceClickArea.containsMouse ? Colours.palette.m3primary : Colours.palette.m3outline
                     rotation: sourceMenu.expanded ? 180 : 0
 
@@ -174,7 +178,7 @@ Item {
             thisSideY: Menu.Top
             attachSideX: Menu.Right
             thisSideX: Menu.Right
-            marginY: Tokens.spacing.extraSmall
+            marginY: Tokens.spacing.extraSmall * root.scaleOffset
 
             items: playerList.instances
             onItemSelected: item => Players.manualActive = (item as PlayerItem).modelData
@@ -192,16 +196,17 @@ Item {
     RowLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: root.topHeight
-        spacing: Tokens.spacing.large
+        spacing: Tokens.spacing.large * root.scaleOffset
 
         ColumnLayout {
             Layout.alignment: Qt.AlignTop
-            spacing: Tokens.spacing.small
+            spacing: Tokens.spacing.small * root.scaleOffset
 
             MediaVinylCover {
                 id: coverStage
 
                 Layout.alignment: Qt.AlignHCenter
+                scaleOffset: root.scaleOffset
                 available: root.available
                 isPlaying: root.isPlaying
                 artUrl: root.artUrl
@@ -214,7 +219,11 @@ Item {
                 Layout.alignment: Qt.AlignLeft
                 horizontalAlignment: Text.AlignHCenter
                 text: root.trackTitle
-                font: Tokens.font.title.small
+                font: Qt.font({
+                    family: Tokens.font.title.small.family,
+                    pointSize: Tokens.font.title.small.pointSize * root.fontScale,
+                    weight: Tokens.font.title.small.weight
+                })
                 color: Colours.palette.m3onSurface
                 elide: Text.ElideRight
                 animate: true
@@ -226,7 +235,11 @@ Item {
                 Layout.alignment: Qt.AlignLeft
                 horizontalAlignment: Text.AlignHCenter
                 text: root.trackSubtitle
-                font: Tokens.font.body.small
+                font: Qt.font({
+                    family: Tokens.font.body.small.family,
+                    pointSize: Tokens.font.body.small.pointSize * root.fontScale,
+                    weight: Tokens.font.body.small.weight
+                })
                 color: Colours.palette.m3onSurfaceVariant
                 elide: Text.ElideRight
                 animate: true
@@ -237,23 +250,25 @@ Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
             color: Colours.tPalette.m3surfaceContainerHigh
-            radius: Tokens.rounding.large
+            radius: Tokens.rounding.large * root.scaleOffset
 
             LyricList {
                 player: root.player
+                scaleOffset: root.scaleOffset
+                fontScale: root.fontScale
                 anchors.fill: parent
-                anchors.margins: Tokens.padding.medium
+                anchors.margins: Tokens.padding.medium * root.scaleOffset
             }
         }
     }
 
     ColumnLayout {
         Layout.fillWidth: true
-        spacing: Tokens.spacing.extraSmall
+        spacing: Tokens.spacing.extraSmall * root.scaleOffset
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: Tokens.spacing.small
+            spacing: Tokens.spacing.small * root.scaleOffset
 
             StyledText {
                 id: positionLabel
@@ -269,7 +284,11 @@ Item {
                 id: timeMetrics
 
                 text: Units.formatDuration(Math.max(root.player?.position ?? 0, root.player?.length ?? 0)).replace(/[1-9]/g, "0")
-                font: Tokens.font.label.medium
+                font: Qt.font({
+                    family: Tokens.font.label.medium.family,
+                    pointSize: Tokens.font.label.medium.pointSize * root.fontScale,
+                    weight: Tokens.font.label.medium.weight
+                })
             }
 
             StyledSlider {
@@ -302,7 +321,7 @@ Item {
 
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
-            spacing: Tokens.spacing.small
+            spacing: Tokens.spacing.small * root.scaleOffset
 
             IconButton {
                 type: IconButton.Text
@@ -310,7 +329,7 @@ Item {
                 isRound: true
                 shapeMorph: true
                 checked: root.player?.shuffle ?? false
-                font: Tokens.font.icon.medium
+                font: Tokens.font.icon.builders.medium.scale(root.fontScale).build()
                 disabled: !root.player?.shuffleSupported
                 accessibleName: qsTr("Shuffle")
                 onClicked: {
@@ -324,7 +343,7 @@ Item {
                 icon: "skip_previous"
                 isRound: true
                 shapeMorph: true
-                font: Tokens.font.icon.large
+                font: Tokens.font.icon.builders.large.scale(root.fontScale).build()
                 disabled: !root.player?.canGoPrevious
                 accessibleName: qsTr("Previous")
                 onClicked: root.player?.previous()
@@ -336,7 +355,7 @@ Item {
                 animateIcon: true
                 isRound: true
                 shapeMorph: true
-                font: Tokens.font.icon.large
+                font: Tokens.font.icon.builders.large.scale(root.fontScale).build()
                 disabled: !root.player?.canTogglePlaying
                 accessibleName: root.isPlaying ? qsTr("Pause") : qsTr("Play")
                 onClicked: root.player?.togglePlaying()
@@ -347,7 +366,7 @@ Item {
                 icon: "skip_next"
                 isRound: true
                 shapeMorph: true
-                font: Tokens.font.icon.large
+                font: Tokens.font.icon.builders.large.scale(root.fontScale).build()
                 disabled: !root.player?.canGoNext
                 accessibleName: qsTr("Next")
                 onClicked: root.player?.next()
@@ -359,7 +378,7 @@ Item {
                 isRound: true
                 shapeMorph: true
                 checked: root.player?.loopState === MprisLoopState.Track || root.player?.loopState === MprisLoopState.Playlist
-                font: Tokens.font.icon.medium
+                font: Tokens.font.icon.builders.medium.scale(root.fontScale).build()
                 disabled: !root.player?.loopSupported
                 accessibleName: qsTr("Repeat")
                 onClicked: {

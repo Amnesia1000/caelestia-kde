@@ -22,6 +22,8 @@ Item {
     // dashboard renders exactly as before; embedders (e.g. the bar media
     // popout) pass the player they follow instead.
     property var player: Players.active
+    property real scaleOffset: 1.0
+    property real fontScale: 1.0
 
     function reloadTrack() {
         if (!root.visible)
@@ -192,12 +194,12 @@ Item {
         opacity: 0
 
         sourceComponent: ColumnLayout {
-            spacing: Tokens.spacing.large
+            spacing: Tokens.spacing.large * root.scaleOffset
 
             StyledRect {
                 Layout.alignment: Qt.AlignHCenter
-                implicitWidth: shape.implicitSize + Tokens.padding.medium * 2
-                implicitHeight: shape.implicitSize + Tokens.padding.medium * 2
+                implicitWidth: shape.implicitSize + Tokens.padding.medium * 2 * root.scaleOffset
+                implicitHeight: shape.implicitSize + Tokens.padding.medium * 2 * root.scaleOffset
                 color: Colours.palette.m3primaryContainer
                 radius: Tokens.rounding.full
 
@@ -205,7 +207,7 @@ Item {
                     id: shape
 
                     anchors.centerIn: parent
-                    implicitSize: Math.round(Tokens.sizes.dashboard.mediaSectionWidth / 5)
+                    implicitSize: Math.round(Tokens.sizes.dashboard.mediaSectionWidth / 5 * root.scaleOffset)
                     containsIcon: true
                 }
             }
@@ -213,7 +215,11 @@ Item {
             StyledText {
                 text: qsTr("Loading lyrics...")
                 color: Colours.palette.m3outline
-                font: Tokens.font.title.medium
+                font: Qt.font({
+                    family: Tokens.font.title.medium.family,
+                    pointSize: Tokens.font.title.medium.pointSize * root.fontScale,
+                    weight: Tokens.font.title.medium.weight
+                })
             }
         }
 
@@ -233,19 +239,23 @@ Item {
         opacity: 0
 
         sourceComponent: ColumnLayout {
-            spacing: Tokens.spacing.small
+            spacing: Tokens.spacing.small * root.scaleOffset
 
             MaterialIcon {
                 Layout.alignment: Qt.AlignHCenter
                 text: "sentiment_sad"
-                fontStyle: Tokens.font.icon.builders.large.scale(2).build()
+                fontStyle: Tokens.font.icon.builders.large.scale(2 * root.scaleOffset).build()
                 color: Colours.palette.m3outline
             }
 
             StyledText {
                 text: qsTr("No lyrics found")
                 color: Colours.palette.m3outline
-                font: Tokens.font.title.medium
+                font: Qt.font({
+                    family: Tokens.font.title.medium.family,
+                    pointSize: Tokens.font.title.medium.pointSize * root.fontScale,
+                    weight: Tokens.font.title.medium.weight
+                })
             }
         }
     }
@@ -276,7 +286,7 @@ Item {
         preferredHighlightBegin: (height - (currentItem?.implicitHeight ?? 0)) / 2
         preferredHighlightEnd: (height + (currentItem?.implicitHeight ?? 0)) / 2
 
-        spacing: Tokens.spacing.small
+        spacing: Tokens.spacing.small * root.scaleOffset
         opacity: 0
 
         delegate: StyledText {
@@ -291,7 +301,7 @@ Item {
 
             text: modelData || ". . ."
             color: ListView.isCurrentItem ? Colours.palette.m3primary : mouse.containsMouse ? Colours.palette.m3onSurface : Colours.palette.m3outline
-            font: Qt.font({ family: LyricFonts.familyForText(text, Tokens.font.body.medium.family), pointSize: Tokens.font.body.medium.pointSize, weight: Tokens.font.body.medium.weight })
+            font: Qt.font({ family: LyricFonts.familyForText(text, Tokens.font.body.medium.family), pointSize: Tokens.font.body.medium.pointSize * root.fontScale, weight: Tokens.font.body.medium.weight })
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
 
             layer.enabled: effectScale > 0
