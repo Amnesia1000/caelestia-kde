@@ -34,6 +34,16 @@
       }
     },
     {
+      "name": "dev-fast",
+      "displayName": "Developer build, fastest compile",
+      "description": "Same as dev at -O0: builds in about 60% of the time, for iteration and not for timing the shell",
+      "inherits": "dev",
+      "binaryDir": "${sourceParentDir}/build/dev-fast",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O0 -g"
+      }
+    },
+    {
       "name": "release",
       "displayName": "Release build",
       "description": "Clang optimised build, fast linker when installed, source layout in the install tree",
@@ -112,6 +122,10 @@
     {
       "name": "dev",
       "configurePreset": "dev"
+    },
+    {
+      "name": "dev-fast",
+      "configurePreset": "dev-fast"
     },
     {
       "name": "release",

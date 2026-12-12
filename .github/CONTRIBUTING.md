@@ -74,6 +74,11 @@ The presets build with clang because it compiles this tree in about 40 % of the
 time gcc takes. `08-build-shell.sh` and the `package` preset stay on gcc so a
 local build matches what distribution packages ship.
 
+For the fastest compile, `dev-fast` drops optimisation to `-O0`; it builds in
+about 60 % of the time `dev` takes and is meant for iterating, never for timing
+the shell. Measured cold builds of this tree: gcc `-O2` 280 s, clang `-O2` 113 s,
+clang `-O0` 69 s.
+
 `ci`, `package`, `sanitizers` and `tidy` are the configurations CI uses; they
 match the install layouts and offline settings the workflows pass.
 
