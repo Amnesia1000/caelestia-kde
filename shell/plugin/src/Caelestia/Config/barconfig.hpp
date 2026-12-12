@@ -160,6 +160,7 @@ class BarDock : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, showBadges, true)
     CONFIG_PROPERTY(int, iconSize, 40)
     CONFIG_PROPERTY(bool, currentDesktopOnly, false)
+    CONFIG_PROPERTY(bool, allMonitors, false)
     CONFIG_PROPERTY(bool, showLauncher, false)
     CONFIG_ENUM_PROPERTY(DockWindowGrouping, windowGrouping, DockWindowGrouping::Combined)
     CONFIG_PROPERTY(bool, previewOnDesktop, true)

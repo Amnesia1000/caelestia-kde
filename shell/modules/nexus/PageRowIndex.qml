@@ -575,6 +575,13 @@ QtObject {
             subPage: "barDock"
         },
         {
+            label: qsTr("Show apps from all monitors"),
+            description: qsTr("List open windows from every monitor in this dock, instead of only the ones on its own monitor"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "barDock"
+        },
+        {
             label: qsTr("Launch animation style"),
             description: qsTr("Animation or indicator style when an application is launching"),
             section: qsTr("Dock"),
@@ -1586,6 +1593,13 @@ QtObject {
         {
             label: qsTr("Filter by current desktop"),
             description: qsTr("Only show applications and windows belonging to the active virtual workspace"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Show apps from all monitors"),
+            description: qsTr("List open windows from every monitor in this dock, instead of only the ones on its own monitor"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"

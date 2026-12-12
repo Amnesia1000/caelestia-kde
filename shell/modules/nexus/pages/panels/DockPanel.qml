@@ -241,6 +241,14 @@ PageBase {
             }
 
             ToggleRow {
+                text: qsTr("Show apps from all monitors")
+                subtext: qsTr("List open windows from every monitor in this dock, instead of only the ones on its own monitor")
+                reset: ({ node: GlobalConfig.dockPanel, setting: "allMonitors" })
+                checked: Config.dockPanel.allMonitors
+                onToggled: GlobalConfig.dockPanel.allMonitors = checked
+            }
+
+            ToggleRow {
                 text: qsTr("Preview on hover")
                 subtext: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu")
                 reset: ({ node: GlobalConfig.dockPanel, setting: "previewOnHover" })

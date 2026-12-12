@@ -37,6 +37,7 @@ class DockConfig : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, showBadges, true)
     CONFIG_PROPERTY(bool, showLauncherIcon, true)
     CONFIG_PROPERTY(bool, currentDesktopOnly, false)
+    CONFIG_PROPERTY(bool, allMonitors, false)
     CONFIG_ENUM_PROPERTY(DockWindowGrouping, windowGrouping, DockWindowGrouping::Combined)
     CONFIG_PROPERTY(bool, previewOnDesktop, true)
     CONFIG_PROPERTY(bool, previewOnHover, true)

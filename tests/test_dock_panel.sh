@@ -358,4 +358,67 @@ test_dock_launcher_tile_adapts_to_vertical_bar() {
         "dock launcher tile height must collapse when hidden and include spacing when shown on vertical bars"
 }
 
+# A dock lists the windows of its own monitor unless allMonitors is on, and while
+# currentDesktopOnly is on each window is judged by the desktop its own monitor shows.
+test_all_monitors_decides_which_windows_a_dock_lists() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_qml_function "all monitors widens the list, and current desktop still applies per monitor" \
+        "$DOCK_MANAGER" _selectToplevels '
+const activeByOutput = {"DP-1": 1, "HDMI-1": 2};
+globalThis.Kwin = {
+    activeWorkspaceFor: name => activeByOutput[name] || 1,
+    isWindowOnWorkspace: (win, ws) => win.workspace === ws,
+    filterWindows: (list, ws, screenName, includeAll) => list.filter(w => {
+        if (ws !== undefined && ws !== null && !globalThis.Kwin.isWindowOnWorkspace(w, ws, includeAll))
+            return false;
+        if (screenName && w.output && w.output !== screenName)
+            return false;
+        return true;
+    })
+};
+const ids = wins => wins.map(w => w.id).join(",");
+const windows = [
+    {id: "a", output: "DP-1", workspace: 1},
+    {id: "b", output: "HDMI-1", workspace: 1},
+    {id: "c", output: "HDMI-1", workspace: 2},
+    {id: "d", workspace: 3}
+];
+
+assert.strictEqual(ids(_selectToplevels(windows, "DP-1", 2, false, false)), "a,d",
+    "off keeps the dock on its own monitor");
+assert.strictEqual(ids(_selectToplevels(windows, "DP-1", 2, true, false)), "a,b,c,d",
+    "on lists every monitor");
+assert.strictEqual(ids(_selectToplevels(windows, "DP-1", 2, true, true)), "a,c",
+    "on current desktop only, a window counts on the desktop its own monitor shows");
+assert.strictEqual(ids(_selectToplevels(windows, "DP-1", 2, false, true)), "a",
+    "off all monitors, current desktop only still drops other monitors and desktops");
+assert.strictEqual(ids(_selectToplevels(windows, "DP-1", 1, true, false)), "a,b,c,d",
+    "a single screen never narrows by monitor");'
+}
+
+test_all_monitors_defaults_off_for_both_docks() {
+    local manager bar_cfg dock_cfg bar_page panel_page
+    manager="$(cat "$DOCK_MANAGER")"
+    bar_cfg="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Config/barconfig.hpp")"
+    dock_cfg="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Config/dockconfig.hpp")"
+    bar_page="$(cat "$REPO_ROOT/shell/modules/nexus/pages/panels/taskbar/BarDock.qml")"
+    panel_page="$(cat "$REPO_ROOT/shell/modules/nexus/pages/panels/DockPanel.qml")"
+
+    assert_contains "$bar_cfg" 'CONFIG_PROPERTY(bool, allMonitors, false)' \
+        "bar.dock.allMonitors must default off, keeping the per-monitor list"
+    assert_contains "$dock_cfg" 'CONFIG_PROPERTY(bool, allMonitors, false)' \
+        "dockPanel.allMonitors must default off, keeping the per-monitor list"
+    assert_contains "$bar_page" 'GlobalConfig.bar.dock.allMonitors = checked' \
+        "the taskbar dock settings must offer the all monitors toggle"
+    assert_contains "$panel_page" 'GlobalConfig.dockPanel.allMonitors = checked' \
+        "the dock panel settings must offer the all monitors toggle"
+    assert_contains "$manager" 'function _allMonitorsFor(source: string): bool' \
+        "the dock manager must read allMonitors per dock, like the other dock settings"
+    assert_contains "$manager" 'GlobalConfig.bar.dock.allMonitors,' \
+        "toggling the bar dock's allMonitors must schedule a rebuild"
+    assert_contains "$manager" 'GlobalConfig.dockPanel.allMonitors' \
+        "toggling the dock panel's allMonitors must schedule a rebuild"
+}
+
 run_tests
