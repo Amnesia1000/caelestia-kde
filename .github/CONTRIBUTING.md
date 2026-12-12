@@ -60,6 +60,35 @@ bash scripts/08-build-shell.sh   # Recompiles and installs the plugins
 bash shell/scripts/restart_shell.sh  # Restart to pick up the new .so
 ```
 
+`08-build-shell.sh` is the install path. To iterate without installing, use the
+presets in `shell/CMakePresets.json`:
+
+```bash
+cd shell
+cmake --preset dev        # clang, RelWithDebInfo, ccache, mold or lld when installed
+cmake --build --preset dev
+```
+
+The presets build with clang because it compiles this tree in about 40 % of the
+time gcc takes. `08-build-shell.sh` and the `package` preset stay on gcc so a
+local build matches what distribution packages ship.
+
+For the fastest compile, `dev-fast` drops optimisation to `-O0`; it builds in
+about 60 % of the time `dev` takes and is meant for iterating, never for timing
+the shell. Measured cold builds of this tree: gcc `-O2` 280 s, clang `-O2` 113 s,
+clang `-O0` 69 s.
+
+`ci`, `package`, `sanitizers` and `tidy` are the configurations CI uses; they
+match the install layouts and offline settings the workflows pass. CI restores a
+`ccache` directory around each build job, so a rerun compiles only what changed:
+the `source` and `package` builds in `build-parity` take ~185 s and ~19 s cold,
+and ~19 s each once the cache is warm.
+
+The compiler cache is `ccache` when installed, then `sccache`. Point
+`CAELESTIA_COMPILER_CACHE` at either binary to be explicit, and export
+`SCCACHE_BUCKET`, `SCCACHE_WEBDAV_ENDPOINT` or `SCCACHE_REDIS` when using
+`sccache` so a build on one machine can serve another.
+
 The build keeps one core free and runs at a lower priority so the session stays
 usable. Set `CAELESTIA_BUILD_JOBS` to override the job count.
 
