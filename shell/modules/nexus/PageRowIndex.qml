@@ -526,134 +526,8 @@ QtObject {
             subPage: "barDock"
         },
         {
-            label: qsTr("Icon size"),
-            description: qsTr("Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Background"),
-            description: qsTr("Render a solid background behind the dock"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Launcher button"),
-            description: qsTr("Pin a launcher tile to the start of the dock"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Magnify on hover"),
-            description: qsTr("Grow the icons under the pointer, like the floating dock"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Maximum magnification"),
-            description: qsTr("Peak scale multiplier for hovered dock icons"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Recolor icons"),
-            description: qsTr("Recolor application icons using the system theme"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Show app badges"),
-            description: qsTr("Show the badge count, progress, and urgency an app publishes on its icon"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Filter by current virtual desktop"),
-            description: qsTr("Only show applications and windows belonging to the active virtual desktop"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Show apps from all monitors"),
-            description: qsTr("List open windows from every monitor in this dock, instead of only the ones on its own monitor"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Launch animation style"),
-            description: qsTr("Animation or indicator style when an application is launching"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Running indicator style"),
-            description: qsTr("Visual shape for active and running application indicators"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Window grouping"),
-            description: qsTr("Whether an app's windows share one icon, put only the first window on the pinned icon, or each get their own"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Preview on hover"),
-            description: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Preview window on desktop"),
-            description: qsTr("Highlight and show the window itself on the workspace while hovering over dock previews"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Show labels"),
-            description: qsTr("Display text label next to each dock application icon"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Label size"),
-            description: qsTr("Font size in pixels for application labels"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Fixed label width"),
-            description: qsTr("Use a uniform fixed width instead of adapting to text length"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Label width"),
-            description: qsTr("Fixed width in pixels for application labels"),
-            section: qsTr("Dock"),
-            pageIdx: 2,
-            subPage: "barDock"
-        },
-        {
-            label: qsTr("Maximum label width"),
-            description: qsTr("Maximum width cap in pixels before truncating with ellipsis"),
+            label: qsTr("Dock settings"),
+            description: qsTr("Configure dock panel, bar dock, and shared options"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "barDock"
@@ -1559,6 +1433,13 @@ QtObject {
             label: qsTr("Enable dock panel"),
             description: qsTr("A dock of its own, separate from the taskbar"),
             section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Background"),
+            description: qsTr("Render a solid background behind the bar dock"),
+            section: qsTr("Bar Dock"),
             pageIdx: 2,
             subPage: "dockPanel"
         },

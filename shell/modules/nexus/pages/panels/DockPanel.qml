@@ -187,51 +187,6 @@ PageBase {
         }
 
         SettingsSection {
-            title: qsTr("Window Management")
-
-            SelectRow {
-                label: qsTr("Window grouping")
-                subtext: qsTr("How multiple windows of the same app share a dock icon")
-                active: Config.dockPanel.windowGrouping === DockWindowGrouping.Ungrouped ? root.windowGroupingItems[2] : Config.dockPanel.windowGrouping === DockWindowGrouping.PinnedFirst ? root.windowGroupingItems[1] : root.windowGroupingItems[0]
-                menuItems: root.windowGroupingItems
-                fallbackIcon: "grid_view"
-                onSelected: item => GlobalConfig.dockPanel.windowGrouping = item.value
-            }
-
-            ToggleRow {
-                text: qsTr("Filter by current desktop")
-                subtext: qsTr("Only show applications and windows belonging to the active virtual workspace")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "currentDesktopOnly" })
-                checked: Config.dockPanel.currentDesktopOnly
-                onToggled: GlobalConfig.dockPanel.currentDesktopOnly = checked
-            }
-
-            ToggleRow {
-                text: qsTr("Show apps from all monitors")
-                subtext: qsTr("List open windows from every monitor in this dock, instead of only the ones on its own monitor")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "allMonitors" })
-                checked: Config.dockPanel.allMonitors
-                onToggled: GlobalConfig.dockPanel.allMonitors = checked
-            }
-
-            ToggleRow {
-                text: qsTr("Preview on hover")
-                subtext: qsTr("Show the window list when hovering an app icon; off keeps it behind the right-click menu")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "previewOnHover" })
-                checked: Config.dockPanel.previewOnHover
-                onToggled: GlobalConfig.dockPanel.previewOnHover = checked
-            }
-
-            ToggleRow {
-                text: qsTr("Preview window on desktop")
-                subtext: qsTr("Highlight and show the window itself on the workspace while hovering over dock previews")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "previewOnDesktop" })
-                checked: Config.dockPanel.previewOnDesktop
-                onToggled: GlobalConfig.dockPanel.previewOnDesktop = checked
-            }
-        }
-
-        SettingsSection {
             title: qsTr("Dimensions & Sizing")
 
             ToggleRow {
@@ -275,17 +230,6 @@ PageBase {
             }
 
             StepperRow {
-                label: qsTr("Icon size")
-                subtext: qsTr("Size of application icons in the dock")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "iconSize" })
-                value: Config.dockPanel.iconSize
-                from: 12
-                to: 72
-                stepSize: 2
-                onMoved: v => GlobalConfig.dockPanel.iconSize = v
-            }
-
-            StepperRow {
                 label: qsTr("Floating distance")
                 subtext: qsTr("Gap between the dock pill and the screen edge")
                 reset: ({ node: GlobalConfig.dockPanel, setting: "floatingMargin" })
@@ -320,87 +264,280 @@ PageBase {
         }
 
         SettingsSection {
-            title: qsTr("Appearance & Magnification")
+            title: qsTr("Bar Dock")
 
             ToggleRow {
-                text: qsTr("Icon magnification on hover")
-                subtext: qsTr("Smoothly magnify icons and their neighbors under the mouse pointer")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "magnification" })
-                checked: Config.dockPanel.magnification
-                onToggled: GlobalConfig.dockPanel.magnification = checked
-            }
-
-            StepperRow {
-                label: qsTr("Maximum magnification")
-                subtext: qsTr("Peak scale multiplier for hovered dock icons")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "maxMagnification" })
-                value: Config.dockPanel.maxMagnification
-                from: 1.1
-                to: 1.8
-                stepSize: 0.05
-                enabled: Config.dockPanel.magnification
-                opacity: enabled ? 1.0 : 0.5
-                onMoved: v => GlobalConfig.dockPanel.maxMagnification = v
-            }
-
-            SelectRow {
-                label: qsTr("Launch animation style")
-                subtext: qsTr("Animation or indicator style when an application is launching")
-                menuItems: root.launchingStyleItems
-                active: {
-                    for (let i = 0; i < root.launchingStyleItems.length; i++) {
-                        if (root.launchingStyleItems[i].value === (Config.dockPanel.launchingStyle || "circle"))
-                            return root.launchingStyleItems[i];
-                    }
-                    return root.launchingStyleItems[0];
-                }
-                fallbackIcon: "motion_photos_on"
-                onSelected: item => GlobalConfig.dockPanel.launchingStyle = item.value
-            }
-
-            SelectRow {
-                label: qsTr("Running indicator style")
-                subtext: qsTr("Visual shape for active and running application indicators")
-                menuItems: root.indicatorStyleItems
-                active: {
-                    for (let i = 0; i < root.indicatorStyleItems.length; i++) {
-                        if (root.indicatorStyleItems[i].value === Config.dockPanel.indicatorStyle)
-                            return root.indicatorStyleItems[i];
-                    }
-                    return root.indicatorStyleItems[0];
-                }
-                fallbackIcon: "more_horiz"
-                onSelected: item => GlobalConfig.dockPanel.indicatorStyle = item.value
-            }
-
-            ToggleRow {
-                text: qsTr("Show unread badges")
-                subtext: qsTr("Display notification count, progress, and urgency badges on app icons")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "showBadges" })
-                checked: Config.dockPanel.showBadges
-                onToggled: GlobalConfig.dockPanel.showBadges = checked
-            }
-
-            ToggleRow {
-                text: qsTr("Show app launcher icon")
-                subtext: qsTr("Display an application launcher button directly on the dock")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "showLauncherIcon" })
-                checked: Config.dockPanel.showLauncherIcon
-                onToggled: GlobalConfig.dockPanel.showLauncherIcon = checked
-            }
-
-            ToggleRow {
-                text: qsTr("Recolor icons")
-                subtext: qsTr("Apply system theme palette colors to monochrome and app icons")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "recolourIcons" })
-                checked: Config.dockPanel.recolourIcons
-                onToggled: GlobalConfig.dockPanel.recolourIcons = checked
+                text: qsTr("Background")
+                subtext: qsTr("Render a solid background behind the bar dock")
+                reset: ({ node: GlobalConfig.bar.dock, setting: "background" })
+                checked: Config.bar.dock.background
+                onToggled: GlobalConfig.bar.dock.background = checked
             }
         }
 
-        DockLabelsSection {
-            config: Config.dockPanel
-            globalConfig: GlobalConfig.dockPanel
+        SettingsSection {
+            title: qsTr("Shared Settings")
+
+            DockMultiRow {
+                id: windowMgmtRow
+
+                icon: "grid_view"
+                label: qsTr("Window Management")
+                subtext: qsTr("Grouping, workspace filtering, and hover previews")
+
+                onSyncPair: fromDock => {
+                    const src = fromDock === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
+                    const dst = fromDock === "bar" ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
+                    dst.windowGrouping = src.windowGrouping;
+                    dst.currentDesktopOnly = src.currentDesktopOnly;
+                    dst.allMonitors = src.allMonitors;
+                    dst.previewOnHover = src.previewOnHover;
+                    dst.previewOnDesktop = src.previewOnDesktop;
+                }
+
+                SelectRow {
+                    Layout.fillWidth: true
+                    label: qsTr("Window grouping")
+                    active: windowMgmtRow.activeConfig.windowGrouping === DockWindowGrouping.Ungrouped ? root.windowGroupingItems[2] : windowMgmtRow.activeConfig.windowGrouping === DockWindowGrouping.PinnedFirst ? root.windowGroupingItems[1] : root.windowGroupingItems[0]
+                    menuItems: root.windowGroupingItems
+                    fallbackIcon: "grid_view"
+                    onSelected: item => windowMgmtRow.setSetting("windowGrouping", item.value, "")
+                }
+
+                ToggleRow {
+                    Layout.fillWidth: true
+                    text: qsTr("Filter by current desktop")
+                    reset: ({ node: windowMgmtRow.activeGlobalConfig, setting: "currentDesktopOnly" })
+                    checked: windowMgmtRow.activeConfig.currentDesktopOnly
+                    onToggled: windowMgmtRow.setSetting("currentDesktopOnly", checked, "")
+                }
+
+                ToggleRow {
+                    Layout.fillWidth: true
+                    text: qsTr("Show apps from all monitors")
+                    reset: ({ node: windowMgmtRow.activeGlobalConfig, setting: "allMonitors" })
+                    checked: windowMgmtRow.activeConfig.allMonitors
+                    onToggled: windowMgmtRow.setSetting("allMonitors", checked, "")
+                }
+
+                ToggleRow {
+                    Layout.fillWidth: true
+                    text: qsTr("Preview on hover")
+                    reset: ({ node: windowMgmtRow.activeGlobalConfig, setting: "previewOnHover" })
+                    checked: windowMgmtRow.activeConfig.previewOnHover
+                    onToggled: windowMgmtRow.setSetting("previewOnHover", checked, "")
+                }
+
+                ToggleRow {
+                    Layout.fillWidth: true
+                    text: qsTr("Preview window on desktop")
+                    reset: ({ node: windowMgmtRow.activeGlobalConfig, setting: "previewOnDesktop" })
+                    checked: windowMgmtRow.activeConfig.previewOnDesktop
+                    onToggled: windowMgmtRow.setSetting("previewOnDesktop", checked, "")
+                }
+            }
+
+            DockMultiRow {
+                id: iconsRow
+
+                icon: "apps"
+                label: qsTr("Icons & Launcher")
+                subtext: qsTr("Icon sizing and launcher button")
+
+                onSyncPair: fromDock => {
+                    const src = fromDock === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
+                    const dst = fromDock === "bar" ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
+                    dst.iconSize = src.iconSize;
+                    if (fromDock === "bar")
+                        dst.showLauncherIcon = src.showLauncher;
+                    else
+                        dst.showLauncher = src.showLauncherIcon;
+                }
+
+                StepperRow {
+                    Layout.fillWidth: true
+                    label: qsTr("Icon size")
+                    reset: ({ node: iconsRow.activeGlobalConfig, setting: "iconSize" })
+                    value: iconsRow.activeConfig.iconSize
+                    from: 12
+                    to: 72
+                    stepSize: 2
+                    onMoved: v => iconsRow.setSetting("iconSize", v, "")
+                }
+
+                ToggleRow {
+                    Layout.fillWidth: true
+                    text: qsTr("Show app launcher icon")
+                    reset: ({ node: iconsRow.activeGlobalConfig, setting: iconsRow.isBarTarget ? "showLauncher" : "showLauncherIcon" })
+                    checked: iconsRow.isBarTarget ? iconsRow.activeConfig.showLauncher : iconsRow.activeConfig.showLauncherIcon
+                    onToggled: iconsRow.setSetting("showLauncherIcon", checked, "showLauncher")
+                }
+            }
+
+            DockMultiRow {
+                id: appearanceRow
+
+                icon: "auto_awesome"
+                label: qsTr("Appearance & Magnification")
+                subtext: qsTr("Magnification, indicators, badges, and theme coloring")
+
+                onSyncPair: fromDock => {
+                    const src = fromDock === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
+                    const dst = fromDock === "bar" ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
+                    dst.magnification = src.magnification;
+                    dst.maxMagnification = src.maxMagnification;
+                    dst.launchingStyle = src.launchingStyle;
+                    dst.indicatorStyle = src.indicatorStyle;
+                    dst.showBadges = src.showBadges;
+                    dst.recolourIcons = src.recolourIcons;
+                }
+
+                ToggleRow {
+                    Layout.fillWidth: true
+                    text: qsTr("Icon magnification on hover")
+                    reset: ({ node: appearanceRow.activeGlobalConfig, setting: "magnification" })
+                    checked: appearanceRow.activeConfig.magnification
+                    onToggled: appearanceRow.setSetting("magnification", checked, "")
+                }
+
+                StepperRow {
+                    Layout.fillWidth: true
+                    label: qsTr("Maximum magnification")
+                    reset: ({ node: appearanceRow.activeGlobalConfig, setting: "maxMagnification" })
+                    value: appearanceRow.activeConfig.maxMagnification
+                    from: 1.1
+                    to: 1.8
+                    stepSize: 0.05
+                    enabled: appearanceRow.activeConfig.magnification
+                    opacity: enabled ? 1.0 : 0.5
+                    onMoved: v => appearanceRow.setSetting("maxMagnification", v, "")
+                }
+
+                SelectRow {
+                    Layout.fillWidth: true
+                    label: qsTr("Launch animation style")
+                    menuItems: root.launchingStyleItems
+                    active: {
+                        for (let i = 0; i < root.launchingStyleItems.length; i++) {
+                            if (root.launchingStyleItems[i].value === (appearanceRow.activeConfig.launchingStyle || "circle"))
+                                return root.launchingStyleItems[i];
+                        }
+                        return root.launchingStyleItems[0];
+                    }
+                    fallbackIcon: "motion_photos_on"
+                    onSelected: item => appearanceRow.setSetting("launchingStyle", item.value, "")
+                }
+
+                SelectRow {
+                    Layout.fillWidth: true
+                    label: qsTr("Running indicator style")
+                    menuItems: root.indicatorStyleItems
+                    active: {
+                        for (let i = 0; i < root.indicatorStyleItems.length; i++) {
+                            if (root.indicatorStyleItems[i].value === (appearanceRow.activeConfig.indicatorStyle || "pill"))
+                                return root.indicatorStyleItems[i];
+                        }
+                        return root.indicatorStyleItems[0];
+                    }
+                    fallbackIcon: "more_horiz"
+                    onSelected: item => appearanceRow.setSetting("indicatorStyle", item.value, "")
+                }
+
+                ToggleRow {
+                    Layout.fillWidth: true
+                    text: qsTr("Show unread badges")
+                    reset: ({ node: appearanceRow.activeGlobalConfig, setting: "showBadges" })
+                    checked: appearanceRow.activeConfig.showBadges
+                    onToggled: appearanceRow.setSetting("showBadges", checked, "")
+                }
+
+                ToggleRow {
+                    Layout.fillWidth: true
+                    text: qsTr("Recolor icons")
+                    reset: ({ node: appearanceRow.activeGlobalConfig, setting: "recolourIcons" })
+                    checked: appearanceRow.activeConfig.recolourIcons
+                    onToggled: appearanceRow.setSetting("recolourIcons", checked, "")
+                }
+            }
+
+            DockMultiRow {
+                id: labelsRow
+
+                icon: "label"
+                label: qsTr("Labels")
+                subtext: qsTr("Display text label next to each dock application icon")
+
+                onSyncPair: fromDock => {
+                    const src = fromDock === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
+                    const dst = fromDock === "bar" ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
+                    dst.labelMode = src.labelMode;
+                    dst.labelSize = src.labelSize;
+                    dst.fixedLabelWidth = src.fixedLabelWidth;
+                    dst.labelWidth = src.labelWidth;
+                    dst.maxLabelWidth = src.maxLabelWidth;
+                }
+
+                SelectRow {
+                    Layout.fillWidth: true
+                    label: qsTr("Show labels")
+                    menuItems: DockSharedSettings.labelModeItems
+                    active: {
+                        for (let i = 0; i < DockSharedSettings.labelModeItems.length; i++) {
+                            if (DockSharedSettings.labelModeItems[i].value === labelsRow.activeConfig.labelMode)
+                                return DockSharedSettings.labelModeItems[i];
+                        }
+                        return DockSharedSettings.labelModeItems[0];
+                    }
+                    fallbackIcon: "label"
+                    onSelected: item => labelsRow.setSetting("labelMode", item.value, "")
+                }
+
+                StepperRow {
+                    Layout.fillWidth: true
+                    visible: labelsRow.activeConfig.labelMode !== "none"
+                    label: qsTr("Label size")
+                    reset: ({ node: labelsRow.activeGlobalConfig, setting: "labelSize" })
+                    value: labelsRow.activeConfig.labelSize
+                    from: 8
+                    to: 32
+                    stepSize: 1
+                    onMoved: v => labelsRow.setSetting("labelSize", Math.round(v), "")
+                }
+
+                ToggleRow {
+                    Layout.fillWidth: true
+                    enabled: labelsRow.activeConfig.labelMode !== "none"
+                    opacity: enabled ? 1.0 : 0.5
+                    text: qsTr("Fixed label width")
+                    reset: ({ node: labelsRow.activeGlobalConfig, setting: "fixedLabelWidth" })
+                    checked: labelsRow.activeConfig.fixedLabelWidth
+                    onToggled: labelsRow.setSetting("fixedLabelWidth", checked, "")
+                }
+
+                StepperRow {
+                    Layout.fillWidth: true
+                    visible: labelsRow.activeConfig.labelMode !== "none" && labelsRow.activeConfig.fixedLabelWidth
+                    label: qsTr("Label width")
+                    reset: ({ node: labelsRow.activeGlobalConfig, setting: "labelWidth" })
+                    value: labelsRow.activeConfig.labelWidth
+                    from: 40
+                    to: 300
+                    stepSize: 10
+                    onMoved: v => labelsRow.setSetting("labelWidth", Math.round(v), "")
+                }
+
+                StepperRow {
+                    Layout.fillWidth: true
+                    visible: labelsRow.activeConfig.labelMode !== "none" && !labelsRow.activeConfig.fixedLabelWidth
+                    label: qsTr("Maximum label width")
+                    reset: ({ node: labelsRow.activeGlobalConfig, setting: "maxLabelWidth" })
+                    value: labelsRow.activeConfig.maxLabelWidth
+                    from: 40
+                    to: 400
+                    stepSize: 10
+                    onMoved: v => labelsRow.setSetting("maxLabelWidth", Math.round(v), "")
+                }
+            }
         }
     }
 }
