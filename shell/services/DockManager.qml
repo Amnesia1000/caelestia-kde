@@ -34,7 +34,8 @@ Singleton {
         GlobalConfig.dockPanel.pinnedApps,
         GlobalConfig.dockPanel.windowGrouping,
         GlobalConfig.dockPanel.currentDesktopOnly,
-        GlobalConfig.dockPanel.allMonitors
+        GlobalConfig.dockPanel.allMonitors,
+        GlobalConfig.dockPanel.syncPinnedApps
     ]
 
     // A dock is only worth rebuilding while something draws it.
@@ -59,8 +60,12 @@ Singleton {
         return root.dockId(source) === "dockPanel" ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
     }
 
+    function _pinnedNodeFor(source: string): var {
+        return GlobalConfig.dockPanel.syncPinnedApps ? GlobalConfig.dockPanel : root._configNodeFor(source);
+    }
+
     function _pinnedAppsFor(source: string): var {
-        return root._configNodeFor(source).pinnedApps || [];
+        return root._pinnedNodeFor(source).pinnedApps || [];
     }
 
     function _groupingFor(source: string): int {
@@ -446,7 +451,7 @@ Singleton {
         }
 
         if (changed)
-            root._configNodeFor(source).pinnedApps = pinned;
+            root._pinnedNodeFor(source).pinnedApps = pinned;
 
         rec.signature = "";
     }
@@ -479,7 +484,7 @@ Singleton {
     }
 
     function pinApp(id: string, source: string): void {
-        const targetNode = root._configNodeFor(source);
+        const targetNode = root._pinnedNodeFor(source);
         const current = [...(targetNode.pinnedApps || [])];
         if (!isPinned(id, source)) {
             current.push(id);
@@ -488,7 +493,7 @@ Singleton {
     }
 
     function unpinApp(id: string, source: string): void {
-        const targetNode = root._configNodeFor(source);
+        const targetNode = root._pinnedNodeFor(source);
         const current = (targetNode.pinnedApps || []).filter(item => !_matchesApp(item, id));
         targetNode.pinnedApps = current;
     }

@@ -17,14 +17,54 @@ ConnectedRect {
     property string targetDock: "panel"
     property bool paired: false
     property bool showPair: true
+    property bool showReset: true
+    property var resetProperties: []
 
     readonly property var activeConfig: root.targetDock === "bar" ? Config.bar.dock : Config.dockPanel
     readonly property var activeGlobalConfig: root.targetDock === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel
     readonly property bool isBarTarget: root.targetDock === "bar"
+    readonly property bool isDirty: {
+        if (!root.showReset || !root.resetProperties || root.resetProperties.length === 0)
+            return false;
+        const checkNode = (node, prop) => {
+            if (!node)
+                return false;
+            const cur = node[prop];
+            const def = node.descriptorFor(prop).defaultValue;
+            if (typeof cur === "number" && typeof def === "number")
+                return Math.abs(cur - def) > 0.005;
+            return cur !== def;
+        };
+        for (const p of root.resetProperties) {
+            const pName = typeof p === "string" ? p : p.panel;
+            const bName = typeof p === "string" ? p : p.bar;
+            if (root.paired) {
+                if (checkNode(Config.dockPanel, pName) || checkNode(Config.bar.dock, bName))
+                    return true;
+            } else if (checkNode(root.activeConfig, root.isBarTarget ? bName : pName)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     default property alias content: bodyLayout.data
 
     signal syncPair(string fromDock)
+    signal resetRequested(string targetDock)
+
+    function resetProps(props: var): void {
+        if (root.paired) {
+            for (const p of props) {
+                GlobalConfig.dockPanel.resetOption(p.panel ?? p);
+                GlobalConfig.bar.dock.resetOption(p.bar ?? p);
+            }
+            return;
+        }
+        const node = root.isBarTarget ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
+        for (const p of props)
+            node.resetOption(root.isBarTarget ? (p.bar ?? p) : (p.panel ?? p));
+    }
 
     function setSetting(prop: string, value: var, barProp: string): void {
         const bProp = barProp || prop;
@@ -136,6 +176,30 @@ ConnectedRect {
                 Tooltip {
                     target: pairBtn
                     text: root.paired ? qsTr("Unlink Panel and Bar settings") : qsTr("Link Panel and Bar settings")
+                }
+            }
+
+            IconButton {
+                id: resetBtn
+
+                visible: root.showReset
+                opacity: root.isDirty ? 1 : 0
+                disabled: !root.isDirty
+                activeFocusOnTab: root.isDirty
+                type: IconButton.Text
+                icon: "restore"
+                font: Tokens.font.icon.medium
+                padding: Tokens.padding.extraSmall
+                onClicked: {
+                    if (root.resetProperties && root.resetProperties.length > 0)
+                        root.resetProps(root.resetProperties);
+                    root.resetRequested(root.targetDock);
+                }
+                Layout.alignment: Qt.AlignVCenter
+
+                Tooltip {
+                    target: resetBtn
+                    text: root.paired ? qsTr("Reset Panel and Bar settings") : qsTr("Reset %1 settings").arg(root.isBarTarget ? qsTr("Bar") : qsTr("Panel"))
                 }
             }
         }

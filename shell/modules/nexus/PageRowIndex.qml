@@ -1682,6 +1682,13 @@ QtObject {
             subPage: "dockPanel"
         },
         {
+            label: qsTr("Sync pinned apps"),
+            description: qsTr("Share the same pinned applications list between Dock Panel and Bar Dock"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
             label: qsTr("Focus sessions"),
             description: qsTr("Turn notifications off by themselves on a schedule"),
             section: qsTr("Focus Sessions"),

@@ -88,6 +88,7 @@ PageBase {
                 icon: "grid_view"
                 label: qsTr("Window Management")
                 subtext: qsTr("Grouping, workspace filtering, and hover previews")
+                resetProperties: ["windowGrouping", "currentDesktopOnly", "allMonitors", "previewOnHover", "previewOnDesktop"]
 
                 onSyncPair: fromDock => {
                     const src = fromDock === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
@@ -147,6 +148,7 @@ PageBase {
                 icon: "apps"
                 label: qsTr("Icons & Launcher")
                 subtext: qsTr("Icon sizing and launcher button")
+                resetProperties: ["iconSize", { panel: "showLauncherIcon", bar: "showLauncher" }]
 
                 onSyncPair: fromDock => {
                     const src = fromDock === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
@@ -184,6 +186,7 @@ PageBase {
                 icon: "auto_awesome"
                 label: qsTr("Appearance & Magnification")
                 subtext: qsTr("Magnification, indicators, badges, and theme coloring")
+                resetProperties: ["magnification", "maxMagnification", "launchingStyle", "indicatorStyle", "showBadges", "recolourIcons"]
 
                 onSyncPair: fromDock => {
                     const src = fromDock === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
@@ -270,6 +273,7 @@ PageBase {
                 icon: "label"
                 label: qsTr("Labels")
                 subtext: qsTr("Display text label next to each dock application icon")
+                resetProperties: ["labelMode", "labelSize", "fixedLabelWidth", "labelWidth", "maxLabelWidth"]
 
                 onSyncPair: fromDock => {
                     const src = fromDock === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
@@ -341,6 +345,14 @@ PageBase {
                     stepSize: 10
                     onMoved: v => labelsRow.setSetting("maxLabelWidth", Math.round(v), "")
                 }
+            }
+
+            ToggleRow {
+                text: qsTr("Sync pinned apps")
+                subtext: qsTr("Share the same pinned applications list between Dock Panel and Bar Dock")
+                reset: ({ node: GlobalConfig.dockPanel, setting: "syncPinnedApps" })
+                checked: Config.dockPanel.syncPinnedApps
+                onToggled: GlobalConfig.dockPanel.syncPinnedApps = checked
             }
         }
     }
