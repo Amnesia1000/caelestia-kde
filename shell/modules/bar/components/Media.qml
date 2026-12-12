@@ -35,7 +35,6 @@ StyledRect {
     readonly property real progress: (root.player?.length ?? 0) > 0 ? Math.min(1, Math.max(0, root.player.position / root.player.length)) : 0
 
     readonly property real circleSize: Math.max(22, root.barThickness - Tokens.padding.extraSmall * 2)
-    readonly property int textMaxWidth: Math.round(root.maxLen * 6.2)
     readonly property font titleFont: Qt.font({
         family: Tokens.font.body.medium.family,
         pointSize: Tokens.font.body.medium.pointSize,
@@ -170,29 +169,11 @@ StyledRect {
             }
         }
 
-        TextMetrics {
-            id: titleMetrics
-
-            font: root.titleFont
-            text: root.trackTitle
-        }
-
-        TextMetrics {
-            id: sourceMetrics
-
-            font: root.sourceFont
-            text: root.sourceName
-        }
-
         ColumnLayout {
             id: textColumn
 
-            readonly property real textWidth: Math.min(root.textMaxWidth, Math.max(titleMetrics.advanceWidth, sourceMetrics.advanceWidth))
-
             visible: root.isHorizontal && root.showTitle
             Layout.alignment: Qt.AlignVCenter
-            Layout.preferredWidth: visible ? textWidth : 0
-            Layout.maximumWidth: visible ? textWidth : 0
             spacing: 0
 
             StyledText {
@@ -202,13 +183,13 @@ StyledRect {
                 text: root.trackTitle
                 font: root.titleFont
                 color: Colours.palette.m3onSurface
-                elide: Text.ElideRight
                 animate: true
             }
 
             StyledText {
                 id: sourceText
 
+                visible: titleText.implicitHeight + implicitHeight <= root.barThickness
                 Layout.fillWidth: true
                 text: root.sourceName
                 font: root.sourceFont
