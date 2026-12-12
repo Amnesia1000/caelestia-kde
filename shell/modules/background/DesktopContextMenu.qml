@@ -34,6 +34,10 @@ Controls.Menu {
             DesktopLayout.pasteRequested(root.screenName, root.attachTo.x, root.attachTo.y);
             return;
         }
+        if (entry.action === "CreateNewItem") {
+            DesktopLayout.controllerFor(root.screenName)?.createNew(entry.template, root.attachTo.x, root.attachTo.y);
+            return;
+        }
         if (entry.action === "AddWidget") {
             DesktopLayout.addWidgetRequested(root.screenName, root.attachTo.x, root.attachTo.y);
             return;
@@ -145,6 +149,31 @@ Controls.Menu {
 
             let key = (entry.id && entry.id.length > 0) ? entry.id : ("idx_" + i);
             nextEntryByKey[key] = entry;
+
+            if (entry.action === "CreateNew") {
+                const children = [];
+                const templates = NewFileTemplates.items;
+                for (let t = 0; t < templates.length; t++) {
+                    const childKey = key + "_" + t;
+                    const child = { action: "CreateNewItem", label: templates[t].label, icon: templates[t].icon, template: templates[t] };
+                    nextEntryByKey[childKey] = child;
+                    nextSubmenuKeys[childKey] = true;
+                    children.push(root.submenuEntry(childKey, child));
+                }
+
+                let item = root.itemPool[key];
+                if (!item) {
+                    item = menuItemComp.createObject(root);
+                    root.itemPool[key] = item;
+                }
+
+                item.text = entry.label;
+                item.icon = entry.icon || "add";
+                item.visible = Qt.binding(() => root.iconsShown);
+                item.submenu = children;
+                newArr.push(item);
+                continue;
+            }
 
             if (root.isGroupEntry(entry)) {
                 const children = [];
@@ -261,6 +290,7 @@ Controls.Menu {
     onExpandedChanged: {
         if (expanded) {
             DesktopLayout.refreshClipboard();
+            NewFileTemplates.refresh();
             refresh();
         }
     }
@@ -294,6 +324,14 @@ Controls.Menu {
         }
 
         target: ContextMenuStore
+    }
+
+    Connections {
+        function onItemsChanged() {
+            root.applyEntries(ContextMenuStore.entries, "templates_update");
+        }
+
+        target: NewFileTemplates
     }
 
     Component {
