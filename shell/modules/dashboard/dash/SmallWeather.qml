@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
 import qs.services
@@ -8,55 +9,74 @@ import qs.services
 Item {
     id: root
 
-    anchors.centerIn: parent
+    anchors.fill: parent
 
-    implicitWidth: icon.implicitWidth + info.implicitWidth + info.anchors.leftMargin
-    implicitHeight: Math.max(icon.implicitHeight, info.implicitHeight) + Tokens.padding.largeIncreased * 2
+    implicitWidth: contentRow.implicitWidth + Tokens.padding.largeIncreased * 2
+    implicitHeight: contentRow.implicitHeight + Tokens.padding.largeIncreased * 2
 
     Component.onCompleted: Weather.reload()
 
-    MaterialIcon {
-        id: icon
+    GridLayout {
+        id: contentRow
 
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.left: parent.left
-
-        animate: true
-        text: Weather.icon
-        color: Colours.palette.m3secondary
-        fontStyle: Tokens.font.icon.builders.extraLarge.scale(1.6).build()
-    }
-
-    Column {
-        id: info
-
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.left: icon.right
-        anchors.leftMargin: Tokens.spacing.largeIncreased
-
-        spacing: Tokens.spacing.extraSmall
+        anchors.centerIn: parent
+        columns: 3
+        rowSpacing: 2
+        columnSpacing: Tokens.spacing.medium
 
         StyledText {
-            anchors.horizontalCenter: parent.horizontalCenter
-
-            animate: true
-            text: Weather.temp
+            Layout.row: 0
+            Layout.column: 0
+            Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
+            text: Config.dashboard.showClockSeconds ? `${Time.hourStr}:${Time.minuteStr}:${Time.format("ss")}` : `${Time.hourStr}:${Time.minuteStr}`
             color: Colours.palette.m3primary
-            font: Tokens.font.headline.builders.medium.width(110).weight(Font.DemiBold).build()
+            font: Tokens.font.headline.builders.medium.weight(Font.Bold).build()
         }
 
         StyledText {
-            anchors.horizontalCenter: parent.horizontalCenter
+            Layout.row: 1
+            Layout.column: 0
+            Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
+            visible: Units.twelveHourClock
+            text: Time.amPmStr
+            color: Colours.palette.m3secondary
+            font: Tokens.font.body.builders.small.weight(Font.Bold).build()
+        }
 
-            animate: true
-            text: Weather.description
-            font: Tokens.font.body.small
+        StyledRect {
+            Layout.row: 0
+            Layout.column: 1
+            Layout.rowSpan: 2
+            Layout.preferredWidth: 1
+            Layout.preferredHeight: 40
+            Layout.alignment: Qt.AlignVCenter
+            color: Colours.palette.m3outlineVariant
+            opacity: 0.4
+        }
 
-            elide: Text.ElideRight
-            wrapMode: Text.WordWrap
-            maximumLineCount: 2
-            horizontalAlignment: Text.AlignHCenter
-            width: Math.min(implicitWidth, root.parent.width - icon.implicitWidth - info.anchors.leftMargin - Tokens.padding.extraLargeIncreased)
+        RowLayout {
+            Layout.row: 0
+            Layout.column: 2
+            Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
+            spacing: Tokens.spacing.small
+
+            MaterialIcon {
+                id: icon
+
+                Layout.alignment: Qt.AlignVCenter
+                animate: true
+                text: Weather.icon
+                color: Colours.palette.m3secondary
+                fontStyle: Tokens.font.icon.builders.large.build()
+            }
+
+            StyledText {
+                Layout.alignment: Qt.AlignVCenter
+                animate: true
+                text: Weather.temp
+                color: Colours.palette.m3secondary
+                font: Tokens.font.headline.builders.medium.weight(Font.Bold).build()
+            }
         }
     }
 }

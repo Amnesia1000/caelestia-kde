@@ -37,8 +37,26 @@ Item {
         }
     }
 
+    Connections {
+        target: root.facePicker
+
+        function onAccepted(): void {
+            pfp.path = "";
+            pfp.path = `${Paths.home}/.face`;
+        }
+    }
+
     Item {
-        id: pfpContainer
+        id: centeredContent
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.horizontalCenterOffset: 48
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: childrenRect.width
+
+        Item {
+            id: pfpContainer
 
         anchors.top: parent.top
         anchors.bottom: parent.bottom
@@ -100,6 +118,7 @@ Item {
                 id: pfp
 
                 anchors.fill: parent
+                cache: false
                 path: `${Paths.home}/.face`
             }
 
@@ -213,7 +232,7 @@ Item {
         anchors.leftMargin: Tokens.spacing.small
         anchors.verticalCenterOffset: Math.round(fontInfo.pointSize * 0.1)
 
-        text: qsTr("up %1").arg(SysInfo.uptime.split(",").slice(0, 2).join(","))
+        text: qsTr("up %1").arg(SysInfo.uptime.split(",").slice(0, 2).join(",").replace(/\s*(horas?|hours?)/gi, "h").replace(/\s*(minutos?|minutes?)/gi, "m").replace(/\s*(días?|days?)/gi, "d"))
         width: Tokens.sizes.dashboard.userWidth - x - Tokens.padding.extraLarge
         elide: Text.ElideRight
     }
@@ -285,6 +304,7 @@ Item {
                 maximumLineCount: Config.dashboard.showHyprlandSplash ? 2 : 1
                 elide: Text.ElideRight
             }
+        }
         }
     }
 }

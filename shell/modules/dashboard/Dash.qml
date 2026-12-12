@@ -24,7 +24,7 @@ GridLayout {
         Layout.fillHeight: true
         Layout.minimumHeight: 140
 
-        radius: Tokens.rounding.extraLarge
+        radius: Tokens.rounding.large
 
         User {
             id: user
@@ -41,7 +41,7 @@ GridLayout {
         Layout.preferredHeight: weather.implicitHeight
         Layout.minimumHeight: 140
 
-        radius: Tokens.rounding.extraLarge * 1.5
+        radius: Tokens.rounding.large
 
         SmallWeather {
             id: weather
@@ -50,24 +50,12 @@ GridLayout {
 
     Rect {
         Layout.row: 1
-        Layout.preferredWidth: dateTime.implicitWidth
-        Layout.fillHeight: true
-
-        radius: Tokens.rounding.large
-
-        DateTime {
-            id: dateTime
-        }
-    }
-
-    Rect {
-        Layout.row: 1
-        Layout.column: 1
-        Layout.columnSpan: 3
+        Layout.column: 0
+        Layout.columnSpan: 4
         Layout.fillWidth: true
         Layout.preferredHeight: calendar.implicitHeight
 
-        radius: Tokens.rounding.extraLarge
+        radius: Tokens.rounding.large
 
         Calendar {
             id: calendar
@@ -94,9 +82,11 @@ GridLayout {
         Layout.column: 5
         Layout.rowSpan: 2
         Layout.preferredWidth: media.implicitWidth
-        Layout.fillHeight: true
+        Layout.preferredHeight: media.implicitHeight
+        Layout.fillHeight: media.showVisual
+        Layout.alignment: Qt.AlignTop
 
-        radius: Tokens.rounding.extraLarge * 2
+        radius: Tokens.rounding.large
 
         Media {
             id: media

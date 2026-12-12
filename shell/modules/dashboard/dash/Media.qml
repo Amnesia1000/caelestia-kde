@@ -8,9 +8,11 @@ import Caelestia.Config
 import Caelestia.Services
 import qs.components
 import qs.components.controls
+import qs.components.effects
 import qs.components.widgets
 import qs.services
 import qs.utils
+import qs.modules.dashboard.media
 
 Item {
     id: root
@@ -32,7 +34,7 @@ Item {
     // as before.
     property bool extraButtons: false
 
-    // Lets embedders hide the gif block to compact the player.
+    // Lets embedders hide the visual block to compact the player.
     // Defaults to true, so the dashboard renders exactly as before.
     property bool showGif: true
 
@@ -60,6 +62,42 @@ Item {
         active: root.visible && (root.player?.isPlaying ?? false)
         sourceComponent: ServiceRef {
             service: Audio.beatTracker
+        }
+    }
+
+    Item {
+        id: ambientCard
+
+        anchors.fill: parent
+
+        layer.enabled: true
+        layer.effect: Mask {
+            maskSource: ambientMask
+
+            Rectangle {
+                id: ambientMask
+
+                layer.enabled: true
+                visible: false
+                implicitWidth: ambientCard.width
+                implicitHeight: ambientCard.height
+                radius: Tokens.rounding.large
+            }
+        }
+
+        AmbientGlow {
+            anchors.fill: parent
+            source: root.player ? Players.getArtUrl(root.player) : ""
+            active: Config.dashboard.ambientColor && !Colours.light
+            glowOpacity: Config.dashboard.ambientOpacity
+            useFallback: false
+            radius: Tokens.rounding.large
+            clip: true
+        }
+
+        BackgroundShapes {
+            anchors.fill: parent
+            player: root.player
         }
     }
 
