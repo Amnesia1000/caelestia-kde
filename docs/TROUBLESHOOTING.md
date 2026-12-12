@@ -7,6 +7,7 @@ Known failure modes, how to confirm the cause, and the command that repairs it.
 1. [Build & Compilation Issues](#1-build--compilation-issues)
 2. [Dependency & Package Issues](#2-dependency--package-issues)
 3. [Runtime Issues: Shell](#3-runtime-issues-shell)
+   1. [The Desktop Wallpaper Goes Black](#323-the-desktop-wallpaper-goes-black)
 4. [Runtime Issues: Lock Screen](#4-runtime-issues-lock-screen)
 5. [Configuration Issues](#5-configuration-issues)
 6. [Network & Proxy Issues](#6-network--proxy-issues)
@@ -768,6 +769,37 @@ shell itself does. Currency rates come from the sources `qalc` knows about and g
 when it cannot reach them; `qalc -e "20 usd in eur"` prints the rate it used when asked to
 show its work.
 
+### 3.23 The Desktop Wallpaper Goes Black
+
+The desktop is black while the bar, dock and widgets are still drawn, typically after a long
+uptime or after plasmashell was restarted. Nothing in the shell's own log looks wrong.
+
+**Cause:** with the default wallpaper engine there are two layers. If `skwd-walld` is running
+(or the engine is set to skwd/Plasma), the shell switches its own wallpaper layer off
+(`wallpaperEnabled: false`) and Plasma's skwd wallpaper plugin paints the desktop from frames
+streamed by a renderer process that plasmashell owns. Nothing restarts that renderer when it
+exits, and nothing reports it: the plugin keeps the last frame it got, and after a plasmashell
+restart it has none at all, which is the black desktop. See [7.10](#710-skwd-wall).
+
+**The shell repairs this itself.** While the external engine owns the desktop it checks for the
+renderer every ten seconds; when it has been missing for two checks it asks the daemon to apply
+the wallpaper again, which starts a fresh renderer (about half a minute, and it backs off if the
+daemon keeps failing). With *Nexus → About → Advanced → Debug Mode* on,
+`[wallpapers] the external wallpaper renderer is gone, re-applying` in `caelestia shell -l` is
+that repair.
+
+**If it stays black,** repair by hand and check which layer is meant to be drawing:
+
+```bash
+skwd-helm apply "$(caelestia shell wallpaper get)"   # start a renderer for the current wallpaper
+systemctl --user restart skwd-walld                  # if the daemon itself is not running
+caelestia shell -l | grep '\[wallpapers\]'           # whether the shell tried
+```
+
+If `wallpaperEnabled` is `true` in `~/.config/caelestia/shell.json`, the shell draws the
+wallpaper itself and this section does not apply. To hand the desktop back to Plasma instead,
+turn on *Nexus → Desktop → Desktop Settings → Disable Quickshell desktop*.
+
 ## 4. Runtime Issues: Lock Screen
 
 ### 4.1 Lock Screen Greeter Diagnostic
@@ -1324,6 +1356,11 @@ The service can take more than one restart to register after the first install. 
 ```bash
 skwd-wall-v2
 ```
+
+Each wallpaper is painted from a renderer process (`skwd-wall-still` for an image,
+`skwd-wall-vk` for a video) that the daemon starts and plasmashell reads frames from. Nothing
+restarts one that exits, so the shell watches for it while this engine owns the desktop and
+re-applies the wallpaper when it is gone; see [3.23](#323-the-desktop-wallpaper-goes-black).
 
 ## 8. Post-Install Issues
 
