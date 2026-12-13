@@ -49,7 +49,7 @@ Item {
 
     readonly property string newestText: {
         if (!root.hasNewest)
-            return UpdateChecker.checkingUpdates ? qsTr("Checking for updates…") : qsTr("No newer build known");
+            return "";
         const name = UpdateChecker.checkFailed ? qsTr("Newest known %1").arg(root.newestShort) : qsTr("Newest %1").arg(root.newestShort);
         if (root.versionMode || root.newestSubject === "") {
             const tail = root.newestMs > 0 ? root.ago(root.newestMs) : "";
@@ -149,6 +149,7 @@ Item {
                 }
 
                 StyledText {
+                    visible: root.shortLabel !== "" && text !== ""
                     text: root.versionMode ? qsTr("Installed") : qsTr("You're on")
                     font: Tokens.font.label.small
                     color: Colours.palette.m3onSurfaceVariant
