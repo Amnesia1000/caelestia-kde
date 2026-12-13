@@ -20,6 +20,8 @@ dir="$(state_dir)"
 mkdir -p "$dir"
 now="$(date +%s)"
 
+rm -f "$dir/progress"
+
 case "$1" in
     staged)
         printf 'staged|v2.9.0|0|0\n' > "$dir/staged-update"
