@@ -1,13 +1,13 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Effects
 import Quickshell.Services.Mpris
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.Services
 import qs.components
 import qs.components.controls
+import qs.components.images
 import qs.components.widgets
 import qs.services
 import qs.utils
@@ -233,32 +233,24 @@ Item {
         anchors.bottomMargin: Tokens.padding.large
         anchors.margins: Tokens.padding.extraLargeIncreased
 
-        AnimatedImage {
-            id: gif
-
+        Loader {
             anchors.fill: parent
-
-            playing: visible && (root.player?.isPlaying ?? false)
-            speed: Audio.beatTracker.bpm / Config.general.mediaGifSpeedAdjustment // qmllint disable unresolved-type
-            source: visible ? Paths.absolutePath(Config.paths.mediaGif) : ""
-            asynchronous: true
-            fillMode: AnimatedImage.PreserveAspectFit
-            visible: root.mediaVisual === DashboardMediaVisual.Media
+            active: root.showVisual && root.mediaVisual === DashboardMediaVisual.Media
+            sourceComponent: MediaView {
+                path: Config.paths.mediaGif
+                playing: visible && (root.player?.isPlaying ?? false)
+                speed: Audio.beatTracker.bpm / Config.general.mediaGifSpeedAdjustment // qmllint disable unresolved-type
+                colourise: Config.dashboard.colorizeMediaGif
+                colouriseColor: Colours.palette.m3primary
+            }
         }
 
-        MultiEffect {
-            anchors.fill: gif
-            source: gif
-
-            visible: Config.dashboard.colorizeMediaGif && root.mediaVisual === DashboardMediaVisual.Media
-            colorization: 1
-            colorizationColor: Colours.palette.m3primary
-        }
-
-        MediaShapes {
+        Loader {
             anchors.fill: parent
-            visible: root.mediaVisual === DashboardMediaVisual.Shapes
             active: root.showVisual && root.mediaVisual === DashboardMediaVisual.Shapes
+            sourceComponent: MediaShapes {
+                active: visible
+            }
         }
 
         Loader {

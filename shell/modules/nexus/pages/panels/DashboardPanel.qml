@@ -7,6 +7,7 @@ import M3Shapes
 import Caelestia.Config
 import qs.components
 import qs.components.controls
+import qs.components.filedialog
 import qs.services
 import qs.utils
 import qs.modules.nexus.common
@@ -86,7 +87,7 @@ PageBase {
         MenuItem {
             property int value: DashboardMediaVisual.Media
 
-            text: qsTr("GIF")
+            text: qsTr("Custom media")
         },
         MenuItem {
             property int value: DashboardMediaVisual.Shapes
@@ -207,9 +208,9 @@ PageBase {
             SelectRow {
                 Layout.fillWidth: true
                 label: qsTr("Media visual")
-                subtext: qsTr("Show under the media player: nothing, the animated GIF, audio-reactive shapes or a spinning vinyl")
+                subtext: qsTr("Item shown below media player")
                 fallbackIcon: "music_note"
-                fallbackText: qsTr("GIF")
+                fallbackText: qsTr("Custom media")
                 menuItems: root.mediaVisualItems
                 active: {
                     for (let i = 0; i < root.mediaVisualItems.length; i++) {
@@ -227,11 +228,33 @@ PageBase {
             ToggleRow {
                 Layout.fillWidth: true
                 visible: Config.dashboard.mediaVisual === DashboardMediaVisual.Media
-                text: qsTr("Recolor media GIF")
-                subtext: qsTr("Apply system theme colors to the media GIF")
+                text: qsTr("Recolor custom media")
+                subtext: qsTr("Apply system theme colors to the custom media")
                 reset: ({ node: GlobalConfig.dashboard, setting: "colorizeMediaGif" })
                 checked: Config.dashboard.colorizeMediaGif
                 onToggled: GlobalConfig.dashboard.colorizeMediaGif = checked
+            }
+
+            NavRow {
+                Layout.fillWidth: true
+                visible: Config.dashboard.mediaVisual === DashboardMediaVisual.Media
+                icon: "perm_media"
+                label: qsTr("Media file")
+                status: Config.paths.mediaGif ? Config.paths.mediaGif.split("/").pop() : qsTr("Select a media file...")
+                reset: ({ node: GlobalConfig.paths, setting: "mediaGif" })
+                onClicked: mediaGifDialog.open()
+
+                FileDialog {
+                    id: mediaGifDialog
+
+                    title: qsTr("Select media file")
+                    filterLabel: qsTr("Media files (Images, GIFs, Videos)")
+                    filters: [...Images.validImageExtensions, ...Images.validVideoExtensions]
+                    onAccepted: path => {
+                        GlobalConfig.paths.mediaGif = path;
+                        GlobalConfig.save();
+                    }
+                }
             }
 
             ToggleRow {

@@ -1228,20 +1228,20 @@ QtObject {
         },
         {
             label: qsTr("Media visual"),
-            description: qsTr("Show under the media player: nothing, the animated GIF, audio-reactive shapes or a spinning vinyl"),
+            description: qsTr("Item shown below media player"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
-            label: qsTr("Recolor media GIF"),
-            description: qsTr("Apply system theme colors to the media GIF"),
+            label: qsTr("Recolor custom media"),
+            description: qsTr("Apply system theme colors to the custom media"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
-            label: qsTr("Media GIF"),
+            label: qsTr("Media file"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
