@@ -367,10 +367,6 @@ Item {
 
             Item {
                 id: launcherItem
-
-                // Same hover source as the app tiles: the dock's single HoverHandler.
-                // The icon's own MouseArea hover got stuck after the pointer left it,
-                // leaving a small square fixed on the logo.
                 readonly property bool hovered: {
                     if (!dockHover.hovered)
                         return false;
