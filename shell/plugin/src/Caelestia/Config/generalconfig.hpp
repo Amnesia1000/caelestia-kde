@@ -65,7 +65,6 @@ class GeneralUpdates : public settings::ObjectNode {
 
     CONFIG_PROPERTY(int, holdDays, 2)
     CONFIG_PROPERTY(bool, autoStage, true)
-    CONFIG_PROPERTY(QString, applyPolicy, QStringLiteral("ask"))
     CONFIG_PROPERTY(QString, notifyPolicy, QStringLiteral("all"))
 };
 

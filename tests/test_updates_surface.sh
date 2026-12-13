@@ -544,6 +544,7 @@ test_the_notification_counts_what_the_page_counts() {
     assert_file_contains "$timer" 'for-each-ref' "the stable channel counts releases"
     assert_file_contains "$timer" 'CAELESTIA_NEWEST' "and names the newest one"
     assert_file_contains "$timer" 'INSTALLED_VERSION' "against the installed version"
+    assert_file_contains "$timer" 'notifyPolicy' "the notification policy is honoured"
 }
 
 test_a_package_cannot_choose_a_version() {

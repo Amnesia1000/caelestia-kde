@@ -14,6 +14,7 @@ if command -v jq >/dev/null && [ -f "$HOME/.config/caelestia/shell.json" ]; then
         exit 0
     fi
     CHECK_SYSTEM_UPDATES=$(jq -r '.general.checkSystemUpdates != false' "$HOME/.config/caelestia/shell.json" 2>/dev/null)
+    NOTIFY_POLICY=$(jq -r '.general.updates.notifyPolicy // "all"' "$HOME/.config/caelestia/shell.json" 2>/dev/null)
 fi
 
 STATE_CONFIG="$HOME/.config/quickshell/caelestia"
@@ -155,6 +156,28 @@ OLD_S=0
 
 if [ -f "$CACHE_FILE" ]; then
     read -r OLD_C OLD_S < "$CACHE_FILE"
+fi
+
+has_security_marker() {
+    local body=""
+    if [ "$BRANCH" = "main" ] && [ -n "$CAELESTIA_NEWEST" ]; then
+        body="$(git -C "$REPO" log -1 --format=%B "$CAELESTIA_NEWEST" 2>/dev/null || true)"
+    elif [ -n "${_localCommit:-}" ]; then
+        body="$(git -C "$REPO" log --format=%B "${_localCommit}..${BRANCH}" 2>/dev/null || true)"
+    fi
+    printf '%s' "$body" | grep -qiE 'cve-[0-9]+|security'
+}
+
+NOTIFY_POLICY="${NOTIFY_POLICY:-all}"
+if [ "$NOTIFY_POLICY" = "quiet" ]; then
+    mkdir -p "$(dirname "$CACHE_FILE")"
+    echo "$CAELESTIA_PENDING $SYSTEM_PENDING" > "$CACHE_FILE"
+    exit 0
+fi
+if [ "$NOTIFY_POLICY" = "security" ] && [ "$CAELESTIA_PENDING" -gt 0 ] && [ "$SYSTEM_PENDING" -eq 0 ] && ! has_security_marker; then
+    mkdir -p "$(dirname "$CACHE_FILE")"
+    echo "$CAELESTIA_PENDING $SYSTEM_PENDING" > "$CACHE_FILE"
+    exit 0
 fi
 
 if [ "$CAELESTIA_PENDING" -gt "${OLD_C:-0}" ] || [ "$SYSTEM_PENDING" -gt "${OLD_S:-0}" ]; then
