@@ -47,6 +47,8 @@ Singleton {
     readonly property bool reordering: _reorderActive
     readonly property var _screenNames: Screens.screens.map(s => s.name)
 
+    signal minimizeGeometriesDirty(string screen, string source)
+
     function dockId(source: string): string {
         return source === "bar" || source === "dockPanel" ? source : root.configuredDock;
     }
@@ -212,6 +214,7 @@ Singleton {
 
         _launching = built.launching;
         _screens = Object.assign({}, _screens);
+        root.minimizeGeometriesDirty(rec.screen, rec.source);
     }
 
     function _groupingMode(source: string): string {
@@ -338,11 +341,14 @@ Singleton {
     }
 
     function registerMinimizeAnchor(screen: string, source: string, item: var): void {
-        const key = `${screen || ""}|${root.dockId(source)}`;
-        if (item)
+        const src = root.dockId(source);
+        const key = `${screen || ""}|${src}`;
+        if (item) {
             root._minimizeAnchors[key] = item;
-        else
+            root.minimizeGeometriesDirty(screen || "", src);
+        } else {
             delete root._minimizeAnchors[key];
+        }
     }
 
     function activate(tile: var, source: string): void {
@@ -614,6 +620,8 @@ Singleton {
     }
 
     on_ScreenNamesChanged: root._syncScreens()
+    on_UseDockPanelChanged: root.minimizeGeometriesDirty("", "")
+    on_BarDockShownChanged: root.minimizeGeometriesDirty("", "")
 
     on_TileSettingsChanged: {
         root._pinnedCache = ({});

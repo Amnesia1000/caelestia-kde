@@ -39,6 +39,12 @@ Item {
     // for the model of this screen instead of a single shared one.
     readonly property string screenName: (root.bar && root.bar.screen) ? root.bar.screen.name : ""
 
+    function schedulePublishMinimizeGeometry(): void {
+        if (!root.visible || !DockManager._shown("bar"))
+            return;
+        Qt.callLater(root.publishMinimizeGeometry);
+    }
+
     function publishMinimizeGeometry(): void {
         const win = QsWindow.window;
         if (!win || listView.width <= 0 || listView.height <= 0)
@@ -141,9 +147,16 @@ Item {
     implicitWidth: bar.isHorizontal ? container.width : container.implicitWidth
     implicitHeight: bar.isHorizontal ? container.implicitHeight : container.height
 
+    onVisibleChanged: root.schedulePublishMinimizeGeometry()
+    onXChanged: root.schedulePublishMinimizeGeometry()
+    onYChanged: root.schedulePublishMinimizeGeometry()
+    onSpacingChanged: root.schedulePublishMinimizeGeometry()
+    onLauncherAdvanceChanged: root.schedulePublishMinimizeGeometry()
+
     Component.onCompleted: {
         if (root.bar && root.bar.screen)
             Visibilities.registerDock(root.bar.screen, root);
+        root.schedulePublishMinimizeGeometry();
     }
 
     Component.onDestruction: {
@@ -171,11 +184,21 @@ Item {
         }
     }
 
-    Timer {
-        interval: 500
-        repeat: true
-        running: root.visible
-        onTriggered: root.publishMinimizeGeometry()
+    Connections {
+        function onMinimizeGeometriesDirty(screen: string, source: string): void {
+            if ((!screen || screen === root.screenName) && (!source || source === "bar"))
+                root.schedulePublishMinimizeGeometry();
+        }
+
+        target: DockManager
+    }
+
+    Connections {
+        function onPositionChanged(): void {
+            root.schedulePublishMinimizeGeometry();
+        }
+
+        target: Config.bar
     }
 
     Connections {
@@ -267,6 +290,10 @@ Item {
         width: bar.isHorizontal ? Math.min(implicitWidth, Config.bar.dock.labelMode !== "none" ? availableSize : maxHorizontalSize) : implicitWidth
         height: !bar.isHorizontal ? Math.min(implicitHeight, maxVerticalSize) : implicitHeight
 
+        onXChanged: root.schedulePublishMinimizeGeometry()
+        onYChanged: root.schedulePublishMinimizeGeometry()
+        onItemSizeChanged: root.schedulePublishMinimizeGeometry()
+
         MouseArea {
             anchors.fill: parent
             acceptedButtons: Qt.RightButton
@@ -338,10 +365,26 @@ Item {
                     interactive: bar.isHorizontal ? contentWidth > width + 1 : contentHeight > height + 1
                     clip: false
 
-                    onContentWidthChanged: root.clampScroll()
-                    onWidthChanged: root.clampScroll()
-                    onContentHeightChanged: root.clampScroll()
-                    onHeightChanged: root.clampScroll()
+                    onXChanged: root.schedulePublishMinimizeGeometry()
+                    onYChanged: root.schedulePublishMinimizeGeometry()
+                    onContentXChanged: root.schedulePublishMinimizeGeometry()
+                    onContentYChanged: root.schedulePublishMinimizeGeometry()
+                    onContentWidthChanged: {
+                        root.clampScroll();
+                        root.schedulePublishMinimizeGeometry();
+                    }
+                    onWidthChanged: {
+                        root.clampScroll();
+                        root.schedulePublishMinimizeGeometry();
+                    }
+                    onContentHeightChanged: {
+                        root.clampScroll();
+                        root.schedulePublishMinimizeGeometry();
+                    }
+                    onHeightChanged: {
+                        root.clampScroll();
+                        root.schedulePublishMinimizeGeometry();
+                    }
 
                     add: Transition {
                         Anim { property: "scale"; from: 0.9; to: 1; type: Anim.FastSpatial }

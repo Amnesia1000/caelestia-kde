@@ -97,6 +97,12 @@ Item {
     readonly property int clampedWidth: isHorizontal ? clampedLength : clampedThickness
     readonly property int clampedHeight: isHorizontal ? clampedThickness : clampedLength
 
+    function schedulePublishMinimizeGeometry(): void {
+        if (!DockManager._shown("dockPanel") || DockManager.dock(root.screen.name, "dockPanel").count <= 0)
+            return;
+        Qt.callLater(root.publishMinimizeGeometry);
+    }
+
     function publishMinimizeGeometry(): void {
         const win = QsWindow.window;
         if (!win || listView.width <= 0 || listView.height <= 0)
@@ -173,6 +179,14 @@ Item {
                 listView.contentY = maxScroll;
         }
     }
+
+    onXChanged: root.schedulePublishMinimizeGeometry()
+    onYChanged: root.schedulePublishMinimizeGeometry()
+    onPositionChanged: root.schedulePublishMinimizeGeometry()
+    onItemSizeChanged: root.schedulePublishMinimizeGeometry()
+    onSpacingChanged: root.schedulePublishMinimizeGeometry()
+    onHasLauncherChanged: root.schedulePublishMinimizeGeometry()
+    Component.onCompleted: root.schedulePublishMinimizeGeometry()
 
     onPointerInReachChanged: {
         if (pointerInReach) {
@@ -443,10 +457,26 @@ Item {
                         interactive: root.isHorizontal ? contentWidth > width + 1 : contentHeight > height + 1
                         clip: false
 
-                        onContentWidthChanged: root.clampScroll()
-                        onWidthChanged: root.clampScroll()
-                        onContentHeightChanged: root.clampScroll()
-                        onHeightChanged: root.clampScroll()
+                        onXChanged: root.schedulePublishMinimizeGeometry()
+                        onYChanged: root.schedulePublishMinimizeGeometry()
+                        onContentXChanged: root.schedulePublishMinimizeGeometry()
+                        onContentYChanged: root.schedulePublishMinimizeGeometry()
+                        onContentWidthChanged: {
+                            root.clampScroll();
+                            root.schedulePublishMinimizeGeometry();
+                        }
+                        onWidthChanged: {
+                            root.clampScroll();
+                            root.schedulePublishMinimizeGeometry();
+                        }
+                        onContentHeightChanged: {
+                            root.clampScroll();
+                            root.schedulePublishMinimizeGeometry();
+                        }
+                        onHeightChanged: {
+                            root.clampScroll();
+                            root.schedulePublishMinimizeGeometry();
+                        }
 
                         add: Transition {
                             Anim {
@@ -600,11 +630,13 @@ Item {
         }
     }
 
-    Timer {
-        interval: 500
-        repeat: true
-        running: DockManager._shown("dockPanel") && DockManager.dock(root.screen.name, "dockPanel").count > 0
-        onTriggered: root.publishMinimizeGeometry()
+    Connections {
+        function onMinimizeGeometriesDirty(screen: string, source: string): void {
+            if ((!screen || screen === root.screen.name) && (!source || source === "dockPanel"))
+                root.schedulePublishMinimizeGeometry();
+        }
+
+        target: DockManager
     }
 
     Connections {

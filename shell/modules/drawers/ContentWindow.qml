@@ -1235,6 +1235,11 @@ StyledWindow {
             bottom: edgeWin.position === "bottom" || edgeWin.position === "left" || edgeWin.position === "right"
         }
 
+        onVisibleChanged: {
+            if (edgeWin.visible)
+                DockManager.minimizeGeometriesDirty(edgeWin.screen.name, edgeWin.source);
+        }
+
         Component.onCompleted: DockManager.registerMinimizeAnchor(edgeWin.screen.name, edgeWin.source, anchorItem)
         Component.onDestruction: DockManager.registerMinimizeAnchor(edgeWin.screen.name, edgeWin.source, null)
 
