@@ -378,26 +378,36 @@ StyledWindow {
                 Config.screen: root.screen.name
             }
         }
-        ShaderEffectSource {
-            id: overviewWallpaperSource
+        Loader {
+            anchors.fill: parent
+            active: overviewWallpaperLayer.visible
+            sourceComponent: Component {
+                Item {
+                    anchors.fill: parent
 
-            sourceItem: scaledWallpaperContainer
-            anchors.fill: parent
-            hideSource: false
-            visible: false
-        }
-        MultiEffect {
-            anchors.fill: parent
-            source: overviewWallpaperSource
-            autoPaddingEnabled: false
-            maskEnabled: true
-            maskSource: ShaderEffectSource {
-                sourceItem: maskContainer
-                hideSource: true
+                    ShaderEffectSource {
+                        id: overviewWallpaperSource
+
+                        sourceItem: scaledWallpaperContainer
+                        anchors.fill: parent
+                        hideSource: false
+                        visible: false
+                    }
+                    MultiEffect {
+                        anchors.fill: parent
+                        source: overviewWallpaperSource
+                        autoPaddingEnabled: false
+                        maskEnabled: true
+                        maskSource: ShaderEffectSource {
+                            sourceItem: maskContainer
+                            hideSource: true
+                        }
+                        blurEnabled: GlobalConfig.appearance.blur && GlobalConfig.overview.enableOverviewBlur
+                        blurMax: 64
+                        blur: 1.0
+                    }
+                }
             }
-            blurEnabled: GlobalConfig.appearance.blur && GlobalConfig.overview.enableOverviewBlur
-            blurMax: 64
-            blur: 1.0
         }
     }
     Item {
@@ -405,7 +415,7 @@ StyledWindow {
 
         anchors.fill: parent
         opacity: GlobalConfig.appearance.pitchBlack ? 1 : (Colours.transparency.enabled ? Colours.transparency.base : 1.0)
-        layer.enabled: true
+        layer.enabled: root.shadowOpacity > 0.01
         layer.effect: MultiEffect {
             shadowEnabled: true
             blurMax: 15
