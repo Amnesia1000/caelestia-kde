@@ -53,6 +53,15 @@ IconButton {
             root.latched = true;
     }
 
+    visible: root.active
+    opacity: root.dirty || root.latched ? 1 : 0
+    activeFocusOnTab: root.dirty || root.latched
+    disabled: !(root.dirty || root.latched)
+    icon: "restore"
+    Accessible.name: qsTr("Reset to default")
+    type: IconButton.Text
+    onClicked: root.reset()
+
     Connections {
         function onOverridesChanged(): void {
             if (!root.dirty)
@@ -62,12 +71,4 @@ IconButton {
         target: (!root.isCustom && root.options?.node) ? root.options.node : null
         ignoreUnknownSignals: true
     }
-    visible: root.active
-    opacity: root.dirty || root.latched ? 1 : 0
-    activeFocusOnTab: root.dirty || root.latched
-    disabled: !(root.dirty || root.latched)
-    icon: "restore"
-    Accessible.name: qsTr("Reset to default")
-    type: IconButton.Text
-    onClicked: root.reset()
 }

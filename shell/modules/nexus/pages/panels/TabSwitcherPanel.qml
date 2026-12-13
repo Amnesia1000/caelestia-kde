@@ -19,6 +19,7 @@ PageBase {
     property string switcherReverseKeybind: KeybindsModel.getKey("windowSwitcherReverse")
     readonly property bool isSwitcherOverridden: root.switcherKeybind !== "Alt+Tab"
     readonly property bool isSwitcherReverseOverridden: root.switcherReverseKeybind !== "Alt+Shift+Tab"
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).tabSwitch : GlobalConfig.tabSwitch
 
     readonly property list<MenuItem> layoutItems: [
         MenuItem {
@@ -40,8 +41,6 @@ PageBase {
         dialogLoader.item.targetItem = targetItem;
         dialogLoader.item.open();
     }
-
-    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).tabSwitch : GlobalConfig.tabSwitch
 
     title: qsTr("Window Switcher")
     isSubPage: true

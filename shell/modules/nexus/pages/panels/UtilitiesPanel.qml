@@ -13,6 +13,7 @@ PageBase {
     id: root
 
     readonly property bool drawerEnabled: Config.utilities.enabled
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).utilities : GlobalConfig.utilities
 
     readonly property var connectivityToggles: [
         { id: "wifi", label: qsTr("Wi-Fi") },
@@ -72,8 +73,6 @@ PageBase {
                     enabled: root.toggleEnabled(id)
                 }));
     }
-
-    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).utilities : GlobalConfig.utilities
 
     title: qsTr("Quick toggle panel")
     isSubPage: true
