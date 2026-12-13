@@ -38,8 +38,242 @@ function entry(fields) {
         url: fields.url || "",
         fullHash: fields.fullHash || "",
         isRelease: !!fields.isRelease,
-        isMerge: !!fields.isMerge
+        isMerge: !!fields.isMerge,
+        tags: fields.tags || [],
+        files: fields.files || [],
+        children: fields.children || [],
+        childCount: fields.childCount || 0,
+        prNumber: fields.prNumber || "",
+        prTitle: fields.prTitle || ""
     };
+}
+
+function titleFromSlug(slug) {
+    var tail = (slug || "").split("/").pop().replace(/[-_]+/g, " ").trim();
+    if (tail === "")
+        return "";
+    return tail.charAt(0).toUpperCase() + tail.slice(1);
+}
+
+function prFromSubject(subject) {
+    var text = subject || "";
+    var merge = /^Merge pull request #(\d+) from [^\/]+\/(.+)$/.exec(text);
+    if (merge)
+        return {
+            number: merge[1],
+            slug: merge[2].trim(),
+            title: titleFromSlug(merge[2])
+        };
+    var squash = /\(#(\d+)\)\s*$/.exec(text);
+    if (squash) {
+        var stripped = strippedSubject(text).replace(/\s*\(#\d+\)\s*$/, "").trim();
+        return {
+            number: squash[1],
+            slug: "",
+            title: stripped === "" ? "" : stripped.charAt(0).toUpperCase() + stripped.slice(1)
+        };
+    }
+    return null;
+}
+
+var areaNames = {
+    bar: "the bar",
+    dashboard: "the dashboard",
+    dock: "the dock",
+    launcher: "the launcher",
+    lock: "the lock screen",
+    nexus: "settings",
+    notifications: "notifications",
+    osd: "the on-screen display",
+    sidebar: "the sidebar",
+    backgrounds: "wallpapers",
+    services: "the shell services",
+    utilities: "utilities",
+    session: "the session screen",
+    components: "shell components",
+    plugin: "the shell plugin",
+    scripts: "scripts",
+    bin: "the updater",
+    matugen: "colours",
+    installer: "the installer",
+    translations: "translations",
+    docs: "docs",
+    tests: "tests"
+};
+
+function areaForPath(path) {
+    var parts = (path || "").split("/");
+    if (parts.length === 0 || parts[0] === "")
+        return "";
+    if (parts[0] === ".github")
+        return "CI";
+    if (parts[0] === "shell") {
+        if (parts[1] === "modules" && parts.length > 2)
+            return areaNames[parts[2]] || parts[2];
+        if (parts[1] === "plugin")
+            return areaNames.plugin;
+        if (parts[1] === "components" || parts[1] === "services" || parts[1] === "scripts" || parts[1] === "translations")
+            return areaNames[parts[1]] || parts[1];
+        return "the shell";
+    }
+    if (parts[0] === "src" && parts.length > 1)
+        return areaNames[parts[1]] || parts[1];
+    return areaNames[parts[0]] || parts[0];
+}
+
+function areasForPaths(paths) {
+    var counts = {};
+    for (var i = 0; i < (paths || []).length; i++) {
+        var area = areaForPath(paths[i]);
+        if (area === "")
+            continue;
+        counts[area] = (counts[area] || 0) + 1;
+    }
+    var out = [];
+    for (var key in counts)
+        out.push({
+            area: key,
+            count: counts[key]
+        });
+    out.sort(function(a, b) {
+        if (b.count !== a.count)
+            return b.count - a.count;
+        return a.area < b.area ? -1 : 1;
+    });
+    return out;
+}
+
+function leafTypes(item) {
+    if (item.children && item.children.length > 0) {
+        var types = [];
+        for (var i = 0; i < item.children.length; i++) {
+            var type = commitTypeName(item.children[i].subject);
+            if (type !== "")
+                types.push(type);
+        }
+        return types;
+    }
+    return item.type === "" ? [] : [item.type];
+}
+
+function summariseChanges(entries) {
+    var summary = {
+        total: 0,
+        features: 0,
+        fixes: 0,
+        faster: 0,
+        other: 0,
+        files: 0,
+        areas: []
+    };
+    var files = {};
+    var allFiles = [];
+    for (var i = 0; i < entries.length; i++) {
+        var item = entries[i];
+        summary.total++;
+        var types = leafTypes(item);
+        var seen = {};
+        for (var t = 0; t < types.length; t++) {
+            var type = types[t];
+            if (seen[type])
+                continue;
+            seen[type] = true;
+            if (type === "feat")
+                summary.features++;
+            else if (type === "fix")
+                summary.fixes++;
+            else if (type === "perf")
+                summary.faster++;
+            else
+                summary.other++;
+        }
+        for (var f = 0; f < (item.files || []).length; f++) {
+            var path = item.files[f];
+            if (files[path])
+                continue;
+            files[path] = true;
+            allFiles.push(path);
+        }
+    }
+    summary.files = allFiles.length;
+    summary.areas = areasForPaths(allFiles);
+    return summary;
+}
+
+function dayStart(ms) {
+    if (!ms || ms <= 0)
+        return 0;
+    var date = new Date(ms);
+    date.setHours(0, 0, 0, 0);
+    return date.getTime();
+}
+
+function withDays(rows) {
+    var out = [];
+    var lastDay = 0;
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        if (row.kind === "entry" || row.kind === "pull") {
+            var day = dayStart(row.entry.dateMs);
+            if (day > 0 && day !== lastDay) {
+                out.push({
+                    kind: "day",
+                    dayMs: day
+                });
+                lastDay = day;
+            }
+        }
+        out.push(row);
+    }
+    return out;
+}
+
+function dedupeChildren(rows) {
+    var seen = {};
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        if (row.kind !== "pull" || !row.entry || !row.entry.children || row.entry.children.length === 0)
+            continue;
+        var kept = [];
+        for (var c = 0; c < row.entry.children.length; c++) {
+            var child = row.entry.children[c];
+            if (seen[child.hash])
+                continue;
+            seen[child.hash] = true;
+            kept.push(child);
+        }
+        if (kept.length !== row.entry.children.length)
+            row.entry = Object.assign({}, row.entry, {
+                children: kept
+            });
+    }
+    return rows;
+}
+
+function copyDigest(sentence, rows) {
+    var lines = [sentence];
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        if (row.kind === "day")
+            continue;
+        if (row.kind === "divider") {
+            lines.push("");
+            lines.push("-- your build " + (row.entry !== null && row.entry !== undefined ? row.entry.label : ""));
+            continue;
+        }
+        if (row.entry === undefined || row.entry === null)
+            continue;
+        if (row.kind === "pull") {
+            lines.push("- PR #" + row.entry.prNumber + " " + row.entry.prTitle + " (" + row.entry.childCount + " commits)");
+            continue;
+        }
+        if (row.entry.isRelease) {
+            lines.push("- " + row.entry.label + " released");
+            continue;
+        }
+        lines.push("- " + row.entry.title);
+    }
+    return lines.join("\n");
 }
 
 function releaseEntries(versions, currentVersion, commits) {
@@ -119,18 +353,25 @@ function commitEntries(commits, installedHash, offBranch) {
             state = "past";
 
         var isMerge = !!commit.isMerge;
+        var pr = prFromSubject(commit.subject);
         entries.push(entry({
             id: commit.hash,
             label: commit.hash,
             state: state,
-            title: isMerge ? mergeSubject(commit.subject) : strippedSubject(commit.subject),
+            title: pr !== null && pr.title !== "" ? pr.title : (isMerge ? mergeSubject(commit.subject) : strippedSubject(commit.subject)),
             type: commitTypeName(commit.subject),
             subject: commit.subject,
             author: commit.author,
             date: commit.date,
             dateMs: commit.dateMs || 0,
             fullHash: commit.fullHash || "",
-            isMerge: isMerge
+            isMerge: isMerge,
+            tags: commit.tags || [],
+            files: commit.files || [],
+            children: commit.children || [],
+            childCount: commit.childCount || 0,
+            prNumber: pr === null ? "" : pr.number,
+            prTitle: pr === null ? "" : pr.title
         }));
     }
     return entries;
@@ -204,7 +445,7 @@ function historyRows(entries, options) {
         for (var r = 0; r < shownRecent.length; r++)
             recentRows.push(entryRow(shownRecent[r], false, false));
         return {
-            rows: recentRows,
+            rows: withDays(dedupeChildren(recentRows)),
             newerCount: 0,
             olderCount: 0,
             recentCount: recent.length,
@@ -240,7 +481,7 @@ function historyRows(entries, options) {
     }
 
     return {
-        rows: rows,
+        rows: withDays(dedupeChildren(rows)),
         newerCount: newer.length,
         olderCount: older.length,
         recentCount: 0,
@@ -255,11 +496,23 @@ function historyRows(entries, options) {
 
 function entryRow(item, isNewer, isOlder) {
     return {
-        kind: "entry",
+        kind: item.prNumber !== "" ? "pull" : "entry",
         entry: item,
         isNewer: isNewer,
         isOlder: isOlder,
         isHousekeeping: isInternal(item)
+    };
+}
+
+function identityFromCommit(commit, fallbackShort) {
+    var pr = prFromSubject(commit.subject);
+    var subject = pr !== null && pr.title !== "" ? pr.title : (commit.isMerge ? mergeSubject(commit.subject) : strippedSubject(commit.subject));
+    return {
+        short: commit.hash || fallbackShort,
+        fullHash: commit.fullHash || "",
+        subject: subject,
+        author: commit.author || "",
+        dateMs: commit.dateMs || 0
     };
 }
 
@@ -272,15 +525,8 @@ function installedIdentity(commits, installedFullHash) {
         var match = full !== "" && (full === installedFullHash || full.indexOf(installedFullHash) === 0);
         if (!match && commit.hash === installedFullHash)
             match = true;
-        if (!match)
-            continue;
-        return {
-            short: commit.hash || installedFullHash.substring(0, 7),
-            fullHash: full,
-            subject: commit.isMerge ? mergeSubject(commit.subject) : strippedSubject(commit.subject),
-            author: commit.author || "",
-            dateMs: commit.dateMs || 0
-        };
+        if (match)
+            return identityFromCommit(commit, installedFullHash.substring(0, 7));
     }
     return null;
 }
@@ -291,13 +537,7 @@ function newestIdentity(commits) {
     for (var i = 0; i < commits.length; i++) {
         if (!commits[i].fullHash)
             continue;
-        return {
-            short: commits[i].hash || "",
-            fullHash: commits[i].fullHash,
-            subject: commits[i].isMerge ? mergeSubject(commits[i].subject) : strippedSubject(commits[i].subject),
-            author: commits[i].author || "",
-            dateMs: commits[i].dateMs || 0
-        };
+        return identityFromCommit(commits[i], "");
     }
     return null;
 }

@@ -157,9 +157,87 @@ assert.strictEqual(out.newerCount, 0);
     check_js "revealing housekeeping marks those rows" "$MODEL" "Model" "
 const entries = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: $commits, installedCommitHash: 'n1'});
 const out = Model.historyRows(entries, {showHousekeeping: true, expanded: true});
-assert.strictEqual(out.rows.filter(r => r.kind === 'entry').length, 4);
+assert.strictEqual(out.rows.filter(r => r.kind === 'entry' || r.kind === 'pull').length, 4);
 assert.strictEqual(out.rows.filter(r => r.isHousekeeping).length, 3, 'so the row can be muted rather than dropped');
 "
+}
+test_the_digest_says_what_changed_not_just_how_many() {
+    check_js "a pull request reads as its number, title and size" "$MODEL" "Model" "
+const merge = Model.prFromSubject('Merge pull request #1512 from caelestia-kde/fix/screenshot-notification-language');
+assert.strictEqual(merge.number, '1512');
+assert.strictEqual(merge.title, 'Screenshot notification language', 'the branch slug becomes a sentence');
+assert.strictEqual(Model.prFromSubject('feat(bar): add tray (#1500)').number, '1500', 'a squash merge is recognised by its suffix');
+assert.strictEqual(Model.prFromSubject('fix: no pull request here'), null);
+assert.strictEqual(Model.prFromSubject(''), null);
+"
+
+    check_js "areas are named the way a reader talks about the shell" "$MODEL" "Model" "
+assert.strictEqual(Model.areaForPath('shell/modules/bar/Bar.qml'), 'the bar');
+assert.strictEqual(Model.areaForPath('shell/modules/nexus/pages/UpdatesPage.qml'), 'settings');
+assert.strictEqual(Model.areaForPath('.github/workflows/ci.yml'), 'CI');
+assert.strictEqual(Model.areaForPath('src/bin/caelestia-update'), 'the updater');
+assert.strictEqual(Model.areaForPath('docs/TROUBLESHOOTING.md'), 'docs');
+const areas = Model.areasForPaths(['shell/modules/bar/A.qml','shell/modules/bar/B.qml','docs/x.md']);
+assert.deepStrictEqual(areas.map(a => a.area + ':' + a.count), ['the bar:2','docs:1']);
+"
+
+    check_js "the summary counts types and files" "$MODEL" "Model" "
+const commits = [
+    {hash:'c1',fullHash:'c1',subject:'feat(bar): one',author:'a',date:'today',files:['shell/modules/bar/A.qml'],tags:[],children:[],childCount:0},
+    {hash:'c2',fullHash:'c2',subject:'fix: two',author:'a',date:'today',files:['docs/x.md'],tags:[],children:[],childCount:0},
+    {hash:'c3',fullHash:'c3',subject:'chore: three',author:'a',date:'today',files:[],tags:[],children:[],childCount:0}
+];
+const entries = Model.deriveEntries({versionSummaryMode:false, availableVersions:[], currentVersion:'unknown', commits: commits, installedCommitHash:'zzz'});
+const summary = Model.summariseChanges(entries.filter(e => e.state === 'available'));
+assert.strictEqual(summary.features, 1);
+assert.strictEqual(summary.fixes, 1);
+assert.strictEqual(summary.other, 1);
+assert.strictEqual(summary.files, 2, 'files are counted once across the list');
+"
+
+    check_js "days group the list" "$MODEL" "Model" "
+const now = Date.now();
+const commits = [
+    {hash:'a',fullHash:'a',subject:'feat: now',author:'a',date:'today',dateMs: now, files:[],tags:[],children:[],childCount:0},
+    {hash:'b',fullHash:'b',subject:'feat: yesterday',author:'a',date:'today',dateMs: now - 86400000, files:[],tags:[],children:[],childCount:0}
+];
+const entries = Model.deriveEntries({versionSummaryMode:false, availableVersions:[], currentVersion:'unknown', commits: commits, installedCommitHash:'zzz'});
+const out = Model.historyRows(entries, {limit: 5});
+assert.deepStrictEqual(out.rows.map(r => r.kind), ['day','entry','day','entry'], 'each day is announced once');
+"
+
+    check_js "the copied digest reads as text" "$MODEL" "Model" "
+const rows = [
+    {kind:'day', dayMs: 0},
+    {kind:'pull', entry:{prNumber:'12', prTitle:'Reduce comment churn', childCount:2, title:'Reduce comment churn'}},
+    {kind:'entry', entry:{title:'restore dock context metrics', label:'abc'}},
+    {kind:'divider', entry:{label:'a81770e'}}
+];
+const text = Model.copyDigest('2 commits since v2.8.0', rows);
+assert.ok(text.startsWith('2 commits since v2.8.0'), 'the sentence leads');
+assert.ok(text.includes('- PR #12 Reduce comment churn (2 commits)'));
+assert.ok(text.includes('- restore dock context metrics'));
+assert.ok(text.includes('-- your build a81770e'));
+"
+
+    check_js "a commit is only listed under the pull request that landed it" "$MODEL" "Model" "
+const commits = [
+    {hash:'m1',fullHash:'m1',subject:'Merge pull request #2 from x/feat/two',author:'a',date:'today',dateMs:2000,files:[],tags:[],children:[{hash:'c1',subject:'fix: shared'},{hash:'c2',subject:'fix: only two'}],childCount:2},
+    {hash:'m0',fullHash:'m0',subject:'Merge pull request #1 from x/feat/one',author:'a',date:'today',dateMs:1000,files:[],tags:[],children:[{hash:'c1',subject:'fix: shared'}],childCount:1}
+];
+const entries = Model.deriveEntries({versionSummaryMode:false, availableVersions:[], currentVersion:'unknown', commits: commits, installedCommitHash:'zzz'});
+const out = Model.historyRows(entries, {limit: 5});
+const pulls = out.rows.filter(r => r.kind === 'pull');
+assert.strictEqual(pulls.length, 2);
+assert.deepStrictEqual(pulls[0].entry.children.map(c => c.hash), ['c1','c2'], 'the newest pull request keeps both');
+assert.deepStrictEqual(pulls[1].entry.children, [], 'the older one does not repeat a commit it inherited');
+assert.deepStrictEqual(entries[1].children.map(c => c.hash), ['c1'], 'and the entries themselves are untouched');
+"
+
+    assert_file_contains "$HISTORY" 'qsTr("Copy digest")' "the digest can be pasted into a bug report"
+    assert_file_contains "$HISTORY" 'qsTr("View PR")' "a pull request links to the PR"
+    assert_file_contains "$HISTORY" 'qsTr("View merge commit")' "and to the merge itself"
+    assert_file_contains "$HISTORY" 'qsTr("Today")' "days are named in words"
 }
 
 test_the_identity_names_the_build_you_are_on() {
@@ -243,7 +321,7 @@ assert.strictEqual(Model.previewEntry(entries, ''), null);
 
 test_every_entry_field_always_exists() {
     check_js "one shape for both modes" "$MODEL" "Model" "
-const fields = ['author','date','dateMs','details','fullHash','id','isMerge','isRelease','label','state','subject','title','type','url'];
+const fields = ['author','childCount','children','date','dateMs','details','files','fullHash','id','isMerge','isRelease','label','prNumber','prTitle','state','subject','tags','title','type','url'];
 const releases = Model.deriveEntries({versionSummaryMode: true, availableVersions: ['2.0.0'], currentVersion: '1.0.0', commits: [], installedCommitHash: ''});
 const commits = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: [$(commit zz 'chore: x')], installedCommitHash: ''});
 for (const entry of [releases[0], commits[0]])

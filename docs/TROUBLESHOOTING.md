@@ -1648,6 +1648,23 @@ If the card says **Newest known** instead of **Newest**, the last check could no
 GitHub, so the newest revision it reports is as old as the last successful check named
 beside it. That is a stale answer, not an error in your install.
 
+**What changed** groups the list by day, marks the row where a release was cut, and folds
+each pull request into one row:
+
+```
+Reduce comment churn                      PR #1555 · 5 commits · 2 h ago
+restore dock context font metrics         fe848782cf · 2 h ago · Solanaceae   Fixed
+```
+
+Opening a merged row lists the commits that PR landed, the files it touched
+(`7 files · the bar, the dashboard`) and offers **View PR** and **View merge commit**.
+The line above the list counts what is in it — `62 changes since your build · 3 new,
+20 fixed, 39 other` — **Copy digest** puts that and the visible rows on the clipboard.
+
+There are no added/removed line counts, on purpose: the update clone is
+`--filter=blob:none`, so computing them would fetch file contents from GitHub for every
+row. File names come from the trees the clone already has.
+
 ## 11. Diagnostic Commands Reference
 
 ### System State Checks

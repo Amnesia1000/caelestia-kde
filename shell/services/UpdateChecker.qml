@@ -39,6 +39,15 @@ Singleton {
         return root.installedCommitHash.substring(0, 7);
     }
     readonly property int loadedCommitCount: root.commits.length
+    property string sinceTag: ""
+    property int sinceCount: 0
+    property var rangeCounts: ({
+        total: 0,
+        features: 0,
+        fixes: 0,
+        faster: 0,
+        other: 0
+    })
 
     property bool packagedUpdate: false
 
@@ -447,11 +456,13 @@ PY
 else
     DEV_LOG_LIMIT=10
     DEV_SKIP=0
-    git -C "$REPO" log --format="COMMIT%x1f%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1f%P" --skip="$DEV_SKIP" -n "$((DEV_LOG_LIMIT + 1))" "$CURRENT_BRANCH" 2>/dev/null | awk -v lim="$DEV_LOG_LIMIT" '
-        NR <= lim { print }
-        NR > lim { more = 1 }
-        END { if (more) print "MORE|1"; else print "MORE|0" }
-    '
+    git -C "$REPO" log --format="COMMIT%x1f%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1f%P%x1f%d" --name-only --skip="$DEV_SKIP" -n "$DEV_LOG_LIMIT" "$CURRENT_BRANCH" 2>/dev/null | awk '/^COMMIT/ {print; next} NF {print "PATH\t" $0}'
+    git -C "$REPO" log --merges --format="%H" --skip="$DEV_SKIP" -n "$DEV_LOG_LIMIT" "$CURRENT_BRANCH" 2>/dev/null | while IFS= read -r merge; do
+        [ -n "$merge" ] || continue
+        MERGE_COUNT="$(git -C "$REPO" rev-list --count --no-merges "$merge^1..$merge" 2>/dev/null || echo 0)"
+        printf 'PRCOUNT\037%s\037%s\n' "$merge" "$MERGE_COUNT"
+        git -C "$REPO" log --no-merges --format="PRCHILD%x1f$merge%x1f%h%x1f%s%x1f%an" -n 6 "$merge^1..$merge" 2>/dev/null
+    done
     if [ -n "$LOCAL_COMMIT" ] && git -C "$REPO" merge-base --is-ancestor "$LOCAL_COMMIT" "$CURRENT_BRANCH" 2>/dev/null; then
         AHEAD_COUNT="$(git -C "$REPO" rev-list --count "$LOCAL_COMMIT..$CURRENT_BRANCH" 2>/dev/null || echo 0)"
     else
@@ -459,10 +470,21 @@ else
     fi
     [ -n "$AHEAD_COUNT" ] || AHEAD_COUNT=0
     echo "AHEAD|$AHEAD_COUNT"
+    if [ "$AHEAD_COUNT" -gt "$DEV_LOG_LIMIT" ]; then echo "MORE|1"; else echo "MORE|0"; fi
+    if [ "$AHEAD_COUNT" -gt 0 ] && [ -n "$LOCAL_COMMIT" ]; then
+        git -C "$REPO" log --no-merges --format='%s' "$LOCAL_COMMIT..$CURRENT_BRANCH" 2>/dev/null | awk -F'[(:!]' '
+            { n++; t = $1; if (t == "feat") f++; else if (t == "fix") x++; else if (t == "perf") p++; else o++ }
+            END { printf "DIGEST|%d|%d|%d|%d|%d\n", n+0, f+0, x+0, p+0, o+0 }
+        '
+    fi
+    SINCE_TAG="$(git -C "$REPO" describe --tags --abbrev=0 "$CURRENT_BRANCH" 2>/dev/null || true)"
+    if [ -n "$SINCE_TAG" ]; then
+        echo "SINCE|$SINCE_TAG|$(git -C "$REPO" rev-list --count "$SINCE_TAG..$CURRENT_BRANCH" 2>/dev/null || echo 0)"
+    fi
     LOCAL_FULL="$(git -C "$REPO" rev-parse --verify --quiet "$LOCAL_COMMIT^{commit}" 2>/dev/null || true)"
     if [ -n "$LOCAL_FULL" ] && git -C "$REPO" merge-base --is-ancestor "$LOCAL_FULL" "$CURRENT_BRANCH" 2>/dev/null; then
         if ! git -C "$REPO" rev-list -n "$DEV_LOG_LIMIT" "$CURRENT_BRANCH" 2>/dev/null | grep -qx "$LOCAL_FULL"; then
-            git -C "$REPO" log -1 --format="LOCAL_COMMIT%x1f%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1f%P" "$LOCAL_FULL" 2>/dev/null || true
+            git -C "$REPO" log -1 --format="LOCAL_COMMIT%x1f%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1f%P%x1f%d" "$LOCAL_FULL" 2>/dev/null || true
         fi
     fi
     echo "LOCAL|$LOCAL_COMMIT"
@@ -491,11 +513,15 @@ BRANCH="$1"
 SKIP="$2"
 LIMIT="$3"
 [ -d "$REPO" ] || exit 0
-git -C "$REPO" log --format="COMMIT%x1f%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1f%P" --skip="$SKIP" -n "$((LIMIT + 1))" "$BRANCH" 2>/dev/null | awk -v lim="$LIMIT" '
-    NR <= lim { print }
-    NR > lim { more = 1 }
-    END { if (more) print "MORE|1"; else print "MORE|0" }
-'
+git -C "$REPO" log --format="COMMIT%x1f%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1f%P%x1f%d" --name-only --skip="$SKIP" -n "$LIMIT" "$BRANCH" 2>/dev/null | awk '/^COMMIT/ {print; next} NF {print "PATH\t" $0}'
+git -C "$REPO" log --merges --format="%H" --skip="$SKIP" -n "$LIMIT" "$BRANCH" 2>/dev/null | while IFS= read -r merge; do
+    [ -n "$merge" ] || continue
+    MERGE_COUNT="$(git -C "$REPO" rev-list --count --no-merges "$merge^1..$merge" 2>/dev/null || echo 0)"
+    printf 'PRCOUNT\037%s\037%s\n' "$merge" "$MERGE_COUNT"
+    git -C "$REPO" log --no-merges --format="PRCHILD%x1f$merge%x1f%h%x1f%s%x1f%an" -n 6 "$merge^1..$merge" 2>/dev/null
+done
+TOTAL="$(git -C "$REPO" rev-list --count "$BRANCH" 2>/dev/null || echo 0)"
+if [ "$TOTAL" -gt "$((SKIP + LIMIT))" ]; then echo "MORE|1"; else echo "MORE|0"; fi
 `;
         moreCommitsProcess.command = ["bash", "-c", moreCmd, "load-more", root.currentBranch, String(root.devCommitOffset), String(root.devCommitLimit)];
         moreCommitsProcess.running = true;
@@ -579,6 +605,17 @@ fi
                     const lines = text.trim().split("\n");
                     const parsedCommits = [];
                     const parsedVersions = [];
+                    const byHash = new Map();
+                    let lastCommit = null;
+                    let parsedSinceTag = "";
+                    let parsedSinceCount = 0;
+                    let parsedRangeCounts = {
+                        total: 0,
+                        features: 0,
+                        fixes: 0,
+                        faster: 0,
+                        other: 0
+                    };
                     let parsedPendingCount = 0;
                     let parsedHasUpdate = false;
                     let parsedVersionSummaryMode = root.currentBranch === "main";
@@ -676,17 +713,75 @@ fi
                             const parentsField = (parts[6] || "").trim();
                             const parentCount = parentsField === "" ? 0 : parentsField.split(/\s+/).length;
                             const parsedDate = Date.parse(parts[5]);
-                            parsedCommits.push({
+                            const decorations = parts[7] || "";
+                            const tags = [];
+                            const tagPattern = /tag:\s*([^,)]+)/g;
+                            let tagMatch;
+                            while ((tagMatch = tagPattern.exec(decorations)) !== null)
+                                tags.push(tagMatch[1].trim());
+                            lastCommit = {
                                 hash: parts[2] || "",
                                 fullHash: parts[1] || "",
                                 subject: parts[3] || "",
                                 author: parts[4] || "",
                                 date: isNaN(parsedDate) ? "" : new Date(parsedDate).toLocaleString(Qt.locale(), Locale.ShortFormat),
                                 dateMs: isNaN(parsedDate) ? 0 : parsedDate,
-                                isMerge: parentCount > 1
-                            });
+                                isMerge: parentCount > 1,
+                                tags: tags,
+                                files: [],
+                                children: [],
+                                childCount: 0
+                            };
+                            parsedCommits.push(lastCommit);
+                            if (lastCommit.fullHash !== "")
+                                byHash.set(lastCommit.fullHash, lastCommit);
                             if (line.startsWith("COMMIT\u001f"))
                                 parsedCommitCount++;
+                            continue;
+                        }
+                        if (line.startsWith("PATH\t")) {
+                            if (lastCommit !== null)
+                                lastCommit.files.push(line.substring(5));
+                            continue;
+                        }
+                        if (line.startsWith("PRCOUNT\u001f")) {
+                            const parts = line.split("\u001f");
+                            const target = byHash.get(parts[1]);
+                            const count = parseInt(parts[2]);
+                            if (target !== undefined)
+                                target.childCount = isNaN(count) ? 0 : count;
+                            continue;
+                        }
+                        if (line.startsWith("PRCHILD\u001f")) {
+                            const parts = line.split("\u001f");
+                            const target = byHash.get(parts[1]);
+                            if (target !== undefined) {
+                                target.children.push({
+                                    hash: parts[2] || "",
+                                    subject: parts[3] || "",
+                                    author: parts[4] || ""
+                                });
+                                if (target.childCount < target.children.length)
+                                    target.childCount = target.children.length;
+                            }
+                            continue;
+                        }
+                        if (line.startsWith("SINCE|")) {
+                            const parts = line.split("|");
+                            parsedSinceTag = parts[1] || "";
+                            const count = parseInt(parts[2]);
+                            parsedSinceCount = isNaN(count) ? 0 : count;
+                            continue;
+                        }
+                        if (line.startsWith("DIGEST|")) {
+                            const parts = line.split("|");
+                            parsedRangeCounts = {
+                                total: parseInt(parts[1]) || 0,
+                                features: parseInt(parts[2]) || 0,
+                                fixes: parseInt(parts[3]) || 0,
+                                faster: parseInt(parts[4]) || 0,
+                                other: parseInt(parts[5]) || 0
+                            };
                             continue;
                         }
                         if (line.startsWith("LOCAL|")) {
@@ -721,6 +816,15 @@ fi
                         parsedHasUpdate = false;
                     }
                     root.installedCommitHash = parsedVersionSummaryMode ? "" : parsedLocalCommitFull;
+                    root.sinceTag = parsedVersionSummaryMode ? "" : parsedSinceTag;
+                    root.sinceCount = parsedVersionSummaryMode ? 0 : parsedSinceCount;
+                    root.rangeCounts = parsedVersionSummaryMode ? {
+                        total: 0,
+                        features: 0,
+                        fixes: 0,
+                        faster: 0,
+                        other: 0
+                    } : parsedRangeCounts;
 
                     const byKey = new Map();
                     for (let i = 0; i < parsedCommits.length; i++) {
@@ -786,6 +890,8 @@ fi
                 try {
                     const lines = text.trim().split("\n");
                     const newCommits = [];
+                    const byHash = new Map();
+                    let lastCommit = null;
                     let hasMore = false;
                     for (let i = 0; i < lines.length; i++) {
                         const line = lines[i].trim();
@@ -794,14 +900,50 @@ fi
                             const parts = line.split("\u001f");
                             const parentsField = (parts[6] || "").trim();
                             const parentCount = parentsField === "" ? 0 : parentsField.split(/\s+/).length;
-                            newCommits.push({
+                            const parsedDate = Date.parse(parts[5]);
+                            const decorations = parts[7] || "";
+                            const tags = [];
+                            const tagPattern = /tag:\s*([^,)]+)/g;
+                            let tagMatch;
+                            while ((tagMatch = tagPattern.exec(decorations)) !== null)
+                                tags.push(tagMatch[1].trim());
+                            lastCommit = {
                                 hash: parts[2] || "",
                                 fullHash: parts[1] || "",
                                 subject: parts[3] || "",
                                 author: parts[4] || "",
-                                date: new Date(parts[5]).toLocaleString(Qt.locale(), Locale.ShortFormat),
-                                isMerge: parentCount > 1
-                            });
+                                date: isNaN(parsedDate) ? "" : new Date(parsedDate).toLocaleString(Qt.locale(), Locale.ShortFormat),
+                                dateMs: isNaN(parsedDate) ? 0 : parsedDate,
+                                isMerge: parentCount > 1,
+                                tags: tags,
+                                files: [],
+                                children: [],
+                                childCount: 0
+                            };
+                            newCommits.push(lastCommit);
+                            if (lastCommit.fullHash !== "")
+                                byHash.set(lastCommit.fullHash, lastCommit);
+                        } else if (line.startsWith("PATH\t")) {
+                            if (lastCommit !== null)
+                                lastCommit.files.push(line.substring(5));
+                        } else if (line.startsWith("PRCOUNT\u001f")) {
+                            const parts = line.split("\u001f");
+                            const target = byHash.get(parts[1]);
+                            const count = parseInt(parts[2]);
+                            if (target !== undefined)
+                                target.childCount = isNaN(count) ? 0 : count;
+                        } else if (line.startsWith("PRCHILD\u001f")) {
+                            const parts = line.split("\u001f");
+                            const target = byHash.get(parts[1]);
+                            if (target !== undefined) {
+                                target.children.push({
+                                    hash: parts[2] || "",
+                                    subject: parts[3] || "",
+                                    author: parts[4] || ""
+                                });
+                                if (target.childCount < target.children.length)
+                                    target.childCount = target.children.length;
+                            }
                         } else if (line.startsWith("MORE|")) {
                             hasMore = line.substring(5).trim() === "1";
                         }
