@@ -392,7 +392,7 @@ Item {
         // centred across them has its right edge under their cards. The anchor is written
         // out because the centre moves with that column while it slides in.
         x: {
-            const centred = Math.max(0, (parent.width - width) / 2);
+            const centred = Math.max(0, Math.min(parent.width - width, (parent.width - width + root.dockRightOffset - root.dockLeftOffset) / 2));
             const column = root.sideColumnWidth;
             if (column <= 0)
                 return centred;
