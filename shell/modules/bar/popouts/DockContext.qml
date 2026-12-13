@@ -58,6 +58,20 @@ ColumnLayout {
     property real fontScale: 1.0
     property bool _isSidebarOpen: false
 
+    // The menu sizes itself to the longest line it shows rather than to a fixed
+    // width, so translated labels and long recent file names are not cut off. The
+    // popout host still clamps it to the available screen width.
+    readonly property real minWidth: 200 * root.scaleOffset
+    readonly property real maxWidth: 480 * root.scaleOffset
+    readonly property real metricsWidth: Math.max(metrics.advanceWidth(qsTr("Pin to dock")), metrics.advanceWidth(qsTr("Unpin from dock")), metrics.advanceWidth(qsTr("Show all windows")), metrics.advanceWidth(qsTr("Open new window")), metrics.advanceWidth(qsTr("End task")) + 36 * root.scaleOffset)
+    readonly property real recentMetricsWidth: {
+        let widest = metrics.advanceWidth(qsTr("Recent files"));
+        for (const entry of Recents.entries)
+            widest = Math.max(widest, metrics.advanceWidth(entry.name ?? ""));
+        return widest;
+    }
+    readonly property real contentWidth: Math.max(root.metricsWidth, root.recentMetricsWidth) + Tokens.padding.medium * 4 * root.scaleOffset
+
     /// The names this application is known by, for the recent-documents lookup: the
     /// desktop entry id, the window class, and whatever the menu model carries.
     readonly property var appNames: [model?.id, model?.appClass, model?.entry?.id].filter(name => typeof name === "string" && name.length > 0)
@@ -81,8 +95,7 @@ ColumnLayout {
     onAppNamesChanged: root.loadRecents()
     Component.onCompleted: root.loadRecents()
 
-    width: 200 * scaleOffset
-    implicitWidth: 200 * scaleOffset
+    width: Math.min(root.maxWidth, Math.max(root.minWidth, root.contentWidth))
     spacing: Tokens.spacing.medium * scaleOffset
 
     StyledRect {
@@ -233,6 +246,12 @@ ColumnLayout {
             }
             root.popouts.hasCurrent = false;
         }
+    }
+
+    FontMetrics {
+        id: metrics
+
+        font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
     }
 
     /// One tappable line in the application card. The menu is a list of these, and
