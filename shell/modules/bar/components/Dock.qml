@@ -433,15 +433,71 @@ Item {
             id: launcherTile
 
             Item {
+                id: launcherItem
+
+                readonly property bool hovered: {
+                    if (!dockHover.hovered)
+                        return false;
+                    const p = root.mapToItem(container, dockHover.point.position.x, dockHover.point.position.y);
+                    const crossPos = root.bar.isHorizontal ? p.y : p.x;
+                    const crossMax = root.bar.isHorizontal ? container.height : container.width;
+                    if (crossPos < 0 || crossPos > crossMax)
+                        return false;
+                    const cursorPos = root.bar.isHorizontal ? p.x : p.y;
+                    const origin = launcherItem.mapToItem(container, 0, 0);
+                    const itemStart = root.bar.isHorizontal ? origin.x : origin.y;
+                    return cursorPos >= itemStart && cursorPos < itemStart + container.itemSize;
+                }
+
                 width: root.bar.isHorizontal ? (root.launcherShown ? container.itemSize + root.spacing : 0) : container.itemSize
                 height: root.bar.isHorizontal ? container.itemSize : (root.launcherShown ? container.itemSize + root.spacing : 0)
                 visible: root.launcherShown
+
+                StyledRect {
+                    width: container.itemSize
+                    height: container.itemSize
+                    radius: Tokens.rounding.medium
+                    color: Colours.palette.m3onSurface
+                    // An open launcher should not keep its own tile highlighted.
+                    opacity: launcherItem.hovered && !Visibilities.launcher ? 0.12 : 0
+
+                    Behavior on opacity {
+                        Anim {
+                            type: Anim.DefaultEffects
+                        }
+                    }
+                }
 
                 OsIcon {
                     x: root.bar.isHorizontal ? Math.round((container.itemSize - width) / 2) : Math.round((parent.width - width) / 2)
                     y: root.bar.isHorizontal ? Math.round((parent.height - height) / 2) : Math.round((container.itemSize - height) / 2)
                     bar: root.bar
                     iconSize: root.iconSize
+                    interactive: false
+                }
+
+                MouseArea {
+                    width: container.itemSize
+                    height: container.itemSize
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    cursorShape: Qt.PointingHandCursor
+
+                    onClicked: mouse => {
+                        if (mouse.button === Qt.RightButton) {
+                            const popouts = root.bar.popouts;
+                            if (!popouts)
+                                return;
+                            if (popouts.hasCurrent && popouts.currentName === "osiconcontext") {
+                                popouts.hasCurrent = false;
+                            } else {
+                                popouts.currentName = "osiconcontext";
+                                popouts.currentCenter = root.bar.isHorizontal ? launcherItem.mapToItem(null, width / 2, 0).x : (launcherItem.mapToItem(null, 0, height / 2).y ?? 0);
+                                popouts.hasCurrent = true;
+                            }
+                            return;
+                        }
+                        Visibilities.toggleLauncher("");
+                    }
                 }
 
                 // The launcher is not an app, so it has nothing to preview: hovering it

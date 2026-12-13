@@ -57,6 +57,16 @@ ColumnLayout {
     property real scaleOffset: 1.0
     property real fontScale: 1.0
     property bool _isSidebarOpen: false
+    readonly property real minWidth: 200 * root.scaleOffset
+    readonly property real maxWidth: 480 * root.scaleOffset
+    readonly property real metricsWidth: Math.max(metrics.advanceWidth(qsTr("Pin to dock")), metrics.advanceWidth(qsTr("Unpin from dock")), metrics.advanceWidth(qsTr("Show all windows")), metrics.advanceWidth(qsTr("Open new window")), metrics.advanceWidth(qsTr("End task")) + 36 * root.scaleOffset)
+    readonly property real recentMetricsWidth: {
+        let widest = metrics.advanceWidth(qsTr("Recent files"));
+        for (const entry of Recents.entries)
+            widest = Math.max(widest, metrics.advanceWidth(entry.name ?? ""));
+        return widest;
+    }
+    readonly property real contentWidth: Math.max(root.metricsWidth, root.recentMetricsWidth) + Tokens.padding.medium * 4 * root.scaleOffset
 
     readonly property var appNames: [model?.id, model?.appClass, model?.entry?.id].filter(name => typeof name === "string" && name.length > 0)
 
@@ -77,8 +87,7 @@ ColumnLayout {
     onAppNamesChanged: root.loadRecents()
     Component.onCompleted: root.loadRecents()
 
-    width: 200 * scaleOffset
-    implicitWidth: 200 * scaleOffset
+    width: Math.min(root.maxWidth, Math.max(root.minWidth, root.contentWidth))
     spacing: Tokens.spacing.medium * scaleOffset
 
     StyledRect {

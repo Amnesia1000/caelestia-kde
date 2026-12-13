@@ -10,8 +10,11 @@ Item {
     id: root
 
     required property var bar
+
     property real iconSize: Math.round(Tokens.font.body.large.pointSize * 1.2)
     property bool registerForLauncher: false
+
+    property bool interactive: true
 
     implicitWidth: Math.round(root.iconSize)
     implicitHeight: Math.round(root.iconSize)
@@ -32,6 +35,7 @@ Item {
         implicitWidth: root.implicitWidth + Tokens.padding.medium
         implicitHeight: root.implicitHeight + Tokens.padding.medium
         radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
+        visible: root.interactive
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: mouse => {
             if (mouse.button === Qt.RightButton) {
