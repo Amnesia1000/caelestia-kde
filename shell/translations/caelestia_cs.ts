@@ -4,7 +4,7 @@
   <context>
     <name>AboutPage</name>
     <message>
-      <location filename="../modules/nexus/pages/AboutPage.qml" line="+19"/>
+      <location filename="../modules/nexus/pages/AboutPage.qml" line="+20"/>
       <source>Save shell.json as YAML</source>
       <translation type="unfinished"/>
     </message>
@@ -152,24 +152,14 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+24"/>
-      <source>Accessibility</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Text</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-32"/>
+      <location line="+1"/>
       <source>Zoom into part of the screen with Meta+=</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+4"/>
       <source>Invert colors</source>
-      <translation type="unfinished">Invertovat barvy</translation>
+      <translation>Invertovat barvy</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -202,7 +192,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+3"/>
+      <source>Accessibility</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Text</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>KDE sets the base text size. The shell scale adjusts it further.</source>
       <translation type="unfinished"/>
     </message>
@@ -292,7 +292,7 @@
     <message>
       <location line="+1"/>
       <source>Wallpaper</source>
-      <translation type="unfinished">Tapeta</translation>
+      <translation>Tapeta</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -302,17 +302,17 @@
     <message>
       <location line="+1"/>
       <source>Random</source>
-      <translation type="unfinished">Náhodný</translation>
+      <translation>Náhodný</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Light</source>
-      <translation type="unfinished">Světlý</translation>
+      <translation>Světlý</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dark</source>
-      <translation type="unfinished">Tmavý</translation>
+      <translation>Tmavý</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -337,17 +337,17 @@
     <message>
       <location line="+1"/>
       <source>Sleep</source>
-      <translation type="unfinished">Spánek</translation>
+      <translation>Spánek</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Settings</source>
-      <translation type="unfinished">Nastavení</translation>
+      <translation>Nastavení</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>What&apos;s New</source>
-      <translation type="unfinished">Co&apos;s Nový</translation>
+      <translation>Co&apos;s Nový</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -377,7 +377,7 @@
     <message>
       <location line="+1"/>
       <source>Animations</source>
-      <translation type="unfinished">Animace</translation>
+      <translation>Animace</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -566,7 +566,7 @@
     <message>
       <location line="+1"/>
       <source>Connection failed. Check the password</source>
-      <translation type="unfinished">Připojení se nezdařilo - zkontrolujte heslo</translation>
+      <translation>Připojení se nezdařilo - zkontrolujte heslo</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -606,7 +606,7 @@
     <message>
       <location line="+1"/>
       <source>Add</source>
-      <translation type="unfinished">Přidat</translation>
+      <translation>Přidat</translation>
     </message>
     <message>
       <location line="+38"/>
@@ -622,7 +622,7 @@
       <location line="+6"/>
       <location line="+261"/>
       <source>Media</source>
-      <translation type="unfinished">Média</translation>
+      <translation>Média</translation>
     </message>
     <message>
       <location line="-231"/>
@@ -664,7 +664,7 @@
       <location line="+12"/>
       <location line="+8"/>
       <source>Command</source>
-      <translation type="unfinished">Příkaz</translation>
+      <translation>Příkaz</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -684,7 +684,7 @@
     <message>
       <location line="+19"/>
       <source>Multimedia files (Images, GIFs, Videos)</source>
-      <translation type="unfinished">Multimediální soubory (obrázky, GIFy, videa)</translation>
+      <translation>Multimediální soubory (obrázky, GIFy, videa)</translation>
     </message>
   </context>
   <context>
@@ -957,7 +957,7 @@
     <message>
       <location line="+1"/>
       <source>Auto</source>
-      <translation type="unfinished">Automaticky</translation>
+      <translation>Automaticky</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -967,7 +967,7 @@
     <message>
       <location line="+1"/>
       <source>Default</source>
-      <translation type="unfinished">Výchozí</translation>
+      <translation>Výchozí</translation>
     </message>
     <message>
       <location line="+502"/>
@@ -1028,7 +1028,7 @@
     <message>
       <location line="+36"/>
       <source>History</source>
-      <translation type="unfinished">Historie</translation>
+      <translation>Historie</translation>
     </message>
     <message>
       <location line="+38"/>
@@ -1089,7 +1089,12 @@
       <translation>Klíč API</translation>
     </message>
     <message>
-      <location line="+99"/>
+      <location line="+20"/>
+      <source>Stored in your session keyring. The %1 environment variable overrides it.</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+79"/>
       <source>API key saved</source>
       <translation>API klíč uložen</translation>
     </message>
@@ -1123,7 +1128,7 @@
     <message>
       <location line="-509"/>
       <source>Daemon not running. Start it with sudo systemctl start ollama</source>
-      <translation type="unfinished">Daemon není spuštěn - spusťte s: sudo systemctl start ollama</translation>
+      <translation>Daemon není spuštěn - spusťte s: sudo systemctl start ollama</translation>
     </message>
     <message>
       <location line="+73"/>
@@ -1152,7 +1157,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+43"/>
+      <location line="+41"/>
+      <source>Canceled.</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Ollama install failed (%1)</source>
       <translation type="unfinished"/>
     </message>
@@ -1232,17 +1242,7 @@
       <translation>Ostatní poskytovatelé</translation>
     </message>
     <message>
-      <location line="-522"/>
-      <source>Stored in your session keyring. The %1 environment variable overrides it.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+404"/>
-      <source>Canceled.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+121"/>
+      <location line="+3"/>
       <source>OpenAI</source>
       <translation type="unfinished"/>
     </message>
@@ -1406,7 +1406,7 @@
   <context>
     <name>AllApps</name>
     <message>
-      <location filename="../modules/nexus/pages/apps/AllApps.qml" line="+17"/>
+      <location filename="../modules/nexus/pages/apps/AllApps.qml" line="+18"/>
       <source>All Apps</source>
       <translation type="unfinished"/>
     </message>
@@ -1536,7 +1536,7 @@
   <context>
     <name>AppInfo</name>
     <message>
-      <location filename="../modules/nexus/pages/apps/AppInfo.qml" line="+26"/>
+      <location filename="../modules/nexus/pages/apps/AppInfo.qml" line="+27"/>
       <source>App info</source>
       <translation>Informace o aplikaci</translation>
     </message>
@@ -1552,17 +1552,17 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Show on the dock even when not running</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
       <location line="+19"/>
       <source>Pinned by a pattern instead of this switch</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-4"/>
+      <location line="-19"/>
+      <source>Show on the dock even when not running</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
       <source>Launcher</source>
       <translation>Spouštěč</translation>
     </message>
@@ -1583,13 +1583,13 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Hide from the launcher</source>
-      <translation>Skrýt z launcheru</translation>
+      <source>Hidden by a pattern instead of this switch</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+0"/>
-      <source>Hidden by a pattern instead of this switch</source>
-      <translation type="unfinished"/>
+      <source>Hide from the launcher</source>
+      <translation>Skrýt z launcheru</translation>
     </message>
     <message>
       <location line="+11"/>
@@ -1597,12 +1597,12 @@
       <translation>Detaily</translation>
     </message>
     <message>
-      <location line="+5"/>
+      <location line="+3"/>
       <source>App ID</source>
       <translation>ID aplikace</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+5"/>
       <source>Command</source>
       <translation>Příkaz</translation>
     </message>
@@ -1658,7 +1658,7 @@
     <message>
       <location line="+50"/>
       <source>Open new window</source>
-      <translation type="unfinished">Otevřít nové okno</translation>
+      <translation>Otevřít nové okno</translation>
     </message>
     <message>
       <location line="+40"/>
@@ -1717,7 +1717,7 @@
   <context>
     <name>AppStreamRow</name>
     <message>
-      <location filename="../components/controls/AppStreamRow.qml" line="+19"/>
+      <location filename="../components/controls/AppStreamRow.qml" line="+20"/>
       <source>Muted</source>
       <translation>Ztlumeno</translation>
     </message>
@@ -1756,8 +1756,18 @@
       <translation>Šablona a efekty</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+4"/>
+      <source>Restart shell</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
       <source>Sure?</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Reset theme</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -1766,58 +1776,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+28"/>
-      <source>Transparency</source>
-      <translation>Transparentnost</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Enable transparency across the shell</source>
-      <translation>Povolit průhlednost napříč shell</translation>
-    </message>
-    <message>
       <location line="+20"/>
-      <source>Base opacity</source>
-      <translation>Základní průhlednost</translation>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Layers opacity</source>
-      <translation>Neprůhlednost vrstev</translation>
-    </message>
-    <message>
-      <location line="+69"/>
-      <location line="+4"/>
-      <source>Animations</source>
-      <translation type="unfinished">Animace</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Animation preset</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Motion curves and timing profile</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+37"/>
-      <source>Border thickness</source>
-      <translation>Tloušťka rámečku</translation>
-    </message>
-    <message>
-      <location line="-224"/>
-      <source>Restart shell</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Reset theme</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+56"/>
       <source>Bezel blend</source>
       <translation type="unfinished"/>
     </message>
@@ -1827,7 +1786,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+22"/>
+      <location line="+7"/>
+      <source>Transparency</source>
+      <translation>Transparentnost</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Enable transparency across the shell</source>
+      <translation>Povolit průhlednost napříč shell</translation>
+    </message>
+    <message>
+      <location line="+14"/>
       <source>Blur &amp; opacity</source>
       <translation type="unfinished"/>
     </message>
@@ -1837,10 +1806,20 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+4"/>
+      <source>Base opacity</source>
+      <translation>Základní průhlednost</translation>
+    </message>
+    <message>
+      <location line="+10"/>
+      <source>Layers opacity</source>
+      <translation>Neprůhlednost vrstev</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+56"/>
       <source>Restart</source>
-      <translation type="unfinished">Restartovat</translation>
+      <translation>Restartovat</translation>
     </message>
     <message>
       <location line="-46"/>
@@ -1878,12 +1857,28 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+11"/>
+      <location line="+4"/>
+      <source>Animations</source>
+      <translation>Animace</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Animate the shell&apos;s surfaces as they open, move and close</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+30"/>
+      <location line="+7"/>
+      <source>Animation preset</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Motion curves and timing profile</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+22"/>
       <source>Animation speed</source>
       <translation type="unfinished"/>
     </message>
@@ -1898,7 +1893,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+5"/>
+      <location line="+4"/>
+      <source>Border thickness</source>
+      <translation>Tloušťka rámečku</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Pixels. Set to 0 for a borderless look</source>
       <translation type="unfinished"/>
     </message>
@@ -2089,22 +2089,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+156"/>
-      <source>Custom label, e.g. Playing {title}</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+40"/>
-      <source>Hidden Steam games</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+67"/>
-      <source>Steam app ID: %1</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-262"/>
+      <location line="+1"/>
       <source>Used to fetch game icons for Steam games</source>
       <translation>Slouží k načtení herních ikon pro Steam hry</translation>
     </message>
@@ -2129,7 +2114,17 @@
       <translation>Vyberte otevřené okno pro přidání do ARPC</translation>
     </message>
     <message>
-      <location line="+152"/>
+      <location line="+107"/>
+      <source>Custom label, e.g. Playing {title}</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+40"/>
+      <source>Hidden Steam games</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Hide a running Steam game</source>
       <translation>Skrýt spuštěnou Steam hru</translation>
     </message>
@@ -2139,7 +2134,12 @@
       <translation>Vyberte otevřenou Steam hru, aby se zabránilo vysílání</translation>
     </message>
     <message>
-      <location line="+95"/>
+      <location line="+61"/>
+      <source>Steam app ID: %1</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+34"/>
       <source>Manual custom presence</source>
       <translation>Ruční vlastní přítomnost</translation>
     </message>
@@ -2161,7 +2161,7 @@
     <message>
       <location line="+16"/>
       <source>Details</source>
-      <translation type="unfinished">Detaily</translation>
+      <translation>Detaily</translation>
     </message>
     <message>
       <location line="+16"/>
@@ -2203,12 +2203,12 @@
     </message>
     <message>
       <location line="+160"/>
-      <location line="+43"/>
+      <location line="+44"/>
       <source>Muted</source>
       <translation>Ztlumeno</translation>
     </message>
     <message>
-      <location line="-27"/>
+      <location line="-28"/>
       <source>Input</source>
       <translation type="unfinished"/>
     </message>
@@ -2218,7 +2218,7 @@
       <translation>Žádné vstupní zařízení</translation>
     </message>
     <message>
-      <location line="+21"/>
+      <location line="+22"/>
       <source>Input volume</source>
       <translation type="unfinished"/>
     </message>
@@ -2234,7 +2234,7 @@
     </message>
     <message>
       <location line="+57"/>
-      <location filename="../services/Audio.qml" line="+128"/>
+      <location filename="../services/Audio.qml" line="+125"/>
       <source>Unknown</source>
       <translation>Neznámý</translation>
     </message>
@@ -2249,7 +2249,7 @@
       <translation>Neznámá aplikace</translation>
     </message>
     <message>
-      <location line="+199"/>
+      <location line="+187"/>
       <source>Audio output changed</source>
       <translation>Zvukový výstup změněn</translation>
     </message>
@@ -2419,19 +2419,19 @@
   <context>
     <name>BarAppMenu</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarAppMenu.qml" line="+11"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarAppMenu.qml" line="+12"/>
       <source>App menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+10"/>
       <source>General Settings</source>
-      <translation type="unfinished">Obecná nastavení</translation>
+      <translation>Obecná nastavení</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Enable component</source>
-      <translation type="unfinished">Povolit komponentu</translation>
+      <translation>Povolit komponentu</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -2501,7 +2501,7 @@
     <message>
       <location line="+11"/>
       <source>Display</source>
-      <translation type="unfinished">Zobrazení</translation>
+      <translation>Zobrazení</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -2517,7 +2517,7 @@
   <context>
     <name>BarClock</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarClock.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarClock.qml" line="+11"/>
       <source>Clock</source>
       <translation>Hodiny</translation>
     </message>
@@ -2547,7 +2547,7 @@
       <translation>Přidat řádek vteřin do hodin</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
       <source>Calendar popout</source>
       <translation type="unfinished"/>
     </message>
@@ -2587,7 +2587,7 @@
     <message>
       <location line="+2"/>
       <source>Now playing</source>
-      <translation type="unfinished">Právě hraje</translation>
+      <translation>Právě hraje</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -2687,17 +2687,17 @@
     <message>
       <location line="+1"/>
       <source>Keep Awake</source>
-      <translation type="unfinished">Zachovat probuzení</translation>
+      <translation>Zachovat probuzení</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Performance</source>
-      <translation type="unfinished">Výkon</translation>
+      <translation>Výkon</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Weather</source>
-      <translation type="unfinished">Počasí</translation>
+      <translation>Počasí</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -2707,7 +2707,7 @@
     <message>
       <location line="+44"/>
       <source>All</source>
-      <translation type="unfinished">Vše</translation>
+      <translation>Vše</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -2717,7 +2717,7 @@
     <message>
       <location line="+2"/>
       <source>System</source>
-      <translation type="unfinished">Systém</translation>
+      <translation>Systém</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -2727,12 +2727,12 @@
     <message>
       <location line="+2"/>
       <source>Utilities</source>
-      <translation type="unfinished">Nástroje</translation>
+      <translation>Nástroje</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Plugins</source>
-      <translation type="unfinished">Pluginy</translation>
+      <translation>Pluginy</translation>
     </message>
     <message>
       <location line="+297"/>
@@ -2808,7 +2808,7 @@
   <context>
     <name>BarDock</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+17"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+12"/>
       <source>Dock</source>
       <translation>Dok</translation>
     </message>
@@ -2818,113 +2818,13 @@
       <translation>Povolit komponentu</translation>
     </message>
     <message>
-      <location line="+13"/>
-      <source>Icon size</source>
-      <translation>Velikost ikony</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Background</source>
-      <translation type="unfinished">Pozadí</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Render a solid background behind the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Launcher button</source>
+      <location line="+16"/>
+      <source>Dock settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Pin a launcher tile to the start of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Magnify on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Grow the icons under the pointer, like the floating dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Recolor icons</source>
-      <translation>Ikony reproduktorů</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Recolor application icons using the system theme</source>
-      <translation>Přečíst ikony aplikací pomocí systémového motivu</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Show app badges</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the badge count, progress, and urgency an app publishes on its icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Filter by current virtual desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+26"/>
-      <source>Whether an app&apos;s windows share one icon, put only the first window on the pinned icon, or each get their own</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Preview on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-34"/>
-      <source>Only show applications and windows belonging to the active virtual desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Launch animation style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Animation or indicator style when an application is launching</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Window grouping</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Preview window on desktop</source>
-      <translation>Náhled okna na ploše</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
+      <source>Configure dock panel, bar dock, and shared options</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -3097,87 +2997,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+27"/>
-      <source>Morning greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Afternoon media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Afternoon greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Evening media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Evening greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Night media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Night greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Slideshow timing &amp; order</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
-      <source>Slideshow greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Custom text in the bar; supports {user}</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Slideshow greeting icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Add media folder</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Media folder</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+63"/>
-      <source>Slideshow media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Add media file</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Media file</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-322"/>
       <location line="+46"/>
       <location line="+46"/>
       <location line="+46"/>
@@ -3191,7 +3011,12 @@
       <translation>Počáteční čas ráno</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Morning greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Morning</source>
       <translation type="unfinished"/>
     </message>
@@ -3201,12 +3026,22 @@
       <translation>Odpolední média</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Afternoon media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Afternoon start time</source>
       <translation>Čas zahájení odpoledne</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Afternoon greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Afternoon</source>
       <translation type="unfinished"/>
     </message>
@@ -3216,12 +3051,22 @@
       <translation>Večeční média</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Evening media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Evening start time</source>
       <translation>Čas zahájení večera</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Evening greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Evening</source>
       <translation type="unfinished"/>
     </message>
@@ -3231,17 +3076,32 @@
       <translation>Noční média</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Night media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Night start time</source>
       <translation>Čas zahájení noci</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Night greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Night</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+10"/>
+      <source>Slideshow timing &amp; order</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Slide interval</source>
       <translation>Interval snímku</translation>
     </message>
@@ -3261,13 +3121,28 @@
       <translation>Vyberte náhodné médium namísto cyklování postupně</translation>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+11"/>
+      <source>Slideshow greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Custom text in the bar; supports {user}</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+12"/>
       <source>Blank for defaults</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1"/>
+      <location line="-2"/>
+      <source>Slideshow greeting icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Material icon name for the bar widget</source>
       <translation>Název ikony pro lištu</translation>
     </message>
@@ -3277,14 +3152,39 @@
       <translation>Slideshow složky</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
+      <source>Add media folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Select a folder containing images, GIFs, or videos</source>
       <translation>Vyberte složku obsahující obrázky, GIFy nebo videa</translation>
     </message>
     <message>
-      <location line="+77"/>
+      <location line="+6"/>
+      <source>Media folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+63"/>
+      <source>Slideshow media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Add media file</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Select specific image, GIF, or video file to include</source>
       <translation>Vyberte konkrétní obrázek, GIF, nebo video soubor, který chcete zahrnout</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Media file</source>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -3317,7 +3217,7 @@
     <message>
       <location line="+1"/>
       <source>Network</source>
-      <translation type="unfinished">Síť</translation>
+      <translation>Síť</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -3332,7 +3232,7 @@
     <message>
       <location line="+1"/>
       <source>Battery</source>
-      <translation type="unfinished">Baterie</translation>
+      <translation>Baterie</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -3347,7 +3247,7 @@
     <message>
       <location line="+1"/>
       <source>Notifications</source>
-      <translation type="unfinished">Oznámení</translation>
+      <translation>Oznámení</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -3362,15 +3262,15 @@
     <message>
       <location line="+1"/>
       <source>Updates</source>
-      <translation type="unfinished">Aktualizace</translation>
+      <translation>Aktualizace</translation>
     </message>
   </context>
   <context>
     <name>BarKeepAwake</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarKeepAwake.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarKeepAwake.qml" line="+11"/>
       <source>Keep Awake</source>
-      <translation type="unfinished">Zachovat probuzení</translation>
+      <translation>Zachovat probuzení</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -3391,43 +3291,23 @@
   <context>
     <name>BarMedia</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarMedia.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarMedia.qml" line="+11"/>
       <source>Media</source>
-      <translation type="unfinished">Média</translation>
+      <translation>Média</translation>
     </message>
     <message>
       <location line="+10"/>
       <source>Configuration</source>
-      <translation type="unfinished">Konfigurace</translation>
+      <translation>Konfigurace</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Background</source>
-      <translation type="unfinished">Pozadí</translation>
+      <translation>Pozadí</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Render a solid background behind the widget</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Show visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display animated frequency bars next to the title</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Inverted text direction</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Rotate the title the opposite way when the bar is vertical</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -3447,7 +3327,17 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Show the track title in the bar, otherwise show an icon</source>
+      <source>Show the track title and source in the horizontal bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
+      <source>Show controls</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show previous, play/pause, and next buttons in the bar</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -3491,22 +3381,22 @@
     <message>
       <location line="+2"/>
       <source>Memory</source>
-      <translation type="unfinished">Paměť</translation>
+      <translation>Paměť</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Storage</source>
-      <translation type="unfinished">Úložiště</translation>
+      <translation>Úložiště</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Network</source>
-      <translation type="unfinished">Síť</translation>
+      <translation>Síť</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Battery</source>
-      <translation type="unfinished">Baterie</translation>
+      <translation>Baterie</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -3528,7 +3418,7 @@
     <message>
       <location line="+10"/>
       <source>Performance</source>
-      <translation type="unfinished">Výkon</translation>
+      <translation>Výkon</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -3702,20 +3592,20 @@
     <message>
       <location line="+14"/>
       <source>Now playing</source>
-      <translation type="unfinished">Právě hraje</translation>
+      <translation>Právě hraje</translation>
     </message>
   </context>
   <context>
     <name>BarScreenCapture</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarScreenCapture.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarScreenCapture.qml" line="+11"/>
       <source>Screen Capture</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+10"/>
       <source>Configuration</source>
-      <translation type="unfinished">Konfigurace</translation>
+      <translation>Konfigurace</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -3751,7 +3641,7 @@
   <context>
     <name>BarStatusIcons</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarStatusIcons.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarStatusIcons.qml" line="+11"/>
       <source>Status icons</source>
       <translation>Stavové ikony</translation>
     </message>
@@ -3763,7 +3653,7 @@
     <message>
       <location line="+4"/>
       <source>Toggle &amp; rearrange</source>
-      <translation type="unfinished">Přepnout a uspořádat</translation>
+      <translation>Přepnout a uspořádat</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -3829,7 +3719,7 @@
       <translation>Kompaktní</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
       <source>Popout on hover</source>
       <translation>Kopat při přejetí</translation>
     </message>
@@ -3839,7 +3729,7 @@
       <translation>Zobrazit nabídku v liště při přejetí</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Icons</source>
       <translation type="unfinished"/>
     </message>
@@ -3856,7 +3746,7 @@
     <message>
       <location line="+48"/>
       <source>Forget</source>
-      <translation type="unfinished">Zapomenout</translation>
+      <translation>Zapomenout</translation>
     </message>
     <message>
       <location line="+20"/>
@@ -3872,7 +3762,7 @@
   <context>
     <name>BarUpdates</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarUpdates.qml" line="+19"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarUpdates.qml" line="+20"/>
       <source>Updates</source>
       <translation>Aktualizace</translation>
     </message>
@@ -3892,7 +3782,7 @@
       <translation>Ikona viditelná vždy v hlavním panelu, která se mění, když je dostupná aktualizace Caelestia</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+13"/>
       <source>Turn on update checking</source>
       <translation type="unfinished"/>
     </message>
@@ -3907,12 +3797,12 @@
     <message>
       <location filename="../modules/nexus/pages/panels/taskbar/BarWeather.qml" line="+15"/>
       <source>Auto</source>
-      <translation type="unfinished">Automaticky</translation>
+      <translation>Automaticky</translation>
     </message>
     <message>
       <location line="+4"/>
       <source>°C</source>
-      <translation type="unfinished">Otáčky</translation>
+      <translation>Otáčky</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -3922,22 +3812,22 @@
     <message>
       <location line="+5"/>
       <source>Weather</source>
-      <translation type="unfinished">Počasí</translation>
+      <translation>Počasí</translation>
     </message>
     <message>
       <location line="+10"/>
       <source>Units</source>
-      <translation type="unfinished">Jednotky</translation>
+      <translation>Jednotky</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Temperature</source>
-      <translation type="unfinished">Teplota</translation>
+      <translation>Teplota</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Units for weather temperatures</source>
-      <translation type="unfinished">Jednotky pro teplotu počasí</translation>
+      <translation>Jednotky pro teplotu počasí</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -4033,7 +3923,7 @@
       <translation>Maximální počet ikon okna</translation>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+10"/>
       <source>Per monitor</source>
       <translation type="unfinished"/>
     </message>
@@ -4048,7 +3938,7 @@
     <message>
       <location filename="../modules/bar/popouts/Battery.qml" line="+51"/>
       <source>Full</source>
-      <translation type="unfinished">Plné</translation>
+      <translation>Plné</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -4297,7 +4187,7 @@
     <message>
       <location filename="../modules/nexus/pages/bluetooth/BluetoothPairing.qml" line="+24"/>
       <source>Pair new device</source>
-      <translation type="unfinished">Párovat nové zařízení</translation>
+      <translation>Párovat nové zařízení</translation>
     </message>
     <message>
       <location line="+35"/>
@@ -4493,6 +4383,61 @@
   <context>
     <name>CalendarPage</name>
     <message>
+      <location filename="../modules/bar/popouts/clock/CalendarPage.qml" line="+81"/>
+      <source>Today</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+100"/>
+      <source>All day</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>No calendars yet - click to add one</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Could not read %1 - click to check the address</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>No events</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+658"/>
+      <source>What&apos;s on %1?</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+37"/>
+      <source>Tip: click a day to see its events</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+93"/>
+      <source>%1 · Public holiday</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+74"/>
+      <source>years</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>day</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>days</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
       <location filename="../modules/nexus/pages/services/CalendarPage.qml" line="+18"/>
       <source>7 days</source>
       <translation type="unfinished"/>
@@ -4572,7 +4517,7 @@
     <message>
       <location line="+7"/>
       <source>Add</source>
-      <translation type="unfinished">Přidat</translation>
+      <translation>Přidat</translation>
     </message>
     <message>
       <location line="+67"/>
@@ -4597,62 +4542,7 @@
     <message>
       <location line="+33"/>
       <source>Refresh</source>
-      <translation type="unfinished">Aktualizovat</translation>
-    </message>
-    <message>
-      <location filename="../modules/bar/popouts/clock/CalendarPage.qml" line="+79"/>
-      <source>Today</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+100"/>
-      <source>All day</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>No calendars yet - click to add one</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Could not read %1 - click to check the address</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>No events</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+658"/>
-      <source>What&apos;s on %1?</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+37"/>
-      <source>Tip: click a day to see its events</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+93"/>
-      <source>%1 · Public holiday</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+74"/>
-      <source>years</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>day</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>days</source>
-      <translation type="unfinished"/>
+      <translation>Aktualizovat</translation>
     </message>
   </context>
   <context>
@@ -4776,7 +4666,7 @@
     <message>
       <location line="+13"/>
       <source>Recognize text</source>
-      <translation type="unfinished">Rozpoznat text</translation>
+      <translation>Rozpoznat text</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -4804,7 +4694,7 @@
     <message>
       <location filename="../modules/osd/floating/CardOsd.qml" line="+72"/>
       <source>Muted</source>
-      <translation type="unfinished">Ztlumeno</translation>
+      <translation>Ztlumeno</translation>
     </message>
     <message>
       <location line="+98"/>
@@ -5025,7 +4915,7 @@
     <message>
       <location line="+5"/>
       <source>Launcher</source>
-      <translation type="unfinished">Spouštěč</translation>
+      <translation>Spouštěč</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -5035,7 +4925,7 @@
     <message>
       <location line="+10"/>
       <source>Behavior</source>
-      <translation type="unfinished">Chování</translation>
+      <translation>Chování</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -5198,7 +5088,7 @@
       <location line="+12"/>
       <location line="+10"/>
       <source>Elements &amp; Modules</source>
-      <translation type="unfinished">Prvky a moduly</translation>
+      <translation>Prvky a moduly</translation>
     </message>
     <message>
       <location line="-326"/>
@@ -5316,7 +5206,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+41"/>
+      <location line="+42"/>
       <source>Clipboard history cleared</source>
       <translation>Historie schránky vymazána</translation>
     </message>
@@ -5326,38 +5216,38 @@
       <translation>Nepodařilo se vymazat historii schránky</translation>
     </message>
     <message>
-      <location line="+139"/>
-      <location line="+127"/>
+      <location line="+141"/>
+      <location line="+129"/>
       <source>Log Out</source>
       <translation>Odhlásit se</translation>
     </message>
     <message>
-      <location line="-119"/>
-      <location line="+128"/>
+      <location line="-121"/>
+      <location line="+130"/>
       <location filename="../modules/session/Content.qml" line="+24"/>
       <source>Sleep</source>
       <translation>Spánek</translation>
     </message>
     <message>
-      <location line="-120"/>
-      <location line="+129"/>
+      <location line="-122"/>
+      <location line="+131"/>
       <location filename="../modules/session/Content.qml" line="+2"/>
       <source>Restart</source>
       <translation>Restartovat</translation>
     </message>
     <message>
-      <location line="-119"/>
-      <location line="+128"/>
+      <location line="-121"/>
+      <location line="+130"/>
       <source>Shut Down</source>
       <translation>Zavřít dolů</translation>
     </message>
     <message>
-      <location line="-110"/>
+      <location line="-112"/>
       <source>Hello, %1</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+49"/>
+      <location line="+51"/>
       <source>Most used</source>
       <translation type="unfinished"/>
     </message>
@@ -5367,7 +5257,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+101"/>
+      <location line="+130"/>
       <source>Type &quot;%1&quot; for commands</source>
       <translation>Zadejte &quot;%1&quot; pro příkazy</translation>
     </message>
@@ -5394,12 +5284,12 @@
     <message>
       <location filename="../modules/session/Content.qml" line="-4"/>
       <source>Log out</source>
-      <translation type="unfinished">Odhlásit se</translation>
+      <translation>Odhlásit se</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Shut down</source>
-      <translation type="unfinished">Vypnout</translation>
+      <translation>Vypnout</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -5414,7 +5304,7 @@
     <message>
       <location line="+1"/>
       <source>Switch user</source>
-      <translation type="unfinished">Přepnout uživatele</translation>
+      <translation>Přepnout uživatele</translation>
     </message>
     <message>
       <location filename="../modules/sidebar/Content.qml" line="+114"/>
@@ -5498,9 +5388,9 @@
     <message>
       <location line="+2"/>
       <source>Try adding .lua files to
-  ~/.config/caelestia/animations/</source>
+~/.config/caelestia/animations/</source>
       <translation>Zkuste přidat soubory .lua do
-  ~/.config/caelestia/animations/</translation>
+~/.config/caelestia/animations/</translation>
     </message>
   </context>
   <context>
@@ -5513,6 +5403,11 @@
     <message>
       <location line="+20"/>
       <source>Paste</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Create New</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -5605,7 +5500,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+3"/>
       <source>Icons</source>
       <translation type="unfinished"/>
     </message>
@@ -5661,12 +5556,17 @@
     </message>
     <message>
       <location line="+5"/>
-      <location line="+74"/>
+      <source>Create New</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <location line="+80"/>
       <source>Widgets</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-46"/>
+      <location line="-52"/>
       <source>Icon</source>
       <translation type="unfinished"/>
     </message>
@@ -5705,7 +5605,7 @@
   <context>
     <name>DashboardPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/DashboardPanel.qml" line="+21"/>
+      <location filename="../modules/nexus/pages/panels/DashboardPanel.qml" line="+22"/>
       <source>Circle</source>
       <translation>Kruh</translation>
     </message>
@@ -5716,12 +5616,12 @@
     </message>
     <message>
       <location line="+5"/>
-      <location line="+82"/>
+      <location line="+185"/>
       <source>Pill</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-77"/>
+      <location line="-180"/>
       <source>Diamond</source>
       <translation>Diamantový</translation>
     </message>
@@ -5766,13 +5666,33 @@
       <translation>Soubory cookie 12 stran</translation>
     </message>
     <message>
+      <location line="+8"/>
+      <source>None</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <location line="+153"/>
+      <source>Custom media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-148"/>
+      <source>Shapes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Vinyl</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
       <location line="+4"/>
-      <location line="+60"/>
       <source>Dashboard</source>
       <translation>Nástěnka</translation>
     </message>
     <message>
-      <location line="-50"/>
+      <location line="+10"/>
       <source>General</source>
       <translation>Obecná ustanovení</translation>
     </message>
@@ -5792,147 +5712,7 @@
       <translation>Odhalit, když kurzor dosáhne okraje obrazovky</translation>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Dashboard profile picture shape</source>
-      <translation>Tvar obrazu hlavního panelu</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Choose the shape of the profile picture on the dashboard</source>
-      <translation>Vyberte si tvar profilového obrázku na nástěnce</translation>
-    </message>
-    <message>
-      <location line="+17"/>
-      <source>Show clock seconds</source>
-      <translation>Zobrazit sekundy hodin</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display seconds below the clock in the dashboard</source>
-      <translation>Zobrazit sekundy pod hodinami na řídicím panelu</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Tabs</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Media</source>
-      <translation>Média</translation>
-    </message>
-    <message>
       <location line="+7"/>
-      <source>Performance</source>
-      <translation>Výkon</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Weather</source>
-      <translation>Počasí</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Notes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Terminal</source>
-      <translation>Terminál</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Recolor media GIF</source>
-      <translation>Přečíst GIF médií</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Apply system theme colors to the media GIF</source>
-      <translation>Použít barvy systémového motivu na mediální GIF</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Material shapes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Replace the media GIF with audio-reactive material shapes</source>
-      <translation>Nahradit mediální GIF obrazy audiovizuálně reaktivních materiálů</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Ambient color mode</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Ambient glow is unavailable in light mode</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>Ambient light glow in media tab</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Ambient glow opacity</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Welcome splash</source>
-      <translation>Vítejte v útržku</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Show a welcome message on the dashboard</source>
-      <translation>Zobrazit uvítací zprávu na nástěnce</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Performance widgets</source>
-      <translation>Widgety výkonu</translation>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Battery</source>
-      <translation>Baterie</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>GPU</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>CPU</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Memory</source>
-      <translation>Paměť</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Storage</source>
-      <translation>Úložiště</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Network</source>
-      <translation>Síť</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Behavior</source>
-      <translation>Chování</translation>
-    </message>
-    <message>
-      <location line="+3"/>
       <source>Hover trigger depth</source>
       <translation type="unfinished"/>
     </message>
@@ -5963,28 +5743,157 @@
     </message>
     <message>
       <location line="+11"/>
-      <source>Refresh</source>
-      <translation type="unfinished">Aktualizovat</translation>
+      <source>Tabs</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+3"/>
-      <source>Media refresh</source>
+      <location line="+6"/>
+      <source>Tab settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>How often the media position updates (ms)</source>
+      <source>Visibility and options for configurable dashboard tabs</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+3"/>
+      <source>Dash</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Media</source>
+      <translation>Média</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Performance</source>
+      <translation>Výkon</translation>
+    </message>
+    <message>
+      <location line="+28"/>
+      <location line="+98"/>
+      <location line="+46"/>
+      <source>Enable Tab</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-136"/>
+      <source>Profile picture shape</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+18"/>
+      <source>Show clock seconds</source>
+      <translation>Zobrazit sekundy hodin</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Media player flair</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+20"/>
+      <source>Recolor custom media</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+10"/>
-      <source>System stats refresh</source>
+      <location line="+8"/>
+      <source>Media file</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+1"/>
-      <source>CPU, memory and GPU update interval (seconds)</source>
+      <location line="-7"/>
+      <source>Select a media file...</source>
       <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Media files (Images, GIFs, Videos)</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Welcome message</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+22"/>
+      <source>Ambient color glow</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Ambient color glow unavailable in light mode</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Glow opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <location line="+73"/>
+      <source>Update interval</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-72"/>
+      <source>Milliseconds</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+25"/>
+      <source>Battery</source>
+      <translation>Baterie</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>GPU</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>CPU</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Memory</source>
+      <translation>Paměť</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Storage</source>
+      <translation>Úložiště</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Network</source>
+      <translation>Síť</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Seconds</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Weather</source>
+      <translation>Počasí</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Notes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Terminal</source>
+      <translation>Terminál</translation>
     </message>
   </context>
   <context>
@@ -6037,17 +5946,17 @@
     <message>
       <location line="+5"/>
       <source>Circle</source>
-      <translation type="unfinished">Kruh</translation>
+      <translation>Kruh</translation>
     </message>
     <message>
       <location line="+8"/>
       <source>Auto</source>
-      <translation type="unfinished">Automaticky</translation>
+      <translation>Automaticky</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Quickshell</source>
-      <translation type="unfinished">Rychlý shell</translation>
+      <translation>Rychlý shell</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -6091,27 +6000,12 @@
       <translation>Skrýt texty při otevření okna</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Visualizer</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+43"/>
-      <source>Center gap</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Space left between the two halves of the visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+72"/>
-      <source>Right-click the desktop, choose Edit Plasma Widgets, then right-click the visualizer and choose Configure</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-115"/>
+      <location line="+3"/>
       <source>Troubleshooting</source>
       <translation type="unfinished"/>
     </message>
@@ -6146,7 +6040,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+15"/>
+      <source>Center gap</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Space left between the two halves of the visualizer</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>%1%</source>
       <translation type="unfinished"/>
     </message>
@@ -6196,7 +6100,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+1"/>
+      <source>Right-click the desktop, choose Edit Plasma Widgets, then right-click the visualizer and choose Configure</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Music snowfall</source>
       <translation type="unfinished"/>
     </message>
@@ -6229,7 +6138,7 @@
   <context>
     <name>DesktopContextMenu</name>
     <message>
-      <location filename="../modules/background/DesktopContextMenu.qml" line="+109"/>
+      <location filename="../modules/background/DesktopContextMenu.qml" line="+113"/>
       <source>Done Editing Widgets</source>
       <translation type="unfinished"/>
     </message>
@@ -6249,7 +6158,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+52"/>
+      <location line="+77"/>
       <source>Widgets</source>
       <translation type="unfinished"/>
     </message>
@@ -6269,7 +6178,7 @@
     <message>
       <location line="+0"/>
       <source>Open</source>
-      <translation type="unfinished">Otevřít</translation>
+      <translation>Otevřít</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -6279,12 +6188,12 @@
     <message>
       <location line="+9"/>
       <source>Unpin from dock</source>
-      <translation type="unfinished">Odepnout z doku</translation>
+      <translation>Odepnout z doku</translation>
     </message>
     <message>
       <location line="+0"/>
       <source>Pin to dock</source>
-      <translation type="unfinished">Připnout k doku</translation>
+      <translation>Připnout k doku</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -6385,7 +6294,7 @@
   <context>
     <name>DesktopIcons</name>
     <message>
-      <location filename="../modules/background/DesktopIcons.qml" line="+721"/>
+      <location filename="../modules/background/DesktopIcons.qml" line="+734"/>
       <location line="+3"/>
       <source>Group</source>
       <translation type="unfinished"/>
@@ -6406,6 +6315,16 @@
       <location line="+26"/>
       <location line="+4"/>
       <source>File operation failed</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+35"/>
+      <source>Could not create the folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Could not create the file</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -6452,37 +6371,27 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
-      <source>Show desktop icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Material You icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+65"/>
-      <source>Desktop icon size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Arrange icons automatically</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-112"/>
+      <location line="+1"/>
       <source>Turn off desktop icons, widgets and the wallpaper so Plasma&apos;s own desktop takes over</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+16"/>
+      <source>Show desktop icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Enable icons for Caelestia desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+21"/>
+      <location line="+20"/>
+      <source>Material You icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Override the KDE icon theme for desktop icons only</source>
       <translation type="unfinished"/>
     </message>
@@ -6507,12 +6416,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+24"/>
+      <location line="+23"/>
+      <source>Desktop icon size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Ctrl+scroll on the desktop also changes it</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+9"/>
+      <source>Arrange icons automatically</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Keep desktop icons packed; dragging one reorders the rest</source>
       <translation type="unfinished"/>
     </message>
@@ -6624,13 +6543,13 @@
     <message>
       <location line="+99"/>
       <source>G A M E   O V E R
-  Click to restart</source>
+Click to restart</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+12"/>
       <source>Y O U   W I N !
-  Now go touch grass</source>
+Now go touch grass</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -6642,7 +6561,7 @@
     <message>
       <location line="+14"/>
       <source>P A U S E D
-  Click to continue</source>
+Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -6729,7 +6648,7 @@
     <message>
       <location line="+4"/>
       <source>Left</source>
-      <translation type="unfinished">Vlevo</translation>
+      <translation>Vlevo</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -6739,7 +6658,7 @@
     <message>
       <location line="+4"/>
       <source>Right</source>
-      <translation type="unfinished">Vpravo</translation>
+      <translation>Vpravo</translation>
     </message>
     <message>
       <location line="+30"/>
@@ -6764,7 +6683,7 @@
     <message>
       <location line="+3"/>
       <source>Enabled</source>
-      <translation type="unfinished">Povoleno</translation>
+      <translation>Povoleno</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -6784,7 +6703,7 @@
     <message>
       <location line="+9"/>
       <source>Scale</source>
-      <translation type="unfinished">Měřítko</translation>
+      <translation>Měřítko</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -6896,29 +6815,248 @@
   <context>
     <name>DockPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/DockPanel.qml" line="+17"/>
+      <location filename="../modules/nexus/pages/panels/DockPanel.qml" line="+22"/>
+      <source>Panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+3"/>
+      <source>Dock</source>
+      <translation>Dok</translation>
+    </message>
+    <message>
+      <location line="+16"/>
+      <source>Dock Panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Independent floating dock panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+14"/>
+      <source>Dock panel settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Bar Dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Embedded dock inside the taskbar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+16"/>
+      <source>Bar dock background</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Shared Settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Window Management</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Grouping, workspace filtering, and hover previews</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+3"/>
+      <location line="+65"/>
+      <location line="+43"/>
+      <location line="+92"/>
+      <source>Reset Panel and Bar settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-200"/>
+      <location line="+65"/>
+      <location line="+43"/>
+      <location line="+92"/>
+      <source>Reset %1 settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-183"/>
+      <source>Window grouping</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Filter by current desktop</source>
+      <translation>Filtrovat podle aktuální plochy</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Show apps from all monitors</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Preview on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Preview window on desktop</source>
+      <translation>Náhled okna na ploše</translation>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Icons &amp; Launcher</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Icon sizing and launcher button</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+20"/>
+      <source>Icon size</source>
+      <translation>Velikost ikony</translation>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Show app launcher icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Appearance &amp; Magnification</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Magnification, indicators, badges, and theme coloring</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+21"/>
+      <source>Icon magnification on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Maximum magnification</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Launch animation style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
+      <source>Running indicator style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
+      <source>Show unread badges</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Recolor icons</source>
+      <translation>Ikony reproduktorů</translation>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Display text label next to each dock application icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+20"/>
+      <source>Show labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+16"/>
+      <source>Label size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Fixed label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <source>Maximum label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Sync pinned apps</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Share the same pinned applications list between Dock Panel and Bar Dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+29"/>
+      <source>Unlink Panel and Bar settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Link Panel and Bar settings</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>DockPanelSettings</name>
+    <message>
+      <location filename="../modules/nexus/pages/panels/DockPanelSettings.qml" line="+17"/>
       <source>Bottom</source>
-      <translation type="unfinished">Spodní</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
       <source>Top</source>
-      <translation type="unfinished">Nahoře</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
       <source>Left</source>
-      <translation type="unfinished">Vlevo</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
       <source>Right</source>
-      <translation type="unfinished">Vpravo</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+8"/>
       <source>Center</source>
-      <translation type="unfinished">Střed</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
@@ -6931,52 +7069,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Pill / Dash</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Dot</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Line / Bar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>None</source>
-      <translation type="unfinished">Nic</translation>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Application name</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Window title</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+4"/>
-      <source>Dock</source>
-      <translation type="unfinished">Dok</translation>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>General</source>
-      <translation type="unfinished">Obecná ustanovení</translation>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Enable dock panel</source>
+      <source>Dock panel settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+11"/>
       <source>Position &amp; Alignment</source>
       <translation type="unfinished"/>
     </message>
@@ -6993,7 +7091,7 @@
     <message>
       <location line="+14"/>
       <source>Alignment</source>
-      <translation type="unfinished">Zarovnání</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
@@ -7016,17 +7114,27 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
+      <source>Intelligent auto-hide</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Only hide the dock when an open window overlaps its area</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
       <source>Dodge focused window only</source>
-      <translation type="unfinished">Pouze okno zvýrazněné Dodge</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+1"/>
+      <source>Only hide when the focused window overlaps the dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
       <source>Reveal on mouse hover</source>
       <translation type="unfinished"/>
     </message>
@@ -7048,7 +7156,7 @@
     <message>
       <location line="+12"/>
       <source>Drag threshold</source>
-      <translation type="unfinished">Práh přetáhnutí</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
@@ -7061,38 +7169,8 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
-      <source>Window Management</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Window grouping</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>How multiple windows of the same app share a dock icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Filter by current desktop</source>
-      <translation type="unfinished">Filtrovat podle aktuální plochy</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Only show applications and windows belonging to the active virtual workspace</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Preview window on desktop</source>
-      <translation type="unfinished">Náhled okna na ploše</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
+      <source>Keep maximized windows out of the dock&apos;s area</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -7136,13 +7214,8 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
-      <source>Icon size</source>
-      <translation type="unfinished">Velikost ikony</translation>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Size of application icons in the dock</source>
+      <source>Thickness of the dock</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -7151,7 +7224,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+1"/>
+      <source>Gap between the dock pill and the screen edge</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
       <source>Inner padding</source>
       <translation type="unfinished"/>
     </message>
@@ -7170,186 +7248,6 @@
       <source>Distance between adjacent icons</source>
       <translation type="unfinished"/>
     </message>
-    <message>
-      <location line="+11"/>
-      <source>Appearance &amp; Magnification</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Icon magnification on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-244"/>
-      <source>A dock of its own, separate from the taskbar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+53"/>
-      <source>Intelligent auto-hide</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Only hide when the focused window overlaps the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+44"/>
-      <source>Keep maximized windows out of the dock&apos;s area</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Preview on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+49"/>
-      <source>Thickness of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+22"/>
-      <source>Gap between the dock pill and the screen edge</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+37"/>
-      <source>Smoothly magnify icons and their neighbors under the mouse pointer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Maximum magnification</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Peak scale multiplier for hovered dock icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Launch animation style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Animation or indicator style when an application is launching</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Running indicator style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Visual shape for active and running application indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Show running indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display pips or bars below running applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show unread badges</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display notification count, progress, and urgency badges on app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show app launcher icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display an application launcher button directly on the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Recolor icons</source>
-      <translation type="unfinished">Ikony reproduktorů</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Apply system theme palette colors to monochrome and app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Show labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display text label next to each dock application icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Label size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Font size in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Fixed label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Use a uniform fixed width instead of adapting to text length</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fixed width in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Maximum label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Maximum width cap in pixels before truncating with ellipsis</source>
-      <translation type="unfinished"/>
-    </message>
   </context>
   <context>
     <name>DockSharedSettings</name>
@@ -7364,17 +7262,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
-      <source>Orbiting Satellite</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-5"/>
+      <location line="+5"/>
       <source>Breathing glow / aura</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+5"/>
+      <source>Orbiting Satellite</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Pulsing wave dots</source>
       <translation type="unfinished"/>
     </message>
@@ -7393,13 +7291,44 @@
       <source>No grouping</source>
       <translation type="unfinished"/>
     </message>
+    <message>
+      <location line="+8"/>
+      <location line="+33"/>
+      <source>None</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-28"/>
+      <source>Application name</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Window title</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Pill / Dash</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Dot</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Line / Bar</source>
+      <translation type="unfinished"/>
+    </message>
   </context>
   <context>
     <name>DrawerConfirmModal</name>
     <message>
       <location filename="../modules/utilities/DrawerConfirmModal.qml" line="+45"/>
       <source>Cancel</source>
-      <translation type="unfinished">Zrušit</translation>
+      <translation>Zrušit</translation>
     </message>
   </context>
   <context>
@@ -7422,7 +7351,7 @@
     <message>
       <location line="+6"/>
       <source>Cancel</source>
-      <translation type="unfinished">Zrušit</translation>
+      <translation>Zrušit</translation>
     </message>
   </context>
   <context>
@@ -7455,7 +7384,7 @@
     <message>
       <location line="+7"/>
       <source>Done</source>
-      <translation type="unfinished">Hotovo</translation>
+      <translation>Hotovo</translation>
     </message>
   </context>
   <context>
@@ -7707,7 +7636,7 @@
     <message>
       <location filename="../modules/osd/floating/FloatingOsd.qml" line="+28"/>
       <source>Volume</source>
-      <translation type="unfinished">Objem</translation>
+      <translation>Objem</translation>
     </message>
   </context>
   <context>
@@ -7806,7 +7735,7 @@
     <message>
       <location line="+19"/>
       <source>Add</source>
-      <translation type="unfinished">Přidat</translation>
+      <translation>Přidat</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -7852,7 +7781,7 @@
     <message>
       <location line="+31"/>
       <source>Open</source>
-      <translation type="unfinished">Otevřít</translation>
+      <translation>Otevřít</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -8021,7 +7950,7 @@
     <message>
       <location line="+5"/>
       <source>Animations</source>
-      <translation type="unfinished">Animace</translation>
+      <translation>Animace</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -8300,7 +8229,7 @@
     <message>
       <location line="+0"/>
       <source>Delete</source>
-      <translation type="unfinished">Vymazat</translation>
+      <translation>Vymazat</translation>
     </message>
     <message>
       <location line="+37"/>
@@ -8340,7 +8269,7 @@
     <message>
       <location line="+0"/>
       <source>Clear all</source>
-      <translation type="unfinished">Vymazat vše</translation>
+      <translation>Vymazat vše</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -8389,7 +8318,7 @@
     <message>
       <location line="+0"/>
       <source>Off</source>
-      <translation type="unfinished">Vypnuto</translation>
+      <translation>Vypnuto</translation>
     </message>
     <message>
       <location line="+12"/>
@@ -8404,7 +8333,7 @@
     <message>
       <location line="+11"/>
       <source>Password</source>
-      <translation type="unfinished">Heslo</translation>
+      <translation>Heslo</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -8419,12 +8348,12 @@
     <message>
       <location line="+28"/>
       <source>Cancel</source>
-      <translation type="unfinished">Zrušit</translation>
+      <translation>Zrušit</translation>
     </message>
     <message>
       <location line="+21"/>
       <source>Save</source>
-      <translation type="unfinished">Uložit</translation>
+      <translation>Uložit</translation>
     </message>
   </context>
   <context>
@@ -8593,7 +8522,7 @@
     <message>
       <location line="+62"/>
       <source>XKB supports only 4 layouts at a time</source>
-      <translation type="unfinished">XKB podporuje pouze 4 rozložení najednou</translation>
+      <translation>XKB podporuje pouze 4 rozložení najednou</translation>
     </message>
   </context>
   <context>
@@ -8629,7 +8558,7 @@
     <message>
       <location line="+15"/>
       <source>Cancel</source>
-      <translation type="unfinished">Zrušit</translation>
+      <translation>Zrušit</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -8687,14 +8616,13 @@
     <message>
       <location line="+8"/>
       <source>Settings</source>
-      <translation type="unfinished">Nastavení</translation>
+      <translation>Nastavení</translation>
     </message>
   </context>
   <context>
     <name>KeepAwakeWidget</name>
     <message>
       <location filename="../modules/bar/components/KeepAwakeWidget.qml" line="+24"/>
-      <location line="+0"/>
       <source>Keep awake</source>
       <translation type="unfinished"/>
     </message>
@@ -8759,66 +8687,66 @@
     </message>
     <message>
       <location line="+1"/>
-      <location line="+322"/>
+      <location line="+314"/>
       <source>Monocle</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-321"/>
-      <location line="+314"/>
+      <location line="-313"/>
+      <location line="+306"/>
       <source>Floating</source>
       <translation>Plovoucí</translation>
     </message>
     <message>
-      <location line="-313"/>
-      <location line="+327"/>
+      <location line="-305"/>
+      <location line="+319"/>
       <source>Quarter</source>
       <translation>Čtvrtletí</translation>
     </message>
     <message>
-      <location line="-326"/>
-      <location line="+340"/>
+      <location line="-318"/>
+      <location line="+332"/>
       <source>Spread</source>
       <translation>Rozšíření</translation>
     </message>
     <message>
-      <location line="-339"/>
-      <location line="+346"/>
+      <location line="-331"/>
+      <location line="+338"/>
       <source>Stacked</source>
       <translation>Skládané</translation>
     </message>
     <message>
-      <location line="-345"/>
-      <location line="+352"/>
+      <location line="-337"/>
+      <location line="+344"/>
       <source>Stair</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-351"/>
-      <location line="+379"/>
+      <location line="-343"/>
+      <location line="+371"/>
       <source>Columns</source>
       <translation>Sloupce</translation>
     </message>
     <message>
-      <location line="-378"/>
-      <location line="+357"/>
+      <location line="-370"/>
+      <location line="+349"/>
       <source>Three Column</source>
       <translation>Tři sloupce</translation>
     </message>
     <message>
-      <location line="-356"/>
-      <location line="+328"/>
+      <location line="-348"/>
+      <location line="+320"/>
       <source>Spiral</source>
       <translation>Spirálová</translation>
     </message>
     <message>
-      <location line="-327"/>
-      <location line="+362"/>
+      <location line="-319"/>
+      <location line="+354"/>
       <source>Tile</source>
       <translation>Dlaždice</translation>
     </message>
     <message>
-      <location line="-343"/>
+      <location line="-335"/>
       <location line="+78"/>
       <source>Window Tiling</source>
       <translation>Podložka oken</translation>
@@ -8864,32 +8792,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+60"/>
-      <source>Gap between windows</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+46"/>
-      <source>Ignored window classes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Comma-separated window classes to leave untiled</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-133"/>
+      <location line="+1"/>
       <source>Enable the magic lamp effect when minimizing windows</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+40"/>
+      <location line="+34"/>
       <source>Gaps</source>
       <translation>Mezery</translation>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+16"/>
+      <source>Gap between windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Space between tiled windows</source>
       <translation>Prostor mezi taženými okny</translation>
     </message>
@@ -8934,12 +8852,22 @@
       <translation>Vzdálenost od pravého okraje obrazovky</translation>
     </message>
     <message>
-      <location line="+29"/>
+      <location line="+9"/>
+      <source>Ignored window classes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+21"/>
       <source>Window Classes</source>
       <translation>Třídy okna</translation>
     </message>
     <message>
-      <location line="+37"/>
+      <location line="+7"/>
+      <source>Comma-separated window classes to leave untiled</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+30"/>
       <source>Enabled Layouts</source>
       <translation>Povolené rozložení</translation>
     </message>
@@ -9260,7 +9188,7 @@
     <message>
       <location filename="../modules/nexus/pages/panels/LauncherPanel.qml" line="+22"/>
       <source>Default</source>
-      <translation type="unfinished">Výchozí</translation>
+      <translation>Výchozí</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -9270,7 +9198,7 @@
     <message>
       <location line="+5"/>
       <source>Compact</source>
-      <translation type="unfinished">Kompaktní</translation>
+      <translation>Kompaktní</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -9311,6 +9239,16 @@
       <location line="+3"/>
       <source>Enabled</source>
       <translation>Povoleno</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Open at OS logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open the launcher anchored to the OS logo button position</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+7"/>
@@ -9355,7 +9293,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+5"/>
+      <source>Alternative logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Use the Caelestia logo or a custom image instead of your distribution&apos;s logo</source>
       <translation>Použít logo Caelestia nebo vlastní obrázek namísto loga distribuce&apos;s</translation>
     </message>
@@ -9370,7 +9313,17 @@
       <translation>Vyberte obrázek z místních souborů</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+6"/>
+      <source>Custom logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <source>KDE icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Pick an icon from your system theme</source>
       <translation>Vyberte ikonu ze systémového motivu</translation>
     </message>
@@ -9385,7 +9338,12 @@
       <translation>Použít barvu zvýraznění materiálu na vlastní logo</translation>
     </message>
     <message>
-      <location line="+28"/>
+      <location line="+13"/>
+      <source>Logo size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
       <source>Show on hover</source>
       <translation>Zobrazit při přejetí</translation>
     </message>
@@ -9405,7 +9363,12 @@
       <translation>Procházet aplikace, když je vyhledávání prázdné</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Show the categorized app grid in the launcher when the search field is empty</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Search the system with KRunner</source>
       <translation type="unfinished"/>
     </message>
@@ -9440,32 +9403,7 @@
       <translation>Zobrazit menu napájení</translation>
     </message>
     <message>
-      <location line="-136"/>
-      <source>Alternative logo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+30"/>
-      <source>Custom logo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>KDE icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+35"/>
-      <source>Logo size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Show the categorized app grid in the launcher when the search field is empty</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
+      <location line="+1"/>
       <source>Shutdown, sleep, logout, and restart from the launcher</source>
       <translation type="unfinished"/>
     </message>
@@ -9568,12 +9506,17 @@
   <context>
     <name>LibraryAndCommunityPage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/LibraryAndCommunityPage.qml" line="+37"/>
+      <location filename="../modules/nexus/pages/wallandstyle/LibraryAndCommunityPage.qml" line="+38"/>
       <source>Library &amp; Components</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+9"/>
+      <source>Online sources</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
       <source>Wallhaven</source>
       <translation type="unfinished"/>
     </message>
@@ -9583,7 +9526,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
       <source>Online Wallpapers</source>
       <translation type="unfinished"/>
     </message>
@@ -9594,16 +9537,16 @@
     </message>
     <message>
       <location line="+8"/>
-      <source>Library Management</source>
+      <source>Library management</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+1"/>
+      <location line="+3"/>
       <source>Troubleshooting</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+6"/>
       <source>Tags &amp; Filters</source>
       <translation type="unfinished"/>
     </message>
@@ -9613,7 +9556,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+8"/>
       <source>Open skwd-wall</source>
       <translation type="unfinished"/>
     </message>
@@ -9628,7 +9571,7 @@
     <message>
       <location filename="../modules/nexus/pages/panels/taskbar/LibraryPane.qml" line="+137"/>
       <source>Library</source>
-      <translation type="unfinished">Knihovna</translation>
+      <translation>Knihovna</translation>
     </message>
     <message>
       <location line="+30"/>
@@ -10028,12 +9971,12 @@
   <context>
     <name>LyricList</name>
     <message>
-      <location filename="../modules/dashboard/media/LyricList.qml" line="+209"/>
+      <location filename="../modules/dashboard/media/LyricList.qml" line="+216"/>
       <source>Loading lyrics...</source>
       <translation>Načítání textů...</translation>
     </message>
     <message>
-      <location line="+32"/>
+      <location line="+36"/>
       <source>No lyrics found</source>
       <translation>Nenalezeny žádné texty</translation>
     </message>
@@ -10175,19 +10118,62 @@
   <context>
     <name>Media</name>
     <message>
-      <location filename="../modules/bar/components/Media.qml" line="+24"/>
+      <location filename="../modules/bar/components/Media.qml" line="+28"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+36"/>
       <location filename="../modules/dashboard/Media.qml" line="+161"/>
       <source>Nothing playing</source>
       <translation>Nic nehraje</translation>
     </message>
     <message>
-      <location filename="../modules/bar/popouts/Media.qml" line="+69"/>
-      <location filename="../modules/dashboard/dash/Media.qml" line="+108"/>
+      <location line="+2"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+3"/>
+      <location line="+108"/>
+      <location filename="../modules/dashboard/dash/Media.qml" line="+111"/>
       <source>No media</source>
       <translation>Žádná média</translation>
     </message>
     <message>
-      <location filename="../modules/dashboard/dash/Media.qml" line="+0"/>
+      <location line="+184"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+201"/>
+      <source>Previous</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+12"/>
+      <source>Pause</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+0"/>
+      <source>Play</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+11"/>
+      <source>Next</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location filename="../modules/bar/popouts/Media.qml" line="-331"/>
+      <location filename="../modules/dashboard/dash/Media.qml" line="+28"/>
+      <source>Unknown artist</source>
+      <translation>Neznámý umělec</translation>
+    </message>
+    <message>
+      <location line="+294"/>
+      <source>Shuffle</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+49"/>
+      <source>Repeat</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location filename="../modules/dashboard/dash/Media.qml" line="-28"/>
       <source>Unknown title</source>
       <translation>Neznámý název</translation>
     </message>
@@ -10195,11 +10181,6 @@
       <location line="+14"/>
       <source>Unknown album</source>
       <translation>Neznámé album</translation>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Unknown artist</source>
-      <translation>Neznámý umělec</translation>
     </message>
     <message>
       <location filename="../modules/dashboard/Media.qml" line="+5"/>
@@ -10212,7 +10193,7 @@
     <message>
       <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/MediaCard.qml" line="+76"/>
       <source>Nothing playing</source>
-      <translation type="unfinished">Nic nehraje</translation>
+      <translation>Nic nehraje</translation>
     </message>
     <message>
       <location line="+9"/>
@@ -10225,12 +10206,12 @@
     <message>
       <location filename="../modules/background/desktopicons/widgets/MediaWidget.qml" line="+38"/>
       <source>Nothing playing</source>
-      <translation type="unfinished">Nic nehraje</translation>
+      <translation>Nic nehraje</translation>
     </message>
     <message>
       <location line="+85"/>
       <source>Unknown title</source>
-      <translation type="unfinished">Neznámý název</translation>
+      <translation>Neznámý název</translation>
     </message>
   </context>
   <context>
@@ -10256,6 +10237,19 @@
     <message>
       <location filename="../components/controls/Menu.qml" line="+147"/>
       <source>(Recommended)</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>MultiTabRow</name>
+    <message>
+      <location filename="../modules/nexus/common/MultiTabRow.qml" line="+22"/>
+      <source>Reset all settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Reset %1 settings</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -10295,7 +10289,7 @@
       <translation>MAC adresa</translation>
     </message>
     <message>
-      <location line="+61"/>
+      <location line="+64"/>
       <source>Network</source>
       <translation>Síť</translation>
     </message>
@@ -10322,12 +10316,12 @@
     <message>
       <location line="+301"/>
       <source>Disconnect</source>
-      <translation type="unfinished">Odpojit</translation>
+      <translation>Odpojit</translation>
     </message>
     <message>
       <location line="+0"/>
       <source>Connect</source>
-      <translation type="unfinished">Připojit</translation>
+      <translation>Připojit</translation>
     </message>
     <message>
       <location line="+226"/>
@@ -10410,12 +10404,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
-      <source>Behavior</source>
-      <translation type="unfinished">Chování</translation>
-    </message>
-    <message>
-      <location line="-35"/>
+      <location line="-29"/>
       <source>Security</source>
       <translation>Zabezpečení</translation>
     </message>
@@ -10450,7 +10439,12 @@
       <translation>MAC adresa</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+7"/>
+      <source>Behavior</source>
+      <translation>Chování</translation>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Connect automatically</source>
       <translation>Automaticky připojit</translation>
     </message>
@@ -10629,7 +10623,7 @@
     <message>
       <location line="+9"/>
       <source>Advanced</source>
-      <translation type="unfinished">Rozšířené</translation>
+      <translation>Rozšířené</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -10649,6 +10643,54 @@
     <message>
       <location line="+1"/>
       <source>Install plasma-desktop to set the system proxy</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>NewFileTemplates</name>
+    <message>
+      <location filename="../services/NewFileTemplates.qml" line="+21"/>
+      <source>Folder…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>New Folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Text File…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Text File</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Empty File…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Empty File</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>HTML File…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>HTML File</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+52"/>
+      <source>New Document</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -10680,7 +10722,7 @@
     <message>
       <location filename="../modules/nexus/common/NexusDialog.qml" line="+22"/>
       <source>Cancel</source>
-      <translation type="unfinished">Zrušit</translation>
+      <translation>Zrušit</translation>
     </message>
   </context>
   <context>
@@ -10747,7 +10789,6 @@
     <message>
       <location filename="../modules/dashboard/NotesTab.qml" line="+380"/>
       <location line="+371"/>
-      <location line="+0"/>
       <source>Untitled</source>
       <translation type="unfinished"/>
     </message>
@@ -10798,7 +10839,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+249"/>
+      <location line="+131"/>
+      <source>Edited %1</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+118"/>
       <source>Title</source>
       <translation type="unfinished"/>
     </message>
@@ -10808,27 +10854,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+95"/>
-      <source>Your notes are saved as markdown files</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+54"/>
-      <source>Note deleted</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Undo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-421"/>
-      <source>Edited %1</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+265"/>
+      <location line="+12"/>
       <source>1 word</source>
       <translation type="unfinished"/>
     </message>
@@ -10840,6 +10866,21 @@
     <message>
       <location line="+76"/>
       <source>Select a note or create one</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Your notes are saved as markdown files</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+54"/>
+      <source>Note deleted</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+19"/>
+      <source>Undo</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -10883,7 +10924,7 @@
     <message>
       <location line="+18"/>
       <source>Clear all</source>
-      <translation type="unfinished">Vymazat vše</translation>
+      <translation>Vymazat vše</translation>
     </message>
     <message>
       <location line="+30"/>
@@ -10911,7 +10952,7 @@
       <location line="+4"/>
       <location line="+5"/>
       <source>now</source>
-      <translation type="unfinished">nyní</translation>
+      <translation>nyní</translation>
     </message>
     <message>
       <location line="-4"/>
@@ -10957,7 +10998,7 @@
     <message>
       <location filename="../modules/notifications/Notification.qml" line="+49"/>
       <source>Notifications off</source>
-      <translation type="unfinished">Upozornění vypnuta</translation>
+      <translation>Upozornění vypnuta</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -11048,7 +11089,12 @@
       <translation>Vpravo dole</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+6"/>
+      <source>Notification Behavior</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
       <source>Display</source>
       <translation>Zobrazení</translation>
     </message>
@@ -11083,14 +11129,9 @@
       <translation>Tam, kde se objeví vyskakovací okna</translation>
     </message>
     <message>
-      <location line="-30"/>
-      <source>Notification Behavior</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+38"/>
+      <location line="+8"/>
       <source>Behavior</source>
-      <translation type="unfinished">Chování</translation>
+      <translation>Chování</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -11215,7 +11256,7 @@
     <message>
       <location line="+7"/>
       <source>Muted notification apps</source>
-      <translation type="unfinished">Ztlumená upozornění</translation>
+      <translation>Ztlumená upozornění</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11310,7 +11351,7 @@
   <context>
     <name>NotificationsPage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/NotificationsPage.qml" line="+9"/>
+      <location filename="../modules/nexus/pages/services/NotificationsPage.qml" line="+10"/>
       <source>Notifications</source>
       <translation>Oznámení</translation>
     </message>
@@ -11436,7 +11477,7 @@
     <message>
       <location filename="../modules/osd/OsdFunctions.qml" line="+36"/>
       <source>Volume</source>
-      <translation type="unfinished">Objem</translation>
+      <translation>Objem</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -11446,13 +11487,19 @@
     <message>
       <location line="+2"/>
       <source>Brightness</source>
-      <translation type="unfinished">Jas</translation>
+      <translation>Jas</translation>
     </message>
   </context>
   <context>
     <name>OsdPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/OsdPanel.qml" line="+24"/>
+      <location filename="../modules/nexus/pages/panels/OsdPanel.qml" line="+19"/>
+      <location line="+33"/>
+      <source>Default</source>
+      <translation>Výchozí</translation>
+    </message>
+    <message>
+      <location line="-28"/>
       <source>Pill / Dynamic Island</source>
       <translation type="unfinished"/>
     </message>
@@ -11462,7 +11509,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+5"/>
+      <source>Radial dial</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Elevated Card</source>
       <translation type="unfinished"/>
     </message>
@@ -11472,18 +11524,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-25"/>
-      <location line="+33"/>
-      <source>Default</source>
-      <translation type="unfinished">Výchozí</translation>
-    </message>
-    <message>
-      <location line="-18"/>
-      <source>Radial dial</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+23"/>
+      <location line="+13"/>
       <source>Fast</source>
       <translation type="unfinished"/>
     </message>
@@ -11495,17 +11536,17 @@
     <message>
       <location line="+8"/>
       <source>Bottom Center</source>
-      <translation type="unfinished">Dolní střed</translation>
+      <translation>Dolní střed</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Top Center</source>
-      <translation type="unfinished">Nahoře uprostřed</translation>
+      <translation>Nahoře uprostřed</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Center</source>
-      <translation type="unfinished">Střed</translation>
+      <translation>Střed</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -11565,7 +11606,7 @@
     <message>
       <location line="+3"/>
       <source>Enabled</source>
-      <translation type="unfinished">Povoleno</translation>
+      <translation>Povoleno</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11575,7 +11616,7 @@
     <message>
       <location line="+7"/>
       <source>Volume</source>
-      <translation type="unfinished">Objem</translation>
+      <translation>Objem</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11595,7 +11636,7 @@
     <message>
       <location line="+7"/>
       <source>Brightness</source>
-      <translation type="unfinished">Jas</translation>
+      <translation>Jas</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11645,7 +11686,7 @@
     <message>
       <location line="+3"/>
       <source>Show on hover</source>
-      <translation type="unfinished">Zobrazit při přejetí</translation>
+      <translation>Zobrazit při přejetí</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11682,7 +11723,7 @@
       <location line="+12"/>
       <location line="+13"/>
       <source>Volume</source>
-      <translation type="unfinished">Objem</translation>
+      <translation>Objem</translation>
     </message>
     <message>
       <location line="+26"/>
@@ -11855,17 +11896,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+24"/>
-      <source>Blur the overview wallpaper</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+78"/>
-      <source>How fast the window grid fades</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-86"/>
+      <location line="+16"/>
       <source>Disable wallpaper blur</source>
       <translation>Zakázat rozostření tapety</translation>
     </message>
@@ -11880,7 +11911,12 @@
       <translation>Povolit rozostření přehledu</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Blur the overview wallpaper</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Ambient color mode</source>
       <translation type="unfinished"/>
     </message>
@@ -11949,18 +11985,28 @@
       <source>Grid fade speed</source>
       <translation>Rychlost prolínání mřížky</translation>
     </message>
+    <message>
+      <location line="+1"/>
+      <source>How fast the window grid fades</source>
+      <translation type="unfinished"/>
+    </message>
   </context>
   <context>
     <name>PageCompRegistry</name>
     <message>
       <location filename="../modules/nexus/PageCompRegistry.qml" line="+34"/>
       <source>Appearance</source>
-      <translation type="unfinished">Vzhled</translation>
+      <translation>Vzhled</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+2"/>
+      <source>Wallpapers, colors, typography, effects</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Wallpapers</source>
-      <translation type="unfinished">Tapety</translation>
+      <translation>Tapety</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -11968,7 +12014,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Local wallpapers, online sources, and collections</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Wallpaper Category</source>
       <translation type="unfinished"/>
     </message>
@@ -11995,7 +12046,7 @@
     <message>
       <location line="+7"/>
       <source>Wallpaper Settings</source>
-      <translation type="unfinished">Nastavení tapety</translation>
+      <translation>Nastavení tapety</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12003,22 +12054,27 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+55"/>
-      <source>Lock Screen</source>
-      <translation type="unfinished">Zamykací obrazovka</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Wallpaper sync and lock screen settings</source>
+      <location line="+0"/>
+      <source>Wallpaper scaling, recoloring, video playback, and slideshows</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-49"/>
-      <source>Colors</source>
-      <translation type="unfinished">Barvy</translation>
+      <location line="+1"/>
+      <source>Wallpaper engine, scaling, slideshow timing, and video playback</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+3"/>
+      <location line="+7"/>
+      <source>Colors</source>
+      <translation>Barvy</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Scheme, accent color, and contrast</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Material You color palette, scheme styles, and accent colors</source>
       <translation type="unfinished"/>
     </message>
@@ -12028,9 +12084,24 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+8"/>
+      <source>Typography</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>%1% text, %2% spacing</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Fonts, the monospace font, and the shell&apos;s text, spacing and padding scales</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Theme &amp; Effects</source>
-      <translation type="unfinished">Šablona a efekty</translation>
+      <translation>Šablona a efekty</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12038,10 +12109,15 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Blur, opacity, pitch black bezel mode, and corner radius</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <location line="+121"/>
       <source>Performance</source>
-      <translation type="unfinished">Výkon</translation>
+      <translation>Výkon</translation>
     </message>
     <message>
       <location line="-119"/>
@@ -12059,13 +12135,33 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Lock Screen</source>
+      <translation>Zamykací obrazovka</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Wallpaper sync and lock screen settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Lock screen wallpaper sync and fingerprint unlock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
       <location line="+7"/>
       <source>Desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="-5"/>
+      <source>Desktop, icons, tiling, overview</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Disabled (Plasma)</source>
       <translation type="unfinished"/>
     </message>
@@ -12087,22 +12183,37 @@
     <message>
       <location line="+7"/>
       <source>Desktop Addons</source>
-      <translation type="unfinished">Desktop doplňky</translation>
+      <translation>Desktop doplňky</translation>
     </message>
     <message>
-      <location line="+3"/>
+      <location line="+2"/>
+      <source>Visualizer, auto-hide, styling</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Audio visualizer, wallpaper clock, auto-hide, and desktop widgets</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+8"/>
+      <source>Right-click menu</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Configure desktop right click menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+1"/>
+      <source>Desktop context menu entries, actions, and tools</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
       <source>Window Tiling</source>
-      <translation type="unfinished">Podložka oken</translation>
+      <translation>Podložka oken</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12114,7 +12225,7 @@
       <location line="+10"/>
       <location line="+19"/>
       <location line="+38"/>
-      <location line="+10"/>
+      <location line="+12"/>
       <location line="+10"/>
       <location line="+10"/>
       <location line="+10"/>
@@ -12125,97 +12236,32 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-200"/>
+      <location line="-202"/>
       <source>Automatic window tiling, Krohnkite layout rules, and floating exceptions</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+26"/>
-      <source>Dashboard</source>
-      <translation type="unfinished">Nástěnka</translation>
+      <location line="+7"/>
+      <source>Overview</source>
+      <translation>Přehled</translation>
     </message>
     <message>
-      <location line="-17"/>
+      <location line="+2"/>
       <location line="+19"/>
-      <location line="+48"/>
+      <location line="+50"/>
       <location line="+10"/>
       <location line="+10"/>
       <location line="+104"/>
       <source>Enabled</source>
-      <translation type="unfinished">Povoleno</translation>
+      <translation>Povoleno</translation>
     </message>
     <message>
-      <location line="-349"/>
-      <source>Wallpapers, colors, typography, effects</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Local wallpapers, online sources, and collections</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
-      <source>Wallpaper scaling, recoloring, video playback, and slideshows</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Wallpaper engine, scaling, slideshow timing, and video playback</source>
+      <location line="-192"/>
+      <source>Window overview, workspace thumbnails, and gesture hot corners</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source>Scheme, accent color, and contrast</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Typography</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>%1% text, %2% spacing</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fonts, the monospace font, and the shell&apos;s text, spacing and padding scales</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Blur, opacity, pitch black bezel mode, and corner radius</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Lock screen wallpaper sync and fingerprint unlock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Desktop, icons, tiling, overview</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+17"/>
-      <source>Visualizer, auto-hide, styling</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Desktop context menu entries, actions, and tools</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+30"/>
       <source>Panels</source>
       <translation type="unfinished"/>
     </message>
@@ -12225,14 +12271,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+5"/>
+      <source>Dashboard</source>
+      <translation>Nástěnka</translation>
+    </message>
+    <message>
+      <location line="+3"/>
       <source>Performance monitor, media visualizer, and dashboard clock widgets</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+7"/>
       <source>Taskbar</source>
-      <translation type="unfinished">Panel úkolů</translation>
+      <translation>Panel úkolů</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12258,12 +12309,12 @@
     <message>
       <location line="+4"/>
       <source>Components</source>
-      <translation type="unfinished">Součásti</translation>
+      <translation>Součásti</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Workspaces</source>
-      <translation type="unfinished">Pracovní prostory</translation>
+      <translation>Pracovní prostory</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12273,12 +12324,12 @@
     <message>
       <location line="+1"/>
       <source>Greeter</source>
-      <translation type="unfinished">Bratr</translation>
+      <translation>Bratr</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tray</source>
-      <translation type="unfinished">Vlna</translation>
+      <translation>Vlna</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12288,13 +12339,13 @@
     <message>
       <location line="+1"/>
       <source>Clock</source>
-      <translation type="unfinished">Hodiny</translation>
+      <translation>Hodiny</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+14"/>
       <source>Dock</source>
-      <translation type="unfinished">Dok</translation>
+      <translation>Dok</translation>
     </message>
     <message>
       <location line="-13"/>
@@ -12309,7 +12360,7 @@
     <message>
       <location line="+1"/>
       <source>Elements &amp; Modules</source>
-      <translation type="unfinished">Prvky a moduly</translation>
+      <translation>Prvky a moduly</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12319,12 +12370,12 @@
     <message>
       <location line="+1"/>
       <source>Media</source>
-      <translation type="unfinished">Média</translation>
+      <translation>Média</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Weather</source>
-      <translation type="unfinished">Počasí</translation>
+      <translation>Počasí</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12334,7 +12385,7 @@
     <message>
       <location line="+1"/>
       <source>Keep Awake</source>
-      <translation type="unfinished">Zachovat probuzení</translation>
+      <translation>Zachovat probuzení</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -12347,9 +12398,14 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+4"/>
+      <source>Panel Settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Launcher</source>
-      <translation type="unfinished">Spouštěč</translation>
+      <translation>Spouštěč</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -12377,49 +12433,9 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+269"/>
-      <source>Disks, partition free space, mount points, and removable drives</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Hardware specs, kernel release, Quickshell version, and license details</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Applications</source>
-      <translation type="unfinished">Aplikace</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Default apps, installed apps, shortcuts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+18"/>
-      <source>Installed applications, launcher favorites, and uninstalled items</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>System hotkeys, window management keys, and custom scripts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-410"/>
-      <source>Overview</source>
-      <translation type="unfinished">Přehled</translation>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Window overview, workspace thumbnails, and gesture hot corners</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+94"/>
+      <location line="+7"/>
       <source>Window Switcher</source>
-      <translation type="unfinished">Přepínač okna</translation>
+      <translation>Přepínač okna</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12449,7 +12465,7 @@
     <message>
       <location line="+1"/>
       <source>Compact</source>
-      <translation type="unfinished">Kompaktní</translation>
+      <translation>Kompaktní</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12477,9 +12493,34 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+26"/>
+      <location line="+7"/>
+      <source>Clipboard</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>History limit, clear confirmation, and default panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Clipboard history panel, bar icon, and Meta+V target</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Connections &amp; Devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Network, Bluetooth, displays, sound</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Network</source>
-      <translation type="unfinished">Síť</translation>
+      <translation>Síť</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12522,7 +12563,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Wi-Fi access points in range</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Saved Networks</source>
       <translation type="unfinished"/>
     </message>
@@ -12532,14 +12578,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Remembered Wi-Fi profiles and stored credentials</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Hotspot</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+2"/>
       <source>Active</source>
-      <translation type="unfinished">Aktivní</translation>
+      <translation>Aktivní</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -12547,17 +12598,47 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Bluetooth</source>
+      <location line="+1"/>
+      <source>Wi-Fi hotspot sharing with other devices</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+7"/>
+      <source>Bluetooth</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+3"/>
+      <source>Paired Bluetooth accessories, discoverable visibility, and audio sinks</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
       <source>Device Info</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+1"/>
+      <source>Pair new device</source>
+      <translation>Párovat nové zařízení</translation>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Quick Share</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Send files to nearby devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Nearby file sharing over Wi-Fi and Bluetooth to Android and Linux devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Displays</source>
       <translation type="unfinished"/>
     </message>
@@ -12579,12 +12660,12 @@
     <message>
       <location line="+5"/>
       <source>Audio</source>
-      <translation type="unfinished">Zvuk</translation>
+      <translation>Zvuk</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Muted</source>
-      <translation type="unfinished">Ztlumeno</translation>
+      <translation>Ztlumeno</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -12612,12 +12693,37 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+34"/>
-      <source>Notifications</source>
-      <translation type="unfinished">Oznámení</translation>
+      <location line="+7"/>
+      <source>Services</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-8"/>
+      <location line="+2"/>
+      <source>Notifications, calendar, integrations</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>System Services</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Lyrics, GPU, and system integration</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Background services, cava audio visualizer, GPU monitors, and systemd daemons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Notification Behavior</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Popup corner, timeout, and display behavior</source>
       <translation type="unfinished"/>
     </message>
@@ -12642,7 +12748,57 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+36"/>
+      <location line="+1"/>
+      <source>Notifications</source>
+      <translation>Oznámení</translation>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Calendar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Sync calendar events and accounts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Google, Nextcloud, and local ICS calendar sync with taskbar popout</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Discord Rich Presence</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Broadcast your activity to Discord</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>System media playback and active games on Discord</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>AI Assistant</source>
+      <translation>AI asistent</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Models, providers, and parameters</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Ollama local models, Claude accounts, and API provider configurations</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Game Mode</source>
       <translation type="unfinished"/>
     </message>
@@ -12659,105 +12815,25 @@
     <message>
       <location line="+4"/>
       <source>Auto-enable rules</source>
-      <translation type="unfinished">Pravidla automatického zapnutí</translation>
+      <translation>Pravidla automatického zapnutí</translation>
     </message>
     <message>
-      <location line="-107"/>
-      <source>Quick Share</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Send files to nearby devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Nearby file sharing over Wi-Fi and Bluetooth to Android and Linux devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-80"/>
-      <source>Clipboard</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>History limit, clear confirmation, and default panel</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Clipboard history panel, bar icon, and Meta+V target</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+164"/>
-      <source>AI Assistant</source>
-      <translation type="unfinished">AI asistent</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Models, providers, and parameters</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Ollama local models, Claude accounts, and API provider configurations</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+88"/>
-      <source>Apps</source>
-      <translation type="unfinished">Aplikace</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Default openers, installed apps, and search</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Default web browser, email client, file manager, and MIME file associations</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>All Apps</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Browse and manage desktop apps</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>App Info</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Keyboard Shortcuts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>View and configure shell keybindings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-83"/>
-      <source>Session</source>
-      <translation type="unfinished">Relace</translation>
-    </message>
-    <message>
-      <location line="-7"/>
+      <location line="+8"/>
       <source>System</source>
-      <translation type="unfinished">Systém</translation>
+      <translation>Systém</translation>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+2"/>
+      <source>Session, language, accessibility, storage</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Session</source>
+      <translation>Relace</translation>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Power, lock, and logout options</source>
       <translation type="unfinished"/>
     </message>
@@ -12767,77 +12843,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-80"/>
-      <source>System Services</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-110"/>
-      <source>Connections &amp; Devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Network, Bluetooth, displays, sound</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+23"/>
-      <source>Wi-Fi access points in range</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Remembered Wi-Fi profiles and stored credentials</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Wi-Fi hotspot sharing with other devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Paired Bluetooth accessories, discoverable visibility, and audio sinks</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Pair new device</source>
-      <translation type="unfinished">Párovat nové zařízení</translation>
-    </message>
-    <message>
-      <location line="+45"/>
-      <source>Notifications, calendar, integrations</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+7"/>
-      <source>Lyrics, GPU, and system integration</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Background services, cava audio visualizer, GPU monitors, and systemd daemons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Notification Behavior</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>System media playback and active games on Discord</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+34"/>
-      <source>Session, language, accessibility, storage</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
       <source>Language &amp; Region</source>
       <translation type="unfinished"/>
     </message>
@@ -12869,7 +12875,7 @@
     <message>
       <location line="+7"/>
       <source>Storage</source>
-      <translation type="unfinished">Úložiště</translation>
+      <translation>Úložiště</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12877,9 +12883,14 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Disks, partition free space, mount points, and removable drives</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>About</source>
-      <translation type="unfinished">O aplikaci</translation>
+      <translation>O aplikaci</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12887,51 +12898,75 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-84"/>
-      <source>Discord Rich Presence</source>
+      <location line="+1"/>
+      <source>Hardware specs, kernel release, Quickshell version, and license details</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-42"/>
-      <source>Services</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+44"/>
-      <source>Broadcast your activity to Discord</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-12"/>
-      <source>Calendar</source>
-      <translation type="unfinished"/>
+      <location line="+9"/>
+      <source>Applications</source>
+      <translation>Aplikace</translation>
     </message>
     <message>
       <location line="+2"/>
-      <source>Sync calendar events and accounts</source>
+      <source>Default apps, installed apps, shortcuts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Apps</source>
+      <translation>Aplikace</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Default openers, installed apps, and search</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Google, Nextcloud, and local ICS calendar sync with taskbar popout</source>
+      <source>Default web browser, email client, file manager, and MIME file associations</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+162"/>
-      <location line="+8"/>
-      <source>Plugins</source>
-      <translation type="unfinished">Pluginy</translation>
+      <location line="+7"/>
+      <source>All Apps</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+2"/>
-      <source>Manage installed extensions and add-ons</source>
+      <source>Browse and manage desktop apps</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-30"/>
+      <location line="+1"/>
+      <source>Installed applications, launcher favorites, and uninstalled items</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>App Info</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Keyboard Shortcuts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>View and configure shell keybindings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>System hotkeys, window management keys, and custom scripts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
       <location line="+8"/>
       <source>Updates</source>
-      <translation type="unfinished">Aktualizace</translation>
+      <translation>Aktualizace</translation>
     </message>
     <message>
       <location line="-6"/>
@@ -12949,17 +12984,28 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+9"/>
+      <location line="+8"/>
+      <source>Plugins</source>
+      <translation>Pluginy</translation>
+    </message>
+    <message>
+      <location line="-6"/>
       <source>Installed extensions and the plugin store</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+8"/>
+      <source>Manage installed extensions and add-ons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Caelestia shell plugins and extensions</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+92"/>
+      <location line="+85"/>
       <source>Page under construction</source>
       <translation>Stránka je ve výstavbě</translation>
     </message>
@@ -12972,22 +13018,33 @@
   <context>
     <name>PageRowIndex</name>
     <message>
-      <location filename="../modules/nexus/PageRowIndex.qml" line="+14"/>
+      <location filename="../modules/nexus/PageRowIndex.qml" line="+12"/>
+      <location line="+2594"/>
+      <source>Plugins</source>
+      <translation>Pluginy</translation>
+    </message>
+    <message>
+      <location line="-2593"/>
+      <source>%1 installed</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
       <source>About</source>
-      <translation type="unfinished">O aplikaci</translation>
+      <translation>O aplikaci</translation>
     </message>
     <message>
       <location line="-14"/>
       <source>Debug Mode</source>
-      <translation type="unfinished">Režim ladění</translation>
+      <translation>Režim ladění</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Enable verbose debug logging for troubleshooting. Run &apos;caelestia shell -l&apos; to view.</source>
-      <translation type="unfinished">Povolit podrobné protokolování ladění pro řešení problémů. Spusťte &apos;caelestia shell -l&apos; pro zobrazení.</translation>
+      <translation>Povolit podrobné protokolování ladění pro řešení problémů. Spusťte &apos;caelestia shell -l&apos; pro zobrazení.</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13000,17 +13057,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+3371"/>
-      <source>Follow system text size</source>
+      <location line="+6"/>
+      <source>KDE text size</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Match the text size set in KDE&apos;s settings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-3365"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -13018,12 +13070,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+3350"/>
-      <source>Font scale</source>
-      <translation type="unfinished">Stupnice písma</translation>
+      <location line="-16"/>
+      <source>Shell font scale</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-3359"/>
+      <location line="+1"/>
+      <source>Only affects the shell</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Reduce motion</source>
       <translation type="unfinished"/>
     </message>
@@ -13033,7 +13090,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+6"/>
+      <source>KDE accessibility settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Zoom, filters, and their shortcuts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Smart color scheme</source>
       <translation type="unfinished"/>
     </message>
@@ -13090,12 +13157,12 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+540"/>
+      <location line="+463"/>
       <source>Mode</source>
-      <translation type="unfinished">Režim</translation>
+      <translation>Režim</translation>
     </message>
     <message>
-      <location line="-534"/>
+      <location line="-457"/>
       <source>Color intensity</source>
       <translation type="unfinished"/>
     </message>
@@ -13122,22 +13189,22 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>AI Assistant</source>
-      <translation type="unfinished">AI asistent</translation>
+      <translation>AI asistent</translation>
     </message>
     <message>
       <location line="-97"/>
       <source>Download Ollama</source>
-      <translation type="unfinished">Stáhnout Ollama</translation>
+      <translation>Stáhnout Ollama</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Claude Code</source>
-      <translation type="unfinished">Kód Claude</translation>
+      <translation>Kód Claude</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Uses the Claude CLI and your Claude login</source>
-      <translation type="unfinished">Používá Claude CLI a vaše Claude přihlášení</translation>
+      <translation>Používá Claude CLI a vaše Claude přihlášení</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13157,12 +13224,17 @@
     <message>
       <location line="+1"/>
       <source>Pay-per-token API with an Anthropic key</source>
-      <translation type="unfinished">Pay-per-token API s Anthropickým klíčem</translation>
+      <translation>Pay-per-token API s Anthropickým klíčem</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>OpenAI</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Pay-per-token API with an OpenAI key</source>
-      <translation type="unfinished">Pay-per-token API s OpenAI klíčem</translation>
+      <translation>Pay-per-token API s OpenAI klíčem</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13172,7 +13244,7 @@
     <message>
       <location line="+1"/>
       <source>Google&apos;s OpenAI-compatible endpoint</source>
-      <translation type="unfinished">Google&apos;s OpenAI-kompatibilní koncový bod</translation>
+      <translation>Google&apos;s OpenAI-kompatibilní koncový bod</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13182,7 +13254,7 @@
     <message>
       <location line="+1"/>
       <source>One key for models from multiple vendors</source>
-      <translation type="unfinished">Jeden klíč pro modely od více prodejců</translation>
+      <translation>Jeden klíč pro modely od více prodejců</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13202,7 +13274,7 @@
     <message>
       <location line="+1"/>
       <source>Monthly subscription; shares Zen&apos;s key</source>
-      <translation type="unfinished">Měsíční upisování; akcie Zen&apos;s klíč</translation>
+      <translation>Měsíční upisování; akcie Zen&apos;s klíč</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13217,12 +13289,12 @@
     <message>
       <location line="+6"/>
       <source>Log in to selected account</source>
-      <translation type="unfinished">Přihlásit se k vybranému účtu</translation>
+      <translation>Přihlásit se k vybranému účtu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Add another account &amp; log in</source>
-      <translation type="unfinished">Přidat další účet a přihlásit se</translation>
+      <translation>Přidat další účet a přihlásit se</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13235,7 +13307,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Show Caelestia mode</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Show the Caelestia Mode toggle at the bottom of notifications</source>
       <translation type="unfinished"/>
     </message>
@@ -13252,19 +13329,19 @@
     <message>
       <location line="+6"/>
       <source>Pin to dock</source>
-      <translation type="unfinished">Připnout k doku</translation>
+      <translation>Připnout k doku</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+6"/>
       <location line="+6"/>
       <source>App info</source>
-      <translation type="unfinished">Informace o aplikaci</translation>
+      <translation>Informace o aplikaci</translation>
     </message>
     <message>
       <location line="-7"/>
       <source>Favorite</source>
-      <translation type="unfinished">Oblíbená</translation>
+      <translation>Oblíbená</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13272,177 +13349,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+2562"/>
-      <source>Played when a timer or focus phase ends</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Broadcast your status to Vesktop</source>
-      <translation type="unfinished">Vysílání tvého stavu do Vesktop</translation>
-    </message>
-    <message>
       <location line="+6"/>
-      <source>Visualizer bars</source>
+      <source>Bezel blend</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Number of bars in the audio visualizers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Visualizer input</source>
+      <source>Paint the shell pure black so it disappears into the display bezel</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Audio the visualizers react to</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+31"/>
-      <source>Screen reader, sticky keys, bounce keys</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>System proxy</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Startup applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+142"/>
-      <source>Window switcher</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+22"/>
-      <source>Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Indicators, window icons</source>
-      <translation type="unfinished">Ukazatele, ikony oken</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Icon, title, popout</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Greeting display, popout</source>
-      <translation type="unfinished">Pozor, pozdravit obrazovku</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>System tray icons</source>
-      <translation type="unfinished">Ikony systémové lišty</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Visible indicators</source>
-      <translation type="unfinished">Viditelné indikátory</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Date, icon, background</source>
-      <translation type="unfinished">Datum, ikona, pozadí</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Positioning, recoloring</source>
-      <translation type="unfinished">Umístění</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Contributions, token setup</source>
-      <translation type="unfinished">Příspěvky, nastavení tokenu</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Media widget, visualizer, volume</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Widget units</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Widget pill</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Indicator visibility, automatic checks</source>
-      <translation type="unfinished">Viditelnost ukazatele, automatické kontroly</translation>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Widget background opacity</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Rounded rectangle widgets</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+49"/>
-      <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Customize scale and font for each popout type</source>
-      <translation type="unfinished">Přizpůsobit velikost a písmo pro každý typ kapsy</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Add, remove or reorder components</source>
-      <translation type="unfinished">Přidat, odstranit nebo přeuspořádat komponenty</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Workspaces, tray, status icons, clock, dock and more</source>
-      <translation type="unfinished">Pracovní plochy, trajektory, stavové ikony, hodiny, dok a další</translation>
-    </message>
-    <message>
-      <location line="+133"/>
-      <source>Where the stack grows from. Automatic keeps the current corner</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Volume and sound selector</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Font</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Used by every text style in the shell</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-3151"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -13458,51 +13375,66 @@
       <location line="+7"/>
       <location line="+6"/>
       <source>Theme &amp; Effects</source>
-      <translation type="unfinished">Šablona a efekty</translation>
+      <translation>Šablona a efekty</translation>
     </message>
     <message>
-      <location line="+3065"/>
-      <source>Monospace font</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Used by code, terminal previews and fixed width labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-3153"/>
-      <location line="+3125"/>
+      <location line="-87"/>
+      <location line="+3018"/>
       <source>Transparency</source>
-      <translation type="unfinished">Transparentnost</translation>
+      <translation>Transparentnost</translation>
     </message>
     <message>
-      <location line="-3124"/>
+      <location line="-3017"/>
       <source>Enable transparency across the shell</source>
-      <translation type="unfinished">Povolit průhlednost napříč shell</translation>
+      <translation>Povolit průhlednost napříč shell</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Base opacity</source>
-      <translation type="unfinished">Základní průhlednost</translation>
+      <translation>Základní průhlednost</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Layers opacity</source>
-      <translation type="unfinished">Neprůhlednost vrstev</translation>
-    </message>
-    <message>
-      <location line="+3160"/>
-      <source>Spacing scale</source>
-      <translation type="unfinished">Měřítko</translation>
+      <translation>Neprůhlednost vrstev</translation>
     </message>
     <message>
       <location line="+6"/>
-      <source>Padding scale</source>
+      <source>Background blur</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-3133"/>
+      <location line="+6"/>
+      <source>High quality blur masks</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Off uses KWin&apos;s faster blur</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Blur corner quality</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Higher values cost frames</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Animations</source>
+      <translation>Animace</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Animate the shell&apos;s surfaces as they open, move and close</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Animation preset</source>
       <translation type="unfinished"/>
     </message>
@@ -13512,55 +13444,80 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
-      <source>Border thickness</source>
-      <translation type="unfinished">Tloušťka rámečku</translation>
+      <location line="+6"/>
+      <source>Animation speed</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Multiplier applied to every animation duration</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Border thickness</source>
+      <translation>Tloušťka rámečku</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Pixels. Set to 0 for a borderless look</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Border rounding</source>
-      <translation type="unfinished">Zaokrouhlení hranic</translation>
+      <translation>Zaokrouhlení hranic</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Border smoothing</source>
-      <translation type="unfinished">Vyhlazování hranic</translation>
+      <translation>Vyhlazování hranic</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Corner radius scale</source>
-      <translation type="unfinished">Měřítko poloměru rohů</translation>
+      <translation>Měřítko poloměru rohů</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Multiplies the shell&apos;s corner rounding</source>
-      <translation type="unfinished">Vynásobí zaoblení skořápek&apos;s</translation>
+      <translation>Vynásobí zaoblení skořápek&apos;s</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Blur deform</source>
-      <translation type="unfinished">Rozostřit deformaci</translation>
+      <translation>Rozostřit deformaci</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Force system defaults</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Override applications to use KDE system defaults</source>
-      <translation type="unfinished">Přepsat aplikace pro použití výchozí hodnoty systému KDE</translation>
+      <translation>Přepsat aplikace pro použití výchozí hodnoty systému KDE</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+1818"/>
+      <location line="+1699"/>
       <source>Apps</source>
-      <translation type="unfinished">Aplikace</translation>
+      <translation>Aplikace</translation>
     </message>
     <message>
-      <location line="-1827"/>
+      <location line="-1708"/>
       <source>All apps</source>
-      <translation type="unfinished">Všechny aplikace</translation>
+      <translation>Všechny aplikace</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Browse installed apps, set favorites and hidden</source>
+      <translation>Procházet nainstalované aplikace, nastavit oblíbené a skrýt</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Web search engine</source>
       <translation type="unfinished"/>
     </message>
@@ -13572,12 +13529,12 @@
     <message>
       <location line="+6"/>
       <source>Enable rich presence</source>
-      <translation type="unfinished">Povolit bohatou přítomnost</translation>
+      <translation>Povolit bohatou přítomnost</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Broadcast custom presence to Vesktop</source>
-      <translation type="unfinished">Vysílat vlastní přítomnost do Vesktop</translation>
+      <translation>Vysílat vlastní přítomnost do Vesktop</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13585,19 +13542,19 @@
       <location line="+7"/>
       <location line="+6"/>
       <location line="+7"/>
-      <location line="+2413"/>
+      <location line="+2294"/>
       <source>Discord Rich Presence</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2435"/>
+      <location line="-2316"/>
       <source>Auto-detect Steam games</source>
-      <translation type="unfinished">Automaticky detekovat Steam hry</translation>
+      <translation>Automaticky detekovat Steam hry</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Automatically broadcast running Steam games</source>
-      <translation type="unfinished">Automaticky vysílat spuštěné Steam hry</translation>
+      <translation>Automaticky vysílat spuštěné Steam hry</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13607,27 +13564,27 @@
     <message>
       <location line="+1"/>
       <source>Broadcast shell uptime and system info</source>
-      <translation type="unfinished">Vysílání času shell a systémové informace</translation>
+      <translation>Vysílání času shell a systémové informace</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clear when idle</source>
-      <translation type="unfinished">Vyčistit při nečinnosti</translation>
+      <translation>Vyčistit při nečinnosti</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Enable manual override</source>
-      <translation type="unfinished">Povolit ruční přepsání</translation>
+      <translation>Povolit ruční přepsání</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Force broadcast this custom presence and ignore all other apps</source>
-      <translation type="unfinished">Vynutit vysílání této vlastní přítomnosti a ignorovat všechny ostatní aplikace</translation>
+      <translation>Vynutit vysílání této vlastní přítomnosti a ignorovat všechny ostatní aplikace</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Output</source>
-      <translation type="unfinished">Výstup</translation>
+      <translation>Výstup</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13637,28 +13594,33 @@
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+433"/>
+      <location line="+349"/>
       <source>Audio</source>
-      <translation type="unfinished">Zvuk</translation>
+      <translation>Zvuk</translation>
     </message>
     <message>
-      <location line="-466"/>
+      <location line="-382"/>
       <source>Muted</source>
-      <translation type="unfinished">Ztlumeno</translation>
+      <translation>Ztlumeno</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Show inactive devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Input</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
       <source>App volumes</source>
-      <translation type="unfinished">Hlasitost aplikací</translation>
+      <translation>Hlasitost aplikací</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2506"/>
+      <location line="+2387"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -13673,19 +13635,29 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2560"/>
+      <location line="-2447"/>
+      <source>Notification and feedback sounds</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Muted notification apps</source>
-      <translation type="unfinished">Ztlumená upozornění</translation>
+      <translation>Ztlumená upozornění</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Applications that send nothing, or send without a sound</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <location line="+88"/>
-      <location line="+90"/>
+      <location line="+13"/>
       <source>Enable component</source>
-      <translation type="unfinished">Povolit komponentu</translation>
+      <translation>Povolit komponentu</translation>
     </message>
     <message>
-      <location line="-177"/>
+      <location line="-100"/>
       <source>Display the focused application&apos;s menu in the bar</source>
       <translation type="unfinished"/>
     </message>
@@ -13698,13 +13670,13 @@
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+371"/>
-      <location line="+2191"/>
+      <location line="+287"/>
+      <location line="+2168"/>
       <source>App menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2606"/>
+      <location line="-2499"/>
       <source>Show application icon</source>
       <translation type="unfinished"/>
     </message>
@@ -13745,78 +13717,77 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+318"/>
+      <location line="+227"/>
       <source>Auto-hide</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-317"/>
+      <location line="-226"/>
       <source>Hide the widget when no application window is active</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+148"/>
+      <location line="+71"/>
       <source>Enable popout</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-147"/>
+      <location line="-70"/>
       <source>Show the application menu panel on click</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+318"/>
+      <location line="+234"/>
       <source>Max title length</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-317"/>
+      <location line="-233"/>
       <source>Maximum characters to display for the application name</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+45"/>
-      <location line="+231"/>
-      <location line="+216"/>
+      <location line="+199"/>
+      <location line="+209"/>
       <source>Background</source>
-      <translation type="unfinished">Pozadí</translation>
+      <translation>Pozadí</translation>
     </message>
     <message>
-      <location line="-491"/>
+      <location line="-407"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+363"/>
-      <location line="+2195"/>
+      <location line="+279"/>
+      <location line="+2172"/>
       <source>Clock</source>
-      <translation type="unfinished">Hodiny</translation>
+      <translation>Hodiny</translation>
     </message>
     <message>
-      <location line="-2579"/>
+      <location line="-2472"/>
       <source>Show date</source>
-      <translation type="unfinished">Zobrazit datum</translation>
+      <translation>Zobrazit datum</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Show icon</source>
-      <translation type="unfinished">Zobrazit ikonu</translation>
+      <translation>Zobrazit ikonu</translation>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Add a seconds line to the clock</source>
-      <translation type="unfinished">Přidat řádek vteřin do hodin</translation>
-    </message>
-    <message>
-      <location line="-1"/>
+      <location line="+6"/>
       <source>Show seconds</source>
-      <translation type="unfinished">Zobrazit sekundy</translation>
+      <translation>Zobrazit sekundy</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Add a seconds line to the clock</source>
+      <translation>Přidat řádek vteřin do hodin</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Calendar popout</source>
       <translation type="unfinished"/>
     </message>
@@ -13827,151 +13798,49 @@
     </message>
     <message>
       <location line="+7"/>
+      <location line="+279"/>
+      <location line="+600"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
       <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+286"/>
-      <location line="+625"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+1333"/>
+      <location line="+1464"/>
       <source>Dock</source>
-      <translation type="unfinished">Dok</translation>
+      <translation>Dok</translation>
     </message>
     <message>
-      <location line="-2554"/>
-      <location line="+1107"/>
-      <source>Icon size</source>
-      <translation type="unfinished">Velikost ikony</translation>
-    </message>
-    <message>
-      <location line="-1093"/>
-      <source>Launcher button</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Pin a launcher tile to the start of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <location line="+432"/>
-      <location line="+724"/>
-      <source>Recolor icons</source>
-      <translation type="unfinished">Ikony reproduktorů</translation>
-    </message>
-    <message>
-      <location line="-1155"/>
-      <source>Recolor application icons using the system theme</source>
-      <translation type="unfinished">Přečíst ikony aplikací pomocí systémového motivu</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show app badges</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1023"/>
-      <location line="+1419"/>
-      <source>Filter by current desktop</source>
-      <translation type="unfinished">Filtrovat podle aktuální plochy</translation>
-    </message>
-    <message>
-      <location line="-2434"/>
-      <source>Only show applications and windows belonging to the active virtual desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+1100"/>
-      <source>Launch animation style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1099"/>
-      <location line="+1100"/>
-      <source>Animation or indicator style when an application is launching</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1094"/>
-      <location line="+995"/>
-      <source>Window grouping</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-981"/>
-      <location line="+1002"/>
-      <location line="+1412"/>
-      <source>Preview window on desktop</source>
-      <translation type="unfinished">Náhled okna na ploše</translation>
-    </message>
-    <message>
-      <location line="-2413"/>
-      <location line="+1002"/>
-      <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-996"/>
+      <location line="-2447"/>
       <source>Component background</source>
-      <translation type="unfinished">Pozadí komponenty</translation>
+      <translation>Pozadí komponenty</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Render a solid background behind the GitHub activity widget</source>
-      <translation type="unfinished">Vykreslit pevné pozadí za widgetem aktivity GitHub</translation>
+      <translation>Vykreslit pevné pozadí za widgetem aktivity GitHub</translation>
     </message>
     <message>
       <location line="+1"/>
-      <location line="+285"/>
-      <location line="+2197"/>
+      <location line="+278"/>
+      <location line="+2174"/>
       <source>GitHub</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2476"/>
+      <location line="-2446"/>
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -13994,15 +13863,15 @@
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+96"/>
-      <location line="+2204"/>
+      <location line="+89"/>
+      <location line="+2181"/>
       <source>Greeter</source>
-      <translation type="unfinished">Bratr</translation>
+      <translation>Bratr</translation>
     </message>
     <message>
-      <location line="-2436"/>
+      <location line="-2406"/>
       <source>Inverted</source>
-      <translation type="unfinished">Obrácené</translation>
+      <translation>Obrácené</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -14022,75 +13891,130 @@
     <message>
       <location line="+7"/>
       <source>Switch media according to time of day or cycle through a slideshow</source>
-      <translation type="unfinished">Přepnout média podle denní doby nebo cyklu pomocí prezentace</translation>
+      <translation>Přepnout média podle denní doby nebo cyklu pomocí prezentace</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Morning Media</source>
-      <translation type="unfinished">Ranní média</translation>
+      <translation>Ranní média</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Morning start time</source>
-      <translation type="unfinished">Počáteční čas ráno</translation>
+      <translation>Počáteční čas ráno</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Morning greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Afternoon Media</source>
-      <translation type="unfinished">Odpolední média</translation>
+      <translation>Odpolední média</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Afternoon start time</source>
-      <translation type="unfinished">Čas zahájení odpoledne</translation>
+      <translation>Čas zahájení odpoledne</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Afternoon greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Evening Media</source>
-      <translation type="unfinished">Večeční média</translation>
+      <translation>Večeční média</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Evening start time</source>
-      <translation type="unfinished">Čas zahájení večera</translation>
+      <translation>Čas zahájení večera</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Evening greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Night Media</source>
-      <translation type="unfinished">Noční média</translation>
+      <translation>Noční média</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Night start time</source>
-      <translation type="unfinished">Čas zahájení noci</translation>
+      <translation>Čas zahájení noci</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Night greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Slide interval</source>
-      <translation type="unfinished">Interval snímku</translation>
+      <translation>Interval snímku</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 seconds</source>
-      <translation type="unfinished">%1 sekund</translation>
+      <translation>%1 sekund</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Random shuffle</source>
-      <translation type="unfinished">Náhodné zamíchání</translation>
+      <translation>Náhodné zamíchání</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Pick random media instead of cycling sequentially</source>
-      <translation type="unfinished">Vyberte náhodné médium namísto cyklování postupně</translation>
+      <translation>Vyberte náhodné médium namísto cyklování postupně</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+6"/>
+      <source>Slideshow greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Custom text in the bar; supports {user}</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Slideshow greeting icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Material icon name for the bar widget</source>
-      <translation type="unfinished">Název ikony pro lištu</translation>
+      <translation>Název ikony pro lištu</translation>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+6"/>
+      <source>Add media folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Select a folder containing images, GIFs, or videos</source>
+      <translation>Vyberte složku obsahující obrázky, GIFy nebo videa</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Add media file</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Select specific image, GIF, or video file to include</source>
+      <translation>Vyberte konkrétní obrázek, GIF, nebo video soubor, který chcete zahrnout</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Auto-hide when inactive</source>
       <translation type="unfinished"/>
     </message>
@@ -14102,7 +14026,7 @@
     <message>
       <location line="+1"/>
       <source>Keep Awake</source>
-      <translation type="unfinished">Zachovat probuzení</translation>
+      <translation>Zachovat probuzení</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -14116,28 +14040,11 @@
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+7"/>
-      <location line="+389"/>
       <source>Media</source>
-      <translation type="unfinished">Média</translation>
+      <translation>Média</translation>
     </message>
     <message>
-      <location line="-425"/>
-      <source>Display animated frequency bars next to the title</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Inverted text direction</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Rotate the title the opposite way when the bar is vertical</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
+      <location line="-29"/>
       <source>Hide the widget when no media source is available</source>
       <translation type="unfinished"/>
     </message>
@@ -14148,7 +14055,17 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Show the track title in the bar, otherwise show an icon</source>
+      <source>Show the track title and source in the horizontal bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show controls</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show previous, play/pause, and next buttons in the bar</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -14181,13 +14098,12 @@
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+367"/>
-      <location line="+1905"/>
+      <location line="+2249"/>
       <source>Performance</source>
-      <translation type="unfinished">Výkon</translation>
+      <translation>Výkon</translation>
     </message>
     <message>
-      <location line="-2288"/>
+      <location line="-2265"/>
       <source>Show values</source>
       <translation type="unfinished"/>
     </message>
@@ -14219,21 +14135,41 @@
     <message>
       <location line="+6"/>
       <source>Enable per-element offsets</source>
-      <translation type="unfinished">Povolit offsety jednotlivých prvků</translation>
+      <translation>Povolit offsety jednotlivých prvků</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Customize preview scale and font for each popout type</source>
-      <translation type="unfinished">Přizpůsobit náhled měřítka a písma pro každý typ schránky</translation>
+      <translation>Přizpůsobit náhled měřítka a písma pro každý typ schránky</translation>
     </message>
     <message>
-      <location line="+24"/>
-      <location line="+394"/>
+      <location line="+1"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <source>Per-element scaling offset</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-67"/>
+      <location line="+387"/>
       <source>Battery</source>
-      <translation type="unfinished">Baterie</translation>
+      <translation>Baterie</translation>
     </message>
     <message>
-      <location line="-388"/>
+      <location line="-381"/>
       <location line="+225"/>
       <location line="+1"/>
       <location line="+7"/>
@@ -14244,12 +14180,12 @@
     <message>
       <location line="-216"/>
       <source>Lock status</source>
-      <translation type="unfinished">Stav zámku</translation>
+      <translation>Stav zámku</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+388"/>
-      <location line="+1054"/>
+      <location line="+381"/>
+      <location line="+1026"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -14258,41 +14194,41 @@
       <location line="+7"/>
       <location line="+6"/>
       <source>Network</source>
-      <translation type="unfinished">Síť</translation>
+      <translation>Síť</translation>
     </message>
     <message>
-      <location line="-1480"/>
-      <location line="+1585"/>
+      <location line="-1445"/>
+      <location line="+1550"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+6"/>
       <source>Notifications</source>
-      <translation type="unfinished">Oznámení</translation>
+      <translation>Oznámení</translation>
     </message>
     <message>
-      <location line="-1599"/>
+      <location line="-1564"/>
       <source>Peripheral battery</source>
-      <translation type="unfinished">Periferní baterie</translation>
+      <translation>Periferní baterie</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Tray menu</source>
-      <translation type="unfinished">Menu v systémové liště</translation>
+      <translation>Menu v systémové liště</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Wireless password</source>
-      <translation type="unfinished">Bezdrátové heslo</translation>
+      <translation>Bezdrátové heslo</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2162"/>
+      <location line="+2139"/>
       <location line="+203"/>
       <source>Now playing</source>
-      <translation type="unfinished">Právě hraje</translation>
+      <translation>Právě hraje</translation>
     </message>
     <message>
-      <location line="-2359"/>
+      <location line="-2336"/>
       <source>Show screenshot buttons</source>
       <translation type="unfinished"/>
     </message>
@@ -14305,12 +14241,12 @@
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+2532"/>
+      <location line="+2509"/>
       <source>Screen Capture</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2541"/>
+      <location line="-2518"/>
       <source>Show recording buttons</source>
       <translation type="unfinished"/>
     </message>
@@ -14332,25 +14268,30 @@
     <message>
       <location line="+6"/>
       <source>Toggle &amp; rearrange</source>
-      <translation type="unfinished">Přepnout a uspořádat</translation>
+      <translation>Přepnout a uspořádat</translation>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+1"/>
+      <source>Rearranging moved to Toggle &amp; rearrange</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
-      <location line="+2098"/>
+      <location line="+2075"/>
       <source>Status icons</source>
-      <translation type="unfinished">Stavové ikony</translation>
+      <translation>Stavové ikony</translation>
     </message>
     <message>
-      <location line="-2100"/>
-      <location line="+1377"/>
+      <location line="-2077"/>
+      <location line="+1342"/>
       <source>Wi-Fi</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1376"/>
+      <location line="-1341"/>
       <source>Show the Wi-Fi icon alongside the network icon</source>
-      <translation type="unfinished">Zobrazit ikonu Wi-Fi vedle ikony sítě</translation>
+      <translation>Zobrazit ikonu Wi-Fi vedle ikony sítě</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -14368,418 +14309,167 @@
       <location line="+6"/>
       <location line="+6"/>
       <location line="+7"/>
-      <location line="+2059"/>
+      <location line="+2036"/>
       <source>Tray</source>
-      <translation type="unfinished">Vlna</translation>
+      <translation>Vlna</translation>
     </message>
     <message>
-      <location line="-2067"/>
+      <location line="-2050"/>
+      <location line="+569"/>
+      <source>Recolor icons</source>
+      <translation>Ikony reproduktorů</translation>
+    </message>
+    <message>
+      <location line="-563"/>
       <source>Compact</source>
-      <translation type="unfinished">Kompaktní</translation>
+      <translation>Kompaktní</translation>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Show the tray menu popout when hovering</source>
-      <translation type="unfinished">Zobrazit nabídku v liště při přejetí</translation>
-    </message>
-    <message>
-      <location line="-1"/>
+      <location line="+6"/>
       <source>Popout on hover</source>
-      <translation type="unfinished">Kopat při přejetí</translation>
+      <translation>Kopat při přejetí</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Show the tray menu popout when hovering</source>
+      <translation>Zobrazit nabídku v liště při přejetí</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Show update indicator</source>
-      <translation type="unfinished">Zobrazit indikátor aktualizace</translation>
+      <translation>Zobrazit indikátor aktualizace</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+7"/>
-      <location line="+2102"/>
+      <location line="+2079"/>
       <location line="+313"/>
       <location line="+6"/>
       <location line="+7"/>
       <location line="+6"/>
       <source>Updates</source>
-      <translation type="unfinished">Aktualizace</translation>
+      <translation>Aktualizace</translation>
     </message>
     <message>
-      <location line="-2436"/>
+      <location line="-2413"/>
       <source>Turn on update checking</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <location line="+974"/>
-      <source>Temperature</source>
-      <translation type="unfinished">Teplota</translation>
-    </message>
-    <message>
-      <location line="-973"/>
-      <location line="+974"/>
-      <source>Units for weather temperatures</source>
-      <translation type="unfinished">Jednotky pro teplotu počasí</translation>
-    </message>
-    <message>
-      <location line="-973"/>
-      <location line="+7"/>
-      <location line="+182"/>
-      <location line="+1892"/>
-      <source>Weather</source>
-      <translation type="unfinished">Počasí</translation>
-    </message>
-    <message>
-      <location line="-2076"/>
-      <source>Location</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Shown</source>
-      <translation type="unfinished">Zobrazeno</translation>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Number of workspaces displayed</source>
-      <translation type="unfinished">Počet zobrazených pracovních ploch</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+7"/>
-      <location line="+1946"/>
-      <location line="+195"/>
-      <source>Workspaces</source>
-      <translation type="unfinished">Pracovní prostory</translation>
-    </message>
-    <message>
-      <location line="-2194"/>
-      <source>Active indicator</source>
-      <translation type="unfinished">Aktivní indikátor</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Active trail</source>
-      <translation type="unfinished">Aktivní stopa</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Occupied background</source>
-      <translation type="unfinished">Obsazené pozadí</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Draw each workspace as a material shape or as its number</source>
-      <translation type="unfinished">Nakresli každý pracovní prostor jako tvar materiálu nebo jeho číslo</translation>
-    </message>
-    <message>
-      <location line="-1"/>
-      <source>Indicator style</source>
-      <translation type="unfinished">Styl indikátoru</translation>
-    </message>
-    <message>
-      <location line="-1047"/>
-      <source>%1 installed</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+25"/>
-      <source>KDE text size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Shell font scale</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Only affects the shell</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>KDE accessibility settings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Zoom, filters, and their shortcuts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+85"/>
-      <source>OpenAI</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+61"/>
-      <source>Show Caelestia mode</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
-      <source>Bezel blend</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Paint the shell pure black so it disappears into the display bezel</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+25"/>
-      <source>Background blur</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>High quality blur masks</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Off uses KWin&apos;s faster blur</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Blur corner quality</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Higher values cost frames</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Animations</source>
-      <translation type="unfinished">Animace</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Animate the shell&apos;s surfaces as they open, move and close</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Animation speed</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Multiplier applied to every animation duration</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Pixels. Set to 0 for a borderless look</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+31"/>
-      <source>Force system defaults</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Browse installed apps, set favorites and hidden</source>
-      <translation type="unfinished">Procházet nainstalované aplikace, nastavit oblíbené a skrýt</translation>
-    </message>
-    <message>
-      <location line="+59"/>
-      <source>Show inactive devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Notification and feedback sounds</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Applications that send nothing, or send without a sound</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+101"/>
-      <source>Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Render a solid background behind the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Magnify on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Grow the icons under the pointer, like the floating dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Show the badge count, progress, and urgency an app publishes on its icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Filter by current virtual desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Whether an app&apos;s windows share one icon, put only the first window on the pinned icon, or each get their own</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+1002"/>
-      <source>Preview on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1001"/>
-      <location line="+1002"/>
-      <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-937"/>
-      <source>Morning greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+18"/>
-      <source>Afternoon greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+18"/>
-      <source>Evening greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+18"/>
-      <source>Night greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Slideshow greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Custom text in the bar; supports {user}</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Slideshow greeting icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Add media folder</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Select a folder containing images, GIFs, or videos</source>
-      <translation type="unfinished">Vyberte složku obsahující obrázky, GIFy nebo videa</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Add media file</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Select specific image, GIF, or video file to include</source>
-      <translation type="unfinished">Vyberte konkrétní obrázek, GIF, nebo video soubor, který chcete zahrnout</translation>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Show visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+72"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <source>Per-element scaling offset</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Rearranging moved to Toggle &amp; rearrange</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+52"/>
       <source>Periodic checks and the indicator are off</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+6"/>
+      <location line="+932"/>
+      <source>Temperature</source>
+      <translation>Teplota</translation>
+    </message>
+    <message>
+      <location line="-931"/>
+      <location line="+932"/>
+      <source>Units for weather temperatures</source>
+      <translation>Jednotky pro teplotu počasí</translation>
+    </message>
+    <message>
+      <location line="-931"/>
+      <location line="+7"/>
+      <location line="+262"/>
+      <location line="+1789"/>
+      <source>Weather</source>
+      <translation>Počasí</translation>
+    </message>
+    <message>
+      <location line="-2053"/>
+      <source>Location</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Set the weather location</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+38"/>
+      <location line="+6"/>
+      <source>Shown</source>
+      <translation>Zobrazeno</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Number of workspaces displayed</source>
+      <translation>Počet zobrazených pracovních ploch</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+7"/>
+      <location line="+1923"/>
+      <location line="+195"/>
+      <source>Workspaces</source>
+      <translation>Pracovní prostory</translation>
+    </message>
+    <message>
+      <location line="-2171"/>
+      <source>Active indicator</source>
+      <translation>Aktivní indikátor</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Active trail</source>
+      <translation>Aktivní stopa</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Occupied background</source>
+      <translation>Obsazené pozadí</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Indicator style</source>
+      <translation>Styl indikátoru</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Draw each workspace as a material shape or as its number</source>
+      <translation>Nakresli každý pracovní prostor jako tvar materiálu nebo jeho číslo</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Show windows</source>
-      <translation type="unfinished">Zobrazit okna</translation>
+      <translation>Zobrazit okna</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show icons of open windows on each workspace</source>
-      <translation type="unfinished">Zobrazit ikony otevřených oken v každém pracovním prostoru</translation>
+      <translation>Zobrazit ikony otevřených oken v každém pracovním prostoru</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Show unoccupied</source>
-      <translation type="unfinished">Zobrazit neobsazené</translation>
+      <translation>Zobrazit neobsazené</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show workspaces that are inactive and empty</source>
-      <translation type="unfinished">Zobrazit pracovní prostory, které jsou neaktivní a prázdné</translation>
+      <translation>Zobrazit pracovní prostory, které jsou neaktivní a prázdné</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Windows on special workspaces</source>
-      <translation type="unfinished">Okna na speciálních pracovních prostorách</translation>
+      <translation>Okna na speciálních pracovních prostorách</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max window icons</source>
-      <translation type="unfinished">Maximální počet ikon okna</translation>
+      <translation>Maximální počet ikon okna</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -14793,33 +14483,33 @@
     </message>
     <message>
       <location line="+12"/>
-      <location line="+1630"/>
+      <location line="+1595"/>
       <source>Discoverable</source>
-      <translation type="unfinished">Objevitelné</translation>
+      <translation>Objevitelné</translation>
     </message>
     <message>
-      <location line="-1629"/>
+      <location line="-1594"/>
       <source>Allow nearby devices to find this one</source>
-      <translation type="unfinished">Povolit zařízení v okolí najít toto</translation>
+      <translation>Povolit zařízení v okolí najít toto</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Pairable</source>
-      <translation type="unfinished">Spárovatelné</translation>
+      <translation>Spárovatelné</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Allow nearby devices to pair with this one</source>
-      <translation type="unfinished">Povolit zařízení v okolí spárovat s tímto zařízením</translation>
+      <translation>Povolit zařízení v okolí spárovat s tímto zařízením</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+649"/>
+      <location line="+607"/>
       <source>Name</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-648"/>
+      <location line="-606"/>
       <location line="+6"/>
       <location line="+7"/>
       <source>Calendar</source>
@@ -14890,36 +14580,27 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+296"/>
-      <location line="+560"/>
-      <location line="+512"/>
+      <location line="+272"/>
+      <location line="+542"/>
+      <location line="+519"/>
       <location line="+328"/>
       <location line="+21"/>
-      <location line="+571"/>
+      <location line="+583"/>
       <source>Enabled</source>
-      <translation type="unfinished">Povoleno</translation>
+      <translation>Povoleno</translation>
     </message>
     <message>
-      <location line="-2281"/>
-      <location line="+908"/>
-      <location line="+1380"/>
-      <source>Reveal when the cursor reaches the screen edge</source>
-      <translation type="unfinished">Odhalit, když kurzor dosáhne okraje obrazovky</translation>
-    </message>
-    <message>
-      <location line="-2294"/>
+      <location line="-2264"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+5"/>
-      <location line="+1"/>
+      <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
-      <location line="+7"/>
-      <location line="+7"/>
+      <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+7"/>
@@ -14929,177 +14610,156 @@
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
       <source>Dashboard</source>
-      <translation type="unfinished">Nástěnka</translation>
+      <translation>Nástěnka</translation>
     </message>
     <message>
-      <location line="-156"/>
-      <location line="+908"/>
+      <location line="-132"/>
+      <location line="+873"/>
       <location line="+503"/>
       <location line="+27"/>
       <location line="+280"/>
-      <location line="+282"/>
+      <location line="+294"/>
       <location line="+288"/>
       <source>Show on hover</source>
-      <translation type="unfinished">Zobrazit při přejetí</translation>
+      <translation>Zobrazit při přejetí</translation>
     </message>
     <message>
-      <location line="-2281"/>
-      <source>Dashboard profile picture shape</source>
-      <translation type="unfinished">Tvar obrazu hlavního panelu</translation>
+      <location line="-2264"/>
+      <location line="+873"/>
+      <location line="+1392"/>
+      <source>Reveal when the cursor reaches the screen edge</source>
+      <translation>Odhalit, když kurzor dosáhne okraje obrazovky</translation>
     </message>
     <message>
-      <location line="+1"/>
-      <source>Choose the shape of the profile picture on the dashboard</source>
-      <translation type="unfinished">Vyberte si tvar profilového obrázku na nástěnce</translation>
+      <location line="-2259"/>
+      <location line="+920"/>
+      <location line="+1345"/>
+      <source>Hover trigger depth</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-2264"/>
+      <source>Distance in from the screen edge that opens the dashboard</source>
+      <translation>Vzdálenost od okraje obrazovky, která otevírá dashboard</translation>
     </message>
     <message>
       <location line="+6"/>
+      <location line="+920"/>
+      <location line="+1345"/>
+      <source>Hover trigger width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-2264"/>
+      <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
+      <translation>Kolik horního okraje otevírá dashboard, jako procentní podíl jeho šířky</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+456"/>
+      <location line="+464"/>
+      <location line="+476"/>
+      <location line="+280"/>
+      <location line="+589"/>
+      <source>Drag threshold</source>
+      <translation>Práh přetáhnutí</translation>
+    </message>
+    <message>
+      <location line="-2264"/>
+      <source>Pixels dragged before the dashboard opens</source>
+      <translation>Pixely přetaženy před otevřením nástěnky</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Enable Tab</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1027"/>
+      <source>Profile picture shape</source>
+      <translation>Tvar obrázku profilu</translation>
+    </message>
+    <message>
+      <location line="-1021"/>
       <source>Show clock seconds</source>
-      <translation type="unfinished">Zobrazit sekundy hodin</translation>
+      <translation>Zobrazit sekundy hodin</translation>
     </message>
     <message>
-      <location line="+1"/>
-      <source>Display seconds below the clock in the dashboard</source>
-      <translation type="unfinished">Zobrazit sekundy pod hodinami na řídicím panelu</translation>
-    </message>
-    <message>
-      <location line="+30"/>
-      <source>Notes</source>
+      <location line="+6"/>
+      <source>Media player flair</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <source>Terminal</source>
-      <translation type="unfinished">Terminál</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Apply system theme colors to the media GIF</source>
-      <translation type="unfinished">Použít barvy systémového motivu na mediální GIF</translation>
-    </message>
-    <message>
-      <location line="-1"/>
-      <source>Recolor media GIF</source>
-      <translation type="unfinished">Přečíst GIF médií</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Replace the media GIF with audio-reactive material shapes</source>
-      <translation type="unfinished">Nahradit mediální GIF obrazy audiovizuálně reaktivních materiálů</translation>
+      <source>Recolor custom media</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1433"/>
-      <source>Ambient color mode</source>
+      <source>Media file</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1427"/>
-      <location line="+1433"/>
-      <source>Ambient glow opacity</source>
+      <location line="+6"/>
+      <source>Welcome message</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1427"/>
-      <source>Welcome splash</source>
-      <translation type="unfinished">Vítejte v útržku</translation>
+      <location line="+6"/>
+      <source>Glow opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Update interval</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Show a welcome message on the dashboard</source>
-      <translation type="unfinished">Zobrazit uvítací zprávu na nástěnce</translation>
+      <source>Milliseconds</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+12"/>
-      <location line="+1551"/>
+      <location line="+1523"/>
       <source>GPU</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1545"/>
+      <location line="-1517"/>
       <source>CPU</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
       <source>Memory</source>
-      <translation type="unfinished">Paměť</translation>
+      <translation>Paměť</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1707"/>
+      <location line="+1679"/>
       <source>Storage</source>
-      <translation type="unfinished">Úložiště</translation>
+      <translation>Úložiště</translation>
     </message>
     <message>
-      <location line="-1695"/>
-      <location line="+836"/>
-      <location line="+1333"/>
-      <source>Hover trigger depth</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-2168"/>
-      <source>Distance in from the screen edge that opens the dashboard</source>
-      <translation type="unfinished">Vzdálenost od okraje obrazovky, která otevírá dashboard</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+836"/>
-      <location line="+1333"/>
-      <source>Hover trigger width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-2168"/>
-      <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
-      <translation type="unfinished">Kolik horního okraje otevírá dashboard, jako procentní podíl jeho šířky</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+253"/>
-      <location line="+583"/>
-      <location line="+476"/>
-      <location line="+280"/>
-      <location line="+577"/>
-      <source>Drag threshold</source>
-      <translation type="unfinished">Práh přetáhnutí</translation>
-    </message>
-    <message>
-      <location line="-2168"/>
-      <source>Pixels dragged before the dashboard opens</source>
-      <translation type="unfinished">Pixely přetaženy před otevřením nástěnky</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Media refresh</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>How often the media position updates (ms)</source>
+      <location line="-1661"/>
+      <source>Notes</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <source>System stats refresh</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>CPU, memory and GPU update interval (seconds)</source>
-      <translation type="unfinished"/>
+      <source>Terminal</source>
+      <translation>Terminál</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Invert colors</source>
-      <translation type="unfinished">Invertovat barvy</translation>
+      <translation>Invertovat barvy</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15115,23 +14775,23 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Desktop Addons</source>
-      <translation type="unfinished">Desktop doplňky</translation>
+      <translation>Desktop doplňky</translation>
     </message>
     <message>
       <location line="-69"/>
-      <location line="+184"/>
+      <location line="+292"/>
       <source>Alignment</source>
-      <translation type="unfinished">Zarovnání</translation>
+      <translation>Zarovnání</translation>
     </message>
     <message>
-      <location line="-178"/>
+      <location line="-286"/>
       <source>Auto-hide lyrics</source>
-      <translation type="unfinished">Automaticky skrýt texty</translation>
+      <translation>Automaticky skrýt texty</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hide lyrics when a window is open</source>
-      <translation type="unfinished">Skrýt texty při otevření okna</translation>
+      <translation>Skrýt texty při otevření okna</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15144,7 +14804,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+6"/>
+      <source>Center gap</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Space left between the two halves of the visualizer</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Engine</source>
       <translation type="unfinished"/>
     </message>
@@ -15176,12 +14846,12 @@
     <message>
       <location line="+6"/>
       <source>Hide on all monitors</source>
-      <translation type="unfinished">Skrýt na všech monitorech</translation>
+      <translation>Skrýt na všech monitorech</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Also hide on all other monitors if disabled by a window</source>
-      <translation type="unfinished">Pokud je okno vypnuto, skryje také na všech ostatních monitorech</translation>
+      <translation>Pokud je okno vypnuto, skryje také na všech ostatních monitorech</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15196,15 +14866,20 @@
     <message>
       <location line="+6"/>
       <source>Auto-hide media shapes</source>
-      <translation type="unfinished">Automaticky skrýt tvary médií</translation>
+      <translation>Automaticky skrýt tvary médií</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hide media shapes when a window is open</source>
-      <translation type="unfinished">Skrýt tvary médií při otevření okna</translation>
+      <translation>Skrýt tvary médií při otevření okna</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Disable Quickshell desktop</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Turn off desktop icons, widgets and the wallpaper so Plasma&apos;s own desktop takes over</source>
       <translation type="unfinished"/>
     </message>
@@ -15220,12 +14895,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-36"/>
+      <location line="-37"/>
+      <source>Show desktop icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Enable icons for Caelestia desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Material You icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Override the KDE icon theme for desktop icons only</source>
       <translation type="unfinished"/>
     </message>
@@ -15250,12 +14935,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Desktop icon size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Ctrl+scroll on the desktop also changes it</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Arrange icons automatically</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Keep desktop icons packed; dragging one reorders the rest</source>
       <translation type="unfinished"/>
     </message>
@@ -15276,17 +14971,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Scale</source>
+      <translation>Měřítko</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>How large everything is drawn</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1"/>
-      <source>Scale</source>
-      <translation type="unfinished">Měřítko</translation>
-    </message>
-    <message>
-      <location line="+7"/>
+      <location line="+6"/>
       <source>Rotation</source>
       <translation type="unfinished"/>
     </message>
@@ -15301,33 +14996,160 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>High dynamic range, and the wide color gamut that goes with it</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Mouse &amp; touchpad</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Speed, tap to click, natural scrolling</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Keyboard</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Enable dock panel</source>
+      <location line="+1"/>
+      <source>Repeat rate, layouts, advanced settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <location line="+1649"/>
+      <location line="+6"/>
+      <source>Window grouping</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1491"/>
+      <source>Filter by current desktop</source>
+      <translation>Filtrovat podle aktuální plochy</translation>
+    </message>
+    <message>
+      <location line="-1485"/>
+      <source>Show apps from all monitors</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Preview on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1480"/>
+      <source>Preview window on desktop</source>
+      <translation>Náhled okna na ploše</translation>
+    </message>
+    <message>
+      <location line="-1474"/>
+      <source>Icon size</source>
+      <translation>Velikost ikony</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show app launcher icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Icon magnification on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Maximum magnification</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Launch animation style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Running indicator style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show unread badges</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <source>Show labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Label size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Fixed label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Maximum label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Sync pinned apps</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Share the same pinned applications list between Dock Panel and Bar Dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1542"/>
       <source>Screen edge</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1648"/>
+      <location line="-1541"/>
       <source>Position of the floating dock on the screen</source>
       <translation type="unfinished"/>
     </message>
     <message>
+      <location line="+1"/>
       <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <source>Dock panel settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-99"/>
       <source>Placement along the chosen screen edge</source>
       <translation type="unfinished"/>
     </message>
@@ -15342,18 +15164,28 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Intelligent auto-hide</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Only hide the dock when an open window overlaps its area</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1614"/>
+      <location line="+1507"/>
       <source>Dodge focused window only</source>
-      <translation type="unfinished">Pouze okno zvýrazněné Dodge</translation>
+      <translation>Pouze okno zvýrazněné Dodge</translation>
     </message>
     <message>
-      <location line="-1607"/>
+      <location line="-1506"/>
+      <source>Only hide when the focused window overlaps the dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Reveal on mouse hover</source>
       <translation type="unfinished"/>
     </message>
@@ -15383,23 +15215,18 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>How multiple windows of the same app share a dock icon</source>
+      <location line="+1"/>
+      <source>Keep maximized windows out of the dock&apos;s area</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Only show applications and windows belonging to the active virtual workspace</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <location line="+1524"/>
+      <location line="+6"/>
+      <location line="+1445"/>
       <source>Island mode</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1523"/>
+      <location line="-1444"/>
       <source>Detach the dock from screen edges into a floating island pill</source>
       <translation type="unfinished"/>
     </message>
@@ -15429,8 +15256,8 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Size of application icons in the dock</source>
+      <location line="+1"/>
+      <source>Thickness of the dock</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -15439,7 +15266,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Gap between the dock pill and the screen edge</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Inner padding</source>
       <translation type="unfinished"/>
     </message>
@@ -15460,116 +15292,6 @@
     </message>
     <message>
       <location line="+6"/>
-      <source>Icon magnification on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Maximum magnification</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Peak scale multiplier for hovered dock icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Running indicator style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Visual shape for active and running application indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show running indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display pips or bars below running applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show unread badges</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display notification count, progress, and urgency badges on app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show app launcher icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display an application launcher button directly on the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Apply system theme palette colors to monochrome and app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display text label next to each dock application icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Label size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Font size in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Fixed label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Use a uniform fixed width instead of adapting to text length</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fixed width in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Maximum label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Maximum width cap in pixels before truncating with ellipsis</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
       <source>Focus sessions</source>
       <translation type="unfinished"/>
     </message>
@@ -15582,12 +15304,12 @@
       <location line="+1"/>
       <location line="+7"/>
       <location line="+6"/>
-      <location line="+745"/>
+      <location line="+752"/>
       <source>Focus Sessions</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-753"/>
+      <location line="-760"/>
       <source>Follow the calendar</source>
       <translation type="unfinished"/>
     </message>
@@ -15599,12 +15321,12 @@
     <message>
       <location line="+12"/>
       <source>Enable automatically</source>
-      <translation type="unfinished">Automaticky aktivovat</translation>
+      <translation>Automaticky aktivovat</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Turn on game mode when a target window is focused or running</source>
-      <translation type="unfinished">Zapnout herní režim, když je cílové okno zaostřeno nebo spuštěno</translation>
+      <translation>Zapnout herní režim, když je cílové okno zaostřeno nebo spuštěno</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15624,67 +15346,67 @@
     <message>
       <location line="-56"/>
       <source>Target windows</source>
-      <translation type="unfinished">Cílová okna</translation>
+      <translation>Cílová okna</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Add or remove auto-enable targets</source>
-      <translation type="unfinished">Přidat nebo odebrat automaticky aktivované cíle</translation>
+      <translation>Přidat nebo odebrat automaticky aktivované cíle</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable animations</source>
-      <translation type="unfinished">Zakázat animace</translation>
+      <translation>Zakázat animace</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable blur</source>
-      <translation type="unfinished">Zakázat rozostření</translation>
+      <translation>Zakázat rozostření</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable gaps and rounding</source>
-      <translation type="unfinished">Zakázat mezery a zaokrouhlování</translation>
+      <translation>Zakázat mezery a zaokrouhlování</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable shadows</source>
-      <translation type="unfinished">Zakázat stíny</translation>
+      <translation>Zakázat stíny</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable window transparency</source>
-      <translation type="unfinished">Zakázat průhlednost okna</translation>
+      <translation>Zakázat průhlednost okna</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable shell transparency</source>
-      <translation type="unfinished">Zakázat průhlednost shell</translation>
+      <translation>Zakázat průhlednost shell</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable toast notifications transparency</source>
-      <translation type="unfinished">Zakázat průhlednost oznámení toastu</translation>
+      <translation>Zakázat průhlednost oznámení toastu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable desktop lyrics</source>
-      <translation type="unfinished">Zakázat text na ploše</translation>
+      <translation>Zakázat text na ploše</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable visualizer</source>
-      <translation type="unfinished">Zakázat vizualizér</translation>
+      <translation>Zakázat vizualizér</translation>
     </message>
     <message>
       <location line="+6"/>
       <location line="+1"/>
-      <location line="+526"/>
+      <location line="+533"/>
       <source>Hotspot</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-521"/>
+      <location line="-528"/>
       <location line="+2"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -15706,92 +15428,102 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Window Tiling</source>
-      <translation type="unfinished">Podložka oken</translation>
+      <translation>Podložka oken</translation>
     </message>
     <message>
       <location line="-134"/>
       <source>Automatically tile windows using Krohnkite</source>
-      <translation type="unfinished">Automaticky dlaždovat okna pomocí Krohnkitu</translation>
+      <translation>Automaticky dlaždovat okna pomocí Krohnkitu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Switch Layout</source>
-      <translation type="unfinished">Přepnout rozložení</translation>
+      <translation>Přepnout rozložení</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Triggers the KWin shortcut to switch layout</source>
-      <translation type="unfinished">Spouští klávesové zkratky KWin pro přepnutí rozložení</translation>
+      <translation>Spouští klávesové zkratky KWin pro přepnutí rozložení</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Magic lamp minimize</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Enable the magic lamp effect when minimizing windows</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Gap between windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Space between tiled windows</source>
-      <translation type="unfinished">Prostor mezi taženými okny</translation>
+      <translation>Prostor mezi taženými okny</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Top Gap</source>
-      <translation type="unfinished">Horní mezera</translation>
+      <translation>Horní mezera</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the top screen edge</source>
-      <translation type="unfinished">Vzdálenost od horního okraje obrazovky</translation>
+      <translation>Vzdálenost od horního okraje obrazovky</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bottom Gap</source>
-      <translation type="unfinished">Dolní mezera</translation>
+      <translation>Dolní mezera</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the bottom screen edge</source>
-      <translation type="unfinished">Vzdálenost od spodního okraje obrazovky</translation>
+      <translation>Vzdálenost od spodního okraje obrazovky</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Left Gap</source>
-      <translation type="unfinished">Levá mezera</translation>
+      <translation>Levá mezera</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the left screen edge</source>
-      <translation type="unfinished">Vzdálenost od levého okraje obrazovky</translation>
+      <translation>Vzdálenost od levého okraje obrazovky</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Right Gap</source>
-      <translation type="unfinished">Pravá mezera</translation>
+      <translation>Pravá mezera</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the right screen edge</source>
-      <translation type="unfinished">Vzdálenost od pravého okraje obrazovky</translation>
+      <translation>Vzdálenost od pravého okraje obrazovky</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Binary Tree</source>
-      <translation type="unfinished">Binární strom</translation>
+      <translation>Binární strom</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Splits the screen in half recursively</source>
-      <translation type="unfinished">Rozdělí obrazovku do poloviny rekurzivně</translation>
+      <translation>Rozdělí obrazovku do poloviny rekurzivně</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Floating</source>
-      <translation type="unfinished">Plovoucí</translation>
+      <translation>Plovoucí</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Windows are placed freely, without tiling</source>
-      <translation type="unfinished">Okna jsou umístěna volně, bez naklápění</translation>
+      <translation>Okna jsou umístěna volně, bez naklápění</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15801,47 +15533,47 @@
     <message>
       <location line="+1"/>
       <source>Displays one window maximized at a time</source>
-      <translation type="unfinished">Zobrazí jedno okno maximalizované najednou</translation>
+      <translation>Zobrazí jedno okno maximalizované najednou</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Quarter</source>
-      <translation type="unfinished">Čtvrtletí</translation>
+      <translation>Čtvrtletí</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tiles windows into four equal quarters</source>
-      <translation type="unfinished">Okna dlaždic do čtyř stejných čtvrtletí</translation>
+      <translation>Okna dlaždic do čtyř stejných čtvrtletí</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Spiral</source>
-      <translation type="unfinished">Spirálová</translation>
+      <translation>Spirálová</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tiles windows in an inward-spiraling pattern</source>
-      <translation type="unfinished">Okna dlaždic ve spirálově spirálovém vzoru</translation>
+      <translation>Okna dlaždic ve spirálově spirálovém vzoru</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Spread</source>
-      <translation type="unfinished">Rozšíření</translation>
+      <translation>Rozšíření</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Evenly spreads all windows across the screen</source>
-      <translation type="unfinished">Evenly šíří všechna okna po celé obrazovce</translation>
+      <translation>Evenly šíří všechna okna po celé obrazovce</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Stacked</source>
-      <translation type="unfinished">Skládané</translation>
+      <translation>Skládané</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>One main window with the rest stacked below or beside</source>
-      <translation type="unfinished">Jedno hlavní okno s ostatními umístěnými pod nebo vedle</translation>
+      <translation>Jedno hlavní okno s ostatními umístěnými pod nebo vedle</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15851,27 +15583,27 @@
     <message>
       <location line="+1"/>
       <source>Tiles windows descending like a staircase</source>
-      <translation type="unfinished">Okna dlaždic sestupně jako schodiště</translation>
+      <translation>Okna dlaždic sestupně jako schodiště</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Three Column</source>
-      <translation type="unfinished">Tři sloupce</translation>
+      <translation>Tři sloupce</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Splits the screen into three vertical columns</source>
-      <translation type="unfinished">Rozdělí obrazovku na tři vertikální sloupce</translation>
+      <translation>Rozdělí obrazovku na tři vertikální sloupce</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Tile</source>
-      <translation type="unfinished">Dlaždice</translation>
+      <translation>Dlaždice</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Standard master and stack tiling layout</source>
-      <translation type="unfinished">Standardní rozvržení mistrovství a štosu</translation>
+      <translation>Standardní rozvržení mistrovství a štosu</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15881,22 +15613,22 @@
     <message>
       <location line="+1"/>
       <source>Windows overlap sequentially like a waterfall</source>
-      <translation type="unfinished">Windows se postupně překrývá jako vodopád</translation>
+      <translation>Windows se postupně překrývá jako vodopád</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Columns</source>
-      <translation type="unfinished">Sloupce</translation>
+      <translation>Sloupce</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Splits the screen into equal vertical columns</source>
-      <translation type="unfinished">Rozdělí obrazovku na stejné svislé sloupce</translation>
+      <translation>Rozdělí obrazovku na stejné svislé sloupce</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Shell language</source>
-      <translation type="unfinished">Shell jazyk</translation>
+      <translation>Shell jazyk</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15910,40 +15642,36 @@
     <message>
       <location line="-16"/>
       <source>System temperatures</source>
-      <translation type="unfinished">Systémové teploty</translation>
+      <translation>Systémové teploty</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Units for CPU and GPU temperatures</source>
-      <translation type="unfinished">Jednotky pro teplotu CPU a GPU</translation>
+      <translation>Jednotky pro teplotu CPU a GPU</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Data sizes</source>
-      <translation type="unfinished">Velikost dat</translation>
+      <translation>Velikost dat</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Units for data sizes and network speeds</source>
-      <translation type="unfinished">Jednotky pro datové velikosti a rychlosti sítě</translation>
+      <translation>Jednotky pro datové velikosti a rychlosti sítě</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clock format</source>
-      <translation type="unfinished">Formát hodin</translation>
+      <translation>Formát hodin</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>How times are shown across the shell</source>
-      <translation type="unfinished">Jak časy jsou zobrazeny přes shell</translation>
+      <translation>Jak časy jsou zobrazeny přes shell</translation>
     </message>
     <message>
-      <location line="+13"/>
-      <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-6"/>
+      <location line="+7"/>
+      <location line="+7"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+7"/>
@@ -15971,15 +15699,30 @@
       <location line="+6"/>
       <location line="+6"/>
       <source>Launcher</source>
-      <translation type="unfinished">Spouštěč</translation>
+      <translation>Spouštěč</translation>
     </message>
     <message>
-      <location line="-166"/>
+      <location line="-173"/>
+      <source>Open at OS logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open the launcher anchored to the OS logo button position</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Launcher style</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Custom avatar</source>
       <translation type="unfinished"/>
     </message>
@@ -15989,32 +15732,57 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Go back to your profile picture</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Alternative logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Use the Caelestia logo or a custom image instead of your distribution&apos;s logo</source>
-      <translation type="unfinished">Použít logo Caelestia nebo vlastní obrázek namísto loga distribuce&apos;s</translation>
+      <translation>Použít logo Caelestia nebo vlastní obrázek namísto loga distribuce&apos;s</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Pick custom logo</source>
-      <translation type="unfinished">Vybrat vlastní logo</translation>
+      <translation>Vybrat vlastní logo</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>KDE icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Tint custom logo</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
       <source>Apply the Material You accent color to your custom logo</source>
-      <translation type="unfinished">Použít barvu zvýraznění materiálu na vlastní logo</translation>
+      <translation>Použít barvu zvýraznění materiálu na vlastní logo</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+6"/>
+      <source>Logo size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
       <source>Browse apps when search is empty</source>
-      <translation type="unfinished">Procházet aplikace, když je vyhledávání prázdné</translation>
+      <translation>Procházet aplikace, když je vyhledávání prázdné</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Show the categorized app grid in the launcher when the search field is empty</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Search the system with KRunner</source>
       <translation type="unfinished"/>
     </message>
@@ -16046,73 +15814,78 @@
     <message>
       <location line="+6"/>
       <source>Show power menu</source>
-      <translation type="unfinished">Zobrazit menu napájení</translation>
+      <translation>Zobrazit menu napájení</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Shutdown, sleep, logout, and restart from the launcher</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Max items shown</source>
-      <translation type="unfinished">Maximální počet zobrazených položek</translation>
+      <translation>Maximální počet zobrazených položek</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max wallpapers</source>
-      <translation type="unfinished">Maximální počet tapet</translation>
+      <translation>Maximální počet tapet</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Distance in from the screen edge that opens the launcher</source>
-      <translation type="unfinished">Vzdálenost od okraje obrazovky, která otevírá spouštěč</translation>
+      <translation>Vzdálenost od okraje obrazovky, která otevírá spouštěč</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>How much of the bottom edge opens the launcher, as a percentage of its width</source>
-      <translation type="unfinished">Kolik spodního okraje otevírá spouštěč jako procento jeho šířky</translation>
+      <translation>Kolik spodního okraje otevírá spouštěč jako procento jeho šířky</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Pixels dragged before the launcher opens</source>
-      <translation type="unfinished">Pixely přetaženy před otevřením spouštěče</translation>
+      <translation>Pixely přetaženy před otevřením spouštěče</translation>
     </message>
     <message>
       <location line="+6"/>
       <location line="+714"/>
       <source>Vim keybinds</source>
-      <translation type="unfinished">Vim klávesové zkratky</translation>
+      <translation>Vim klávesové zkratky</translation>
     </message>
     <message>
       <location line="-713"/>
       <source>Navigate results with Ctrl+hjkl</source>
-      <translation type="unfinished">Navigovat výsledky pomocí Ctrl+hjkl</translation>
+      <translation>Navigovat výsledky pomocí Ctrl+hjkl</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Enable dangerous actions</source>
-      <translation type="unfinished">Povolit nebezpečné akce</translation>
+      <translation>Povolit nebezpečné akce</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Allow actions that shut down or log out</source>
-      <translation type="unfinished">Povolit akce, které jsou vypnuty nebo odhlášeny</translation>
+      <translation>Povolit akce, které jsou vypnuty nebo odhlášeny</translation>
     </message>
     <message>
       <location line="+12"/>
       <source>Actions</source>
-      <translation type="unfinished">Akce</translation>
+      <translation>Akce</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Schemes</source>
-      <translation type="unfinished">Programy</translation>
+      <translation>Programy</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Variants</source>
-      <translation type="unfinished">Varianty</translation>
+      <translation>Varianty</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Wallpapers</source>
-      <translation type="unfinished">Tapety</translation>
+      <translation>Tapety</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16120,7 +15893,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+1"/>
+      <source>Download wallpapers from Wallhaven</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -16133,24 +15911,39 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Browse and download community wallpapers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Tags &amp; Filters</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Organize library with custom tags</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Open skwd-wall</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Launch the main wallpaper picker interface</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Sync with desktop wallpaper</source>
-      <translation type="unfinished">Synchronizovat s tapetou plochy</translation>
+      <translation>Synchronizovat s tapetou plochy</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Keep the lock screen wallpaper in sync with the desktop wallpaper</source>
-      <translation type="unfinished">Ponechat tapetu zámku obrazovky synchronizovanou s tapetou</translation>
+      <translation>Ponechat tapetu zámku obrazovky synchronizovanou s tapetou</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -16171,37 +15964,42 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Lock Screen</source>
-      <translation type="unfinished">Zamykací obrazovka</translation>
+      <translation>Zamykací obrazovka</translation>
     </message>
     <message>
       <location line="-106"/>
       <source>Lock screen wallpaper</source>
-      <translation type="unfinished">Tapeta zamykací obrazovky</translation>
+      <translation>Tapeta zamykací obrazovky</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Blur wallpaper</source>
-      <translation type="unfinished">Rozostření tapety</translation>
+      <translation>Rozostření tapety</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Blur the whole wallpaper instead of only the area behind the widgets</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Fingerprint unlock</source>
-      <translation type="unfinished">Odemknutí otiskem prstu</translation>
+      <translation>Odemknutí otiskem prstu</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Allow fingerprint authentication on the lock screen</source>
-      <translation type="unfinished">Povolit ověření otiskem prstu na zamykací obrazovce</translation>
+      <translation>Povolit ověření otiskem prstu na zamykací obrazovce</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Fingerprint attempts</source>
-      <translation type="unfinished">Pokusy otisku prstu</translation>
+      <translation>Pokusy otisku prstu</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tries before falling back to password</source>
-      <translation type="unfinished">Pokusí se před návratem do hesla</translation>
+      <translation>Pokusí se před návratem do hesla</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16214,64 +16012,59 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
-      <source>Profile picture shape</source>
-      <translation type="unfinished">Tvar obrázku profilu</translation>
-    </message>
-    <message>
-      <location line="+1"/>
+      <location line="+7"/>
       <source>Choose the shape of the profile picture on the lock screen</source>
-      <translation type="unfinished">Vyberte tvar profilového obrázku na zamykací obrazovce</translation>
+      <translation>Vyberte tvar profilového obrázku na zamykací obrazovce</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Rotate profile picture shape</source>
-      <translation type="unfinished">Otočit profilový obrázek</translation>
+      <translation>Otočit profilový obrázek</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Continuously rotate the profile picture shape</source>
-      <translation type="unfinished">Průběžné otáčení profilu obrazu</translation>
+      <translation>Průběžné otáčení profilu obrazu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Lock on startup</source>
-      <translation type="unfinished">Zamknout při spuštění</translation>
+      <translation>Zamknout při spuštění</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Lock the session shortly after logging in</source>
-      <translation type="unfinished">Zamknout relaci krátce po přihlášení</translation>
+      <translation>Zamknout relaci krátce po přihlášení</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Hide notifications</source>
-      <translation type="unfinished">Skrýt oznámení</translation>
+      <translation>Skrýt oznámení</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hide notification previews until you unlock</source>
-      <translation type="unfinished">Skrýt náhledy upozornění, dokud se neodemknete</translation>
+      <translation>Skrýt náhledy upozornění, dokud se neodemknete</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Recolor logo</source>
-      <translation type="unfinished">Logo reproduktoru</translation>
+      <translation>Logo reproduktoru</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tint the lock screen artwork to match the palette</source>
-      <translation type="unfinished">Tipněte obrázek zamykací obrazovky tak, aby odpovídal paletě</translation>
+      <translation>Tipněte obrázek zamykací obrazovky tak, aby odpovídal paletě</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Sleep</source>
-      <translation type="unfinished">Spánek</translation>
+      <translation>Spánek</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show sleep action on the lock screen</source>
-      <translation type="unfinished">Zobrazit akci spánku na zamykací obrazovce</translation>
+      <translation>Zobrazit akci spánku na zamykací obrazovce</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16281,67 +16074,72 @@
     <message>
       <location line="+1"/>
       <source>Show hibernate action on the lock screen</source>
-      <translation type="unfinished">Zobrazit hibernaci na zamykací obrazovce</translation>
+      <translation>Zobrazit hibernaci na zamykací obrazovce</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Switch user</source>
-      <translation type="unfinished">Přepnout uživatele</translation>
+      <translation>Přepnout uživatele</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show switch user action on the lock screen</source>
-      <translation type="unfinished">Zobrazit funkci přepínače na zamykací obrazovce</translation>
+      <translation>Zobrazit funkci přepínače na zamykací obrazovce</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Log out</source>
-      <translation type="unfinished">Odhlásit se</translation>
+      <translation>Odhlásit se</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show log out action on the lock screen</source>
-      <translation type="unfinished">Zobrazit akci odhlášení na zamykací obrazovce</translation>
+      <translation>Zobrazit akci odhlášení na zamykací obrazovce</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Restart</source>
-      <translation type="unfinished">Restartovat</translation>
+      <translation>Restartovat</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show restart action on the lock screen</source>
-      <translation type="unfinished">Zobrazit restart na zamykací obrazovce</translation>
+      <translation>Zobrazit restart na zamykací obrazovce</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Shut down</source>
-      <translation type="unfinished">Vypnout</translation>
+      <translation>Vypnout</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show shut down action on the lock screen</source>
-      <translation type="unfinished">Zobrazit akci vypnutí na zamykací obrazovce</translation>
+      <translation>Zobrazit akci vypnutí na zamykací obrazovce</translation>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+12"/>
+      <source>Show all networks</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Saved networks</source>
-      <translation type="unfinished">Uložené sítě</translation>
+      <translation>Uložené sítě</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Add network</source>
-      <translation type="unfinished">Přidat síť</translation>
+      <translation>Přidat síť</translation>
     </message>
     <message>
       <location line="+12"/>
       <source>VPN providers</source>
-      <translation type="unfinished">Poskytovatelé VPN</translation>
+      <translation>Poskytovatelé VPN</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>WireGuard, WARP, NetBird, and Tailscale</source>
-      <translation type="unfinished">WireGuard, WARP, NetBird a Tailscale</translation>
+      <translation>WireGuard, WARP, NetBird a Tailscale</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16366,17 +16164,36 @@
     <message>
       <location line="+1"/>
       <source>Allow notifications over fullscreen apps</source>
-      <translation type="unfinished">Povolit oznámení přes aplikace přes celou obrazovku</translation>
+      <translation>Povolit oznámení přes aplikace přes celou obrazovku</translation>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+5"/>
+      <source>Notification Behavior</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-91"/>
       <source>Display on screen</source>
-      <translation type="unfinished">Zobrazit na obrazovce</translation>
+      <translation>Zobrazit na obrazovce</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Which screens show notification popups</source>
-      <translation type="unfinished">Které obrazovky zobrazují vyskakovací okna</translation>
+      <translation>Které obrazovky zobrazují vyskakovací okna</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16386,17 +16203,17 @@
     <message>
       <location line="+1"/>
       <source>Where notification popups appear</source>
-      <translation type="unfinished">Tam, kde se objeví vyskakovací okna</translation>
+      <translation>Tam, kde se objeví vyskakovací okna</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Expire automatically</source>
-      <translation type="unfinished">Vyprší automaticky</translation>
+      <translation>Vyprší automaticky</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dismiss notifications after their timeout</source>
-      <translation type="unfinished">Zrušit oznámení po vypršení časového limitu</translation>
+      <translation>Zrušit oznámení po vypršení časového limitu</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16406,7 +16223,7 @@
     <message>
       <location line="+1"/>
       <source>Show notifications expanded by default</source>
-      <translation type="unfinished">Zobrazit oznámení rozšířená ve výchozím nastavení</translation>
+      <translation>Zobrazit oznámení rozšířená ve výchozím nastavení</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16421,47 +16238,47 @@
     <message>
       <location line="+6"/>
       <source>Default timeout</source>
-      <translation type="unfinished">Výchozí časový limit</translation>
+      <translation>Výchozí časový limit</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Seconds before a notification dismisses</source>
-      <translation type="unfinished">Vteřiny před odstraněním oznámení</translation>
+      <translation>Vteřiny před odstraněním oznámení</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Group preview count</source>
-      <translation type="unfinished">Počet náhledu skupiny</translation>
+      <translation>Počet náhledu skupiny</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Notifications shown before a group collapses</source>
-      <translation type="unfinished">Oznámení zobrazená před zhroucením skupiny</translation>
+      <translation>Oznámení zobrazená před zhroucením skupiny</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max popup notifications</source>
-      <translation type="unfinished">Maximální počet vyskakovacích oznámení</translation>
+      <translation>Maximální počet vyskakovacích oznámení</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Only the newest popups are shown; the rest stay in the sidebar</source>
-      <translation type="unfinished">Zobrazují se pouze nejnovější vyskakovací okna; zbytek zůstane v postranním panelu</translation>
+      <translation>Zobrazují se pouze nejnovější vyskakovací okna; zbytek zůstane v postranním panelu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max stored notifications</source>
-      <translation type="unfinished">Maximální počet uložených oznámení</translation>
+      <translation>Maximální počet uložených oznámení</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Older notifications are dropped when the limit is reached</source>
-      <translation type="unfinished">Starší oznámení jsou zahozena, když je dosaženo limitu</translation>
+      <translation>Starší oznámení jsou zahozena, když je dosaženo limitu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Click to activate</source>
-      <translation type="unfinished">Klikněte pro aktivaci</translation>
+      <translation>Klikněte pro aktivaci</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -16471,41 +16288,41 @@
     <message>
       <location line="+6"/>
       <source>Expand threshold</source>
-      <translation type="unfinished">Rozšířit práh</translation>
+      <translation>Rozšířit práh</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hover pixels before a docked notification expands</source>
-      <translation type="unfinished">Přejeďte pixely před rozšířením oznámení v doku</translation>
+      <translation>Přejeďte pixely před rozšířením oznámení v doku</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Fullscreen timeout</source>
-      <translation type="unfinished">Časový limit celé obrazovky</translation>
+      <translation>Časový limit celé obrazovky</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Milliseconds a notification stays over a fullscreen app</source>
-      <translation type="unfinished">Milisekund zůstane oznámení přes celou obrazovku</translation>
+      <translation>Milisekund zůstane oznámení přes celou obrazovku</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clear threshold</source>
-      <translation type="unfinished">Vymazat práh</translation>
+      <translation>Vymazat práh</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Swipe distance before a notification is dismissed</source>
-      <translation type="unfinished">Vzdálenost posunutí před zamítnutím oznámení</translation>
+      <translation>Vzdálenost posunutí před zamítnutím oznámení</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Position, timeout, and display behavior</source>
-      <translation type="unfinished">Pozice, časový limit a chování displeje</translation>
+      <translation>Pozice, časový limit a chování displeje</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+849"/>
+      <location line="+861"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -16515,13 +16332,13 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-882"/>
+      <location line="-894"/>
       <source>Fullscreen behavior, appearance, and sound</source>
-      <translation type="unfinished">Chování na celou obrazovku, vzhled a zvuk</translation>
+      <translation>Chování na celou obrazovku, vzhled a zvuk</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+757"/>
+      <location line="+769"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -16539,9 +16356,9 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-834"/>
+      <location line="-846"/>
       <source>Choose which system changes show a toast</source>
-      <translation type="unfinished">Vyberte, které systémové změny zobrazují toast</translation>
+      <translation>Vyberte, které systémové změny zobrazují toast</translation>
     </message>
     <message>
       <location line="+12"/>
@@ -16586,12 +16403,12 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+701"/>
+      <location line="+713"/>
       <source>Volume</source>
-      <translation type="unfinished">Objem</translation>
+      <translation>Objem</translation>
     </message>
     <message>
-      <location line="-700"/>
+      <location line="-712"/>
       <source>Show indicator on speaker volume changes</source>
       <translation type="unfinished"/>
     </message>
@@ -16607,12 +16424,12 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+694"/>
+      <location line="+706"/>
       <source>Brightness</source>
-      <translation type="unfinished">Jas</translation>
+      <translation>Jas</translation>
     </message>
     <message>
-      <location line="-693"/>
+      <location line="-705"/>
       <source>Show indicator on display brightness changes</source>
       <translation type="unfinished"/>
     </message>
@@ -16674,15 +16491,10 @@
     <message>
       <location line="+6"/>
       <source>Enable overview</source>
-      <translation type="unfinished">Povolit přehled</translation>
+      <translation>Povolit přehled</translation>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Open overview by hovering a corner instead of dragging</source>
-      <translation type="unfinished">Otevřete přehled přejetím rohu namísto přetažení</translation>
-    </message>
-    <message>
-      <location line="-6"/>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -16701,329 +16513,159 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Overview</source>
-      <translation type="unfinished">Přehled</translation>
+      <translation>Přehled</translation>
     </message>
     <message>
-      <location line="-101"/>
+      <location line="-107"/>
+      <source>Open overview by hovering a corner instead of dragging</source>
+      <translation>Otevřete přehled přejetím rohu namísto přetažení</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Trigger area size</source>
-      <translation type="unfinished">Velikost aktivační oblasti</translation>
+      <translation>Velikost aktivační oblasti</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Size of the corner activation areas in pixels</source>
-      <translation type="unfinished">Velikost oblastí aktivace rohů v pixelech</translation>
+      <translation>Velikost oblastí aktivace rohů v pixelech</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Distance to drag from corner to open overview</source>
-      <translation type="unfinished">Vzdálenost pro přetažení z rohu pro otevření přehledu</translation>
+      <translation>Vzdálenost pro přetažení z rohu pro otevření přehledu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Top-Left corner</source>
-      <translation type="unfinished">Vlevo nahoře</translation>
+      <translation>Vlevo nahoře</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Top-Right corner</source>
-      <translation type="unfinished">Pravý horní roh</translation>
+      <translation>Pravý horní roh</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bottom-Left corner</source>
-      <translation type="unfinished">Levý dolní roh</translation>
+      <translation>Levý dolní roh</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bottom-Right corner</source>
-      <translation type="unfinished">Pravý dolní roh</translation>
+      <translation>Pravý dolní roh</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Window layout style</source>
-      <translation type="unfinished">Styl rozložení okna</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Disable wallpaper blur</source>
-      <translation type="unfinished">Zakázat rozostření tapety</translation>
+      <translation>Styl rozložení okna</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Do not blur the background wallpaper when opening overview</source>
-      <translation type="unfinished">Při otevírání přehledu nerozostřit pozadí</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Enable overview blur</source>
-      <translation type="unfinished">Povolit rozostření přehledu</translation>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Animation easing type</source>
-      <translation type="unfinished">Typ uvolňování animací</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Choose the easing curve for overview animations</source>
-      <translation type="unfinished">Vyberte uvolňovací křivku pro animace přehledu</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Base duration</source>
-      <translation type="unfinished">Délka základny</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Base duration for overview opening/closing in milliseconds</source>
-      <translation type="unfinished">Základní doba pro otevření / uzavření v milisekundách</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Blob scale speed</source>
-      <translation type="unfinished">Rychlost stupnice bloku</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Scaling speed modifier for background blobs</source>
-      <translation type="unfinished">Modifikátor rychlosti skalování pro bloky pozadí</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Wallpaper fade speed</source>
-      <translation type="unfinished">Rychlost prolínání tapety</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fade speed modifier for the wallpaper</source>
-      <translation type="unfinished">Modifikátor rychlosti prolínání tapety</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Grid fade speed</source>
-      <translation type="unfinished">Rychlost prolínání mřížky</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Git URL</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-2712"/>
-      <location line="+2713"/>
-      <source>Plugins</source>
-      <translation type="unfinished">Pluginy</translation>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Advertise this machine so nearby devices can send to it</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-7"/>
-      <location line="+1"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+758"/>
-      <source>Quick Share</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-2266"/>
-      <source>Material shapes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+128"/>
-      <source>Center gap</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Space left between the two halves of the visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+48"/>
-      <source>Disable Quickshell desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show desktop icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Material You icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Desktop icon size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Arrange icons automatically</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+34"/>
-      <source>High dynamic range, and the wide color gamut that goes with it</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Speed, tap to click, natural scrolling</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Repeat rate, layouts, advanced settings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>A dock of its own, separate from the taskbar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Intelligent auto-hide</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Only hide when the focused window overlaps the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Keep maximized windows out of the dock&apos;s area</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+56"/>
-      <source>Thickness of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Gap between the dock pill and the screen edge</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Smoothly magnify icons and their neighbors under the mouse pointer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+198"/>
-      <source>Magic lamp minimize</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Gap between windows</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+173"/>
-      <source>Go back to your profile picture</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Alternative logo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>KDE icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Logo size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Show the categorized app grid in the launcher when the search field is empty</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Shutdown, sleep, logout, and restart from the launcher</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+84"/>
-      <source>Download wallpapers from Wallhaven</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Browse and download community wallpapers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Organize library with custom tags</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Launch the main wallpaper picker interface</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Blur the whole wallpaper instead of only the area behind the widgets</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+110"/>
-      <source>Show all networks</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+46"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+5"/>
-      <source>Notification Behavior</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+163"/>
       <source>How window previews are arranged</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+6"/>
+      <source>Disable wallpaper blur</source>
+      <translation>Zakázat rozostření tapety</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Do not blur the background wallpaper when opening overview</source>
+      <translation>Při otevírání přehledu nerozostřit pozadí</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Enable overview blur</source>
+      <translation>Povolit rozostření přehledu</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Blur the overview wallpaper</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+47"/>
+      <location line="+6"/>
+      <source>Ambient color mode</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Ambient glow opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Animation easing type</source>
+      <translation>Typ uvolňování animací</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Choose the easing curve for overview animations</source>
+      <translation>Vyberte uvolňovací křivku pro animace přehledu</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Base duration</source>
+      <translation>Délka základny</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Base duration for overview opening/closing in milliseconds</source>
+      <translation>Základní doba pro otevření / uzavření v milisekundách</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Blob scale speed</source>
+      <translation>Rychlost stupnice bloku</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Scaling speed modifier for background blobs</source>
+      <translation>Modifikátor rychlosti skalování pro bloky pozadí</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Wallpaper fade speed</source>
+      <translation>Rychlost prolínání tapety</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Fade speed modifier for the wallpaper</source>
+      <translation>Modifikátor rychlosti prolínání tapety</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Grid fade speed</source>
+      <translation>Rychlost prolínání mřížky</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>How fast the window grid fades</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+25"/>
+      <location line="+6"/>
+      <source>Git URL</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+770"/>
+      <source>Quick Share</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-778"/>
+      <source>Advertise this machine so nearby devices can send to it</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Start automatically</source>
       <translation type="unfinished"/>
     </message>
@@ -17035,12 +16677,12 @@
     <message>
       <location line="+6"/>
       <source>Lyrics backend</source>
-      <translation type="unfinished">Texty</translation>
+      <translation>Texty</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Source used to fetch synced lyrics</source>
-      <translation type="unfinished">Zdroj použitý k načtení synchronizovaných textů</translation>
+      <translation>Zdroj použitý k načtení synchronizovaných textů</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17076,42 +16718,42 @@
     <message>
       <location line="+6"/>
       <source>Default player</source>
-      <translation type="unfinished">Výchozí hráč</translation>
+      <translation>Výchozí hráč</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Preferred media player when several are open</source>
-      <translation type="unfinished">Preferovaný přehrávač médií, když je otevřeno několik</translation>
+      <translation>Preferovaný přehrávač médií, když je otevřeno několik</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Volume step</source>
-      <translation type="unfinished">Krok hlasitosti</translation>
+      <translation>Krok hlasitosti</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Amount the volume changes per scroll (%)</source>
-      <translation type="unfinished">Množství změn hlasitosti na posun (%)</translation>
+      <translation>Množství změn hlasitosti na posun (%)</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Brightness step</source>
-      <translation type="unfinished">Krok jasu</translation>
+      <translation>Krok jasu</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Amount the brightness changes per scroll (%)</source>
-      <translation type="unfinished">Částka změny jasu na posun (%)</translation>
+      <translation>Částka změny jasu na posun (%)</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max volume</source>
-      <translation type="unfinished">Maximální hlasitost</translation>
+      <translation>Maximální hlasitost</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Upper limit for output volume (%)</source>
-      <translation type="unfinished">Horní mez pro objem výstupu (%)</translation>
+      <translation>Horní mez pro objem výstupu (%)</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17119,7 +16761,37 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+34"/>
+      <location line="+1"/>
+      <source>Played when a timer or focus phase ends</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Broadcast your status to Vesktop</source>
+      <translation>Vysílání tvého stavu do Vesktop</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Visualizer bars</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Number of bars in the audio visualizers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Visualizer input</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Audio the visualizers react to</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Calendars &amp; agenda</source>
       <translation type="unfinished"/>
     </message>
@@ -17139,21 +16811,36 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+1"/>
+      <source>Screen reader, sticky keys, bounce keys</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>System proxy</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Startup applications</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Show the session (power) menu</source>
-      <translation type="unfinished">Zobrazit relaci (výkon) menu</translation>
+      <translation>Zobrazit relaci (výkon) menu</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <source>Session</source>
-      <translation type="unfinished">Relace</translation>
+      <translation>Relace</translation>
     </message>
     <message>
       <location line="-8"/>
       <source>Navigate the session menu with hjkl</source>
-      <translation type="unfinished">Přejděte do menu relace hjkl</translation>
+      <translation>Přejděte do menu relace hjkl</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17198,7 +16885,7 @@
     <message>
       <location line="+7"/>
       <source>Pixels dragged before the sidebar opens</source>
-      <translation type="unfinished">Pixely přetaženy před otevřením postranního panelu</translation>
+      <translation>Pixely přetaženy před otevřením postranního panelu</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17208,7 +16895,7 @@
     <message>
       <location line="+1"/>
       <source>Pixels of screen edge reserved for grabbing the sidebar</source>
-      <translation type="unfinished">Pixely okraje obrazovky vyhrazené pro uchopení postranního panelu</translation>
+      <translation>Pixely okraje obrazovky vyhrazené pro uchopení postranního panelu</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17238,47 +16925,47 @@
     <message>
       <location line="+6"/>
       <source>Enable sound effects</source>
-      <translation type="unfinished">Povolit zvukové efekty</translation>
+      <translation>Povolit zvukové efekty</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Sound effect volume</source>
-      <translation type="unfinished">Hlasitost zvukového efektu</translation>
+      <translation>Hlasitost zvukového efektu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Camera click</source>
-      <translation type="unfinished">Kliknutí kamery</translation>
+      <translation>Kliknutí kamery</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Volume tick</source>
-      <translation type="unfinished">Stisknutí hlasitosti</translation>
+      <translation>Stisknutí hlasitosti</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Charging started</source>
-      <translation type="unfinished">Nabíjení zahájeno</translation>
+      <translation>Nabíjení zahájeno</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Screen lock</source>
-      <translation type="unfinished">Zámek obrazovky</translation>
+      <translation>Zámek obrazovky</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Screen unlock</source>
-      <translation type="unfinished">Odemknutí obrazovky</translation>
+      <translation>Odemknutí obrazovky</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Low battery</source>
-      <translation type="unfinished">Nízká baterie</translation>
+      <translation>Nízká baterie</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Screen recording</source>
-      <translation type="unfinished">Nahrávání obrazovky</translation>
+      <translation>Nahrávání obrazovky</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17286,29 +16973,46 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Use Caelestia&apos;s window switcher for Alt+Tab</source>
-      <translation type="unfinished">Použít přepínač oken Caelestia&apos;s pro Alt+Tab</translation>
+      <location line="+6"/>
+      <source>Window switcher</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
+      <source>Use Caelestia&apos;s window switcher for Alt+Tab</source>
+      <translation>Použít přepínač oken Caelestia&apos;s pro Alt+Tab</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+6"/>
+      <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
       <source>Window Switcher</source>
-      <translation type="unfinished">Přepínač okna</translation>
+      <translation>Přepínač okna</translation>
     </message>
     <message>
-      <location line="-29"/>
+      <location line="-42"/>
+      <source>Forward</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Backward</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Only show windows belonging to the active virtual desktop</source>
-      <translation type="unfinished">Zobrazit pouze okna patřící k aktivní virtuální ploše</translation>
+      <translation>Zobrazit pouze okna patřící k aktivní virtuální ploše</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Highlight and show the window itself on the workspace while cycling Alt+Tab</source>
-      <translation type="unfinished">Zvýraznit a zobrazit okno samotné na pracovním prostoru při cyklování Alt+Tab</translation>
+      <translation>Zvýraznit a zobrazit okno samotné na pracovním prostoru při cyklování Alt+Tab</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17316,27 +17020,37 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Show minimized windows</source>
-      <translation type="unfinished">Zobrazit minimalizovaná okna</translation>
+      <translation>Zobrazit minimalizovaná okna</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Include minimized windows in the window switcher</source>
-      <translation type="unfinished">Zahrnout minimalizovaná okna do přepínače oken</translation>
+      <translation>Zahrnout minimalizovaná okna do přepínače oken</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Show windows from all screens</source>
-      <translation type="unfinished">Zobrazit okna ze všech obrazovek</translation>
+      <translation>Zobrazit okna ze všech obrazovek</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Include windows from all connected monitors</source>
-      <translation type="unfinished">Zahrnout okna ze všech připojených monitorů</translation>
+      <translation>Zahrnout okna ze všech připojených monitorů</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
+      <source>Indicators, window icons</source>
+      <translation>Ukazatele, ikony oken</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -17350,17 +17064,72 @@
       <location line="+7"/>
       <location line="+109"/>
       <source>Elements &amp; Modules</source>
-      <translation type="unfinished">Prvky a moduly</translation>
+      <translation>Prvky a moduly</translation>
     </message>
     <message>
-      <location line="-104"/>
+      <location line="-180"/>
+      <source>Icon, title, popout</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Greeting display, popout</source>
+      <translation>Pozor, pozdravit obrazovku</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>System tray icons</source>
+      <translation>Ikony systémové lišty</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Visible indicators</source>
+      <translation>Viditelné indikátory</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Date, icon, background</source>
+      <translation>Datum, ikona, pozadí</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Positioning, recoloring</source>
+      <translation>Umístění</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Contributions, token setup</source>
+      <translation>Příspěvky, nastavení tokenu</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Media widget, visualizer, volume</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Widget units</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Widget pill</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Indicator visibility, automatic checks</source>
+      <translation>Viditelnost ukazatele, automatické kontroly</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Persistent</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
       <source>Keep the bar visible at all times</source>
-      <translation type="unfinished">Udržovat lištu viditelnou vždy</translation>
+      <translation>Udržovat lištu viditelnou vždy</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17384,7 +17153,7 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Taskbar</source>
-      <translation type="unfinished">Panel úkolů</translation>
+      <translation>Panel úkolů</translation>
     </message>
     <message>
       <location line="-126"/>
@@ -17392,89 +17161,124 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+6"/>
+      <source>Widget background opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Rounded rectangle widgets</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Dodge windows</source>
-      <translation type="unfinished">Okna</translation>
+      <translation>Okna</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Retract the bar while a window covers it, and let windows sit underneath</source>
-      <translation type="unfinished">Opětovné zapnutí pruhu při zakrytí okna a nechat okna sedět pod ním</translation>
+      <translation>Opětovné zapnutí pruhu při zakrytí okna a nechat okna sedět pod ním</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Ignore background windows over the bar, and dodge only what you are using</source>
-      <translation type="unfinished">Ignorovat okna pozadí nad lištou a vyhnout se pouze tomu, co používáte</translation>
+      <translation>Ignorovat okna pozadí nad lištou a vyhnout se pouze tomu, co používáte</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Screen edge to place the bar on</source>
-      <translation type="unfinished">Okraj obrazovky, na kterém se má lišta zapnout</translation>
+      <translation>Okraj obrazovky, na kterém se má lišta zapnout</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Reveal the bar when the cursor reaches the screen edge</source>
-      <translation type="unfinished">Otočit lištu, když kurzor dosáhne okraje obrazovky</translation>
+      <translation>Otočit lištu, když kurzor dosáhne okraje obrazovky</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bar scale</source>
-      <translation type="unfinished">Měřítko lišty</translation>
+      <translation>Měřítko lišty</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Scales taskbar thickness and component sizing</source>
-      <translation type="unfinished">Škála tloušťky a velikosti komponent</translation>
+      <translation>Škála tloušťky a velikosti komponent</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Preview scale</source>
-      <translation type="unfinished">Měřítko náhledu</translation>
+      <translation>Měřítko náhledu</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Scales taskbar hover previews</source>
-      <translation type="unfinished">Náhled náhledů na hlavní liště</translation>
+      <translation>Náhled náhledů na hlavní liště</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Live window previews</source>
-      <translation type="unfinished">Náhled živého okna</translation>
+      <translation>Náhled živého okna</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Scale with bar size</source>
-      <translation type="unfinished">Měřítko s velikostí pruhu</translation>
+      <translation>Měřítko s velikostí pruhu</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Multiply the preview scale with the bar scale</source>
-      <translation type="unfinished">Násobit měřítko náhledu s stupnicí pruhu</translation>
+      <translation>Násobit měřítko náhledu s stupnicí pruhu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Font scaling offset</source>
-      <translation type="unfinished">Odsazení velikosti písma</translation>
+      <translation>Odsazení velikosti písma</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Scales the text size across taskbar popouts</source>
-      <translation type="unfinished">Škáluje velikost textu přes pulty</translation>
+      <translation>Škáluje velikost textu přes pulty</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Per-element scaling offsets</source>
-      <translation type="unfinished">Procento škálování jednotlivých prvků</translation>
+      <translation>Procento škálování jednotlivých prvků</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Customize scale and font for each popout type</source>
+      <translation>Přizpůsobit velikost a písmo pro každý typ kapsy</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Toggle &amp; Rearrange</source>
+      <translation>Přepnout a uspořádat</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Add, remove or reorder components</source>
+      <translation>Přidat, odstranit nebo přeuspořádat komponenty</translation>
     </message>
     <message>
       <location line="+7"/>
-      <source>Toggle &amp; Rearrange</source>
-      <translation type="unfinished">Přepnout a uspořádat</translation>
+      <source>Workspaces, tray, status icons, clock, dock and more</source>
+      <translation>Pracovní plochy, trajektory, stavové ikony, hodiny, dok a další</translation>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+7"/>
       <source>Scroll over the workspace indicator to switch workspaces</source>
-      <translation type="unfinished">Posunutím přes ukazatel pracovního prostoru přepnete pracovní prostor</translation>
+      <translation>Posunutím přes ukazatel pracovního prostoru přepnete pracovní prostor</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -17499,67 +17303,67 @@
     <message>
       <location line="+6"/>
       <source>Charging changes</source>
-      <translation type="unfinished">Změny nabíjení</translation>
+      <translation>Změny nabíjení</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Game mode changes</source>
-      <translation type="unfinished">Změny herního režimu</translation>
+      <translation>Změny herního režimu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Night light changes</source>
-      <translation type="unfinished">Změny nočního světla</translation>
+      <translation>Změny nočního světla</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Configuration loaded</source>
-      <translation type="unfinished">Konfigurace načtena</translation>
+      <translation>Konfigurace načtena</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Audio output changes</source>
-      <translation type="unfinished">Změny zvukového výstupu</translation>
+      <translation>Změny zvukového výstupu</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Audio input changes</source>
-      <translation type="unfinished">Změny zvukového vstupu</translation>
+      <translation>Změny zvukového vstupu</translation>
     </message>
     <message>
       <location line="+12"/>
       <source>Caps lock changes</source>
-      <translation type="unfinished">Kopat změny zámku</translation>
+      <translation>Kopat změny zámku</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Num lock changes</source>
-      <translation type="unfinished">Počet změn zámku</translation>
+      <translation>Počet změn zámku</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Keyboard layout changes</source>
-      <translation type="unfinished">Změny rozložení klávesnice</translation>
+      <translation>Změny rozložení klávesnice</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Keyboard layout limit</source>
-      <translation type="unfinished">Limit rozložení klávesnice</translation>
+      <translation>Limit rozložení klávesnice</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Do not disturb changes</source>
-      <translation type="unfinished">Změny Nerušit</translation>
+      <translation>Změny Nerušit</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>VPN changes</source>
-      <translation type="unfinished">Změny VPN</translation>
+      <translation>Změny VPN</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clipboard changes</source>
-      <translation type="unfinished">Změny schránky</translation>
+      <translation>Změny schránky</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17569,17 +17373,17 @@
     <message>
       <location line="+1"/>
       <source>Allow toasts over fullscreen apps</source>
-      <translation type="unfinished">Povolit vyskakovací oznámení přes aplikace na celou obrazovku</translation>
+      <translation>Povolit vyskakovací oznámení přes aplikace na celou obrazovku</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Visible toasts</source>
-      <translation type="unfinished">Viditelné toasty</translation>
+      <translation>Viditelné toasty</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Maximum number shown at once</source>
-      <translation type="unfinished">Maximální počet zobrazených najednou</translation>
+      <translation>Maximální počet zobrazených najednou</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17587,14 +17391,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Where the stack grows from. Automatic keeps the current corner</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Apply transparency and blur</source>
-      <translation type="unfinished">Použít průhlednost a rozostření</translation>
+      <translation>Použít průhlednost a rozostření</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Base transparency</source>
-      <translation type="unfinished">Základní průhlednost</translation>
+      <translation>Základní průhlednost</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17602,7 +17411,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+1"/>
+      <source>Volume and sound selector</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Font</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Used by every text style in the shell</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -17612,12 +17436,47 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-13"/>
+      <location line="-28"/>
+      <source>Monospace font</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Used by code, terminal previews and fixed width labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Follow system text size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Match the text size set in KDE&apos;s settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Font scale</source>
+      <translation>Stupnice písma</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Multiplies every text size in the shell</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+6"/>
+      <source>Spacing scale</source>
+      <translation>Měřítko</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Padding scale</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Automatic Updates</source>
       <translation type="unfinished"/>
     </message>
@@ -17629,7 +17488,7 @@
     <message>
       <location line="+6"/>
       <source>Update channel</source>
-      <translation type="unfinished">Aktualizovat kanál</translation>
+      <translation>Aktualizovat kanál</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17664,17 +17523,17 @@
     <message>
       <location line="-57"/>
       <source>Distance in from the screen edge that opens the quick toggles</source>
-      <translation type="unfinished">Vzdálenost od okraje obrazovky, která otevírá rychlé přepínače</translation>
+      <translation>Vzdálenost od okraje obrazovky, která otevírá rychlé přepínače</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>How much of that edge opens the quick toggles, as a percentage of their width</source>
-      <translation type="unfinished">Kolik z tohoto okraje otevře rychlé přepínače v procentech jejich šířky</translation>
+      <translation>Kolik z tohoto okraje otevře rychlé přepínače v procentech jejich šířky</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Pixels dragged before the quick toggle opens</source>
-      <translation type="unfinished">Pixely přetaženy před otevřením rychlého přepínače</translation>
+      <translation>Pixely přetaženy před otevřením rychlého přepínače</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -17759,13 +17618,15 @@
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
+      <location line="+7"/>
+      <location line="+7"/>
       <source>Wallpaper Settings</source>
-      <translation type="unfinished">Nastavení tapety</translation>
+      <translation>Nastavení tapety</translation>
     </message>
     <message>
-      <location line="-131"/>
+      <location line="-145"/>
       <source>General Settings</source>
-      <translation type="unfinished">Obecná nastavení</translation>
+      <translation>Obecná nastavení</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17825,7 +17686,7 @@
     <message>
       <location line="+6"/>
       <source>Scaling</source>
-      <translation type="unfinished">Měřítko</translation>
+      <translation>Měřítko</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17917,6 +17778,26 @@
       <source>Random order</source>
       <translation type="unfinished"/>
     </message>
+    <message>
+      <location line="+6"/>
+      <source>skwd-wall</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Launch skwd-wall wallpaper changer</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Caelestia</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Launch Caelestia wallpaper changer</source>
+      <translation type="unfinished"/>
+    </message>
   </context>
   <context>
     <name>PasswordPill</name>
@@ -17954,7 +17835,7 @@
     <message>
       <location line="+30"/>
       <source>Overview</source>
-      <translation type="unfinished">Přehled</translation>
+      <translation>Přehled</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -17970,7 +17851,7 @@
     <message>
       <location line="-34"/>
       <source>Memory</source>
-      <translation type="unfinished">Paměť</translation>
+      <translation>Paměť</translation>
     </message>
     <message>
       <location line="+55"/>
@@ -17985,15 +17866,15 @@
     <message>
       <location line="+0"/>
       <source>None</source>
-      <translation type="unfinished">Nic</translation>
+      <translation>Nic</translation>
     </message>
   </context>
   <context>
     <name>PerformancePage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/PerformancePage.qml" line="+23"/>
+      <location filename="../modules/nexus/pages/wallandstyle/PerformancePage.qml" line="+24"/>
       <source>Performance</source>
-      <translation type="unfinished">Výkon</translation>
+      <translation>Výkon</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -18058,12 +17939,12 @@
     <message>
       <location line="+1"/>
       <source>Restore</source>
-      <translation type="unfinished">Obnovit</translation>
+      <translation>Obnovit</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Cancel</source>
-      <translation type="unfinished">Zrušit</translation>
+      <translation>Zrušit</translation>
     </message>
   </context>
   <context>
@@ -18084,7 +17965,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+22"/>
+      <location line="+20"/>
+      <source>Performance</source>
+      <translation>Výkon</translation>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Transparency, blur, animations, visualizer and overlay effects off</source>
       <translation type="unfinished"/>
     </message>
@@ -18093,18 +17979,13 @@
       <source>This turns off transparency, blur, animations, the visualizer and the compositor&apos;s effects.</source>
       <translation type="unfinished"/>
     </message>
-    <message>
-      <location line="-3"/>
-      <source>Performance</source>
-      <translation type="unfinished">Výkon</translation>
-    </message>
   </context>
   <context>
     <name>PillOsd</name>
     <message>
       <location filename="../modules/osd/floating/PillOsd.qml" line="+101"/>
       <source>Muted</source>
-      <translation type="unfinished">Ztlumeno</translation>
+      <translation>Ztlumeno</translation>
     </message>
     <message>
       <location line="+18"/>
@@ -18361,7 +18242,7 @@
     <message>
       <location filename="../modules/dashboard/performance/ProcessCard.qml" line="+56"/>
       <source>Collecting data...</source>
-      <translation type="unfinished">Shromažďuji data...</translation>
+      <translation>Shromažďuji data...</translation>
     </message>
   </context>
   <context>
@@ -18379,7 +18260,7 @@
     <message>
       <location line="+1"/>
       <source>Off</source>
-      <translation type="unfinished">Vypnuto</translation>
+      <translation>Vypnuto</translation>
     </message>
     <message>
       <location line="+51"/>
@@ -18392,7 +18273,7 @@
     <message>
       <location filename="../services/QuickShare.qml" line="+111"/>
       <source>Sending %1 to %2.
-  Check that %3 shows the same code before sending: %4</source>
+Check that %3 shows the same code before sending: %4</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -18403,7 +18284,7 @@
     <message>
       <location line="+5"/>
       <source>
-  Check that %1 shows this code before accepting: %2</source>
+Check that %1 shows this code before accepting: %2</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -18448,7 +18329,7 @@
     <message>
       <location line="+5"/>
       <source>Cancel</source>
-      <translation type="unfinished">Zrušit</translation>
+      <translation>Zrušit</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -18471,7 +18352,7 @@
     <message>
       <location line="+1"/>
       <source>Delete</source>
-      <translation type="unfinished">Vymazat</translation>
+      <translation>Vymazat</translation>
     </message>
   </context>
   <context>
@@ -18499,7 +18380,7 @@
     <message>
       <location line="+58"/>
       <source>Cancel</source>
-      <translation type="unfinished">Zrušit</translation>
+      <translation>Zrušit</translation>
     </message>
     <message>
       <location line="+18"/>
@@ -18568,7 +18449,7 @@
   <context>
     <name>QuickSharePage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/QuickSharePage.qml" line="+12"/>
+      <location filename="../modules/nexus/pages/services/QuickSharePage.qml" line="+13"/>
       <location line="+13"/>
       <source>Quick Share</source>
       <translation type="unfinished"/>
@@ -18576,7 +18457,7 @@
     <message>
       <location line="-3"/>
       <source>Status</source>
-      <translation type="unfinished">Stav</translation>
+      <translation>Stav</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -18596,7 +18477,7 @@
     <message>
       <location line="+6"/>
       <source>Discoverable</source>
-      <translation type="unfinished">Objevitelné</translation>
+      <translation>Objevitelné</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -18661,11 +18542,7 @@
     <message numerus="yes">
       <location line="+1"/>
       <source>%n transfer(s) recorded</source>
-      <translation type="unfinished">
-        <numerusform></numerusform>
-        <numerusform></numerusform>
-        <numerusform></numerusform>
-      </translation>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -18854,27 +18731,27 @@
     <name>S:</name>
     <message>
       <location filename="../modules/bar/popouts/Battery.qml" line="-188"/>
-      <source></source>
+      <source/>
       <comment>charger or thermal warning: the battery cannot draw full power</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location filename="../modules/dashboard/performance/BatteryTank.qml" line="-27"/>
-      <source></source>
+      <source/>
       <comment>%1 = power draw in watts</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source></source>
+      <source/>
       <comment>%1 = battery health percentage</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location filename="../modules/dashboard/performance/MemoryCard.qml" line="-1"/>
-      <source></source>
+      <source/>
       <comment>%1 = swap used / total, e.g. &quot;1.2 / 16 GiB&quot;</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -18911,6 +18788,39 @@
     </message>
   </context>
   <context>
+    <name>ScreenshotAction</name>
+    <message>
+      <location filename="../modules/screenshot/ScreenshotAction.qml" line="+29"/>
+      <source>Screenshot</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Screenshot Captured</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Saved to %1</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open Folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Text Recognized</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
     <name>ScreenshotList</name>
     <message>
       <location filename="../modules/utilities/cards/ScreenshotList.qml" line="+46"/>
@@ -18930,12 +18840,12 @@
     <message>
       <location line="+7"/>
       <source>Cancel</source>
-      <translation type="unfinished">Zrušit</translation>
+      <translation>Zrušit</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Delete</source>
-      <translation type="unfinished">Vymazat</translation>
+      <translation>Vymazat</translation>
     </message>
     <message>
       <location line="+100"/>
@@ -18988,7 +18898,7 @@
     <message>
       <location line="+9"/>
       <source>Output</source>
-      <translation type="unfinished">Výstup</translation>
+      <translation>Výstup</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -19101,12 +19011,32 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+16"/>
+      <source>Alarm sound</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Played when a timer or focus phase ends</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+23"/>
+      <location line="+13"/>
+      <source>Service tuning</source>
+      <translation>Ladění služby</translation>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>Discord Rich Presence</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Broadcast your status to Vesktop</source>
+      <translation>Vysílání tvého stavu do Vesktop</translation>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Visualizer bars</source>
       <translation type="unfinished"/>
     </message>
@@ -19126,57 +19056,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+54"/>
-      <source>System proxy</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>HTTP, HTTPS and SOCKS for every KDE application</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>Install plasma-desktop to set the system proxy</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Startup applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>What runs when you log in</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>Install plasma-desktop to manage what starts at log-in</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-98"/>
-      <source>Alarm sound</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Service tuning</source>
-      <translation>Ladění služby</translation>
-    </message>
-    <message>
-      <location line="+4"/>
-      <source>Discord Rich Presence</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Broadcast your status to Vesktop</source>
-      <translation>Vysílání tvého stavu do Vesktop</translation>
-    </message>
-    <message>
-      <location line="+25"/>
+      <location line="+8"/>
       <source>GPU</source>
       <translation type="unfinished"/>
     </message>
@@ -19213,7 +19093,7 @@
     <message>
       <location line="+6"/>
       <source>System</source>
-      <translation type="unfinished">Systém</translation>
+      <translation>Systém</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -19255,13 +19135,43 @@
       <source>Screen reader, sticky keys, bounce keys</source>
       <translation type="unfinished"/>
     </message>
+    <message>
+      <location line="+6"/>
+      <source>System proxy</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>HTTP, HTTPS and SOCKS for every KDE application</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Install plasma-desktop to set the system proxy</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Startup applications</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>What runs when you log in</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Install plasma-desktop to manage what starts at log-in</source>
+      <translation type="unfinished"/>
+    </message>
   </context>
   <context>
     <name>Session</name>
     <message>
       <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/Session.qml" line="+55"/>
       <source>Sleep</source>
-      <translation type="unfinished">Spánek</translation>
+      <translation>Spánek</translation>
     </message>
     <message>
       <location line="+9"/>
@@ -19276,17 +19186,17 @@
     <message>
       <location line="+9"/>
       <source>Log Out</source>
-      <translation type="unfinished">Odhlásit se</translation>
+      <translation>Odhlásit se</translation>
     </message>
     <message>
       <location line="+9"/>
       <source>Restart</source>
-      <translation type="unfinished">Restartovat</translation>
+      <translation>Restartovat</translation>
     </message>
     <message>
       <location line="+9"/>
       <source>Shut Down</source>
-      <translation type="unfinished">Zavřít dolů</translation>
+      <translation>Zavřít dolů</translation>
     </message>
   </context>
   <context>
@@ -19321,7 +19231,7 @@
       <location line="+5"/>
       <location line="+250"/>
       <source>Media</source>
-      <translation type="unfinished">Média</translation>
+      <translation>Média</translation>
     </message>
     <message>
       <location line="-247"/>
@@ -19359,7 +19269,7 @@
       <location line="+12"/>
       <location line="+10"/>
       <source>Command</source>
-      <translation type="unfinished">Příkaz</translation>
+      <translation>Příkaz</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -19377,42 +19287,42 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+27"/>
-      <source>Images, SVG, GIF, WebP or video</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-7"/>
+      <location line="+20"/>
       <source>Reset default</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Images, SVG, GIF, WebP or video</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Multimedia files (Images, GIFs, Videos)</source>
-      <translation type="unfinished">Multimediální soubory (obrázky, GIFy, videa)</translation>
+      <translation>Multimediální soubory (obrázky, GIFy, videa)</translation>
     </message>
   </context>
   <context>
     <name>SessionPage</name>
     <message>
-      <location filename="../modules/nexus/pages/SessionPage.qml" line="+15"/>
+      <location filename="../modules/nexus/pages/SessionPage.qml" line="+16"/>
       <source>Log out</source>
-      <translation type="unfinished">Odhlásit se</translation>
+      <translation>Odhlásit se</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Restart</source>
-      <translation type="unfinished">Restartovat</translation>
+      <translation>Restartovat</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Shut down</source>
-      <translation type="unfinished">Vypnout</translation>
+      <translation>Vypnout</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Sleep</source>
-      <translation type="unfinished">Spánek</translation>
+      <translation>Spánek</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -19427,7 +19337,7 @@
     <message>
       <location line="+1"/>
       <source>Switch user</source>
-      <translation type="unfinished">Přepnout uživatele</translation>
+      <translation>Přepnout uživatele</translation>
     </message>
     <message>
       <location line="+17"/>
@@ -19470,22 +19380,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+11"/>
       <source>Menu entries</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Reset defaults</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
       <source>Drag entries to rearrange the session menu. Predefined actions keep their shared Launcher commands; custom entries and media are fully configurable.</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+96"/>
+      <location line="+3"/>
+      <source>Reset defaults</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+94"/>
       <source>Reset session entries?</source>
       <translation type="unfinished"/>
     </message>
@@ -19549,7 +19459,7 @@
   <context>
     <name>ShortcutRow</name>
     <message>
-      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+234"/>
+      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+235"/>
       <source>Collides with %1</source>
       <translation type="unfinished"/>
     </message>
@@ -20053,17 +19963,17 @@
     <message>
       <location line="+1"/>
       <source>Notifications</source>
-      <translation type="unfinished">Oznámení</translation>
+      <translation>Oznámení</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>AI Assistant</source>
-      <translation type="unfinished">AI asistent</translation>
+      <translation>AI asistent</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>News</source>
-      <translation type="unfinished">Novinky</translation>
+      <translation>Novinky</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -20088,7 +19998,7 @@
     <message>
       <location line="+8"/>
       <source>Show on hover</source>
-      <translation type="unfinished">Zobrazit při přejetí</translation>
+      <translation>Zobrazit při přejetí</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20146,7 +20056,7 @@
     <message>
       <location filename="../modules/nexus/pages/audio/SoundEffectsPage.qml" line="+91"/>
       <source>Default</source>
-      <translation type="unfinished">Výchozí</translation>
+      <translation>Výchozí</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -20161,7 +20071,7 @@
     <message>
       <location line="+37"/>
       <source>Notifications</source>
-      <translation type="unfinished">Oznámení</translation>
+      <translation>Oznámení</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -20191,7 +20101,7 @@
     <message>
       <location line="+7"/>
       <source>Interface</source>
-      <translation type="unfinished">Rozhraní</translation>
+      <translation>Rozhraní</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -20242,7 +20152,7 @@
   <context>
     <name>StatsPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/StatsPage.qml" line="+33"/>
+      <location filename="../modules/bar/popouts/clock/StatsPage.qml" line="+35"/>
       <source>%1h %2m</source>
       <translation type="unfinished"/>
     </message>
@@ -20309,7 +20219,7 @@
     <message>
       <location line="+30"/>
       <source>Last 7 days</source>
-      <translation type="unfinished">Posledních 7 dní</translation>
+      <translation>Posledních 7 dní</translation>
     </message>
     <message>
       <location line="+81"/>
@@ -20332,13 +20242,13 @@
     <message>
       <location line="+2"/>
       <source>Images</source>
-      <translation type="unfinished">Obrázky</translation>
+      <translation>Obrázky</translation>
     </message>
   </context>
   <context>
     <name>StopwatchPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/StopwatchPage.qml" line="+129"/>
+      <location filename="../modules/bar/popouts/clock/StopwatchPage.qml" line="+131"/>
       <source>Lap %1  %2</source>
       <translation type="unfinished"/>
     </message>
@@ -20353,7 +20263,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+130"/>
+      <location line="+132"/>
       <source>Lap %1</source>
       <translation type="unfinished"/>
     </message>
@@ -20384,7 +20294,7 @@
   <context>
     <name>StoragePage</name>
     <message>
-      <location filename="../modules/nexus/pages/StoragePage.qml" line="+14"/>
+      <location filename="../modules/nexus/pages/StoragePage.qml" line="+15"/>
       <source>%1 (removable)</source>
       <translation type="unfinished"/>
     </message>
@@ -20401,7 +20311,7 @@
     <message>
       <location line="+6"/>
       <source>Storage</source>
-      <translation type="unfinished">Úložiště</translation>
+      <translation>Úložiště</translation>
     </message>
     <message>
       <location line="+24"/>
@@ -20439,12 +20349,12 @@
     <message>
       <location line="+126"/>
       <source>Cancel</source>
-      <translation type="unfinished">Zrušit</translation>
+      <translation>Zrušit</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Save</source>
-      <translation type="unfinished">Uložit</translation>
+      <translation>Uložit</translation>
     </message>
   </context>
   <context>
@@ -20465,7 +20375,7 @@
       <location line="-38"/>
       <location line="+48"/>
       <source>Memory</source>
-      <translation type="unfinished">Paměť</translation>
+      <translation>Paměť</translation>
     </message>
     <message>
       <location line="-43"/>
@@ -20580,9 +20490,9 @@
   <context>
     <name>TaskbarElements</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/TaskbarElements.qml" line="+12"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/TaskbarElements.qml" line="+13"/>
       <source>Elements &amp; Modules</source>
-      <translation type="unfinished">Prvky a moduly</translation>
+      <translation>Prvky a moduly</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -20672,7 +20582,7 @@
     <message>
       <location line="+6"/>
       <source>Now playing</source>
-      <translation type="unfinished">Právě hraje</translation>
+      <translation>Právě hraje</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20682,7 +20592,7 @@
     <message>
       <location line="+6"/>
       <source>Weather</source>
-      <translation type="unfinished">Počasí</translation>
+      <translation>Počasí</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20692,7 +20602,7 @@
     <message>
       <location line="+6"/>
       <source>Performance</source>
-      <translation type="unfinished">Výkon</translation>
+      <translation>Výkon</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20733,7 +20643,12 @@
       <translation>Vpravo</translation>
     </message>
     <message>
-      <location line="+30"/>
+      <location line="+6"/>
+      <source>Global position</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+24"/>
       <source>Taskbar</source>
       <translation>Panel úkolů</translation>
     </message>
@@ -20763,7 +20678,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+22"/>
+      <location line="+7"/>
+      <source>Widget background opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Rounded rectangle widgets</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Dodge windows</source>
       <translation>Okna</translation>
     </message>
@@ -20848,27 +20778,7 @@
       <translation>Náhled živého okna</translation>
     </message>
     <message>
-      <location line="-165"/>
-      <source>Global position</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+53"/>
-      <source>Widget background opacity</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Rounded rectangle widgets</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+105"/>
       <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
       <translation type="unfinished"/>
     </message>
@@ -20997,18 +20907,18 @@
   <context>
     <name>TimerPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/TimerPage.qml" line="+64"/>
+      <location filename="../modules/bar/popouts/clock/TimerPage.qml" line="+66"/>
       <source>Timer</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+4"/>
-      <location line="+327"/>
+      <location line="+330"/>
       <source>Focus</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-123"/>
+      <location line="-125"/>
       <source>Time&apos;s up</source>
       <translation type="unfinished"/>
     </message>
@@ -21059,12 +20969,12 @@
     </message>
     <message>
       <location line="+0"/>
-      <location line="+210"/>
+      <location line="+214"/>
       <source>%1m</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-149"/>
+      <location line="-151"/>
       <source>Break</source>
       <translation type="unfinished"/>
     </message>
@@ -21087,7 +20997,7 @@
   <context>
     <name>ToastEventsPage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/ToastEventsPage.qml" line="+9"/>
+      <location filename="../modules/nexus/pages/services/ToastEventsPage.qml" line="+10"/>
       <source>System toast events</source>
       <translation type="unfinished"/>
     </message>
@@ -21298,7 +21208,7 @@
   <context>
     <name>ToggleRow</name>
     <message>
-      <location filename="../modules/nexus/common/ToggleRow.qml" line="+29"/>
+      <location filename="../modules/nexus/common/ToggleRow.qml" line="+30"/>
       <source>Beta</source>
       <translation type="unfinished"/>
     </message>
@@ -21328,27 +21238,32 @@
     <message>
       <location line="+1"/>
       <source>Settings</source>
-      <translation type="unfinished">Nastavení</translation>
+      <translation>Nastavení</translation>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+1"/>
+      <source>Color picker</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Launcher</source>
-      <translation type="unfinished">Spouštěč</translation>
+      <translation>Spouštěč</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Overview</source>
-      <translation type="unfinished">Přehled</translation>
+      <translation>Přehled</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dashboard</source>
-      <translation type="unfinished">Nástěnka</translation>
+      <translation>Nástěnka</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Wallpaper</source>
-      <translation type="unfinished">Tapeta</translation>
+      <translation>Tapeta</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21361,12 +21276,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-6"/>
-      <source>Color picker</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
+      <location line="+1"/>
       <source>Audio visualizer</source>
       <translation type="unfinished"/>
     </message>
@@ -21393,7 +21303,7 @@
     <message>
       <location line="+1"/>
       <source>Do not disturb</source>
-      <translation type="unfinished">Nerušit</translation>
+      <translation>Nerušit</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21535,7 +21445,7 @@
     <message>
       <location line="+24"/>
       <source>Scale</source>
-      <translation type="unfinished">Měřítko</translation>
+      <translation>Měřítko</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21555,7 +21465,7 @@
     <message>
       <location line="+11"/>
       <source>Font scale</source>
-      <translation type="unfinished">Stupnice písma</translation>
+      <translation>Stupnice písma</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21565,7 +21475,7 @@
     <message>
       <location line="+15"/>
       <source>Spacing scale</source>
-      <translation type="unfinished">Měřítko</translation>
+      <translation>Měřítko</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -21589,14 +21499,14 @@
       <location line="+2"/>
       <source>This opens the uninstaller in a terminal, where it asks for confirmation of its own. It removes the shell, its config files and its services, and can restore your pre-install configuration from a backup.
 
-  The bar disappears while it runs: Plasma&apos;s own desktop and panel come back first, so the session stays usable, and a log out afterwards finishes the job.</source>
+The bar disappears while it runs: Plasma&apos;s own desktop and panel come back first, so the session stays usable, and a log out afterwards finishes the job.</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+2"/>
       <source>This install belongs to a package, so the package manager owns its files. Remove it with:
 
-  %1</source>
+%1</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -21847,7 +21757,7 @@
     <message>
       <location line="+2"/>
       <source>Restore</source>
-      <translation type="unfinished">Obnovit</translation>
+      <translation>Obnovit</translation>
     </message>
   </context>
   <context>
@@ -22079,7 +21989,7 @@
     <message>
       <location line="+4"/>
       <source>Clear selection</source>
-      <translation type="unfinished">Vymazat výběr</translation>
+      <translation>Vymazat výběr</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -22215,7 +22125,7 @@
       <location line="+11"/>
       <location line="+49"/>
       <source>Available</source>
-      <translation type="unfinished">Dostupné</translation>
+      <translation>Dostupné</translation>
     </message>
     <message>
       <location line="-44"/>
@@ -22240,7 +22150,7 @@
     <message>
       <location line="+273"/>
       <source>Clear</source>
-      <translation type="unfinished">Vyčistit</translation>
+      <translation>Vyčistit</translation>
     </message>
   </context>
   <context>
@@ -22438,32 +22348,32 @@
     <message>
       <location line="-142"/>
       <source>Settings</source>
-      <translation type="unfinished">Nastavení</translation>
+      <translation>Nastavení</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Color Picker</source>
-      <translation type="unfinished">Výběr barvy</translation>
+      <translation>Výběr barvy</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Launcher</source>
-      <translation type="unfinished">Spouštěč</translation>
+      <translation>Spouštěč</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Overview</source>
-      <translation type="unfinished">Přehled</translation>
+      <translation>Přehled</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dashboard</source>
-      <translation type="unfinished">Nástěnka</translation>
+      <translation>Nástěnka</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Wallpaper</source>
-      <translation type="unfinished">Tapeta</translation>
+      <translation>Tapeta</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -22493,7 +22403,7 @@
     <message>
       <location line="+1"/>
       <source>Night Light</source>
-      <translation type="unfinished">Noční světlo</translation>
+      <translation>Noční světlo</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22503,12 +22413,12 @@
     <message>
       <location line="+1"/>
       <source>Keep Awake</source>
-      <translation type="unfinished">Zachovat probuzení</translation>
+      <translation>Zachovat probuzení</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Restart Shell</source>
-      <translation type="unfinished">Restartovat skořepinu</translation>
+      <translation>Restartovat skořepinu</translation>
     </message>
     <message>
       <location line="+35"/>
@@ -22643,7 +22553,7 @@
     <message>
       <location line="+16"/>
       <source>System</source>
-      <translation type="unfinished">Systém</translation>
+      <translation>Systém</translation>
     </message>
   </context>
   <context>
@@ -22678,7 +22588,7 @@
       <location line="+73"/>
       <location line="+46"/>
       <source>Authentication required</source>
-      <translation type="unfinished">Vyžadována autentizace</translation>
+      <translation>Vyžadována autentizace</translation>
     </message>
     <message>
       <location line="-6"/>
@@ -22783,7 +22693,7 @@
     <message>
       <location line="+12"/>
       <source>Icon size</source>
-      <translation type="unfinished">Velikost ikony</translation>
+      <translation>Velikost ikony</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -22816,7 +22726,7 @@
     <message>
       <location filename="../modules/background/desktopicons/widgets/VolumeWidget.qml" line="+25"/>
       <source>Muted</source>
-      <translation type="unfinished">Ztlumeno</translation>
+      <translation>Ztlumeno</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -22826,7 +22736,7 @@
     <message>
       <location line="+0"/>
       <source>Volume</source>
-      <translation type="unfinished">Objem</translation>
+      <translation>Objem</translation>
     </message>
   </context>
   <context>
@@ -22847,7 +22757,7 @@
     <message>
       <location line="+5"/>
       <source>Find a wallpaper here and set it without leaving this panel</source>
-      <translation type="unfinished">Vyhledávat, náhled a nastavit tapety okamžitě</translation>
+      <translation>Vyhledávat, náhled a nastavit tapety okamžitě</translation>
     </message>
     <message>
       <location line="+21"/>
@@ -22905,7 +22815,7 @@
   <context>
     <name>Wallpaper</name>
     <message>
-      <location filename="../modules/background/Wallpaper.qml" line="+180"/>
+      <location filename="../modules/background/Wallpaper.qml" line="+179"/>
       <source>Wallpaper missing?</source>
       <translation>Chybí tapeta?</translation>
     </message>
@@ -22931,25 +22841,25 @@
       <location filename="../modules/nexus/pages/wallandstyle/WallpaperCategory.qml" line="+45"/>
       <location line="+38"/>
       <source>Videos</source>
-      <translation type="unfinished">Videa</translation>
+      <translation>Videa</translation>
     </message>
     <message>
       <location line="-37"/>
       <location line="+28"/>
       <source>GIFs</source>
-      <translation type="unfinished">GIFy</translation>
+      <translation>GIFy</translation>
     </message>
     <message>
       <location line="-27"/>
       <location line="+18"/>
       <source>Images</source>
-      <translation type="unfinished">Obrázky</translation>
+      <translation>Obrázky</translation>
     </message>
     <message>
       <location line="-17"/>
       <location line="+8"/>
       <source>All</source>
-      <translation type="unfinished">Vše</translation>
+      <translation>Vše</translation>
     </message>
   </context>
   <context>
@@ -22957,7 +22867,7 @@
     <message>
       <location filename="../modules/nexus/pages/wallandstyle/WallpaperSelect.qml" line="+113"/>
       <source>Wallpapers</source>
-      <translation type="unfinished">Tapety</translation>
+      <translation>Tapety</translation>
     </message>
     <message>
       <location line="+58"/>
@@ -23024,12 +22934,12 @@
     <message>
       <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+29"/>
       <source>Auto</source>
-      <translation type="unfinished">Automaticky</translation>
+      <translation>Automaticky</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Quickshell</source>
-      <translation type="unfinished">Rychlý shell</translation>
+      <translation>Rychlý shell</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23059,7 +22969,7 @@
     <message>
       <location line="+1"/>
       <source>Media files</source>
-      <translation type="unfinished">Mediální soubory</translation>
+      <translation>Mediální soubory</translation>
     </message>
     <message>
       <location line="+70"/>
@@ -23099,7 +23009,7 @@
     <message>
       <location line="+5"/>
       <source>General Settings</source>
-      <translation type="unfinished">Obecná nastavení</translation>
+      <translation>Obecná nastavení</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23195,7 +23105,7 @@
     <message>
       <location line="+5"/>
       <source>Scaling</source>
-      <translation type="unfinished">Měřítko</translation>
+      <translation>Měřítko</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23338,7 +23248,7 @@
     <message>
       <location line="+11"/>
       <source>Humidity</source>
-      <translation type="unfinished">Vlhkost</translation>
+      <translation>Vlhkost</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -23349,7 +23259,7 @@
     <message>
       <location line="+6"/>
       <source>Wind</source>
-      <translation type="unfinished">Větrný</translation>
+      <translation>Větrný</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23397,48 +23307,17 @@
   <context>
     <name>WeatherTab</name>
     <message>
-      <location filename="../modules/dashboard/WeatherTab.qml" line="+165"/>
-      <source>Loading...</source>
-      <translation>Načítám...</translation>
-    </message>
-    <message>
-      <location line="+24"/>
-      <source>Sunrise</source>
-      <translation>Vzestup slunce</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Sunset</source>
-      <translation>Západ slunce</translation>
-    </message>
-    <message>
-      <location line="+73"/>
-      <source>Humidity</source>
-      <translation>Vlhkost</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Feels like</source>
-      <comment>apparent temperature</comment>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Wind</source>
-      <translation>Větrný</translation>
-    </message>
-    <message>
-      <location line="-225"/>
-      <source>%1 km/h</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1"/>
+      <location filename="../modules/dashboard/WeatherTab.qml" line="+57"/>
       <source>%1 mph</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+1"/>
+      <source>%1 km/h</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
       <source>Dry</source>
       <translation type="unfinished"/>
     </message>
@@ -23578,7 +23457,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+132"/>
+      <location line="+35"/>
+      <source>Loading...</source>
+      <translation>Načítám...</translation>
+    </message>
+    <message>
+      <location line="+24"/>
+      <source>Sunrise</source>
+      <translation>Vzestup slunce</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Sunset</source>
+      <translation>Západ slunce</translation>
+    </message>
+    <message>
+      <location line="+66"/>
       <source>Rain chance</source>
       <translation type="unfinished"/>
     </message>
@@ -23588,7 +23482,23 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+36"/>
+      <location line="+5"/>
+      <source>Humidity</source>
+      <translation>Vlhkost</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Feels like</source>
+      <comment>apparent temperature</comment>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Wind</source>
+      <translation>Větrný</translation>
+    </message>
+    <message>
+      <location line="+17"/>
       <source>Hourly forecast</source>
       <translation type="unfinished"/>
     </message>
@@ -23648,20 +23558,23 @@
     </message>
   </context>
   <context>
+    <name>WhatsNewGate</name>
+    <message>
+      <location filename="../modules/whatsnew/WhatsNewGate.qml" line="+65"/>
+      <source>What&apos;s New</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
     <name>WhatsNewWindow</name>
     <message>
-      <location filename="../modules/whatsnew/WhatsNewWindow.qml" line="+156"/>
-      <location line="+143"/>
+      <location filename="../modules/whatsnew/WhatsNewWindow.qml" line="+161"/>
+      <location line="+133"/>
       <source>What&apos;s New in Caelestia</source>
       <translation>Co&apos;s nový v Caelestii</translation>
     </message>
     <message>
-      <location line="-89"/>
-      <source>What&apos;s New</source>
-      <translation>Co&apos;s Nový</translation>
-    </message>
-    <message>
-      <location line="+156"/>
+      <location line="+67"/>
       <source>Skip</source>
       <translation type="unfinished"/>
     </message>
@@ -23687,7 +23600,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+173"/>
+      <location line="+152"/>
       <source>Open in Settings</source>
       <translation type="unfinished"/>
     </message>
@@ -23717,7 +23630,7 @@
     <message>
       <location line="+5"/>
       <source>Weather</source>
-      <translation type="unfinished">Počasí</translation>
+      <translation>Počasí</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -23742,7 +23655,7 @@
     <message>
       <location line="+3"/>
       <source>Media</source>
-      <translation type="unfinished">Média</translation>
+      <translation>Média</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -23817,17 +23730,17 @@
     <message>
       <location line="+3"/>
       <source>Volume</source>
-      <translation type="unfinished">Objem</translation>
+      <translation>Objem</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Device</source>
-      <translation type="unfinished">Zařízení</translation>
+      <translation>Zařízení</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Output</source>
-      <translation type="unfinished">Výstup</translation>
+      <translation>Výstup</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23848,7 +23761,7 @@
       <location line="+6"/>
       <location line="+3"/>
       <source>Terminal</source>
-      <translation type="unfinished">Terminál</translation>
+      <translation>Terminál</translation>
     </message>
     <message>
       <location line="-1"/>
@@ -23868,7 +23781,7 @@
     <message>
       <location line="+1"/>
       <source>Command</source>
-      <translation type="unfinished">Příkaz</translation>
+      <translation>Příkaz</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -23908,7 +23821,7 @@
     <message>
       <location line="+5"/>
       <source>Background</source>
-      <translation type="unfinished">Pozadí</translation>
+      <translation>Pozadí</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -23982,7 +23895,7 @@
     <message>
       <location line="+0"/>
       <source>Images</source>
-      <translation type="unfinished">Obrázky</translation>
+      <translation>Obrázky</translation>
     </message>
   </context>
   <context>
@@ -24056,7 +23969,7 @@
   <context>
     <name>WorldPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/WorldPage.qml" line="+51"/>
+      <location filename="../modules/bar/popouts/clock/WorldPage.qml" line="+53"/>
       <source>Same time</source>
       <translation type="unfinished"/>
     </message>
@@ -24127,7 +24040,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+9"/>
       <source>Add up to %1 cities, with their sunrise and sunset</source>
       <translation type="unfinished"/>
     </message>
@@ -24193,7 +24106,7 @@
     <message>
       <location line="+153"/>
       <source>Clear</source>
-      <translation type="unfinished">Vyčistit</translation>
+      <translation>Vyčistit</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -24273,7 +24186,7 @@
     <message>
       <location line="+2"/>
       <source>Unknown</source>
-      <translation type="unfinished">Neznámý</translation>
+      <translation>Neznámý</translation>
     </message>
   </context>
 </TS>

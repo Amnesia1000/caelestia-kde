@@ -4,7 +4,7 @@
   <context>
     <name>AboutPage</name>
     <message>
-      <location filename="../modules/nexus/pages/AboutPage.qml" line="+19"/>
+      <location filename="../modules/nexus/pages/AboutPage.qml" line="+20"/>
       <source>Save shell.json as YAML</source>
       <translation>Salvează shell.json ca YAML</translation>
     </message>
@@ -152,24 +152,14 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+24"/>
-      <source>Accessibility</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Text</source>
-      <translation type="unfinished">Text</translation>
-    </message>
-    <message>
-      <location line="-32"/>
+      <location line="+1"/>
       <source>Zoom into part of the screen with Meta+=</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+4"/>
       <source>Invert colors</source>
-      <translation type="unfinished">Inversează culori</translation>
+      <translation>Inversează culori</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -202,7 +192,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+3"/>
+      <source>Accessibility</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Text</source>
+      <translation>Text</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>KDE sets the base text size. The shell scale adjusts it further.</source>
       <translation type="unfinished"/>
     </message>
@@ -566,7 +566,7 @@
     <message>
       <location line="+1"/>
       <source>Connection failed. Check the password</source>
-      <translation type="unfinished">Conexiune eșuată - verificați parola</translation>
+      <translation>Conexiune eșuată - verificați parola</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -606,7 +606,7 @@
     <message>
       <location line="+1"/>
       <source>Add</source>
-      <translation type="unfinished">Adăugare</translation>
+      <translation>Adăugare</translation>
     </message>
     <message>
       <location line="+38"/>
@@ -622,7 +622,7 @@
       <location line="+6"/>
       <location line="+261"/>
       <source>Media</source>
-      <translation type="unfinished">Media</translation>
+      <translation>Media</translation>
     </message>
     <message>
       <location line="-231"/>
@@ -652,7 +652,7 @@
     <message>
       <location line="+12"/>
       <source>Icon</source>
-      <translation type="unfinished">Pictogramă</translation>
+      <translation>Pictogramă</translation>
     </message>
     <message>
       <location line="+14"/>
@@ -664,7 +664,7 @@
       <location line="+12"/>
       <location line="+8"/>
       <source>Command</source>
-      <translation type="unfinished">Comanda</translation>
+      <translation>Comanda</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -684,7 +684,7 @@
     <message>
       <location line="+19"/>
       <source>Multimedia files (Images, GIFs, Videos)</source>
-      <translation type="unfinished">Fișiere multimedia (Imagini, GIF-uri, Video)</translation>
+      <translation>Fișiere multimedia (Imagini, GIF-uri, Video)</translation>
     </message>
   </context>
   <context>
@@ -1089,7 +1089,12 @@
       <translation>Cheie API</translation>
     </message>
     <message>
-      <location line="+99"/>
+      <location line="+20"/>
+      <source>Stored in your session keyring. The %1 environment variable overrides it.</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+79"/>
       <source>API key saved</source>
       <translation>API key salvată</translation>
     </message>
@@ -1123,7 +1128,7 @@
     <message>
       <location line="-509"/>
       <source>Daemon not running. Start it with sudo systemctl start ollama</source>
-      <translation type="unfinished">Daemon nu funcționează - începeți cu: sudo systemctl start ollama</translation>
+      <translation>Daemon nu funcționează - începeți cu: sudo systemctl start ollama</translation>
     </message>
     <message>
       <location line="+73"/>
@@ -1152,7 +1157,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+43"/>
+      <location line="+41"/>
+      <source>Canceled.</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Ollama install failed (%1)</source>
       <translation type="unfinished"/>
     </message>
@@ -1232,17 +1242,7 @@
       <translation>Alți furnizori</translation>
     </message>
     <message>
-      <location line="-522"/>
-      <source>Stored in your session keyring. The %1 environment variable overrides it.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+404"/>
-      <source>Canceled.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+121"/>
+      <location line="+3"/>
       <source>OpenAI</source>
       <translation type="unfinished"/>
     </message>
@@ -1406,7 +1406,7 @@
   <context>
     <name>AllApps</name>
     <message>
-      <location filename="../modules/nexus/pages/apps/AllApps.qml" line="+17"/>
+      <location filename="../modules/nexus/pages/apps/AllApps.qml" line="+18"/>
       <source>All Apps</source>
       <translation type="unfinished"/>
     </message>
@@ -1536,7 +1536,7 @@
   <context>
     <name>AppInfo</name>
     <message>
-      <location filename="../modules/nexus/pages/apps/AppInfo.qml" line="+26"/>
+      <location filename="../modules/nexus/pages/apps/AppInfo.qml" line="+27"/>
       <source>App info</source>
       <translation>Informații aplicație</translation>
     </message>
@@ -1552,17 +1552,17 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Show on the dock even when not running</source>
-      <translation>Arată pe doc chiar și atunci când nu rulează</translation>
-    </message>
-    <message>
-      <location line="+0"/>
       <location line="+19"/>
       <source>Pinned by a pattern instead of this switch</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-4"/>
+      <location line="-19"/>
+      <source>Show on the dock even when not running</source>
+      <translation>Arată pe doc chiar și atunci când nu rulează</translation>
+    </message>
+    <message>
+      <location line="+15"/>
       <source>Launcher</source>
       <translation>Lansator</translation>
     </message>
@@ -1583,13 +1583,13 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Hide from the launcher</source>
-      <translation>Ascunde din lansator</translation>
+      <source>Hidden by a pattern instead of this switch</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+0"/>
-      <source>Hidden by a pattern instead of this switch</source>
-      <translation type="unfinished"/>
+      <source>Hide from the launcher</source>
+      <translation>Ascunde din lansator</translation>
     </message>
     <message>
       <location line="+11"/>
@@ -1597,12 +1597,12 @@
       <translation>Detalii</translation>
     </message>
     <message>
-      <location line="+5"/>
+      <location line="+3"/>
       <source>App ID</source>
       <translation>ID Aplicație</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+5"/>
       <source>Command</source>
       <translation>Comanda</translation>
     </message>
@@ -1658,7 +1658,7 @@
     <message>
       <location line="+50"/>
       <source>Open new window</source>
-      <translation type="unfinished">Deschide o fereastră nouă</translation>
+      <translation>Deschide o fereastră nouă</translation>
     </message>
     <message>
       <location line="+40"/>
@@ -1717,7 +1717,7 @@
   <context>
     <name>AppStreamRow</name>
     <message>
-      <location filename="../components/controls/AppStreamRow.qml" line="+19"/>
+      <location filename="../components/controls/AppStreamRow.qml" line="+20"/>
       <source>Muted</source>
       <translation>Dezactivat</translation>
     </message>
@@ -1756,9 +1756,19 @@
       <translation>Temă și efecte</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+4"/>
+      <source>Restart shell</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
       <source>Sure?</source>
       <translation>Sigur?</translation>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Reset theme</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+36"/>
@@ -1766,58 +1776,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+28"/>
-      <source>Transparency</source>
-      <translation>Transparență</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Enable transparency across the shell</source>
-      <translation>Activează transparența pe întregul caroserie</translation>
-    </message>
-    <message>
       <location line="+20"/>
-      <source>Base opacity</source>
-      <translation>Opacitate de bază</translation>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Layers opacity</source>
-      <translation>Opacitate straturi</translation>
-    </message>
-    <message>
-      <location line="+69"/>
-      <location line="+4"/>
-      <source>Animations</source>
-      <translation>Animații</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Animation preset</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Motion curves and timing profile</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+37"/>
-      <source>Border thickness</source>
-      <translation>Grosimea chenarului</translation>
-    </message>
-    <message>
-      <location line="-224"/>
-      <source>Restart shell</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Reset theme</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+56"/>
       <source>Bezel blend</source>
       <translation type="unfinished"/>
     </message>
@@ -1827,7 +1786,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+22"/>
+      <location line="+7"/>
+      <source>Transparency</source>
+      <translation>Transparență</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Enable transparency across the shell</source>
+      <translation>Activează transparența pe întregul caroserie</translation>
+    </message>
+    <message>
+      <location line="+14"/>
       <source>Blur &amp; opacity</source>
       <translation type="unfinished"/>
     </message>
@@ -1837,10 +1806,20 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+4"/>
+      <source>Base opacity</source>
+      <translation>Opacitate de bază</translation>
+    </message>
+    <message>
+      <location line="+10"/>
+      <source>Layers opacity</source>
+      <translation>Opacitate straturi</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+56"/>
       <source>Restart</source>
-      <translation type="unfinished">Repornire</translation>
+      <translation>Repornire</translation>
     </message>
     <message>
       <location line="-46"/>
@@ -1878,12 +1857,28 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+11"/>
+      <location line="+4"/>
+      <source>Animations</source>
+      <translation>Animații</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Animate the shell&apos;s surfaces as they open, move and close</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+30"/>
+      <location line="+7"/>
+      <source>Animation preset</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Motion curves and timing profile</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+22"/>
       <source>Animation speed</source>
       <translation type="unfinished"/>
     </message>
@@ -1898,7 +1893,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+5"/>
+      <location line="+4"/>
+      <source>Border thickness</source>
+      <translation>Grosimea chenarului</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Pixels. Set to 0 for a borderless look</source>
       <translation type="unfinished"/>
     </message>
@@ -1998,7 +1998,7 @@
     <message>
       <location line="+6"/>
       <source>Search</source>
-      <translation type="unfinished">Căutare</translation>
+      <translation>Căutare</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -2089,22 +2089,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+156"/>
-      <source>Custom label, e.g. Playing {title}</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+40"/>
-      <source>Hidden Steam games</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+67"/>
-      <source>Steam app ID: %1</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-262"/>
+      <location line="+1"/>
       <source>Used to fetch game icons for Steam games</source>
       <translation>Folosit pentru a prelua iconițele jocului pentru jocurile Steam</translation>
     </message>
@@ -2129,7 +2114,17 @@
       <translation>Selectaţi o fereastră deschisă pentru a adăuga la ARPC</translation>
     </message>
     <message>
-      <location line="+152"/>
+      <location line="+107"/>
+      <source>Custom label, e.g. Playing {title}</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+40"/>
+      <source>Hidden Steam games</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Hide a running Steam game</source>
       <translation>Ascunde un joc Steam în derulare</translation>
     </message>
@@ -2139,7 +2134,12 @@
       <translation>Selectaţi un joc deschis Steam pentru a-l împiedica să difuzeze</translation>
     </message>
     <message>
-      <location line="+95"/>
+      <location line="+61"/>
+      <source>Steam app ID: %1</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+34"/>
       <source>Manual custom presence</source>
       <translation>Prezență personalizată manuală</translation>
     </message>
@@ -2203,12 +2203,12 @@
     </message>
     <message>
       <location line="+160"/>
-      <location line="+43"/>
+      <location line="+44"/>
       <source>Muted</source>
       <translation>Dezactivat</translation>
     </message>
     <message>
-      <location line="-27"/>
+      <location line="-28"/>
       <source>Input</source>
       <translation>Intrare</translation>
     </message>
@@ -2218,7 +2218,7 @@
       <translation>Niciun dispozitiv de intrare</translation>
     </message>
     <message>
-      <location line="+21"/>
+      <location line="+22"/>
       <source>Input volume</source>
       <translation>Volum intrare</translation>
     </message>
@@ -2234,7 +2234,7 @@
     </message>
     <message>
       <location line="+57"/>
-      <location filename="../services/Audio.qml" line="+128"/>
+      <location filename="../services/Audio.qml" line="+125"/>
       <source>Unknown</source>
       <translation>Necunoscut</translation>
     </message>
@@ -2249,7 +2249,7 @@
       <translation>Aplicaţie necunoscută</translation>
     </message>
     <message>
-      <location line="+199"/>
+      <location line="+187"/>
       <source>Audio output changed</source>
       <translation>Ieșire audio schimbată</translation>
     </message>
@@ -2419,19 +2419,19 @@
   <context>
     <name>BarAppMenu</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarAppMenu.qml" line="+11"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarAppMenu.qml" line="+12"/>
       <source>App menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+10"/>
       <source>General Settings</source>
-      <translation type="unfinished">Setări generale</translation>
+      <translation>Setări generale</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Enable component</source>
-      <translation type="unfinished">Activează componenta</translation>
+      <translation>Activează componenta</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -2481,7 +2481,7 @@
     <message>
       <location line="+10"/>
       <source>Auto-hide</source>
-      <translation type="unfinished">Ascundere automată</translation>
+      <translation>Ascundere automată</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -2501,12 +2501,12 @@
     <message>
       <location line="+11"/>
       <source>Display</source>
-      <translation type="unfinished">Afişare</translation>
+      <translation>Afişare</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Max title length</source>
-      <translation type="unfinished">Lungimea maxima a titlului</translation>
+      <translation>Lungimea maxima a titlului</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -2517,7 +2517,7 @@
   <context>
     <name>BarClock</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarClock.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarClock.qml" line="+11"/>
       <source>Clock</source>
       <translation>Ceas</translation>
     </message>
@@ -2547,7 +2547,7 @@
       <translation>Adaugă o linie de secunde la ceas</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
       <source>Calendar popout</source>
       <translation>Fereastră calendar</translation>
     </message>
@@ -2702,12 +2702,12 @@
     <message>
       <location line="+1"/>
       <source>Clipboard</source>
-      <translation type="unfinished">Clipboard</translation>
+      <translation>Clipboard</translation>
     </message>
     <message>
       <location line="+44"/>
       <source>All</source>
-      <translation type="unfinished">Toate</translation>
+      <translation>Toate</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -2717,7 +2717,7 @@
     <message>
       <location line="+2"/>
       <source>System</source>
-      <translation type="unfinished">Sistem</translation>
+      <translation>Sistem</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -2727,12 +2727,12 @@
     <message>
       <location line="+2"/>
       <source>Utilities</source>
-      <translation type="unfinished">Utilități</translation>
+      <translation>Utilități</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Plugins</source>
-      <translation type="unfinished">Extensii</translation>
+      <translation>Extensii</translation>
     </message>
     <message>
       <location line="+297"/>
@@ -2808,7 +2808,7 @@
   <context>
     <name>BarDock</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+17"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+12"/>
       <source>Dock</source>
       <translation>Andocare</translation>
     </message>
@@ -2818,114 +2818,14 @@
       <translation>Activează componenta</translation>
     </message>
     <message>
-      <location line="+13"/>
-      <source>Icon size</source>
-      <translation>Dimensiune pictogramă</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Background</source>
+      <location line="+16"/>
+      <source>Dock settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Render a solid background behind the dock</source>
+      <source>Configure dock panel, bar dock, and shared options</source>
       <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Launcher button</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Pin a launcher tile to the start of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Magnify on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Grow the icons under the pointer, like the floating dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Recolor icons</source>
-      <translation>Pictograme Recolor</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Recolor application icons using the system theme</source>
-      <translation>Recolor pictograme aplicație folosind tema sistemului</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Show app badges</source>
-      <translation>Arată insignele aplicației</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the badge count, progress, and urgency an app publishes on its icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Filter by current virtual desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+26"/>
-      <source>Whether an app&apos;s windows share one icon, put only the first window on the pinned icon, or each get their own</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Preview on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-34"/>
-      <source>Only show applications and windows belonging to the active virtual desktop</source>
-      <translation>Afișează numai aplicațiile și ferestrele care aparțin desktopului virtual activ</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Launch animation style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Animation or indicator style when an application is launching</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Window grouping</source>
-      <translation>Grupare ferestre</translation>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Preview window on desktop</source>
-      <translation>Previzualizare fereastră pe desktop</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
-      <translation>Evidențiază și afișează fereastra propriu-zisă în spațiul de lucru atunci când treci cu cursorul peste previzualizările din dock</translation>
     </message>
   </context>
   <context>
@@ -3097,87 +2997,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+27"/>
-      <source>Morning greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Afternoon media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Afternoon greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Evening media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Evening greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Night media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Night greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Slideshow timing &amp; order</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
-      <source>Slideshow greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Custom text in the bar; supports {user}</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Slideshow greeting icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Add media folder</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Media folder</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+63"/>
-      <source>Slideshow media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Add media file</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Media file</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-322"/>
       <location line="+46"/>
       <location line="+46"/>
       <location line="+46"/>
@@ -3191,7 +3011,12 @@
       <translation>Timpul de începere dimineața</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Morning greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Morning</source>
       <translation>Bună dimineața</translation>
     </message>
@@ -3201,12 +3026,22 @@
       <translation>Media după-amiaza</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Afternoon media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Afternoon start time</source>
       <translation>Timp de începere după amiază</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Afternoon greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Afternoon</source>
       <translation>Bună ziua</translation>
     </message>
@@ -3216,12 +3051,22 @@
       <translation>Media de seară</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Evening media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Evening start time</source>
       <translation>Ora începerii seară</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Evening greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Evening</source>
       <translation>Bună seara</translation>
     </message>
@@ -3231,17 +3076,32 @@
       <translation>Media de noapte</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Night media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Night start time</source>
       <translation>Începutul nopții</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Night greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Night</source>
       <translation>Noapte bună</translation>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+10"/>
+      <source>Slideshow timing &amp; order</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Slide interval</source>
       <translation>Interval glisare</translation>
     </message>
@@ -3261,13 +3121,28 @@
       <translation>Alege secvenţial media aleatoare în loc de bicicletă</translation>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+11"/>
+      <source>Slideshow greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Custom text in the bar; supports {user}</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+12"/>
       <source>Blank for defaults</source>
       <translation>Gol pentru valorile implicite</translation>
     </message>
     <message>
-      <location line="-1"/>
+      <location line="-2"/>
+      <source>Slideshow greeting icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Material icon name for the bar widget</source>
       <translation>Nume pictogramă material pentru widget-ul din bară</translation>
     </message>
@@ -3277,14 +3152,39 @@
       <translation>Dosare slideshow</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
+      <source>Add media folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Select a folder containing images, GIFs, or videos</source>
       <translation>Selectați un dosar care conține imagini, GIF-uri sau videoclipuri</translation>
     </message>
     <message>
-      <location line="+77"/>
+      <location line="+6"/>
+      <source>Media folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+63"/>
+      <source>Slideshow media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Add media file</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Select specific image, GIF, or video file to include</source>
       <translation>Selectați o anumită imagine, GIF, sau fișier video pentru a include</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Media file</source>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -3317,22 +3217,22 @@
     <message>
       <location line="+1"/>
       <source>Network</source>
-      <translation type="unfinished">Rețea</translation>
+      <translation>Rețea</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Ethernet</source>
-      <translation type="unfinished">Ethernet</translation>
+      <translation>Ethernet</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Bluetooth</source>
-      <translation type="unfinished">Bluetooth</translation>
+      <translation>Bluetooth</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Battery</source>
-      <translation type="unfinished">Baterie</translation>
+      <translation>Baterie</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -3347,12 +3247,12 @@
     <message>
       <location line="+1"/>
       <source>Notifications</source>
-      <translation type="unfinished">Notificări</translation>
+      <translation>Notificări</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Clipboard</source>
-      <translation type="unfinished">Clipboard</translation>
+      <translation>Clipboard</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -3362,13 +3262,13 @@
     <message>
       <location line="+1"/>
       <source>Updates</source>
-      <translation type="unfinished">Actualizări</translation>
+      <translation>Actualizări</translation>
     </message>
   </context>
   <context>
     <name>BarKeepAwake</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarKeepAwake.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarKeepAwake.qml" line="+11"/>
       <source>Keep Awake</source>
       <translation>Păstrează treaz</translation>
     </message>
@@ -3391,7 +3291,7 @@
   <context>
     <name>BarMedia</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarMedia.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarMedia.qml" line="+11"/>
       <source>Media</source>
       <translation>Media</translation>
     </message>
@@ -3412,26 +3312,6 @@
     </message>
     <message>
       <location line="+10"/>
-      <source>Show visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display animated frequency bars next to the title</source>
-      <translation>Afișare bare de frecvență animate lângă titlu</translation>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Inverted text direction</source>
-      <translation>Direcție text inversat</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Rotate the title the opposite way when the bar is vertical</source>
-      <translation>Rotește titlul în sens opus atunci când bara este verticală</translation>
-    </message>
-    <message>
-      <location line="+10"/>
       <source>Auto-hide</source>
       <translation>Ascundere automată</translation>
     </message>
@@ -3447,8 +3327,18 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Show the track title in the bar, otherwise show an icon</source>
-      <translation>Afișează titlul piesei în bară, altfel afișează o pictogramă</translation>
+      <source>Show the track title and source in the horizontal bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
+      <source>Show controls</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show previous, play/pause, and next buttons in the bar</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+11"/>
@@ -3708,7 +3598,7 @@
   <context>
     <name>BarScreenCapture</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarScreenCapture.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarScreenCapture.qml" line="+11"/>
       <source>Screen Capture</source>
       <translation>Captură de ecran</translation>
     </message>
@@ -3751,7 +3641,7 @@
   <context>
     <name>BarStatusIcons</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarStatusIcons.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarStatusIcons.qml" line="+11"/>
       <source>Status icons</source>
       <translation>Pictograme de stare</translation>
     </message>
@@ -3763,7 +3653,7 @@
     <message>
       <location line="+4"/>
       <source>Toggle &amp; rearrange</source>
-      <translation type="unfinished">Comutare și rearanjare</translation>
+      <translation>Comutare și rearanjare</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -3829,7 +3719,7 @@
       <translation>Compact</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
       <source>Popout on hover</source>
       <translation>Poub la plutire</translation>
     </message>
@@ -3839,14 +3729,14 @@
       <translation>Arată pagina din meniu a tăviței când plutește</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Icons</source>
       <translation>Pictograme</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>While Compact is off, every icon stays on the bar. Collapse only applies once Compact is on.</source>
-      <translation type="unfinished">Fiecare pictogramă rămâne pe bară în timp ce Compact este închis, astfel încât Restrâns se aplică odată ce este pornit.</translation>
+      <translation>Fiecare pictogramă rămâne pe bară în timp ce Compact este închis, astfel încât Restrâns se aplică odată ce este pornit.</translation>
     </message>
     <message>
       <location line="+14"/>
@@ -3872,7 +3762,7 @@
   <context>
     <name>BarUpdates</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarUpdates.qml" line="+19"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarUpdates.qml" line="+20"/>
       <source>Updates</source>
       <translation>Actualizări</translation>
     </message>
@@ -3892,7 +3782,7 @@
       <translation>Pictograma întotdeauna vizibilă în bara de activităţi care se schimbă atunci când o actualizare de Caelestia este disponibilă</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+13"/>
       <source>Turn on update checking</source>
       <translation type="unfinished"/>
     </message>
@@ -4033,7 +3923,7 @@
       <translation>Iconițe maxime ale ferestrei</translation>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+10"/>
       <source>Per monitor</source>
       <translation>Per ecran</translation>
     </message>
@@ -4048,7 +3938,7 @@
     <message>
       <location filename="../modules/bar/popouts/Battery.qml" line="+51"/>
       <source>Full</source>
-      <translation type="unfinished">Complet</translation>
+      <translation>Complet</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -4073,12 +3963,12 @@
     <message>
       <location line="+0"/>
       <source>%1h</source>
-      <translation type="unfinished">%1h</translation>
+      <translation>%1h</translation>
     </message>
     <message>
       <location line="+0"/>
       <source>%1m</source>
-      <translation type="unfinished">%1m</translation>
+      <translation>%1m</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -4297,7 +4187,7 @@
     <message>
       <location filename="../modules/nexus/pages/bluetooth/BluetoothPairing.qml" line="+24"/>
       <source>Pair new device</source>
-      <translation type="unfinished">Asociați un nou dispozitiv</translation>
+      <translation>Asociați un nou dispozitiv</translation>
     </message>
     <message>
       <location line="+35"/>
@@ -4493,116 +4383,9 @@
   <context>
     <name>CalendarPage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/CalendarPage.qml" line="+18"/>
-      <source>7 days</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+4"/>
-      <source>14 days</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+4"/>
-      <source>30 days</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <location line="+27"/>
-      <location line="+110"/>
-      <source>Calendar</source>
-      <translation type="unfinished">Calendar</translation>
-    </message>
-    <message>
-      <location line="-121"/>
-      <source>Reading calendars…</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>%1: %2</source>
-      <translation type="unfinished">%1: %2</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>No calendar added yet</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Not read yet</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Updated %1 · %2 events ahead</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Calendars</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Add the calendar&apos;s iCal address. In Google Calendar it is under Settings, then your calendar, then Secret address in iCal format. Nextcloud and Fastmail call it an export or subscription link, and a local .ics file works too. The address is read only and refreshed every few minutes, so changes in Google show up here on their own.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Name</source>
-      <translation type="unfinished">Nume</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Work</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>iCal address</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Paste the address, then add it</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Add</source>
-      <translation type="unfinished">Adăugare</translation>
-    </message>
-    <message>
-      <location line="+67"/>
-      <source>Agenda</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+4"/>
-      <source>Look ahead</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>How far the agenda and the calendar popout look for events</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>%1 days</source>
-      <translation type="unfinished">%1 zile</translation>
-    </message>
-    <message>
-      <location line="+33"/>
-      <source>Refresh</source>
-      <translation type="unfinished">Împrospătează</translation>
-    </message>
-    <message>
-      <location filename="../modules/bar/popouts/clock/CalendarPage.qml" line="+79"/>
+      <location filename="../modules/bar/popouts/clock/CalendarPage.qml" line="+81"/>
       <source>Today</source>
-      <translation type="unfinished">Astăzi</translation>
+      <translation>Astăzi</translation>
     </message>
     <message>
       <location line="+100"/>
@@ -4653,6 +4436,113 @@
       <location line="+0"/>
       <source>days</source>
       <translation type="unfinished"/>
+    </message>
+    <message>
+      <location filename="../modules/nexus/pages/services/CalendarPage.qml" line="+18"/>
+      <source>7 days</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>14 days</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>30 days</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <location line="+27"/>
+      <location line="+110"/>
+      <source>Calendar</source>
+      <translation>Calendar</translation>
+    </message>
+    <message>
+      <location line="-121"/>
+      <source>Reading calendars…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>%1: %2</source>
+      <translation>%1: %2</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>No calendar added yet</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Not read yet</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Updated %1 · %2 events ahead</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Calendars</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Add the calendar&apos;s iCal address. In Google Calendar it is under Settings, then your calendar, then Secret address in iCal format. Nextcloud and Fastmail call it an export or subscription link, and a local .ics file works too. The address is read only and refreshed every few minutes, so changes in Google show up here on their own.</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
+      <source>Name</source>
+      <translation>Nume</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Work</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>iCal address</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+21"/>
+      <source>Paste the address, then add it</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Add</source>
+      <translation>Adăugare</translation>
+    </message>
+    <message>
+      <location line="+67"/>
+      <source>Agenda</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>Look ahead</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>How far the agenda and the calendar popout look for events</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>%1 days</source>
+      <translation>%1 zile</translation>
+    </message>
+    <message>
+      <location line="+33"/>
+      <source>Refresh</source>
+      <translation>Împrospătează</translation>
     </message>
   </context>
   <context>
@@ -4804,7 +4694,7 @@
     <message>
       <location filename="../modules/osd/floating/CardOsd.qml" line="+72"/>
       <source>Muted</source>
-      <translation type="unfinished">Dezactivat</translation>
+      <translation>Dezactivat</translation>
     </message>
     <message>
       <location line="+98"/>
@@ -5025,17 +4915,17 @@
     <message>
       <location line="+5"/>
       <source>Launcher</source>
-      <translation type="unfinished">Lansator</translation>
+      <translation>Lansator</translation>
     </message>
     <message>
       <location line="+4"/>
       <source>Clipboard</source>
-      <translation type="unfinished">Clipboard</translation>
+      <translation>Clipboard</translation>
     </message>
     <message>
       <location line="+10"/>
       <source>Behavior</source>
-      <translation type="unfinished">Comportament</translation>
+      <translation>Comportament</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -5083,7 +4973,7 @@
     <message>
       <location filename="../modules/bar/popouts/clock/ClockPopout.qml" line="+43"/>
       <source>Calendar</source>
-      <translation type="unfinished">Calendar</translation>
+      <translation>Calendar</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -5108,7 +4998,7 @@
     <message>
       <location line="+58"/>
       <source>Today</source>
-      <translation type="unfinished">Astăzi</translation>
+      <translation>Astăzi</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -5118,7 +5008,7 @@
     <message>
       <location line="+0"/>
       <source>%1d</source>
-      <translation type="unfinished">%1d</translation>
+      <translation>%1d</translation>
     </message>
   </context>
   <context>
@@ -5316,7 +5206,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+41"/>
+      <location line="+42"/>
       <source>Clipboard history cleared</source>
       <translation>Istoricul clipboard-ului golit</translation>
     </message>
@@ -5326,38 +5216,38 @@
       <translation>Ștergerea istoricului clipboard-ului a eșuat</translation>
     </message>
     <message>
-      <location line="+139"/>
-      <location line="+127"/>
+      <location line="+141"/>
+      <location line="+129"/>
       <source>Log Out</source>
       <translation>Ieșire din cont</translation>
     </message>
     <message>
-      <location line="-119"/>
-      <location line="+128"/>
+      <location line="-121"/>
+      <location line="+130"/>
       <location filename="../modules/session/Content.qml" line="+24"/>
       <source>Sleep</source>
       <translation>Somn</translation>
     </message>
     <message>
-      <location line="-120"/>
-      <location line="+129"/>
+      <location line="-122"/>
+      <location line="+131"/>
       <location filename="../modules/session/Content.qml" line="+2"/>
       <source>Restart</source>
       <translation>Repornire</translation>
     </message>
     <message>
-      <location line="-119"/>
-      <location line="+128"/>
+      <location line="-121"/>
+      <location line="+130"/>
       <source>Shut Down</source>
       <translation>Inchide jos</translation>
     </message>
     <message>
-      <location line="-110"/>
+      <location line="-112"/>
       <source>Hello, %1</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+49"/>
+      <location line="+51"/>
       <source>Most used</source>
       <translation type="unfinished"/>
     </message>
@@ -5367,7 +5257,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+101"/>
+      <location line="+130"/>
       <source>Type &quot;%1&quot; for commands</source>
       <translation>Tip &quot;%1&quot; pentru comenzi</translation>
     </message>
@@ -5394,27 +5284,27 @@
     <message>
       <location filename="../modules/session/Content.qml" line="-4"/>
       <source>Log out</source>
-      <translation type="unfinished">Deconectare</translation>
+      <translation>Deconectare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Shut down</source>
-      <translation type="unfinished">Închide</translation>
+      <translation>Închide</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Hibernate</source>
-      <translation type="unfinished">Hibernare</translation>
+      <translation>Hibernare</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Lock</source>
-      <translation type="unfinished">Blocare</translation>
+      <translation>Blocare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Switch user</source>
-      <translation type="unfinished">Schimbă utilizatorul</translation>
+      <translation>Schimbă utilizatorul</translation>
     </message>
     <message>
       <location filename="../modules/sidebar/Content.qml" line="+114"/>
@@ -5498,9 +5388,9 @@
     <message>
       <location line="+2"/>
       <source>Try adding .lua files to
-  ~/.config/caelestia/animations/</source>
+~/.config/caelestia/animations/</source>
       <translation>Încercați să adăugați fișiere .lua la
-  ~/.config/caelestia/animations/</translation>
+~/.config/caelestia/animations/</translation>
     </message>
   </context>
   <context>
@@ -5517,13 +5407,18 @@
     </message>
     <message>
       <location line="+1"/>
+      <source>Create New</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Add Widget</source>
       <translation>Adaugă widget</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Icons</source>
-      <translation type="unfinished">Pictograme</translation>
+      <translation>Pictograme</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -5605,9 +5500,9 @@
       <translation>Lipește</translation>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+3"/>
       <source>Icons</source>
-      <translation type="unfinished">Pictograme</translation>
+      <translation>Pictograme</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -5661,14 +5556,19 @@
     </message>
     <message>
       <location line="+5"/>
-      <location line="+74"/>
+      <source>Create New</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <location line="+80"/>
       <source>Widgets</source>
       <translation>Widget-uri</translation>
     </message>
     <message>
-      <location line="-46"/>
+      <location line="-52"/>
       <source>Icon</source>
-      <translation type="unfinished">Pictogramă</translation>
+      <translation>Pictogramă</translation>
     </message>
   </context>
   <context>
@@ -5705,7 +5605,7 @@
   <context>
     <name>DashboardPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/DashboardPanel.qml" line="+21"/>
+      <location filename="../modules/nexus/pages/panels/DashboardPanel.qml" line="+22"/>
       <source>Circle</source>
       <translation>Cerc</translation>
     </message>
@@ -5716,12 +5616,12 @@
     </message>
     <message>
       <location line="+5"/>
-      <location line="+82"/>
+      <location line="+185"/>
       <source>Pill</source>
       <translation>Pastilă</translation>
     </message>
     <message>
-      <location line="-77"/>
+      <location line="-180"/>
       <source>Diamond</source>
       <translation>Diamant</translation>
     </message>
@@ -5766,13 +5666,33 @@
       <translation>Cookie cu 12-laturi</translation>
     </message>
     <message>
+      <location line="+8"/>
+      <source>None</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <location line="+153"/>
+      <source>Custom media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-148"/>
+      <source>Shapes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Vinyl</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
       <location line="+4"/>
-      <location line="+60"/>
       <source>Dashboard</source>
       <translation>Panou</translation>
     </message>
     <message>
-      <location line="-50"/>
+      <location line="+10"/>
       <source>General</source>
       <translation>Generalități</translation>
     </message>
@@ -5792,147 +5712,7 @@
       <translation>Arată când cursorul ajunge la marginea ecranului</translation>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Dashboard profile picture shape</source>
-      <translation>Forma imaginii tabloului de bord</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Choose the shape of the profile picture on the dashboard</source>
-      <translation>Alegeți forma imaginii de profil din tabloul de bord</translation>
-    </message>
-    <message>
-      <location line="+17"/>
-      <source>Show clock seconds</source>
-      <translation>Arată secunde ceas</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display seconds below the clock in the dashboard</source>
-      <translation>Afişare secunde sub ceas în tabloul de bord</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Tabs</source>
-      <translation>File</translation>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Media</source>
-      <translation>Media</translation>
-    </message>
-    <message>
       <location line="+7"/>
-      <source>Performance</source>
-      <translation>Performanță</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Weather</source>
-      <translation>Vreme</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Notes</source>
-      <translation>Notițe</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Terminal</source>
-      <translation>Terminal</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Recolor media GIF</source>
-      <translation>GIF media Recolor</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Apply system theme colors to the media GIF</source>
-      <translation>Aplică culoarea de sistem la media GIF</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Material shapes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Replace the media GIF with audio-reactive material shapes</source>
-      <translation>Înlocuiți GIF media cu forme de material audio-reactiv</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Ambient color mode</source>
-      <translation>Modul de culoare ambientală</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Ambient glow is unavailable in light mode</source>
-      <translation>Strălucirea ambientală nu este disponibilă în modul luminos</translation>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>Ambient light glow in media tab</source>
-      <translation>Strălucire luminoasă ambientală în fila media</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Ambient glow opacity</source>
-      <translation>Opacitate strălucire ambientală</translation>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Welcome splash</source>
-      <translation>Bine ai venit</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Show a welcome message on the dashboard</source>
-      <translation>Arată un mesaj de bun venit pe tabloul de bord</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Performance widgets</source>
-      <translation>Widget-uri de performanță</translation>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Battery</source>
-      <translation>Baterie</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>GPU</source>
-      <translation>GPU</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>CPU</source>
-      <translation>procesor</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Memory</source>
-      <translation>Memorie</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Storage</source>
-      <translation>Depozitare</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Network</source>
-      <translation>Rețea</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Behavior</source>
-      <translation>Comportament</translation>
-    </message>
-    <message>
-      <location line="+3"/>
       <source>Hover trigger depth</source>
       <translation>Adâncimea de declanșare la trecerea cursorului</translation>
     </message>
@@ -5963,28 +5743,157 @@
     </message>
     <message>
       <location line="+11"/>
-      <source>Refresh</source>
-      <translation type="unfinished">Împrospătează</translation>
+      <source>Tabs</source>
+      <translation>File</translation>
     </message>
     <message>
-      <location line="+3"/>
-      <source>Media refresh</source>
+      <location line="+6"/>
+      <source>Tab settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>How often the media position updates (ms)</source>
+      <source>Visibility and options for configurable dashboard tabs</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+3"/>
+      <source>Dash</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Media</source>
+      <translation>Media</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Performance</source>
+      <translation>Performanță</translation>
+    </message>
+    <message>
+      <location line="+28"/>
+      <location line="+98"/>
+      <location line="+46"/>
+      <source>Enable Tab</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-136"/>
+      <source>Profile picture shape</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+18"/>
+      <source>Show clock seconds</source>
+      <translation>Arată secunde ceas</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Media player flair</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+20"/>
+      <source>Recolor custom media</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+10"/>
-      <source>System stats refresh</source>
+      <location line="+8"/>
+      <source>Media file</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+1"/>
-      <source>CPU, memory and GPU update interval (seconds)</source>
+      <location line="-7"/>
+      <source>Select a media file...</source>
       <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Media files (Images, GIFs, Videos)</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Welcome message</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+22"/>
+      <source>Ambient color glow</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Ambient color glow unavailable in light mode</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Glow opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <location line="+73"/>
+      <source>Update interval</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-72"/>
+      <source>Milliseconds</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+25"/>
+      <source>Battery</source>
+      <translation>Baterie</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>GPU</source>
+      <translation>GPU</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>CPU</source>
+      <translation>procesor</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Memory</source>
+      <translation>Memorie</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Storage</source>
+      <translation>Depozitare</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Network</source>
+      <translation>Rețea</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Seconds</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Weather</source>
+      <translation>Vreme</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Notes</source>
+      <translation>Notițe</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Terminal</source>
+      <translation>Terminal</translation>
     </message>
   </context>
   <context>
@@ -6042,12 +5951,12 @@
     <message>
       <location line="+8"/>
       <source>Auto</source>
-      <translation type="unfinished">Automat</translation>
+      <translation>Automat</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Quickshell</source>
-      <translation type="unfinished">Quickshell</translation>
+      <translation>Quickshell</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -6091,27 +6000,12 @@
       <translation>Ascunde versurile când este deschisă o fereastră</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Visualizer</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+43"/>
-      <source>Center gap</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Space left between the two halves of the visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+72"/>
-      <source>Right-click the desktop, choose Edit Plasma Widgets, then right-click the visualizer and choose Configure</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-115"/>
+      <location line="+3"/>
       <source>Troubleshooting</source>
       <translation type="unfinished"/>
     </message>
@@ -6146,9 +6040,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+15"/>
+      <source>Center gap</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Space left between the two halves of the visualizer</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>%1%</source>
-      <translation type="unfinished">%1%</translation>
+      <translation>%1%</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -6196,7 +6100,12 @@
       <translation>Configurare vizualizator</translation>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+1"/>
+      <source>Right-click the desktop, choose Edit Plasma Widgets, then right-click the visualizer and choose Configure</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Music snowfall</source>
       <translation type="unfinished"/>
     </message>
@@ -6229,7 +6138,7 @@
   <context>
     <name>DesktopContextMenu</name>
     <message>
-      <location filename="../modules/background/DesktopContextMenu.qml" line="+109"/>
+      <location filename="../modules/background/DesktopContextMenu.qml" line="+113"/>
       <source>Done Editing Widgets</source>
       <translation type="unfinished"/>
     </message>
@@ -6249,7 +6158,7 @@
       <translation>Deblochează toate widget-urile</translation>
     </message>
     <message>
-      <location line="+52"/>
+      <location line="+77"/>
       <source>Widgets</source>
       <translation>Widget-uri</translation>
     </message>
@@ -6385,7 +6294,7 @@
   <context>
     <name>DesktopIcons</name>
     <message>
-      <location filename="../modules/background/DesktopIcons.qml" line="+721"/>
+      <location filename="../modules/background/DesktopIcons.qml" line="+734"/>
       <location line="+3"/>
       <source>Group</source>
       <translation>Grup</translation>
@@ -6409,6 +6318,16 @@
       <translation>Operațiunea cu fișierul nu a reușit</translation>
     </message>
     <message>
+      <location line="+35"/>
+      <source>Could not create the folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Could not create the file</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
       <location line="+647"/>
       <source>%1 could not complete the request</source>
       <translation>%1 nu a putut finaliza cererea</translation>
@@ -6419,22 +6338,22 @@
     <message>
       <location filename="../modules/nexus/pages/desktop/DesktopSettingsPage.qml" line="+16"/>
       <source>Small</source>
-      <translation type="unfinished">Mică</translation>
+      <translation>Mică</translation>
     </message>
     <message>
       <location line="+4"/>
       <source>Medium</source>
-      <translation type="unfinished">Medie</translation>
+      <translation>Medie</translation>
     </message>
     <message>
       <location line="+4"/>
       <source>Large</source>
-      <translation type="unfinished">Mare</translation>
+      <translation>Mare</translation>
     </message>
     <message>
       <location line="+4"/>
       <source>Huge</source>
-      <translation type="unfinished">Imensă</translation>
+      <translation>Imensă</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -6452,37 +6371,27 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
-      <source>Show desktop icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Material You icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+65"/>
-      <source>Desktop icon size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Arrange icons automatically</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-112"/>
+      <location line="+1"/>
       <source>Turn off desktop icons, widgets and the wallpaper so Plasma&apos;s own desktop takes over</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+16"/>
+      <source>Show desktop icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Enable icons for Caelestia desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+21"/>
+      <location line="+20"/>
+      <source>Material You icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Override the KDE icon theme for desktop icons only</source>
       <translation type="unfinished"/>
     </message>
@@ -6507,12 +6416,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+24"/>
+      <location line="+23"/>
+      <source>Desktop icon size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Ctrl+scroll on the desktop also changes it</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+9"/>
+      <source>Arrange icons automatically</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Keep desktop icons packed; dragging one reorders the rest</source>
       <translation type="unfinished"/>
     </message>
@@ -6624,16 +6543,16 @@
     <message>
       <location line="+99"/>
       <source>G A M E   O V E R
-  Click to restart</source>
+Click to restart</source>
       <translation>G A M E O V E R
-  Click pentru a reporni</translation>
+Click pentru a reporni</translation>
     </message>
     <message>
       <location line="+12"/>
       <source>Y O U   W I N !
-  Now go touch grass</source>
+Now go touch grass</source>
       <translation>AI CÂȘTIGAT!
-  Acum atinge iarba</translation>
+Acum atinge iarba</translation>
     </message>
     <message>
       <location line="+12"/>
@@ -6644,7 +6563,7 @@
     <message>
       <location line="+14"/>
       <source>P A U S E D
-  Click to continue</source>
+Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -6731,7 +6650,7 @@
     <message>
       <location line="+4"/>
       <source>Left</source>
-      <translation type="unfinished">Stânga</translation>
+      <translation>Stânga</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -6741,7 +6660,7 @@
     <message>
       <location line="+4"/>
       <source>Right</source>
-      <translation type="unfinished">Dreapta</translation>
+      <translation>Dreapta</translation>
     </message>
     <message>
       <location line="+30"/>
@@ -6766,7 +6685,7 @@
     <message>
       <location line="+3"/>
       <source>Enabled</source>
-      <translation type="unfinished">Activat</translation>
+      <translation>Activat</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -6786,7 +6705,7 @@
     <message>
       <location line="+9"/>
       <source>Scale</source>
-      <translation type="unfinished">Scala</translation>
+      <translation>Scala</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -6816,7 +6735,7 @@
     <message>
       <location line="+8"/>
       <source>Input</source>
-      <translation type="unfinished">Intrare</translation>
+      <translation>Intrare</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -6898,34 +6817,253 @@
   <context>
     <name>DockPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/DockPanel.qml" line="+17"/>
+      <location filename="../modules/nexus/pages/panels/DockPanel.qml" line="+22"/>
+      <source>Panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+3"/>
+      <source>Dock</source>
+      <translation>Andocare</translation>
+    </message>
+    <message>
+      <location line="+16"/>
+      <source>Dock Panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Independent floating dock panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+14"/>
+      <source>Dock panel settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Bar Dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Embedded dock inside the taskbar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+16"/>
+      <source>Bar dock background</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Shared Settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Window Management</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Grouping, workspace filtering, and hover previews</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+3"/>
+      <location line="+65"/>
+      <location line="+43"/>
+      <location line="+92"/>
+      <source>Reset Panel and Bar settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-200"/>
+      <location line="+65"/>
+      <location line="+43"/>
+      <location line="+92"/>
+      <source>Reset %1 settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-183"/>
+      <source>Window grouping</source>
+      <translation>Grupare ferestre</translation>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Filter by current desktop</source>
+      <translation>Filtrează după desktop-ul curent</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Show apps from all monitors</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Preview on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Preview window on desktop</source>
+      <translation>Previzualizare fereastră pe desktop</translation>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Icons &amp; Launcher</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Icon sizing and launcher button</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+20"/>
+      <source>Icon size</source>
+      <translation>Dimensiune pictogramă</translation>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Show app launcher icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Appearance &amp; Magnification</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Magnification, indicators, badges, and theme coloring</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+21"/>
+      <source>Icon magnification on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Maximum magnification</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Launch animation style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
+      <source>Running indicator style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
+      <source>Show unread badges</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Recolor icons</source>
+      <translation>Pictograme Recolor</translation>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Display text label next to each dock application icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+20"/>
+      <source>Show labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+16"/>
+      <source>Label size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Fixed label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <source>Maximum label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Sync pinned apps</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Share the same pinned applications list between Dock Panel and Bar Dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+29"/>
+      <source>Unlink Panel and Bar settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Link Panel and Bar settings</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>DockPanelSettings</name>
+    <message>
+      <location filename="../modules/nexus/pages/panels/DockPanelSettings.qml" line="+17"/>
       <source>Bottom</source>
-      <translation type="unfinished">Jos</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
       <source>Top</source>
-      <translation type="unfinished">Sus</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
       <source>Left</source>
-      <translation type="unfinished">Stânga</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
       <source>Right</source>
-      <translation type="unfinished">Dreapta</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+8"/>
       <source>Center</source>
-      <translation type="unfinished">Centru</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
       <source>Start</source>
-      <translation type="unfinished">Pornire</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
@@ -6933,52 +7071,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Pill / Dash</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Dot</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Line / Bar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>None</source>
-      <translation type="unfinished">Niciunul</translation>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Application name</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Window title</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+4"/>
-      <source>Dock</source>
-      <translation type="unfinished">Andocare</translation>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>General</source>
-      <translation type="unfinished">Generalități</translation>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Enable dock panel</source>
+      <source>Dock panel settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+11"/>
       <source>Position &amp; Alignment</source>
       <translation type="unfinished"/>
     </message>
@@ -6995,7 +7093,7 @@
     <message>
       <location line="+14"/>
       <source>Alignment</source>
-      <translation type="unfinished">Aliniere</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
@@ -7010,7 +7108,7 @@
     <message>
       <location line="+3"/>
       <source>Always visible</source>
-      <translation type="unfinished">Vizibil mereu</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
@@ -7018,17 +7116,27 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
+      <source>Intelligent auto-hide</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Only hide the dock when an open window overlaps its area</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
       <source>Dodge focused window only</source>
-      <translation type="unfinished">Doar fereastra focalizată</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+1"/>
+      <source>Only hide when the focused window overlaps the dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
       <source>Reveal on mouse hover</source>
       <translation type="unfinished"/>
     </message>
@@ -7050,7 +7158,7 @@
     <message>
       <location line="+12"/>
       <source>Drag threshold</source>
-      <translation type="unfinished">Prag de tragere</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
@@ -7063,39 +7171,9 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
-      <source>Window Management</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Window grouping</source>
-      <translation type="unfinished">Grupare ferestre</translation>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>How multiple windows of the same app share a dock icon</source>
+      <source>Keep maximized windows out of the dock&apos;s area</source>
       <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Filter by current desktop</source>
-      <translation type="unfinished">Filtrează după desktop-ul curent</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Only show applications and windows belonging to the active virtual workspace</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Preview window on desktop</source>
-      <translation type="unfinished">Previzualizare fereastră pe desktop</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
-      <translation type="unfinished">Evidențiază și afișează fereastra propriu-zisă în spațiul de lucru atunci când treci cu cursorul peste previzualizările din dock</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -7138,13 +7216,8 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
-      <source>Icon size</source>
-      <translation type="unfinished">Dimensiune pictogramă</translation>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Size of application icons in the dock</source>
+      <source>Thickness of the dock</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -7153,7 +7226,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+1"/>
+      <source>Gap between the dock pill and the screen edge</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
       <source>Inner padding</source>
       <translation type="unfinished"/>
     </message>
@@ -7172,186 +7250,6 @@
       <source>Distance between adjacent icons</source>
       <translation type="unfinished"/>
     </message>
-    <message>
-      <location line="+11"/>
-      <source>Appearance &amp; Magnification</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Icon magnification on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-244"/>
-      <source>A dock of its own, separate from the taskbar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+53"/>
-      <source>Intelligent auto-hide</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Only hide when the focused window overlaps the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+44"/>
-      <source>Keep maximized windows out of the dock&apos;s area</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Preview on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+49"/>
-      <source>Thickness of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+22"/>
-      <source>Gap between the dock pill and the screen edge</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+37"/>
-      <source>Smoothly magnify icons and their neighbors under the mouse pointer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Maximum magnification</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Peak scale multiplier for hovered dock icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Launch animation style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Animation or indicator style when an application is launching</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Running indicator style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Visual shape for active and running application indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Show running indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display pips or bars below running applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show unread badges</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display notification count, progress, and urgency badges on app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show app launcher icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display an application launcher button directly on the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Recolor icons</source>
-      <translation type="unfinished">Pictograme Recolor</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Apply system theme palette colors to monochrome and app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Show labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display text label next to each dock application icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Label size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Font size in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Fixed label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Use a uniform fixed width instead of adapting to text length</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fixed width in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Maximum label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Maximum width cap in pixels before truncating with ellipsis</source>
-      <translation type="unfinished"/>
-    </message>
   </context>
   <context>
     <name>DockSharedSettings</name>
@@ -7366,17 +7264,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
-      <source>Orbiting Satellite</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-5"/>
+      <location line="+5"/>
       <source>Breathing glow / aura</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+5"/>
+      <source>Orbiting Satellite</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Pulsing wave dots</source>
       <translation type="unfinished"/>
     </message>
@@ -7393,6 +7291,37 @@
     <message>
       <location line="+5"/>
       <source>No grouping</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <location line="+33"/>
+      <source>None</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-28"/>
+      <source>Application name</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Window title</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Pill / Dash</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Dot</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Line / Bar</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -7457,7 +7386,7 @@
     <message>
       <location line="+7"/>
       <source>Done</source>
-      <translation type="unfinished">Terminat</translation>
+      <translation>Terminat</translation>
     </message>
   </context>
   <context>
@@ -7599,7 +7528,7 @@
       <location line="+6"/>
       <location line="+6"/>
       <source>Unavailable</source>
-      <translation type="unfinished">Indisponibil</translation>
+      <translation>Indisponibil</translation>
     </message>
     <message>
       <location line="-20"/>
@@ -7709,7 +7638,7 @@
     <message>
       <location filename="../modules/osd/floating/FloatingOsd.qml" line="+28"/>
       <source>Volume</source>
-      <translation type="unfinished">Volum</translation>
+      <translation>Volum</translation>
     </message>
   </context>
   <context>
@@ -7783,7 +7712,7 @@
     <message>
       <location line="+57"/>
       <source>Name</source>
-      <translation type="unfinished">Nume</translation>
+      <translation>Nume</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -7808,7 +7737,7 @@
     <message>
       <location line="+19"/>
       <source>Add</source>
-      <translation type="unfinished">Adăugare</translation>
+      <translation>Adăugare</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -7887,7 +7816,7 @@
     <message>
       <location line="+27"/>
       <source>Monospace font</source>
-      <translation type="unfinished">Monospace font</translation>
+      <translation>Monospace font</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -7907,7 +7836,7 @@
     <message>
       <location line="+1"/>
       <source>Apply</source>
-      <translation type="unfinished">Aplică</translation>
+      <translation>Aplică</translation>
     </message>
     <message>
       <location line="+25"/>
@@ -8023,7 +7952,7 @@
     <message>
       <location line="+5"/>
       <source>Animations</source>
-      <translation type="unfinished">Animații</translation>
+      <translation>Animații</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -8631,7 +8560,7 @@
     <message>
       <location line="+15"/>
       <source>Cancel</source>
-      <translation type="unfinished">Anulează</translation>
+      <translation>Anulează</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -8689,14 +8618,13 @@
     <message>
       <location line="+8"/>
       <source>Settings</source>
-      <translation type="unfinished">Setări</translation>
+      <translation>Setări</translation>
     </message>
   </context>
   <context>
     <name>KeepAwakeWidget</name>
     <message>
       <location filename="../modules/bar/components/KeepAwakeWidget.qml" line="+24"/>
-      <location line="+0"/>
       <source>Keep awake</source>
       <translation type="unfinished"/>
     </message>
@@ -8761,66 +8689,66 @@
     </message>
     <message>
       <location line="+1"/>
-      <location line="+322"/>
+      <location line="+314"/>
       <source>Monocle</source>
       <translation>Maimuță</translation>
     </message>
     <message>
-      <location line="-321"/>
-      <location line="+314"/>
+      <location line="-313"/>
+      <location line="+306"/>
       <source>Floating</source>
       <translation>Plutind</translation>
     </message>
     <message>
-      <location line="-313"/>
-      <location line="+327"/>
+      <location line="-305"/>
+      <location line="+319"/>
       <source>Quarter</source>
       <translation>Trimestru</translation>
     </message>
     <message>
-      <location line="-326"/>
-      <location line="+340"/>
+      <location line="-318"/>
+      <location line="+332"/>
       <source>Spread</source>
       <translation>Răspândește</translation>
     </message>
     <message>
-      <location line="-339"/>
-      <location line="+346"/>
+      <location line="-331"/>
+      <location line="+338"/>
       <source>Stacked</source>
       <translation>Stivuit</translation>
     </message>
     <message>
-      <location line="-345"/>
-      <location line="+352"/>
+      <location line="-337"/>
+      <location line="+344"/>
       <source>Stair</source>
       <translation>Treaptă</translation>
     </message>
     <message>
-      <location line="-351"/>
-      <location line="+379"/>
+      <location line="-343"/>
+      <location line="+371"/>
       <source>Columns</source>
       <translation>Coloane</translation>
     </message>
     <message>
-      <location line="-378"/>
-      <location line="+357"/>
+      <location line="-370"/>
+      <location line="+349"/>
       <source>Three Column</source>
       <translation>Trei coloane</translation>
     </message>
     <message>
-      <location line="-356"/>
-      <location line="+328"/>
+      <location line="-348"/>
+      <location line="+320"/>
       <source>Spiral</source>
       <translation>Spirală</translation>
     </message>
     <message>
-      <location line="-327"/>
-      <location line="+362"/>
+      <location line="-319"/>
+      <location line="+354"/>
       <source>Tile</source>
       <translation>Tilă</translation>
     </message>
     <message>
-      <location line="-343"/>
+      <location line="-335"/>
       <location line="+78"/>
       <source>Window Tiling</source>
       <translation>Înclinarea ferestrei</translation>
@@ -8866,32 +8794,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+60"/>
-      <source>Gap between windows</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+46"/>
-      <source>Ignored window classes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Comma-separated window classes to leave untiled</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-133"/>
+      <location line="+1"/>
       <source>Enable the magic lamp effect when minimizing windows</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+40"/>
+      <location line="+34"/>
       <source>Gaps</source>
       <translation>Lacune</translation>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+16"/>
+      <source>Gap between windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Space between tiled windows</source>
       <translation>Spaţiu între ferestrele înclinate</translation>
     </message>
@@ -8936,12 +8854,22 @@
       <translation>Distanța de la marginea ecranului din dreapta</translation>
     </message>
     <message>
-      <location line="+29"/>
+      <location line="+9"/>
+      <source>Ignored window classes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+21"/>
       <source>Window Classes</source>
       <translation>Clase fereastră</translation>
     </message>
     <message>
-      <location line="+37"/>
+      <location line="+7"/>
+      <source>Comma-separated window classes to leave untiled</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+30"/>
       <source>Enabled Layouts</source>
       <translation>Layout-uri activate</translation>
     </message>
@@ -9316,6 +9244,16 @@
     </message>
     <message>
       <location line="+7"/>
+      <source>Open at OS logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open the launcher anchored to the OS logo button position</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Launcher style</source>
       <translation type="unfinished"/>
     </message>
@@ -9357,7 +9295,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+5"/>
+      <source>Alternative logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Use the Caelestia logo or a custom image instead of your distribution&apos;s logo</source>
       <translation>Utilizați logo-ul Caelestia sau o imagine personalizată în locul logo-ului pentru distribuție&apos;</translation>
     </message>
@@ -9372,7 +9315,17 @@
       <translation>Selectaţi o imagine din fişierele locale</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+6"/>
+      <source>Custom logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <source>KDE icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Pick an icon from your system theme</source>
       <translation>Alege o pictogramă din tema sistemului</translation>
     </message>
@@ -9387,7 +9340,12 @@
       <translation>Aplică culoarea materialului pe care l-ai accentuat pe logo-ul tău personalizat</translation>
     </message>
     <message>
-      <location line="+28"/>
+      <location line="+13"/>
+      <source>Logo size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
       <source>Show on hover</source>
       <translation>Arată în cursor</translation>
     </message>
@@ -9407,7 +9365,12 @@
       <translation>Răsfoiți aplicațiile când căutarea este goală</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Show the categorized app grid in the launcher when the search field is empty</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Search the system with KRunner</source>
       <translation type="unfinished"/>
     </message>
@@ -9442,32 +9405,7 @@
       <translation>Arată meniul de pornire</translation>
     </message>
     <message>
-      <location line="-136"/>
-      <source>Alternative logo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+30"/>
-      <source>Custom logo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>KDE icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+35"/>
-      <source>Logo size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Show the categorized app grid in the launcher when the search field is empty</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
+      <location line="+1"/>
       <source>Shutdown, sleep, logout, and restart from the launcher</source>
       <translation type="unfinished"/>
     </message>
@@ -9570,12 +9508,17 @@
   <context>
     <name>LibraryAndCommunityPage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/LibraryAndCommunityPage.qml" line="+37"/>
+      <location filename="../modules/nexus/pages/wallandstyle/LibraryAndCommunityPage.qml" line="+38"/>
       <source>Library &amp; Components</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+9"/>
+      <source>Online sources</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
       <source>Wallhaven</source>
       <translation>Wallhaven</translation>
     </message>
@@ -9585,7 +9528,7 @@
       <translation>Descarcă imagini de fundal de pe Wallhaven</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
       <source>Online Wallpapers</source>
       <translation>Imagini de fundal online</translation>
     </message>
@@ -9596,16 +9539,16 @@
     </message>
     <message>
       <location line="+8"/>
-      <source>Library Management</source>
-      <translation>Gestionare bibliotecă</translation>
+      <source>Library management</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+1"/>
+      <location line="+3"/>
       <source>Troubleshooting</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+6"/>
       <source>Tags &amp; Filters</source>
       <translation>Etichete și filtre</translation>
     </message>
@@ -9615,7 +9558,7 @@
       <translation>Organizează biblioteca cu etichete personalizate</translation>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+8"/>
       <source>Open skwd-wall</source>
       <translation>Deschide skwd-wall</translation>
     </message>
@@ -9630,7 +9573,7 @@
     <message>
       <location filename="../modules/nexus/pages/panels/taskbar/LibraryPane.qml" line="+137"/>
       <source>Library</source>
-      <translation type="unfinished">Bibliotecă</translation>
+      <translation>Bibliotecă</translation>
     </message>
     <message>
       <location line="+30"/>
@@ -9660,7 +9603,7 @@
     <message>
       <location line="+13"/>
       <source>Add to right zone</source>
-      <translation type="unfinished">Adaugă la zona din dreapta</translation>
+      <translation>Adaugă la zona din dreapta</translation>
     </message>
   </context>
   <context>
@@ -10030,12 +9973,12 @@
   <context>
     <name>LyricList</name>
     <message>
-      <location filename="../modules/dashboard/media/LyricList.qml" line="+209"/>
+      <location filename="../modules/dashboard/media/LyricList.qml" line="+216"/>
       <source>Loading lyrics...</source>
       <translation>Se încarcă versurile...</translation>
     </message>
     <message>
-      <location line="+32"/>
+      <location line="+36"/>
       <source>No lyrics found</source>
       <translation>Nu s-au găsit versuri</translation>
     </message>
@@ -10177,19 +10120,62 @@
   <context>
     <name>Media</name>
     <message>
-      <location filename="../modules/bar/components/Media.qml" line="+24"/>
+      <location filename="../modules/bar/components/Media.qml" line="+28"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+36"/>
       <location filename="../modules/dashboard/Media.qml" line="+161"/>
       <source>Nothing playing</source>
       <translation>Nimic de jucat</translation>
     </message>
     <message>
-      <location filename="../modules/bar/popouts/Media.qml" line="+69"/>
-      <location filename="../modules/dashboard/dash/Media.qml" line="+108"/>
+      <location line="+2"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+3"/>
+      <location line="+108"/>
+      <location filename="../modules/dashboard/dash/Media.qml" line="+111"/>
       <source>No media</source>
       <translation>Fără media</translation>
     </message>
     <message>
-      <location filename="../modules/dashboard/dash/Media.qml" line="+0"/>
+      <location line="+184"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+201"/>
+      <source>Previous</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+12"/>
+      <source>Pause</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+0"/>
+      <source>Play</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+11"/>
+      <source>Next</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location filename="../modules/bar/popouts/Media.qml" line="-331"/>
+      <location filename="../modules/dashboard/dash/Media.qml" line="+28"/>
+      <source>Unknown artist</source>
+      <translation>Artist necunoscut</translation>
+    </message>
+    <message>
+      <location line="+294"/>
+      <source>Shuffle</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+49"/>
+      <source>Repeat</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location filename="../modules/dashboard/dash/Media.qml" line="-28"/>
       <source>Unknown title</source>
       <translation>Titlu necunoscut</translation>
     </message>
@@ -10197,11 +10183,6 @@
       <location line="+14"/>
       <source>Unknown album</source>
       <translation>Album necunoscut</translation>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Unknown artist</source>
-      <translation>Artist necunoscut</translation>
     </message>
     <message>
       <location filename="../modules/dashboard/Media.qml" line="+5"/>
@@ -10262,6 +10243,19 @@
     </message>
   </context>
   <context>
+    <name>MultiTabRow</name>
+    <message>
+      <location filename="../modules/nexus/common/MultiTabRow.qml" line="+22"/>
+      <source>Reset all settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Reset %1 settings</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
     <name>NavPane</name>
     <message>
       <location filename="../modules/nexus/NavPane.qml" line="+105"/>
@@ -10297,7 +10291,7 @@
       <translation>Adresă MAC</translation>
     </message>
     <message>
-      <location line="+61"/>
+      <location line="+64"/>
       <source>Network</source>
       <translation>Rețea</translation>
     </message>
@@ -10324,12 +10318,12 @@
     <message>
       <location line="+301"/>
       <source>Disconnect</source>
-      <translation type="unfinished">Deconectare</translation>
+      <translation>Deconectare</translation>
     </message>
     <message>
       <location line="+0"/>
       <source>Connect</source>
-      <translation type="unfinished">Conectează-te</translation>
+      <translation>Conectează-te</translation>
     </message>
     <message>
       <location line="+226"/>
@@ -10409,15 +10403,10 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Unavailable</source>
-      <translation type="unfinished">Indisponibil</translation>
+      <translation>Indisponibil</translation>
     </message>
     <message>
-      <location line="+6"/>
-      <source>Behavior</source>
-      <translation type="unfinished">Comportament</translation>
-    </message>
-    <message>
-      <location line="-35"/>
+      <location line="-29"/>
       <source>Security</source>
       <translation>Securitate</translation>
     </message>
@@ -10452,7 +10441,12 @@
       <translation>Adresă MAC</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+7"/>
+      <source>Behavior</source>
+      <translation>Comportament</translation>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Connect automatically</source>
       <translation>Conectare automată</translation>
     </message>
@@ -10631,7 +10625,7 @@
     <message>
       <location line="+9"/>
       <source>Advanced</source>
-      <translation type="unfinished">Avansat</translation>
+      <translation>Avansat</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -10651,6 +10645,54 @@
     <message>
       <location line="+1"/>
       <source>Install plasma-desktop to set the system proxy</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>NewFileTemplates</name>
+    <message>
+      <location filename="../services/NewFileTemplates.qml" line="+21"/>
+      <source>Folder…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>New Folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Text File…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Text File</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Empty File…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Empty File</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>HTML File…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>HTML File</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+52"/>
+      <source>New Document</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -10682,7 +10724,7 @@
     <message>
       <location filename="../modules/nexus/common/NexusDialog.qml" line="+22"/>
       <source>Cancel</source>
-      <translation type="unfinished">Anulează</translation>
+      <translation>Anulează</translation>
     </message>
   </context>
   <context>
@@ -10749,7 +10791,6 @@
     <message>
       <location filename="../modules/dashboard/NotesTab.qml" line="+380"/>
       <location line="+371"/>
-      <location line="+0"/>
       <source>Untitled</source>
       <translation>Fără titlu</translation>
     </message>
@@ -10800,7 +10841,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+249"/>
+      <location line="+131"/>
+      <source>Edited %1</source>
+      <translation>S-a editat %1</translation>
+    </message>
+    <message>
+      <location line="+118"/>
       <source>Title</source>
       <translation>Titlu</translation>
     </message>
@@ -10810,27 +10856,7 @@
       <translation>Începe să scrii...</translation>
     </message>
     <message>
-      <location line="+95"/>
-      <source>Your notes are saved as markdown files</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+54"/>
-      <source>Note deleted</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Undo</source>
-      <translation type="unfinished">Anulează</translation>
-    </message>
-    <message>
-      <location line="-421"/>
-      <source>Edited %1</source>
-      <translation>S-a editat %1</translation>
-    </message>
-    <message>
-      <location line="+265"/>
+      <location line="+12"/>
       <source>1 word</source>
       <translation type="unfinished"/>
     </message>
@@ -10843,6 +10869,21 @@
       <location line="+76"/>
       <source>Select a note or create one</source>
       <translation>Selectează o notă sau creează una</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Your notes are saved as markdown files</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+54"/>
+      <source>Note deleted</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+19"/>
+      <source>Undo</source>
+      <translation>Anulează</translation>
     </message>
   </context>
   <context>
@@ -10885,7 +10926,7 @@
     <message>
       <location line="+18"/>
       <source>Clear all</source>
-      <translation type="unfinished">Șterge tot</translation>
+      <translation>Șterge tot</translation>
     </message>
     <message>
       <location line="+30"/>
@@ -10959,7 +11000,7 @@
     <message>
       <location filename="../modules/notifications/Notification.qml" line="+49"/>
       <source>Notifications off</source>
-      <translation type="unfinished">Notificări oprite</translation>
+      <translation>Notificări oprite</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -11050,7 +11091,12 @@
       <translation>Dreapta jos</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+6"/>
+      <source>Notification Behavior</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
       <source>Display</source>
       <translation>Afişare</translation>
     </message>
@@ -11085,14 +11131,9 @@
       <translation>Unde apar ferestre de notificare</translation>
     </message>
     <message>
-      <location line="-30"/>
-      <source>Notification Behavior</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+38"/>
+      <location line="+8"/>
       <source>Behavior</source>
-      <translation type="unfinished">Comportament</translation>
+      <translation>Comportament</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -11217,7 +11258,7 @@
     <message>
       <location line="+7"/>
       <source>Muted notification apps</source>
-      <translation type="unfinished">Notificări amuțite aplicații</translation>
+      <translation>Notificări amuțite aplicații</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11312,7 +11353,7 @@
   <context>
     <name>NotificationsPage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/NotificationsPage.qml" line="+9"/>
+      <location filename="../modules/nexus/pages/services/NotificationsPage.qml" line="+10"/>
       <source>Notifications</source>
       <translation>Notificări</translation>
     </message>
@@ -11438,7 +11479,7 @@
     <message>
       <location filename="../modules/osd/OsdFunctions.qml" line="+36"/>
       <source>Volume</source>
-      <translation type="unfinished">Volum</translation>
+      <translation>Volum</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -11448,13 +11489,19 @@
     <message>
       <location line="+2"/>
       <source>Brightness</source>
-      <translation type="unfinished">Luminozitate</translation>
+      <translation>Luminozitate</translation>
     </message>
   </context>
   <context>
     <name>OsdPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/OsdPanel.qml" line="+24"/>
+      <location filename="../modules/nexus/pages/panels/OsdPanel.qml" line="+19"/>
+      <location line="+33"/>
+      <source>Default</source>
+      <translation>Implicit</translation>
+    </message>
+    <message>
+      <location line="-28"/>
       <source>Pill / Dynamic Island</source>
       <translation type="unfinished"/>
     </message>
@@ -11464,7 +11511,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+5"/>
+      <source>Radial dial</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Elevated Card</source>
       <translation type="unfinished"/>
     </message>
@@ -11474,18 +11526,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-25"/>
-      <location line="+33"/>
-      <source>Default</source>
-      <translation type="unfinished">Implicit</translation>
-    </message>
-    <message>
-      <location line="-18"/>
-      <source>Radial dial</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+23"/>
+      <location line="+13"/>
       <source>Fast</source>
       <translation type="unfinished"/>
     </message>
@@ -11497,17 +11538,17 @@
     <message>
       <location line="+8"/>
       <source>Bottom Center</source>
-      <translation type="unfinished">Centru jos</translation>
+      <translation>Centru jos</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Top Center</source>
-      <translation type="unfinished">Centrul de sus</translation>
+      <translation>Centrul de sus</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Center</source>
-      <translation type="unfinished">Centru</translation>
+      <translation>Centru</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -11567,7 +11608,7 @@
     <message>
       <location line="+3"/>
       <source>Enabled</source>
-      <translation type="unfinished">Activat</translation>
+      <translation>Activat</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11577,7 +11618,7 @@
     <message>
       <location line="+7"/>
       <source>Volume</source>
-      <translation type="unfinished">Volum</translation>
+      <translation>Volum</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11597,7 +11638,7 @@
     <message>
       <location line="+7"/>
       <source>Brightness</source>
-      <translation type="unfinished">Luminozitate</translation>
+      <translation>Luminozitate</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11647,7 +11688,7 @@
     <message>
       <location line="+3"/>
       <source>Show on hover</source>
-      <translation type="unfinished">Arată în cursor</translation>
+      <translation>Arată în cursor</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11684,7 +11725,7 @@
       <location line="+12"/>
       <location line="+13"/>
       <source>Volume</source>
-      <translation type="unfinished">Volum</translation>
+      <translation>Volum</translation>
     </message>
     <message>
       <location line="+26"/>
@@ -11857,17 +11898,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+24"/>
-      <source>Blur the overview wallpaper</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+78"/>
-      <source>How fast the window grid fades</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-86"/>
+      <location line="+16"/>
       <source>Disable wallpaper blur</source>
       <translation>Dezactivează blur de fundal</translation>
     </message>
@@ -11882,7 +11913,12 @@
       <translation>Activează blur general</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Blur the overview wallpaper</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Ambient color mode</source>
       <translation>Modul de culoare ambientală</translation>
     </message>
@@ -11951,18 +11987,28 @@
       <source>Grid fade speed</source>
       <translation>Viteză de estompare grilă</translation>
     </message>
+    <message>
+      <location line="+1"/>
+      <source>How fast the window grid fades</source>
+      <translation type="unfinished"/>
+    </message>
   </context>
   <context>
     <name>PageCompRegistry</name>
     <message>
       <location filename="../modules/nexus/PageCompRegistry.qml" line="+34"/>
       <source>Appearance</source>
-      <translation type="unfinished">Aspectul</translation>
+      <translation>Aspectul</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+2"/>
+      <source>Wallpapers, colors, typography, effects</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Wallpapers</source>
-      <translation type="unfinished">Fundal</translation>
+      <translation>Fundal</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -11970,14 +12016,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Local wallpapers, online sources, and collections</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Wallpaper Category</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
       <source>Wallhaven</source>
-      <translation type="unfinished">Wallhaven</translation>
+      <translation>Wallhaven</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -11997,7 +12048,7 @@
     <message>
       <location line="+7"/>
       <source>Wallpaper Settings</source>
-      <translation type="unfinished">Setări fundal</translation>
+      <translation>Setări fundal</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12005,34 +12056,54 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+55"/>
-      <source>Lock Screen</source>
-      <translation type="unfinished">Ecran de blocare</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Wallpaper sync and lock screen settings</source>
+      <location line="+0"/>
+      <source>Wallpaper scaling, recoloring, video playback, and slideshows</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-49"/>
-      <source>Colors</source>
-      <translation type="unfinished">Culori</translation>
+      <location line="+1"/>
+      <source>Wallpaper engine, scaling, slideshow timing, and video playback</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+3"/>
+      <location line="+7"/>
+      <source>Colors</source>
+      <translation>Culori</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Scheme, accent color, and contrast</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Material You color palette, scheme styles, and accent colors</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
       <source>Advanced Colors</source>
-      <translation type="unfinished">Culori avansate</translation>
+      <translation>Culori avansate</translation>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+8"/>
+      <source>Typography</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>%1% text, %2% spacing</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Fonts, the monospace font, and the shell&apos;s text, spacing and padding scales</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Theme &amp; Effects</source>
-      <translation type="unfinished">Temă și efecte</translation>
+      <translation>Temă și efecte</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12040,10 +12111,15 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Blur, opacity, pitch black bezel mode, and corner radius</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <location line="+121"/>
       <source>Performance</source>
-      <translation type="unfinished">Performanță</translation>
+      <translation>Performanță</translation>
     </message>
     <message>
       <location line="-119"/>
@@ -12061,13 +12137,33 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Lock Screen</source>
+      <translation>Ecran de blocare</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Wallpaper sync and lock screen settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Lock screen wallpaper sync and fingerprint unlock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
       <location line="+7"/>
       <source>Desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="-5"/>
+      <source>Desktop, icons, tiling, overview</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Disabled (Plasma)</source>
       <translation type="unfinished"/>
     </message>
@@ -12089,22 +12185,37 @@
     <message>
       <location line="+7"/>
       <source>Desktop Addons</source>
-      <translation type="unfinished">Suplimente desktop</translation>
+      <translation>Suplimente desktop</translation>
     </message>
     <message>
-      <location line="+3"/>
+      <location line="+2"/>
+      <source>Visualizer, auto-hide, styling</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Audio visualizer, wallpaper clock, auto-hide, and desktop widgets</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+8"/>
+      <source>Right-click menu</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Configure desktop right click menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+1"/>
+      <source>Desktop context menu entries, actions, and tools</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
       <source>Window Tiling</source>
-      <translation type="unfinished">Înclinarea ferestrei</translation>
+      <translation>Înclinarea ferestrei</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12116,7 +12227,7 @@
       <location line="+10"/>
       <location line="+19"/>
       <location line="+38"/>
-      <location line="+10"/>
+      <location line="+12"/>
       <location line="+10"/>
       <location line="+10"/>
       <location line="+10"/>
@@ -12124,100 +12235,35 @@
       <location line="+38"/>
       <location line="+45"/>
       <source>Disabled</source>
-      <translation type="unfinished">Dezactivat</translation>
+      <translation>Dezactivat</translation>
     </message>
     <message>
-      <location line="-200"/>
+      <location line="-202"/>
       <source>Automatic window tiling, Krohnkite layout rules, and floating exceptions</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+26"/>
-      <source>Dashboard</source>
-      <translation type="unfinished">Panou</translation>
+      <location line="+7"/>
+      <source>Overview</source>
+      <translation>Prezentare generală</translation>
     </message>
     <message>
-      <location line="-17"/>
+      <location line="+2"/>
       <location line="+19"/>
-      <location line="+48"/>
+      <location line="+50"/>
       <location line="+10"/>
       <location line="+10"/>
       <location line="+104"/>
       <source>Enabled</source>
-      <translation type="unfinished">Activat</translation>
+      <translation>Activat</translation>
     </message>
     <message>
-      <location line="-349"/>
-      <source>Wallpapers, colors, typography, effects</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Local wallpapers, online sources, and collections</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
-      <source>Wallpaper scaling, recoloring, video playback, and slideshows</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Wallpaper engine, scaling, slideshow timing, and video playback</source>
+      <location line="-192"/>
+      <source>Window overview, workspace thumbnails, and gesture hot corners</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source>Scheme, accent color, and contrast</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Typography</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>%1% text, %2% spacing</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fonts, the monospace font, and the shell&apos;s text, spacing and padding scales</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Blur, opacity, pitch black bezel mode, and corner radius</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Lock screen wallpaper sync and fingerprint unlock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Desktop, icons, tiling, overview</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+17"/>
-      <source>Visualizer, auto-hide, styling</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Desktop context menu entries, actions, and tools</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+30"/>
       <source>Panels</source>
       <translation type="unfinished"/>
     </message>
@@ -12227,20 +12273,25 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+5"/>
+      <source>Dashboard</source>
+      <translation>Panou</translation>
+    </message>
+    <message>
+      <location line="+3"/>
       <source>Performance monitor, media visualizer, and dashboard clock widgets</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+7"/>
       <source>Taskbar</source>
-      <translation type="unfinished">Bară de activități</translation>
+      <translation>Bară de activități</translation>
     </message>
     <message>
       <location line="+2"/>
       <location line="+28"/>
       <source>Always visible</source>
-      <translation type="unfinished">Vizibil mereu</translation>
+      <translation>Vizibil mereu</translation>
     </message>
     <message>
       <location line="-28"/>
@@ -12260,12 +12311,12 @@
     <message>
       <location line="+4"/>
       <source>Components</source>
-      <translation type="unfinished">Componente</translation>
+      <translation>Componente</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Workspaces</source>
-      <translation type="unfinished">Spaţii de lucru</translation>
+      <translation>Spaţii de lucru</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12275,12 +12326,12 @@
     <message>
       <location line="+1"/>
       <source>Greeter</source>
-      <translation type="unfinished">Salutor</translation>
+      <translation>Salutor</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tray</source>
-      <translation type="unfinished">Tavă</translation>
+      <translation>Tavă</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12290,18 +12341,18 @@
     <message>
       <location line="+1"/>
       <source>Clock</source>
-      <translation type="unfinished">Ceas</translation>
+      <translation>Ceas</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+14"/>
       <source>Dock</source>
-      <translation type="unfinished">Andocare</translation>
+      <translation>Andocare</translation>
     </message>
     <message>
       <location line="-13"/>
       <source>GitHub</source>
-      <translation type="unfinished">GitHub</translation>
+      <translation>GitHub</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12321,7 +12372,7 @@
     <message>
       <location line="+1"/>
       <source>Media</source>
-      <translation type="unfinished">Media</translation>
+      <translation>Media</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12331,7 +12382,7 @@
     <message>
       <location line="+2"/>
       <source>Screen Capture</source>
-      <translation type="unfinished">Captură de ecran</translation>
+      <translation>Captură de ecran</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12341,7 +12392,7 @@
     <message>
       <location line="+7"/>
       <source>Auto-hide</source>
-      <translation type="unfinished">Ascundere automată</translation>
+      <translation>Ascundere automată</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12349,9 +12400,14 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+4"/>
+      <source>Panel Settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Launcher</source>
-      <translation type="unfinished">Lansator</translation>
+      <translation>Lansator</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -12361,7 +12417,7 @@
     <message>
       <location line="+7"/>
       <source>Sidebar</source>
-      <translation type="unfinished">Bară laterală</translation>
+      <translation>Bară laterală</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -12379,49 +12435,9 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+269"/>
-      <source>Disks, partition free space, mount points, and removable drives</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Hardware specs, kernel release, Quickshell version, and license details</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Applications</source>
-      <translation type="unfinished">Cereri</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Default apps, installed apps, shortcuts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+18"/>
-      <source>Installed applications, launcher favorites, and uninstalled items</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>System hotkeys, window management keys, and custom scripts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-410"/>
-      <source>Overview</source>
-      <translation type="unfinished">Prezentare generală</translation>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Window overview, workspace thumbnails, and gesture hot corners</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+94"/>
+      <location line="+7"/>
       <source>Window Switcher</source>
-      <translation type="unfinished">Comutator fereastră</translation>
+      <translation>Comutator fereastră</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12446,12 +12462,12 @@
     <message>
       <location line="+5"/>
       <source>Pill</source>
-      <translation type="unfinished">Pastilă</translation>
+      <translation>Pastilă</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Compact</source>
-      <translation type="unfinished">Compact</translation>
+      <translation>Compact</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12479,9 +12495,34 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+26"/>
+      <location line="+7"/>
+      <source>Clipboard</source>
+      <translation>Clipboard</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>History limit, clear confirmation, and default panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Clipboard history panel, bar icon, and Meta+V target</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Connections &amp; Devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Network, Bluetooth, displays, sound</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Network</source>
-      <translation type="unfinished">Rețea</translation>
+      <translation>Rețea</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12496,7 +12537,7 @@
     <message>
       <location line="+4"/>
       <source>Ethernet</source>
-      <translation type="unfinished">Ethernet</translation>
+      <translation>Ethernet</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12524,7 +12565,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Wi-Fi access points in range</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Saved Networks</source>
       <translation type="unfinished"/>
     </message>
@@ -12534,14 +12580,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Remembered Wi-Fi profiles and stored credentials</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Hotspot</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+2"/>
       <source>Active</source>
-      <translation type="unfinished">Activ</translation>
+      <translation>Activ</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -12549,17 +12600,47 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Bluetooth</source>
-      <translation type="unfinished">Bluetooth</translation>
+      <location line="+1"/>
+      <source>Wi-Fi hotspot sharing with other devices</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+7"/>
+      <source>Bluetooth</source>
+      <translation>Bluetooth</translation>
+    </message>
+    <message>
+      <location line="+3"/>
+      <source>Paired Bluetooth accessories, discoverable visibility, and audio sinks</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
       <source>Device Info</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+1"/>
+      <source>Pair new device</source>
+      <translation>Asociați un nou dispozitiv</translation>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Quick Share</source>
+      <translation>Distribuire rapidă</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Send files to nearby devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Nearby file sharing over Wi-Fi and Bluetooth to Android and Linux devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Displays</source>
       <translation type="unfinished"/>
     </message>
@@ -12581,17 +12662,17 @@
     <message>
       <location line="+5"/>
       <source>Audio</source>
-      <translation type="unfinished">Audio</translation>
+      <translation>Audio</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Muted</source>
-      <translation type="unfinished">Dezactivat</translation>
+      <translation>Dezactivat</translation>
     </message>
     <message>
       <location line="+0"/>
       <source>%1%</source>
-      <translation type="unfinished">%1%</translation>
+      <translation>%1%</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12614,12 +12695,37 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+34"/>
-      <source>Notifications</source>
-      <translation type="unfinished">Notificări</translation>
+      <location line="+7"/>
+      <source>Services</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-8"/>
+      <location line="+2"/>
+      <source>Notifications, calendar, integrations</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>System Services</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Lyrics, GPU, and system integration</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Background services, cava audio visualizer, GPU monitors, and systemd daemons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Notification Behavior</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Popup corner, timeout, and display behavior</source>
       <translation type="unfinished"/>
     </message>
@@ -12644,7 +12750,57 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+36"/>
+      <location line="+1"/>
+      <source>Notifications</source>
+      <translation>Notificări</translation>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Calendar</source>
+      <translation>Calendar</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Sync calendar events and accounts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Google, Nextcloud, and local ICS calendar sync with taskbar popout</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Discord Rich Presence</source>
+      <translation>Prezență Discord Rich</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Broadcast your activity to Discord</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>System media playback and active games on Discord</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>AI Assistant</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Models, providers, and parameters</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Ollama local models, Claude accounts, and API provider configurations</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Game Mode</source>
       <translation type="unfinished"/>
     </message>
@@ -12661,105 +12817,25 @@
     <message>
       <location line="+4"/>
       <source>Auto-enable rules</source>
-      <translation type="unfinished">Activare automată reguli</translation>
+      <translation>Activare automată reguli</translation>
     </message>
     <message>
-      <location line="-107"/>
-      <source>Quick Share</source>
-      <translation type="unfinished">Distribuire rapidă</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Send files to nearby devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Nearby file sharing over Wi-Fi and Bluetooth to Android and Linux devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-80"/>
-      <source>Clipboard</source>
-      <translation type="unfinished">Clipboard</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>History limit, clear confirmation, and default panel</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Clipboard history panel, bar icon, and Meta+V target</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+164"/>
-      <source>AI Assistant</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Models, providers, and parameters</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Ollama local models, Claude accounts, and API provider configurations</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+88"/>
-      <source>Apps</source>
-      <translation type="unfinished">Aplicații</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Default openers, installed apps, and search</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Default web browser, email client, file manager, and MIME file associations</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>All Apps</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Browse and manage desktop apps</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>App Info</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Keyboard Shortcuts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>View and configure shell keybindings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-83"/>
-      <source>Session</source>
-      <translation type="unfinished">Sesiune</translation>
-    </message>
-    <message>
-      <location line="-7"/>
+      <location line="+8"/>
       <source>System</source>
-      <translation type="unfinished">Sistem</translation>
+      <translation>Sistem</translation>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+2"/>
+      <source>Session, language, accessibility, storage</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Session</source>
+      <translation>Sesiune</translation>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Power, lock, and logout options</source>
       <translation type="unfinished"/>
     </message>
@@ -12769,77 +12845,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-80"/>
-      <source>System Services</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-110"/>
-      <source>Connections &amp; Devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Network, Bluetooth, displays, sound</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+23"/>
-      <source>Wi-Fi access points in range</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Remembered Wi-Fi profiles and stored credentials</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Wi-Fi hotspot sharing with other devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Paired Bluetooth accessories, discoverable visibility, and audio sinks</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Pair new device</source>
-      <translation type="unfinished">Asociați un nou dispozitiv</translation>
-    </message>
-    <message>
-      <location line="+45"/>
-      <source>Notifications, calendar, integrations</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+7"/>
-      <source>Lyrics, GPU, and system integration</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Background services, cava audio visualizer, GPU monitors, and systemd daemons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Notification Behavior</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>System media playback and active games on Discord</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+34"/>
-      <source>Session, language, accessibility, storage</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
       <source>Language &amp; Region</source>
       <translation type="unfinished"/>
     </message>
@@ -12879,9 +12885,14 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Disks, partition free space, mount points, and removable drives</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>About</source>
-      <translation type="unfinished">Despre</translation>
+      <translation>Despre</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12889,51 +12900,75 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-84"/>
-      <source>Discord Rich Presence</source>
-      <translation type="unfinished">Prezență Discord Rich</translation>
-    </message>
-    <message>
-      <location line="-42"/>
-      <source>Services</source>
+      <location line="+1"/>
+      <source>Hardware specs, kernel release, Quickshell version, and license details</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+44"/>
-      <source>Broadcast your activity to Discord</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-12"/>
-      <source>Calendar</source>
-      <translation type="unfinished">Calendar</translation>
+      <location line="+9"/>
+      <source>Applications</source>
+      <translation>Cereri</translation>
     </message>
     <message>
       <location line="+2"/>
-      <source>Sync calendar events and accounts</source>
+      <source>Default apps, installed apps, shortcuts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Apps</source>
+      <translation>Aplicații</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Default openers, installed apps, and search</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Google, Nextcloud, and local ICS calendar sync with taskbar popout</source>
+      <source>Default web browser, email client, file manager, and MIME file associations</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+162"/>
-      <location line="+8"/>
-      <source>Plugins</source>
-      <translation type="unfinished">Extensii</translation>
+      <location line="+7"/>
+      <source>All Apps</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+2"/>
-      <source>Manage installed extensions and add-ons</source>
+      <source>Browse and manage desktop apps</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-30"/>
+      <location line="+1"/>
+      <source>Installed applications, launcher favorites, and uninstalled items</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>App Info</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Keyboard Shortcuts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>View and configure shell keybindings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>System hotkeys, window management keys, and custom scripts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
       <location line="+8"/>
       <source>Updates</source>
-      <translation type="unfinished">Actualizări</translation>
+      <translation>Actualizări</translation>
     </message>
     <message>
       <location line="-6"/>
@@ -12951,17 +12986,28 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+9"/>
+      <location line="+8"/>
+      <source>Plugins</source>
+      <translation>Extensii</translation>
+    </message>
+    <message>
+      <location line="-6"/>
       <source>Installed extensions and the plugin store</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+8"/>
+      <source>Manage installed extensions and add-ons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Caelestia shell plugins and extensions</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+92"/>
+      <location line="+85"/>
       <source>Page under construction</source>
       <translation>Pagină în construcție</translation>
     </message>
@@ -12974,45 +13020,51 @@
   <context>
     <name>PageRowIndex</name>
     <message>
-      <location filename="../modules/nexus/PageRowIndex.qml" line="+14"/>
+      <location filename="../modules/nexus/PageRowIndex.qml" line="+12"/>
+      <location line="+2594"/>
+      <source>Plugins</source>
+      <translation>Extensii</translation>
+    </message>
+    <message>
+      <location line="-2593"/>
+      <source>%1 installed</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
       <source>About</source>
-      <translation type="unfinished">Despre</translation>
+      <translation>Despre</translation>
     </message>
     <message>
       <location line="-14"/>
       <source>Debug Mode</source>
-      <translation type="unfinished">Mod depanare</translation>
+      <translation>Mod depanare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Enable verbose debug logging for troubleshooting. Run &apos;caelestia shell -l&apos; to view.</source>
-      <translation type="unfinished">Activare depanare pentru depanare. Porniți &apos;caelestia shell l&apos; pentru a vedea.</translation>
+      <translation>Activare depanare pentru depanare. Porniți &apos;caelestia shell l&apos; pentru a vedea.</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Export configuration</source>
-      <translation type="unfinished">Exportă configurația</translation>
+      <translation>Exportă configurația</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Uninstall Caelestia</source>
-      <translation type="unfinished">Dezinstalează Caelestia</translation>
+      <translation>Dezinstalează Caelestia</translation>
     </message>
     <message>
-      <location line="+3371"/>
-      <source>Follow system text size</source>
+      <location line="+6"/>
+      <source>KDE text size</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Match the text size set in KDE&apos;s settings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-3365"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -13020,12 +13072,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+3350"/>
-      <source>Font scale</source>
-      <translation type="unfinished">Scară font</translation>
+      <location line="-16"/>
+      <source>Shell font scale</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-3359"/>
+      <location line="+1"/>
+      <source>Only affects the shell</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Reduce motion</source>
       <translation type="unfinished"/>
     </message>
@@ -13035,14 +13092,24 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+6"/>
+      <source>KDE accessibility settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Zoom, filters, and their shortcuts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Smart color scheme</source>
-      <translation type="unfinished">Schemă de culori inteligentă</translation>
+      <translation>Schemă de culori inteligentă</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Automatically select color variants and theme mode</source>
-      <translation type="unfinished">Selectează automat variantele de culoare și modul temei</translation>
+      <translation>Selectează automat variantele de culoare și modul temei</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13053,58 +13120,58 @@
       <location line="+6"/>
       <location line="+6"/>
       <source>Advanced Colors</source>
-      <translation type="unfinished">Culori avansate</translation>
+      <translation>Culori avansate</translation>
     </message>
     <message>
       <location line="-34"/>
       <source>Automatic light and dark</source>
-      <translation type="unfinished">Luminos și întunecat în mod automat</translation>
+      <translation>Luminos și întunecat în mod automat</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Switch the theme mode on a schedule</source>
-      <translation type="unfinished">Comută modul temei conform unui program</translation>
+      <translation>Comută modul temei conform unui program</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Schedule</source>
-      <translation type="unfinished">Orar</translation>
+      <translation>Orar</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Light mode hour</source>
-      <translation type="unfinished">Ora modului luminos</translation>
+      <translation>Ora modului luminos</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Switches at %1</source>
-      <translation type="unfinished">Comutare la %1</translation>
+      <translation>Comutare la %1</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Dark mode hour</source>
-      <translation type="unfinished">Ora modului întunecat</translation>
+      <translation>Ora modului întunecat</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Switches at %1, also used when sunrise and sunset are unavailable</source>
-      <translation type="unfinished">Comutare la %1, utilizat, de asemenea, când răsărit și apus sunt indisponibile</translation>
+      <translation>Comutare la %1, utilizat, de asemenea, când răsărit și apus sunt indisponibile</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+540"/>
+      <location line="+463"/>
       <source>Mode</source>
-      <translation type="unfinished">Mod</translation>
+      <translation>Mod</translation>
     </message>
     <message>
-      <location line="-534"/>
+      <location line="-457"/>
       <source>Color intensity</source>
-      <translation type="unfinished">Intensitatea culorii</translation>
+      <translation>Intensitatea culorii</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Ollama</source>
-      <translation type="unfinished">Ollama</translation>
+      <translation>Ollama</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13129,67 +13196,72 @@
     <message>
       <location line="-97"/>
       <source>Download Ollama</source>
-      <translation type="unfinished">Descarcă Ollama</translation>
+      <translation>Descarcă Ollama</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Claude Code</source>
-      <translation type="unfinished">Codul Claude</translation>
+      <translation>Codul Claude</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Uses the Claude CLI and your Claude login</source>
-      <translation type="unfinished">Foloseşte autentificarea Claude CLI şi a lui Claude</translation>
+      <translation>Foloseşte autentificarea Claude CLI şi a lui Claude</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Let the CLI run its own tools</source>
-      <translation type="unfinished">Lasă CLI să își administreze propriile unelte</translation>
+      <translation>Lasă CLI să își administreze propriile unelte</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Off by default; the assistant&apos;s own tools do not need it</source>
-      <translation type="unfinished">Dezactivat în mod implicit; instrumentele proprii ale asistentului nu au nevoie de aceasta</translation>
+      <translation>Dezactivat în mod implicit; instrumentele proprii ale asistentului nu au nevoie de aceasta</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Claude API</source>
-      <translation type="unfinished">Claude API</translation>
+      <translation>Claude API</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Pay-per-token API with an Anthropic key</source>
-      <translation type="unfinished">API Pay-per-token cu o cheie antropică</translation>
+      <translation>API Pay-per-token cu o cheie antropică</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>OpenAI</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Pay-per-token API with an OpenAI key</source>
-      <translation type="unfinished">API Pay-per-token cu o cheie OpenAI</translation>
+      <translation>API Pay-per-token cu o cheie OpenAI</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Gemini</source>
-      <translation type="unfinished">Gemini</translation>
+      <translation>Gemini</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Google&apos;s OpenAI-compatible endpoint</source>
-      <translation type="unfinished">Google&apos;s punct compatibil OpenAI-</translation>
+      <translation>Google&apos;s punct compatibil OpenAI-</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>OpenRouter</source>
-      <translation type="unfinished">OpenRouter</translation>
+      <translation>OpenRouter</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>One key for models from multiple vendors</source>
-      <translation type="unfinished">O cheie pentru modele de la furnizori multipli</translation>
+      <translation>O cheie pentru modele de la furnizori multipli</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>opencode Zen</source>
-      <translation type="unfinished">opencode Zen</translation>
+      <translation>opencode Zen</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13199,12 +13271,12 @@
     <message>
       <location line="+6"/>
       <source>opencode Go</source>
-      <translation type="unfinished">cod opencode Go</translation>
+      <translation>cod opencode Go</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Monthly subscription; shares Zen&apos;s key</source>
-      <translation type="unfinished">Abonament lunar; cheia Zen&apos;s</translation>
+      <translation>Abonament lunar; cheia Zen&apos;s</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13219,12 +13291,12 @@
     <message>
       <location line="+6"/>
       <source>Log in to selected account</source>
-      <translation type="unfinished">Conectează-te la contul selectat</translation>
+      <translation>Conectează-te la contul selectat</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Add another account &amp; log in</source>
-      <translation type="unfinished">Adaugă alt cont și autentifică-te</translation>
+      <translation>Adaugă alt cont și autentifică-te</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13237,19 +13309,24 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Show Caelestia mode</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Show the Caelestia Mode toggle at the bottom of notifications</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
       <source>Save chat history</source>
-      <translation type="unfinished">Salvează istoricul conversațiilor</translation>
+      <translation>Salvează istoricul conversațiilor</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Keep conversations between sessions; the sidebar&apos;s clear button removes what was already saved</source>
-      <translation type="unfinished">Păstrează conversațiile între sesiuni; butonul Ștergere din bara laterală șterge ceea ce a fost deja salvat</translation>
+      <translation>Păstrează conversațiile între sesiuni; butonul Ștergere din bara laterală șterge ceea ce a fost deja salvat</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13261,190 +13338,30 @@
       <location line="+6"/>
       <location line="+6"/>
       <source>App info</source>
-      <translation type="unfinished">Informații aplicație</translation>
+      <translation>Informații aplicație</translation>
     </message>
     <message>
       <location line="-7"/>
       <source>Favorite</source>
-      <translation type="unfinished">Favorit</translation>
+      <translation>Favorit</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Hidden</source>
-      <translation type="unfinished">Ascuns</translation>
-    </message>
-    <message>
-      <location line="+2562"/>
-      <source>Played when a timer or focus phase ends</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Broadcast your status to Vesktop</source>
-      <translation type="unfinished">Transmiteți statutul dvs. pe Vesktop</translation>
+      <translation>Ascuns</translation>
     </message>
     <message>
       <location line="+6"/>
-      <source>Visualizer bars</source>
+      <source>Bezel blend</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Number of bars in the audio visualizers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Visualizer input</source>
+      <source>Paint the shell pure black so it disappears into the display bezel</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Audio the visualizers react to</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+31"/>
-      <source>Screen reader, sticky keys, bounce keys</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>System proxy</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Startup applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+142"/>
-      <source>Window switcher</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+22"/>
-      <source>Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Indicators, window icons</source>
-      <translation type="unfinished">Indicatori, pictograme fereastră</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Icon, title, popout</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Greeting display, popout</source>
-      <translation type="unfinished">Salutând afișarea, pofta</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>System tray icons</source>
-      <translation type="unfinished">Pictograme bară de sistem</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Visible indicators</source>
-      <translation type="unfinished">Indicatori vizibili</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Date, icon, background</source>
-      <translation type="unfinished">Data, pictograma, fundal</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Positioning, recoloring</source>
-      <translation type="unfinished">Poziționare, recoltare</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Contributions, token setup</source>
-      <translation type="unfinished">Contribuții, configurare token</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Media widget, visualizer, volume</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Widget units</source>
-      <translation type="unfinished">Unități widget</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Widget pill</source>
-      <translation type="unfinished">Pilulă widget</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Indicator visibility, automatic checks</source>
-      <translation type="unfinished">Vizibilitate indicatoare, verificări automate</translation>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Widget background opacity</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Rounded rectangle widgets</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+49"/>
-      <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Customize scale and font for each popout type</source>
-      <translation type="unfinished">Personalizați scara și fontul pentru fiecare tip de poput</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Add, remove or reorder components</source>
-      <translation type="unfinished">Adăugaţi, eliminaţi sau reordonaţi componentele</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Workspaces, tray, status icons, clock, dock and more</source>
-      <translation type="unfinished">Spații de lucru, tăviță, iconițe de stare, ceas, andocare și altele</translation>
-    </message>
-    <message>
-      <location line="+133"/>
-      <source>Where the stack grows from. Automatic keeps the current corner</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Volume and sound selector</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Font</source>
-      <translation type="unfinished">Font</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Used by every text style in the shell</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-3151"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -13460,51 +13377,66 @@
       <location line="+7"/>
       <location line="+6"/>
       <source>Theme &amp; Effects</source>
-      <translation type="unfinished">Temă și efecte</translation>
+      <translation>Temă și efecte</translation>
     </message>
     <message>
-      <location line="+3065"/>
-      <source>Monospace font</source>
-      <translation type="unfinished">Monospace font</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Used by code, terminal previews and fixed width labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-3153"/>
-      <location line="+3125"/>
+      <location line="-87"/>
+      <location line="+3018"/>
       <source>Transparency</source>
-      <translation type="unfinished">Transparență</translation>
+      <translation>Transparență</translation>
     </message>
     <message>
-      <location line="-3124"/>
+      <location line="-3017"/>
       <source>Enable transparency across the shell</source>
-      <translation type="unfinished">Activează transparența pe întregul caroserie</translation>
+      <translation>Activează transparența pe întregul caroserie</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Base opacity</source>
-      <translation type="unfinished">Opacitate de bază</translation>
+      <translation>Opacitate de bază</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Layers opacity</source>
-      <translation type="unfinished">Opacitate straturi</translation>
-    </message>
-    <message>
-      <location line="+3160"/>
-      <source>Spacing scale</source>
-      <translation type="unfinished">Scară spațiu</translation>
+      <translation>Opacitate straturi</translation>
     </message>
     <message>
       <location line="+6"/>
-      <source>Padding scale</source>
-      <translation type="unfinished">Scala de umplere</translation>
+      <source>Background blur</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-3133"/>
+      <location line="+6"/>
+      <source>High quality blur masks</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Off uses KWin&apos;s faster blur</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Blur corner quality</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Higher values cost frames</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Animations</source>
+      <translation>Animații</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Animate the shell&apos;s surfaces as they open, move and close</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Animation preset</source>
       <translation type="unfinished"/>
     </message>
@@ -13514,55 +13446,80 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
-      <source>Border thickness</source>
-      <translation type="unfinished">Grosimea chenarului</translation>
+      <location line="+6"/>
+      <source>Animation speed</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Multiplier applied to every animation duration</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Border thickness</source>
+      <translation>Grosimea chenarului</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Pixels. Set to 0 for a borderless look</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Border rounding</source>
-      <translation type="unfinished">Rotunjire frontieră</translation>
+      <translation>Rotunjire frontieră</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Border smoothing</source>
-      <translation type="unfinished">netezire frontieră</translation>
+      <translation>netezire frontieră</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Corner radius scale</source>
-      <translation type="unfinished">Scară rază de colț</translation>
+      <translation>Scară rază de colț</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Multiplies the shell&apos;s corner rounding</source>
-      <translation type="unfinished">Multiplică colțul cartușului&apos;s rotunjit</translation>
+      <translation>Multiplică colțul cartușului&apos;s rotunjit</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Blur deform</source>
-      <translation type="unfinished">Deformare Blur</translation>
+      <translation>Deformare Blur</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Force system defaults</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Override applications to use KDE system defaults</source>
-      <translation type="unfinished">Suprascrie aplicațiile pentru a utiliza setările standard ale sistemului KDE</translation>
+      <translation>Suprascrie aplicațiile pentru a utiliza setările standard ale sistemului KDE</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+1818"/>
+      <location line="+1699"/>
       <source>Apps</source>
-      <translation type="unfinished">Aplicații</translation>
+      <translation>Aplicații</translation>
     </message>
     <message>
-      <location line="-1827"/>
+      <location line="-1708"/>
       <source>All apps</source>
-      <translation type="unfinished">Toate aplicațiile</translation>
+      <translation>Toate aplicațiile</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Browse installed apps, set favorites and hidden</source>
+      <translation>Răsfoiți aplicațiile instalate, setați favorite și ascunse</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Web search engine</source>
       <translation type="unfinished"/>
     </message>
@@ -13574,12 +13531,12 @@
     <message>
       <location line="+6"/>
       <source>Enable rich presence</source>
-      <translation type="unfinished">Activare prezență bogată</translation>
+      <translation>Activare prezență bogată</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Broadcast custom presence to Vesktop</source>
-      <translation type="unfinished">Transmitere prezență personalizată în Vesktop</translation>
+      <translation>Transmitere prezență personalizată în Vesktop</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13587,49 +13544,49 @@
       <location line="+7"/>
       <location line="+6"/>
       <location line="+7"/>
-      <location line="+2413"/>
+      <location line="+2294"/>
       <source>Discord Rich Presence</source>
-      <translation type="unfinished">Prezență Discord Rich</translation>
+      <translation>Prezență Discord Rich</translation>
     </message>
     <message>
-      <location line="-2435"/>
+      <location line="-2316"/>
       <source>Auto-detect Steam games</source>
-      <translation type="unfinished">Auto detectare jocuri Steam</translation>
+      <translation>Auto detectare jocuri Steam</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Automatically broadcast running Steam games</source>
-      <translation type="unfinished">Transmite automat jocuri Steam</translation>
+      <translation>Transmite automat jocuri Steam</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Broadcast Caelestia info</source>
-      <translation type="unfinished">Transmitere informatii Caelestia</translation>
+      <translation>Transmitere informatii Caelestia</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Broadcast shell uptime and system info</source>
-      <translation type="unfinished">Transmite shell uptime și informații de sistem</translation>
+      <translation>Transmite shell uptime și informații de sistem</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clear when idle</source>
-      <translation type="unfinished">Curăță când este inactiv</translation>
+      <translation>Curăță când este inactiv</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Enable manual override</source>
-      <translation type="unfinished">Activează suprascrierea manuală</translation>
+      <translation>Activează suprascrierea manuală</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Force broadcast this custom presence and ignore all other apps</source>
-      <translation type="unfinished">Forțează transmiterea acestei prezențe personalizate și ignoră toate celelalte aplicații</translation>
+      <translation>Forțează transmiterea acestei prezențe personalizate și ignoră toate celelalte aplicații</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Output</source>
-      <translation type="unfinished">Ieșire</translation>
+      <translation>Ieșire</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13639,28 +13596,33 @@
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+433"/>
+      <location line="+349"/>
       <source>Audio</source>
-      <translation type="unfinished">Audio</translation>
+      <translation>Audio</translation>
     </message>
     <message>
-      <location line="-466"/>
+      <location line="-382"/>
       <source>Muted</source>
-      <translation type="unfinished">Dezactivat</translation>
+      <translation>Dezactivat</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Show inactive devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Input</source>
-      <translation type="unfinished">Intrare</translation>
+      <translation>Intrare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>App volumes</source>
-      <translation type="unfinished">Volume aplicații</translation>
+      <translation>Volume aplicații</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2506"/>
+      <location line="+2387"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -13675,19 +13637,29 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2560"/>
+      <location line="-2447"/>
+      <source>Notification and feedback sounds</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Muted notification apps</source>
-      <translation type="unfinished">Notificări amuțite aplicații</translation>
+      <translation>Notificări amuțite aplicații</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Applications that send nothing, or send without a sound</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <location line="+88"/>
-      <location line="+90"/>
+      <location line="+13"/>
       <source>Enable component</source>
-      <translation type="unfinished">Activează componenta</translation>
+      <translation>Activează componenta</translation>
     </message>
     <message>
-      <location line="-177"/>
+      <location line="-100"/>
       <source>Display the focused application&apos;s menu in the bar</source>
       <translation type="unfinished"/>
     </message>
@@ -13700,13 +13672,13 @@
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+371"/>
-      <location line="+2191"/>
+      <location line="+287"/>
+      <location line="+2168"/>
       <source>App menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2606"/>
+      <location line="-2499"/>
       <source>Show application icon</source>
       <translation type="unfinished"/>
     </message>
@@ -13747,233 +13719,130 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+318"/>
+      <location line="+227"/>
       <source>Auto-hide</source>
-      <translation type="unfinished">Ascundere automată</translation>
+      <translation>Ascundere automată</translation>
     </message>
     <message>
-      <location line="-317"/>
+      <location line="-226"/>
       <source>Hide the widget when no application window is active</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+148"/>
+      <location line="+71"/>
       <source>Enable popout</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-147"/>
+      <location line="-70"/>
       <source>Show the application menu panel on click</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+318"/>
+      <location line="+234"/>
       <source>Max title length</source>
-      <translation type="unfinished">Lungimea maxima a titlului</translation>
+      <translation>Lungimea maxima a titlului</translation>
     </message>
     <message>
-      <location line="-317"/>
+      <location line="-233"/>
       <source>Maximum characters to display for the application name</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+45"/>
-      <location line="+231"/>
-      <location line="+216"/>
+      <location line="+199"/>
+      <location line="+209"/>
       <source>Background</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-491"/>
+      <location line="-407"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+363"/>
-      <location line="+2195"/>
+      <location line="+279"/>
+      <location line="+2172"/>
       <source>Clock</source>
-      <translation type="unfinished">Ceas</translation>
+      <translation>Ceas</translation>
     </message>
     <message>
-      <location line="-2579"/>
+      <location line="-2472"/>
       <source>Show date</source>
-      <translation type="unfinished">Arată data</translation>
+      <translation>Arată data</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Show icon</source>
-      <translation type="unfinished">Arată pictograma</translation>
+      <translation>Arată pictograma</translation>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Add a seconds line to the clock</source>
-      <translation type="unfinished">Adaugă o linie de secunde la ceas</translation>
-    </message>
-    <message>
-      <location line="-1"/>
+      <location line="+6"/>
       <source>Show seconds</source>
-      <translation type="unfinished">Arată secunde</translation>
+      <translation>Arată secunde</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Add a seconds line to the clock</source>
+      <translation>Adaugă o linie de secunde la ceas</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Calendar popout</source>
-      <translation type="unfinished">Fereastră calendar</translation>
+      <translation>Fereastră calendar</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show a mini calendar when hovering the clock</source>
-      <translation type="unfinished">Afișează un mini-calendar atunci când treci cu mouse-ul peste ceas</translation>
+      <translation>Afișează un mini-calendar atunci când treci cu mouse-ul peste ceas</translation>
     </message>
     <message>
       <location line="+7"/>
+      <location line="+279"/>
+      <location line="+600"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
       <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+286"/>
-      <location line="+625"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+1333"/>
+      <location line="+1464"/>
       <source>Dock</source>
-      <translation type="unfinished">Andocare</translation>
+      <translation>Andocare</translation>
     </message>
     <message>
-      <location line="-2554"/>
-      <location line="+1107"/>
-      <source>Icon size</source>
-      <translation type="unfinished">Dimensiune pictogramă</translation>
-    </message>
-    <message>
-      <location line="-1093"/>
-      <source>Launcher button</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Pin a launcher tile to the start of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <location line="+432"/>
-      <location line="+724"/>
-      <source>Recolor icons</source>
-      <translation type="unfinished">Pictograme Recolor</translation>
-    </message>
-    <message>
-      <location line="-1155"/>
-      <source>Recolor application icons using the system theme</source>
-      <translation type="unfinished">Recolor pictograme aplicație folosind tema sistemului</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show app badges</source>
-      <translation type="unfinished">Arată insignele aplicației</translation>
-    </message>
-    <message>
-      <location line="+1023"/>
-      <location line="+1419"/>
-      <source>Filter by current desktop</source>
-      <translation type="unfinished">Filtrează după desktop-ul curent</translation>
-    </message>
-    <message>
-      <location line="-2434"/>
-      <source>Only show applications and windows belonging to the active virtual desktop</source>
-      <translation type="unfinished">Afișează numai aplicațiile și ferestrele care aparțin desktopului virtual activ</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+1100"/>
-      <source>Launch animation style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1099"/>
-      <location line="+1100"/>
-      <source>Animation or indicator style when an application is launching</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1094"/>
-      <location line="+995"/>
-      <source>Window grouping</source>
-      <translation type="unfinished">Grupare ferestre</translation>
-    </message>
-    <message>
-      <location line="-981"/>
-      <location line="+1002"/>
-      <location line="+1412"/>
-      <source>Preview window on desktop</source>
-      <translation type="unfinished">Previzualizare fereastră pe desktop</translation>
-    </message>
-    <message>
-      <location line="-2413"/>
-      <location line="+1002"/>
-      <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
-      <translation type="unfinished">Evidențiază și afișează fereastra propriu-zisă în spațiul de lucru atunci când treci cu cursorul peste previzualizările din dock</translation>
-    </message>
-    <message>
-      <location line="-996"/>
+      <location line="-2447"/>
       <source>Component background</source>
-      <translation type="unfinished">Fundal componentă</translation>
+      <translation>Fundal componentă</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Render a solid background behind the GitHub activity widget</source>
-      <translation type="unfinished">Redă un fundal solid în spatele widget-ului de activitate GitHub</translation>
+      <translation>Redă un fundal solid în spatele widget-ului de activitate GitHub</translation>
     </message>
     <message>
       <location line="+1"/>
-      <location line="+285"/>
-      <location line="+2197"/>
+      <location line="+278"/>
+      <location line="+2174"/>
       <source>GitHub</source>
-      <translation type="unfinished">GitHub</translation>
+      <translation>GitHub</translation>
     </message>
     <message>
-      <location line="-2476"/>
+      <location line="-2446"/>
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -13996,15 +13865,15 @@
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+96"/>
-      <location line="+2204"/>
+      <location line="+89"/>
+      <location line="+2181"/>
       <source>Greeter</source>
-      <translation type="unfinished">Salutor</translation>
+      <translation>Salutor</translation>
     </message>
     <message>
-      <location line="-2436"/>
+      <location line="-2406"/>
       <source>Inverted</source>
-      <translation type="unfinished">Inversat</translation>
+      <translation>Inversat</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -14024,662 +13893,90 @@
     <message>
       <location line="+7"/>
       <source>Switch media according to time of day or cycle through a slideshow</source>
-      <translation type="unfinished">Comutați media în funcție de ora zilei sau a ciclului printr-un slideshow</translation>
+      <translation>Comutați media în funcție de ora zilei sau a ciclului printr-un slideshow</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Morning Media</source>
-      <translation type="unfinished">Media de dimineață</translation>
+      <translation>Media de dimineață</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Morning start time</source>
-      <translation type="unfinished">Timpul de începere dimineața</translation>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Afternoon Media</source>
-      <translation type="unfinished">Media după-amiaza</translation>
+      <translation>Timpul de începere dimineața</translation>
     </message>
     <message>
       <location line="+6"/>
-      <source>Afternoon start time</source>
-      <translation type="unfinished">Timp de începere după amiază</translation>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Evening Media</source>
-      <translation type="unfinished">Media de seară</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Evening start time</source>
-      <translation type="unfinished">Ora începerii seară</translation>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Night Media</source>
-      <translation type="unfinished">Media de noapte</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Night start time</source>
-      <translation type="unfinished">Începutul nopții</translation>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Slide interval</source>
-      <translation type="unfinished">Interval glisare</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>%1 seconds</source>
-      <translation type="unfinished">%1 secunde</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Random shuffle</source>
-      <translation type="unfinished">Amestecare aleatorie</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Pick random media instead of cycling sequentially</source>
-      <translation type="unfinished">Alege secvenţial media aleatoare în loc de bicicletă</translation>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Material icon name for the bar widget</source>
-      <translation type="unfinished">Nume pictogramă material pentru widget-ul din bară</translation>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Auto-hide when inactive</source>
-      <translation type="unfinished">Ascundere automată când este inactiv</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Hide the widget when Keep Awake is off</source>
-      <translation type="unfinished">Ascunde widget-ul când Păstrează treaz este oprit</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Keep Awake</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Render a solid background behind the widget</source>
-      <translation type="unfinished">Afișează un fundal uniform în spatele widgetului</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+389"/>
-      <source>Media</source>
-      <translation type="unfinished">Media</translation>
-    </message>
-    <message>
-      <location line="-425"/>
-      <source>Display animated frequency bars next to the title</source>
-      <translation type="unfinished">Afișare bare de frecvență animate lângă titlu</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Inverted text direction</source>
-      <translation type="unfinished">Direcție text inversat</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Rotate the title the opposite way when the bar is vertical</source>
-      <translation type="unfinished">Rotește titlul în sens opus atunci când bara este verticală</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Hide the widget when no media source is available</source>
-      <translation type="unfinished">Ascunde widget-ul când nici o sursă media nu este disponibilă</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show title</source>
-      <translation type="unfinished">Afișează titlul</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the track title in the bar, otherwise show an icon</source>
-      <translation type="unfinished">Afișează titlul piesei în bară, altfel afișează o pictogramă</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Character count before the track title is cut off</source>
-      <translation type="unfinished">Numărul de caractere înainte de întreruperea titlului piesei</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Ignored players</source>
-      <translation type="unfinished">Player-e ignorate</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Player names to skip, comma-separated; empty follows everything</source>
-      <translation type="unfinished">Numele playere-lor care trebuie omise, separate prin virgulă; dacă câmpul este gol, se aplică toate opțiunile</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Pill style</source>
-      <translation type="unfinished">Stil pastilă</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Choose the shape of the specific pills</source>
-      <translation type="unfinished">Alege forma anumitor pastile</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+367"/>
-      <location line="+1905"/>
-      <source>Performance</source>
-      <translation type="unfinished">Performanță</translation>
-    </message>
-    <message>
-      <location line="-2288"/>
-      <source>Show values</source>
-      <translation type="unfinished">Arată valorile</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the value next to the icon in each pill</source>
-      <translation type="unfinished">Arată valoarea lângă pictogramă în fiecare pastilă</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Style</source>
-      <translation type="unfinished">Stil</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Speed icon or a stat pill in the panel</source>
-      <translation type="unfinished">Pictograma de viteză sau o pastilă de statistici în panou</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Metric</source>
-      <translation type="unfinished">Metric</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Stat shown in the bar, the full data is in the popout</source>
-      <translation type="unfinished">Statistica este afișată în graficul cu bare, iar datele complete se găsesc în fereastra pop-up</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Enable per-element offsets</source>
-      <translation type="unfinished">Activare offset-uri pe element</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Customize preview scale and font for each popout type</source>
-      <translation type="unfinished">Personalizați scara de previzualizare și fontul pentru fiecare tip de poput</translation>
-    </message>
-    <message>
-      <location line="+24"/>
-      <location line="+394"/>
-      <source>Battery</source>
-      <translation type="unfinished">Baterie</translation>
-    </message>
-    <message>
-      <location line="-388"/>
-      <location line="+225"/>
-      <location line="+1"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <source>Bluetooth</source>
-      <translation type="unfinished">Bluetooth</translation>
-    </message>
-    <message>
-      <location line="-216"/>
-      <source>Lock status</source>
-      <translation type="unfinished">Stare blocare</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+388"/>
-      <location line="+1054"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+6"/>
-      <source>Network</source>
-      <translation type="unfinished">Rețea</translation>
-    </message>
-    <message>
-      <location line="-1480"/>
-      <location line="+1585"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+6"/>
-      <source>Notifications</source>
-      <translation type="unfinished">Notificări</translation>
-    </message>
-    <message>
-      <location line="-1599"/>
-      <source>Peripheral battery</source>
-      <translation type="unfinished">Baterie periferică</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Tray menu</source>
-      <translation type="unfinished">Meniu de tavă</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Wireless password</source>
-      <translation type="unfinished">Parolă Wireless</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+2162"/>
-      <location line="+203"/>
-      <source>Now playing</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-2359"/>
-      <source>Show screenshot buttons</source>
-      <translation type="unfinished">Afișare butoane captură ecran</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show region/window/screen capture buttons</source>
-      <translation type="unfinished">Afișare butoane regiune/fereastră/ecran</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+2532"/>
-      <source>Screen Capture</source>
-      <translation type="unfinished">Captură de ecran</translation>
-    </message>
-    <message>
-      <location line="-2541"/>
-      <source>Show recording buttons</source>
-      <translation type="unfinished">Afișare butoane de înregistrare</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show region/screen recording buttons</source>
-      <translation type="unfinished">Afișare butoane de înregistrare regiune/ecran</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show folder shortcuts</source>
-      <translation type="unfinished">Arată comenzi rapide pentru dosare</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show buttons to open screenshots/recordings folders</source>
-      <translation type="unfinished">Arată butoane pentru a deschide dosarele capturi de ecran/înregistrări</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Toggle &amp; rearrange</source>
-      <translation type="unfinished">Comutare și rearanjare</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <location line="+7"/>
-      <location line="+2098"/>
-      <source>Status icons</source>
-      <translation type="unfinished">Pictograme de stare</translation>
-    </message>
-    <message>
-      <location line="-2100"/>
-      <location line="+1377"/>
-      <source>Wi-Fi</source>
-      <translation type="unfinished">Wi-Fi</translation>
-    </message>
-    <message>
-      <location line="-1376"/>
-      <source>Show the Wi-Fi icon alongside the network icon</source>
-      <translation type="unfinished">Afișează pictograma Wi-Fi alături de pictograma rețelei</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Tray style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Choose between the overflow box and expanding inline on the bar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+7"/>
-      <location line="+2059"/>
-      <source>Tray</source>
-      <translation type="unfinished">Tavă</translation>
-    </message>
-    <message>
-      <location line="-2067"/>
-      <source>Compact</source>
-      <translation type="unfinished">Compact</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show the tray menu popout when hovering</source>
-      <translation type="unfinished">Arată pagina din meniu a tăviței când plutește</translation>
-    </message>
-    <message>
-      <location line="-1"/>
-      <source>Popout on hover</source>
-      <translation type="unfinished">Poub la plutire</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show update indicator</source>
-      <translation type="unfinished">Arată indicator de actualizare</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <location line="+7"/>
-      <location line="+2102"/>
-      <location line="+313"/>
-      <location line="+6"/>
-      <location line="+7"/>
-      <location line="+6"/>
-      <source>Updates</source>
-      <translation type="unfinished">Actualizări</translation>
-    </message>
-    <message>
-      <location line="-2436"/>
-      <source>Turn on update checking</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <location line="+974"/>
-      <source>Temperature</source>
-      <translation type="unfinished">Temperatură</translation>
-    </message>
-    <message>
-      <location line="-973"/>
-      <location line="+974"/>
-      <source>Units for weather temperatures</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-973"/>
-      <location line="+7"/>
-      <location line="+182"/>
-      <location line="+1892"/>
-      <source>Weather</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-2076"/>
-      <source>Location</source>
-      <translation type="unfinished">Locație</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Shown</source>
-      <translation type="unfinished">Afișat</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Number of workspaces displayed</source>
-      <translation type="unfinished">Numărul de spații de lucru afișate</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+7"/>
-      <location line="+1946"/>
-      <location line="+195"/>
-      <source>Workspaces</source>
-      <translation type="unfinished">Spaţii de lucru</translation>
-    </message>
-    <message>
-      <location line="-2194"/>
-      <source>Active indicator</source>
-      <translation type="unfinished">Indicator activ</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Active trail</source>
-      <translation type="unfinished">Traseu activ</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Occupied background</source>
-      <translation type="unfinished">Fundal ocupat</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Draw each workspace as a material shape or as its number</source>
-      <translation type="unfinished">Desenează fiecare spațiu de lucru ca formă materială sau ca număr</translation>
-    </message>
-    <message>
-      <location line="-1"/>
-      <source>Indicator style</source>
-      <translation type="unfinished">Stil indicator</translation>
-    </message>
-    <message>
-      <location line="-1047"/>
-      <source>%1 installed</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+25"/>
-      <source>KDE text size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Shell font scale</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Only affects the shell</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>KDE accessibility settings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Zoom, filters, and their shortcuts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+85"/>
-      <source>OpenAI</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+61"/>
-      <source>Show Caelestia mode</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
-      <source>Bezel blend</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Paint the shell pure black so it disappears into the display bezel</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+25"/>
-      <source>Background blur</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>High quality blur masks</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Off uses KWin&apos;s faster blur</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Blur corner quality</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Higher values cost frames</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Animations</source>
-      <translation type="unfinished">Animații</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Animate the shell&apos;s surfaces as they open, move and close</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Animation speed</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Multiplier applied to every animation duration</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Pixels. Set to 0 for a borderless look</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+31"/>
-      <source>Force system defaults</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Browse installed apps, set favorites and hidden</source>
-      <translation type="unfinished">Răsfoiți aplicațiile instalate, setați favorite și ascunse</translation>
-    </message>
-    <message>
-      <location line="+59"/>
-      <source>Show inactive devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Notification and feedback sounds</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Applications that send nothing, or send without a sound</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+101"/>
-      <source>Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Render a solid background behind the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Magnify on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Grow the icons under the pointer, like the floating dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Show the badge count, progress, and urgency an app publishes on its icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Filter by current virtual desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Whether an app&apos;s windows share one icon, put only the first window on the pinned icon, or each get their own</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+1002"/>
-      <source>Preview on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1001"/>
-      <location line="+1002"/>
-      <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-937"/>
       <source>Morning greeting</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+6"/>
+      <source>Afternoon Media</source>
+      <translation>Media după-amiaza</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Afternoon start time</source>
+      <translation>Timp de începere după amiază</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Afternoon greeting</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+6"/>
+      <source>Evening Media</source>
+      <translation>Media de seară</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Evening start time</source>
+      <translation>Ora începerii seară</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Evening greeting</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+6"/>
+      <source>Night Media</source>
+      <translation>Media de noapte</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Night start time</source>
+      <translation>Începutul nopții</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Night greeting</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+6"/>
+      <source>Slide interval</source>
+      <translation>Interval glisare</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>%1 seconds</source>
+      <translation>%1 secunde</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Random shuffle</source>
+      <translation>Amestecare aleatorie</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Pick random media instead of cycling sequentially</source>
+      <translation>Alege secvenţial media aleatoare în loc de bicicletă</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Slideshow greeting</source>
       <translation type="unfinished"/>
     </message>
@@ -14694,14 +13991,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Material icon name for the bar widget</source>
+      <translation>Nume pictogramă material pentru widget-ul din bară</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Add media folder</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
       <source>Select a folder containing images, GIFs, or videos</source>
-      <translation type="unfinished">Selectați un dosar care conține imagini, GIF-uri sau videoclipuri</translation>
+      <translation>Selectați un dosar care conține imagini, GIF-uri sau videoclipuri</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -14711,15 +14013,139 @@
     <message>
       <location line="+1"/>
       <source>Select specific image, GIF, or video file to include</source>
-      <translation type="unfinished">Selectați o anumită imagine, GIF, sau fișier video pentru a include</translation>
+      <translation>Selectați o anumită imagine, GIF, sau fișier video pentru a include</translation>
     </message>
     <message>
-      <location line="+20"/>
-      <source>Show visualizer</source>
+      <location line="+6"/>
+      <source>Auto-hide when inactive</source>
+      <translation>Ascundere automată când este inactiv</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Hide the widget when Keep Awake is off</source>
+      <translation>Ascunde widget-ul când Păstrează treaz este oprit</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Keep Awake</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+72"/>
+      <location line="+6"/>
+      <source>Render a solid background behind the widget</source>
+      <translation>Afișează un fundal uniform în spatele widgetului</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <source>Media</source>
+      <translation>Media</translation>
+    </message>
+    <message>
+      <location line="-29"/>
+      <source>Hide the widget when no media source is available</source>
+      <translation>Ascunde widget-ul când nici o sursă media nu este disponibilă</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show title</source>
+      <translation>Afișează titlul</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show the track title and source in the horizontal bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show controls</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show previous, play/pause, and next buttons in the bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Character count before the track title is cut off</source>
+      <translation>Numărul de caractere înainte de întreruperea titlului piesei</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Ignored players</source>
+      <translation>Player-e ignorate</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Player names to skip, comma-separated; empty follows everything</source>
+      <translation>Numele playere-lor care trebuie omise, separate prin virgulă; dacă câmpul este gol, se aplică toate opțiunile</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Pill style</source>
+      <translation>Stil pastilă</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Choose the shape of the specific pills</source>
+      <translation>Alege forma anumitor pastile</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+2249"/>
+      <source>Performance</source>
+      <translation>Performanță</translation>
+    </message>
+    <message>
+      <location line="-2265"/>
+      <source>Show values</source>
+      <translation>Arată valorile</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show the value next to the icon in each pill</source>
+      <translation>Arată valoarea lângă pictogramă în fiecare pastilă</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Style</source>
+      <translation>Stil</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Speed icon or a stat pill in the panel</source>
+      <translation>Pictograma de viteză sau o pastilă de statistici în panou</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Metric</source>
+      <translation>Metric</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Stat shown in the bar, the full data is in the popout</source>
+      <translation>Statistica este afișată în graficul cu bare, iar datele complete se găsesc în fereastra pop-up</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Enable per-element offsets</source>
+      <translation>Activare offset-uri pe element</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Customize preview scale and font for each popout type</source>
+      <translation>Personalizați scara de previzualizare și fontul pentru fiecare tip de poput</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -14739,93 +14165,357 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+27"/>
+      <location line="-67"/>
+      <location line="+387"/>
+      <source>Battery</source>
+      <translation>Baterie</translation>
+    </message>
+    <message>
+      <location line="-381"/>
+      <location line="+225"/>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <source>Bluetooth</source>
+      <translation>Bluetooth</translation>
+    </message>
+    <message>
+      <location line="-216"/>
+      <source>Lock status</source>
+      <translation>Stare blocare</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+381"/>
+      <location line="+1026"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+6"/>
+      <source>Network</source>
+      <translation>Rețea</translation>
+    </message>
+    <message>
+      <location line="-1445"/>
+      <location line="+1550"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+6"/>
+      <source>Notifications</source>
+      <translation>Notificări</translation>
+    </message>
+    <message>
+      <location line="-1564"/>
+      <source>Peripheral battery</source>
+      <translation>Baterie periferică</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Tray menu</source>
+      <translation>Meniu de tavă</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Wireless password</source>
+      <translation>Parolă Wireless</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+2139"/>
+      <location line="+203"/>
+      <source>Now playing</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-2336"/>
+      <source>Show screenshot buttons</source>
+      <translation>Afișare butoane captură ecran</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show region/window/screen capture buttons</source>
+      <translation>Afișare butoane regiune/fereastră/ecran</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+2509"/>
+      <source>Screen Capture</source>
+      <translation>Captură de ecran</translation>
+    </message>
+    <message>
+      <location line="-2518"/>
+      <source>Show recording buttons</source>
+      <translation>Afișare butoane de înregistrare</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show region/screen recording buttons</source>
+      <translation>Afișare butoane de înregistrare regiune/ecran</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show folder shortcuts</source>
+      <translation>Arată comenzi rapide pentru dosare</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show buttons to open screenshots/recordings folders</source>
+      <translation>Arată butoane pentru a deschide dosarele capturi de ecran/înregistrări</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Toggle &amp; rearrange</source>
+      <translation>Comutare și rearanjare</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Rearranging moved to Toggle &amp; rearrange</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+52"/>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+2075"/>
+      <source>Status icons</source>
+      <translation>Pictograme de stare</translation>
+    </message>
+    <message>
+      <location line="-2077"/>
+      <location line="+1342"/>
+      <source>Wi-Fi</source>
+      <translation>Wi-Fi</translation>
+    </message>
+    <message>
+      <location line="-1341"/>
+      <source>Show the Wi-Fi icon alongside the network icon</source>
+      <translation>Afișează pictograma Wi-Fi alături de pictograma rețelei</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Tray style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Choose between the overflow box and expanding inline on the bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+7"/>
+      <location line="+2036"/>
+      <source>Tray</source>
+      <translation>Tavă</translation>
+    </message>
+    <message>
+      <location line="-2050"/>
+      <location line="+569"/>
+      <source>Recolor icons</source>
+      <translation>Pictograme Recolor</translation>
+    </message>
+    <message>
+      <location line="-563"/>
+      <source>Compact</source>
+      <translation>Compact</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Popout on hover</source>
+      <translation>Poub la plutire</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show the tray menu popout when hovering</source>
+      <translation>Arată pagina din meniu a tăviței când plutește</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show update indicator</source>
+      <translation>Arată indicator de actualizare</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+2079"/>
+      <location line="+313"/>
+      <location line="+6"/>
+      <location line="+7"/>
+      <location line="+6"/>
+      <source>Updates</source>
+      <translation>Actualizări</translation>
+    </message>
+    <message>
+      <location line="-2413"/>
+      <source>Turn on update checking</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Periodic checks and the indicator are off</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+14"/>
-      <source>Set the weather location</source>
-      <translation type="unfinished">Setează locația meteo</translation>
+      <location line="+6"/>
+      <location line="+932"/>
+      <source>Temperature</source>
+      <translation>Temperatură</translation>
     </message>
     <message>
-      <location line="+38"/>
+      <location line="-931"/>
+      <location line="+932"/>
+      <source>Units for weather temperatures</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-931"/>
+      <location line="+7"/>
+      <location line="+262"/>
+      <location line="+1789"/>
+      <source>Weather</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-2053"/>
+      <source>Location</source>
+      <translation>Locație</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Set the weather location</source>
+      <translation>Setează locația meteo</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Shown</source>
+      <translation>Afișat</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Number of workspaces displayed</source>
+      <translation>Numărul de spații de lucru afișate</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+7"/>
+      <location line="+1923"/>
+      <location line="+195"/>
+      <source>Workspaces</source>
+      <translation>Spaţii de lucru</translation>
+    </message>
+    <message>
+      <location line="-2171"/>
+      <source>Active indicator</source>
+      <translation>Indicator activ</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Active trail</source>
+      <translation>Traseu activ</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Occupied background</source>
+      <translation>Fundal ocupat</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Indicator style</source>
+      <translation>Stil indicator</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Draw each workspace as a material shape or as its number</source>
+      <translation>Desenează fiecare spațiu de lucru ca formă materială sau ca număr</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Show windows</source>
-      <translation type="unfinished">Arată ferestrele</translation>
+      <translation>Arată ferestrele</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show icons of open windows on each workspace</source>
-      <translation type="unfinished">Arată pictogramele ferestrelor deschise pe fiecare spațiu de lucru</translation>
+      <translation>Arată pictogramele ferestrelor deschise pe fiecare spațiu de lucru</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Show unoccupied</source>
-      <translation type="unfinished">Arată neocupat</translation>
+      <translation>Arată neocupat</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show workspaces that are inactive and empty</source>
-      <translation type="unfinished">Arată spațiile de lucru care sunt inactive și goale</translation>
+      <translation>Arată spațiile de lucru care sunt inactive și goale</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Windows on special workspaces</source>
-      <translation type="unfinished">Ferestre pe spații de lucru speciale</translation>
+      <translation>Ferestre pe spații de lucru speciale</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max window icons</source>
-      <translation type="unfinished">Iconițe maxime ale ferestrei</translation>
+      <translation>Iconițe maxime ale ferestrei</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Per monitor</source>
-      <translation type="unfinished">Per ecran</translation>
+      <translation>Per ecran</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hide workspaces not on the current monitor</source>
-      <translation type="unfinished">Ascunde spațiile de lucru care nu sunt pe monitorul curent</translation>
+      <translation>Ascunde spațiile de lucru care nu sunt pe monitorul curent</translation>
     </message>
     <message>
       <location line="+12"/>
-      <location line="+1630"/>
+      <location line="+1595"/>
       <source>Discoverable</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1629"/>
+      <location line="-1594"/>
       <source>Allow nearby devices to find this one</source>
-      <translation type="unfinished">Permite dispozitivelor din apropiere să le găsească pe acestea</translation>
+      <translation>Permite dispozitivelor din apropiere să le găsească pe acestea</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Pairable</source>
-      <translation type="unfinished">Asociabil</translation>
+      <translation>Asociabil</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Allow nearby devices to pair with this one</source>
-      <translation type="unfinished">Permite dispozitivelor din apropiere să se asocieze cu acesta</translation>
+      <translation>Permite dispozitivelor din apropiere să se asocieze cu acesta</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+649"/>
+      <location line="+607"/>
       <source>Name</source>
-      <translation type="unfinished">Nume</translation>
+      <translation>Nume</translation>
     </message>
     <message>
-      <location line="-648"/>
+      <location line="-606"/>
       <location line="+6"/>
       <location line="+7"/>
       <source>Calendar</source>
-      <translation type="unfinished">Calendar</translation>
+      <translation>Calendar</translation>
     </message>
     <message>
       <location line="-8"/>
@@ -14858,7 +14548,7 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Clipboard</source>
-      <translation type="unfinished">Clipboard</translation>
+      <translation>Clipboard</translation>
     </message>
     <message>
       <location line="-16"/>
@@ -14892,36 +14582,27 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+296"/>
-      <location line="+560"/>
-      <location line="+512"/>
+      <location line="+272"/>
+      <location line="+542"/>
+      <location line="+519"/>
       <location line="+328"/>
       <location line="+21"/>
-      <location line="+571"/>
+      <location line="+583"/>
       <source>Enabled</source>
-      <translation type="unfinished">Activat</translation>
+      <translation>Activat</translation>
     </message>
     <message>
-      <location line="-2281"/>
-      <location line="+908"/>
-      <location line="+1380"/>
-      <source>Reveal when the cursor reaches the screen edge</source>
-      <translation type="unfinished">Arată când cursorul ajunge la marginea ecranului</translation>
-    </message>
-    <message>
-      <location line="-2294"/>
+      <location line="-2264"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+5"/>
-      <location line="+1"/>
+      <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
-      <location line="+7"/>
-      <location line="+7"/>
+      <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+7"/>
@@ -14931,177 +14612,156 @@
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
       <source>Dashboard</source>
-      <translation type="unfinished">Panou</translation>
+      <translation>Panou</translation>
     </message>
     <message>
-      <location line="-156"/>
-      <location line="+908"/>
+      <location line="-132"/>
+      <location line="+873"/>
       <location line="+503"/>
       <location line="+27"/>
       <location line="+280"/>
-      <location line="+282"/>
+      <location line="+294"/>
       <location line="+288"/>
       <source>Show on hover</source>
-      <translation type="unfinished">Arată în cursor</translation>
+      <translation>Arată în cursor</translation>
     </message>
     <message>
-      <location line="-2281"/>
-      <source>Dashboard profile picture shape</source>
-      <translation type="unfinished">Forma imaginii tabloului de bord</translation>
+      <location line="-2264"/>
+      <location line="+873"/>
+      <location line="+1392"/>
+      <source>Reveal when the cursor reaches the screen edge</source>
+      <translation>Arată când cursorul ajunge la marginea ecranului</translation>
     </message>
     <message>
-      <location line="+1"/>
-      <source>Choose the shape of the profile picture on the dashboard</source>
-      <translation type="unfinished">Alegeți forma imaginii de profil din tabloul de bord</translation>
+      <location line="-2259"/>
+      <location line="+920"/>
+      <location line="+1345"/>
+      <source>Hover trigger depth</source>
+      <translation>Adâncimea de declanșare la trecerea cursorului</translation>
+    </message>
+    <message>
+      <location line="-2264"/>
+      <source>Distance in from the screen edge that opens the dashboard</source>
+      <translation>Distanța de la marginea ecranului care deschide tabloul de bord</translation>
     </message>
     <message>
       <location line="+6"/>
+      <location line="+920"/>
+      <location line="+1345"/>
+      <source>Hover trigger width</source>
+      <translation>Lățimea declanșatorului la trecerea cursorului</translation>
+    </message>
+    <message>
+      <location line="-2264"/>
+      <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
+      <translation>Cât din marginea de sus deschide tabloul de bord, ca procent din lățimea sa</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+456"/>
+      <location line="+464"/>
+      <location line="+476"/>
+      <location line="+280"/>
+      <location line="+589"/>
+      <source>Drag threshold</source>
+      <translation>Prag de tragere</translation>
+    </message>
+    <message>
+      <location line="-2264"/>
+      <source>Pixels dragged before the dashboard opens</source>
+      <translation>Pixeli trăgaţi înainte de deschiderea tabloului de bord</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Enable Tab</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1027"/>
+      <source>Profile picture shape</source>
+      <translation>Forma imaginii de profil</translation>
+    </message>
+    <message>
+      <location line="-1021"/>
       <source>Show clock seconds</source>
-      <translation type="unfinished">Arată secunde ceas</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display seconds below the clock in the dashboard</source>
-      <translation type="unfinished">Afişare secunde sub ceas în tabloul de bord</translation>
-    </message>
-    <message>
-      <location line="+30"/>
-      <source>Notes</source>
-      <translation type="unfinished">Notițe</translation>
+      <translation>Arată secunde ceas</translation>
     </message>
     <message>
       <location line="+6"/>
-      <source>Terminal</source>
-      <translation type="unfinished">Terminal</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Apply system theme colors to the media GIF</source>
-      <translation type="unfinished">Aplică culoarea de sistem la media GIF</translation>
-    </message>
-    <message>
-      <location line="-1"/>
-      <source>Recolor media GIF</source>
-      <translation type="unfinished">GIF media Recolor</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Replace the media GIF with audio-reactive material shapes</source>
-      <translation type="unfinished">Înlocuiți GIF media cu forme de material audio-reactiv</translation>
+      <source>Media player flair</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1433"/>
-      <source>Ambient color mode</source>
-      <translation type="unfinished">Modul de culoare ambientală</translation>
+      <source>Recolor custom media</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1427"/>
-      <location line="+1433"/>
-      <source>Ambient glow opacity</source>
-      <translation type="unfinished">Opacitate strălucire ambientală</translation>
+      <location line="+6"/>
+      <source>Media file</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1427"/>
-      <source>Welcome splash</source>
-      <translation type="unfinished">Bine ai venit</translation>
+      <location line="+6"/>
+      <source>Welcome message</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Glow opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Update interval</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Show a welcome message on the dashboard</source>
-      <translation type="unfinished">Arată un mesaj de bun venit pe tabloul de bord</translation>
+      <source>Milliseconds</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+12"/>
-      <location line="+1551"/>
+      <location line="+1523"/>
       <source>GPU</source>
-      <translation type="unfinished">GPU</translation>
+      <translation>GPU</translation>
     </message>
     <message>
-      <location line="-1545"/>
+      <location line="-1517"/>
       <source>CPU</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
       <source>Memory</source>
-      <translation type="unfinished">Memorie</translation>
+      <translation>Memorie</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1707"/>
+      <location line="+1679"/>
       <source>Storage</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1695"/>
-      <location line="+836"/>
-      <location line="+1333"/>
-      <source>Hover trigger depth</source>
-      <translation type="unfinished">Adâncimea de declanșare la trecerea cursorului</translation>
-    </message>
-    <message>
-      <location line="-2168"/>
-      <source>Distance in from the screen edge that opens the dashboard</source>
-      <translation type="unfinished">Distanța de la marginea ecranului care deschide tabloul de bord</translation>
+      <location line="-1661"/>
+      <source>Notes</source>
+      <translation>Notițe</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+836"/>
-      <location line="+1333"/>
-      <source>Hover trigger width</source>
-      <translation type="unfinished">Lățimea declanșatorului la trecerea cursorului</translation>
-    </message>
-    <message>
-      <location line="-2168"/>
-      <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
-      <translation type="unfinished">Cât din marginea de sus deschide tabloul de bord, ca procent din lățimea sa</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+253"/>
-      <location line="+583"/>
-      <location line="+476"/>
-      <location line="+280"/>
-      <location line="+577"/>
-      <source>Drag threshold</source>
-      <translation type="unfinished">Prag de tragere</translation>
-    </message>
-    <message>
-      <location line="-2168"/>
-      <source>Pixels dragged before the dashboard opens</source>
-      <translation type="unfinished">Pixeli trăgaţi înainte de deschiderea tabloului de bord</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Media refresh</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>How often the media position updates (ms)</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>System stats refresh</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>CPU, memory and GPU update interval (seconds)</source>
-      <translation type="unfinished"/>
+      <source>Terminal</source>
+      <translation>Terminal</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Invert colors</source>
-      <translation type="unfinished">Inversează culori</translation>
+      <translation>Inversează culori</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15117,28 +14777,28 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Desktop Addons</source>
-      <translation type="unfinished">Suplimente desktop</translation>
+      <translation>Suplimente desktop</translation>
     </message>
     <message>
       <location line="-69"/>
-      <location line="+184"/>
+      <location line="+292"/>
       <source>Alignment</source>
-      <translation type="unfinished">Aliniere</translation>
+      <translation>Aliniere</translation>
     </message>
     <message>
-      <location line="-178"/>
+      <location line="-286"/>
       <source>Auto-hide lyrics</source>
-      <translation type="unfinished">Ascundere automată versuri</translation>
+      <translation>Ascundere automată versuri</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hide lyrics when a window is open</source>
-      <translation type="unfinished">Ascunde versurile când este deschisă o fereastră</translation>
+      <translation>Ascunde versurile când este deschisă o fereastră</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Enable Visualizer</source>
-      <translation type="unfinished">Activare vizualizator</translation>
+      <translation>Activare vizualizator</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15146,7 +14806,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+6"/>
+      <source>Center gap</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Space left between the two halves of the visualizer</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Engine</source>
       <translation type="unfinished"/>
     </message>
@@ -15158,32 +14828,32 @@
     <message>
       <location line="+6"/>
       <source>Profile</source>
-      <translation type="unfinished">Profil</translation>
+      <translation>Profil</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Visualizer layout and style preset</source>
-      <translation type="unfinished">Presetări pentru aspectul și stilul vizualizatorului</translation>
+      <translation>Presetări pentru aspectul și stilul vizualizatorului</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Auto-hide visualizer</source>
-      <translation type="unfinished">Ascunde automat vizualizatorul</translation>
+      <translation>Ascunde automat vizualizatorul</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hide visualizer when a window is maximized on active workspace</source>
-      <translation type="unfinished">Ascunde vizualizatorul atunci când o fereastră este maximizată pe spațiul de lucru activ</translation>
+      <translation>Ascunde vizualizatorul atunci când o fereastră este maximizată pe spațiul de lucru activ</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Hide on all monitors</source>
-      <translation type="unfinished">Ascunde pe toate ecranele</translation>
+      <translation>Ascunde pe toate ecranele</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Also hide on all other monitors if disabled by a window</source>
-      <translation type="unfinished">Ascunde pe toate celelalte monitoare dacă sunt dezactivate de o fereastră</translation>
+      <translation>Ascunde pe toate celelalte monitoare dacă sunt dezactivate de o fereastră</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15198,15 +14868,20 @@
     <message>
       <location line="+6"/>
       <source>Auto-hide media shapes</source>
-      <translation type="unfinished">Ascundere automată a formelor media</translation>
+      <translation>Ascundere automată a formelor media</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hide media shapes when a window is open</source>
-      <translation type="unfinished">Ascunde formele media atunci când o fereastră este deschisă</translation>
+      <translation>Ascunde formele media atunci când o fereastră este deschisă</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Disable Quickshell desktop</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Turn off desktop icons, widgets and the wallpaper so Plasma&apos;s own desktop takes over</source>
       <translation type="unfinished"/>
     </message>
@@ -15222,12 +14897,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-36"/>
+      <location line="-37"/>
+      <source>Show desktop icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Enable icons for Caelestia desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Material You icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Override the KDE icon theme for desktop icons only</source>
       <translation type="unfinished"/>
     </message>
@@ -15252,12 +14937,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Desktop icon size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Ctrl+scroll on the desktop also changes it</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Arrange icons automatically</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Keep desktop icons packed; dragging one reorders the rest</source>
       <translation type="unfinished"/>
     </message>
@@ -15278,17 +14973,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Scale</source>
+      <translation>Scala</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>How large everything is drawn</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1"/>
-      <source>Scale</source>
-      <translation type="unfinished">Scala</translation>
-    </message>
-    <message>
-      <location line="+7"/>
+      <location line="+6"/>
       <source>Rotation</source>
       <translation type="unfinished"/>
     </message>
@@ -15303,40 +14998,167 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>High dynamic range, and the wide color gamut that goes with it</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Mouse &amp; touchpad</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Speed, tap to click, natural scrolling</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Keyboard</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Enable dock panel</source>
+      <location line="+1"/>
+      <source>Repeat rate, layouts, advanced settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <location line="+1649"/>
+      <location line="+6"/>
+      <source>Window grouping</source>
+      <translation>Grupare ferestre</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1491"/>
+      <source>Filter by current desktop</source>
+      <translation>Filtrează după desktop-ul curent</translation>
+    </message>
+    <message>
+      <location line="-1485"/>
+      <source>Show apps from all monitors</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Preview on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1480"/>
+      <source>Preview window on desktop</source>
+      <translation>Previzualizare fereastră pe desktop</translation>
+    </message>
+    <message>
+      <location line="-1474"/>
+      <source>Icon size</source>
+      <translation>Dimensiune pictogramă</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show app launcher icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Icon magnification on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Maximum magnification</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Launch animation style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Running indicator style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show unread badges</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <source>Show labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Label size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Fixed label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Maximum label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Sync pinned apps</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Share the same pinned applications list between Dock Panel and Bar Dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1542"/>
       <source>Screen edge</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1648"/>
+      <location line="-1541"/>
       <source>Position of the floating dock on the screen</source>
       <translation type="unfinished"/>
     </message>
     <message>
+      <location line="+1"/>
       <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <source>Dock panel settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-99"/>
       <source>Placement along the chosen screen edge</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
       <source>Always visible</source>
-      <translation type="unfinished">Vizibil mereu</translation>
+      <translation>Vizibil mereu</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15344,18 +15166,28 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Intelligent auto-hide</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Only hide the dock when an open window overlaps its area</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1614"/>
+      <location line="+1507"/>
       <source>Dodge focused window only</source>
-      <translation type="unfinished">Doar fereastra focalizată</translation>
+      <translation>Doar fereastra focalizată</translation>
     </message>
     <message>
-      <location line="-1607"/>
+      <location line="-1506"/>
+      <source>Only hide when the focused window overlaps the dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Reveal on mouse hover</source>
       <translation type="unfinished"/>
     </message>
@@ -15385,23 +15217,18 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>How multiple windows of the same app share a dock icon</source>
+      <location line="+1"/>
+      <source>Keep maximized windows out of the dock&apos;s area</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Only show applications and windows belonging to the active virtual workspace</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <location line="+1524"/>
+      <location line="+6"/>
+      <location line="+1445"/>
       <source>Island mode</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1523"/>
+      <location line="-1444"/>
       <source>Detach the dock from screen edges into a floating island pill</source>
       <translation type="unfinished"/>
     </message>
@@ -15431,8 +15258,8 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Size of application icons in the dock</source>
+      <location line="+1"/>
+      <source>Thickness of the dock</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -15441,7 +15268,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Gap between the dock pill and the screen edge</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Inner padding</source>
       <translation type="unfinished"/>
     </message>
@@ -15462,116 +15294,6 @@
     </message>
     <message>
       <location line="+6"/>
-      <source>Icon magnification on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Maximum magnification</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Peak scale multiplier for hovered dock icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Running indicator style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Visual shape for active and running application indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show running indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display pips or bars below running applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show unread badges</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display notification count, progress, and urgency badges on app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show app launcher icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display an application launcher button directly on the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Apply system theme palette colors to monochrome and app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display text label next to each dock application icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Label size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Font size in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Fixed label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Use a uniform fixed width instead of adapting to text length</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fixed width in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Maximum label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Maximum width cap in pixels before truncating with ellipsis</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
       <source>Focus sessions</source>
       <translation type="unfinished"/>
     </message>
@@ -15584,12 +15306,12 @@
       <location line="+1"/>
       <location line="+7"/>
       <location line="+6"/>
-      <location line="+745"/>
+      <location line="+752"/>
       <source>Focus Sessions</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-753"/>
+      <location line="-760"/>
       <source>Follow the calendar</source>
       <translation type="unfinished"/>
     </message>
@@ -15601,12 +15323,12 @@
     <message>
       <location line="+12"/>
       <source>Enable automatically</source>
-      <translation type="unfinished">Activare automată</translation>
+      <translation>Activare automată</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Turn on game mode when a target window is focused or running</source>
-      <translation type="unfinished">Activează modul de joc când o fereastră țintă este focalizată sau rulată</translation>
+      <translation>Activează modul de joc când o fereastră țintă este focalizată sau rulată</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15626,67 +15348,67 @@
     <message>
       <location line="-56"/>
       <source>Target windows</source>
-      <translation type="unfinished">Ferestre țintă</translation>
+      <translation>Ferestre țintă</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Add or remove auto-enable targets</source>
-      <translation type="unfinished">Adaugă sau elimină obiective auto-activare</translation>
+      <translation>Adaugă sau elimină obiective auto-activare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable animations</source>
-      <translation type="unfinished">Dezactivează animațiile</translation>
+      <translation>Dezactivează animațiile</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable blur</source>
-      <translation type="unfinished">Dezactivează blur</translation>
+      <translation>Dezactivează blur</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable gaps and rounding</source>
-      <translation type="unfinished">Dezactivează golurile și rotunjește</translation>
+      <translation>Dezactivează golurile și rotunjește</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable shadows</source>
-      <translation type="unfinished">Dezactivează umbre</translation>
+      <translation>Dezactivează umbre</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable window transparency</source>
-      <translation type="unfinished">Dezactivează transparența ferestrei</translation>
+      <translation>Dezactivează transparența ferestrei</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable shell transparency</source>
-      <translation type="unfinished">Dezactivează transparența proiectil</translation>
+      <translation>Dezactivează transparența proiectil</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable toast notifications transparency</source>
-      <translation type="unfinished">Dezactivează transparența notificărilor toast</translation>
+      <translation>Dezactivează transparența notificărilor toast</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable desktop lyrics</source>
-      <translation type="unfinished">Dezactivează versurile desktop</translation>
+      <translation>Dezactivează versurile desktop</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable visualizer</source>
-      <translation type="unfinished">Dezactivează vizualizatorul</translation>
+      <translation>Dezactivează vizualizatorul</translation>
     </message>
     <message>
       <location line="+6"/>
       <location line="+1"/>
-      <location line="+526"/>
+      <location line="+533"/>
       <source>Hotspot</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-521"/>
+      <location line="-528"/>
       <location line="+2"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -15708,197 +15430,207 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Window Tiling</source>
-      <translation type="unfinished">Înclinarea ferestrei</translation>
+      <translation>Înclinarea ferestrei</translation>
     </message>
     <message>
       <location line="-134"/>
       <source>Automatically tile windows using Krohnkite</source>
-      <translation type="unfinished">Compilează automat ferestrele folosind Krohnkite</translation>
+      <translation>Compilează automat ferestrele folosind Krohnkite</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Switch Layout</source>
-      <translation type="unfinished">Schimbă aspectul</translation>
+      <translation>Schimbă aspectul</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Triggers the KWin shortcut to switch layout</source>
-      <translation type="unfinished">Declanșează scurtătura KWin pentru a schimba aspectul</translation>
+      <translation>Declanșează scurtătura KWin pentru a schimba aspectul</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Magic lamp minimize</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Enable the magic lamp effect when minimizing windows</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Gap between windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Space between tiled windows</source>
-      <translation type="unfinished">Spaţiu între ferestrele înclinate</translation>
+      <translation>Spaţiu între ferestrele înclinate</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Top Gap</source>
-      <translation type="unfinished">Deficit de sus</translation>
+      <translation>Deficit de sus</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the top screen edge</source>
-      <translation type="unfinished">Distanța de la marginea de sus a ecranului</translation>
+      <translation>Distanța de la marginea de sus a ecranului</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bottom Gap</source>
-      <translation type="unfinished">Deficit jos</translation>
+      <translation>Deficit jos</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the bottom screen edge</source>
-      <translation type="unfinished">Distanța de la marginea de jos a ecranului</translation>
+      <translation>Distanța de la marginea de jos a ecranului</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Left Gap</source>
-      <translation type="unfinished">Deficit la stânga</translation>
+      <translation>Deficit la stânga</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the left screen edge</source>
-      <translation type="unfinished">Distanța de la marginea din stânga a ecranului</translation>
+      <translation>Distanța de la marginea din stânga a ecranului</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Right Gap</source>
-      <translation type="unfinished">Deficit la dreapta</translation>
+      <translation>Deficit la dreapta</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the right screen edge</source>
-      <translation type="unfinished">Distanța de la marginea ecranului din dreapta</translation>
+      <translation>Distanța de la marginea ecranului din dreapta</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Binary Tree</source>
-      <translation type="unfinished">Copac Binar</translation>
+      <translation>Copac Binar</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Splits the screen in half recursively</source>
-      <translation type="unfinished">Împarte ecranul în jumătate recursiv</translation>
+      <translation>Împarte ecranul în jumătate recursiv</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Floating</source>
-      <translation type="unfinished">Plutind</translation>
+      <translation>Plutind</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Windows are placed freely, without tiling</source>
-      <translation type="unfinished">Ferestrele sunt plasate liber, fără înclinare</translation>
+      <translation>Ferestrele sunt plasate liber, fără înclinare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Monocle</source>
-      <translation type="unfinished">Maimuță</translation>
+      <translation>Maimuță</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Displays one window maximized at a time</source>
-      <translation type="unfinished">Afișează o fereastră maximizată în același timp</translation>
+      <translation>Afișează o fereastră maximizată în același timp</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Quarter</source>
-      <translation type="unfinished">Trimestru</translation>
+      <translation>Trimestru</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tiles windows into four equal quarters</source>
-      <translation type="unfinished">Ferestre cu dale în patru sferturi egale</translation>
+      <translation>Ferestre cu dale în patru sferturi egale</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Spiral</source>
-      <translation type="unfinished">Spirală</translation>
+      <translation>Spirală</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tiles windows in an inward-spiraling pattern</source>
-      <translation type="unfinished">Ferestre cu dale într-un model cu spirală interioară</translation>
+      <translation>Ferestre cu dale într-un model cu spirală interioară</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Spread</source>
-      <translation type="unfinished">Răspândește</translation>
+      <translation>Răspândește</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Evenly spreads all windows across the screen</source>
-      <translation type="unfinished">Stergeti seara toate ferestrele pe ecran</translation>
+      <translation>Stergeti seara toate ferestrele pe ecran</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Stacked</source>
-      <translation type="unfinished">Stivuit</translation>
+      <translation>Stivuit</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>One main window with the rest stacked below or beside</source>
-      <translation type="unfinished">O fereastră principală cu restul stivuit dedesubtul sau lângă</translation>
+      <translation>O fereastră principală cu restul stivuit dedesubtul sau lângă</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Stair</source>
-      <translation type="unfinished">Treaptă</translation>
+      <translation>Treaptă</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tiles windows descending like a staircase</source>
-      <translation type="unfinished">Ferestre descendent ca o scară</translation>
+      <translation>Ferestre descendent ca o scară</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Three Column</source>
-      <translation type="unfinished">Trei coloane</translation>
+      <translation>Trei coloane</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Splits the screen into three vertical columns</source>
-      <translation type="unfinished">Împarte ecranul în trei coloane verticale</translation>
+      <translation>Împarte ecranul în trei coloane verticale</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Tile</source>
-      <translation type="unfinished">Tilă</translation>
+      <translation>Tilă</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Standard master and stack tiling layout</source>
-      <translation type="unfinished">Aspect standard pentru maestru și stivă</translation>
+      <translation>Aspect standard pentru maestru și stivă</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Cascade</source>
-      <translation type="unfinished">Cascadă</translation>
+      <translation>Cascadă</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Windows overlap sequentially like a waterfall</source>
-      <translation type="unfinished">Se suprapun ferestrele secvențial ca o cascadă</translation>
+      <translation>Se suprapun ferestrele secvențial ca o cascadă</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Columns</source>
-      <translation type="unfinished">Coloane</translation>
+      <translation>Coloane</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Splits the screen into equal vertical columns</source>
-      <translation type="unfinished">Împarte ecranul în coloane verticale egale</translation>
+      <translation>Împarte ecranul în coloane verticale egale</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Shell language</source>
-      <translation type="unfinished">Limba Shell</translation>
+      <translation>Limba Shell</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15912,40 +15644,36 @@
     <message>
       <location line="-16"/>
       <source>System temperatures</source>
-      <translation type="unfinished">Temperaturile sistemului</translation>
+      <translation>Temperaturile sistemului</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Units for CPU and GPU temperatures</source>
-      <translation type="unfinished">Unităţi pentru temperaturile CPU şi GPU</translation>
+      <translation>Unităţi pentru temperaturile CPU şi GPU</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Data sizes</source>
-      <translation type="unfinished">Dimensiuni date</translation>
+      <translation>Dimensiuni date</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Units for data sizes and network speeds</source>
-      <translation type="unfinished">Unități pentru dimensiuni de date și viteze de rețea</translation>
+      <translation>Unități pentru dimensiuni de date și viteze de rețea</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clock format</source>
-      <translation type="unfinished">Format ceas</translation>
+      <translation>Format ceas</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>How times are shown across the shell</source>
-      <translation type="unfinished">Cât de mult sunt afișate pe carcasă</translation>
+      <translation>Cât de mult sunt afișate pe carcasă</translation>
     </message>
     <message>
-      <location line="+13"/>
-      <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-6"/>
+      <location line="+7"/>
+      <location line="+7"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+7"/>
@@ -15973,15 +15701,30 @@
       <location line="+6"/>
       <location line="+6"/>
       <source>Launcher</source>
-      <translation type="unfinished">Lansator</translation>
+      <translation>Lansator</translation>
     </message>
     <message>
-      <location line="-166"/>
+      <location line="-173"/>
+      <source>Open at OS logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open the launcher anchored to the OS logo button position</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Launcher style</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Custom avatar</source>
       <translation type="unfinished"/>
     </message>
@@ -15991,32 +15734,57 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Go back to your profile picture</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Alternative logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Use the Caelestia logo or a custom image instead of your distribution&apos;s logo</source>
-      <translation type="unfinished">Utilizați logo-ul Caelestia sau o imagine personalizată în locul logo-ului pentru distribuție&apos;</translation>
+      <translation>Utilizați logo-ul Caelestia sau o imagine personalizată în locul logo-ului pentru distribuție&apos;</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Pick custom logo</source>
-      <translation type="unfinished">Alege logo personalizat</translation>
+      <translation>Alege logo personalizat</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>KDE icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Tint custom logo</source>
-      <translation type="unfinished">Nuanță logo personalizat</translation>
+      <translation>Nuanță logo personalizat</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Apply the Material You accent color to your custom logo</source>
-      <translation type="unfinished">Aplică culoarea materialului pe care l-ai accentuat pe logo-ul tău personalizat</translation>
+      <translation>Aplică culoarea materialului pe care l-ai accentuat pe logo-ul tău personalizat</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+6"/>
+      <source>Logo size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
       <source>Browse apps when search is empty</source>
-      <translation type="unfinished">Răsfoiți aplicațiile când căutarea este goală</translation>
+      <translation>Răsfoiți aplicațiile când căutarea este goală</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Show the categorized app grid in the launcher when the search field is empty</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Search the system with KRunner</source>
       <translation type="unfinished"/>
     </message>
@@ -16028,7 +15796,7 @@
     <message>
       <location line="+6"/>
       <source>App browser layout</source>
-      <translation type="unfinished">Aspect browser aplicații</translation>
+      <translation>Aspect browser aplicații</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -16038,7 +15806,7 @@
     <message>
       <location line="+6"/>
       <source>Truncated app names</source>
-      <translation type="unfinished">Nume de aplicații trunchiate</translation>
+      <translation>Nume de aplicații trunchiate</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -16048,81 +15816,91 @@
     <message>
       <location line="+6"/>
       <source>Show power menu</source>
-      <translation type="unfinished">Arată meniul de pornire</translation>
+      <translation>Arată meniul de pornire</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Shutdown, sleep, logout, and restart from the launcher</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Max items shown</source>
-      <translation type="unfinished">Elemente maxime afisate</translation>
+      <translation>Elemente maxime afisate</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max wallpapers</source>
-      <translation type="unfinished">Max tapet</translation>
+      <translation>Max tapet</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Distance in from the screen edge that opens the launcher</source>
-      <translation type="unfinished">Distanța de la marginea ecranului care deschide lansatorul</translation>
+      <translation>Distanța de la marginea ecranului care deschide lansatorul</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>How much of the bottom edge opens the launcher, as a percentage of its width</source>
-      <translation type="unfinished">Cât din marginea de jos deschide lansatorul, ca procent din lăţimea sa</translation>
+      <translation>Cât din marginea de jos deschide lansatorul, ca procent din lăţimea sa</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Pixels dragged before the launcher opens</source>
-      <translation type="unfinished">Pixeli trași înainte ca lansatorul să se deschidă</translation>
+      <translation>Pixeli trași înainte ca lansatorul să se deschidă</translation>
     </message>
     <message>
       <location line="+6"/>
       <location line="+714"/>
       <source>Vim keybinds</source>
-      <translation type="unfinished">Taste Vim se leagă</translation>
+      <translation>Taste Vim se leagă</translation>
     </message>
     <message>
       <location line="-713"/>
       <source>Navigate results with Ctrl+hjkl</source>
-      <translation type="unfinished">Navigați rezultatele cu Ctrl+hjkl</translation>
+      <translation>Navigați rezultatele cu Ctrl+hjkl</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Enable dangerous actions</source>
-      <translation type="unfinished">Activează acțiuni periculoase</translation>
+      <translation>Activează acțiuni periculoase</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Allow actions that shut down or log out</source>
-      <translation type="unfinished">Permite acțiuni care se închid sau se deconectează</translation>
+      <translation>Permite acțiuni care se închid sau se deconectează</translation>
     </message>
     <message>
       <location line="+12"/>
       <source>Actions</source>
-      <translation type="unfinished">Acțiuni</translation>
+      <translation>Acțiuni</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Schemes</source>
-      <translation type="unfinished">Scheme</translation>
+      <translation>Scheme</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Variants</source>
-      <translation type="unfinished">Variante</translation>
+      <translation>Variante</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Wallpapers</source>
-      <translation type="unfinished">Fundal</translation>
+      <translation>Fundal</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Wallhaven</source>
-      <translation type="unfinished">Wallhaven</translation>
+      <translation>Wallhaven</translation>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+1"/>
+      <source>Download wallpapers from Wallhaven</source>
+      <translation>Descarcă imagini de fundal de pe Wallhaven</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -16132,27 +15910,42 @@
     <message>
       <location line="-16"/>
       <source>Online Wallpapers</source>
-      <translation type="unfinished">Imagini de fundal online</translation>
+      <translation>Imagini de fundal online</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Browse and download community wallpapers</source>
+      <translation>Răsfoiește și descarcă imagini de fundal create de comunitate</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Tags &amp; Filters</source>
-      <translation type="unfinished">Etichete și filtre</translation>
+      <translation>Etichete și filtre</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Organize library with custom tags</source>
+      <translation>Organizează biblioteca cu etichete personalizate</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Open skwd-wall</source>
-      <translation type="unfinished">Deschide skwd-wall</translation>
+      <translation>Deschide skwd-wall</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Launch the main wallpaper picker interface</source>
+      <translation>Lansează interfața principală a selectorului de imagini</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Sync with desktop wallpaper</source>
-      <translation type="unfinished">Sincronizare cu imaginea de fundal pe desktop</translation>
+      <translation>Sincronizare cu imaginea de fundal pe desktop</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Keep the lock screen wallpaper in sync with the desktop wallpaper</source>
-      <translation type="unfinished">Păstrați fundalul ecranului de blocare sincronizat cu imaginea de fundal a desktop-ului</translation>
+      <translation>Păstrați fundalul ecranului de blocare sincronizat cu imaginea de fundal a desktop-ului</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -16173,37 +15966,42 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Lock Screen</source>
-      <translation type="unfinished">Ecran de blocare</translation>
+      <translation>Ecran de blocare</translation>
     </message>
     <message>
       <location line="-106"/>
       <source>Lock screen wallpaper</source>
-      <translation type="unfinished">Fundal ecran de blocare</translation>
+      <translation>Fundal ecran de blocare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Blur wallpaper</source>
-      <translation type="unfinished">Blurare tapet</translation>
+      <translation>Blurare tapet</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Blur the whole wallpaper instead of only the area behind the widgets</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Fingerprint unlock</source>
-      <translation type="unfinished">Deblocare cu amprentă</translation>
+      <translation>Deblocare cu amprentă</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Allow fingerprint authentication on the lock screen</source>
-      <translation type="unfinished">Permite autentificarea cu amprentă pe ecranul de blocare</translation>
+      <translation>Permite autentificarea cu amprentă pe ecranul de blocare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Fingerprint attempts</source>
-      <translation type="unfinished">Încercări de amprentă</translation>
+      <translation>Încercări de amprentă</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tries before falling back to password</source>
-      <translation type="unfinished">Încercări înainte de a reveni la parolă</translation>
+      <translation>Încercări înainte de a reveni la parolă</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16216,134 +16014,134 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
-      <source>Profile picture shape</source>
-      <translation type="unfinished">Forma imaginii de profil</translation>
-    </message>
-    <message>
-      <location line="+1"/>
+      <location line="+7"/>
       <source>Choose the shape of the profile picture on the lock screen</source>
-      <translation type="unfinished">Alegeți forma imaginii de profil pe ecranul de blocare</translation>
+      <translation>Alegeți forma imaginii de profil pe ecranul de blocare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Rotate profile picture shape</source>
-      <translation type="unfinished">Rotește forma imaginii de profil</translation>
+      <translation>Rotește forma imaginii de profil</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Continuously rotate the profile picture shape</source>
-      <translation type="unfinished">Rotește continuu forma imaginii de profil</translation>
+      <translation>Rotește continuu forma imaginii de profil</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Lock on startup</source>
-      <translation type="unfinished">Blocare la pornire</translation>
+      <translation>Blocare la pornire</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Lock the session shortly after logging in</source>
-      <translation type="unfinished">Închide sesiunea la scurt timp după logare</translation>
+      <translation>Închide sesiunea la scurt timp după logare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Hide notifications</source>
-      <translation type="unfinished">Ascunde notificări</translation>
+      <translation>Ascunde notificări</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hide notification previews until you unlock</source>
-      <translation type="unfinished">Ascunde previzualizările notificărilor până la deblocare</translation>
+      <translation>Ascunde previzualizările notificărilor până la deblocare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Recolor logo</source>
-      <translation type="unfinished">Logo Recolor</translation>
+      <translation>Logo Recolor</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tint the lock screen artwork to match the palette</source>
-      <translation type="unfinished">Indică lucrările de pe ecranul de blocare pentru a se potrivi cu paleta</translation>
+      <translation>Indică lucrările de pe ecranul de blocare pentru a se potrivi cu paleta</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Sleep</source>
-      <translation type="unfinished">Somn</translation>
+      <translation>Somn</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show sleep action on the lock screen</source>
-      <translation type="unfinished">Arată acțiunea de somn pe ecranul de blocare</translation>
+      <translation>Arată acțiunea de somn pe ecranul de blocare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Hibernate</source>
-      <translation type="unfinished">Hibernare</translation>
+      <translation>Hibernare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show hibernate action on the lock screen</source>
-      <translation type="unfinished">Arată acțiunea hibernării pe ecranul de blocare</translation>
+      <translation>Arată acțiunea hibernării pe ecranul de blocare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Switch user</source>
-      <translation type="unfinished">Schimbă utilizatorul</translation>
+      <translation>Schimbă utilizatorul</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show switch user action on the lock screen</source>
-      <translation type="unfinished">Afișați acțiunea utilizatorului de comutare pe ecranul de blocare</translation>
+      <translation>Afișați acțiunea utilizatorului de comutare pe ecranul de blocare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Log out</source>
-      <translation type="unfinished">Deconectare</translation>
+      <translation>Deconectare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show log out action on the lock screen</source>
-      <translation type="unfinished">Arată acțiunea de deconectare pe ecranul de blocare</translation>
+      <translation>Arată acțiunea de deconectare pe ecranul de blocare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Restart</source>
-      <translation type="unfinished">Repornire</translation>
+      <translation>Repornire</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show restart action on the lock screen</source>
-      <translation type="unfinished">Arată acțiunea de repornire pe ecranul de blocare</translation>
+      <translation>Arată acțiunea de repornire pe ecranul de blocare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Shut down</source>
-      <translation type="unfinished">Închide</translation>
+      <translation>Închide</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show shut down action on the lock screen</source>
-      <translation type="unfinished">Arată acțiunea de închidere pe ecranul de blocare</translation>
+      <translation>Arată acțiunea de închidere pe ecranul de blocare</translation>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+12"/>
+      <source>Show all networks</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Saved networks</source>
-      <translation type="unfinished">Rețele salvate</translation>
+      <translation>Rețele salvate</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Add network</source>
-      <translation type="unfinished">Adăugați o rețea</translation>
+      <translation>Adăugați o rețea</translation>
     </message>
     <message>
       <location line="+12"/>
       <source>VPN providers</source>
-      <translation type="unfinished">Furnizori VPN</translation>
+      <translation>Furnizori VPN</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>WireGuard, WARP, NetBird, and Tailscale</source>
-      <translation type="unfinished">WireGuard, WARP, NetBird și Tailscale</translation>
+      <translation>WireGuard, WARP, NetBird și Tailscale</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16368,17 +16166,36 @@
     <message>
       <location line="+1"/>
       <source>Allow notifications over fullscreen apps</source>
-      <translation type="unfinished">Permiteți notificările prin aplicațiile pe tot ecranul</translation>
+      <translation>Permiteți notificările prin aplicațiile pe tot ecranul</translation>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+5"/>
+      <source>Notification Behavior</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-91"/>
       <source>Display on screen</source>
-      <translation type="unfinished">Afişare pe ecran</translation>
+      <translation>Afişare pe ecran</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Which screens show notification popups</source>
-      <translation type="unfinished">Care ecrane afișează ferestre de notificare</translation>
+      <translation>Care ecrane afișează ferestre de notificare</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16388,17 +16205,17 @@
     <message>
       <location line="+1"/>
       <source>Where notification popups appear</source>
-      <translation type="unfinished">Unde apar ferestre de notificare</translation>
+      <translation>Unde apar ferestre de notificare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Expire automatically</source>
-      <translation type="unfinished">Expiră automat</translation>
+      <translation>Expiră automat</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dismiss notifications after their timeout</source>
-      <translation type="unfinished">Renunță la notificări după expirarea lor</translation>
+      <translation>Renunță la notificări după expirarea lor</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16408,62 +16225,62 @@
     <message>
       <location line="+1"/>
       <source>Show notifications expanded by default</source>
-      <translation type="unfinished">Arată notificările extinse în mod implicit</translation>
+      <translation>Arată notificările extinse în mod implicit</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Do not disturb while sharing</source>
-      <translation type="unfinished">Nu deranja în timpul partajării</translation>
+      <translation>Nu deranja în timpul partajării</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Mute notifications while the screen is being shared or recorded</source>
-      <translation type="unfinished">Oprește notificările în timp ce ecranul este partajat sau înregistrat</translation>
+      <translation>Oprește notificările în timp ce ecranul este partajat sau înregistrat</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Default timeout</source>
-      <translation type="unfinished">Expirare implicită</translation>
+      <translation>Expirare implicită</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Seconds before a notification dismisses</source>
-      <translation type="unfinished">Secunde înainte de respingerea notificării</translation>
+      <translation>Secunde înainte de respingerea notificării</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Group preview count</source>
-      <translation type="unfinished">Contor previzualizare grup</translation>
+      <translation>Contor previzualizare grup</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Notifications shown before a group collapses</source>
-      <translation type="unfinished">Notificările sunt afișate înainte de colapsul unui grup</translation>
+      <translation>Notificările sunt afișate înainte de colapsul unui grup</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max popup notifications</source>
-      <translation type="unfinished">Maxim notificări pop-up</translation>
+      <translation>Maxim notificări pop-up</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Only the newest popups are shown; the rest stay in the sidebar</source>
-      <translation type="unfinished">Doar cele mai noi popups sunt prezentate, restul stând în bara laterală</translation>
+      <translation>Doar cele mai noi popups sunt prezentate, restul stând în bara laterală</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max stored notifications</source>
-      <translation type="unfinished">Maxim de notificări stocate</translation>
+      <translation>Maxim de notificări stocate</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Older notifications are dropped when the limit is reached</source>
-      <translation type="unfinished">Notificările mai vechi sunt eliminate atunci când limita este atinsă</translation>
+      <translation>Notificările mai vechi sunt eliminate atunci când limita este atinsă</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Click to activate</source>
-      <translation type="unfinished">Clic pentru activare</translation>
+      <translation>Clic pentru activare</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -16473,41 +16290,41 @@
     <message>
       <location line="+6"/>
       <source>Expand threshold</source>
-      <translation type="unfinished">Extindere prag</translation>
+      <translation>Extindere prag</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hover pixels before a docked notification expands</source>
-      <translation type="unfinished">Hover pixeli înainte ca o notificare andocată să se extindă</translation>
+      <translation>Hover pixeli înainte ca o notificare andocată să se extindă</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Fullscreen timeout</source>
-      <translation type="unfinished">Expirare ecran complet</translation>
+      <translation>Expirare ecran complet</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Milliseconds a notification stays over a fullscreen app</source>
-      <translation type="unfinished">Milisecunde o notificare rămâne deasupra unei aplicații pe tot ecranul</translation>
+      <translation>Milisecunde o notificare rămâne deasupra unei aplicații pe tot ecranul</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clear threshold</source>
-      <translation type="unfinished">Prag clar</translation>
+      <translation>Prag clar</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Swipe distance before a notification is dismissed</source>
-      <translation type="unfinished">Glisați distanța înainte ca o notificare să fie respinsă</translation>
+      <translation>Glisați distanța înainte ca o notificare să fie respinsă</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Position, timeout, and display behavior</source>
-      <translation type="unfinished">Poziție, timeout și afișare comportament</translation>
+      <translation>Poziție, timeout și afișare comportament</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+849"/>
+      <location line="+861"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -16517,13 +16334,13 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-882"/>
+      <location line="-894"/>
       <source>Fullscreen behavior, appearance, and sound</source>
-      <translation type="unfinished">Comportament pe ecran complet, aspect și sunet</translation>
+      <translation>Comportament pe ecran complet, aspect și sunet</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+757"/>
+      <location line="+769"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -16541,9 +16358,9 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-834"/>
+      <location line="-846"/>
       <source>Choose which system changes show a toast</source>
-      <translation type="unfinished">Alege ce modificări de sistem arată un toast</translation>
+      <translation>Alege ce modificări de sistem arată un toast</translation>
     </message>
     <message>
       <location line="+12"/>
@@ -16588,12 +16405,12 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+701"/>
+      <location line="+713"/>
       <source>Volume</source>
-      <translation type="unfinished">Volum</translation>
+      <translation>Volum</translation>
     </message>
     <message>
-      <location line="-700"/>
+      <location line="-712"/>
       <source>Show indicator on speaker volume changes</source>
       <translation type="unfinished"/>
     </message>
@@ -16609,12 +16426,12 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+694"/>
+      <location line="+706"/>
       <source>Brightness</source>
-      <translation type="unfinished">Luminozitate</translation>
+      <translation>Luminozitate</translation>
     </message>
     <message>
-      <location line="-693"/>
+      <location line="-705"/>
       <source>Show indicator on display brightness changes</source>
       <translation type="unfinished"/>
     </message>
@@ -16676,15 +16493,10 @@
     <message>
       <location line="+6"/>
       <source>Enable overview</source>
-      <translation type="unfinished">Activare prezentare generală</translation>
+      <translation>Activare prezentare generală</translation>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Open overview by hovering a corner instead of dragging</source>
-      <translation type="unfinished">Deschideți prezentarea prin plutirea unui colț în loc să trageți</translation>
-    </message>
-    <message>
-      <location line="-6"/>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -16703,346 +16515,176 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Overview</source>
-      <translation type="unfinished">Prezentare generală</translation>
+      <translation>Prezentare generală</translation>
     </message>
     <message>
-      <location line="-101"/>
+      <location line="-107"/>
+      <source>Open overview by hovering a corner instead of dragging</source>
+      <translation>Deschideți prezentarea prin plutirea unui colț în loc să trageți</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Trigger area size</source>
-      <translation type="unfinished">Dimensiunea zonei de declanșare</translation>
+      <translation>Dimensiunea zonei de declanșare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Size of the corner activation areas in pixels</source>
-      <translation type="unfinished">Dimensiunea zonelor de activare de colţ în pixeli</translation>
+      <translation>Dimensiunea zonelor de activare de colţ în pixeli</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Distance to drag from corner to open overview</source>
-      <translation type="unfinished">Distanța de glisat din colț pentru a deschide vizualizarea</translation>
+      <translation>Distanța de glisat din colț pentru a deschide vizualizarea</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Top-Left corner</source>
-      <translation type="unfinished">Colț de sus-stânga</translation>
+      <translation>Colț de sus-stânga</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Top-Right corner</source>
-      <translation type="unfinished">Colţul Dreapta sus</translation>
+      <translation>Colţul Dreapta sus</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bottom-Left corner</source>
-      <translation type="unfinished">Colț jos-stânga</translation>
+      <translation>Colț jos-stânga</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bottom-Right corner</source>
-      <translation type="unfinished">Colț jos-dreapta</translation>
+      <translation>Colț jos-dreapta</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Window layout style</source>
-      <translation type="unfinished">Stil aspect fereastră</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Disable wallpaper blur</source>
-      <translation type="unfinished">Dezactivează blur de fundal</translation>
+      <translation>Stil aspect fereastră</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Do not blur the background wallpaper when opening overview</source>
-      <translation type="unfinished">Nu estompați fundalul la deschidere</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Enable overview blur</source>
-      <translation type="unfinished">Activează blur general</translation>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Animation easing type</source>
-      <translation type="unfinished">Tip de asanare animație</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Choose the easing curve for overview animations</source>
-      <translation type="unfinished">Alege curba de relaxare pentru animații de ansamblu</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Base duration</source>
-      <translation type="unfinished">Durata de bază</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Base duration for overview opening/closing in milliseconds</source>
-      <translation type="unfinished">Durata de bază pentru vizualizarea deschiderii/închideri în milisecunde</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Blob scale speed</source>
-      <translation type="unfinished">Viteza scalei blob</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Scaling speed modifier for background blobs</source>
-      <translation type="unfinished">Modificator viteză de scalare pentru buletinele de fundal</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Wallpaper fade speed</source>
-      <translation type="unfinished">Viteză de estompare pe fundal</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fade speed modifier for the wallpaper</source>
-      <translation type="unfinished">Modificator viteză estompare pentru fundal</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Grid fade speed</source>
-      <translation type="unfinished">Viteză de estompare grilă</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Git URL</source>
-      <translation type="unfinished">URL Git</translation>
-    </message>
-    <message>
-      <location line="-2712"/>
-      <location line="+2713"/>
-      <source>Plugins</source>
-      <translation type="unfinished">Extensii</translation>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Advertise this machine so nearby devices can send to it</source>
-      <translation type="unfinished">Promovează acest dispozitiv, astfel încât dispozitivele din apropiere să poată transmite date către el</translation>
-    </message>
-    <message>
-      <location line="-7"/>
-      <location line="+1"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+758"/>
-      <source>Quick Share</source>
-      <translation type="unfinished">Distribuire rapidă</translation>
-    </message>
-    <message>
-      <location line="-2266"/>
-      <source>Material shapes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+128"/>
-      <source>Center gap</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Space left between the two halves of the visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+48"/>
-      <source>Disable Quickshell desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show desktop icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Material You icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Desktop icon size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Arrange icons automatically</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+34"/>
-      <source>High dynamic range, and the wide color gamut that goes with it</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Speed, tap to click, natural scrolling</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Repeat rate, layouts, advanced settings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>A dock of its own, separate from the taskbar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Intelligent auto-hide</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Only hide when the focused window overlaps the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Keep maximized windows out of the dock&apos;s area</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+56"/>
-      <source>Thickness of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Gap between the dock pill and the screen edge</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Smoothly magnify icons and their neighbors under the mouse pointer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+198"/>
-      <source>Magic lamp minimize</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Gap between windows</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+173"/>
-      <source>Go back to your profile picture</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Alternative logo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>KDE icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Logo size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Show the categorized app grid in the launcher when the search field is empty</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Shutdown, sleep, logout, and restart from the launcher</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+84"/>
-      <source>Download wallpapers from Wallhaven</source>
-      <translation type="unfinished">Descarcă imagini de fundal de pe Wallhaven</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Browse and download community wallpapers</source>
-      <translation type="unfinished">Răsfoiește și descarcă imagini de fundal create de comunitate</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Organize library with custom tags</source>
-      <translation type="unfinished">Organizează biblioteca cu etichete personalizate</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Launch the main wallpaper picker interface</source>
-      <translation type="unfinished">Lansează interfața principală a selectorului de imagini</translation>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Blur the whole wallpaper instead of only the area behind the widgets</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+110"/>
-      <source>Show all networks</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+46"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+5"/>
-      <source>Notification Behavior</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+163"/>
       <source>How window previews are arranged</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+6"/>
+      <source>Disable wallpaper blur</source>
+      <translation>Dezactivează blur de fundal</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Do not blur the background wallpaper when opening overview</source>
+      <translation>Nu estompați fundalul la deschidere</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Enable overview blur</source>
+      <translation>Activează blur general</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Blur the overview wallpaper</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+47"/>
+      <location line="+6"/>
+      <source>Ambient color mode</source>
+      <translation>Modul de culoare ambientală</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Ambient glow opacity</source>
+      <translation>Opacitate strălucire ambientală</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Animation easing type</source>
+      <translation>Tip de asanare animație</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Choose the easing curve for overview animations</source>
+      <translation>Alege curba de relaxare pentru animații de ansamblu</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Base duration</source>
+      <translation>Durata de bază</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Base duration for overview opening/closing in milliseconds</source>
+      <translation>Durata de bază pentru vizualizarea deschiderii/închideri în milisecunde</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Blob scale speed</source>
+      <translation>Viteza scalei blob</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Scaling speed modifier for background blobs</source>
+      <translation>Modificator viteză de scalare pentru buletinele de fundal</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Wallpaper fade speed</source>
+      <translation>Viteză de estompare pe fundal</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Fade speed modifier for the wallpaper</source>
+      <translation>Modificator viteză estompare pentru fundal</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Grid fade speed</source>
+      <translation>Viteză de estompare grilă</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>How fast the window grid fades</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+25"/>
+      <location line="+6"/>
+      <source>Git URL</source>
+      <translation>URL Git</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+770"/>
+      <source>Quick Share</source>
+      <translation>Distribuire rapidă</translation>
+    </message>
+    <message>
+      <location line="-778"/>
+      <source>Advertise this machine so nearby devices can send to it</source>
+      <translation>Promovează acest dispozitiv, astfel încât dispozitivele din apropiere să poată transmite date către el</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Start automatically</source>
-      <translation type="unfinished">Pornire automată</translation>
+      <translation>Pornire automată</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Turn Quick Share on when the shell starts</source>
-      <translation type="unfinished">Activează funcția Distribuire rapidă la pornirea shell-ului</translation>
+      <translation>Activează funcția Distribuire rapidă la pornirea shell-ului</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Lyrics backend</source>
-      <translation type="unfinished">Backend versuri</translation>
+      <translation>Backend versuri</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Source used to fetch synced lyrics</source>
-      <translation type="unfinished">Sursa folosită pentru a prelua versuri sincronizate</translation>
+      <translation>Sursa folosită pentru a prelua versuri sincronizate</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17078,42 +16720,42 @@
     <message>
       <location line="+6"/>
       <source>Default player</source>
-      <translation type="unfinished">Jucător implicit</translation>
+      <translation>Jucător implicit</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Preferred media player when several are open</source>
-      <translation type="unfinished">Player media preferat atunci când mai multe sunt deschise</translation>
+      <translation>Player media preferat atunci când mai multe sunt deschise</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Volume step</source>
-      <translation type="unfinished">Etapa de volum</translation>
+      <translation>Etapa de volum</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Amount the volume changes per scroll (%)</source>
-      <translation type="unfinished">Cantitate variaţiile de volum per parcurgere (%)</translation>
+      <translation>Cantitate variaţiile de volum per parcurgere (%)</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Brightness step</source>
-      <translation type="unfinished">Pasul de luminozitate</translation>
+      <translation>Pasul de luminozitate</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Amount the brightness changes per scroll (%)</source>
-      <translation type="unfinished">Cantați modificările de luminozitate pe parcurgere (%)</translation>
+      <translation>Cantați modificările de luminozitate pe parcurgere (%)</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max volume</source>
-      <translation type="unfinished">Volum maxim</translation>
+      <translation>Volum maxim</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Upper limit for output volume (%)</source>
-      <translation type="unfinished">Limita superioară a volumului de ieșire (%)</translation>
+      <translation>Limita superioară a volumului de ieșire (%)</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17121,7 +16763,37 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+34"/>
+      <location line="+1"/>
+      <source>Played when a timer or focus phase ends</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Broadcast your status to Vesktop</source>
+      <translation>Transmiteți statutul dvs. pe Vesktop</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Visualizer bars</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Number of bars in the audio visualizers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Visualizer input</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Audio the visualizers react to</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Calendars &amp; agenda</source>
       <translation type="unfinished"/>
     </message>
@@ -17141,21 +16813,36 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+1"/>
+      <source>Screen reader, sticky keys, bounce keys</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>System proxy</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Startup applications</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Show the session (power) menu</source>
-      <translation type="unfinished">Arată meniul de sesiune (putere)</translation>
+      <translation>Arată meniul de sesiune (putere)</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <source>Session</source>
-      <translation type="unfinished">Sesiune</translation>
+      <translation>Sesiune</translation>
     </message>
     <message>
       <location line="-8"/>
       <source>Navigate the session menu with hjkl</source>
-      <translation type="unfinished">Navigați în meniul sesiunii cu hjkl</translation>
+      <translation>Navigați în meniul sesiunii cu hjkl</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17180,7 +16867,7 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Sidebar</source>
-      <translation type="unfinished">Bară laterală</translation>
+      <translation>Bară laterală</translation>
     </message>
     <message>
       <location line="-29"/>
@@ -17200,27 +16887,27 @@
     <message>
       <location line="+7"/>
       <source>Pixels dragged before the sidebar opens</source>
-      <translation type="unfinished">Pixeli glisați înainte ca bara laterală să se deschidă</translation>
+      <translation>Pixeli glisați înainte ca bara laterală să se deschidă</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Grab width</source>
-      <translation type="unfinished">Lățimea de prindere</translation>
+      <translation>Lățimea de prindere</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Pixels of screen edge reserved for grabbing the sidebar</source>
-      <translation type="unfinished">Pixeli de marginea ecranului rezervată pentru acapararea barei laterale</translation>
+      <translation>Pixeli de marginea ecranului rezervată pentru acapararea barei laterale</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Open on</source>
-      <translation type="unfinished">Deschis pe</translation>
+      <translation>Deschis pe</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tab shown when the sidebar opens</source>
-      <translation type="unfinished">Fila afișată când se deschide bara laterală</translation>
+      <translation>Fila afișată când se deschide bara laterală</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17240,47 +16927,47 @@
     <message>
       <location line="+6"/>
       <source>Enable sound effects</source>
-      <translation type="unfinished">Activează efectele sonore</translation>
+      <translation>Activează efectele sonore</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Sound effect volume</source>
-      <translation type="unfinished">Volum efect sonor</translation>
+      <translation>Volum efect sonor</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Camera click</source>
-      <translation type="unfinished">Clic pe cameră</translation>
+      <translation>Clic pe cameră</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Volume tick</source>
-      <translation type="unfinished">Bifă volum</translation>
+      <translation>Bifă volum</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Charging started</source>
-      <translation type="unfinished">Încărcarea a început</translation>
+      <translation>Încărcarea a început</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Screen lock</source>
-      <translation type="unfinished">Blocarea ecranului</translation>
+      <translation>Blocarea ecranului</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Screen unlock</source>
-      <translation type="unfinished">Deblocare ecran</translation>
+      <translation>Deblocare ecran</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Low battery</source>
-      <translation type="unfinished">Baterie descărcată</translation>
+      <translation>Baterie descărcată</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Screen recording</source>
-      <translation type="unfinished">Înregistrare ecran</translation>
+      <translation>Înregistrare ecran</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17288,29 +16975,46 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Use Caelestia&apos;s window switcher for Alt+Tab</source>
-      <translation type="unfinished">Utilizează comutatorul Caelestia&apos;s pentru Alt+Tab</translation>
+      <location line="+6"/>
+      <source>Window switcher</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
+      <source>Use Caelestia&apos;s window switcher for Alt+Tab</source>
+      <translation>Utilizează comutatorul Caelestia&apos;s pentru Alt+Tab</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+6"/>
+      <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
       <source>Window Switcher</source>
-      <translation type="unfinished">Comutator fereastră</translation>
+      <translation>Comutator fereastră</translation>
     </message>
     <message>
-      <location line="-29"/>
+      <location line="-42"/>
+      <source>Forward</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Backward</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Only show windows belonging to the active virtual desktop</source>
-      <translation type="unfinished">Arată doar ferestrele care aparțin desktop-ului virtual activ</translation>
+      <translation>Arată doar ferestrele care aparțin desktop-ului virtual activ</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Highlight and show the window itself on the workspace while cycling Alt+Tab</source>
-      <translation type="unfinished">Evidențiați și afișați fereastra în spațiul de lucru în timp ce ciclați Alt+Tab</translation>
+      <translation>Evidențiați și afișați fereastra în spațiul de lucru în timp ce ciclați Alt+Tab</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17318,27 +17022,37 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Show minimized windows</source>
-      <translation type="unfinished">Arată ferestrele minimizate</translation>
+      <translation>Arată ferestrele minimizate</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Include minimized windows in the window switcher</source>
-      <translation type="unfinished">Include ferestrele minimizate în comutatorul ferestrei</translation>
+      <translation>Include ferestrele minimizate în comutatorul ferestrei</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Show windows from all screens</source>
-      <translation type="unfinished">Arată ferestrele de pe toate ecranele</translation>
+      <translation>Arată ferestrele de pe toate ecranele</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Include windows from all connected monitors</source>
-      <translation type="unfinished">Include ferestrele din toate dispozitivele de montare conectate</translation>
+      <translation>Include ferestrele din toate dispozitivele de montare conectate</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
+      <source>Indicators, window icons</source>
+      <translation>Indicatori, pictograme fereastră</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -17355,14 +17069,69 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-104"/>
+      <location line="-180"/>
+      <source>Icon, title, popout</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Greeting display, popout</source>
+      <translation>Salutând afișarea, pofta</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>System tray icons</source>
+      <translation>Pictograme bară de sistem</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Visible indicators</source>
+      <translation>Indicatori vizibili</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Date, icon, background</source>
+      <translation>Data, pictograma, fundal</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Positioning, recoloring</source>
+      <translation>Poziționare, recoltare</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Contributions, token setup</source>
+      <translation>Contribuții, configurare token</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Media widget, visualizer, volume</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Widget units</source>
+      <translation>Unități widget</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Widget pill</source>
+      <translation>Pilulă widget</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Indicator visibility, automatic checks</source>
+      <translation>Vizibilitate indicatoare, verificări automate</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Persistent</source>
-      <translation type="unfinished">Permanent</translation>
+      <translation>Permanent</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Keep the bar visible at all times</source>
-      <translation type="unfinished">Păstraţi bara vizibilă în orice moment</translation>
+      <translation>Păstraţi bara vizibilă în orice moment</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17386,7 +17155,7 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Taskbar</source>
-      <translation type="unfinished">Bară de activități</translation>
+      <translation>Bară de activități</translation>
     </message>
     <message>
       <location line="-126"/>
@@ -17394,89 +17163,124 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+6"/>
+      <source>Widget background opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Rounded rectangle widgets</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Dodge windows</source>
-      <translation type="unfinished">Ferestre Eschivare</translation>
+      <translation>Ferestre Eschivare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Retract the bar while a window covers it, and let windows sit underneath</source>
-      <translation type="unfinished">Retrageți bara în timp ce o fereastră o acoperă și lăsați ferestrele să stea dedesubt</translation>
+      <translation>Retrageți bara în timp ce o fereastră o acoperă și lăsați ferestrele să stea dedesubt</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Ignore background windows over the bar, and dodge only what you are using</source>
-      <translation type="unfinished">Ignoră ferestrele de fundal de deasupra barei și evită doar ce folosești</translation>
+      <translation>Ignoră ferestrele de fundal de deasupra barei și evită doar ce folosești</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Screen edge to place the bar on</source>
-      <translation type="unfinished">Marginea ecranului pentru a plasa bara pe</translation>
+      <translation>Marginea ecranului pentru a plasa bara pe</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Reveal the bar when the cursor reaches the screen edge</source>
-      <translation type="unfinished">Dezvăluie bara atunci când cursorul ajunge la marginea ecranului</translation>
+      <translation>Dezvăluie bara atunci când cursorul ajunge la marginea ecranului</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bar scale</source>
-      <translation type="unfinished">Scară bară</translation>
+      <translation>Scară bară</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Scales taskbar thickness and component sizing</source>
-      <translation type="unfinished">Grosimea barei de activități și mărimea componentelor</translation>
+      <translation>Grosimea barei de activități și mărimea componentelor</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Preview scale</source>
-      <translation type="unfinished">Previzualizare scară</translation>
+      <translation>Previzualizare scară</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Scales taskbar hover previews</source>
-      <translation type="unfinished">Scalează previzualizări ale planșului în bara de activități</translation>
+      <translation>Scalează previzualizări ale planșului în bara de activități</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Live window previews</source>
-      <translation type="unfinished">Previzualizări fereastră live</translation>
+      <translation>Previzualizări fereastră live</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Scale with bar size</source>
-      <translation type="unfinished">Scalare cu dimensiune bară</translation>
+      <translation>Scalare cu dimensiune bară</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Multiply the preview scale with the bar scale</source>
-      <translation type="unfinished">Multiplică previzualizarea la scara barei</translation>
+      <translation>Multiplică previzualizarea la scara barei</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Font scaling offset</source>
-      <translation type="unfinished">Decalaj scalare fonturi</translation>
+      <translation>Decalaj scalare fonturi</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Scales the text size across taskbar popouts</source>
-      <translation type="unfinished">Scalează dimensiunea textului în cadrul popoarelor din bara de activități</translation>
+      <translation>Scalează dimensiunea textului în cadrul popoarelor din bara de activități</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Per-element scaling offsets</source>
-      <translation type="unfinished">Comenzi pentru scalarea per-element</translation>
+      <translation>Comenzi pentru scalarea per-element</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Customize scale and font for each popout type</source>
+      <translation>Personalizați scara și fontul pentru fiecare tip de poput</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Toggle &amp; Rearrange</source>
+      <translation>Comutare &amp; Rearrange</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Add, remove or reorder components</source>
+      <translation>Adăugaţi, eliminaţi sau reordonaţi componentele</translation>
     </message>
     <message>
       <location line="+7"/>
-      <source>Toggle &amp; Rearrange</source>
-      <translation type="unfinished">Comutare &amp; Rearrange</translation>
+      <source>Workspaces, tray, status icons, clock, dock and more</source>
+      <translation>Spații de lucru, tăviță, iconițe de stare, ceas, andocare și altele</translation>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+7"/>
       <source>Scroll over the workspace indicator to switch workspaces</source>
-      <translation type="unfinished">Derulaţi peste indicatorul spaţiului de lucru pentru a schimba spaţiile de lucru</translation>
+      <translation>Derulaţi peste indicatorul spaţiului de lucru pentru a schimba spaţiile de lucru</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -17501,67 +17305,67 @@
     <message>
       <location line="+6"/>
       <source>Charging changes</source>
-      <translation type="unfinished">Modificări de încărcare</translation>
+      <translation>Modificări de încărcare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Game mode changes</source>
-      <translation type="unfinished">Schimbări ale modului de joc</translation>
+      <translation>Schimbări ale modului de joc</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Night light changes</source>
-      <translation type="unfinished">Modificări ale luminii de noapte</translation>
+      <translation>Modificări ale luminii de noapte</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Configuration loaded</source>
-      <translation type="unfinished">Configurare încărcată</translation>
+      <translation>Configurare încărcată</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Audio output changes</source>
-      <translation type="unfinished">Modificări ale ieşirii audio</translation>
+      <translation>Modificări ale ieşirii audio</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Audio input changes</source>
-      <translation type="unfinished">Modificări de intrare audio</translation>
+      <translation>Modificări de intrare audio</translation>
     </message>
     <message>
       <location line="+12"/>
       <source>Caps lock changes</source>
-      <translation type="unfinished">Schimbări blocare caps</translation>
+      <translation>Schimbări blocare caps</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Num lock changes</source>
-      <translation type="unfinished">Modificări num lock</translation>
+      <translation>Modificări num lock</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Keyboard layout changes</source>
-      <translation type="unfinished">Schimbări aspect tastatură</translation>
+      <translation>Schimbări aspect tastatură</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Keyboard layout limit</source>
-      <translation type="unfinished">Limită aspect tastatură</translation>
+      <translation>Limită aspect tastatură</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Do not disturb changes</source>
-      <translation type="unfinished">Schimbări Nu deranja</translation>
+      <translation>Schimbări Nu deranja</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>VPN changes</source>
-      <translation type="unfinished">Schimbări VPN</translation>
+      <translation>Schimbări VPN</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clipboard changes</source>
-      <translation type="unfinished">Modificări în clipboard</translation>
+      <translation>Modificări în clipboard</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17571,17 +17375,17 @@
     <message>
       <location line="+1"/>
       <source>Allow toasts over fullscreen apps</source>
-      <translation type="unfinished">Permite toast-uri peste aplicațiile pe tot ecranul</translation>
+      <translation>Permite toast-uri peste aplicațiile pe tot ecranul</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Visible toasts</source>
-      <translation type="unfinished">Temperaturi vizibile</translation>
+      <translation>Temperaturi vizibile</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Maximum number shown at once</source>
-      <translation type="unfinished">Numărul maxim afișat odată</translation>
+      <translation>Numărul maxim afișat odată</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17589,14 +17393,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Where the stack grows from. Automatic keeps the current corner</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Apply transparency and blur</source>
-      <translation type="unfinished">Aplică transparența și blur</translation>
+      <translation>Aplică transparența și blur</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Base transparency</source>
-      <translation type="unfinished">Transparența de bază</translation>
+      <translation>Transparența de bază</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17604,7 +17413,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+1"/>
+      <source>Volume and sound selector</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Font</source>
+      <translation>Font</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Used by every text style in the shell</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -17614,12 +17438,47 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-13"/>
+      <location line="-28"/>
+      <source>Monospace font</source>
+      <translation>Monospace font</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Used by code, terminal previews and fixed width labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Follow system text size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Match the text size set in KDE&apos;s settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Font scale</source>
+      <translation>Scară font</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Multiplies every text size in the shell</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+6"/>
+      <source>Spacing scale</source>
+      <translation>Scară spațiu</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Padding scale</source>
+      <translation>Scala de umplere</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Automatic Updates</source>
       <translation type="unfinished"/>
     </message>
@@ -17631,7 +17490,7 @@
     <message>
       <location line="+6"/>
       <source>Update channel</source>
-      <translation type="unfinished">Canal de actualizare</translation>
+      <translation>Canal de actualizare</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17666,17 +17525,17 @@
     <message>
       <location line="-57"/>
       <source>Distance in from the screen edge that opens the quick toggles</source>
-      <translation type="unfinished">Distanța de la marginea ecranului care deschide comutatoarele rapide</translation>
+      <translation>Distanța de la marginea ecranului care deschide comutatoarele rapide</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>How much of that edge opens the quick toggles, as a percentage of their width</source>
-      <translation type="unfinished">Cât din acea muchie deschide togle-urile rapide, ca procent din lăţimea lor</translation>
+      <translation>Cât din acea muchie deschide togle-urile rapide, ca procent din lăţimea lor</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Pixels dragged before the quick toggle opens</source>
-      <translation type="unfinished">Pixeli glisați înainte de deschiderea comutatorului rapid</translation>
+      <translation>Pixeli glisați înainte de deschiderea comutatorului rapid</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -17701,7 +17560,7 @@
     <message>
       <location line="+6"/>
       <source>Quick Toggles</source>
-      <translation type="unfinished">Comutatoare rapide</translation>
+      <translation>Comutatoare rapide</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17761,38 +17620,40 @@
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
+      <location line="+7"/>
+      <location line="+7"/>
       <source>Wallpaper Settings</source>
-      <translation type="unfinished">Setări fundal</translation>
+      <translation>Setări fundal</translation>
     </message>
     <message>
-      <location line="-131"/>
+      <location line="-145"/>
       <source>General Settings</source>
-      <translation type="unfinished">Setări generale</translation>
+      <translation>Setări generale</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Configure wallpaper engine and display options</source>
-      <translation type="unfinished">Configurare motor imagini de fundal și opțiuni de afișare</translation>
+      <translation>Configurare motor imagini de fundal și opțiuni de afișare</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Wallpaper Mixer</source>
-      <translation type="unfinished">Mixer de fundal</translation>
+      <translation>Mixer de fundal</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Blend and layer multiple wallpapers</source>
-      <translation type="unfinished">Combină și suprapune mai multe imagini de fundal</translation>
+      <translation>Combină și suprapune mai multe imagini de fundal</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Shaders &amp; Effects</source>
-      <translation type="unfinished">Shader-e și efecte</translation>
+      <translation>Shader-e și efecte</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Post-processing, blur, and visual filters</source>
-      <translation type="unfinished">Post-procesare, estompare și filtre vizuale</translation>
+      <translation>Post-procesare, estompare și filtre vizuale</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17827,7 +17688,7 @@
     <message>
       <location line="+6"/>
       <source>Scaling</source>
-      <translation type="unfinished">Scalare</translation>
+      <translation>Scalare</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17887,22 +17748,22 @@
     <message>
       <location line="+6"/>
       <source>Playlists &amp; Slideshows</source>
-      <translation type="unfinished">Liste de redare și prezentări de diapozitive</translation>
+      <translation>Liste de redare și prezentări de diapozitive</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Manage wallpaper playlists and transition intervals</source>
-      <translation type="unfinished">Gestionează listele de redare pentru imaginile de fundal și intervalele de tranziție</translation>
+      <translation>Gestionează listele de redare pentru imaginile de fundal și intervalele de tranziție</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Schedule &amp; Timers</source>
-      <translation type="unfinished">Programare și Temporizatoare</translation>
+      <translation>Programare și Temporizatoare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Time-based wallpaper rules and schedules</source>
-      <translation type="unfinished">Reguli și programe pentru imagini de fundal în funcție de oră</translation>
+      <translation>Reguli și programe pentru imagini de fundal în funcție de oră</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17917,6 +17778,26 @@
     <message>
       <location line="+6"/>
       <source>Random order</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>skwd-wall</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Launch skwd-wall wallpaper changer</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Caelestia</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Launch Caelestia wallpaper changer</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -17956,7 +17837,7 @@
     <message>
       <location line="+30"/>
       <source>Overview</source>
-      <translation type="unfinished">Prezentare generală</translation>
+      <translation>Prezentare generală</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -17972,7 +17853,7 @@
     <message>
       <location line="-34"/>
       <source>Memory</source>
-      <translation type="unfinished">Memorie</translation>
+      <translation>Memorie</translation>
     </message>
     <message>
       <location line="+55"/>
@@ -17987,15 +17868,15 @@
     <message>
       <location line="+0"/>
       <source>None</source>
-      <translation type="unfinished">Niciunul</translation>
+      <translation>Niciunul</translation>
     </message>
   </context>
   <context>
     <name>PerformancePage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/PerformancePage.qml" line="+23"/>
+      <location filename="../modules/nexus/pages/wallandstyle/PerformancePage.qml" line="+24"/>
       <source>Performance</source>
-      <translation type="unfinished">Performanță</translation>
+      <translation>Performanță</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -18045,7 +17926,7 @@
     <message>
       <location line="+1"/>
       <source>Apply</source>
-      <translation type="unfinished">Aplică</translation>
+      <translation>Aplică</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -18060,12 +17941,12 @@
     <message>
       <location line="+1"/>
       <source>Restore</source>
-      <translation type="unfinished">Restaurează</translation>
+      <translation>Restaurează</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Cancel</source>
-      <translation type="unfinished">Anulează</translation>
+      <translation>Anulează</translation>
     </message>
   </context>
   <context>
@@ -18086,7 +17967,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+22"/>
+      <location line="+20"/>
+      <source>Performance</source>
+      <translation>Performanță</translation>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Transparency, blur, animations, visualizer and overlay effects off</source>
       <translation type="unfinished"/>
     </message>
@@ -18095,18 +17981,13 @@
       <source>This turns off transparency, blur, animations, the visualizer and the compositor&apos;s effects.</source>
       <translation type="unfinished"/>
     </message>
-    <message>
-      <location line="-3"/>
-      <source>Performance</source>
-      <translation type="unfinished">Performanță</translation>
-    </message>
   </context>
   <context>
     <name>PillOsd</name>
     <message>
       <location filename="../modules/osd/floating/PillOsd.qml" line="+101"/>
       <source>Muted</source>
-      <translation type="unfinished">Dezactivat</translation>
+      <translation>Dezactivat</translation>
     </message>
     <message>
       <location line="+18"/>
@@ -18363,7 +18244,7 @@
     <message>
       <location filename="../modules/dashboard/performance/ProcessCard.qml" line="+56"/>
       <source>Collecting data...</source>
-      <translation type="unfinished">Colectarea datelor...</translation>
+      <translation>Colectarea datelor...</translation>
     </message>
   </context>
   <context>
@@ -18381,7 +18262,7 @@
     <message>
       <location line="+1"/>
       <source>Off</source>
-      <translation type="unfinished">Dezactivat</translation>
+      <translation>Dezactivat</translation>
     </message>
     <message>
       <location line="+51"/>
@@ -18394,7 +18275,7 @@
     <message>
       <location filename="../services/QuickShare.qml" line="+111"/>
       <source>Sending %1 to %2.
-  Check that %3 shows the same code before sending: %4</source>
+Check that %3 shows the same code before sending: %4</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -18405,7 +18286,7 @@
     <message>
       <location line="+5"/>
       <source>
-  Check that %1 shows this code before accepting: %2</source>
+Check that %1 shows this code before accepting: %2</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -18450,7 +18331,7 @@
     <message>
       <location line="+5"/>
       <source>Cancel</source>
-      <translation type="unfinished">Anulează</translation>
+      <translation>Anulează</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -18570,7 +18451,7 @@
   <context>
     <name>QuickSharePage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/QuickSharePage.qml" line="+12"/>
+      <location filename="../modules/nexus/pages/services/QuickSharePage.qml" line="+13"/>
       <location line="+13"/>
       <source>Quick Share</source>
       <translation>Distribuire rapidă</translation>
@@ -18856,27 +18737,27 @@
     <name>S:</name>
     <message>
       <location filename="../modules/bar/popouts/Battery.qml" line="-188"/>
-      <source></source>
+      <source/>
       <comment>charger or thermal warning: the battery cannot draw full power</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location filename="../modules/dashboard/performance/BatteryTank.qml" line="-27"/>
-      <source></source>
+      <source/>
       <comment>%1 = power draw in watts</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source></source>
+      <source/>
       <comment>%1 = battery health percentage</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location filename="../modules/dashboard/performance/MemoryCard.qml" line="-1"/>
-      <source></source>
+      <source/>
       <comment>%1 = swap used / total, e.g. &quot;1.2 / 16 GiB&quot;</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -18910,6 +18791,39 @@
       <location line="+2"/>
       <source>Connected • %1</source>
       <translation>Conectat • %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>ScreenshotAction</name>
+    <message>
+      <location filename="../modules/screenshot/ScreenshotAction.qml" line="+29"/>
+      <source>Screenshot</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Screenshot Captured</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Saved to %1</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open Folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Text Recognized</source>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -19103,12 +19017,32 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+16"/>
+      <source>Alarm sound</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Played when a timer or focus phase ends</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+23"/>
+      <location line="+13"/>
+      <source>Service tuning</source>
+      <translation>Reglaj servicii</translation>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>Discord Rich Presence</source>
+      <translation>Prezență Discord Rich</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Broadcast your status to Vesktop</source>
+      <translation>Transmiteți statutul dvs. pe Vesktop</translation>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Visualizer bars</source>
       <translation type="unfinished"/>
     </message>
@@ -19128,57 +19062,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+54"/>
-      <source>System proxy</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>HTTP, HTTPS and SOCKS for every KDE application</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>Install plasma-desktop to set the system proxy</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Startup applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>What runs when you log in</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>Install plasma-desktop to manage what starts at log-in</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-98"/>
-      <source>Alarm sound</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Service tuning</source>
-      <translation>Reglaj servicii</translation>
-    </message>
-    <message>
-      <location line="+4"/>
-      <source>Discord Rich Presence</source>
-      <translation>Prezență Discord Rich</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Broadcast your status to Vesktop</source>
-      <translation>Transmiteți statutul dvs. pe Vesktop</translation>
-    </message>
-    <message>
-      <location line="+25"/>
+      <location line="+8"/>
       <source>GPU</source>
       <translation>GPU</translation>
     </message>
@@ -19195,7 +19079,7 @@
     <message>
       <location line="+9"/>
       <source>Calendar</source>
-      <translation type="unfinished">Calendar</translation>
+      <translation>Calendar</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -19215,7 +19099,7 @@
     <message>
       <location line="+6"/>
       <source>System</source>
-      <translation type="unfinished">Sistem</translation>
+      <translation>Sistem</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -19255,6 +19139,36 @@
     <message>
       <location line="+1"/>
       <source>Screen reader, sticky keys, bounce keys</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>System proxy</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>HTTP, HTTPS and SOCKS for every KDE application</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Install plasma-desktop to set the system proxy</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Startup applications</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>What runs when you log in</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Install plasma-desktop to manage what starts at log-in</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -19323,7 +19237,7 @@
       <location line="+5"/>
       <location line="+250"/>
       <source>Media</source>
-      <translation type="unfinished">Media</translation>
+      <translation>Media</translation>
     </message>
     <message>
       <location line="-247"/>
@@ -19349,7 +19263,7 @@
     <message>
       <location line="+12"/>
       <source>Icon</source>
-      <translation type="unfinished">Pictogramă</translation>
+      <translation>Pictogramă</translation>
     </message>
     <message>
       <location line="+17"/>
@@ -19361,7 +19275,7 @@
       <location line="+12"/>
       <location line="+10"/>
       <source>Command</source>
-      <translation type="unfinished">Comanda</translation>
+      <translation>Comanda</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -19379,42 +19293,42 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+27"/>
-      <source>Images, SVG, GIF, WebP or video</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-7"/>
+      <location line="+20"/>
       <source>Reset default</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Images, SVG, GIF, WebP or video</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Multimedia files (Images, GIFs, Videos)</source>
-      <translation type="unfinished">Fișiere multimedia (Imagini, GIF-uri, Video)</translation>
+      <translation>Fișiere multimedia (Imagini, GIF-uri, Video)</translation>
     </message>
   </context>
   <context>
     <name>SessionPage</name>
     <message>
-      <location filename="../modules/nexus/pages/SessionPage.qml" line="+15"/>
+      <location filename="../modules/nexus/pages/SessionPage.qml" line="+16"/>
       <source>Log out</source>
-      <translation type="unfinished">Deconectare</translation>
+      <translation>Deconectare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Restart</source>
-      <translation type="unfinished">Repornire</translation>
+      <translation>Repornire</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Shut down</source>
-      <translation type="unfinished">Închide</translation>
+      <translation>Închide</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Sleep</source>
-      <translation type="unfinished">Somn</translation>
+      <translation>Somn</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -19424,12 +19338,12 @@
     <message>
       <location line="+1"/>
       <source>Lock</source>
-      <translation type="unfinished">Blocare</translation>
+      <translation>Blocare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Switch user</source>
-      <translation type="unfinished">Schimbă utilizatorul</translation>
+      <translation>Schimbă utilizatorul</translation>
     </message>
     <message>
       <location line="+17"/>
@@ -19472,22 +19386,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+11"/>
       <source>Menu entries</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Reset defaults</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
       <source>Drag entries to rearrange the session menu. Predefined actions keep their shared Launcher commands; custom entries and media are fully configurable.</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+96"/>
+      <location line="+3"/>
+      <source>Reset defaults</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+94"/>
       <source>Reset session entries?</source>
       <translation type="unfinished"/>
     </message>
@@ -19551,7 +19465,7 @@
   <context>
     <name>ShortcutRow</name>
     <message>
-      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+234"/>
+      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+235"/>
       <source>Collides with %1</source>
       <translation type="unfinished"/>
     </message>
@@ -20090,7 +20004,7 @@
     <message>
       <location line="+8"/>
       <source>Show on hover</source>
-      <translation type="unfinished">Arată în cursor</translation>
+      <translation>Arată în cursor</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20148,7 +20062,7 @@
     <message>
       <location filename="../modules/nexus/pages/audio/SoundEffectsPage.qml" line="+91"/>
       <source>Default</source>
-      <translation type="unfinished">Implicit</translation>
+      <translation>Implicit</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -20163,7 +20077,7 @@
     <message>
       <location line="+37"/>
       <source>Notifications</source>
-      <translation type="unfinished">Notificări</translation>
+      <translation>Notificări</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -20193,7 +20107,7 @@
     <message>
       <location line="+7"/>
       <source>Interface</source>
-      <translation type="unfinished">Interfață</translation>
+      <translation>Interfață</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -20244,19 +20158,19 @@
   <context>
     <name>StatsPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/StatsPage.qml" line="+33"/>
+      <location filename="../modules/bar/popouts/clock/StatsPage.qml" line="+35"/>
       <source>%1h %2m</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+0"/>
       <source>%1h</source>
-      <translation type="unfinished">%1h</translation>
+      <translation>%1h</translation>
     </message>
     <message>
       <location line="+0"/>
       <source>%1m</source>
-      <translation type="unfinished">%1m</translation>
+      <translation>%1m</translation>
     </message>
     <message>
       <location line="+44"/>
@@ -20311,7 +20225,7 @@
     <message>
       <location line="+30"/>
       <source>Last 7 days</source>
-      <translation type="unfinished">Ultimele 7 zile</translation>
+      <translation>Ultimele 7 zile</translation>
     </message>
     <message>
       <location line="+81"/>
@@ -20334,20 +20248,20 @@
     <message>
       <location line="+2"/>
       <source>Images</source>
-      <translation type="unfinished">Imagini</translation>
+      <translation>Imagini</translation>
     </message>
   </context>
   <context>
     <name>StopwatchPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/StopwatchPage.qml" line="+129"/>
+      <location filename="../modules/bar/popouts/clock/StopwatchPage.qml" line="+131"/>
       <source>Lap %1  %2</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+0"/>
       <source>Paused</source>
-      <translation type="unfinished">Întrerupt</translation>
+      <translation>Întrerupt</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -20355,7 +20269,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+130"/>
+      <location line="+132"/>
       <source>Lap %1</source>
       <translation type="unfinished"/>
     </message>
@@ -20386,7 +20300,7 @@
   <context>
     <name>StoragePage</name>
     <message>
-      <location filename="../modules/nexus/pages/StoragePage.qml" line="+14"/>
+      <location filename="../modules/nexus/pages/StoragePage.qml" line="+15"/>
       <source>%1 (removable)</source>
       <translation type="unfinished"/>
     </message>
@@ -20582,7 +20496,7 @@
   <context>
     <name>TaskbarElements</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/TaskbarElements.qml" line="+12"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/TaskbarElements.qml" line="+13"/>
       <source>Elements &amp; Modules</source>
       <translation>Elemente și module</translation>
     </message>
@@ -20735,7 +20649,12 @@
       <translation>Dreapta</translation>
     </message>
     <message>
-      <location line="+30"/>
+      <location line="+6"/>
+      <source>Global position</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+24"/>
       <source>Taskbar</source>
       <translation>Bară de activități</translation>
     </message>
@@ -20765,7 +20684,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+22"/>
+      <location line="+7"/>
+      <source>Widget background opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Rounded rectangle widgets</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Dodge windows</source>
       <translation>Ferestre Eschivare</translation>
     </message>
@@ -20850,27 +20784,7 @@
       <translation>Previzualizări fereastră live</translation>
     </message>
     <message>
-      <location line="-165"/>
-      <source>Global position</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+53"/>
-      <source>Widget background opacity</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Rounded rectangle widgets</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+105"/>
       <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
       <translation type="unfinished"/>
     </message>
@@ -20999,18 +20913,18 @@
   <context>
     <name>TimerPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/TimerPage.qml" line="+64"/>
+      <location filename="../modules/bar/popouts/clock/TimerPage.qml" line="+66"/>
       <source>Timer</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+4"/>
-      <location line="+327"/>
+      <location line="+330"/>
       <source>Focus</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-123"/>
+      <location line="-125"/>
       <source>Time&apos;s up</source>
       <translation type="unfinished"/>
     </message>
@@ -21037,7 +20951,7 @@
     <message>
       <location line="+2"/>
       <source>Paused</source>
-      <translation type="unfinished">Întrerupt</translation>
+      <translation>Întrerupt</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -21057,16 +20971,16 @@
     <message>
       <location line="+54"/>
       <source>%1h</source>
-      <translation type="unfinished">%1h</translation>
+      <translation>%1h</translation>
     </message>
     <message>
       <location line="+0"/>
-      <location line="+210"/>
+      <location line="+214"/>
       <source>%1m</source>
-      <translation type="unfinished">%1m</translation>
+      <translation>%1m</translation>
     </message>
     <message>
-      <location line="-149"/>
+      <location line="-151"/>
       <source>Break</source>
       <translation type="unfinished"/>
     </message>
@@ -21089,7 +21003,7 @@
   <context>
     <name>ToastEventsPage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/ToastEventsPage.qml" line="+9"/>
+      <location filename="../modules/nexus/pages/services/ToastEventsPage.qml" line="+10"/>
       <source>System toast events</source>
       <translation type="unfinished"/>
     </message>
@@ -21300,7 +21214,7 @@
   <context>
     <name>ToggleRow</name>
     <message>
-      <location filename="../modules/nexus/common/ToggleRow.qml" line="+29"/>
+      <location filename="../modules/nexus/common/ToggleRow.qml" line="+30"/>
       <source>Beta</source>
       <translation type="unfinished"/>
     </message>
@@ -21310,7 +21224,7 @@
     <message>
       <location filename="../modules/utilities/cards/Toggles.qml" line="+140"/>
       <source>Wi-Fi</source>
-      <translation type="unfinished">Wi-Fi</translation>
+      <translation>Wi-Fi</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21320,7 +21234,7 @@
     <message>
       <location line="+1"/>
       <source>Bluetooth</source>
-      <translation type="unfinished">Bluetooth</translation>
+      <translation>Bluetooth</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21330,22 +21244,27 @@
     <message>
       <location line="+1"/>
       <source>Settings</source>
-      <translation type="unfinished">Setări</translation>
+      <translation>Setări</translation>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+1"/>
+      <source>Color picker</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Launcher</source>
-      <translation type="unfinished">Lansator</translation>
+      <translation>Lansator</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Overview</source>
-      <translation type="unfinished">Prezentare generală</translation>
+      <translation>Prezentare generală</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dashboard</source>
-      <translation type="unfinished">Panou</translation>
+      <translation>Panou</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21363,12 +21282,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-6"/>
-      <source>Color picker</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
+      <location line="+1"/>
       <source>Audio visualizer</source>
       <translation type="unfinished"/>
     </message>
@@ -21395,7 +21309,7 @@
     <message>
       <location line="+1"/>
       <source>Do not disturb</source>
-      <translation type="unfinished">Nu deranjați</translation>
+      <translation>Nu deranjați</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21485,7 +21399,7 @@
       <location line="+6"/>
       <location line="+22"/>
       <source>Follow system</source>
-      <translation type="unfinished">Urmează sistemul</translation>
+      <translation>Urmează sistemul</translation>
     </message>
     <message>
       <location line="-6"/>
@@ -21506,7 +21420,7 @@
       <location line="+23"/>
       <location line="+17"/>
       <source>Font</source>
-      <translation type="unfinished">Font</translation>
+      <translation>Font</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21527,7 +21441,7 @@
       <location line="+17"/>
       <location line="+18"/>
       <source>Monospace font</source>
-      <translation type="unfinished">Monospace font</translation>
+      <translation>Monospace font</translation>
     </message>
     <message>
       <location line="-17"/>
@@ -21537,7 +21451,7 @@
     <message>
       <location line="+24"/>
       <source>Scale</source>
-      <translation type="unfinished">Scala</translation>
+      <translation>Scala</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21557,7 +21471,7 @@
     <message>
       <location line="+11"/>
       <source>Font scale</source>
-      <translation type="unfinished">Scară font</translation>
+      <translation>Scară font</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21567,12 +21481,12 @@
     <message>
       <location line="+15"/>
       <source>Spacing scale</source>
-      <translation type="unfinished">Scară spațiu</translation>
+      <translation>Scară spațiu</translation>
     </message>
     <message>
       <location line="+10"/>
       <source>Padding scale</source>
-      <translation type="unfinished">Scala de umplere</translation>
+      <translation>Scala de umplere</translation>
     </message>
   </context>
   <context>
@@ -21591,17 +21505,17 @@
       <location line="+2"/>
       <source>This opens the uninstaller in a terminal, where it asks for confirmation of its own. It removes the shell, its config files and its services, and can restore your pre-install configuration from a backup.
 
-  The bar disappears while it runs: Plasma&apos;s own desktop and panel come back first, so the session stays usable, and a log out afterwards finishes the job.</source>
+The bar disappears while it runs: Plasma&apos;s own desktop and panel come back first, so the session stays usable, and a log out afterwards finishes the job.</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+2"/>
       <source>This install belongs to a package, so the package manager owns its files. Remove it with:
 
-  %1</source>
+%1</source>
       <translation>Această instalare face parte dintr-un pachet, așa că fișierele sale aparțin managerului de pachete. Elimină folosind:
 
-  %1</translation>
+%1</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21851,7 +21765,7 @@
     <message>
       <location line="+2"/>
       <source>Restore</source>
-      <translation type="unfinished">Restaurează</translation>
+      <translation>Restaurează</translation>
     </message>
   </context>
   <context>
@@ -22083,7 +21997,7 @@
     <message>
       <location line="+4"/>
       <source>Clear selection</source>
-      <translation type="unfinished">Ștergeți selecția</translation>
+      <translation>Ștergeți selecția</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -22183,7 +22097,7 @@
     <message>
       <location line="+1"/>
       <source>Style</source>
-      <translation type="unfinished">Stil</translation>
+      <translation>Stil</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22219,7 +22133,7 @@
       <location line="+11"/>
       <location line="+49"/>
       <source>Available</source>
-      <translation type="unfinished">Disponibil</translation>
+      <translation>Disponibil</translation>
     </message>
     <message>
       <location line="-44"/>
@@ -22416,7 +22330,7 @@
     <message>
       <location filename="../modules/nexus/pages/panels/UtilitiesPanel.qml" line="+18"/>
       <source>Wi-Fi</source>
-      <translation type="unfinished">Wi-Fi</translation>
+      <translation>Wi-Fi</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22426,7 +22340,7 @@
     <message>
       <location line="+1"/>
       <source>Bluetooth</source>
-      <translation type="unfinished">Bluetooth</translation>
+      <translation>Bluetooth</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22437,32 +22351,32 @@
       <location line="+1"/>
       <location line="+145"/>
       <source>Quick Share</source>
-      <translation type="unfinished">Distribuire rapidă</translation>
+      <translation>Distribuire rapidă</translation>
     </message>
     <message>
       <location line="-142"/>
       <source>Settings</source>
-      <translation type="unfinished">Setări</translation>
+      <translation>Setări</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Color Picker</source>
-      <translation type="unfinished">Selector culoare</translation>
+      <translation>Selector culoare</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Launcher</source>
-      <translation type="unfinished">Lansator</translation>
+      <translation>Lansator</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Overview</source>
-      <translation type="unfinished">Prezentare generală</translation>
+      <translation>Prezentare generală</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dashboard</source>
-      <translation type="unfinished">Panou</translation>
+      <translation>Panou</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22497,7 +22411,7 @@
     <message>
       <location line="+1"/>
       <source>Night Light</source>
-      <translation type="unfinished">Lumină de noapte</translation>
+      <translation>Lumină de noapte</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22512,7 +22426,7 @@
     <message>
       <location line="+1"/>
       <source>Restart Shell</source>
-      <translation type="unfinished">Repornire Shell</translation>
+      <translation>Repornire Shell</translation>
     </message>
     <message>
       <location line="+35"/>
@@ -22577,7 +22491,7 @@
     <message>
       <location line="+5"/>
       <source>Screen Capture</source>
-      <translation type="unfinished">Captură de ecran</translation>
+      <translation>Captură de ecran</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22602,7 +22516,7 @@
     <message>
       <location line="+8"/>
       <source>Quick Toggles</source>
-      <translation type="unfinished">Comutatoare rapide</translation>
+      <translation>Comutatoare rapide</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22647,7 +22561,7 @@
     <message>
       <location line="+16"/>
       <source>System</source>
-      <translation type="unfinished">Sistem</translation>
+      <translation>Sistem</translation>
     </message>
   </context>
   <context>
@@ -22820,7 +22734,7 @@
     <message>
       <location filename="../modules/background/desktopicons/widgets/VolumeWidget.qml" line="+25"/>
       <source>Muted</source>
-      <translation type="unfinished">Dezactivat</translation>
+      <translation>Dezactivat</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -22830,7 +22744,7 @@
     <message>
       <location line="+0"/>
       <source>Volume</source>
-      <translation type="unfinished">Volum</translation>
+      <translation>Volum</translation>
     </message>
   </context>
   <context>
@@ -22851,7 +22765,7 @@
     <message>
       <location line="+5"/>
       <source>Find a wallpaper here and set it without leaving this panel</source>
-      <translation type="unfinished">Căutați, previzualizați și setați imagini de fundal instant</translation>
+      <translation>Căutați, previzualizați și setați imagini de fundal instant</translation>
     </message>
     <message>
       <location line="+21"/>
@@ -22909,7 +22823,7 @@
   <context>
     <name>Wallpaper</name>
     <message>
-      <location filename="../modules/background/Wallpaper.qml" line="+180"/>
+      <location filename="../modules/background/Wallpaper.qml" line="+179"/>
       <source>Wallpaper missing?</source>
       <translation>Lipsește tapetul?</translation>
     </message>
@@ -22961,7 +22875,7 @@
     <message>
       <location filename="../modules/nexus/pages/wallandstyle/WallpaperSelect.qml" line="+113"/>
       <source>Wallpapers</source>
-      <translation type="unfinished">Fundal</translation>
+      <translation>Fundal</translation>
     </message>
     <message>
       <location line="+58"/>
@@ -23028,12 +22942,12 @@
     <message>
       <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+29"/>
       <source>Auto</source>
-      <translation type="unfinished">Automat</translation>
+      <translation>Automat</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Quickshell</source>
-      <translation type="unfinished">Quickshell</translation>
+      <translation>Quickshell</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23063,7 +22977,7 @@
     <message>
       <location line="+1"/>
       <source>Media files</source>
-      <translation type="unfinished">Fișiere media</translation>
+      <translation>Fișiere media</translation>
     </message>
     <message>
       <location line="+70"/>
@@ -23199,7 +23113,7 @@
     <message>
       <location line="+5"/>
       <source>Scaling</source>
-      <translation type="unfinished">Scalare</translation>
+      <translation>Scalare</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23401,48 +23315,17 @@
   <context>
     <name>WeatherTab</name>
     <message>
-      <location filename="../modules/dashboard/WeatherTab.qml" line="+165"/>
-      <source>Loading...</source>
-      <translation>Încărcare...</translation>
-    </message>
-    <message>
-      <location line="+24"/>
-      <source>Sunrise</source>
-      <translation>Răsărit</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Sunset</source>
-      <translation>Amortizor</translation>
-    </message>
-    <message>
-      <location line="+73"/>
-      <source>Humidity</source>
-      <translation>Umiditate</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Feels like</source>
-      <comment>apparent temperature</comment>
-      <translation>Se simte ca</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Wind</source>
-      <translation>Vânt</translation>
-    </message>
-    <message>
-      <location line="-225"/>
-      <source>%1 km/h</source>
-      <translation>%1 km/h</translation>
-    </message>
-    <message>
-      <location line="-1"/>
+      <location filename="../modules/dashboard/WeatherTab.qml" line="+57"/>
       <source>%1 mph</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+1"/>
+      <source>%1 km/h</source>
+      <translation>%1 km/h</translation>
+    </message>
+    <message>
+      <location line="+8"/>
       <source>Dry</source>
       <translation type="unfinished"/>
     </message>
@@ -23582,7 +23465,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+132"/>
+      <location line="+35"/>
+      <source>Loading...</source>
+      <translation>Încărcare...</translation>
+    </message>
+    <message>
+      <location line="+24"/>
+      <source>Sunrise</source>
+      <translation>Răsărit</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Sunset</source>
+      <translation>Amortizor</translation>
+    </message>
+    <message>
+      <location line="+66"/>
       <source>Rain chance</source>
       <translation type="unfinished"/>
     </message>
@@ -23592,7 +23490,23 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+36"/>
+      <location line="+5"/>
+      <source>Humidity</source>
+      <translation>Umiditate</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Feels like</source>
+      <comment>apparent temperature</comment>
+      <translation>Se simte ca</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Wind</source>
+      <translation>Vânt</translation>
+    </message>
+    <message>
+      <location line="+17"/>
       <source>Hourly forecast</source>
       <translation>Prognoza pe ore</translation>
     </message>
@@ -23652,20 +23566,23 @@
     </message>
   </context>
   <context>
+    <name>WhatsNewGate</name>
+    <message>
+      <location filename="../modules/whatsnew/WhatsNewGate.qml" line="+65"/>
+      <source>What&apos;s New</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
     <name>WhatsNewWindow</name>
     <message>
-      <location filename="../modules/whatsnew/WhatsNewWindow.qml" line="+156"/>
-      <location line="+143"/>
+      <location filename="../modules/whatsnew/WhatsNewWindow.qml" line="+161"/>
+      <location line="+133"/>
       <source>What&apos;s New in Caelestia</source>
       <translation>Ce este nou&apos;în Caelestia</translation>
     </message>
     <message>
-      <location line="-89"/>
-      <source>What&apos;s New</source>
-      <translation>Ce este&apos;nou</translation>
-    </message>
-    <message>
-      <location line="+156"/>
+      <location line="+67"/>
       <source>Skip</source>
       <translation type="unfinished"/>
     </message>
@@ -23691,7 +23608,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+173"/>
+      <location line="+152"/>
       <source>Open in Settings</source>
       <translation>Deschide în Setări</translation>
     </message>
@@ -23821,17 +23738,17 @@
     <message>
       <location line="+3"/>
       <source>Volume</source>
-      <translation type="unfinished">Volum</translation>
+      <translation>Volum</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Device</source>
-      <translation type="unfinished">Dispozitiv</translation>
+      <translation>Dispozitiv</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Output</source>
-      <translation type="unfinished">Ieșire</translation>
+      <translation>Ieșire</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23852,12 +23769,12 @@
       <location line="+6"/>
       <location line="+3"/>
       <source>Terminal</source>
-      <translation type="unfinished">Terminal</translation>
+      <translation>Terminal</translation>
     </message>
     <message>
       <location line="-1"/>
       <source>Icon</source>
-      <translation type="unfinished">Pictogramă</translation>
+      <translation>Pictogramă</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -23872,7 +23789,7 @@
     <message>
       <location line="+1"/>
       <source>Command</source>
-      <translation type="unfinished">Comanda</translation>
+      <translation>Comanda</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -23948,7 +23865,7 @@
     <message>
       <location filename="../modules/background/desktopicons/WidgetSettings.qml" line="+27"/>
       <source>Widget</source>
-      <translation type="unfinished">Widget</translation>
+      <translation>Widget</translation>
     </message>
     <message>
       <location line="+107"/>
@@ -23986,7 +23903,7 @@
     <message>
       <location line="+0"/>
       <source>Images</source>
-      <translation type="unfinished">Imagini</translation>
+      <translation>Imagini</translation>
     </message>
   </context>
   <context>
@@ -24060,14 +23977,14 @@
   <context>
     <name>WorldPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/WorldPage.qml" line="+51"/>
+      <location filename="../modules/bar/popouts/clock/WorldPage.qml" line="+53"/>
       <source>Same time</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
       <source>Today</source>
-      <translation type="unfinished">Astăzi</translation>
+      <translation>Astăzi</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -24077,7 +23994,7 @@
     <message>
       <location line="+0"/>
       <source>Yesterday</source>
-      <translation type="unfinished">Ieri</translation>
+      <translation>Ieri</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -24131,7 +24048,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+9"/>
       <source>Add up to %1 cities, with their sunrise and sunset</source>
       <translation type="unfinished"/>
     </message>
