@@ -40,6 +40,9 @@ FloatingWindow {
     property bool shown: false
     property bool hasAnimated: false
     property string expandedId: ""
+    property var initialState: null
+
+    signal dismissed()
 
     function isUnread(entry: var): bool {
         return !root.acknowledged.includes(entry.revision);
@@ -116,6 +119,8 @@ FloatingWindow {
         root.loaded = true;
         if (root.unreadCount > 0 && root.showAfterUpdate)
             root.reveal(true);
+        else if (!root.shown)
+            root.dismissed();
     }
 
     function reveal(animate: bool): void {
@@ -164,6 +169,16 @@ FloatingWindow {
         if (!root.visible && root.shown) {
             root.shown = false;
             root.acknowledgeAll();
+            root.dismissed();
+        }
+    }
+
+    onInitialStateChanged: {
+        if (root.initialState && !root.stateResolved) {
+            root.acknowledged = Array.isArray(root.initialState.acknowledged) ? root.initialState.acknowledged : [];
+            root.showAfterUpdate = root.initialState.showAfterUpdate !== false;
+            root.stateResolved = true;
+            root.resolveState();
         }
     }
 

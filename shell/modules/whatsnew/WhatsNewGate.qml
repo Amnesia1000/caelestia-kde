@@ -12,6 +12,7 @@ Scope {
 
     property bool windowActive: false
     property bool pendingOpen: false
+    property var parsedState: null
 
     function open(): void {
         if (windowLoader.item) {
@@ -38,6 +39,7 @@ Scope {
             showAfterUpdate = data.showAfterUpdate !== false;
         } catch (e) {
         }
+        root.parsedState = { acknowledged: acknowledged, showAfterUpdate: showAfterUpdate };
         if (showAfterUpdate && entriesModel.list.some(entry => !acknowledged.includes(entry.revision)))
             root.windowActive = true;
     }
@@ -83,6 +85,8 @@ Scope {
         source: active ? Qt.resolvedUrl("WhatsNewWindow.qml") : ""
 
         onLoaded: {
+            if (root.parsedState)
+                item.initialState = root.parsedState;
             if (root.pendingOpen) {
                 root.pendingOpen = false;
                 item.reveal(false);
@@ -90,9 +94,8 @@ Scope {
         }
 
         Connections {
-            function onShownChanged(): void {
-                if (windowLoader.item && !windowLoader.item.shown)
-                    root.windowActive = false;
+            function onDismissed(): void {
+                root.windowActive = false;
             }
 
             target: windowLoader.item
