@@ -119,7 +119,6 @@ Popup {
     onWidthChanged: updatePosition()
 
     onConflictChanged: {
-        // The error text below is what names the conflict; the shake only drives it home.
         if (root.conflict !== "" && Tokens.anim.enabled)
             shakeAnim.start();
     }

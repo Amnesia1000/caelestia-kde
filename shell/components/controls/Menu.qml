@@ -50,8 +50,6 @@ MouseArea {
     readonly property alias backgroundItem: menu
     readonly property alias submenuPanel: submenu
     property bool transparentBackground: false
-    // Unfold sideways from the anchor with a short, non-overshooting curve
-    // instead of dropping down.
     property bool revealHorizontal: false
     property var submenuRow: null
     property var submenuItems: []
@@ -224,8 +222,6 @@ MouseArea {
         }
     }
 
-    // The menu lives outside the item it is attached to, so it would outlast a
-    // drawer or popout that hides that item. Close it along with the item.
     Connections {
         function onVisibleChanged(): void {
             if (!root.attachTo || !root.attachTo.visible) {
@@ -301,8 +297,6 @@ MouseArea {
             if (root.thisSideX === Menu.Right)
                 off -= width;
             const pt = item.mapToItem(root.parent, off, 0);
-            // Keep the panel inside the window: near the right edge there is no room
-            // to unfold outwards, and it used to end up half off screen.
             const w = Math.max(menu.implicitWidth, menu.width);
             return Math.max(0, Math.min(root.parent.width - w, (pt ? pt.x : 0) + root.marginX));
         }
@@ -315,7 +309,6 @@ MouseArea {
             if (root.thisSideY === Menu.Bottom)
                 off -= height;
             const pt = item.mapToItem(root.parent, 0, off);
-            // Same for the vertical axis: never leave the window.
             const h = Math.max(menu.implicitHeight, menu.height);
             return Math.max(0, Math.min(root.parent.height - h, (pt ? pt.y : 0) + root.marginY));
         }
@@ -342,8 +335,6 @@ MouseArea {
         }
 
         StyledRect {
-            // Sideways, the content stays pinned to the edge the menu grows
-            // from and trails it by a few pixels while the panel unfolds.
             x: {
                 if (!root.revealHorizontal)
                     return 0;
@@ -409,8 +400,6 @@ MouseArea {
         property string vAnchor: "none"
         property string hAnchor: opensRight ? "left" : "right"
 
-        /* Same stacking and backdrop as the menu itself: over it, and drawn by
-           whoever paints the menu background when that one is transparent. */
         z: root.z + 1
         radius: Tokens.rounding.large
         level: root.transparentBackground ? 0 : 2
@@ -585,9 +574,6 @@ MouseArea {
 
                 MaterialIcon {
                     Layout.alignment: Qt.AlignVCenter
-                    // Without this, a layout keeps the last width of an icon that is cleared
-                    // (an empty text has no implicit width), so a row that loses its check mark
-                    // stays indented.
                     Layout.preferredWidth: implicitWidth
                     text: item.modelData?.icon ?? ""
                     color: Colours.palette.m3onSurfaceVariant

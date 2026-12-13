@@ -6,32 +6,20 @@ import Caelestia.Config
 import qs.components
 import qs.services
 
-// A group of rows under one heading. The section owns the only spacing, radius
-// and divider decisions a group has, so rows stop carrying layout arithmetic and
-// a group reads as one contained surface instead of a stack of separate pills.
 ColumnLayout {
     id: root
 
     property string title
-    // One line under the heading: what the group is for, when the heading alone
-    // does not say it.
     property string description
-    // Shown under the group when it is off, so a disabled group says why.
     property string disabledReason
-    // Only the first group on a page drops the space above its heading.
     property bool firstGroup: false
 
     readonly property bool hasHeading: root.title.length > 0
     readonly property bool hasDescription: root.description.length > 0
 
     default property alias content: inner.data
-    // An optional control beside the heading (a reset, a link) so a page never
-    // has to hand-build a heading row of its own.
     property alias action: actionSlot.data
 
-    // Rows are created late (repeaters, loaders), so the outer radii and the
-    // dividers are derived from whatever is actually in the group rather than
-    // passed in by every call site.
     function syncRows(): void {
         if (!inner || !root.visible)
             return;

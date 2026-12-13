@@ -200,11 +200,6 @@ export LD_LIBRARY_PATH="$install_root/usr/lib/caelestia${LD_LIBRARY_PATH:+:$LD_L
 mkdir -p "$XDG_STATE_HOME/caelestia"
 printf '{invalid scheme state' >"$XDG_STATE_HOME/caelestia/scheme.json"
 
-# The install is a fresh tree, but a bar saved by a version from before the unified tray
-# is not: it holds rows for everything but the tray, which is the state every existing
-# user starts from. Seeding one here is what makes the run end to end rather than a launch
-# of the defaults, and `check_migrated_bar` reads the answer back out of the file the
-# shell rewrote.
 legacy_config="$XDG_CONFIG_HOME/caelestia/shell.json"
 if [[ ! -f "$legacy_config" ]]; then
     mkdir -p "$(dirname "$legacy_config")"
@@ -230,8 +225,6 @@ json.dump(
 PY
 fi
 
-# Reads the bar back out of the config the shell wrote: the tray's row has to be there, or
-# the icons it holds have nowhere to be drawn.
 check_migrated_bar() {
     local run="$1"
     python3 - "$legacy_config" "$run" <<'PY'

@@ -14,27 +14,19 @@ Item {
     // Bound by the bar's popout wrapper: the popout scales with the bar preview scale.
     property real scaleOffset: 1.0
 
-    // Bound by the wrapper too; this popout sizes its own text, so it is only read.
     property real fontScale: 1.0
 
     property bool _isSidebarOpen: false
 
-
-    // 0 calendar, 1 timer, 2 stopwatch. Opens on whatever is running.
     property int page: Chrono.timerActive || Chrono.timerFinished || Chrono.pomoActive ? 1 : Chrono.swRunning ? 2 : 0
 
-    // Which way the last tab change went, so the indicator and pages move the right way.
     property int direction: 1
 
     // Read here because Tokens needs an Item (for its screen) and Translate isn't one.
     readonly property real slideDistance: Tokens.padding.extraLarge * 2
 
-
-    // A fixed minimum width keeps the layouts from fighting over it, while still
-    // growing if content needs more room so nothing clips on the right.
     readonly property real popoutWidth: 400 * root.scaleOffset
 
-    // Calendar row height. The columns stretch to the popout's width on their own.
     readonly property real cellSize: Math.ceil(cellMetrics.height) + (Tokens.padding.small * 2 + Tokens.padding.extraSmall) * root.scaleOffset
 
     readonly property list<var> tabs: [
@@ -49,8 +41,6 @@ Item {
         {
             icon: "timer",
             label: qsTr("Stopwatch"),
-            // The filled `timer` glyph loses its hand and reads as a solid blob at
-            // this size, so the picked tab keeps the outline for this one.
             fillable: false
         },
         {
@@ -59,20 +49,10 @@ Item {
         }
     ]
 
-
-    // The Focus stats page, opened from the Timer tab. It slides over the timer page.
     property bool statsOpen: false
 
-
-    // Looping animations (today marker, timer face and wave) pause while the popout
-    // opens and for a moment after every page switch, so the only thing animating
-    // during a transition is the transition itself.
     property bool settled: false
 
-
-    // Only the page you open on is built straight away. The others are built in the
-    // background (a bit per frame) once the open animation has settled, so opening
-    // pays for one page and switching later is still instant.
     property bool warm: false
 
 
@@ -175,7 +155,6 @@ Item {
         anchors.right: parent.right
         spacing: Tokens.spacing.large * root.scaleOffset
 
-        // Header: a date badge that ticks round once a minute, like a second hand.
         RowLayout {
             id: headerRow
 
@@ -191,13 +170,11 @@ Item {
                 readonly property real size: dayNum.implicitHeight + Tokens.padding.large * 2
                 property real spin
 
-                // Spins in from 12 o'clock on open, then ticks once a second.
                 Component.onCompleted: spin = Time.seconds * 6
                 implicitWidth: size
                 implicitHeight: size
 
                 Connections {
-                    // Keep counting up past 360 so the wrap from :59 to :00 doesn't spin backwards.
                     function onSecondsChanged(): void {
                         badge.spin += 6;
                     }
@@ -205,7 +182,6 @@ Item {
                     target: Time
                 }
 
-                // Spin a plain wrapper, not the shape, so the shape isn't rebuilt per frame.
                 Item {
                     anchors.fill: parent
                     rotation: badge.spin
@@ -235,7 +211,6 @@ Item {
 
                 Row {
                     anchors.centerIn: parent
-                    // Optical centring: the suffix sits high, so nudge the pair left a touch.
                     anchors.horizontalCenterOffset: suffix.text ? -1 : 0
 
                     StyledText {
@@ -250,8 +225,6 @@ Item {
                     StyledText {
                         id: suffix
 
-                        // 1st, 2nd, 3rd, 4th... 11th-13th are the exceptions. English only,
-                        // other locales just show the number.
                         readonly property int day: Time.date.getDate()
 
                         anchors.top: dayNum.top
@@ -285,12 +258,9 @@ Item {
                 id: dateCol
 
                 Layout.fillWidth: true
-                // Never squeezed: the chip gives way instead.
                 Layout.minimumWidth: implicitWidth
                 spacing: 0
 
-                // The time, matching the world clocks, with seconds in a small chip that
-                // slides out when you double-click it.
                 Item {
                     id: headClock
 
@@ -317,9 +287,6 @@ Item {
                         id: clockHover
                     }
 
-                    // Hover state layer (8% of the content colour), so the double-click
-                    // has something to say it's there. Bleeds past the digits instead of
-                    // pushing the layout around.
                     StyledRect {
                         anchors.fill: parent
                         anchors.leftMargin: -Tokens.padding.small
@@ -333,8 +300,6 @@ Item {
 
                         spacing: Tokens.spacing.extraSmall / 2
 
-                        // Same look as the world clocks: one bold run of rolling digits,
-                        // in tertiary like the bar clock it opens from.
                         Digits {
                             id: hoursDigits
 
@@ -344,7 +309,6 @@ Item {
                             colour: Colours.palette.m3tertiary
                         }
 
-                        // Seconds chip: opens sideways on a spring.
                         Item {
                             anchors.verticalCenter: hoursDigits.verticalCenter
                             implicitWidth: (secChip.implicitWidth + Tokens.spacing.small) * headClock.secs
@@ -389,7 +353,6 @@ Item {
                 StyledText {
                     text: Time.format("dddd")
                     color: Colours.palette.m3primary
-                    // Emphasized title: same size, heavier.
                     font: Tokens.font.title.builders.medium.size(Tokens.font.title.medium.pointSize * root.fontScale).weight(Font.Bold).build()
                 }
 
@@ -400,10 +363,6 @@ Item {
                 }
             }
 
-            // Week number, or tap it for your next countdown. The faces roll past each
-            // other like the digits do, the chip stretches to fit, and it remembers which
-            // one you left it on. With no countdowns it just gives a little shrug.
-            //
             // It's a toggle, so it changes shape with its state: fully round on the week,
             // squarer on the countdown, squarer still while pressed. The days left sit in
             // a nested badge whose corners follow the chip's (inner = outer - inset).
@@ -416,7 +375,6 @@ Item {
                 readonly property bool today: showCountdown && daysLeft === 0
                 readonly property real inset: Tokens.padding.extraSmall
                 readonly property real weekWidth: weekLabel.implicitWidth + Tokens.padding.medium * 2
-                // Everything on the countdown face except the name.
                 readonly property real cdFixed: Tokens.padding.small + cdIcon.implicitWidth + Tokens.spacing.small * 2 + cdBadge.implicitWidth + inset
                 // The chip asks for its natural width but may shrink (the date column
                 // can't), so a long countdown name is cut to whatever width it gets
@@ -528,8 +486,6 @@ Item {
                         }
                     }
 
-                    // Days left: the number that matters, in its own filled badge.
-                    // Tertiary on the day itself.
                     StyledRect {
                         id: cdBadge
 
@@ -554,8 +510,6 @@ Item {
             }
         }
 
-        // Icon-only tabs; the picked one opens up to show its name. The indicator chases
-        // the picked tab's final edges (not the animating ones), leading edge first.
         StyledRect {
             id: tabBar
 
@@ -620,15 +574,12 @@ Item {
                         required property var modelData
                         required property int index
                         readonly property bool selected: root.page === index
-                        // A dot on a tab you're not looking at when something is running in it.
                         readonly property bool busy: (index === 1 && (Chrono.timerRunning || Chrono.timerFinished || Chrono.pomoActive)) || (index === 2 && Chrono.swRunning)
 
                         readonly property real hPad: Tokens.padding.large
-                        // Read here: Tokens needs an Item, and Translate isn't one.
                         readonly property real nudge: Tokens.padding.medium
                         readonly property real compactWidth: tabIcon.implicitWidth + hPad * 2
                         readonly property real expandedWidth: compactWidth + Tokens.spacing.small + labelMetrics.advanceWidth
-                        // 0 icon only, 1 icon and name. Springy, so it can overshoot a touch.
                         property real reveal: selected ? 1 : 0
 
                         implicitWidth: compactWidth + (expandedWidth - compactWidth) * Math.max(0, reveal)
@@ -713,7 +664,6 @@ Item {
                             color: Colours.palette.m3onSecondaryContainer
                             font: Tokens.font.label.builders.large.size(Tokens.font.label.large.pointSize * root.fontScale).weight(Font.Bold).build()
                             opacity: Math.max(0, Math.min(1, tab.reveal * 1.5 - 0.5))
-                            // Slides in from under the icon as the tab opens.
                             transform: Translate {
                                 x: -tab.nudge * (1 - Math.max(0, Math.min(1, tab.reveal)))
                             }
@@ -723,8 +673,6 @@ Item {
             }
         }
 
-        // Pages slide in from the side of the tab you picked while the old one slides
-        // out the other way. The popout wrapper already springs its height.
         Item {
             id: pages
 
@@ -761,7 +709,6 @@ Item {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 active: root.page === 1 || root.warm
-                // Finish at once if you switch here before the background build is done.
                 asynchronous: root.page !== 1
                 opacity: root.page === 1 && !root.statsOpen ? 1 : 0
                 visible: opacity > 0
@@ -777,7 +724,6 @@ Item {
                     PageSlide {
                         index: 1
                     },
-                    // Steps aside to the left while the stats page is open.
                     Translate {
                         x: root.statsOpen ? -root.slideDistance : 0
 

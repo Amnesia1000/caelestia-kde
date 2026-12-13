@@ -7,9 +7,6 @@ import qs.components
 import qs.components.controls
 import qs.services
 
-// A slider is a row like any other: it shares the chrome (corners, divider,
-// selection colour, padding) with SettingsRow, and only adds the track below
-// the label line, which is what a value the user drags needs.
 ConnectedRect {
     id: root
 
@@ -20,7 +17,6 @@ ConnectedRect {
     property real value
     property var reset
     property bool iconClickable: false
-    // The audio popouts are denser than a settings page.
     property bool compact: false
 
     signal moved(value: real)
@@ -53,8 +49,6 @@ ConnectedRect {
         anchors.fill: parent
         anchors.margins: root.compact ? Tokens.padding.medium : Tokens.padding.largeIncreased
         anchors.topMargin: root.compact ? Tokens.padding.small : Tokens.padding.large
-        // The same right inset as SettingsRow's reset button, so resets line up
-        // in one column whichever row type is above or below.
         anchors.rightMargin: Tokens.padding.medium
         spacing: root.compact ? Tokens.spacing.small : Tokens.spacing.medium
 

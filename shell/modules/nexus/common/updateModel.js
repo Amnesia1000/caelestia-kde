@@ -1,9 +1,5 @@
 .pragma library
 
-// The update history as data: which commit or release is which, which of them are
-// worth reading, and how many a collapsed list keeps. Everything here is pure, so
-// the page, the timeline and the tests all agree on one answer.
-
 var internalTypes = ["refactor", "style", "docs", "test", "build", "ci", "chore"];
 
 function normalizeVersion(version) {
@@ -51,8 +47,6 @@ function releaseEntries(versions, currentVersion, commits) {
             bodies[normalizeVersion(commits[c].subject)] = commits[c].details;
     }
 
-    // -2 means the installed version is unknown, -1 that it is not in the list at
-    // all: the first can never be an update, the second trusts the newest tag.
     var current = normalizeVersion(currentVersion);
     var index = currentVersion === "unknown" ? -2 : -1;
     for (var i = 0; index !== -2 && i < versions.length; i++) {
@@ -157,9 +151,6 @@ function readableEntries(entries, includeInternal) {
     });
 }
 
-// Development moves several times a day, so a collapsed dev list opens on the two
-// ends of the gap - the commit installed and the newest one. Releases are few, so
-// they keep a short list instead.
 function collapsedLimit(isCommitList, state, perGroup) {
     if (!isCommitList)
         return perGroup;
@@ -174,8 +165,6 @@ function isCommitList(entries) {
     return false;
 }
 
-// Everything a list needs to decide what to show: the rows it may render, how many
-// the cap is holding back, and how many internal commits are hidden.
 function disclosure(entries, expanded, includeInternal, perGroup) {
     var readable = readableEntries(entries, includeInternal);
     var commitList = isCommitList(entries);
@@ -237,8 +226,6 @@ function entryById(entries, id) {
     return null;
 }
 
-// Release bodies arrive as markdown bullets with links; this keeps the bullet and
-// drops the link target so the card reads as a list rather than as markup.
 function formatNotes(body, maxLines) {
     var limit = maxLines === undefined ? 12 : maxLines;
     if (!body || body === "")

@@ -17,8 +17,6 @@ Region {
 
     property int steps: Math.max(1, blurQuality)
 
-    // The strip geometry depends only on steps, so it is computed once here
-    // instead of in every region binding on every animation frame.
     readonly property bool masked: GlobalConfig.appearance.blurMask
     readonly property var strips: {
         const active = [false], yo = [0], xVal = [1];
@@ -27,8 +25,6 @@ Region {
             const prev = Math.ceil((i - 1) * steps / 100);
             active.push(m > prev);
             yo.push(m / steps);
-            // Width at the strip's outer edge, so the steps cover the arc instead
-            // of leaving notches inside it; the region snaps to whole pixels anyway.
             xVal.push(Math.sqrt(1 - Math.pow(prev / steps, 2)));
         }
         return { active, yo, xVal };

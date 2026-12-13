@@ -9,8 +9,6 @@ import qs.components.controls
 import qs.services
 import qs.modules.nexus.common
 
-// Type and scale, on their own page: a font choice and three multipliers are not
-// part of the theme, and the theme page was carrying both.
 PageBase {
     id: root
 

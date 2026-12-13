@@ -197,12 +197,8 @@ Singleton {
             return;
         const iface = active.interface;
         if (iface.length > 0) {
-            // The interface name is user config, so it travels as a positional
-            // argument instead of being interpolated into the shell string.
             statsProc.command = ["sh", "-c", 'cat "/sys/class/net/$1/statistics/rx_bytes" "/sys/class/net/$1/statistics/tx_bytes" 2>/dev/null', "--", iface];
             statsProc.running = true;
-            // Measure latency over the tunnel by binding the ping to the VPN
-            // interface (-I), so the result reflects the VPN path, not the LAN.
             if (!pingProc.running) {
                 pingProc.command = ["sh", "-c", 'ping -c1 -W2 -I "$1" 1.1.1.1 2>/dev/null || ping -c1 -W2 1.1.1.1 2>/dev/null', "--", iface];
                 pingProc.running = true;
@@ -618,7 +614,6 @@ Singleton {
         onExited: exitCode => { // qmllint disable signal-handler-parameters
             root.connectExited = true;
 
-            // Deferred so an auth URL parsed from the output wins the race.
             Qt.callLater(() => {
                 if (root.status.state === "needs-auth")
                     return;

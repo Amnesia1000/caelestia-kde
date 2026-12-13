@@ -98,7 +98,6 @@ StyledRect {
                             return;
                         }
 
-                        // Shift slideProgress by -1.0 when a new sample enters so every point keeps its exact screen X.
                         const shifted = sparkline.slideProgress - 1.0;
                         const targetPostTick = count >= 4 ? -0.25 : 0.0;
                         sparkline.slideProgress = shifted;

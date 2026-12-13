@@ -205,8 +205,6 @@ restore_or_remove() {
             warn "Failed to restore $name from backup - $target is now missing"
         fi
     else
-        # No backup and no directory: a file the installer created itself, so
-        # there is nothing of the user's to lose.
         skip "No backup for $name - removed without restore"
     fi
 }
@@ -417,8 +415,6 @@ shortcut_records() {
     ' "$1"
 }
 
-# Everything after the first unescaped comma of a shortcut entry: the default keys and
-# the label, kept exactly as kglobalaccel serialised them.
 shortcut_entry_tail() {
     awk '{
         for (i = 1; i <= length($0); i++) {
@@ -645,9 +641,6 @@ kwriteconfig6 --file kwinrc --group "Plugins" --key "krohnkiteEnabled"          
 kwriteconfig6 --file kwinrc --group "Plugins" --key "kwin_workspace_trackerEnabled" "false" 2>/dev/null || true
 ok "Disabled KWin plugins: quickshell-kde-bridge, krohnkite, kwin_workspace_tracker"
 
-# The groups and the keys each one writes come from scripts/lib/kwin-rules.sh, the same
-# list the installer applies them from. Deleting the action key is what removes a rule: a
-# group left with only its match keys is empty as far as KWin is concerned.
 for rule_entry in "${CAELESTIA_RULE_KEYS[@]}"; do
     rule_group="${rule_entry%%|*}"
     for rule_key in ${rule_entry#*|}; do
@@ -728,9 +721,6 @@ if [[ -n "$_bk_dir" ]] && [[ -f "$_bk_dir/.config/kglobalshortcutsrc" ]]; then
     cp "$_bk_dir/.config/kglobalshortcutsrc" "$HOME/.config/kglobalshortcutsrc"
     ok "Restored kglobalshortcutsrc from backup"
 elif [[ -n "$_bk_dir" ]]; then
-    # Nothing was recorded for the shortcuts file, so the entries the installer forces are
-    # put back to KDE's defaults instead. Only with a backup selected: without one these
-    # keys hold whatever the user bound, and clearing them would take their shortcuts.
     for i in $(seq 1 5); do
         kwriteconfig6 --file kglobalshortcutsrc --group "kwin" \
             --key "Switch to Desktop $i"  "none,none,Switch to Desktop $i"      2>/dev/null || true
@@ -801,9 +791,6 @@ restore_shell_rc() {
             fi
             ;;
         missing)
-            # The file did not exist at install time, but that does not make whatever is
-            # there now the installer's: the user may have created it since. Only an empty
-            # file can be attributed to the install.
             if [[ -f "$target" ]] && [[ ! -s "$target" ]]; then
                 rm -f "$target"
                 ok "Removed $target (it did not exist before install)"
@@ -896,9 +883,6 @@ if [[ -f "$HOME/.config/plasma-workspace/env/caelestia.sh" ]]; then
     ok "Removed the Caelestia Plasma session environment script"
 fi
 
-# The source build of the audio visualiser appends this exact line to path.sh so Plasma
-# finds its QML plugin in ~/.local. It survives the general env cleanup above, which only
-# matches lines naming caelestia.
 PATH_SH="$HOME/.config/plasma-workspace/env/path.sh"
 PLUGIN_PATH_LINE='export QML_IMPORT_PATH="$HOME/.local/lib64/qml:$HOME/.local/lib/qml:$QML_IMPORT_PATH"'
 if [[ -f "$PATH_SH" ]] && grep -qxF "$PLUGIN_PATH_LINE" "$PATH_SH"; then
@@ -990,9 +974,6 @@ if [[ -f /usr/local/bin/caelestia-greeter-sync ]]; then
     ok "Removed login screen sync helper: caelestia-greeter-sync"
 fi
 
-# 04-deploy-kde.sh rewrites background= in the stock Breeze theme to the chosen wallpaper
-# and saves the untouched file here first; without putting it back the login screen keeps
-# pointing at a wallpaper this uninstall has just deleted.
 BREEZE_THEME_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/breeze-theme.conf.orig"
 if [[ -s "$BREEZE_THEME_STATE" ]]; then
     if [[ -f /usr/share/sddm/themes/breeze/theme.conf ]] &&
@@ -1004,14 +985,11 @@ if [[ -s "$BREEZE_THEME_STATE" ]]; then
     fi
 fi
 
-# The helpers the shell is allowed to elevate are installed as root on demand, so no
-# package owns them.
 if [[ -d /usr/lib/caelestia ]]; then
     caelestia_sudo rm -rf /usr/lib/caelestia
     ok "Removed privileged helper directory: /usr/lib/caelestia"
 fi
 
-# Added by the audio visualiser install on Fedora; the package it served is gone.
 if [[ -f /etc/yum.repos.d/home:luisbocanegra.repo ]]; then
     caelestia_sudo rm -f "/etc/yum.repos.d/home:luisbocanegra.repo"
     ok "Removed the audio visualiser's OBS repository: home:luisbocanegra.repo"
@@ -1241,8 +1219,6 @@ if [[ -d "$STATE_DIR" ]]; then
     ok "Removed $STATE_DIR"
 fi
 
-# caelestia-update keeps its own clone of the repo and a sudo wrapper here. The backups
-# subdirectory holds the user's restore points, so it survives the uninstall.
 _UPD_DIR="${HOME:?}/.config/caelestia-update"
 if [[ -d "$_UPD_DIR" ]]; then
     rm -rf "${_UPD_DIR:?}/repo" "${_UPD_DIR:?}/bin"
@@ -1275,8 +1251,6 @@ if command -v lookandfeeltool >/dev/null 2>&1; then
     fi
 fi
 
-# A look-and-feel apply can take plasmashell down with it. Ending on a session with
-# no panels is exactly what this uninstall is being fixed for, so check it once more.
 if command -v plasmashell >/dev/null 2>&1; then
     if ! systemctl --user is-active --quiet plasma-plasmashell.service 2>/dev/null &&
        ! pgrep -x plasmashell >/dev/null 2>&1; then

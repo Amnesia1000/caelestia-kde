@@ -209,8 +209,6 @@ Item {
 
     width: clampedWidth
     height: clampedHeight
-    // The island is sized for the dock, so clip while collapsing/expanding without
-    // cutting off icons magnifying out of the open panel.
     clip: root.isHorizontal ? root.height < root.contentThickness : root.width < root.contentThickness
     visible: !visibilities.overview && (isHorizontal ? height > Math.max(Config.border.thickness, Config.border.minThickness) : width > Math.max(Config.border.thickness, Config.border.minThickness))
     implicitWidth: isHorizontal ? 0 : (fullscreen ? 0 : Config.border.thickness)
@@ -292,9 +290,6 @@ Item {
             Item {
                 id: innerArea
 
-                // Anchored to the inner edge instead of filling the frame: while the dock
-                // collapses, filling left the icons pinned to the static edge and painted
-                // outside it until the whole dock blinked away.
                 width: root.isHorizontal ? parent.width - root.padding * 2 : root.contentThickness - root.padding * 2
                 height: root.isHorizontal ? root.contentThickness - root.padding * 2 : parent.height - root.padding * 2
                 x: root.isHorizontal ? root.padding : (root.position === "left" ? parent.width - width - root.padding : root.padding)

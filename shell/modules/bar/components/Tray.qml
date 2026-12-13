@@ -59,12 +59,8 @@ Item {
     readonly property int barThickness: BarWidgets.barThickness
 
     readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(GlobalConfig.bar).length > 0
-    // Only show the chevron when the overflow box actually holds icons or widgets;
-    // dragging off the bar opens the box as a drop target on its own.
     readonly property bool showArrow: Config.bar.tray.compact && root.hasOverflow
 
-    // A drag no longer opens a slot of its own on the bar: it draws the line where what it
-    // carries would land, and the bar takes the drop anywhere the groups do not.
     readonly property real nonAnimHeight: {
         if (isHorizontal)
             return barThickness;
@@ -81,21 +77,10 @@ Item {
         return arrowSize + arrowGap + layout.implicitWidth + padding * 2;
     }
 
-    // The surface is exactly the size its icons need, and it is that size as soon as they
-    // are: an animation here would run behind the bar's own layout, which reflows in a
-    // frame, and the icons would read as landing late.
-
-    // The chevron sits on the bar, outside the surface the icons share, and is the
-    // only thing that makes the surface start further in.
     readonly property real arrowSize: root.showArrow && expandIcon.item ? (root.isHorizontal ? expandIcon.item.implicitWidth : expandIcon.item.implicitHeight) : 0
     readonly property real arrowGap: root.showArrow && expandIcon.item && widgetItems.count > 0 ? root.spacing : 0
-    // The chevron's box is wider than the mark it draws, so it leaves more air in front of
-    // the icons than they leave each other. The arrow steps into that air by the same step
-    // the bar's icons now take between themselves.
     readonly property real arrowInset: root.showArrow ? Tokens.spacing.extraSmall : 0
 
-    // The child of the row nearest the point, among the ones that can take the drop:
-    // dropping between two icons still has somewhere to go.
     function closestChild(repeater: var, x: real, y: real, accept: var): var {
         const own = root.ownPoint(x, y);
         const p = layout.mapFromItem(null, own.x, own.y);
@@ -121,15 +106,10 @@ Item {
         return best;
     }
 
-    // Where the widget a drag carries would land, or null when the row is empty: the
-    // tray's icons and the bar's own share one row now, so any cell can take a drop. The
-    // one being carried is not a place: dropping on its neighbour must read as a move.
     function dropTarget(id: string, x: real, y: real): var {
         return root.closestChild(widgetItems, x, y, child => child.id !== id);
     }
 
-    // Hit test for the bar's hover routing: the positioner owns the layout, so it also
-    // owns which icon sits under a bar coordinate.
     function widgetAt(barItem: var, x: real, y: real): var {
         const p = layout.mapFromItem(barItem, x, y);
         for (let i = 0; i < widgetItems.count; i++) {
@@ -142,8 +122,6 @@ Item {
         return null;
     }
 
-    // `pos` is the pointer's cross-axis coordinate on the bar, which is all the hover
-    // routing has: the chevron is matched against its own span on that axis.
     function arrowHit(barItem: var, pos: real): bool {
         const item = expandIcon.item;
         if (!item)
@@ -153,8 +131,6 @@ Item {
         return pos >= center - size / 2 - root.spacing && pos <= center + size / 2 + root.spacing;
     }
 
-    // The point on the bar the box hangs from: the chevron when it is there, the
-    // tray itself when it is not.
     function anchor(): real {
         if (expandIcon.item) {
             return root.isHorizontal
@@ -164,10 +140,6 @@ Item {
         return root.isHorizontal ? root.mapToItem(null, root.width / 2, 0).x : root.mapToItem(null, 0, root.height / 2).y;
     }
 
-    // The box hangs from the chevron, and the chevron moves whenever an icon leaves the
-    // tray for the box and the bar makes room for one fewer. The tray is resized before
-    // the bar has moved it, so the chevron is read a pass later: mapping it now answers
-    // with the place it is about to leave.
     function followBox(): void {
         if (root.popouts && root.popouts.hasCurrent && root.popouts.currentName === "trayOverflow")
             Qt.callLater(() => {
@@ -176,9 +148,6 @@ Item {
             });
     }
 
-    // The box opens from the chevron and is centred on it, or on the tray when there
-    // is no chevron yet. Opening it for the whole of a drag is what lets a tray icon
-    // be dropped into it: there is nowhere else for the gesture to end.
     function openOverflow(): void {
         if (!root.popouts)
             return;
@@ -189,8 +158,6 @@ Item {
         root.popouts.hasCurrent = true;
     }
 
-    // The panel that says where each icon goes: the tray's own gesture, on the arrow or
-    // anywhere the icons are not, opens it instead of a jump into the settings window.
     function openIcons(): void {
         if (!root.popouts)
             return;
@@ -206,9 +173,6 @@ Item {
         }
     }
 
-    // The arrow is the box's handle: it opens the box and leaves it open, so the icons
-    // can be picked from without the pointer having to stay on them. Clicking it again
-    // — or clicking anywhere else — closes it.
     function toggleOverflow(): void {
         if (!Config.bar.tray.compact)
             return;
@@ -235,9 +199,6 @@ Item {
         root.popouts.staysOpen = true;
     }
 
-    // Whether a drop is near enough the tray to belong to it. An empty tray is a chevron
-    // and a little padding, which is a small thing to aim at, so a drop half a bar away
-    // from it still counts: there is nowhere else on the bar for one of these to land.
     function nearTray(x: real, y: real): bool {
         const own = root.ownPoint(x, y);
         const p = root.mapFromItem(null, own.x, own.y);
@@ -245,10 +206,6 @@ Item {
         return p.x >= -4 && p.y >= -reach && p.x <= root.width + 4 && p.y <= root.height + reach;
     }
 
-    // A drag that starts in the box is lifted from the popout's window and released
-    // over the bar's, so the move has to work across the two: they are compared by
-    // screen, and only when both report one, which keeps another output's tray from
-    // answering for this one.
     function onDragScreen(window: var): bool {
         const mine = root.Window.window;
         if (!window || !mine)
@@ -268,24 +225,14 @@ Item {
         return TrayDrag.toLocal(root.Window.window, x, y);
     }
 
-    // Dropping on the tray puts the icon or the widget back on the bar, in the place of
-    // the one it landed on. Hiding something is the box's job, and the box is open for
-    // the whole drag: making the chevron send a drop to the box would leave an empty
-    // tray with nowhere to drop one back onto.
     function trayDrop(source: var, x: real, y: real): void {
         if (!source)
             return;
 
-        // Scene coordinates: `dropTarget` maps from the item it is given, and the drop
-        // arrives in the window's space. The nearest cell takes the drop, so landing
-        // between two icons still moves something. A tray icon now holds a row like any
-        // other, so it is moved the same way.
         const target = root.dropTarget(source.kind === "icon" ? source.key : source.widgetId, x, y);
         const id = source.kind === "icon" ? TrayRegistry.rowOf(source.key) : source.widgetId;
         const beforeId = target?.id ?? "";
         if (source.kind !== "icon") {
-            // Only the tray's own icons are drawn in the tray, so anything else dropped
-            // here stays on the bar, beside the tray rather than inside it.
             const isTrayRow = TrayRegistry.keyOfRow(id).length > 0;
             BarPlacements.setPlacement(id, isTrayRow ? BarPlacements.trayZone : "bar", {
                 zone: isTrayRow ? undefined : root.zone,
@@ -297,14 +244,9 @@ Item {
                 root.expanded = true;
             return;
         }
-        // A drop on an icon takes that icon's place. One on empty bar space only says the
-        // icon belongs on the bar, so its own place is kept where it has one.
         BarPlacements.setPlacement(id, "bar", {
             zone: beforeId ? root.zone : undefined,
             beforeId: beforeId,
-            // The tray draws its icons from its own list, so an icon landing on another
-            // one is ordered there as well: without this a tray icon dropped on its
-            // neighbour does not move at all.
             beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : "",
             inStatusPill: false
         });
@@ -360,8 +302,6 @@ Item {
 
     Component.onDestruction: TrayDrag.unregister(root)
 
-    // The box is where a drag off the bar ends, so it is open for the whole gesture
-    // and closes again once the drag finishes if nothing was placed in it.
     Connections {
         function onActiveChanged(): void {
             if (TrayDrag.active) {
@@ -379,8 +319,6 @@ Item {
         target: TrayDrag
     }
 
-    // The hidden-icons chevron sits on the bar, not in the cluster: that is where
-    // Windows keeps it, and it is what the box opens from.
     Loader {
         id: expandIcon
 
@@ -394,16 +332,12 @@ Item {
             id: arrowContainer
 
             readonly property real iconDimension: Math.max(arrowIcon.implicitWidth, arrowIcon.implicitHeight)
-            // The chevron is a control on the bar, so it takes a hover wash instead
-            // of floating on its own.
             property bool hovered: false
 
             implicitWidth: iconDimension
             implicitHeight: iconDimension
 
             HoverHandler {
-                // A hover handler reports the arrow by default, which would leave the
-                // chevron as the one bar control that does not offer a hand.
                 cursorShape: Qt.PointingHandCursor
 
                 onHoveredChanged: arrowContainer.hovered = hovered
@@ -469,9 +403,6 @@ Item {
         color: Qt.alpha(Colours.tPalette.m3surfaceContainer, surface.filled ? Config.bar.widgetBackgroundOpacity : 0)
         radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
-        // icon-level
-        // right-clicks stay with the icons themselves (their own handlers sit on top
-        // of this one, so they win first).
         MouseArea {
             anchors.fill: parent
             acceptedButtons: Qt.RightButton
@@ -479,8 +410,6 @@ Item {
             onClicked: mouse => {
                 if (!root.popouts)
                     return;
-                // The tray's own gesture is where the icons are chosen from: one list of
-                // every icon with the three places beside it.
                 root.openIcons();
                 mouse.accepted = true;
             }
@@ -526,9 +455,6 @@ Item {
         }
     }
 
-    // Where a dragged icon would land: a bar between two icons, so a drop reads as a
-    // move before the button is let go. An empty tray has no icons to sit between, so
-    // the line marks the space the first one would take instead.
     StyledRect {
         id: dropMarker
 
@@ -540,8 +466,6 @@ Item {
         height: Math.round(root.barThickness * 0.6)
         radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         color: Colours.palette.m3primary
-        // In the gap before the icon, which is where the dragged one would be put: on
-        // top of an icon it reads as a highlight rather than a place.
         x: dropMarker.slot ? Math.round(dropMarker.slot.mapToItem(root, 0, 0).x - root.spacing / 2 - width / 2) : Math.round(surface.x + surface.width / 2 - width / 2)
         y: Math.round((root.height - height) / 2)
     }

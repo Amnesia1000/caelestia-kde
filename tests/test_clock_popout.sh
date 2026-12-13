@@ -33,8 +33,6 @@ test_the_old_timer_is_gone() {
 }
 
 test_a_timer_is_stored_as_the_moment_it_ends() {
-    # Storing what is left loses the rest of the timer if the shell restarts, so the
-    # deadline is what is written to disk.
     assert_file_contains "$CHRONO" 'property real timerEnd' "the timer keeps its deadline"
     assert_file_contains "$CHRONO" 'timerEnd = now + (timerPaused ? timerPausedLeft : timerDuration)' \
         "and resumes from what it had left when it was paused"
@@ -67,7 +65,6 @@ test_the_bar_clock_becomes_the_countdown() {
 }
 
 test_the_selected_stopwatch_tab_keeps_its_outline() {
-    # Filled, the `timer` glyph loses its hand and reads as a solid blob at tab size.
     assert_file_contains "$POPOUT_DIR/ClockPopout.qml" 'fillable: false' \
         "the picked Stopwatch tab has to stay outlined"
 }

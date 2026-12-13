@@ -25,7 +25,6 @@ Item {
 
     readonly property bool isRunning: isPlaying && !DinoGameBackend.isPaused
 
-    // The game loop is continuous motion, so the animations switch turns the game off too.
     readonly property bool playable: Tokens.anim.enabled
 
     implicitWidth: Math.max(250, parent.width * 0.8)
@@ -64,9 +63,6 @@ Item {
         onTriggered: DinoGameBackend.advance(frameTime * 1000)
     }
 
-    // A Shortcut covers the whole drawers window, and it takes Up before a focused field's
-    // Keys handler sees it (the launcher search loses its list navigation). Only while
-    // playing or focused, then.
     Shortcut {
         enabled: root.playable && (root.isRunning || root.activeFocus)
         sequence: "Space"
@@ -100,7 +96,6 @@ Item {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: {
-            // so Down can duck after a game started with the mouse
             root.forceActiveFocus();
             DinoGameBackend.jump()
         }
@@ -283,8 +278,6 @@ Item {
         anchors.fill: parent
         visible: root.isPlaying || root.isGameOver
 
-        // Indexed by count: the backend hands out a new list every frame, and a list model
-        // would rebuild every delegate, layer and shader 60 times a second.
         Repeater {
             model: DinoGameBackend.clouds.length
 
@@ -296,7 +289,6 @@ Item {
                 y: cloud.y ?? 0
                 width: 92
                 height: 27
-                // the game over and pause text sits in the sky, so clouds step aside while it shows
                 opacity: root.isRunning ? 1 : 0
                 source: Paths.absolutePath("root:/assets/dino_cloud.png")
                 fillMode: Image.PreserveAspectFit

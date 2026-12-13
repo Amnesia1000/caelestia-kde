@@ -15,13 +15,8 @@ SAVED="$REPO_ROOT/shell/modules/nexus/pages/network/SavedNetworksPage.qml"
 SIGNAL="$REPO_ROOT/shell/services/WifiSignal.qml"
 NMQT="$REPO_ROOT/shell/plugin/src/Caelestia/Services/NmQt.cpp"
 
-# Reading the driver is pure, so it is executed rather than grepped: each script below
-# runs against wifi.js with node's assert.
 check_wifi() { check_js "$1" "$WIFI_JS" Wifi "$2"; }
 
-# NetworkManager publishes the strength of the associated access point from its last
-# scan of that BSS. On 6 GHz that read -45 dBm as 73 %, which is a three-bar icon next to
-# the router; the driver reports the link as it is.
 test_the_link_signal_comes_out_of_the_driver() {
     check_wifi "iw link has to give up its dBm" '
 assert.strictEqual(Wifi.signalOf("\tSSID: SUNSET\n\tfreq: 6135.0\n\tsignal: -45 dBm\n"), -45, "a plain link line");
@@ -56,8 +51,6 @@ assert.strictEqual(Wifi.qualityOf(null), null, "no reading is not a reading");
 '
 }
 
-# A full signal has to be able to reach the full icon: the top bucket starts at 80, and
-# the scan snapshot never got there on a 6 GHz link.
 test_a_full_signal_reaches_the_full_icon() {
     assert_file_contains "$ICONS" 'if (strength >= 80)' "the top bucket is still 80 and up"
     assert_file_contains "$STATUS" 'Icons.getNetworkIcon(WifiSignal.strength)' \

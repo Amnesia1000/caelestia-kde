@@ -25,7 +25,6 @@ Singleton {
     property string imageSearchEngineBaseUrl: "https://lens.google.com/uploadbyurl?url="
     property string fileUploadApiEndpoint: "https://uguu.se/upload"
 
-    // Notification texts in the user's language, escaped for a double-quoted shell string.
     readonly property string appName: root.escapeDoubleQuoted(qsTr("Screenshot"))
     readonly property string savedTitle: root.escapeDoubleQuoted(qsTr("Screenshot Captured"))
     readonly property string savedBody: root.escapeDoubleQuoted(qsTr("Saved to %1")).replace("%1", "$saveFile")

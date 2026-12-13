@@ -29,10 +29,7 @@ Searcher {
     readonly property string current: previewing ? previewPath : actualCurrent
     property string previewPath
     property string actualCurrent
-    // One picture per output, stored as `{ "<screen name>": "<path>" }`. Only consulted
-    // when the per-screen setting is on; without an entry a screen keeps the global one.
     property var screenPaths: ({})
-    // Scaling picked for each output's own picture. -1 (absent) means the shared setting.
     readonly property string screenFillModesPath: `${Paths.state}/wallpaper/screen-fill-modes.json`
     property var screenFillModes: ({})
     property var videoThumbs: ({})
@@ -403,11 +400,6 @@ Searcher {
         }
     }
 
-    // The external engine's renderer is a child of plasmashell. Nothing restarts one that
-    // exits, and nothing reports it: the plugin keeps painting the last frame it received,
-    // and after a plasmashell restart there is no frame at all, so the desktop stays black
-    // while the shell is perfectly healthy. Asking the daemon to apply the wallpaper again
-    // is the one call that starts a fresh renderer, so watch for the renderer and re-apply.
     function noteRendererSeen(seen: bool): void {
         const decision = SkwdRenderer.decide({
             external: root.externalEngine && !root.repairing,
@@ -572,10 +564,7 @@ Searcher {
         }
     }
 
-    // Polls the daemon's renderer; noteRendererSeen above decides what an empty poll means.
     Timer {
-        // Long enough that an apply still handing over its renderer is never read as an
-        // outage, short enough that a black desktop heals while the user is looking at it.
         interval: 10000
         repeat: true
         running: root.externalEngine
@@ -586,7 +575,6 @@ Searcher {
     Process {
         id: probeProcess
 
-        // The renderer binaries the daemon starts, one per wallpaper type.
         command: ["pgrep", "-x", "skwd-wall-(vk|still|scene|draw)"]
         onExited: code => root.noteRendererSeen(code === 0)
     }
@@ -599,9 +587,6 @@ Searcher {
         command: ["sh", "-c", 'if command -v skwd-helm >/dev/null 2>&1; then exec skwd-helm apply "$1"; fi; exec skwd-wall-v2 apply "$1"', "--", root.actualCurrent]
         onExited: code => {
             root.repairing = false;
-            // The control client exits non-zero even when the new renderer does start, so
-            // whether the repair worked is left to the next poll. Only a client that is
-            // not there at all is worth saying out loud.
             if (code === 127)
                 Logger.log("[wallpapers] no skwd control client, cannot restart the external wallpaper renderer");
         }

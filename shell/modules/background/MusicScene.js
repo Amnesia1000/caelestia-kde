@@ -1,7 +1,5 @@
 .pragma library
 
-// Follow the desktop's screen assignment, including widgets from older layouts
-// and widgets whose original monitor is no longer connected.
 function hasMediaShape(widgets, positions, screens, screenName) {
     if (!screenName || !screens.length)
         return false;
@@ -25,7 +23,6 @@ function usesBuiltIn(engine, wallpaperEnabled, hasPlasmaVisualizer, desktopDisab
     return !desktopDisabled && (engine === "quickshell" || (engine !== "plasma" && (wallpaperEnabled || !hasPlasmaVisualizer)));
 }
 
-// The vinyl replaces bottom bars even when playback is paused or no player is open.
 function replacesBottomBars(immersive, vinyl, isPlaying, hasShape) {
     return immersive && hasShape && (vinyl || isPlaying);
 }

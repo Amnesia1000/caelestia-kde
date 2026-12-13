@@ -196,10 +196,6 @@ StyledRect {
             root.currentPage = clamped;
     }
 
-    // These guards also run during component init, when pageCount can still hold
-    // its default 0; without the lower clamp currentPage ends up -1, every page
-    // slice comes out empty and the card renders collapsed until a wheel event
-    // happens to call requestPage.
     function clampPage(): void {
         const clamped = Math.max(0, Math.min(root.pageCount - 1, root.currentPage));
         if (clamped !== root.currentPage)
@@ -222,7 +218,6 @@ StyledRect {
     function moveDrag(px: real, py: real): void {
         root.ghostX = px;
         root.ghostY = py;
-        // Drag to edge switches page (with cooldown so it doesn't flip rapidly).
         const now = Date.now();
         if (now - root.lastEdgeSwitch > 450) {
             if (px < 24 && root.currentPage > 0) {
@@ -247,8 +242,6 @@ StyledRect {
             const origin = row.mapToItem(root, 0, 0);
             if (px >= origin.x - 20 && px <= origin.x + row.width + 20 && py >= origin.y - row.height / 2 && py <= origin.y + row.height * 1.5) {
                 const base = pageStart + (row === rowBottom ? root.pageColumns : 0);
-                // Cell pitch includes the gap after each cell, so the last cell
-                // starts where the row's width says it should, not short of it.
                 const pitch = (row.width + row.spacing) / row.model.length;
                 let slot = Math.floor((px - origin.x) / pitch);
                 if (slot < 0)
@@ -260,9 +253,6 @@ StyledRect {
                 for (let i = 0; i < ids.length; i++)
                     if (ids[i].id === root.dragId)
                         from = i;
-                // A padded cell after the last toggle in a short row is still a
-                // slot on screen, but the toggle dropped on it belongs at the end
-                // of this page, not past it.
                 const to = Math.min(base + slot, pageEnd);
                 if (from >= 0 && to >= 0 && from !== to) {
                     const moved = ids.splice(from, 1)[0];
@@ -361,9 +351,6 @@ StyledRect {
             }
         }
 
-        // The rows are one grid, so they share the tile gap rather than the
-        // section rhythm: 8 between cells in both directions, 12 between the
-        // grid and the header or the page dots.
         ColumnLayout {
             id: grid
 
@@ -463,7 +450,6 @@ StyledRect {
             if (root.pageCount <= 1 || root.dragging)
                 return;
             const d = event.angleDelta.y !== 0 ? event.angleDelta.y : event.angleDelta.x;
-            // One gesture sends many events; without a cooldown it skips the middle page.
             const now = Date.now();
             if (d === 0 || now - root.lastWheelSwitch < 400)
                 return;
@@ -739,16 +725,6 @@ StyledRect {
                         icon: "graphic_eq"
                         onClicked: EasyEffects.toggle()
 
-                        // Right-click opens the application itself. Toggling the
-                        // service on is only half of what people want from
-                        // EasyEffects -- the other half is changing what it does,
-                        // and that lives in its own window.
-                        //
-                        // Only the right button is accepted here, so the left one
-                        // falls through to the button underneath and keeps working
-                        // as the toggle. Adding a second signal to ButtonBase would
-                        // have reached every button in the shell for the sake of
-                        // one.
                         MouseArea {
                             acceptedButtons: Qt.RightButton
                             anchors.fill: parent
@@ -798,9 +774,6 @@ StyledRect {
 
         required property var modelData
 
-        // The toggles are icon only, and several glyphs are not obvious on their
-        // own, so hovering one names it after a short delay. The same name is
-        // what a screen reader announces, rather than the glyph's ligature.
         readonly property string tooltip: root.labelFor(modelData.id)
 
         Accessible.name: toggle.tooltip !== "" ? toggle.tooltip : toggle.icon

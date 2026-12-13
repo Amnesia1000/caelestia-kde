@@ -34,9 +34,6 @@ Item {
 
         try {
 const wins = Kwin.windowList || [];
-// KWin serialises fullscreen as a boolean (true/false), not
-// the integer levels Hyprland uses (0/1/2). Use === true so
-// the check works for both truthy booleans and int > 0.
 if (pauseOnAllDisplays) {
     for (let i = 0; i < wins.length; i++) {
         if (pauseOnFullscreen && wins[i].fullscreen === true)

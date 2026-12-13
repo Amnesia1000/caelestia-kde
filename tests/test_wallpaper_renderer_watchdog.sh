@@ -24,8 +24,6 @@ assert.strictEqual(Policy.decide({ external: true, rendererSeen: true, misses: 4
 
 test_one_empty_poll_is_not_an_outage() {
     have_node || { skip_test "node is not installed"; return 0; }
-    # A renderer that was just asked for takes a moment to appear, so the first empty
-    # poll must only be counted.
     decide_js "the first empty poll must not repair" '
 const state = { external: true, rendererSeen: false, repairing: false, attempts: 0, lastRepairAt: 0, now: 1e6 };
 assert.strictEqual(Policy.decide(Object.assign({}, state, { misses: 0 })), "count");

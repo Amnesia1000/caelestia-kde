@@ -69,9 +69,6 @@ bool is_caelestia_installed() {
     return false;
 }
 
-// Runs `<sudo> -S true` with the candidate on its stdin. No shell, and an absolute
-// binary when there is one: `sh -c "sudo ..."` would run whichever `sudo` the PATH
-// offers first, and the PATH is the one thing the caller decides.
 bool sudo_accepts_password(const string& password) {
     string sudo_path;
     for (const char* candidate : {"/usr/bin/sudo", "/bin/sudo"}) {
@@ -109,8 +106,6 @@ bool sudo_accepts_password(const string& password) {
     }
 
     close(pipe_fds[0]);
-    // A sudo that has already given up closes the read end, and the write below would
-    // take the installer down with SIGPIPE.
     struct sigaction previous {};
     struct sigaction ignore {};
     ignore.sa_handler = SIG_IGN;
@@ -124,13 +119,11 @@ bool sudo_accepts_password(const string& password) {
     int status = 0;
     if (waitpid(child, &status, 0) < 0)
         return false;
-    // A short write leaves sudo waiting for the rest of the line, so only a complete
-    // one plus a zero exit counts as "this password works".
     return written == static_cast<ssize_t>(line.size()) && WIFEXITED(status) &&
            WEXITSTATUS(status) == 0;
 }
 
-} // anonymous namespace
+}
 
 namespace UI {
     void welcome_screen() {
@@ -340,7 +333,6 @@ namespace UI {
             } else if (key == "escape") {
                 return false;
             } else if (key.find("KEY_") == 0) {
-                // ignore internal named keys like KEY_up
             } else if (!key.empty()) {
                 // Normal printable chars, including pasted multi-char/UTF-8 text.
                 bool all_printable = true;
@@ -351,7 +343,6 @@ namespace UI {
                     pw += key;
                     error_msg.clear();
                 } else if (key.find('\n') != string::npos || key.find('\r') != string::npos) {
-                    // Pasted text with a trailing newline: strip and submit.
                     string cleaned = "";
                     for (char c : key) {
                         if ((unsigned char)c >= 32 && c != 127) cleaned += c;
@@ -429,8 +420,6 @@ namespace UI {
         return false;
     }
 
-    // Parses and redraws one frame of the log view. Non-blocking: call it repeatedly while
-    // up; a size check skips re-reading an unchanged log.
     void log_view_tick(const std::string& log_path, LogViewState& s) {
         if (g_resized) { Term::get_size(); g_resized = false; s.redraw = true; }
 
@@ -518,8 +507,6 @@ namespace UI {
         cout << Draw::sync_end() << flush;
     }
 
-    // Applies one key to the log view; true when it leaves the view (L/Tab/Esc/Ctrl+C).
-    // Paging is recomputed per frame, so it survives a resize.
     bool log_view_key(const std::string& key, LogViewState& s) {
         if (key == "l" || key == "L" || key == "KEY_shift_tab" ||
             key == "escape" || key == "signal_interrupt")
@@ -706,7 +693,6 @@ namespace UI {
 }
 
 namespace UI {
-    // The one typed parse of menu.json, and the one definition of a valid entry.
     // It replaces the previous two traversals (default seeding and the per-menu
     // meta build), which each had their own validity rules: a bad entry could be
     // seeded by one pass and skipped by the other, planting an answer the menu
@@ -740,15 +726,11 @@ namespace UI {
                 for (const auto& opt : opts) {
                     if (!opt.is_string())
                         continue;
-                    // Index by position in options, not by the raw JSON index: the
-                    // two spaces diverge as soon as a non-string entry is skipped.
                     m.option_index[opt.get<string>()] = static_cast<int>(m.options.size());
                     m.options.push_back(opt.get<string>());
                 }
             }
 
-            // Answers are seeded in the same pass that decides what exists, so a
-            // seeded answer is always one the menu can show.
             if (m.type != "submenu" && !m.id.empty() && g_answers.find(m.id) == g_answers.end()) {
                 if (item.contains("default")) {
                     if (item["default"].is_boolean())
@@ -845,7 +827,7 @@ namespace UI {
                     if (id == "action_review" || id == "action_proceed") return true;
                 } else if (type == "submenu") {
                     bool proceed = render_menu(m.items, m.title);
-                    if (proceed) return true; // review chosen from a submenu bubbles up
+                    if (proceed) return true;
                 } else if (type == "boolean") {
                     g_answers[id] = (g_answers[id] == "true") ? "false" : "true";
                 } else if (type == "select") {

@@ -10,19 +10,11 @@ import qs.components.controls
 import qs.components.effects
 import qs.services
 
-/// A month at a glance: the navigation row, the weekday header and the day grid, with a
-/// dot on every day that has events and one indicator on the day being looked at.
-///
-/// The bar popout and the dashboard both show this; it owns no date of its own, so the
-/// owner keeps `viewDate` (and, when `selectable`, the picked day) wherever it already
-/// stores its state.
 ColumnLayout {
     id: root
 
     property date viewDate: new Date()
-    /// The day the indicator sits on. An invalid date means "today".
     property date highlightedDate
-    /// Whether days can be picked. The dashboard only shows the month.
     property bool selectable: false
     property real scaleOffset: 1
     property real fontScale: 1
@@ -30,7 +22,6 @@ ColumnLayout {
     readonly property int currMonth: root.viewDate.getMonth()
     readonly property int currYear: root.viewDate.getFullYear()
     readonly property date markedDate: isNaN(root.highlightedDate?.getTime() ?? NaN) ? Time.date : root.highlightedDate
-    // Built on the root once: inside the delegates the builder chain ran 49 times per month.
     readonly property font dayNumberFont: Tokens.font.body.builders.small.size(Tokens.font.body.small.pointSize * root.fontScale).build()
     readonly property font weekdayHeaderFont: Tokens.font.body.builders.small.weight(Font.Medium).size(Tokens.font.body.small.pointSize * root.fontScale).build()
     readonly property font navIconFont: Tokens.font.icon.builders.small.weight(Font.Bold).size(Tokens.font.icon.small.pointSize * root.fontScale).build()
@@ -198,7 +189,6 @@ ColumnLayout {
                     implicitHeight: 3 * root.scaleOffset
                     radius: Tokens.rounding.full
                     color: Colours.palette.m3primary
-                    // The marked day already carries the indicator shape.
                     visible: !root.isMarked(dayItem.model.date) && CalendarEvents.hasEventsOn(dayItem.model.date)
                 }
 

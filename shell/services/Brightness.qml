@@ -100,7 +100,6 @@ Singleton {
         }
     }
 
-    // Native Wayland listener
     Connections {
         target: BrightnessWatcher
 
@@ -164,7 +163,6 @@ Singleton {
             return setFor("active", value);
         }
 
-        // Handles brightness value like brightnessctl: 0.1, +0.1, 0.1-, 10%, +10%, 10%-
         function setFor(query: string, value: string): string {
             const monitor = root.getMonitor(query);
             if (!monitor)
@@ -218,8 +216,6 @@ Singleton {
         readonly property real effectiveBrightness: brightness * dimming
         property real queuedBrightness: NaN
         property bool verifying: false
-        /// Set while a layout change is being undone, so KWin's reset is not mistaken for
-        /// the user moving the brightness slider.
         property bool reasserting: false
         property int reassertSteps: 0
 
@@ -262,7 +258,6 @@ Singleton {
                     const pending = monitor.queuedBrightness;
                     monitor.queuedBrightness = NaN;
                     monitor.brightness = pending;
-                    // writeBrightness() skips setBrightness(), so KWin's record is updated here too.
                     monitor.syncKwinRecord(Math.round(pending * 100) / 100);
                     monitor.writeBrightness(pending);
                     monitor.timer.restart();
@@ -270,14 +265,8 @@ Singleton {
             }
         }
 
-        /// One percent is the smallest step that survives the whole-percent rounding on the
-        /// way to KWin, so it is what a nudge has to be to count as a change.
         readonly property real reassertNudge: 0.01
 
-        /// KWin applies a colour or mode change asynchronously and pins the panel to full
-        /// brightness when it does, and it ignores a write that matches the value it already
-        /// holds. So the panel is nudged off that value first, and the whole thing repeated
-        /// for a few seconds in case KWin overtakes us again.
         readonly property Timer reassertTimer: Timer {
             interval: 400
             onTriggered: {
@@ -321,7 +310,6 @@ Singleton {
                 BrightnessWatcher.setBrightness(modelData.name, value);
         }
 
-        // Steps are relative to what the screen renders, not to the value last commanded.
         function stepBrightness(delta: real): void {
             setBrightness(effectiveBrightness + delta);
         }
@@ -330,8 +318,6 @@ Singleton {
             value = Math.max(0, Math.min(1, value));
             const rounded = Math.round(value * 100);
 
-            // The KWin write below also asserts full dimming; mirror it now so the OSD does not
-            // keep showing the stale multiplier until KWin echoes the cleared value back.
             if (dimming < 1)
                 dimming = 1;
 

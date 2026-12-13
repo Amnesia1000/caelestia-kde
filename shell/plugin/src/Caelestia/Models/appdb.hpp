@@ -13,10 +13,9 @@
 
 namespace caelestia::models {
 
-// Sort key: favourites, descending frequency, ascending name.
 struct AppRankKey {
-    int notFav;  // 0 = fav, 1 = regular
-    int negFreq; // Negative frequency for descending order
+    int notFav;
+    int negFreq;
     QString name;
 
     bool operator<(const AppRankKey& o) const {
@@ -82,9 +81,7 @@ signals:
     void removed();
 
 private:
-    // Weak: desktop entries are owned (and deleted) by Quickshell.
     QPointer<QObject> m_entry;
-    // Cached so the entry can still be identified after m_entry is destroyed.
     QString m_id;
     quint32 m_frequency;
 

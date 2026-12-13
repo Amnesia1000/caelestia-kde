@@ -140,14 +140,10 @@ class InstallerTests(unittest.TestCase):
         }
         self.assertTrue(entries, "caelestia-update should still write the sparse-checkout list")
 
-        # ${CAELESTIA_ROOT_DIR} is the repository root and ${CMAKE_CURRENT_SOURCE_DIR} the
-        # directory of the CMakeLists.txt being read, both as shell/CMakeLists.txt spells
-        # them. Resolving the two is what tells an install rule for a path authored
-        # outside shell/ from one that sits inside it and travels with the tree.
         root_refs = re.compile(r"\$\{CAELESTIA_ROOT_DIR\}/([^\"\s)]+)")
         here_refs = re.compile(r"\$\{CMAKE_CURRENT_SOURCE_DIR\}/([^\"\s)]+)")
 
-        required = {"shell"}  # the build configures from the shell/ tree itself
+        required = {"shell"}
         for cmake_lists in sorted((ROOT / "shell").rglob("CMakeLists.txt")):
             relative = cmake_lists.relative_to(ROOT)
             if "build" in relative.parts:

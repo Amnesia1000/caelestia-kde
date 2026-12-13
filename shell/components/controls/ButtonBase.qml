@@ -17,8 +17,6 @@ StyledRect {
     property bool isToggle
     property bool isRound
 
-    // Screen readers announce this; a caller overrides it with a clearer name when
-    // the visible content is an icon or a glyph.
     property string accessibleName
 
     property bool radiusMorph: true

@@ -13,16 +13,12 @@ Item {
 
     required property PopoutState popouts
 
-    // true shows the clock time ("until 22:30") instead of the time left ("7h 12m left")
     readonly property bool useClockTime: false
-    // "auto" follows the shell's clock setting, or use "12" / "24"
     readonly property string clockFormat: "auto"
 
     readonly property real widthScale: 1.4
     readonly property real lowThreshold: 0.15
 
-    // Plugged in turns the tank green. Charging (current actually going in) adds the
-    // pulse and the bolt, so a full battery or one held at a charge limit stays still.
     readonly property bool pluggedIn: PowerState.pluggedIn
     readonly property bool charging: UPower.displayDevice.state === UPowerDeviceState.Charging
     readonly property bool full: UPower.displayDevice.state === UPowerDeviceState.FullyCharged || (pluggedIn && Math.round(UPower.displayDevice.percentage * 100) === 100)
@@ -35,8 +31,6 @@ Item {
     readonly property color onFillAccent: pluggedIn ? Colours.palette.m3onSuccess : low ? Colours.palette.m3onError : Colours.palette.m3primaryContainer
     readonly property color onFillText: pluggedIn ? Colours.palette.m3onSuccess : low ? Colours.palette.m3onError : Colours.palette.m3onSecondary
 
-    // The pulse sweeps faster the harder it charges: about 20 W is normal speed,
-    // clamped between half and double. Stepped so small wobbles don't change it.
     readonly property real chargeWatts: Math.abs(UPower.displayDevice.changeRate)
     readonly property int pulseDuration: {
         const ratio = Math.max(0.5, Math.min(2, 20 / Math.max(1, chargeWatts)));
@@ -49,7 +43,6 @@ Item {
             return "";
         if (full)
             return qsTr("Full");
-        // Plugged in but not charging, usually a charge limit.
         if (pluggedIn && !charging)
             return qsTr("Holding at %1").arg(Strings.percentOne(dev.percentage));
 
@@ -184,9 +177,6 @@ Item {
                         }
                     }
 
-                    // Restarts itself after each sweep instead of looping, so a new
-                    // pulseDuration takes effect on the next sweep rather than mid-way.
-                    // Stops while the popout is hidden.
                     SequentialAnimation {
                         id: pulseAnim
 

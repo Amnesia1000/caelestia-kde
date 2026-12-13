@@ -18,8 +18,6 @@ StyledRect {
     required property DrawerVisibilities visibilities
     property bool expanded: false
     readonly property bool isExpanded: root.expanded || Recorder.running
-    // The utilities card persisted an empty mode, which used to fall back to
-    // the recorder; only an explicit "record" should do that.
     readonly property bool shotMode: root.props.captureMode !== "record"
     readonly property real collapsedHeight: btnLayout.implicitHeight + layout.anchors.margins * 2
     readonly property real expandedHeight: btnLayout.implicitHeight + layout.spacing + bodyLayout.implicitHeight + layout.anchors.margins * 2
@@ -50,7 +48,6 @@ StyledRect {
         function onUtilitiesChanged(): void {
             if (!root.visibilities.utilities) {
                 root.expanded = false;
-                // Close the option menus as the drawer starts to slide away.
                 recordSplitBtn.expanded = false;
                 shotSplitBtn.expanded = false;
             }
@@ -111,8 +108,6 @@ StyledRect {
                         Layout.fillWidth: true
                         spacing: Tokens.spacing.extraSmall
 
-                        // Both modes are one click away while the card is collapsed,
-                        // instead of being hidden inside the expanded body.
                         ModeButton {
                             active: root.shotMode
                             icon: "photo_camera"
@@ -311,7 +306,6 @@ StyledRect {
                 Layout.fillWidth: true
                 spacing: Tokens.spacing.small
 
-                // Scroll over the switcher to flip Record/Capture, like the Quick Toggles card
                 WheelHandler {
                     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                     onWheel: event => {

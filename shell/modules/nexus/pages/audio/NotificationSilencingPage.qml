@@ -43,16 +43,12 @@ PageBase {
         }
     }
 
-    /// One per-app policy: the list it edits, and everything the page says about it.
-    /// Which config list a section owns is one line where the section is used, so there
-    /// is no name for every function to dispatch on and no branch to keep in step.
     component PolicySection: SettingsSection {
         id: section
 
         required property string title
         required property string description
         required property string status
-        /// The applications this policy applies to, and what writing them means.
         required property var apps
         required property var write
 

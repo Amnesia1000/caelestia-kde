@@ -53,15 +53,11 @@ Controls.Menu {
         }
         if (entry.action === "EditWidgets") {
             WidgetEditor.toggle();
-            // The menu held the keyboard while it was open, so the desktop has to
-            // take it back for Escape and Delete to reach the editor.
             if (WidgetEditor.active)
                 DesktopLayout.controllerFor(root.screenName)?.grabKeyboard();
             return;
         }
         if (entry.action === "ToggleWidgetLock") {
-            // Any unlocked widget means the next click locks them all; only when
-            // everything is already locked does the entry unlock the set.
             DesktopLayout.setAllWidgetsLocked(DesktopLayout.anyWidgetUnlocked());
             return;
         }
@@ -260,15 +256,10 @@ Controls.Menu {
         }
     }
 
-    // The model is rebuilt only when the store's entries change, so opening
-    // the menu does not recreate every row.
     function refresh() {
         ContextMenuStore.ensureLoaded(false);
     }
 
-    // Called when the menu is requested again while already open: the panel goes away and
-    // a new one unfolds where the pointer is now, instead of the open panel hopping
-    // sideways under the cursor.
     function reopen() {
         closeSubmenu();
         refresh();
@@ -283,10 +274,6 @@ Controls.Menu {
     transparentBackground: true
     revealHorizontal: true
 
-    // Every entry has to be reachable without scrolling, so the menu grows to its content.
-    // The window is the only real limit: past that the entries would be off-screen rather
-    // than a short flick away, and the menu flips above the cursor when it will not fit
-    // below. The floor keeps the old clamp if the window is not measured yet.
     maxHeight: Math.max(320, root.height > 0 ? root.height - Tokens.padding.large : 560)
 
     rightClickReposition: true

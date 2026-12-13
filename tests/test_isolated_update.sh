@@ -10,7 +10,6 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEFAULT_REV="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 OTHER_REV="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
 
-# Runs its command with no controlling terminal, which is how the shell starts an update:
 # a prompt has nobody to answer it, so the run makes the non-interactive choice instead of
 # waiting for an answer nothing will type.
 without_tty() {
@@ -19,9 +18,6 @@ os.setsid()
 os.execvp(sys.argv[1], sys.argv[1:])' "$@"
 }
 
-# Builds a bundle holding the real update.sh and stub steps. Step 08 records the revision
-# it installs, as the real one does, so the restart decision sees the state a real run
-# leaves behind.
 make_update_bundle() {
     local root="$1" log="$2" failing="${3:-}" recorded="${4:-$DEFAULT_REV}"
     mkdir -p "$root/scripts/lib" "$root/shell/scripts"
@@ -55,8 +51,6 @@ EOF
     chmod +x "$root/shell/scripts/restart_shell.sh"
 }
 
-# A home carrying a recorded revision, so the update has something to compare the one its
-# build installs against.
 make_update_home() {
     local root="$1" recorded="${2:-$DEFAULT_REV}" home
     home="$root/home"
@@ -67,8 +61,6 @@ make_update_home() {
 }
 
 # Runs the bundle the way the shell does: no terminal, and the tools it probes stubbed.
-# $4 replaces what `git` does; the default says nothing and succeeds, which is not a
-# history that a checkout without a repository can compare against.
 run_update() {
     local root="$1" home="$2" log_name="${3:-update.log}" git_body="${4:-exit 0}" command
 

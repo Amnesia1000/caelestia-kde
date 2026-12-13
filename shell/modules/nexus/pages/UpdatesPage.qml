@@ -15,9 +15,6 @@ import qs.modules.nexus.common
 import "../common/updateModel.js" as UpdateModel
 
 // The status of the install, presented the way the pane this is modelled on does it:
-// one row that answers "am I safe, and what happens if I click" - a symbol, a title, a
-// subtitle and the one button that acts - with the settings that decide that answer in
-// the group under it and the version history kept below as reference.
 PageBase {
     id: root
 
@@ -70,9 +67,6 @@ PageBase {
     readonly property string notesText: root.preview !== null && root.preview.isRelease ? UpdateModel.formatNotes(root.preview.details) : ""
     readonly property string releaseUrl: root.preview !== null && root.preview.isRelease ? root.preview.url : ""
 
-    // The configured terminal is a bare command and may not be installed - the
-    // default is foot, which a KDE box often does not have - so fall back to
-    // konsole, KDE's own terminal, instead of launching nothing.
     readonly property list<string> terminalCommand: root.configuredTerminalAvailable ? GlobalConfig.general.apps.terminal : ["konsole"]
     readonly property bool terminalAvailable: root.configuredTerminalAvailable || root.konsoleAvailable
     readonly property bool busy: UpdateChecker.checkingUpdates && root.status.primary === null
@@ -110,8 +104,6 @@ PageBase {
     }
 
     function copyCommand(): void {
-        // An empty selection is not a version: passing "" would suppress the version the
-        // card is about, so the copied command would not be the one on screen.
         const version = root.selectedVersionId === "" ? undefined : root.selectedVersionId;
         const command = UpdateChecker.updaterArgs(version).join(" ");
         Quickshell.execDetached(["sh", "-c", "printf %s \"$1\" | wl-copy", "--", command]);
@@ -175,9 +167,6 @@ PageBase {
             }
         }
 
-        // pendingBranch describes one check: the one its channel pick started. Left set,
-        // every later check - the periodic one, a retry - re-shows "Switching to X…" and
-        // hides the settings below it while nothing is being switched.
         Connections {
             function onCheckingUpdatesChanged(): void {
                 if (!UpdateChecker.checkingUpdates)
@@ -207,7 +196,6 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
-        // ---- the row that is the whole task -------------------------------------
         ConnectedRect {
             first: true
             last: true
@@ -268,8 +256,6 @@ PageBase {
                         elide: Text.ElideRight
                     }
 
-                    // The run's own report, in the row it belongs to: a thin bar and the
-                    // stage it names, rather than a sentence claiming an update is under way.
                     StyledRect {
                         Layout.fillWidth: true
                         Layout.topMargin: Tokens.spacing.extraSmall
@@ -337,8 +323,6 @@ PageBase {
             }
         }
 
-        // What the version you picked would do. It appears only once there is a version to
-        // describe, so the pane opens on one row rather than a wall of release notes.
         ConnectedRect {
             first: true
             last: true
@@ -386,15 +370,11 @@ PageBase {
             }
         }
 
-        // ---- what an automatic update means, in the group that sets it ----------
-        // The rows sit 2px apart so they read as one group rather than three cards:
         // proximity is what says they belong to the same decision.
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 2
 
-            // No reset: the row keeps no room for a reset affordance the setting does not
-            // need, which is what puts the switch on the trailing edge.
             ToggleRow {
                 first: true
                 last: !GlobalConfig.general.checkUpdates
@@ -446,7 +426,6 @@ PageBase {
             }
         }
 
-        // ---- reference material, not the task ----------------------------------
         ConnectedRect {
             first: true
             last: true
@@ -542,7 +521,6 @@ PageBase {
             }
         }
 
-        // The footnote this pane keeps under its groups.
         RowLayout {
             Layout.fillWidth: true
             Layout.leftMargin: root.inset
@@ -586,7 +564,6 @@ PageBase {
         Process {
             id: backupFolderProcess
 
-            // One shot: the binding on `running` is spent the first time it starts.
             command: ["sh", "-c",
                 'dir="$1"; shift; mkdir -p "$dir" && exec "$@" "$dir"',
                 "--",

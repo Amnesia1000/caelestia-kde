@@ -31,7 +31,7 @@ PageBase {
         }
         return n;
     }
-    property int currentTab: 0 // 0 = Installed, 1 = Store
+    property int currentTab: 0
 
     function resolveIconUrl(iconString, basePath, isStorePlugin) {
         if (!iconString || iconString === "default") return "";
@@ -56,7 +56,6 @@ PageBase {
         return iconString;
     }
 
-    // Version of an installed plugin in the store, "" when the store has no entry for it.
     function storeVersionFor(pluginId) {
         const n = PluginStore.storePlugins.count;
         for (let i = 0; i < n; i++) {
@@ -67,7 +66,6 @@ PageBase {
         return "";
     }
 
-    // True when the store ships a newer version than the installed one.
     function isUpdateAvailableFor(pluginId, installedVersion) {
         const storeVersion = root.storeVersionFor(pluginId);
         if (!storeVersion || !installedVersion)
@@ -87,8 +85,6 @@ PageBase {
 
     headerActions: [
         TextButton {
-            // One button for every plugin the index has a newer version of: updating them
-            // one badge at a time is the same work with more clicks.
             text: PluginStore.updatingAll ? qsTr("Updating %1 of %2").arg(PluginStore.updateDone + 1).arg(PluginStore.updateTotal) : qsTr("Update all (%1)").arg(PluginStore.updatesAvailable.length)
             type: TextButton.Filled
             visible: PluginStore.updatesAvailable.length > 0 || PluginStore.updatingAll
@@ -124,8 +120,6 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
-        // Kept inside the page content so the popup is part of the window the page is shown
-        // in; declared outside of it the popup never gets a window and open() does nothing.
         Item {
             id: settingsPopupHost
 
@@ -525,7 +519,6 @@ PageBase {
 
                         actionComponent: Component {
                             TextButton {
-                                // Installed plugins stay greyed out; only installable ones keep the filled colour
                                 text: storeDelegate.isInstalled ? qsTr("Installed") : qsTr("Install")
                                 disabled: storeDelegate.isInstalled || PluginStore.installing
                                 onClicked: {

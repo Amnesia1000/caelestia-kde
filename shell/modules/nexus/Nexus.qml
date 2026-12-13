@@ -12,9 +12,6 @@ import qs.services
 import qs.modules.nexus
 import qs.modules.nexus.common
 
-// One list, one page. The list is every page the window has, grouped under its
-// section; the page is what the list picked, with anything it drills into
-// stacked on top of it.
 Item {
     id: root
 
@@ -38,7 +35,6 @@ Item {
         onActiveSubPageKeyChanged: GlobalConfig.nexus.lastPageKey = activeSubPageKey
     }
     property color blobColour: Colours.tPalette.m3surfaceContainerLow
-    // 0 is the list, 1 is the page.
     property int activePane: 0
     property bool navigatingFromSearch: false
     readonly property bool hasActiveInputField: root.isInputField(Window.window ? Window.window.activeFocusItem : null)
@@ -151,7 +147,6 @@ Item {
         if (!f || !f.interactive)
             return false;
 
-        // The page already handles the wheel when the cursor is over it.
         const pos = f.mapFromItem(root, event.x, event.y);
         if (pos.x >= 0 && pos.y >= 0 && pos.x <= f.width && pos.y <= f.height)
             return false;
@@ -241,8 +236,6 @@ Item {
         }
     }
 
-    // The page margins around the content are outside the page flickable, so
-    // the wheel did nothing there. Forward it to the current page.
     WheelHandler {
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
 

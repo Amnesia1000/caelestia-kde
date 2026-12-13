@@ -15,8 +15,6 @@ import qs.services
 Item {
     id: root
 
-    // Compact mode for embedding (e.g. bar popout): tighter fixed cards.
-    // Defaults to false, so the dashboard is untouched.
     property bool compact: false
     property bool showProcesses: false
 

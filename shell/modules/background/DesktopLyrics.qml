@@ -198,7 +198,6 @@ Item {
             root.reloadTrack();
         }
 
-        // Browser track fields may arrive after the track-change notification.
         function onTrackTitleChanged() { root.reloadTrack(); }
         function onTrackArtistChanged() { root.reloadTrack(); }
         function onTrackAlbumChanged() { root.reloadTrack(); }

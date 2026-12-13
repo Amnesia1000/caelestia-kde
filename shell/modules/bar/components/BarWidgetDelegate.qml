@@ -209,7 +209,6 @@ DelegateChooser {
     DelegateChoice {
         roleValue: "github"
         delegate: WrappedLoader {
-            // A failed fetch is not a missing token, so only the token decides this.
             visible: enabled && !GithubStore.tokenMissing
             sourceComponent: GithubActivity {
                 popouts: root.popouts
@@ -289,8 +288,6 @@ DelegateChooser {
         }
     }
 
-    // A widget the registry names draws itself once the loader has it, so the entry the
-    // bar hands the view is what decides.
     component WrappedLoader: Loader {
         id: wrapper
 
@@ -298,23 +295,13 @@ DelegateChooser {
         required property string id
         required property int index
 
-        // Filled from the entry the registry hands the view. `systemTray` marks
-        // the synthetic tray container, and `zone` tells a widget whether it is
-        // being drawn inside it.
         required property bool systemTray
         required property string zone
 
-        // Anything the tray draws can be dragged into its hidden-icons box, and
-        // anything in the box can be dragged back. The widget itself is untouched:
-        // the gesture is recognised over it, so a click still reaches the widget.
         required property bool draggable
         required property string kind
         readonly property string widgetId: id
         readonly property bool dragging: trayDrag.active
-        // The bar writes its rows to their places itself. The flag the bar sets is what says
-        // this item is one of them: it stays false until the row has been placed once, so a
-        // row does not fly in from the corner when the bar starts, and it stays false for the
-        // rows other components place, which move when their own parent says so.
         property bool barZonePlaced: false
 
         asynchronous: false
@@ -329,8 +316,6 @@ DelegateChooser {
         Layout.minimumWidth: implicitWidth
         Layout.minimumHeight: implicitHeight
 
-        // Fading only once the ghost exists keeps the snapshot clean and means the
-        // widget never disappears before there is something under the pointer.
         opacity: wrapper.dragging && TrayDrag.ghost !== null ? 0.35 : 1
 
         visible: enabled
@@ -356,8 +341,6 @@ DelegateChooser {
             id: trayDrag
 
             widgetId: wrapper.widgetId
-            // Widgets drawn as a bar icon lift themselves, so the wrapper that draws
-            // them stays out of the way; the rest are lifted whole.
             enabled: wrapper.draggable && !BarWidgets.dragsItself(wrapper.kind)
         }
     }

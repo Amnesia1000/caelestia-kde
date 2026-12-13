@@ -24,22 +24,11 @@ Item {
     readonly property Item current: (content.item as Content)?.current ?? null
     readonly property bool isDetached: detachedMode.length > 0
     readonly property bool sidebarOpen: popoutState.sidebarOpen
-    // Right-click menus are transient. The type is keyed on currentName so it
-    // survives the close animation; isContextPopout also requires one to be open.
     readonly property bool currentIsContext: (content.item as Content)?.currentIsContext ?? false
-    // A popout that draws its own surface asks the drawer for nothing behind it.
     readonly property bool currentOwnsSurface: (content.item as Content)?.currentOwnsSurface ?? false
-    // The room the frame leaves around what it holds. It comes from the popout's entry,
-    // which knows it before the item is loaded, so the box's own background follows the
-    // frame from its first frame instead of from the moment the item turns up.
     readonly property real currentMargin: (content.item as Content)?.popoutMargin ?? Tokens.padding.large
-    // An open popout sits where a name drawn over a bar icon would land, so the names stay
-    // back while one is open. The tray's box hangs clear of the bar, so it is no reason
-    // to keep them back.
     readonly property bool blocksHoverNames: hasCurrent && !currentOwnsSurface && currentName !== "trayOverflow"
     readonly property bool isContextPopout: hasCurrent && currentIsContext
-    // Popouts excluded from pushing the notification column / sidebar out of the
-    // way (Panels.qml) and from visually merging with the sidebar (ContentWindow.qml):
     // hover previews and context menus are transient, so shoving panels around for
     // them feels jittery. The clock popout is deliberately NOT here — the calendar
     // is a real panel-sized popout and displaces notifications like audio/network do.
@@ -48,8 +37,6 @@ Item {
     property alias hasCurrent: popoutState.hasCurrent
     readonly property alias hoverSuppressed: popoutState.hoverSuppressed
     property alias sourcePanel: popoutState.sourcePanel
-    // Whether the current popout was opened to be picked from, so the bar and the overlay
-    // agree that it is not to be closed by the pointer moving away.
     property alias staysOpen: popoutState.staysOpen
     property alias dockModel: popoutState.dockModel
     property alias tasksModel: popoutState.tasksModel
@@ -57,8 +44,6 @@ Item {
     property alias currentCenter: popoutState.currentCenter
     property bool isPanelHorizontal: true
     readonly property bool isDockPanelPopout: sourcePanel === "dockPanel" || (sourcePanel === "" && (currentName === "osiconcontext" || currentName === "dockcontext" || currentName === "dockbgcontext" || currentName === "dockhover"))
-    // Set by ClipWrapper: whether the current bar item sits under the sidebar,
-    // which can be narrower than the bar's right side now that it is resizable.
     property bool underSidebar: true
     property string detachedMode
     readonly property QtObject dummy: QtObject {}
@@ -123,8 +108,6 @@ Item {
         onCleared: root.close()
     }
     Binding {
-        // Typing in the popout needs the compositor to hand it the keyboard: the
-        // Wi-Fi password field and the clock's countdown and city fields.
         when: root.isDetached || (root.hasCurrent && (root.currentName === "wirelesspassword" || (root.currentName === "clock" && Countdowns.composing)))
 
         target: QsWindow.window

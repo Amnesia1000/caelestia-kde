@@ -16,7 +16,6 @@ ColumnLayout {
     readonly property string text: Chrono.formatStopwatch(elapsed)
     readonly property int dot: text.lastIndexOf(".")
 
-    // Lap splits, newest first, with the fastest and slowest marked once there are 3+.
     readonly property var splits: {
         const out = [];
         let prev = 0;
@@ -55,14 +54,11 @@ ColumnLayout {
 
     spacing: Tokens.spacing.large
 
-    // Runs once per rendered frame, so it matches the monitor's refresh rate.
     FrameAnimation {
         running: Chrono.swRunning && root.visible && Tokens.anim.enabled
         onTriggered: root.refresh()
     }
 
-    // FrameAnimation does not tick when animations are switched off, but the stopwatch
-    // still has to count in that case.
     Timer {
         running: Chrono.swRunning && root.visible && !Tokens.anim.enabled
         repeat: true
@@ -91,7 +87,6 @@ ColumnLayout {
         implicitWidth: Math.round(root.width * 0.62)
         implicitHeight: implicitWidth
 
-        // A seconds hand: one lap of the ring per minute.
         CircularProgress {
             anchors.fill: parent
             value: (root.elapsed % 60000) / 60000
@@ -158,7 +153,6 @@ ColumnLayout {
             onClicked: Chrono.swRunning ? Chrono.pauseStopwatch() : Chrono.startStopwatch()
         }
 
-        // Keeps the play button centred under the time.
         Item {
             implicitWidth: lapButton.implicitWidth
         }
@@ -240,7 +234,6 @@ ColumnLayout {
                     }
                 }
 
-                // A quick highlight behind the newest lap.
                 StyledRect {
                     id: flash
 

@@ -50,8 +50,6 @@ IconButton {
             root.latched = true;
     }
 
-    // Always occupy its slot at the right edge so rows never shift when it
-    // appears; hidden and inert until the value differs from the default.
     visible: root.active
     opacity: root.dirty || root.latched ? 1 : 0
     activeFocusOnTab: root.dirty || root.latched

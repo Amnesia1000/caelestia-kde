@@ -6,10 +6,6 @@ import qs.services
 import qs.modules.bar
 import "../../services/trayplacement.js" as Placement
 
-// The one place an icon's place is written. Every switch, drag and settings page asks for
-// a place here rather than editing the config itself, so the rules live in
-// `trayplacement.js` and are applied in one go: the bar redraws all of its widgets on
-// every write, and a change that says what is already true writes nothing.
 QtObject {
     id: root
 
@@ -22,8 +18,6 @@ QtObject {
     readonly property var rows: {
         const entries = GlobalConfig.bar.entries ?? [];
         const rows = [];
-        // An app that is not running and was never placed is not something to place now,
-        // so the list leaves it to the settings page.
         for (const item of TrayRegistry.entries ?? []) {
             const id = TrayRegistry.rowOf(item.key);
             if (!item.running && Placement.rowOf(entries, id) === null)
@@ -47,8 +41,6 @@ QtObject {
                 active: BarWidgets.saysSomething(widget.id)
             });
         }
-        // The icons list decides whether a status icon exists at all; the row only says
-        // where it goes, so an icon switched off stays off whatever a row says.
         for (const icon of Config.bar.statusIcons.values ?? []) {
             const id = BarWidgets.statusIconPrefix + icon.id;
             rows.push({
@@ -69,7 +61,6 @@ QtObject {
         return zones;
     }
 
-    // Which of the three kinds of icon this is, which is where its place comes from.
     function kindOf(id: string): string {
         if (TrayRegistry.keyOfRow(id).length > 0)
             return "trayItem";
@@ -83,8 +74,6 @@ QtObject {
         return root.zones[id] ?? Placement.BAR_ZONE;
     }
 
-    // A group the bar expands draws its icons where the group's row sits, so one of its
-    // icons only gets a row when it needs a place of its own.
     function anchorOf(id: string): string {
         switch (root.kindOf(id)) {
         case "statusIcon":
@@ -96,8 +85,6 @@ QtObject {
         }
     }
 
-    // Where an icon is now. The three answers are the whole vocabulary: off, in the tray's
-    // box, on the bar.
     function placementOf(id: string): string {
         const row = Placement.rowOf(GlobalConfig.bar.entries ?? [], id);
         switch (root.kindOf(id)) {
@@ -119,19 +106,13 @@ QtObject {
     function setShown(id: string, shown: bool): void {
         if ((root.placementOf(id) !== Placement.OFF) === shown)
             return;
-        // No zone on the way back: a switch turns an icon on, it does not move it. The
-        // row it already has keeps the zone the user gave it, so switching off and on
-        // again leaves it where it was.
         root.setPlacement(id, shown ? Placement.BAR : Placement.OFF, undefined);
     }
 
-    // A tray app's own state, which is what the tray draws from.
     function setTrayState(key: string, state: string): void {
         root.setPlacement(TrayRegistry.rowFor(key), state === "hidden" ? Placement.OFF : state === "visible" ? Placement.BAR : Placement.TRAY);
     }
 
-    // The one write path. `zone` and `beforeId` are for a drag, which decides a place as
-    // well as a visibility; `beforeKey` orders the tray's own list the same way.
     function setPlacement(id: string, place: string, options: var): void {
         const kind = root.kindOf(id);
         const outcome = Placement.plan({
@@ -167,8 +148,6 @@ QtObject {
             TrayRegistry.moveBefore(TrayRegistry.keyOfRow(id), options.beforeKey);
     }
 
-    // Replacing the whole list is what the settings page's own editor does when it saves
-    // the row it has been arranging.
     function replaceAll(entries: var): void {
         const next = (entries ?? []).slice();
         if (Placement.sameRows(next, GlobalConfig.bar.entries ?? []))
@@ -179,10 +158,6 @@ QtObject {
     function resetToDefaults(): void {
         const node = GlobalConfig.bar;
         node.resetOption("entries");
-        // A place is not kept in the row list alone. A status icon switched off is off
-        // through its own switch in the icons list, and a tray app moved out of the box
-        // is held by the tray's lists, so resetting the rows brings back the bar's own
-        // widgets and leaves the pill empty.
         node.resetOption("statusIcons");
         node.tray.resetOption("alwaysVisible");
         node.tray.resetOption("hiddenIcons");

@@ -7,9 +7,6 @@ import Caelestia
 import Caelestia.Config
 import Caelestia.Services
 
-/// Adapter over the C++ NmQt (NetworkManagerQt/D-Bus) singleton.
-/// Forwards the QML-facing network API to the D-Bus backend and keeps the
-/// AccessPoint/SavedProfile/EthernetDevice object models rebuilt in sync.
 Singleton {
     id: root
 
@@ -88,9 +85,6 @@ Singleton {
     }
 
     function rebuildNetworkList(): void {
-        // The backend hands over one entry per network name, carrying whichever access point of
-        // that name is strongest, so the name is what a row is: keying on the address would make
-        // the same network look like two the moment a different access point won the scan.
         const rawList = NmQt.networks;
         const newList = [];
         const oldMap = new Map();

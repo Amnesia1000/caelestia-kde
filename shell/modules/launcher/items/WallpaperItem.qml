@@ -59,8 +59,6 @@ Item {
         y: Tokens.padding.large
         color: Colours.tPalette.m3surfaceContainer
         radius: Tokens.rounding.large
-        // A 1px edge so the photo does not dissolve into the tile behind it. Pure black
-        // or white: a tinted neutral would show as a coloured fringe on the image.
         border.width: 1
         border.color: Colours.light ? Qt.rgba(0, 0, 0, 0.1) : Qt.rgba(1, 1, 1, 0.1)
 
@@ -94,8 +92,6 @@ Item {
             }
         }
 
-        // The tile only shows the extracted frame; play the video itself while the
-        // pointer is on it so the motion is visible before choosing it.
         LazyVideo {
             anchors.fill: parent
             active: root.isVideo && stateLayer.containsMouse

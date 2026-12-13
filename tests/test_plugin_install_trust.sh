@@ -21,8 +21,6 @@ require_node() {
     return 1
 }
 
-# Calls one of the store's validators out of the shipped source, with the `storeRoot` it
-# reads, so the thing under test is the code that ships rather than a copy of it.
 run_validator() {
     local name="$1" argument="$2"
 

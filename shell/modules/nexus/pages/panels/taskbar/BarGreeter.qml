@@ -65,7 +65,6 @@ PageBase {
             ToggleRow {
                 text: qsTr("Enable component")
                 checked: BarPlacements.placementOf("greeter") !== "off"
-                // Custom reset: enabled state lives in bar.entries, default is true
                 reset: ({
                     customGet: () => BarPlacements.placementOf("greeter") !== "off",
                     customDef: true,

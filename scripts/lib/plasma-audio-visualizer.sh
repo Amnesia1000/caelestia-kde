@@ -78,7 +78,6 @@ install_plasma_audio_visualizer_source() {
         src_dir="$tmp_dir"
     fi
 
-    # Compile translations if kpac is available
     if [[ -x "$src_dir/kpac" ]] && command -v python3 >/dev/null 2>&1; then
         (cd "$src_dir" && python3 ./kpac i18n --no-merge >/dev/null 2>&1 || true)
     fi
@@ -89,7 +88,6 @@ install_plasma_audio_visualizer_source() {
 
     local plasmoid_ok=false plugin_ok=false
 
-    # 1. Build and install plasmoid for user
     if cmake -B "$build_dir/plasmoid" -S "$src_dir" -DINSTALL_PLASMOID=ON -DCMAKE_INSTALL_PREFIX="${XDG_DATA_HOME:-$HOME/.local}" >/dev/null 2>&1 && \
        cmake --build "$build_dir/plasmoid" >/dev/null 2>&1 && \
        cmake --install "$build_dir/plasmoid" >/dev/null 2>&1; then

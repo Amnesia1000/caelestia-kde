@@ -21,9 +21,6 @@ enabled="$(kreadconfig6 --file kwinrc --group Plugins --key kwin_workspace_track
 
 PLUGIN_DIRS=(/usr/lib/qt6/plugins/kwin/effects/plugins /usr/lib64/qt6/plugins/kwin/effects/plugins)
 
-# The effect is a binary plugin stamped with the exact KWin it was built against,
-# so naming both versions turns "it is not running" into something the user can
-# act on. Anything unreadable falls back to the plain statement.
 explain_not_loaded() {
     local dir plugin="" built="" running=""
 
@@ -48,8 +45,6 @@ explain_not_loaded() {
     fi
 }
 
-# The effect registers this object on KWin's bus as it loads. If not yet loaded,
-# attempt to load it before declaring failure (e.g. after a rebuild or late startup).
 if ! qdbus6 org.kde.KWin /Caelestia/Workspaces org.freedesktop.DBus.Introspectable.Introspect >/dev/null 2>&1; then
     qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect kwin_workspace_tracker >/dev/null 2>&1 || true
 fi

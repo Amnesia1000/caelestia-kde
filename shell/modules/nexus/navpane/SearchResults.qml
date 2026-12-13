@@ -55,7 +55,6 @@ VerticalFadeListView {
     Keys.onDownPressed: moveDown()
     Keys.onReturnPressed: executeSelected()
 
-    // A query that matches nothing says so, instead of leaving the pane blank.
     footer: Item {
         width: root.width
         height: root.count === 0 && root.normalizedQuery.length > 0 ? emptyLabel.implicitHeight + Tokens.padding.medium : 0

@@ -8,9 +8,6 @@ import qs.components
 import qs.components.controls
 import qs.services
 
-// World clocks: a daylight ribbon showing where everyone is in their day, then a card
-// per city with its local time, how far ahead or behind it is, and its real next
-// sunrise or sunset. Everything moves once a minute at most; nothing loops.
 ColumnLayout {
     id: root
 
@@ -21,7 +18,6 @@ ColumnLayout {
     readonly property int homeMinutes: Time.hours * 60 + Time.minutes
     readonly property bool full: WorldClocks.cities.length >= WorldClocks.maxCities
 
-    // Entrance: plays each time the page comes into view.
     property real reveal: 1
     property real fontScale: 1.0
     property real scaleOffset: 1.0
@@ -33,7 +29,6 @@ ColumnLayout {
     function clock(h: int, m: int): string {
         const mm = m.toString().padStart(2, "0");
         if (Units.twelveHourClock) {
-            // 0 and 12 both read as 12 on a twelve-hour dial.
             const h12 = h % 12 || 12;
             return h12 + ":" + mm;
         }
@@ -125,7 +120,6 @@ ColumnLayout {
         onTriggered: searchInput.forceActiveFocus()
     }
 
-    // Title, count and the add button.
     RowLayout {
         Layout.fillWidth: true
         Layout.leftMargin: Tokens.padding.small
@@ -159,7 +153,6 @@ ColumnLayout {
         }
     }
 
-    // Search. Springs open; type a city, country code or zone, arrows to pick, Enter to add.
     Item {
         id: composer
 
@@ -263,7 +256,6 @@ ColumnLayout {
 
                         Layout.fillWidth: true
                         implicitHeight: sugRow.implicitHeight + Tokens.padding.small * 2
-                        // Concentric with the card: inner = outer - padding.
                         radius: searchCard.radius - Tokens.padding.small
                         color: current ? Qt.alpha(Colours.palette.m3onPrimaryContainer, 0.12) : "transparent"
 
@@ -324,8 +316,6 @@ ColumnLayout {
         }
     }
 
-    // The daylight ribbon: one day from midnight to midnight, shading through night,
-    // dawn, day and dusk, with you and each city sitting at their current local hour.
     Item {
         id: ribbonArea
 
@@ -408,7 +398,6 @@ ColumnLayout {
             }
         }
 
-        // Hour ticks under the ribbon.
         Item {
             id: tickRow
 
@@ -459,7 +448,6 @@ ColumnLayout {
                     }
                 }
 
-                // Dot on the ribbon.
                 StyledRect {
                     x: -width / 2
                     y: ribbonArea.barY + (ribbonArea.barH - height) / 2
@@ -476,7 +464,6 @@ ColumnLayout {
                     }
                 }
 
-                // Stem from the dot to the label.
                 StyledRect {
                     x: -width / 2
                     y: marker.below ? ribbonArea.barY + ribbonArea.barH : ribbonArea.laneH * 0.55
@@ -487,7 +474,6 @@ ColumnLayout {
                     opacity: marker.s
                 }
 
-                // Label pill.
                 StyledRect {
                     id: pill
 
@@ -530,8 +516,6 @@ ColumnLayout {
         }
     }
 
-    // Expressive segmented list: the cards form one group, 2dp apart, with large
-    // outer corners and small inner ones.
     ColumnLayout {
         Layout.fillWidth: true
         visible: root.cities.length > 0
@@ -544,7 +528,6 @@ ColumnLayout {
         }
     }
 
-    // First run: an invitation rather than an empty page.
     ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: Tokens.padding.large
@@ -612,8 +595,6 @@ ColumnLayout {
         }
     }
 
-    // One city: a day/night badge that morphs with the sun, the name and how far ahead
-    // or behind it is, and its local time with the next sunrise or sunset.
     component CityCard: StyledRect {
         id: card
 
@@ -624,7 +605,6 @@ ColumnLayout {
         readonly property real nudge: Tokens.padding.extraLarge
         readonly property bool first: index === 0
         readonly property bool last: index === root.cities.length - 1
-        // Inner corners: extra small at rest, medium when lit. Outer corners stay large.
         readonly property real shapeRadius: lit ? Tokens.rounding.medium : Tokens.rounding.extraSmall
         readonly property real outerRadius: Math.max(shapeRadius, Tokens.rounding.large)
 
@@ -684,8 +664,6 @@ ColumnLayout {
             anchors.margins: Tokens.padding.small
             spacing: Tokens.spacing.medium
 
-            // Sun by day, a dome on the horizon around dawn and dusk, moon at night.
-            // Hover it and it turns into a remove button.
             Item {
                 readonly property bool removing: badgeHover.hovered
                 readonly property string phase: removing ? "remove" : card.modelData.phase
@@ -734,8 +712,6 @@ ColumnLayout {
                 }
             }
 
-            // Takes whatever's left and is allowed to shrink, so a long name or offset
-            // elides instead of pushing the time off the edge of the popout.
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 0
@@ -750,8 +726,6 @@ ColumnLayout {
                     font: Tokens.font.body.builders.large.size(Tokens.font.body.large.pointSize * root.fontScale).weight(Font.Medium).build()
                 }
 
-                // Another day there is the thing to notice, so it gets a small
-                // tertiary badge. Same day just shows the offset.
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: Tokens.spacing.small

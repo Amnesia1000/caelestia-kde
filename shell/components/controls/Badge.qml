@@ -5,14 +5,10 @@ import Caelestia.Config
 import qs.components
 import qs.services
 
-// A short label for a row or a page: "Beta", "Restart", "New". Keeps every
-// badge in the window the same shape and weight.
 StyledRect {
     id: root
 
     property alias text: badgeLabel.text
-    // Filled badges mark something the user has to act on, tonal ones are
-    // informational.
     property bool prominent: false
 
     implicitWidth: badgeLabel.implicitWidth + Tokens.padding.small * 2

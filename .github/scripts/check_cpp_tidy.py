@@ -140,8 +140,6 @@ def compilation_database(build_dir: Path) -> set[str]:
 def has_entry(known: set[str], absolute: Path, rel: str) -> bool:
     if str(absolute) in known:
         return True
-    # The build may have been configured from a different mount point, so fall
-    # back to the part of the path that lives inside the repository.
     suffix = "/" + rel.replace("\\", "/")
     return any(candidate.replace("\\", "/").endswith(suffix) for candidate in known)
 

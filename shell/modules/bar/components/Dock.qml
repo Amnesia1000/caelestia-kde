@@ -27,16 +27,11 @@ Item {
     property real padding: Tokens.padding.medium
 
     readonly property real configuredItemSize: Math.max(16, Math.min(bar.thickness, Config.bar.dock.iconSize))
-    // Rounded down to an even number: crisp on pixel boundaries and still inside the tile.
     readonly property real iconSize: Math.floor(configuredItemSize * 0.85 / 2) * 2
-    // The launcher tile is drawn as the list header, so it takes a slot of its own:
-    // the container has to ask for room for it and the pointer maths has to skip it.
     readonly property bool launcherShown: Config.bar.dock.showLauncher
     readonly property int launcherSlots: launcherShown ? 1 : 0
     readonly property real launcherAdvance: launcherShown ? container.itemSize + root.spacing : 0
     readonly property bool contextMenuOpen: Boolean(bar.popouts && bar.popouts.hasCurrent && (bar.popouts.currentName === "dockcontext" || bar.popouts.currentName === "dockbgcontext" || bar.popouts.currentName === "osiconcontext"))
-    // The dock lists the windows of its own monitor, so every consumer asks the manager
-    // for the model of this screen instead of a single shared one.
     readonly property string screenName: (root.bar && root.bar.screen) ? root.bar.screen.name : ""
 
     function schedulePublishMinimizeGeometry(): void {
@@ -133,8 +128,6 @@ Item {
         const adjustedPos = isHorizontal ? relPos - container.x - padding : relPos - container.y - padding;
         const visibleSpan = isHorizontal ? listView.width : listView.height;
 
-        // Forgiving by one slot on each end: the list scrolls under the tile's header, so
-        // a pointer over the first or last icon can read as just outside the span.
         if (adjustedPos < -itemSize || adjustedPos > visibleSpan + itemSize) {
             bar.popouts.hasCurrent = false;
             return;
@@ -223,8 +216,6 @@ Item {
             return __itemCount * itemSize + (__itemCount - 1) * root.spacing;
         }
 
-        // The bar draws its rows zone by zone; ask each zone what it holds rather than
-        // for a list the bar never had, or the dock would read as middle wherever it sits.
         property string currentZone: {
             const zone = bar.zones.find(z => z.entries.some(e => e.id === "dock"));
             return zone ? zone.zone : "middle";
@@ -400,8 +391,6 @@ Item {
                         Anim { properties: "x,y"; type: Anim.FastSpatial }
                     }
 
-                    // Kept mounted and collapsed: the list does not always rebuild a header
-                    // that comes back from null, and a header of width 0 costs nothing.
                     header: launcherTile
 
                     model: DelegateModel {
@@ -440,8 +429,6 @@ Item {
             }
         }
 
-        // A fixed tile that opens the launcher. Its width carries the list spacing so the
-        // icon keeps the same gap to the first app as the apps have between them.
         Component {
             id: launcherTile
 
@@ -514,8 +501,6 @@ Item {
                     const halfGap = root.spacing / 2;
                     return cursorPos >= (itemStart - halfGap) && cursorPos < (itemStart + itemSpan + halfGap);
                 }
-                // Same falloff as the floating dock: the item under the pointer grows
-                // the most and its neighbours less, out to a little over two items.
                 magnificationScale: {
                     if (!Config.bar.dock.magnification || !dockHover.hovered || root.contextMenuOpen)
                         return 1.0;

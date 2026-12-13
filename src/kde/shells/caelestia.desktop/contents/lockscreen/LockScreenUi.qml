@@ -536,8 +536,6 @@ Item {
         }
     }
 
-    // A small spinning lock tile opens into the greeter, as in the original
-    // Caelestia lock screen. Plasma owns the secure lock throughout.
     Rectangle {
         id: introTile
         anchors.centerIn: parent

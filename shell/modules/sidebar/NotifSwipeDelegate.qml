@@ -15,7 +15,6 @@ MouseArea {
 
     signal closeRequested()
     signal expandRequested(expanded: bool)
-    /// Plain left click, not the end of a swipe.
     signal activateRequested()
 
     hoverEnabled: true

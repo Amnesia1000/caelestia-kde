@@ -22,8 +22,6 @@ Item {
     readonly property Popout currentPopout: content.children.find(c => c.shouldBeActive) ?? null
     readonly property Item current: currentPopout?.item ?? null
     readonly property bool currentIsContext: currentPopout?.isContext ?? false
-    // A popout that draws its own surface asks the drawer for nothing behind it: the
-    // plate and the blur a panel would have been given would only show around its edges.
     readonly property bool currentOwnsSurface: currentPopout?.item?.popoutOwnSurface ?? false
 
     // A popout can ask for a tighter frame than the default: the hidden-icons box is
@@ -40,9 +38,6 @@ Item {
     readonly property real availableWidth: Math.max(0, ((QsWindow.window as QsWindow)?.screen?.width ?? 0) - contentMargin * 2 - root.framePadding)
     readonly property real availableHeight: Math.max(0, ((QsWindow.window as QsWindow)?.screen?.height ?? 0) - contentMargin * 2 - root.framePadding)
 
-    // Built-in popouts are handed the values they need one by one in their own
-    // entry. Plugin popouts are plain components, so the values they declare
-    // are filled in here instead and the rest are left alone.
     function applyPopoutContext(popout: var): void {
         if (!popout)
             return;
@@ -487,9 +482,6 @@ Item {
             }
         }
 
-        // Plugin widgets that declare a popout get one here, so they slide in
-        // through the same container the built-in popouts use instead of
-        // opening a window of their own.
         Repeater {
             model: ScriptModel {
                 values: QsServices.BarWidgetRegistry.widgets.filter(widget => widget.popoutUrl)
@@ -506,9 +498,6 @@ Item {
             }
         }
 
-        // One menu per running icon, wherever the bar drew it: an icon in the overflow
-        // box asks for its menu by name too, and a name nothing answers leaves the box
-        // closed with nothing in its place.
         Repeater {
             model: ScriptModel {
                 values: QsServices.TrayRegistry.liveItems.filter(item => item.hasMenu)
@@ -561,8 +550,6 @@ Item {
         // the popout's item exists, so an item cannot answer for the room it needs in
         // time. Left unset, the item's own answer is used.
         property real contentMargin: NaN
-        // What the content fades with when the popout opens. A bare grid of glyphs has no
-        // panel of its own behind it, so it comes in with the frame rather than ahead of it.
         property int fadeType: Anim.SlowEffects
         readonly property bool shouldBeActive: root.popouts.currentName === name
 
@@ -578,7 +565,6 @@ Item {
 
         opacity: 0
         active: false
-        // Isolate nested clip nodes (e.g. Performance/BatteryTank) while fading out.
         layer.enabled: popout.opacity > 0 && popout.opacity < 1
 
         states: State {

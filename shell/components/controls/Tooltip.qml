@@ -56,8 +56,6 @@ Popup {
 
             const padding = Tokens.padding.medium;
             newX = CUtils.clamp(newX, padding, parent.width - tooltipWidth - padding);
-            // Above the target by default; below it when there is no room above (a
-            // top bar's widgets), so a tooltip never lands off the screen.
             if (newY < padding) {
                 newY = CUtils.clamp(targetPos.y + target.height + Tokens.spacing.small, padding, parent.height - tooltipHeight - padding);
             }
@@ -80,7 +78,6 @@ Popup {
             }
             p = parentItem;
         }
-        // Fallback
         return target.parent?.parent?.parent ?? target.parent?.parent ?? target.parent ?? target ?? null;
     }
 

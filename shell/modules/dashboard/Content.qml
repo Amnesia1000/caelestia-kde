@@ -73,8 +73,6 @@ Item {
     implicitWidth: nonAnimWidth
     implicitHeight: nonAnimHeight
 
-    // Builds the keepAlive tabs one at a time shortly after start, so the first open is as
-    // cheap as the next ones.
     Timer {
         interval: 1500
         repeat: true
@@ -187,15 +185,12 @@ Item {
 
                         sourceComponent: modelData.component
 
-                        // Stays loaded once shown, so switching tabs does not rebuild it.
                         property bool keepLoaded: false
 
                         // Neighbours are loaded while dragging. Index based on purpose: reading x or
                         // implicitWidth here depends on this Loader's own content (binding loop).
                         readonly property bool preloadNeighbour: view.moving && Math.abs(index - view.currentIndex) === 1
 
-                        // Light tabs (keepAlive) stay loaded while the dashboard is closed, so reopening it
-                        // does not rebuild them. The dashboard is hidden then, and their services follow `visible`.
                         active: (modelData.keepAlive && keepLoaded) || (root.visibilities.dashboard && (keepLoaded || index === view.currentIndex || preloadNeighbour))
 
                         onActiveChanged: {

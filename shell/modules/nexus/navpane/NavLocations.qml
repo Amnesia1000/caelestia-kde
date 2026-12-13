@@ -10,14 +10,11 @@ import qs.services
 import qs.modules.nexus
 import qs.modules.nexus.common
 
-// The overview: every page the window has, grouped under its section. Picking a
-// row opens that page in the content pane, so there is one list and one level.
 VerticalFadeFlickable {
     id: root
 
     required property NexusState nState
     readonly property var categories: PageCompRegistry.categories
-    // One-page sections are destinations, not a category with a list of one.
     readonly property var sections: categories.filter(c => !c.singlePage)
     readonly property var footer: categories.filter(c => c.singlePage)
     property int selectedIndex: 0

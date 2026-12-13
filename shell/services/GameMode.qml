@@ -50,9 +50,6 @@ Singleton {
 
     readonly property bool _wantAuto: _windowRuleMatched || cachyGameModeActive
 
-    // Set when the user turns game mode off while an auto trigger is still active, so
-    // the next window-list or hold change does not switch it straight back on. Cleared
-    // once every trigger has ended.
     property alias _autoSuppressed: props.autoSuppressed
 
     function _matchesRule(w): bool {
@@ -177,8 +174,6 @@ Singleton {
 
         reloadableId: "gameMode"
 
-        // Runs on first start and after every reload, once the persisted values above
-        // are back: a game already holding performance turns game mode on here.
         onLoaded: {
             const wasEnabled = props.enabled;
             root._updateAuto();

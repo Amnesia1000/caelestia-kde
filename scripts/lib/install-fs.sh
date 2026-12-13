@@ -54,8 +54,6 @@ staged_path_is_installable() {
     return 1
 }
 
-# Whether a relative path stays where it is put: no component that would climb out of the
-# directory root copies it into. The layout itself is not judged here.
 path_has_no_traversal() {
     case "$1" in
         *//*|*/../*|*/..|..|.) return 1 ;;

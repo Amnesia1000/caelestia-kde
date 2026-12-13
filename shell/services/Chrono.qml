@@ -10,14 +10,9 @@ import qs.utils
 import "ChronoLines.js" as Lines
 import "duration.js" as Duration
 
-// Timer and stopwatch state for the clock popout. It lives here rather than in the
-// popout so closing the popout doesn't stop anything. Both store wall-clock
-// timestamps instead of counting ticks, so they survive shell restarts and don't drift.
 Singleton {
     id: root
 
-
-    // Timer
     property real timerDuration: 5 * 60 * 1000
 
     property real timerEnd: 0
@@ -26,8 +21,6 @@ Singleton {
 
     property bool timerFinished: false
 
-    // What the timer is for, if the thing that started it said. Used by the
-    // notification when it ends.
     property string timerLabel: ""
 
 
@@ -41,8 +34,6 @@ Singleton {
 
     readonly property real timerProgress: timerActive && timerDuration > 0 ? 1 - timerLeft / timerDuration : 0
 
-
-    // Stopwatch
     property real swStart: 0
 
     property real swAccum: 0
@@ -57,14 +48,11 @@ Singleton {
 
     property real now: Date.now()
 
-
-    // Pomodoro. It drives the timer above, so the ring, the bar countdown and the
-    // notifications all work unchanged; this only decides what comes next.
     property bool pomoActive: false
 
-    property string pomoPhase: "focus" // focus, short or long
+    property string pomoPhase: "focus"
 
-    property int pomoRound: 0 // focus sessions finished in this cycle
+    property int pomoRound: 0
 
     property int pomoFocusMin: 25
 
@@ -82,29 +70,18 @@ Singleton {
     // True while DND is on because we turned it on, so we only ever turn off our own.
     property bool dndOwned: false
 
-    // Set if you switch DND off yourself mid-phase; we leave it alone until the next phase.
     property bool dndBackedOff: false
 
-
-    // The flavour line for the current phase (see ChronoLines.js).
     property string pomoLine: ""
 
-    // One shuffled bag per kind, drawn from in order so lines don't repeat until
-    // the whole list has been seen.
     property var lineBags: ({})
 
-
-    // Finish sound. There is no mute switch: the chime is part of the timer feature.
     readonly property bool soundEnabled: true
 
-
-    // First-run hints, hidden for good once you've used the thing they explain.
     property bool scrollHintSeen: false
 
-    // Header chip shows the next countdown instead of the week number (tap to switch).
     property bool chipCountdown: false
 
-    // Header clock shows seconds (double-click it to switch).
     property bool headerSeconds: false
 
     property bool dayHintSeen: false
@@ -114,9 +91,6 @@ Singleton {
 
     readonly property bool pomoWaiting: pomoActive && !timerActive
 
-
-    // Do Not Disturb follows focus phases. Turning it on waits a moment, so the
-    // "back to focus" notification shows before DND would hide it.
     readonly property bool wantDnd: pomoDnd && pomoActive && pomoPhase === "focus" && timerActive && !dndBackedOff
 
 
@@ -129,7 +103,6 @@ Singleton {
     // Page the popout is showing, so pressing the same shortcut again closes it.
     property int popoutPage: -1
 
-    // Timer tab's sub-tab (0 timer, 1 focus), for the same reason.
     property int popoutMode: 0
 
     property int requestedPage: -1
@@ -180,7 +153,6 @@ Singleton {
                 const j = Math.floor(Math.random() * (i + 1));
                 [bag[i], bag[j]] = [bag[j], bag[i]];
             }
-            // Don't start a fresh bag with the line that was just shown.
             if (bag.length > 1 && bag[bag.length - 1] === pomoLine)
                 [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
         }
@@ -218,10 +190,6 @@ Singleton {
         save();
     }
 
-
-    // Pause or resume whatever's running: timer or focus first, then the stopwatch.
-    // A finished timer gets dismissed. Used by middle-click on the bar clock and the
-    // clockPause shortcut.
     function togglePause(): void {
         if (timerFinished)
             resetTimer();
@@ -235,8 +203,6 @@ Singleton {
             startStopwatch();
     }
 
-
-    // Start a focus session, or pause/resume the current one. Leaves a plain timer alone.
     function toggleFocus(): void {
         if (pomoActive)
             timerRunning ? pauseTimer() : startTimer();
@@ -244,8 +210,6 @@ Singleton {
             startPomodoro();
     }
 
-
-    // Same shortcut again closes it; another one switches page.
     function openPage(page: int, focus: bool): void {
         const showing = popoutPage === 1 ? (popoutMode === 1 ? "focus" : "timer") : popoutPage;
         const wanted = focus ? "focus" : page === 1 ? "timer" : page;
@@ -280,11 +244,8 @@ Singleton {
         resetTimer();
     }
 
-
-    // Moves to the next phase. Called when a phase runs out, or early by skip.
     function nextPomoPhase(announce: bool): void {
         const finished = pomoPhase;
-        // Only focus phases that ran out on their own count towards stats.
         if (announce && finished === "focus")
             FocusStats.recordFocus(timerDuration / 60000);
         if (finished === "focus") {
@@ -301,13 +262,11 @@ Singleton {
         timerFinished = false;
         timerDuration = pomoLength(pomoPhase);
 
-        // Finishing the last focus round of a cycle gets a congratulations instead.
         const kind = finished === "focus" && pomoPhase === "long" ? "cycle" : pomoPhase;
         pomoLine = nextLine(kind);
         if (announce && kind === "cycle")
             FocusStats.recordCycle();
         dndBackedOff = false;
-        // Off before the "focus done" notification goes out, so it isn't swallowed.
         syncDnd();
 
         if (announce) {
@@ -398,8 +357,6 @@ Singleton {
         timerFinished = true;
         save();
 
-        // The caller's own message when it gave one (the assistant's tool does), so the
-        // notification says why the timer was set, not just that it ended.
         const body = timerLabel || qsTr("Your %1 timer has finished").arg(root.formatShort(root.timerDuration));
         Notifs.addShellNotification({
             appName: qsTr("Timers"),
@@ -449,8 +406,6 @@ Singleton {
         save();
     }
 
-
-    // "5 min", "1 h 30 min", "45 s"
     function formatShort(ms: real): string {
         const total = Math.round(ms / 1000);
         const h = Math.floor(total / 3600);
@@ -466,8 +421,6 @@ Singleton {
         return parts.join(" ") || qsTr("0 s");
     }
 
-
-    // Counting down, so round up: a timer with 0.4s left still shows 00:01.
     function formatTimer(ms: real): string {
         const total = Math.ceil(ms / 1000);
         const h = Math.floor(total / 3600);
@@ -495,9 +448,6 @@ Singleton {
         saveTimer.restart();
     }
 
-
-    /// Starts a timer from a duration as typed, e.g. `25m`, `1h30` or `90s`. The grammar
-    /// lives in duration.js so the command line and the assistant share it.
     function startFor(duration: string, label: string): void {
         const seconds = Duration.parse(duration);
         if (seconds <= 0)
@@ -537,7 +487,6 @@ Singleton {
 
 
     Connections {
-        // You turned DND off yourself while we had it on: respect that for this phase.
         function onDndChanged(): void {
             if (!Notifs.dnd && root.dndOwned) {
                 root.dndOwned = false;
@@ -584,8 +533,6 @@ Singleton {
         onPressed: root.openPage(3, false)
     }
 
-
-    // Bind in Hyprland, e.g.  bind = SUPER, P, global, caelestia:focusToggle
     CustomShortcut {
         name: "focusToggle"
         description: qsTr("Start a focus session, or pause/resume the current one")
@@ -683,8 +630,6 @@ Singleton {
         }
     }
 
-
-    // The shell's IPC, so `caelestia shell timers ...` keeps working.
     IpcHandler {
         function start(seconds: int, message: string): void {
             root.startFor(`${seconds}s`, message);
@@ -714,7 +659,6 @@ Singleton {
             root.clearTimer();
         }
 
-        /// The running timer, with the seconds it has left, or an empty list.
         function list(): string {
             if (!root.timerActive && !root.timerFinished)
                 return "[]";

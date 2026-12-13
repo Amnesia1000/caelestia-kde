@@ -23,10 +23,6 @@ Item {
 
     Component.onCompleted: fetchNews()
 
-    // ── Distro-aware news feed ────────────────────────────────────
-    // The feed URL is chosen based on the running distribution so Fedora
-    // users see Fedora news rather than an irrelevant Arch Linux feed.
-
     function newsFeedUrl() {
         var process = Qt.createQmlObject(
             'import QtQuick\n' +
@@ -65,8 +61,6 @@ Item {
 
     function doFetch(distroId) {
         var feedUrl = "https://archlinux.org/feeds/news/";
-        // Map known distro IDs to their news/blog feeds. Falls back to
-        // Arch Linux news for unrecognised distributions.
         var feedMap = {
             "fedora": "https://fedoramagazine.org/feed/",
             "arch": "https://archlinux.org/feeds/news/",
@@ -205,9 +199,6 @@ Item {
 
                 StateLayer {
                     radius: parent.radius
-                    // The link comes from a feed, not from the shell: another scheme
-                    // (`file://`, `smb://`, an application's own handler) would turn one
-                    // click into whatever the feed named.
                     onClicked: Launch.openUrl(delegateItem.link)
                 }
 

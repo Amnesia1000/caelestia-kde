@@ -96,7 +96,6 @@ Singleton {
             result.push(entry);
         }
 
-        // Menus saved before "Create New" existed get it under Paste.
         if (!result.some(e => e.action === "CreateNew")) {
             const paste = result.findIndex(e => e.action === "Paste");
             result.splice(paste + 1, 0, createNewEntry());
@@ -146,8 +145,6 @@ Singleton {
         return GlobalConfig.forScreen(screenName).background.desktopIconsEnabled;
     }
 
-    // Flips the icons as seen on the given screen and applies the result to
-    // every screen, dropping per-screen overrides so they stay in step.
     function toggleIcons(screenName: string): void {
         const nextState = !iconsShownOn(screenName);
         GlobalConfig.background.desktopIconsEnabled = nextState;

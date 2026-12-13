@@ -13,8 +13,6 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    /// The KWin effects this page offers, as data: adding one is a row here rather than
-    /// a fourth near-identical toggle.
     readonly property var effectRows: [
         {
             id: "zoom",

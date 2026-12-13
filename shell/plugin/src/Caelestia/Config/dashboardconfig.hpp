@@ -31,8 +31,6 @@ class DashboardConfig : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, showKdeSplash, false)
     CONFIG_PROPERTY(QString, welcomeMessage, {})
     CONFIG_PROPERTY(bool, colorizeMediaGif, true)
-    // Was the boolean `useMediaShapes`; the migration turns its override into a
-    // mediaVisual one. Kept declared so the old key can still be read and reset.
     CONFIG_PROPERTY(bool, useMediaShapes, false)
     CONFIG_ENUM_PROPERTY(DashboardMediaVisual, mediaVisual, DashboardMediaVisual::Media)
     CONFIG_PROPERTY(bool, showClockSeconds, false)

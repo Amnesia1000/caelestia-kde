@@ -13,7 +13,6 @@ StackView {
     property var pages: []
     readonly property int animMovement: Tokens.padding.extraExtraLarge * 2
     readonly property var pageMap: ({})
-    // set by Pages so the outgoing page ignores the nav signals of the page that replaces it
     property int pageIdx: -1
 
     function buildPageMap(): void {

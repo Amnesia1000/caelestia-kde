@@ -166,16 +166,12 @@ Singleton {
 
     function setState(key: string, state: string): void {
         const tray = GlobalConfig.bar.tray;
-        // The lists may name this icon by an older alias of it: a state says where the
-        // icon is, so every name it had goes with it.
         const item = root.itemOf(key);
         const names = item ? root.keysOf(item) : [key];
         const visible = tray.alwaysVisible.filter(entry => !names.includes(entry));
         const hidden = tray.hiddenIcons.filter(entry => !names.includes(entry));
         const nextVisible = state === "visible" ? [...visible, key] : visible;
         const nextHidden = state === "hidden" ? [...hidden, key] : hidden;
-        // A list that already says this is written anyway only to make the bar draw every
-        // icon it holds again, which is what a slow-feeling toggle is made of.
         if (!TrayIcons.sameList(nextVisible, tray.alwaysVisible))
             tray.alwaysVisible = nextVisible;
         if (!TrayIcons.sameList(nextHidden, tray.hiddenIcons))
@@ -189,8 +185,6 @@ Singleton {
         tray.order = tray.order.filter(entry => entry !== key);
     }
 
-    // Commits the order the settings list shows, so the config holds every key it
-    // lists rather than only the ones a drag happened to touch.
     function move(from: int, to: int): void {
         const keys = root.entries.map(entry => entry.key);
         if (from < 0 || from >= keys.length || to < 0 || to >= keys.length || from === to)
@@ -199,9 +193,6 @@ Singleton {
         GlobalConfig.bar.tray.order = keys;
     }
 
-    // Where a dragged icon lands: in the place of the icon it was dropped on. The
-    // order list holds every key the tray knows, so a key new to it is inserted
-    // rather than dropped.
     function moveBefore(key: string, beforeKey: string): void {
         if (key === beforeKey)
             return;

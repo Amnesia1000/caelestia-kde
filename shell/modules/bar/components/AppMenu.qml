@@ -28,7 +28,6 @@ StyledRect {
     readonly property int textSize: Math.round(effectiveThickness * 0.32)
 
     readonly property color colour: Colours.palette.m3onSurface
-    // Read by the tooltip, which shows on its target's hovered.
     readonly property bool hovered: appLayer.containsMouse
     readonly property int padding: Tokens.padding.small
 

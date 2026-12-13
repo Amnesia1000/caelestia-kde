@@ -2,9 +2,6 @@ import QtQuick
 import Caelestia.Config
 import qs.utils
 
-// The desktop widgets that can be added, with their sizes in grid cells and the
-// settings each one offers. The settings are data rather than QML: the inspector
-// builds its form from them, so a widget gains a control by describing it here.
 QtObject {
     id: root
 
@@ -118,7 +115,6 @@ QtObject {
         { type: "folder", name: qsTr("Folder View"), icon: "folder_open", size: { w: 3, h: 3 }, min: { w: 2, h: 2 }, max: { w: 8, h: 6 }, source: "widgets/FolderWidget.qml", config: { path: Paths.home + "/Downloads" } }
     ]
 
-    // Large folders are groups shown at more than one cell.
     readonly property var group: ({ type: "group", name: qsTr("Large Folder"), icon: "folder", size: { w: 3, h: 3 }, min: { w: 3, h: 3 }, max: { w: 8, h: 6 }, source: "BigFolder.qml" })
 
     // The card every widget can draw, and the two knobs that shape it. Kept apart
@@ -129,7 +125,6 @@ QtObject {
         { key: "backgroundRadius", type: "slider", label: qsTr("Corner radius"), default: defaultBackgroundRadius, min: 0, max: 36, step: 1, integer: true }
     ]
 
-    // Pitch black is meant to disappear into the wallpaper, so its card is denser.
     readonly property real defaultBackgroundOpacity: GlobalConfig.appearance.pitchBlack ? 0.7 : 0.4
     readonly property real defaultBackgroundRadius: Tokens.rounding.extraLarge
 
@@ -156,11 +151,9 @@ QtObject {
         });
     }
 
-    // What this type lets you change: the card first, then the type's own controls.
     function settingsFor(type: string): var {
         const rows = [];
         for (const row of root.appearance) {
-            // A widget that never had a card (lyrics, shapes, stickers) starts without one.
             if (row.key === "background")
                 rows.push(Object.assign({}, row, { default: info(type).frameless !== true }));
             else
@@ -171,9 +164,6 @@ QtObject {
         return rows;
     }
 
-    // The config a widget of this type holds when nothing has been changed. The store
-    // keeps only what was changed, so this is where a default lives; nothing else
-    // repeats them.
     function defaultsFor(type: string): var {
         const out = Object.assign({}, info(type).config ?? {});
         for (const row of settingsFor(type))
@@ -182,9 +172,6 @@ QtObject {
         return out;
     }
 
-    // What a widget really holds: what the type ships with, with the widget's own
-    // settings on top. One resolver for the card, the form and everything else that
-    // reads a widget's config, so none of them can disagree about a default.
     function configFor(type: string, stored: var): var {
         return Object.assign({}, defaultsFor(type), stored ?? {});
     }

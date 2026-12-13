@@ -181,8 +181,6 @@ stop_spinner() {
 }
 
 start_spinner
-# The full cleanup trap lands later; until then a Ctrl-C must still stop
-# the spinner and hand the terminal back.
 trap 'stty sane 2>/dev/null || true; tput cnorm 2>/dev/null || true; kill "${SPINNER_PID:-}" 2>/dev/null || true' EXIT
 
 PREBUILT_BIN=""
@@ -303,8 +301,6 @@ if [[ ! -x "$BIN" ]]; then
 fi
 
 _installer_start=$(date +%s)
-# Under set -e a plain invocation would kill this script on the installer's first
-# non-zero exit, making the diagnostic block below unreachable exactly when it matters.
 ERR_LOG="$(mktemp "${TMPDIR:-/tmp}/caelestia-installer-err.XXXXXX.log")"
 _exit_code=0
 "$BIN" "$@" 2>"$ERR_LOG" || _exit_code=$?

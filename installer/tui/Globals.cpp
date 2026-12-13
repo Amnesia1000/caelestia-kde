@@ -23,8 +23,6 @@ std::string xdg_cache_dir() {
         return cache;
     if (const char* home = std::getenv("HOME"))
         return std::string(home) + "/.cache";
-    // The same last resort UI.cpp uses for its state directory: somewhere writable
-    // when the environment names no home at all.
     return "/tmp";
 }
 

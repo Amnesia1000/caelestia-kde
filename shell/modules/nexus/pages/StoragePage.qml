@@ -33,8 +33,6 @@ PageBase {
 
     title: qsTr("Storage")
 
-    // A stick can be plugged in while the page is open, so the list is re-read every
-    // time the page is shown instead of trusting what was read last time.
     Component.onCompleted: Disks.refresh()
 
     ColumnLayout {
@@ -88,8 +86,6 @@ PageBase {
                         text: root.entryTitle(filesystemRow.modelData)
                         subtext: root.entryStatus(filesystemRow.modelData)
                         checked: filesystemRow.modelData.mountpoints.length > 0
-                        // A filesystem the system is running from is shown, not offered:
-                        // unmounting / or /boot is never what the click meant.
                         enabled: !Disks.working && !filesystemRow.modelData.system
                         onToggled: {
                             const device = filesystemRow.modelData.device;
@@ -101,9 +97,6 @@ PageBase {
                     }
                 }
 
-                // Not conditional on the filesystems above: a disk with none at all — a
-                // stick that was never formatted — is exactly the one someone wants to
-                // eject.
                 NavRow {
                     visible: diskSection.disk.removable
                     first: diskSection.disk.entries.length === 0

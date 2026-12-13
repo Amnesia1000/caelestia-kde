@@ -65,7 +65,6 @@ CAELESTIA_NAMED_ELEMENT_RE = re.compile(r'QML_NAMED_ELEMENT\(\s*"(\w+)"\s*\)')
 
 VALID_BAREWORD_MODULE_RE = re.compile(r"^(qs(\.[\w.]+)?|[A-Z][\w.]*)$")
 
-# A quoted import ending in one of these names a file rather than a directory.
 FILE_IMPORT_SUFFIXES = (".js", ".mjs", ".qml")
 
 
@@ -181,8 +180,6 @@ def main() -> int:
         try:
             raw = qml_file.read_text(encoding="utf-8")
         except UnicodeDecodeError as exc:
-            # Report it as a failure of the file, not of the checker: an unhandled
-            # UnicodeDecodeError ends this gate in a traceback that names no file.
             unreadable.append(f"{qml_file.relative_to(shell_root)}: not valid UTF-8 ({exc})")
             continue
         code = strip_imports(strip_comments(raw))

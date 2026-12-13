@@ -142,9 +142,6 @@ extract_function() {
     ' "$file"
 }
 
-# Runs its command with PATH holding only $1, so the command can only reach the
-# stubs that are in there. $2 is the lrelease fallback path the toolchain tests set,
-# and is unused by callers that do not care.
 with_path() {
     local dir="$1" fallback="$2"
     shift 2
@@ -159,8 +156,6 @@ with_path() {
 # grepped. run_js evaluates one the way the engine does — the pragma stripped, its
 # top-level functions and vars exposed as one object under the given namespace — and runs
 # the given script with node's assert available. Prints "ok" when every assertion held.
-#
-#   run_js <module.js> <Namespace> <script>
 run_js() {
     local module="$1" ns="$2" script="$3"
     JS_MODULE="$module" JS_NS="$ns" node -e '
@@ -173,19 +168,13 @@ globalThis[process.env.JS_NS] = new Function(src + "\nreturn {" + names.join(","
 console.log("ok");' 2>&1
 }
 
-# check_js <message> <module.js> <Namespace> <script>
 check_js() {
     local message="$1" out
     out="$(run_js "$2" "$3" "$4")"
     [[ "$out" == "ok" ]] || fail_with_output "$message" "$out"
 }
 
-# A function in a QML singleton is JavaScript as well, once the type annotations are
-# dropped, so its behaviour can be run rather than grepped too: it is pulled out of the
-# file by name and exposed under that name, with node's assert available to the script.
 # Prints "ok" when every assertion held.
-#
-#   run_qml_function <file.qml> <functionName> <script>
 run_qml_function() {
     local file="$1" name="$2" script="$3"
     QML_FILE="$file" QML_FN="$name" node -e '
@@ -211,7 +200,6 @@ globalThis[name] = run;
 console.log("ok");' 2>&1
 }
 
-# check_qml_function <message> <file.qml> <functionName> <script>
 check_qml_function() {
     local message="$1" out
     out="$(run_qml_function "$2" "$3" "$4")"

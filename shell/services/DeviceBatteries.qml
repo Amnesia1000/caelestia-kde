@@ -5,14 +5,6 @@ import Quickshell
 import Quickshell.Services.UPower
 import Caelestia.Config
 
-/// The batteries of the devices around the machine — a mouse, a keyboard, headphones —
-/// as opposed to the one the machine runs on.
-///
-/// A wireless device leaves upower's list whenever it sleeps, which is why an icon bound
-/// to that list alone blinks in and out with it: the mouse here comes back reporting 0%
-/// "should be ignored" first, then its real level. One that stops reporting is kept for
-/// the grace below, as plain values, and the sweep writes only when a device actually
-/// comes or goes, so whatever draws this is not rebuilt on a timer.
 Singleton {
     id: root
 
@@ -23,9 +15,6 @@ Singleton {
         const now = Date.now();
         const listed = UPower.devices.values.filter(d => root.isPeripheral(d));
 
-        // upower zeroes a device's percentage just before it drops it, so the last reading
-        // worth keeping is the one before that: a charged mouse stays a charged mouse for
-        // the grace instead of going red on its way out.
         for (const device of listed) {
             if (device.percentage > 0)
                 store.lastSeen[device.nativePath] = root.snapshotOf(device);
@@ -34,9 +23,6 @@ Singleton {
         const gone = store.present.filter(prev => !listed.some(d => d.nativePath === prev.nativePath)).map(d => Object.assign(store.lastSeen[d.nativePath] ?? root.snapshotOf(d), {
             goneAt: now
         }));
-        // A device that slept and woke again comes back under a new native path, so what is
-        // kept for the path it used to have has to give way to the live device rather than
-        // be drawn beside it as a second icon.
         const kept = [];
         for (const entry of gone.concat(store.kept)) {
             if (now - entry.goneAt > root.grace)

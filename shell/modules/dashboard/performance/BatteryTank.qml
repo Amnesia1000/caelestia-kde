@@ -92,7 +92,6 @@ StyledClippingRect {
         StyledText {
             Layout.fillWidth: true
             visible: contents.watts > 0
-            // TRANSLATORS: %1 = power draw in watts
             text: qsTr("%1 W").arg(contents.watts.toFixed(1))
             color: contents.subTextColour
             font: Tokens.font.body.small
@@ -101,7 +100,6 @@ StyledClippingRect {
         StyledText {
             Layout.fillWidth: true
             visible: contents.health > 0
-            // TRANSLATORS: %1 = battery health percentage
             text: qsTr("%1 health").arg(Strings.percentOne(contents.health / 100))
             color: contents.subTextColour
             font: Tokens.font.body.small

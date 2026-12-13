@@ -23,8 +23,6 @@ Item {
     property real downloadProgressValue: 0
     property string downloadingWallpaperId: ""
     property string downloadState: "idle"
-    // Set to false when embedded in a full page (e.g. Nexus) where the
-    // drawer-style frame would look like a stray gray border.
     property bool showFrame: true
     property string downloadMessage: ""
     property var selectedWallpaper: null
@@ -264,8 +262,6 @@ Item {
 
                             radius: Tokens.rounding.large
                             color: Colours.layer(Colours.palette.m3surfaceContainerHigh, 1)
-                            // A 1px edge so the thumbnail does not dissolve into the grid
-                            // cell behind it. Pure black or white, never a tinted neutral.
                             border.width: 1
                             border.color: Colours.light ? Qt.rgba(0, 0, 0, 0.1) : Qt.rgba(1, 1, 1, 0.1)
 

@@ -61,7 +61,6 @@ ShellRoot {
             return drawer.bar.popouts.hasCurrent && drawer.bar.popouts.currentName === "dockhover";
         }
         function suppressed(): bool { return drawer.hasFullscreen && !drawer.bar.popouts.hasCurrent; }
-        // The bar clips its items while it slides in, and a clipped item takes no hover.
         function barOpen(): bool {
             return drawer.bar.shouldBeVisible && drawer.bar.height >= drawer.bar.contentWidth && drawer.fsTransitionProg === 0;
         }

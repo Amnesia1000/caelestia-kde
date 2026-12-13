@@ -38,11 +38,6 @@ Item {
         root.brightness = root.monitor?.effectiveBrightness ?? 0;
     }
 
-    // Pipewire binds the sink, and KWin hands over the backlight, a moment after the shell
-    // starts, and both read as nothing until they do. Whatever arrives while that is still
-    // happening is a device turning up rather than the user turning a dial: it moves the
-    // snapshot the OSD shows and nothing else, and the OSD only opens for the readings that
-    // come once they have stopped.
     function reportChange(): void {
         root.volume = Audio.volume;
         root.muted = Audio.muted;

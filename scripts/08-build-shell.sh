@@ -148,16 +148,6 @@ cleanup_legacy_lockscreen() {
     fi
 }
 
-# The shell used to load every font under `assets/fonts`, so an install can hold two copies
-# of them: the tree's own, which the CMake install puts in the config directory and never
-# deletes files from, and the copy the 12-fetch-assets.sh step (since removed) downloaded
-# into the user's asset directory. Nothing reads either directory now, and the two together
-# are about 600 MiB on a machine that has both. Only what those two mechanisms could have
-# put there is removed; anything the user added themselves stays.
-#
-# A package's tree lives under /etc and belongs to pacman, which drops the fonts with the
-# upgrade that removes them from the package, so install_shell_config() resolves to the
-# package's path there and the packaged half returns before this runs anyway.
 cleanup_legacy_fonts() {
     local -a roots=(
         "$(dirname -- "$(install_shell_config)")/assets/fonts"
@@ -177,8 +167,6 @@ cleanup_legacy_fonts() {
             fi
         done
 
-        # The download copied the tree's own three-line README along with the fonts, and it
-        # describes a directory nothing reads now. Only that exact text is removed.
         if [[ "$(head -n 1 "$root/README.md" 2>/dev/null || true)" == "# Fonts" ]]; then
             rm -f "$root/README.md"
         fi

@@ -5,19 +5,11 @@ import Quickshell
 import Quickshell.Io
 import qs.utils
 
-// Countdowns to dates you pick on the calendar. Kept in the state dir; ones that have
-// passed are dropped the day after.
 Singleton {
     id: root
 
-    // [{ id, name, date: "yyyy-MM-dd", created: ms }]
     property var items: []
-    // True while the countdown add field is open.
     property bool adding
-    // True while anything in the clock popout wants typing (adding a countdown or a
-    // world clock). The popout wrapper reads this to ask the compositor for keyboard
-    // focus, the same way the Wi-Fi password popout does.
-    // Also while the popout was opened from a shortcut, so Escape can close it.
     readonly property bool composing: adding || WorldClocks.adding || Chrono.popoutPinned
 
     readonly property string todayKey: Time.format("yyyy-MM-dd")
@@ -55,7 +47,6 @@ Singleton {
         return Math.round((new Date(dateKey + "T00:00:00") - today) / 86400000);
     }
 
-    // How far along from when it was added to the day itself, 0 to 1.
     function progress(c: var): real {
         const end = new Date(c.date + "T00:00:00").getTime();
         const span = end - c.created;

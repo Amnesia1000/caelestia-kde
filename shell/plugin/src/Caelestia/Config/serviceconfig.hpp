@@ -22,9 +22,6 @@ class PlayerAlias : public settings::ObjectNode {
 };
 CONFIG_LIST_TYPE(PlayerAlias, PlayerAliasList)
 
-// One calendar the agenda reads: a name to show and the iCalendar address to read
-// it from. Google Calendar hands that address out as "secret address in iCal
-// format", which is also what Nextcloud and Fastmail call their export link.
 class CalendarSource : public settings::ObjectNode {
     CONFIG_NODE(CalendarSource, settings::ObjectNode)
 
@@ -56,8 +53,6 @@ public:
     [[nodiscard]] TemperatureUnit::Enum weatherUnit() const;
     [[nodiscard]] TemperatureUnit::Enum sensorUnit() const;
 
-    // Retired by the clock popout: swallow these so an existing shell.json does not
-    // report an unknown option on every start, and drop them on the next save.
     bool syncJson(const QJsonValue& json, QList<settings::Diagnostic>& diagnostics) override {
         if (!json.isObject())
             return settings::ObjectNode::syncJson(json, diagnostics);
@@ -70,8 +65,6 @@ public:
 private:
     CONFIG_GLOBAL_PROPERTY(QString, gpuType, QString())
     CONFIG_GLOBAL_PROPERTY(int, visualiserBars, 60)
-    // What the audio visualisers (and the beat tracker sharing their capture
-    // stream) react to: the default output's monitor, or the default input.
     CONFIG_GLOBAL_ENUM_PROPERTY(VisualiserInput, visualiserInput, VisualiserInput::Output)
     CONFIG_GLOBAL_PROPERTY(qreal, audioIncrement, 0.1)
     CONFIG_GLOBAL_PROPERTY(qreal, brightnessIncrement, 0.1)
@@ -81,11 +74,9 @@ private:
     CONFIG_GLOBAL_PROPERTY(bool, useSystemd, false)
     CONFIG_GLOBAL_PROPERTY(QString, wallhavenApiKey, QString())
 
-    // Calendars the agenda reads, and how far ahead it looks.
     CONFIG_GLOBAL_LIST(CalendarSourceList, calendarSources, {})
     CONFIG_GLOBAL_PROPERTY(int, calendarDays, 14)
 
-    // The chime played when a timer or focus phase ends.
     CONFIG_GLOBAL_PROPERTY(QString, timerAlarmSound, u"freedesktop/stereo/alarm-clock-elapsed.oga"_s)
 
     CONFIG_GLOBAL_PROPERTY(bool, autoSchemeEnabled, false)

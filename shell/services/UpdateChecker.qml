@@ -29,9 +29,6 @@ Singleton {
     property string previousVersion: "unknown"
     property string installedCommitHash: ""
 
-    /// Whether this install came from a package. The updater hands that install to the
-    /// package manager, so its "update" is a system upgrade and does not restart the
-    /// shell - both facts the card has to state rather than assume the other way round.
     property bool packagedUpdate: false
 
     /// What the last finished update recorded, and what a staging run downloaded. The
@@ -43,9 +40,6 @@ Singleton {
     property bool lastResultLogout: false
     property string stagedLabel: ""
 
-    /// What the running updater is doing, from the record it writes as it goes. The
-    /// terminal that starts it may not be watched, and the shell that started it is
-    /// restarted by the end, so this file is what the pane can show.
     property int progressIndex: 0
     property int progressTotal: 0
     property string progressText: ""
@@ -91,7 +85,6 @@ Singleton {
         return ref !== "" ? ["caelestia-update", branch, ref] : ["caelestia-update", branch];
     }
 
-    /// The same run, stopped after the download. Applying it stays a separate decision.
     function stageArgs(version): list<string> {
         const args = root.updaterArgs(version);
         return [args[0], "--stage", ...args.slice(1)];
@@ -109,7 +102,6 @@ Singleton {
         Quickshell.execDetached(["rm", "-f", `${root.stateDir}/last-update`]);
     }
 
-    /// A record is `status|label|code|logout`, written by caelestia-update when it finished.
     function parseRecord(line): var {
         const parts = line.trim().split("|");
         if (parts.length < 2 || parts[0] === "")
@@ -122,8 +114,6 @@ Singleton {
         };
     }
 
-    // The updater runs in a terminal this shell only spawns, so the lock
-    // caelestia-update holds is the only honest answer to "is it running".
     function markHandoff(version): void {
         root.handoffVersion = version === undefined ? "" : version;
         root.handoff = UpdateChecker.Handoff.Pending;
@@ -467,8 +457,6 @@ git -C "$REPO" log --format="COMMIT%x1f%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1f%P" --ski
 
     Component.onCompleted: {
         localCommitProcess.running = true;
-        // An update restarts this shell, so a fresh shell may already be sitting
-        // behind a running updater. Ask the lock rather than assume none.
         root.probeHandoff();
     }
 
@@ -826,8 +814,6 @@ exit 1
             }
             if (root.handoff === UpdateChecker.Handoff.None)
                 return;
-            // The terminal needs a moment to start the updater, so a lock that is
-            // not held yet only means "finished" once that grace has passed.
             if (root.handoff === UpdateChecker.Handoff.Pending && Date.now() - root._handoffStartedMs <= root.handoffGraceMs)
                 return;
             root.dismissHandoff();
@@ -856,8 +842,6 @@ exit 1
 
         path: `${root.stateDir}/last-update`
         printErrors: false
-        // The updater writes this and then restarts the shell, so the record can land either
-        // side of that restart. Watching it means the order does not matter.
         watchChanges: true
         onFileChanged: reload()
         onLoaded: {

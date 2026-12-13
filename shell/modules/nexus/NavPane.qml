@@ -16,7 +16,6 @@ ColumnLayout {
     signal searchResultSelected(var entry)
     signal pageSelected
 
-    // Rapid keystrokes are batched with a brief debounce before publishing.
     function publishQuery(): void {
         searchDebounce.stop();
         root.nState.searchQuery = searchField.text;

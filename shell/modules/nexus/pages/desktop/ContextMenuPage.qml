@@ -42,8 +42,6 @@ PageBase {
 
             property string sourceList: delegateWrapper.ListView.view.model === activeModel ? "active" : "library"
             property bool isDraggingThis: activeDragArea.drag.active
-            // Where the tile sat in the page content when the drag began, so
-            // reparenting it to the content item does not move it.
             property real dragStartX: 0
             property real dragStartY: 0
 
@@ -83,9 +81,6 @@ PageBase {
                     if (from === -1 || to === -1) return;
 
                     if (sourceItem.sourceList === sourceList) {
-                        // Use the middle of the tile as the insertion point, so
-                        // the gap follows the cursor instead of only opening
-                        // once the cursor sits on top of another tile.
                         const belowMiddle = drag.y > delegateWrapper.height / 2;
                         const insertAt = to + (belowMiddle ? 1 : 0);
                         let target = from < insertAt ? insertAt - 1 : insertAt;

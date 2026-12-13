@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 # suite: fast
 #
-# NetworkManager empties its access point cache when it rescans and fills it again over the
-# next minute. Read literally, that is every network in range disappearing at once, which
-# takes an open Wi-Fi menu down to the one network the machine is connected to.
 
 set -uo pipefail
 

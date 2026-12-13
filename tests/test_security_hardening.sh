@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # suite: fast
 #
-# The smaller findings that are about one file each: a link from a feed, a file another
-# local user can read, a path a record pointed at, and a debug line.
 
 set -uo pipefail
 

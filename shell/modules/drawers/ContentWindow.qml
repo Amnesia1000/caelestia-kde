@@ -33,24 +33,13 @@ StyledWindow {
     readonly property alias dockPanel: dockPanel
     readonly property alias interactionWrapper: interactions
     readonly property alias visibilities: visibilities
-    // The per-screen state object the drawers share. The dashboard's tab and the
-    // month its calendar is showing live in it, which is where upstream keeps
-    // them, so both survive the dashboard closing and a shell reload.
     readonly property ScreenState screenState: ShellState.forScreen(screen)
     readonly property var monitor: Kwin.monitorFor(screen)
-    // hasFullscreenOn() reads the bridge's fullscreenOutputs, so this binding
-    // follows the compositor's reports on its own.
     readonly property bool actualFullscreen: Kwin.hasFullscreenOn(screen?.name ?? "")
-    // The popups the desktop opens over itself, grouped by how they report being open.
-    // A new one joins a list instead of extending the expression below.
     readonly property var desktopMenus: [desktopContextMenu, desktopIconContextMenu, dropMenu]
     readonly property var desktopPopups: [viewOptions, widgetGallery, widgetSettings]
     readonly property bool transientOverlayOpen: panels.popouts.isDetached || panels.popouts.isContextPopout || (panels.popouts.staysOpen && panels.popouts.hasCurrent) || (panels.popouts.hasCurrent && !panels.popouts.isDockPopout) || root.desktopMenus.some(menu => menu.expanded) || root.desktopPopups.some(popup => popup.open) || visibilities.overview || (Visibilities.launcherOpen && Config.launcher.enabled) || (Config.dashboard.enabled && visibilities.dashboard) || (Config.session.enabled && visibilities.session) || (Config.utilities.enabled && visibilities.utilities)
     readonly property bool hasOpenOverlay: focusGrabState.active || transientOverlayOpen || (Config.sidebar.enabled && visibilities.sidebar)
-    // A popout the user opened holds the screen: the shell has the focus, so the
-    // game behind it is no longer in the foreground. This stays out of
-    // hasOpenOverlay, which also decides whether the whole screen takes the
-    // pointer, and a popout does not need that.
     readonly property bool shellOwnsInput: Boolean(panels.popouts.hasCurrent && root.active)
     readonly property bool hasFullscreen: actualFullscreen && !hasOpenOverlay && !shellOwnsInput
     // The launcher is one panel across outputs: a screen that does not show it
@@ -60,9 +49,6 @@ StyledWindow {
     // click; it must not lift the fullscreen suppression above, which is per screen.
     readonly property bool capturesOverlayInput: hasOpenOverlay || Visibilities.contextPopoutOpen
 
-    // The sidebar is the only thing open and it is pinned (or one of the shell's
-    // file dialogs is up): take input only over the panels, not the whole screen,
-    // so clicks outside reach other windows instead of closing the sidebar.
     readonly property bool sidebarPassthrough: visibilities.sidebar && (Visibilities.sidebarPinned || Visibilities.openDialogs > 0)
         && !(transientOverlayOpen || (TrayRegistry.isTrayPopout(panels.popouts.currentName) && (panels.popouts.current as StackView)?.depth > 1))
     property real fsTransitionProg: hasFullscreen ? 1 : 0
@@ -89,7 +75,6 @@ StyledWindow {
         if (!monitor)
             return 0;
 
-        // Keep the screen edge available for a drawer drag only while the active desktop is empty.
         const wsId = Kwin.activeWorkspaceFor(monitor.name);
         if (Kwin.filterWindows(Kwin.windowList, wsId, monitor.name, false).length > 0)
             return 0;
@@ -101,8 +86,6 @@ StyledWindow {
         return Math.max(...thresholds);
     }
 
-    // The window takes the keyboard while a panel that owns text is open, and that is
-    // Panels' answer to give: it is the one place that has them all.
     readonly property bool wantsKeyboard: panels.wantsKeyboard || widgetSettings.open
 
     onHasFullscreenChanged: {
@@ -130,8 +113,6 @@ StyledWindow {
     WlrLayershell.layer: !wantsKeyboard && (capturesOverlayInput || panels.osdActive || (actualFullscreen && fsTransitionProg < 1) || (fsTransitionProg > 0 && Config.general.showOverFullscreen) || (panels.notifications.visible && panels.notifications.height > 0 && GlobalConfig.notifs.fullscreen === "on") || (((monitor?.lastIpcObject?.specialWorkspace?.name?.length ?? 0) > 0) && (monitor?.activeWorkspace?.toplevels?.values?.some(t => (t?.lastIpcObject?.fullscreen ?? 0) > 1) ?? false))) ? WlrLayer.Overlay : WlrLayer.Top
     WlrLayershell.keyboardFocus: wantsKeyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
-    // A pinned sidebar gets out of the way of fullscreen windows (games, video)
-    // and comes back once fullscreen ends.
     onActualFullscreenChanged: {
         if (actualFullscreen) {
             if (visibilities.sidebar && Visibilities.sidebarPinned) {
@@ -160,10 +141,6 @@ StyledWindow {
     FocusReturn {
         active: root.wantsKeyboard
     }
-    // The transient surfaces are exclusive (see Visibilities.closeTransients). Watching the
-    // flags here catches every way they can be opened, including the drag gestures in
-    // Interactions and anything a plugin sets: whichever became true last takes the screen
-    // and the others close instead of being stacked over each other.
     Connections {
         function onLauncherChanged(): void {
             if (root.visibilities.launcher)
@@ -285,9 +262,6 @@ StyledWindow {
                 }
             }
             onTriggered: {
-                // Focus moved to one of the shell's own file dialogs: keep the
-                // drawers open, and wait for the shell to be focused again before
-                // treating focus loss as a reason to close them.
                 if (Visibilities.openDialogs > 0) {
                     parent._wasActive = false;
                     return;
@@ -313,8 +287,6 @@ StyledWindow {
     Item {
         id: overviewWallpaperLayer
 
-        // Loaded only while the overview is open or fading out: kept resident, this second
-        // wallpaper with its layer and blur cost ~160MB of GPU memory per session.
         property bool active: visibilities.overview
         property real _maxBorder: Math.max(1, Math.min(root.width, root.height) * 0.15)
         property real bgScale: 1.0 + (dynamicBorderThickness / _maxBorder) * 0.1
@@ -333,7 +305,6 @@ StyledWindow {
             Loader {
                 id: wallpaperLoader
 
-                // Built on open now, so don't block the open animation while it's created.
                 asynchronous: true
                 anchors.centerIn: parent
                 width: parent.width
@@ -510,11 +481,6 @@ StyledWindow {
             id: notifsBg
 
             panel: panels.notifications
-            // A notification is transient and the drawer is not: keeping them out of one
-            // another's blob stops the two backgrounds bridging into a shape that is
-            // neither panel when they share the corner. Exclusion is symmetric, so this
-            // side stating it is enough. A bar popout can open on top of the stack, so it
-            // is kept apart for the same reason.
             exclude: [utilsBg, popoutBg]
         }
         PanelBg {
@@ -537,7 +503,6 @@ StyledWindow {
             readonly property bool attachedBottom: contextSubmenuBg.attachedBottom
 
             panel: desktopContextMenu.backgroundItem
-            // Stay up while the closing animation runs, not just while expanded.
             visible: desktopContextMenu.visible && panel.width > 0
             x: panel.x
             y: panel.y
@@ -552,10 +517,6 @@ StyledWindow {
         PanelBg {
             id: contextSubmenuBg
 
-            // The entries a row unfolds sit flush against the menu and share its
-            // backdrop, so the two read as one surface. The corners on the edge they
-            // share are squared off, so the junction is a plain right angle and the
-            // outer line stays straight.
             // qmllint disable missing-property
             readonly property bool attachedTop: seamed && desktopContextMenu.submenuPanel.flushTop
             readonly property bool attachedBottom: seamed && desktopContextMenu.submenuPanel.flushBottom
@@ -862,8 +823,6 @@ StyledWindow {
                 if (root.screen.name === screenName) {
                     desktopContextMenuAnchor.x = x;
                     desktopContextMenuAnchor.y = y;
-                    // Already open: jump to the new spot and unfold again
-                    // instead of closing and waiting before reopening.
                     if (desktopContextMenu.expanded)
                         desktopContextMenu.reopen();
                     else
@@ -1200,8 +1159,6 @@ StyledWindow {
         }
     }
 
-    // Drawn last so the drag ghost passes over the bar and the box it is heading for
-    // instead of disappearing underneath them.
     BarComponents.TrayDragGhost {}
 
     DockEdgeAnchor {

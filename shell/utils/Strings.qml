@@ -87,7 +87,6 @@ Singleton {
         return `${Math.round(val ?? 0)}%`;
     }
 
-    /// Formats a 0..1 fraction as a percentage with one decimal, e.g. 0.1234 -> "12.3%".
     function percentOne(val: var): string {
         return `${((val ?? 0) * 100).toFixed(1)}%`;
     }

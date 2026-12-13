@@ -5,12 +5,9 @@ import Quickshell
 import Quickshell.Io
 import qs.utils
 
-// Focus (Pomodoro) history for the stats page. Only focus phases that ran to the end
-// count; skipped ones don't. One small entry per day, kept for about a year.
 Singleton {
     id: root
 
-    // { "yyyy-MM-dd": { sessions, minutes } }
     property var days: ({})
     property int cycles: 0
 
@@ -33,8 +30,6 @@ Singleton {
         return n;
     }
 
-    // Consecutive days with at least one session, ending today, or yesterday if
-    // today hasn't had one yet (so the streak doesn't look broken at breakfast).
     readonly property int streak: {
         void todayKey;
         const d = new Date();
@@ -60,7 +55,6 @@ Singleton {
         return best;
     }
 
-    // The last seven days, oldest first, for the chart.
     readonly property var week: {
         void todayKey;
         const out = [];
@@ -100,7 +94,6 @@ Singleton {
     }
 
     function save(): void {
-        // Keep roughly a year so the file stays small.
         const cutoff = new Date();
         cutoff.setDate(cutoff.getDate() - 400);
         const min = Qt.formatDate(cutoff, "yyyy-MM-dd");

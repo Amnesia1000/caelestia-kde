@@ -97,8 +97,6 @@ StyledRect {
         });
     }
 
-    // A drag draws the line where what it carries would land rather than opening a slot
-    // of its own: an empty pill is not a place on the bar, so it has no width to offer.
     visible: widgetItems.count > 0
     implicitWidth: root.isHorizontal ? (widgetItems.count > 0 ? layout.implicitWidth + root.padding * 2 : 0) : root.barThickness
     implicitHeight: root.isHorizontal ? root.barThickness : (widgetItems.count > 0 ? layout.implicitHeight + root.padding * 2 : 0)

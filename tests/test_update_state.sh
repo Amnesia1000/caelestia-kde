@@ -47,8 +47,6 @@ test_record_installed_revision_records_the_channel_the_updater_installed() {
     local tmp status
     tmp="$(new_tmpdir)"
     make_repo "$tmp/repo" "v9.9.9"
-    # The updater's own checkout is created by git init, so HEAD can still name
-    # the init default while the tree holds the channel it just reset to (#1327).
     git -C "$tmp/repo" checkout -q -b installed-dev-default
     git -C "$tmp/repo" branch -q -m installed-dev-default master
 

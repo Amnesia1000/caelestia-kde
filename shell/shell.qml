@@ -145,8 +145,6 @@ ShellRoot {
             root._calendarInit = CalendarEvents;
             root._focusInit = Focus;
             root._accessibilityInit = Accessibility;
-            // The plugin store checks its index on its own timer, so it has to exist before
-            // the settings page that shows the answer is ever opened.
             root._pluginStoreInit = PluginStore;
         }
     }

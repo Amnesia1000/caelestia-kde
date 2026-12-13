@@ -25,11 +25,7 @@ FloatingWindow {
     readonly property var history: entriesModel.list.slice().sort((a, b) => b.revision - a.revision)
     readonly property int unreadCount: entriesModel.list.filter(entry => !root.acknowledged.includes(entry.revision)).length
     readonly property string latestRelease: root.history.length > 0 ? root.history[0].version : ""
-    // The full list of changes for the release this shell is running. It used to be the
-    // last row of the list; the footer keeps it one click away without it reading as
-    // another change.
     readonly property string releaseNotesUrl: CUtils.version ? `https://github.com/caelestia-kde/caelestia/releases/tag/v${CUtils.version}` : ""
-    // A dot on every row marks nothing, so the dots only appear once part of the release is read.
     readonly property bool partlyRead: root.unreadCount > 0 && root.unreadCount < root.entries.length
 
     property var acknowledged: []
@@ -137,8 +133,6 @@ FloatingWindow {
         root.hasAnimated = true;
     }
 
-    // Closing is the acknowledgement. It used to write nothing, so a user who dismissed the
-    // window was handed the same release again at the next login.
     function close(): void {
         root.acknowledgeAll();
         root.shown = false;
@@ -342,9 +336,6 @@ FloatingWindow {
                 onTriggered: holdTimer.start()
             }
 
-            // The animation finishes on its own but the header holds its centred place for a
-            // beat before the window rearranges. Moving the logo and title to the top on the
-            // frame the animation stops reads as the hand-off arriving too early.
             Timer {
                 id: holdTimer
 

@@ -12,15 +12,10 @@ import qs.modules.nexus
 ColumnLayout {
     id: root
 
-
-    // cellSize is the row height. Columns stretch to fill the card, so the grid
-    // uses the popout's width without getting any taller.
     required property real cellSize
     property real fontScale: 1.0
     property real scaleOffset: 1.0
 
-    // False while the popout opens or switches pages; looping animations hold still
-    // then so they don't fight the transition for frames.
     property bool settled: true
 
     readonly property real gap: 2
@@ -41,8 +36,6 @@ ColumnLayout {
 
     readonly property int year: shown.getFullYear()
 
-
-    // Re-evaluates every second but only changes at midnight, so the grid doesn't redraw.
     readonly property string todayKey: Time.format("yyyy-MM-dd")
 
     readonly property bool onCurrentMonth: todayKey.startsWith(Qt.formatDate(shown, "yyyy-MM"))
@@ -52,11 +45,8 @@ ColumnLayout {
 
     readonly property int offset: (new Date(year, month, 1).getDay() - firstDay + 7) % 7
 
-    // Only as many weeks as the month touches, so no spare row of next month.
     readonly property int rows: Math.ceil((offset + new Date(year, month + 1, 0).getDate()) / 7)
 
-    // A plain JS array rather than list<date>: reading one element of a list<date>
-    // converts the whole list, and every cell used to do that several times.
     readonly property var days: {
         const out = [];
         for (let i = 0; i < 42; i++)
@@ -67,25 +57,16 @@ ColumnLayout {
 
     property real slide
 
-
-    // The day the agenda below the grid shows. Picking a day moves it, so the grid and
-    // the agenda are one control.
     property date selectedDate: new Date()
 
-    // Not bound to Time.date: the handler needs the day that just ended, and a binding
-    // would hand it the new one instead.
     property date previousToday
 
     readonly property var selectedEvents: CalendarEvents.eventsOn(root.selectedDate)
 
     readonly property string selectedLabel: root.isToday(root.selectedDate) ? qsTr("Today") : Time.locale.toString(root.selectedDate, "ddd d MMM")
 
-
-    // The day picked for a new countdown while the add field is open.
     property date composeDate: new Date()
 
-
-    // "Coming up": your countdowns (up to three) plus one holiday, in date order.
     readonly property var upcomingRows: {
         const rows = Countdowns.upcoming.slice(0, 3).map(c => ({
                     kind: "countdown",
@@ -118,15 +99,11 @@ ColumnLayout {
                 name: hov,
                 hovered: true
             };
-        void Holidays.byDate; // re-run when the cache fills
+        void Holidays.byDate;
         void todayKey;
         return Holidays.next();
     }
 
-
-    // Grid index of today, or -1 when it isn't on screen.
-    // Everything the grid shows, worked out in one pass whenever the month, the day,
-    // holidays or countdowns change. Each cell is then just a lookup.
     readonly property var cells: {
         const out = [];
         const hol = Holidays.byDate;
@@ -153,8 +130,6 @@ ColumnLayout {
 
     readonly property int todayIndex: cells.findIndex(c => c.today)
 
-
-    // Grid index of the day under the pointer, or -1.
     property int hovered: -1
 
 
@@ -170,7 +145,6 @@ ColumnLayout {
 
     function select(d: date): void {
         root.selectedDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        // A trailing day belongs to the month it is shown in, so follow it there.
         if (d.getMonth() !== root.month || d.getFullYear() !== root.year)
             shown = new Date(d.getFullYear(), d.getMonth(), 1);
     }
@@ -179,7 +153,6 @@ ColumnLayout {
     function eventTime(event: var): string {
         if (event.allDay)
             return qsTr("All day");
-        // Same 12/24-hour choice as the bar clock, so the two never disagree.
         return Time.clockTime(event.start);
     }
 
@@ -193,9 +166,6 @@ ColumnLayout {
         return qsTr("No events");
     }
 
-
-    /// The empty agenda is the only place a first-time user meets this feature, so it
-    /// leads to the page that fills it rather than naming a menu they have to find.
     function openCalendarSettings(): void {
         const pageIdx = PageCompRegistry.categoryIdxForKey("services");
         if (pageIdx < 0)
@@ -213,7 +183,6 @@ ColumnLayout {
         composeDate = d;
         nameInput.text = "";
         Countdowns.adding = true;
-        // Give the compositor a moment to hand the popout keyboard focus first.
         focusDelay.restart();
     }
 
@@ -234,8 +203,6 @@ ColumnLayout {
         return cells.findIndex(c => c.key === key);
     }
 
-
-    // Grid cell under a point in the grid's coordinates, or -1.
     function cellAt(p: point): int {
         const col = Math.floor(p.x / stepX);
         const row = Math.floor(p.y / stepY);
@@ -283,9 +250,6 @@ ColumnLayout {
 
     spacing: Tokens.spacing.small
 
-
-    // The popout can be left open past midnight; move the day on when it was still the
-    // one the calendar opened on. A day picked by hand stays where it was.
     Connections {
         function onDateChanged(): void {
             const now = Time.date;
@@ -379,7 +343,6 @@ ColumnLayout {
             }
         }
 
-        // Back-to-today button that only takes up room when you've wandered off.
         Item {
             Layout.fillHeight: true
             implicitWidth: root.onCurrentMonth ? 0 : todayButton.implicitWidth
@@ -453,7 +416,6 @@ ColumnLayout {
 
                     StyledText {
                         required property int index
-                        // QLocale.dayName takes 1 (Monday) through 7 (Sunday), not 0-6.
                         readonly property int day: ((root.firstDay + index - 1) % 7) + 1
 
                         width: root.cellWidth
@@ -473,8 +435,6 @@ ColumnLayout {
                 implicitWidth: root.stepX * 7 - root.gap
                 implicitHeight: root.stepY * root.rows - root.gap
 
-                // One hover and one tap handler for the whole grid, working out the cell
-                // from the pointer, instead of a pair in every cell.
                 HoverHandler {
                     id: gridHover
 
@@ -497,7 +457,6 @@ ColumnLayout {
                     }
                 }
 
-                // One hover blob that glides between days instead of each cell flashing.
                 StyledRect {
                     id: hoverBlob
 
@@ -541,8 +500,6 @@ ColumnLayout {
                     }
                 }
 
-                // One today marker for the whole grid rather than a hidden shape in every
-                // cell. It follows its row's slide so it stays under the number.
                 // The rotation goes on a plain wrapper Item rather than the MaterialShape
                 // itself: spinning the shape directly made the GUI thread rebuild it every
                 // frame. Turning a parent is just a transform, so no layer is needed.
@@ -565,8 +522,6 @@ ColumnLayout {
                         }
                     }
 
-                    // GUI-thread animation (not RotationAnimator) so it shares a clock with
-                    // the page transitions, and paused rather than stopped so it never jumps.
                     RotationAnimation on rotation {
                         from: 0
                         to: 360
@@ -598,7 +553,6 @@ ColumnLayout {
                             required property int index
 
                             spacing: root.gap
-                            // Lower rows travel a little further, so a month change fans in.
                             transform: Translate {
                                 x: root.slide * (1 + week.index * 0.18)
                             }
@@ -663,10 +617,6 @@ ColumnLayout {
         }
     }
 
-
-
-    // The picked day's agenda. The calendars are the ones added in Nexus; the grid
-    // marks the days that have events.
     ColumnLayout {
         Layout.fillWidth: true
         spacing: Tokens.spacing.extraSmall
@@ -685,8 +635,6 @@ ColumnLayout {
                 elide: Text.ElideRight
             }
 
-            // Starting a countdown is a deliberate act, so it gets a button rather
-            // than every click on the grid opening a text field.
             IconButton {
                 isRound: true
                 icon: "event"
@@ -759,8 +707,6 @@ ColumnLayout {
                     wrapMode: Text.Wrap
                 }
 
-                // Last, so it takes the click rather than the text above it, and it has
-                // to be given the row's size: it is not positioned by the layout.
                 StateLayer {
                     anchors.fill: parent
                     radius: Tokens.rounding.medium
@@ -771,13 +717,10 @@ ColumnLayout {
         }
     }
 
-
-    // Coming up: the add field when it's open, then countdowns and the next holiday.
     ColumnLayout {
         Layout.fillWidth: true
         spacing: Tokens.spacing.extraSmall
 
-        // The add field. Springs open under the grid when you click a day.
         Item {
             id: composer
 
@@ -880,7 +823,6 @@ ColumnLayout {
             UpcomingRow {}
         }
 
-        // Nudge for first-timers: there's no other hint that days are clickable.
         StyledText {
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: Tokens.padding.extraSmall
@@ -893,7 +835,6 @@ ColumnLayout {
 
 
     WheelHandler {
-        // Touchpads send lots of small deltas, so wait for a full notch's worth.
         property real acc
 
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
@@ -913,15 +854,12 @@ ColumnLayout {
         onTapped: root.goToday()
     }
 
-    // One "coming up" entry: a date badge with the days left, the name and date, and
-    // for your own countdowns a thin bar showing how far along you are since adding it.
     component UpcomingRow: StyledRect {
         id: row
 
         required property var modelData
         readonly property bool mine: modelData.kind === "countdown"
         readonly property int idx: root.gridIndexOf(modelData.key)
-        // Re-evaluated once a minute, so the bar advances while the popout is open.
         readonly property real progress: {
             void Time.minutes;
             return row.mine ? Countdowns.progress({ date: row.modelData.key, created: row.modelData.created }) : 0;
@@ -932,7 +870,6 @@ ColumnLayout {
         radius: Tokens.rounding.large
         color: rowHover.hovered || (idx >= 0 && root.hovered === idx) ? Colours.tPalette.m3surfaceContainerHighest : mine ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
 
-        // Hovering the row lights up its day in the grid, and the other way round.
         HoverHandler {
             id: rowHover
 
@@ -1020,9 +957,6 @@ ColumnLayout {
         }
     }
 
-
-    // Squircle with the days left ("17 days", "Tomorrow", a party icon on the day),
-    // or just the date when showDays is off.
     component DateBadge: StyledRect {
         id: badge
 

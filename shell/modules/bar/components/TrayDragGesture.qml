@@ -12,21 +12,13 @@ DragHandler {
     property string kind: "widget"
     property string key: ""
     property string widgetId: ""
-    // What the drag carries. An icon hands over its glyph alone, so the ghost is the
-    // icon itself and not the slot or plate the pointer happened to be over.
     property Item ghostSource: root.item
 
     readonly property Item item: parent
-    // Which gesture owns the drag it started: an icon that carries its own gesture can
-    // sit inside a wrapper that carries one too, and only one of them may end it.
     property bool ownsDrag: false
 
-    // Emitted when a gesture that had lifted something ends, so the item can keep
-    // the release from also landing as a click.
     signal dropped()
 
-    // The drag is tracked on the screen so the bar and the popouts, which are separate
-    // windows, agree on where the pointer is.
     function screenPoint(scene: point): point {
         return TrayDrag.toScreen(root.item ? root.item.Window.window : null, scene.x, scene.y);
     }
@@ -39,9 +31,6 @@ DragHandler {
             return;
 
         if (active) {
-            // A drag is finished by the gesture that began it, and an icon the bar rebuilds
-            // takes its gesture with it: one left unfinished would stand in the way of
-            // every drag after it.
             if (TrayDrag.active)
                 TrayDrag.cancel();
 
@@ -58,9 +47,6 @@ DragHandler {
         }
     }
 
-    // The bar rebuilds a row when its widgets change, and the icon being dragged can be one
-    // of the items it drops: nothing is where the pointer would release it any more, so the
-    // drag ends here rather than being left running.
     Component.onDestruction: {
         if (root.ownsDrag) {
             root.ownsDrag = false;

@@ -32,7 +32,6 @@ using location::nearby::connections::OfflineFrame;
 using location::nearby::connections::PayloadTransferFrame;
 using location::nearby::connections::V1Frame;
 
-/// The payload chunk size this implementation writes.
 constexpr qint64 chunkSize = 1024 * 1024;
 
 /// The largest frame accepted from a peer. A length prefix is a uint32 the peer
@@ -63,7 +62,6 @@ constexpr int handshakeTimeoutMs = 15000;
 /// while the prompt is up, so this is a person's window, not a peer's.
 constexpr int consentTimeoutMs = 120000;
 
-/// How long an accepted transfer may go without a byte arriving.
 constexpr int transferIdleTimeoutMs = 60000;
 
 /// The largest file a peer may ask to send. The request is what the user consents to, so
@@ -121,7 +119,7 @@ QuickShareConnection::PayloadAssembler::Result QuickShareConnection::PayloadAsse
     auto part = m_parts.find(payloadId);
     if (part == m_parts.end()) {
         if (offset != 0)
-            return Result::Ignored; // a continuation of a payload this connection never saw start
+            return Result::Ignored;
         if (m_parts.size() >= maxPayloadBuffers)
             return Result::Refused;
         part = m_parts.insert(payloadId, QByteArray());
@@ -153,7 +151,7 @@ QuickShareConnection::QuickShareConnection(QTcpSocket* socket, QObject* parent)
     : QObject(parent)
     , m_socket(socket)
     , m_state(OfflineFrameExchange) {
-    m_socket->setParent(this); // the accepted socket belongs to this connection
+    m_socket->setParent(this);
     m_crypto.initServer();
     connectSocket();
 }
@@ -241,8 +239,6 @@ void QuickShareConnection::finishTransfer(bool success) {
     m_outgoingFile.close();
     m_payloads.clear();
 
-    // A file that never finished is not the user's file: close it and take the
-    // partial copy away rather than leave it in their Downloads.
     if (m_incomingHandle.isOpen()) {
         m_incomingHandle.close();
         if (!m_incomingSavedPath.isEmpty())
@@ -375,8 +371,6 @@ void QuickShareConnection::sendEncryptedSharingFrame(sharing::nearby::V1Frame::F
 
 void QuickShareConnection::sendEncryptedSharingFrame(const sharing::nearby::Frame& frame) {
     const QByteArray frameData = serialize(frame);
-    // A sharing frame travels as a BYTES payload: the frame itself, then an empty
-    // last chunk that terminates it.
     const qint64 payloadId = qAbs(QRandomGenerator::global()->generate64());
     sendPayloadChunk(payloadId, PayloadTransferFrame::PayloadHeader::BYTES, frameData.size(), 0, false, frameData, {});
     sendPayloadChunk(
@@ -589,8 +583,6 @@ void QuickShareConnection::handlePostHandshake(const QByteArray& data) {
         return;
     }
 
-    // The server (receiver) answers with its CONNECTION_RESPONSE here; the client
-    // (sender) already sent its own right after CLIENT_FINISH.
     if (!m_crypto.isClient())
         sendConnectionResponse();
 
@@ -656,7 +648,7 @@ void QuickShareConnection::handleFileChunk(const PayloadTransferFrame& packet, c
 
     if (!m_incomingHandle.isOpen()) {
         if (chunk.offset() != 0)
-            return; // a continuation of a file this connection never started
+            return;
         if (!openIncomingFile())
             return;
     }
@@ -816,7 +808,6 @@ void QuickShareConnection::pumpOutgoingFile() {
 
         if (m_outgoingFile.atEnd()) {
             m_outgoingFile.close();
-            // An empty last chunk terminates the file payload.
             sendPayloadChunk(m_outgoingFilePayloadId, PayloadTransferFrame::PayloadHeader::FILE, m_outgoingFileSize,
                 m_outgoingFileSize, true, {}, m_outgoingFileName);
             sendDisconnection();
@@ -825,7 +816,6 @@ void QuickShareConnection::pumpOutgoingFile() {
     }
 
     // Report the transfer only once the socket has handed every byte to the peer:
-    // the transfer is the file, the terminator and the disconnection after it.
     if (m_outgoingFileQueued && m_socket->bytesToWrite() == 0)
         finishTransfer(true);
 }
@@ -835,7 +825,7 @@ void QuickShareConnection::sendDisconnection() {
     frame.set_version(OfflineFrame::V1);
     auto* v1 = frame.mutable_v1();
     v1->set_type(V1Frame::DISCONNECTION);
-    v1->mutable_disconnection(); // an empty disconnection frame
+    v1->mutable_disconnection();
 
     sendSecureFrame(frame);
 }
@@ -845,9 +835,6 @@ void QuickShareConnection::onDisconnected() {
         m_idleTimer->stop();
 
     setState(Disconnected);
-    // Whatever was still running ended with the socket. finishTransfer reports at
-    // most once and takes a partial download with it, so a transfer that already
-    // completed is left alone.
     finishTransfer(false);
     emit closed();
 }

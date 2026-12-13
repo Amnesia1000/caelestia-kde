@@ -10,7 +10,6 @@ Item {
     id: root
 
     required property var bar
-    // The dock's launcher tile asks for a larger logo than the bar's default.
     property real iconSize: Math.round(Tokens.font.body.large.pointSize * 1.2)
     property bool registerForLauncher: false
 

@@ -165,7 +165,7 @@ bool take_idle_inhibitor() {
     return true;
 }
 
-} // anonymous namespace
+}
 
 void Sudo::cleanup() {
     if (g_sudo_bin_dir.empty()) {

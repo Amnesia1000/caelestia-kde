@@ -33,7 +33,6 @@ Item {
         root.list.visibilities.launcher = false;
     }
 
-    // Unlike activate(), stays in the switcher rather than closing the launcher.
     function closeWindow(): void {
         Windows.closeWindow(root.modelData.address);
     }

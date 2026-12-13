@@ -12,15 +12,11 @@ ColumnLayout {
     id: root
 
     readonly property bool idle: !Chrono.timerActive && !Chrono.timerFinished
-    // False while the popout opens or switches pages; the wave and the turning face
-    // hold still then so they don't fight the transition for frames.
     property bool settled: true
     property real fontScale: 1.0
     property real scaleOffset: 1.0
     readonly property list<int> presets: [1, 5, 10, 25, 60]
 
-    // 0 plain timer, 1 Pomodoro. They share the one countdown, so whichever is in use
-    // locks the other sub-tab until it's stopped.
     property int mode: Chrono.pomoActive ? 1 : 0
     readonly property bool focusMode: mode === 1
     readonly property bool plainBusy: !Chrono.pomoActive && !idle
@@ -30,7 +26,6 @@ ColumnLayout {
     readonly property color accentContainer: Chrono.pomoBreak ? Colours.palette.m3tertiaryContainer : Colours.palette.m3primaryContainer
     readonly property color textOnAccent: Chrono.pomoBreak ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onPrimaryContainer
 
-    // The stats page lives in the popout, which listens for this.
     signal statsRequested
 
     Component.onCompleted: {
@@ -43,7 +38,6 @@ ColumnLayout {
 
     spacing: Tokens.spacing.large
 
-    // The Focus shortcut while the popout is already open.
     Connections {
         function onOpenRequested(page: int): void {
             if (page === 1 && !root.plainBusy && !Chrono.pomoActive)
@@ -89,9 +83,6 @@ ColumnLayout {
             }
         }
 
-        // Opens the stats page. Only in Focus, where the numbers come from. It slides
-        // out from behind the Focus button on a spring (with a little spin), and the
-        // row widens with it so Timer and Focus glide aside to make room.
         Item {
             id: statsSlot
 
@@ -101,7 +92,6 @@ ColumnLayout {
             implicitWidth: statsButton.implicitWidth * Math.max(0, reveal)
             implicitHeight: statsButton.implicitHeight
             visible: reveal > 0.001
-            // Behind the Focus button, so it really comes out from under it.
             z: -1
 
             Behavior on reveal {
@@ -130,9 +120,6 @@ ColumnLayout {
     Item {
         id: dial
 
-        // Wall clock for the ring, ticked just often enough for its end to move about
-        // half a pixel each time (the ring's length over the timer's duration), rather
-        // than on every frame.
         property real frameNow: Date.now()
         // Briefly true after +1 min while running, so that jump still sweeps.
         property bool jumping
@@ -169,7 +156,6 @@ ColumnLayout {
             onTriggered: dial.jumping = false
         }
 
-        // A breathing pulse while the timer is waiting to be dismissed.
         SequentialAnimation on scale {
             running: Chrono.timerFinished && root.visible && Tokens.anim.enabled
             loops: Animation.Infinite
@@ -205,8 +191,6 @@ ColumnLayout {
             wavy: Chrono.timerRunning
             wavePaused: !root.visible || !root.settled
 
-            // Sweeps back round on reset and when time is added, instead of snapping.
-            // Off while counting, or it restarts every frame and lags behind.
             Behavior on clampedVal {
                 enabled: !Chrono.timerRunning || dial.jumping
 
@@ -216,9 +200,6 @@ ColumnLayout {
             }
         }
 
-        // The face changes shape with the state: calm circle when set, a slowly
-        // turning cookie while counting, a burst when it's done.
-        // Spun through a plain wrapper so the shape itself isn't rebuilt every frame.
         Item {
             id: faceSpin
 
@@ -285,7 +266,6 @@ ColumnLayout {
                         return qsTr("Paused");
                     if (Chrono.timerRunning)
                         return qsTr("Ends at %1").arg(Qt.formatDateTime(new Date(Chrono.timerEnd), Units.twelveHourClock ? "h:mm A" : "HH:mm"));
-                    // Explains the split scroll until you've used it once.
                     return Chrono.scrollHintSeen ? qsTr("Ready") : qsTr("Scroll minutes or seconds");
                 }
                 color: Chrono.timerFinished ? Colours.palette.m3onErrorContainer : Chrono.timerRunning ? root.textOnAccent : Colours.palette.m3onSurfaceVariant
@@ -300,8 +280,6 @@ ColumnLayout {
             enabled: root.idle && !root.focusMode
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
 
-            // Left half of the dial steps minutes, right half steps seconds by 5,
-            // matching which side of the colon you're over.
             onWheel: event => {
                 const left = event.x < dial.width / 2;
                 if (left !== lastLeft) {
@@ -386,9 +364,6 @@ ColumnLayout {
         }
     }
 
-    // ---- Focus (Pomodoro) ----
-
-    // Lengths, editable before a session starts. Scroll a chip to change it.
     RowLayout {
         Layout.alignment: Qt.AlignHCenter
         visible: root.focusMode && !Chrono.pomoActive
@@ -441,7 +416,6 @@ ColumnLayout {
         }
     }
 
-    // A line of encouragement per phase, or a congratulations after a full cycle.
     StyledText {
         Layout.fillWidth: true
         Layout.leftMargin: Tokens.padding.large

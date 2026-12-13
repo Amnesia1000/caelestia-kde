@@ -123,9 +123,6 @@ PYEOF
         ALL_OK=false
     fi
 
-    # The rule is checked before it is installed: a malformed file in sudoers.d stops
-    # sudo working for the whole machine, and $USER is only an environment variable, so
-    # the name comes from id instead.
     local target_user="${SUDO_USER:-$(id -un)}"
     if [[ ! "$target_user" =~ ^[A-Za-z0-9._-]+$ ]]; then
         warn "Could not tell which user the login screen sync belongs to (got '$target_user')."
@@ -269,9 +266,6 @@ else
 fi
 
 install_theme_files() {
-    # Everything below is copied as root out of a tree this user can write. A link in
-    # that tree is either followed - disclosing what it points at into a world-readable
-    # theme directory - or left for root to open later, so the tree has to be plain.
     if ! tree_has_no_symlinks "$THEME_SOURCE"; then
         die "The login screen theme source at $THEME_SOURCE contains a symlink; refusing to install it as root."
     fi

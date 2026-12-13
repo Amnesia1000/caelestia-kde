@@ -20,11 +20,8 @@ CustomMouseArea {
     required property var dockPanel
     required property real borderThickness
     required property bool fullscreen
-    // A context menu on another screen still needs its dismiss click.
     required property bool capturesDismissClick
     property var focusGrab: null
-    // Paired with ContentWindow.hasOpenOverlay: the launcher is open on another
-    // screen, so this screen only takes input to dismiss it.
     property bool dismissLauncher: false
     property point dragStart
     property bool dashboardShortcutActive
@@ -35,8 +32,6 @@ CustomMouseArea {
     // Something in this window that is not this item already has the focus: a panel's text
     // field focuses itself as it opens, and the drawer must not take it back.
     readonly property bool hasFocusedChild: root.Window.activeFocusItem !== null && root.Window.activeFocusItem !== root
-    // Uses clampedThickness rather than the raw implicit size so the bar stays
-    // reachable when the border thickness is set to 0 (the collapsed bar is 0px wide).
 
     function inBarArea(x: real, y: real): bool {
         if (bar.position === "left")
@@ -131,8 +126,6 @@ CustomMouseArea {
             return y > screen.height - panels.bottomMargin - panelHeight && (withinPanelWidth(panel, x, y) || abovePopoutItem(panel, x));
         return false;
     }
-    // Next to the open sidebar a popout doesn't always cover the bar item that
-    // opened it; keep the strip straight above the item so it can be reached.
     function abovePopoutItem(panel: Item, coord: real): bool {
         const threshold = Math.max(Surface.panelRounding, (dockPanel ? dockPanel.itemSize / 2 : 24));
         return panel === panels.popoutsWrapper && !popouts.isDetached && Math.abs(coord - popouts.currentCenter) <= threshold;
@@ -200,10 +193,7 @@ CustomMouseArea {
         }
 
         const grabActive = root.focusGrab && (root.focusGrab.active || popouts.isDetached);
-        // Any screen's menu can be the one this click dismisses.
         const menuOpen = Visibilities.contextPopoutOpen;
-        // A pinned hidden-icons box is dismissed by clicking away from it, the way a
-        // menu is: the click belongs to the dismiss, not to what is under it.
         const boxOpen = popouts.staysOpen && popouts.hasCurrent;
 
         if (grabActive || menuOpen || boxOpen) {
@@ -336,9 +326,6 @@ CustomMouseArea {
 
             const showSidebar = bar.position === "right" ? pressed && dragStart.x < Math.max(Config.border.minThickness, panels.leftMargin + panels.sidebar.x + panels.sidebar.width) + Config.sidebar.grabWidth : pressed && dragStart.x > Math.min(screen.width - Config.border.minThickness, panels.leftMargin + panels.sidebar.x) - Config.sidebar.grabWidth;
 
-            // The edge is a hover target too. It only reaches as far down as the
-            // threshold, or to the foot of the notification stack when that stack
-            // sits at the top, so the notifications keep the corner for themselves.
             if (Config.sidebar.enabled && Config.sidebar.showOnHover && !pressed && !visibilities.sidebarSuspended) {
                 const sidebarTop = panels.topMargin + panels.sidebar.y;
                 const sidebarBottom = sidebarTop + panels.sidebar.height;
@@ -526,7 +513,6 @@ CustomMouseArea {
         onTriggered: {
             if (popouts.isContextPopout || panels.popoutsWrapper.hovered)
                 return;
-            // A box the user opened is theirs to dismiss, not the pointer's.
             if (popouts.staysOpen)
                 return;
             // A drag out of the bar opens the box under the pointer, which is

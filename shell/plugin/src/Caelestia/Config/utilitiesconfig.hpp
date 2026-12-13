@@ -15,8 +15,6 @@ class UtilitiesToasts : public settings::ObjectNode {
     CONFIG_NODE(UtilitiesToasts, settings::ObjectNode)
 
     CONFIG_GLOBAL_PROPERTY(QString, fullscreen, u"off"_s)
-    // Which corner the toasts stack in: auto, top-left, top-right, bottom-left or
-    // bottom-right. `auto` keeps them in the bottom corner the shell has always used.
     CONFIG_GLOBAL_PROPERTY(QString, position, u"auto"_s)
     CONFIG_GLOBAL_PROPERTY(bool, configLoaded, false)
     CONFIG_GLOBAL_PROPERTY(bool, chargingChanged, true)
@@ -108,8 +106,6 @@ class UtilitiesConfig : public settings::ObjectNode {
     CONFIG_GLOBAL_PROPERTY(QString, clipboardTarget, u"bar"_s)
 
 public:
-    // Retired by the clock popout: swallow the old toggle instead of reporting it as an
-    // unknown option on every start, and drop it on the next save.
     bool syncJson(const QJsonValue& json, QList<settings::Diagnostic>& diagnostics) override {
         if (!json.isObject())
             return settings::ObjectNode::syncJson(json, diagnostics);

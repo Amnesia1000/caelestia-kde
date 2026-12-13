@@ -5,10 +5,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// What the desktop's "Create New" submenu offers, in Dolphin's order: a
-// folder, the built-in text, empty and HTML files, then the KDE templates
-// (templates/*.desktop in the XDG data dirs, user ones first) and the files
-// of the XDG Templates folder.
 Singleton {
     id: root
 
@@ -71,8 +67,6 @@ Singleton {
                 kind: "file",
                 label: label + "…",
                 icon: iconFor(fileName),
-                // KDE templates are named after the application, so the new
-                // file gets a generic name; Templates folder files keep theirs.
                 name: parts[0] === "D" ? qsTr("New Document") + ext : fileName,
                 source: source
             });

@@ -12,8 +12,6 @@ RUN_CALLS=""
 RUN_QT_CALLS=""
 RUN_OUTPUT=""
 
-# Runs the step with the KDE tools it drives stubbed out. $1 marks the run as an install;
-# without it the same step runs as the update path runs it.
 run_tweaks() {
     local dir
     dir="$(new_tmpdir)"

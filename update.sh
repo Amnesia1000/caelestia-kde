@@ -22,15 +22,11 @@ cd "$BUNDLE_DIR" || die "Could not enter $BUNDLE_DIR"
 
 # The update state files caelestia-update writes and the shell reads. A run started here
 # has to leave the same account behind, or the Updates page cannot say what happened.
-#
-# ~/.config, not $XDG_CONFIG_HOME: install_shell_config() puts the shell's config tree
-# there whatever the variable says, so the revision 08-build-shell.sh records lands there
-# and a path derived from XDG_CONFIG_HOME would read an empty file on every run.
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia"
 CONFIG_DIR="$HOME/.config/quickshell/caelestia"
 UPDATE_LABEL="main"
 
-record_result() { # <status> <label> [code] [logout]
+record_result() {
     mkdir -p "$STATE_DIR" 2>/dev/null || return 0
     printf '%s|%s|%s|%s\n' "$1" "$2" "${3:-0}" "${4:-0}" > "$STATE_DIR/last-update" 2>/dev/null || true
 }
@@ -74,7 +70,6 @@ log_out_now() {
 # Whether the update touched shell/, which a restart cannot put under the plugin the
 # running process already loaded. Unknown or uncomparable revisions count as changed:
 # a logout nobody needed costs less than a shell running new QML on an old plugin.
-# The same rule decides the same question at the end of caelestia-update.
 shell_changed() {
     local previous="$1" new="$2" changed
     [[ -n "$previous" && -n "$new" ]] || return 0
@@ -87,7 +82,7 @@ shell_changed() {
     return 0
 }
 
-wait_for_shell_start() { # <scheme-file> <mtime-before> <seconds>
+wait_for_shell_start() {
     local scheme="$1" since="$2" timeout="$3" waited=0
 
     while :; do
@@ -105,8 +100,6 @@ shell_running() {
     pgrep -f -- "caelestia/shell.qml" >/dev/null 2>&1
 }
 
-# The variables write_shell_environment() put in environment.d, as systemd-run arguments:
-# repeating the list here is how the two drift apart.
 caelestia_env_args() {
     local file="$HOME/.config/environment.d/caelestia.conf" line
 
@@ -125,8 +118,6 @@ if command -v flock >/dev/null 2>&1; then
     fi
     flock -n 9 || { echo "Another Caelestia update is already running."; exit 1; }
 else
-    # Saying "another update is running" here is how a missing flock used to look like a
-    # concurrent run. Two runs at once corrupt a checkout, so it is still worth saying.
     warn "flock is missing (util-linux); two updates started at once cannot be told apart."
 fi
 
@@ -155,8 +146,6 @@ if [ -d "$BUNDLE_DIR/.git" ]; then
             BRANCHES="main dev"
             echo
             info "Available remote branches (default: main):"
-            # select leaves BRANCH unset when the input ends before a choice is made, and
-            # the checks below read it, so it is set to the default before the loop.
             BRANCH=""
             select BRANCH in $BRANCHES; do
                 if [ -z "$REPLY" ]; then
@@ -219,9 +208,6 @@ if [ -d "$BUNDLE_DIR/.git" ]; then
     git -C "$BUNDLE_DIR" checkout "$BRANCH" || die "Failed to checkout $BRANCH"
 
     info "Pulling latest changes for $BRANCH..."
-    # --ff-only: a checkout carrying its own commits gets an error it can act on rather
-    # than a merge commit it never asked for. caelestia-update force-resets its own copy
-    # for the same reason.
     git -C "$BUNDLE_DIR" pull --ff-only origin "$BRANCH" || \
         die "Failed to update from origin/$BRANCH. If this checkout has its own commits, rebase it onto origin/$BRANCH and run the update again."
 
@@ -267,7 +253,6 @@ fi
 
 trap 'caelestia_stop_sudo_keepalive' EXIT
 
-# What the shell was built from before this run; 08-build-shell.sh records the new one.
 PREV_REV="$(cat "$CONFIG_DIR/.current_commit" 2>/dev/null || true)"
 
 bash "$BUNDLE_DIR/scripts/03-deploy-configs.sh" || fail "Config deployment failed."
@@ -325,8 +310,6 @@ if shell_changed "$PREV_REV" "$NEW_REV"; then
 fi
 
 echo
-# A run nobody is watching has already been answered by whoever started it; only a person
-# at the terminal gets asked.
 if [ "$INTERACTIVE" -ne 0 ] && ! ask_yes_no "Restart the Caelestia shell to load the update? [y/N] "; then
     info "The update will apply the next time the shell starts."
     record_result ok "$UPDATE_LABEL" 0 0
@@ -336,9 +319,9 @@ fi
 echo "Restarting bridge and shell to apply changes..."
 
 if "$CAELESTIA_BIN" shell -k 2>/dev/null; then
-    : # CLI succeeded
+    :
 elif [[ -n "$SHELL_IPC" ]] && "$SHELL_IPC" quit 2>/dev/null; then
-    : # IPC wrapper succeeded
+    :
 else
     pkill -f "quickshell.*caelestia/shell.qml" 2>/dev/null || true
 fi
@@ -350,7 +333,7 @@ QUICKSHELL_PATH="$(command -v quickshell 2>/dev/null || command -v qs 2>/dev/nul
 RESTART_SCRIPT="$BUNDLE_DIR/shell/scripts/restart_shell.sh"
 
 if [[ -x "$RESTART_SCRIPT" ]] && bash "$RESTART_SCRIPT" 2>/dev/null; then
-    : # Restarted via the KDE-managed autostart unit — env identical to login startup
+    :
 elif [[ -n "$SHELL_IPC" ]]; then
     "$SHELL_IPC" start 2>/dev/null &
 elif command -v systemd-run >/dev/null 2>&1; then
@@ -383,8 +366,6 @@ else
     stdbuf -oL -eL "$QUICKSHELL_PATH" -n -p "$HOME/.config/quickshell/caelestia/shell.qml" >/dev/null 2>&1 &
 fi
 
-# A scheme.json from an earlier run satisfied the old check whatever the restart did, so
-# success was reported for a shell that never came back. Ask whether it is actually up.
 if wait_for_shell_start "$SCHEME_FILE" "$SCHEME_BEFORE" 15; then
     echo "Shell restarted successfully!"
 else

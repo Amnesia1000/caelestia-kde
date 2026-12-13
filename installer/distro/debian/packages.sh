@@ -25,9 +25,6 @@ source "${BUNDLE_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}/sc
 # shellcheck source=scripts/lib/download.sh
 source "${BUNDLE_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}/scripts/lib/download.sh"
 
-# Where the Darkly package comes from. A release page named `latest` moves, and what it
-# points at is handed to apt as root, so the version this installer ships is fixed here and
-# the asset is resolved from that tag alone.
 DARKLY_VERSION="0.5.43"
 
 # The pinned release, as "<url>\t<digest>" for the asset this distro uses. GitHub reports a
@@ -57,7 +54,6 @@ darkly_deb_asset_url() {
         *) needles=("debian13" "debian14" "kubuntu" "kdeneon" "debian") ;;
     esac
 
-    # The needles are tried in order, so the most specific asset this distro has wins.
     for needle in "${needles[@]}"; do
         asset="$(printf '%s' "$release_json" | "$jq" -r --arg needle "$needle" '
             first(.assets[]
@@ -112,8 +108,6 @@ APP2UNIT_COMMIT="47e23ec6ab9e97bbe335c32fb640744a29bf32f7"
 WL_CLIP_PERSIST_REF="v0.5.0"
 WL_CLIP_PERSIST_COMMIT="e26fde01c13922e3a65049dafb7d5adfbc52626e"
 
-# cliphist ships one binary per architecture rather than a package, so it is taken from this
-# release instead of whichever one happens to be newest when the installer runs.
 CLIPHIST_VERSION="0.7.0"
 
 # The pinned release, as "<url>\t<digest>" for the binary this machine needs. The release
@@ -366,8 +360,6 @@ for pkg in "${FALLBACK_TARGETS[@]}"; do
             IFS=$'\t' read -r CLIPHIST_URL _cliphist_digest <<< "$_cliphist_asset"
             if [ -n "$CLIPHIST_URL" ]; then
                 tmpbin="$(mktemp)"
-                # The binary is installed as root, so it is only taken once it is the one the
-                # pinned release published.
                 if fetch_verified_asset "$CLIPHIST_URL" "$tmpbin" "$_cliphist_digest" install; then
                     caelestia_sudo install -m 755 "$tmpbin" /usr/local/bin/cliphist
                     info "cliphist installed successfully to /usr/local/bin."
@@ -447,9 +439,6 @@ for pkg in "${FALLBACK_TARGETS[@]}"; do
                 fi
             fi
             if command -v cargo-binstall >/dev/null 2>&1; then
-                # cargo-binstall lives in this user's ~/.cargo/bin, and it downloads and
-                # unpacks the archive: elevating it would run a file this user can rewrite
-                # as root, so a failed install is reported instead of escalated.
                 cargo-binstall -y satty || {
                     err "cargo-binstall could not install $pkg; install it yourself with 'cargo-binstall -y $pkg' and re-run the installer."
                     FAILED_PKGS+=("$pkg")
@@ -519,7 +508,6 @@ font_dir="$(user_font_dir)"
 mkdir -p "$font_dir"
 # Every archive goes into a directory only this user can name: a predictable name in /tmp
 # is a file someone else can leave behind, and the unzip would take whatever is there.
-# Nothing reaches the font directory until the transfer it came from has been checked.
 font_tmp="$(mktemp -d)"
 
 fetch_asset "https://github.com/google/material-design-icons/raw/master/variablefont/MaterialSymbolsRounded%5BFILL%2CGRAD%2Copsz%2Cwght%5D.ttf" "$font_tmp/MaterialSymbolsRounded.ttf" &
@@ -531,8 +519,6 @@ _pid_cc=$!
 fetch_asset "https://github.com/ryanoasis/nerd-fonts/releases/download/v${NERD_FONTS_VERSION}/JetBrainsMono.zip" "$font_tmp/JetBrainsMono.zip" &
 _pid_jb=$!
 
-# Upstream renamed the file to Rubik[wght].ttf; it is stored under the name the font mirror
-# looks for, which is why the URL and the destination do not match.
 fetch_asset "https://github.com/google/fonts/raw/main/ofl/rubik/Rubik%5Bwght%5D.ttf" "$font_tmp/Rubik-VariableFont_wght.ttf" &
 _pid_ru=$!
 
@@ -582,15 +568,11 @@ rm -rf "$font_tmp"
 
 fc-cache -f
 
-# SDDM runs as its own user and never reads the user's font directory, so the
-# fonts above are mirrored system-wide.
 mirror_login_fonts || FAILED_PKGS+=("Login screen fonts")
 
 info "Installing Darkly KDE Theme from prebuilt package..."
 if [[ "$INSTALL_DARKLY" == "true" ]]; then
     if ! command -v darkly >/dev/null 2>&1 && ! package_present darkly; then
-        # apt runs a package's maintainer scripts as root, so the bytes are only handed over
-        # once they are the ones the pinned release published.
         _darkly_dir="$(mktemp -d)" || _darkly_dir=""
         if [[ -n "$_darkly_dir" ]] && fetch_darkly_package darkly_deb_asset_url deb "$_darkly_dir"; then
             if ! caelestia_sudo apt-get install -y "$_darkly_dir/darkly.deb" && ! caelestia_sudo dpkg -i "$_darkly_dir/darkly.deb"; then
@@ -624,8 +606,6 @@ if command -v sassc >/dev/null 2>&1 && ! command -v sass >/dev/null 2>&1; then
 fi
 
 if ! command -v qdbus6 >/dev/null 2>&1; then
-    # PATH also holds this user's own directories, and /usr/local/bin/qdbus6 outlives the
-    # file it points at: only a path root owns is linked.
     _qdbus_qt6="$(command -v qdbus-qt6 2>/dev/null || true)"
     case "$_qdbus_qt6" in
         /usr/bin/*|/usr/lib/*|/usr/lib64/*)

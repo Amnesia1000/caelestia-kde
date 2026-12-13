@@ -33,10 +33,6 @@ linguist_tools_available() {
     command -v lrelease >/dev/null 2>&1 || [[ -x "$fallback" ]]
 }
 
-# install_linguist_tools <arch|fedora|debian>
-#
-# Takes the distro for the same reason install_cava_sdk does: "whichever manager is on
-# PATH" answers for the wrong package universe on a machine with a second one installed.
 install_linguist_tools() {
     local distro="${1:-}"
 
@@ -52,8 +48,6 @@ install_linguist_tools() {
     esac
 }
 
-# install_cava_sdk <arch|fedora|debian>
-#
 # Unpacks the prebuilt SDK into /usr, which needs escalation. Callers that cannot
 # know the SDK is missing should ask cava_sdk_installed first: this asks for a
 # password, and asking for one to re-unpack what is already there is a password for
@@ -87,8 +81,6 @@ install_cava_sdk() {
         return 1
     fi
 
-    # The archive is unpacked as root and tar takes the mode and the owner from it, so
-    # the entries themselves have to be safe when there is no published hash to check.
     if ! archive_entries_are_safe "$archive"; then
         warn "Refusing to unpack $url: the archive has setuid, setgid or escaping entries."
         rm -f "$archive"
