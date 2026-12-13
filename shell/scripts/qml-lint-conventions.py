@@ -405,6 +405,7 @@ def fix_file(filepath: Path) -> bool:
         return True
     return False
 
+
 PROPERTY_DECL_RE = re.compile(r"^(?:required\s+|readonly\s+|default\s+)*property\s")
 SIGNAL_RE = re.compile(r"^signal\s")
 FUNCTION_RE = re.compile(r"^function\s")
