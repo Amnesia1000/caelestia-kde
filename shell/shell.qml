@@ -77,7 +77,10 @@ ShellRoot {
 
     Background {}
 
-    EditModeOverlay {}
+    Loader {
+        active: ContextMenuStore.editMode || WidgetEditor.active
+        source: active ? Qt.resolvedUrl("modules/background/EditModeOverlay.qml") : ""
+    }
 
     Drawers {}
 
@@ -149,7 +152,7 @@ ShellRoot {
     }
 
     Services.StartupTasks {}
-    WhatsNew.WhatsNewWindow {}
+    WhatsNew.WhatsNewGate {}
 
     Process {
         id: bbdxCheckProcess
