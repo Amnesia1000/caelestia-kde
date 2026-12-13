@@ -615,4 +615,25 @@ test_the_progress_is_three_human_stages() {
     assert_file_contains "$NOTES" 'text: root.title' "what changes has a title"
 }
 
+test_the_state_fixture_writes_what_the_page_reads() {
+    local fixture="$REPO_ROOT/tests/fixtures/update-states.sh" dir
+    assert_file_exists "$fixture" "states can be staged by hand for a look at the page"
+    dir="$(new_tmpdir)"
+
+    XDG_STATE_HOME="$dir" "$fixture" applying >/dev/null 2>&1
+    assert_ne 0 $? "the fixture does nothing without the guard"
+    assert_file_missing "$dir/caelestia/progress" "and leaves real state alone"
+
+    XDG_STATE_HOME="$dir" CAELESTIA_UPDATE_FIXTURE=1 "$fixture" applying >/dev/null
+    assert_status 0 $? "a run in progress can be staged"
+    assert_file_matches "$dir/caelestia/progress" '^[0-9]+\|[0-9]+\|[^|]+\|[0-9]+$' "in the shape the page parses"
+
+    XDG_STATE_HOME="$dir" CAELESTIA_UPDATE_FIXTURE=1 "$fixture" rollback >/dev/null
+    assert_file_missing "$dir/caelestia/progress" "a finished run clears the progress file"
+    assert_file_matches "$dir/caelestia/last-update" '^rolled-back\|' "and records the rollback"
+
+    XDG_STATE_HOME="$dir" CAELESTIA_UPDATE_FIXTURE=1 "$fixture" clear >/dev/null
+    assert_file_missing "$dir/caelestia/last-update" "clearing takes the whole fixture back"
+}
+
 run_tests

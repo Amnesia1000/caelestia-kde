@@ -1585,21 +1585,22 @@ git -C ~/.cache/caelestia-update-repo log --oneline -1 main
 
 A stale or broken clone is repaired by deleting it, as in
 [10.1](#101-fixing-caelestia-updater-recommended). The check runs again the next
-time the page is opened, or immediately with **Try again**.
+time the page is opened, or immediately with **Check again**.
 
 ### 10.5 Update checking is off
 
 With periodic checking off, the taskbar indicator stays hidden and the page
-answers a manual **Check** only. **Turn on** in the Updates page restores both,
-and the same switch lives under Panels → Taskbar → Update indicator, which opens
-the page for you when checking is off.
+answers a manual **Check again** only. **Turn on** in the Updates page restores
+both, and the same switch lives under Panels → Taskbar → Update indicator, which
+opens the page for you when checking is off. The **Automatic Updates** toggle
+under Details is the same switch.
 
 ### 10.6 A release is out but the page says it is offered later
 
 The stable channel waits before offering a new release, so a freshly published
-tag has time to settle. The card names the date it becomes eligible; **Update
-now** installs it immediately. **Wait before offering a release** in the Updates
-page sets the window (0, 2, 7 or 14 days). Security releases skip it.
+tag has time to settle. The card names the date it becomes eligible; **Install
+now** installs it immediately. **Wait before offering a release** under Details
+sets the window (0, 2, 7 or 14 days). Security releases skip it.
 
 **Later** on an available update postpones it for a day; the deferral is
 remembered across restarts and only applies to the target it named.
@@ -1618,9 +1619,11 @@ cat ~/.local/state/caelestia/verify           # status|check|timestamp
 `caelestia-verify-install` checks the installed revision against
 `build-provenance.json`, the QML module and the plugin library after a build.
 When that check fails the updater restores the previous revision from
-`rollback-point`, records `rolled-back`, and restarts the shell. If the rollback
-itself fails, the failure card keeps the terminal and copy-command paths, and
-the backup under `~/.config/caelestia-update/backups` still holds the settings.
+`rollback-point`, records `rolled-back`, and restarts the shell. The card then
+reads **Previous version restored**; **Details** shows the check that failed. If
+the update never starts at all, the card offers **Run in terminal** and
+**Copy command** instead, and the backup under `~/.config/caelestia-update/backups`
+still holds the settings.
 
 ## 11. Diagnostic Commands Reference
 
