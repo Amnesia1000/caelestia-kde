@@ -77,7 +77,12 @@ Controls.Menu {
         execTimer.pendingAction = () => {
             if (entry.action) {
                 if (entry.action === "Quickshell.reload()") Quickshell.reload();
-                else if (entry.action === "WindowFactory.create()") WindowFactory.create();
+                else if (entry.id === "wallpaper_style") {
+                    WindowFactory.create(null, {
+                        initialPageIdx: "wallpaperSelect",
+                        initialSubPage: "wallpaperSelect"
+                    });
+                } else if (entry.action === "WindowFactory.create()") WindowFactory.create();
                 else if (entry.action === "OpenRightClickMenu") {
                     WindowFactory.create(null, {
                         initialPageIdx: PageRegistry.indexForKey("desktop"),

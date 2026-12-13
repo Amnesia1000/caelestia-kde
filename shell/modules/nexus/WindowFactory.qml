@@ -26,6 +26,8 @@ Singleton {
                     : props.initialPageIdx;
                 const subPage = props.initialSubPage || (isKey ? PageRegistry.defaultSubPageForKey(props.initialPageIdx) : "");
                 win.nexus.nState.goToSubPage(pageIdx, String(subPage));
+            } else if (!win.visible) {
+                win.nexus.nState.goToPage(0);
             }
             win.visible = true;
             Qt.callLater(win.raise);
@@ -34,11 +36,6 @@ Singleton {
             return win;
         }
         const resolvedProps = Object.assign({}, props);
-        // Reopening the window lands on the page the user was last on, the way a
-        // settings window is expected to.
-        if (resolvedProps.initialPageIdx === undefined && GlobalConfig.nexus.lastPageKey !== "") {
-            resolvedProps.initialPageIdx = resolvedProps.initialSubPage === undefined ? GlobalConfig.nexus.lastPageKey : 0;
-        }
         if (typeof resolvedProps.initialPageIdx === "string") {
             const key = resolvedProps.initialPageIdx;
             resolvedProps.initialPageIdx = PageRegistry.indexForKey(key);
