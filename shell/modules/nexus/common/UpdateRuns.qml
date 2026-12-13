@@ -24,8 +24,6 @@ Item {
         return parsed;
     }
 
-    visible: root.lines.length > 0
-
     function parse(line): var {
         const parts = String(line).split("|");
         const when = parts[0] !== undefined && parts[0] !== "" ? new Date(parts[0]) : null;
@@ -73,6 +71,7 @@ Item {
     }
 
     implicitHeight: visible ? card.implicitHeight : 0
+    visible: root.lines.length > 0
 
     ConnectedRect {
         id: card

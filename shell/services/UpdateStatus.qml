@@ -87,11 +87,25 @@ Singleton {
         return versions.length > 0 ? versions[0].replace(/^v/i, "") : "";
     }
 
-    function selectionTitle(state, label): string {
+    function newestCommitText(): string {
+        const newest = UpdateChecker.newestIdentity;
+        if (newest === null || newest === undefined)
+            return qsTr("The newest commit isn't readable yet");
+        const parts = [qsTr("Newest %1").arg(newest.short)];
+        if (newest.subject !== "")
+            parts.push(newest.subject);
+        if (newest.dateMs > 0)
+            parts.push(qsTr("committed %1 ago").arg(root.formatDuration(root.now - newest.dateMs)));
+        return parts.join(" · ");
+    }
+
+    function selectionTitle(state, label, subject): string {
         if (state === "past")
             return qsTr("Restore %1?").arg(label);
         if (state === "current")
             return qsTr("Reinstall %1?").arg(label);
+        if (subject !== undefined && subject !== "")
+            return qsTr("Install %1?").arg(label);
         return qsTr("Update to %1?").arg(label);
     }
 
@@ -107,8 +121,10 @@ Singleton {
         return UpdateChecker.packagedUpdate ? qsTr("also upgrades system packages") : qsTr("the shell restarts or asks you to log out");
     }
 
-    function selectionDetail(state): string {
+    function selectionDetail(state, subject): string {
         const parts = [];
+        if (subject !== undefined && subject !== "")
+            parts.push(subject);
         const version = root.versionText();
         if (version !== "")
             parts.push(qsTr("From %1").arg(version));
@@ -287,7 +303,8 @@ Singleton {
 
         if (selection !== null && selection !== undefined) {
             const clear = root.action("clear", qsTr("Clear selection"), "close");
-            return root.withFlow(root.card(root.selectionIcon(selection.state), root.selectionTitle(selection.state, selection.label), root.selectionDetail(selection.state), root.selectionAction(selection.state, selection.label), clear, {
+            const subject = selection.subject === undefined ? "" : selection.subject;
+            return root.withFlow(root.card(root.selectionIcon(selection.state), root.selectionTitle(selection.state, selection.label, subject), root.selectionDetail(selection.state, subject), root.selectionAction(selection.state, selection.label), clear, {
                 highlight: true
             }), flow);
         }
@@ -298,8 +315,8 @@ Singleton {
                 : qsTr("%1 new commits on %2").arg(UpdateChecker.pendingCount).arg(UpdateChecker.currentBranch);
             const detail = UpdateChecker.versionSummaryMode && UpdateChecker.latestReleaseMs > 0
                 ? qsTr("Released %1 ago").arg(root.formatDuration(root.now - UpdateChecker.latestReleaseMs))
-                : qsTr("%1 commits ready to install").arg(UpdateChecker.pendingCount);
-            const primary = root.action("install", UpdateChecker.versionSummaryMode ? qsTr("Update now") : qsTr("Install now"), "system_update_alt");
+                : root.newestCommitText();
+            const primary = root.action("install", UpdateChecker.versionSummaryMode ? qsTr("Update now") : qsTr("Install newest"), "system_update_alt");
             const secondary = UpdateChecker.packagedUpdate && GlobalConfig.general.updates.autoStage
                 ? root.action("stage", qsTr("Download first"), "download")
                 : root.action("defer", qsTr("Later"), "schedule");
@@ -313,7 +330,12 @@ Singleton {
         }
 
         if (flow.phase === "local") {
-            return root.withFlow(root.card("build", qsTr("Development build"), qsTr("This build isn't on %1, so there's nothing to compare").arg(UpdateChecker.currentBranch), root.action("check", qsTr("Check again"), "refresh"), detailsAction, {}), flow);
+            const identity = UpdateChecker.installedIdentity;
+            const short = identity !== null && identity !== undefined ? identity.short : "";
+            const detail = short !== ""
+                ? qsTr("You're on %1, which isn't on %2").arg(short).arg(UpdateChecker.currentBranch)
+                : qsTr("This build isn't on %1, so there's nothing to compare").arg(UpdateChecker.currentBranch);
+            return root.withFlow(root.card("build", qsTr("Development build"), detail, root.action("check", qsTr("Check again"), "refresh"), detailsAction, {}), flow);
         }
 
         if (!UpdateChecker.checkingEnabled) {

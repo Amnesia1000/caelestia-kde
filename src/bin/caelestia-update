@@ -27,6 +27,15 @@ record() { # <file> <status> <label> [code] [logout]
     printf '%s|%s|%s|%s\n' "$2" "$3" "${4:-0}" "${5:-0}" > "$STATE_DIR/$1" 2>/dev/null || true
 }
 
+# A development-channel run moves between commits, so a record naming only the branch
+# says nothing about what changed. The main channel keeps talking in versions.
+name_builds() { # <previous revision> <new revision>
+    [ "${BRANCH:-main}" = "main" ] && return 0
+    [ -n "${1:-}" ] && FROM_LABEL="${1:0:7}"
+    [ -n "${2:-}" ] && UPDATE_LABEL="${2:0:7}"
+    return 0
+}
+
 log_line() { # <result> [verify] [note]
     mkdir -p "$STATE_DIR" 2>/dev/null || return 0
     printf '%s|%s|%s|%s|%s|%s|%s|%s|%s\n' \
@@ -611,10 +620,11 @@ if [[ "${CAELESTIA_SKIP_BUILD:-0}" != "1" ]]; then
     if [ -x "$VERIFY_BIN" ] && ! "$VERIFY_BIN" --expect "$TARGET_COMMIT" --no-liveness; then
         warn "The installed files did not check out; restoring the previous revision."
         if rollback_install; then
+            NEW_REV="$(cat "$QUICKSHELL_DIR/.current_commit" 2>/dev/null || true)"
+            name_builds "$PREV_REV" "$NEW_REV"
             record last-update rolled-back "$UPDATE_LABEL" 1 1
             log_line rolled-back failed "rolled back"
             clear_progress
-            NEW_REV="$(cat "$QUICKSHELL_DIR/.current_commit" 2>/dev/null || true)"
             restart_shell_now || true
         else
             log_line failed failed "rollback"
@@ -674,6 +684,7 @@ else
 fi
 
 stage 6 6 "Finishing up"
+name_builds "$PREV_REV" "$NEW_REV"
 record last-update ok "$UPDATE_LABEL" 0 "${NEEDS_LOGOUT:-0}"
 log_line ok ok
 clear_progress

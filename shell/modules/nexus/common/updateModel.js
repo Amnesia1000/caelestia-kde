@@ -33,8 +33,10 @@ function entry(fields) {
         subject: fields.subject || "",
         author: fields.author || "",
         date: fields.date || "",
+        dateMs: fields.dateMs || 0,
         details: fields.details || "",
         url: fields.url || "",
+        fullHash: fields.fullHash || "",
         isRelease: !!fields.isRelease,
         isMerge: !!fields.isMerge
     };
@@ -42,9 +44,12 @@ function entry(fields) {
 
 function releaseEntries(versions, currentVersion, commits) {
     const bodies = {};
+    const dates = {};
     for (let c = 0; c < commits.length; c++) {
         if (commits[c].details)
             bodies[normalizeVersion(commits[c].subject)] = commits[c].details;
+        if (commits[c].dateMs)
+            dates[normalizeVersion(commits[c].subject)] = commits[c].dateMs;
     }
 
     var current = normalizeVersion(currentVersion);
@@ -77,6 +82,7 @@ function releaseEntries(versions, currentVersion, commits) {
             state: state,
             title: label,
             details: bodies[normalizeVersion(versions[v])] || "",
+            dateMs: dates[normalizeVersion(versions[v])] || 0,
             url: "https://github.com/caelestia-kde/caelestia/releases/tag/" + versions[v],
             isRelease: true
         }));
@@ -122,6 +128,8 @@ function commitEntries(commits, installedHash, offBranch) {
             subject: commit.subject,
             author: commit.author,
             date: commit.date,
+            dateMs: commit.dateMs || 0,
+            fullHash: commit.fullHash || "",
             isMerge: isMerge
         }));
     }
@@ -145,20 +153,6 @@ function isInternal(item) {
     return internalTypes.indexOf(item.type) >= 0;
 }
 
-function readableEntries(entries, includeInternal) {
-    if (includeInternal)
-        return entries;
-    return entries.filter(function(item) {
-        return !isInternal(item);
-    });
-}
-
-function collapsedLimit(isCommitList, state, perGroup) {
-    if (!isCommitList)
-        return perGroup;
-    return state === "past" ? 0 : 1;
-}
-
 function isCommitList(entries) {
     for (var i = 0; i < entries.length; i++) {
         if (!entries[i].isRelease && (entries[i].author || entries[i].subject))
@@ -167,49 +161,124 @@ function isCommitList(entries) {
     return false;
 }
 
-function onlyPast(entries) {
+// The list a reader reads top to bottom: what is newer than their build, the line
+// that says where their build sits, and what came before it. Collapsed, only the
+// newest few of the newer ones show, so the answer fits above the fold.
+function historyRows(entries, options) {
+    var opts = options || {};
+    var limit = opts.limit === undefined ? 5 : opts.limit;
+    var expanded = !!opts.expanded;
+    var showHousekeeping = !!opts.showHousekeeping;
+
+    var newer = [];
+    var older = [];
+    var current = null;
+    var housekeeping = 0;
+
     for (var i = 0; i < entries.length; i++) {
-        if (entries[i].state !== "past")
-            return false;
+        var item = entries[i];
+        if (item.state === "current") {
+            current = item;
+            continue;
+        }
+        var internal = isInternal(item);
+        if (internal)
+            housekeeping++;
+        if (internal && !showHousekeeping)
+            continue;
+        if (item.state === "available")
+            newer.push(item);
+        else
+            older.push(item);
     }
-    return entries.length > 0;
-}
 
-function disclosure(entries, expanded, includeInternal, perGroup) {
-    var readable = readableEntries(entries, includeInternal);
-    var commitList = isCommitList(entries);
-    var nothingCurrent = onlyPast(entries);
-    var shown = [];
-    var hidden = 0;
-    var capped = false;
-    var states = ["available", "current", "past"];
-
-    for (var s = 0; s < states.length; s++) {
-        var state = states[s];
-        var group = readable.filter(function(item) {
-            return item.state === state;
+    var shownNewer = expanded ? newer : newer.slice(0, limit);
+    var rows = [];
+    for (var n = 0; n < shownNewer.length; n++)
+        rows.push(entryRow(shownNewer[n], true, false));
+    if (current !== null) {
+        rows.push({
+            kind: "divider",
+            entry: current
         });
-        var cap = nothingCurrent ? perGroup : collapsedLimit(commitList, state, perGroup);
-        if (group.length > cap)
-            capped = true;
-        var limit = expanded ? group.length : Math.min(group.length, cap);
-        hidden += group.length - limit;
-        shown = shown.concat(group.slice(0, limit));
+        rows.push(entryRow(current, false, false));
     }
-
-    var internalCount = 0;
-    for (var i = 0; i < entries.length; i++) {
-        if (isInternal(entries[i]))
-            internalCount++;
+    if (expanded) {
+        for (var o = 0; o < older.length; o++)
+            rows.push(entryRow(older[o], false, true));
     }
 
     return {
-        entries: shown,
-        hiddenByCap: hidden,
-        capped: capped,
-        internalCount: internalCount,
-        isCommitList: commitList
+        rows: rows,
+        newerCount: newer.length,
+        olderCount: older.length,
+        housekeepingCount: housekeeping,
+        hiddenNewer: newer.length - shownNewer.length,
+        hiddenOlder: expanded ? 0 : older.length,
+        hasCurrent: current !== null,
+        isCommitList: isCommitList(entries)
     };
+}
+
+function entryRow(item, isNewer, isOlder) {
+    return {
+        kind: "entry",
+        entry: item,
+        isNewer: isNewer,
+        isOlder: isOlder,
+        isHousekeeping: isInternal(item)
+    };
+}
+
+function installedIdentity(commits, installedFullHash) {
+    if (!installedFullHash || !commits || commits.length === 0)
+        return null;
+    for (var i = 0; i < commits.length; i++) {
+        var commit = commits[i];
+        var full = commit.fullHash || "";
+        var match = full !== "" && (full === installedFullHash || full.indexOf(installedFullHash) === 0);
+        if (!match && commit.hash === installedFullHash)
+            match = true;
+        if (!match)
+            continue;
+        return {
+            short: commit.hash || installedFullHash.substring(0, 7),
+            fullHash: full,
+            subject: strippedSubject(commit.subject),
+            author: commit.author || "",
+            dateMs: commit.dateMs || 0
+        };
+    }
+    return null;
+}
+
+function newestIdentity(commits) {
+    if (!commits)
+        return null;
+    for (var i = 0; i < commits.length; i++) {
+        if (!commits[i].fullHash)
+            continue;
+        return {
+            short: commits[i].hash || "",
+            fullHash: commits[i].fullHash,
+            subject: strippedSubject(commits[i].subject),
+            author: commits[i].author || "",
+            dateMs: commits[i].dateMs || 0
+        };
+    }
+    return null;
+}
+
+var repositoryUrl = "https://github.com/caelestia-kde/caelestia";
+
+function commitUrl(fullHash) {
+    return fullHash ? repositoryUrl + "/commit/" + fullHash : "";
+}
+
+function compareUrl(fromFullHash, toFullHash) {
+    if (!fromFullHash || !toFullHash)
+        return "";
+    return repositoryUrl + "/compare/" + fromFullHash + "..." + toFullHash;
 }
 
 // What the page previews: the entry the reader picked, otherwise the newest release

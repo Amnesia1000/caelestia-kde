@@ -29,7 +29,7 @@ UPDATE_LABEL="main"
 record_result() {
     mkdir -p "$STATE_DIR" 2>/dev/null || return 0
     printf '%s|%s|%s|%s\n' "$1" "$2" "${3:-0}" "${4:-0}" > "$STATE_DIR/last-update" 2>/dev/null || true
-    printf '%s|%s|%s|%s|%s|%s|%s|%s|%s\n' "$(date -Iseconds 2>/dev/null || date)" "unknown" "$2" "$UPDATE_LABEL" "$1" "0" "" "checkout" "" >> "$STATE_DIR/update-log" 2>/dev/null || true
+    printf '%s|%s|%s|%s|%s|%s|%s|%s|%s\n' "$(date -Iseconds 2>/dev/null || date)" "${FROM_LABEL:-unknown}" "$2" "$UPDATE_LABEL" "$1" "0" "" "checkout" "" >> "$STATE_DIR/update-log" 2>/dev/null || true
 }
 
 # A step that fails is news too. Without a record the page goes back to offering the
@@ -267,6 +267,11 @@ bash "$BUNDLE_DIR/scripts/09-system-tweaks.sh" || warn "System tweaks step repor
 caelestia_stop_sudo_keepalive
 
 NEW_REV="$(cat "$CONFIG_DIR/.current_commit" 2>/dev/null || true)"
+
+if [ "${BRANCH:-main}" != "main" ] && [ -n "$PREV_REV" ]; then
+    FROM_LABEL="${PREV_REV:0:7}"
+    [ -n "$NEW_REV" ] && UPDATE_LABEL="${NEW_REV:0:7}"
+fi
 
 if command -v caelestia >/dev/null 2>&1; then
     CAELESTIA_BIN=$(command -v caelestia)

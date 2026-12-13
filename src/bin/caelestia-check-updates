@@ -63,6 +63,7 @@ else
 fi
 CAELESTIA_PENDING=0
 CAELESTIA_NEWEST=""
+CAELESTIA_NEWEST_COMMIT=""
 
 # The bare clone both counts are taken from. It is a cache of the upstream history, so it
 # lives with the other cached state rather than anywhere the user owns directly.
@@ -120,6 +121,10 @@ elif [ -n "$_localCommit" ]; then
     else
         CAELESTIA_PENDING=0
     fi
+
+    # The count alone says nothing a reader can act on; naming the newest commit
+    # makes the notification and the Updates page describe the same build.
+    CAELESTIA_NEWEST_COMMIT="$(git -C "$REPO" log -1 --format='%h %s' "${BRANCH}" 2>/dev/null | cut -c1-72 || true)"
 fi
 
 SYSTEM_PENDING=0
@@ -188,6 +193,8 @@ if [ "$CAELESTIA_PENDING" -gt "${OLD_C:-0}" ] || [ "$SYSTEM_PENDING" -gt "${OLD_
     if [ "$CAELESTIA_PENDING" -gt 0 ]; then
         if [ "$BRANCH" = "main" ] && [ -n "$CAELESTIA_NEWEST" ]; then
             CAELESTIA_BODY="Caelestia $CAELESTIA_NEWEST is available."
+        elif [ -n "$CAELESTIA_NEWEST_COMMIT" ]; then
+            CAELESTIA_BODY="$CAELESTIA_PENDING new commits on $BRANCH branch. Newest: $CAELESTIA_NEWEST_COMMIT"
         else
             CAELESTIA_BODY="$CAELESTIA_PENDING new commits on $BRANCH branch."
         fi

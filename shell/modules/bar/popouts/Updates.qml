@@ -25,6 +25,26 @@ ColumnLayout {
 
     readonly property string statusDetail: root.status.detail
 
+    readonly property string identityText: {
+        if (UpdateChecker.versionSummaryMode) {
+            if (UpdateChecker.currentVersion === "unknown")
+                return "";
+            const newest = UpdateChecker.latestTag.replace(/^v/i, "");
+            if (UpdateChecker.hasUpdate && newest !== "")
+                return qsTr("%1 → %2").arg(UpdateChecker.currentVersion).arg(newest);
+            return qsTr("%1 installed").arg(UpdateChecker.currentVersion);
+        }
+        const installed = UpdateChecker.installedIdentity;
+        const newest = UpdateChecker.newestIdentity;
+        const from = installed !== null && installed !== undefined ? installed.short : "";
+        const to = newest !== null && newest !== undefined ? newest.short : "";
+        if (from === "")
+            return "";
+        if (to === "" || to === from)
+            return qsTr("%1 on %2").arg(from).arg(UpdateChecker.currentBranch);
+        return qsTr("%1 → %2 on %3").arg(from).arg(to).arg(UpdateChecker.currentBranch);
+    }
+
     readonly property string statusIcon: root.status.icon
 
     readonly property string checkActionText: {
@@ -88,6 +108,17 @@ ColumnLayout {
                 color: Colours.palette.m3onSurfaceVariant
                 wrapMode: Text.Wrap
                 font.pointSize: Tokens.font.body.small.pointSize * root.fontScale
+            }
+
+            StyledText {
+                Layout.fillWidth: true
+                Layout.leftMargin: Tokens.spacing.small * root.scaleOffset + Tokens.font.icon.medium.pointSize * root.fontScale
+                visible: text !== ""
+                text: root.identityText
+                color: Colours.palette.m3outline
+                elide: Text.ElideRight
+                font.pointSize: Tokens.font.label.small.pointSize * root.fontScale
+                font.family: Tokens.font.mono.small.family
             }
         }
     }

@@ -11,7 +11,8 @@ MODEL="$COMMON/updateModel.js"
 CHECKER="$REPO_ROOT/shell/services/UpdateChecker.qml"
 STATUS="$REPO_ROOT/shell/services/UpdateStatus.qml"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/UpdatesPage.qml"
-TIMELINE="$COMMON/UpdateTimeline.qml"
+HISTORY="$COMMON/UpdateHistory.qml"
+IDENTITY="$COMMON/UpdateIdentity.qml"
 HERO="$COMMON/UpdateHero.qml"
 PROGRESS="$COMMON/UpdateProgress.qml"
 NOTES="$COMMON/UpdateNotes.qml"
@@ -72,60 +73,130 @@ assert.strictEqual(Model.isInternal({isRelease: true, isMerge: false, state: 'av
 "
 }
 
-test_a_collapsed_commit_list_shows_the_two_ends_of_the_gap() {
+test_the_collapsed_history_keeps_the_newest_and_your_build() {
     local commits
     commits="[$(commit a1 'feat: a'),$(commit a2 'feat: b'),$(commit a3 'feat: c'),$(commit a4 'feat: d'),$(commit cur 'feat: installed'),$(commit p1 'feat: old')]"
 
-    check_js "collapsed keeps one pending commit and the installed one" "$MODEL" "Model" "
+    check_js "collapsed keeps the newest few and then your build" "$MODEL" "Model" "
 const entries = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: $commits, installedCommitHash: 'cur'});
-const out = Model.disclosure(entries, false, false, 3);
-assert.deepStrictEqual(out.entries.map(e => e.id), ['a1', 'cur'], 'the run in between is one disclosure away');
-assert.strictEqual(out.hiddenByCap, 4, 'the hidden run is counted for the button');
-assert.strictEqual(out.capped, true);
+const out = Model.historyRows(entries, {limit: 3});
+assert.deepStrictEqual(out.rows.map(r => r.kind), ['entry','entry','entry','divider','entry'], 'the divider marks where your build sits');
+assert.deepStrictEqual(out.rows.filter(r => r.kind === 'entry').map(r => r.entry.id), ['a1','a2','a3','cur']);
+assert.strictEqual(out.newerCount, 4);
+assert.strictEqual(out.hiddenNewer, 1, 'the rest of the run is one control away');
+assert.strictEqual(out.olderCount, 1, 'and everything older is still counted');
+assert.strictEqual(out.hiddenOlder, 1);
+assert.strictEqual(out.hasCurrent, true);
 assert.strictEqual(out.isCommitList, true);
 "
 
-    check_js "expanding shows the whole run" "$MODEL" "Model" "
+    check_js "expanding shows the whole run and what came before" "$MODEL" "Model" "
 const entries = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: $commits, installedCommitHash: 'cur'});
-const out = Model.disclosure(entries, true, false, 3);
-assert.strictEqual(out.entries.length, 6);
-assert.strictEqual(out.hiddenByCap, 0);
+const out = Model.historyRows(entries, {limit: 3, expanded: true});
+assert.strictEqual(out.rows.filter(r => r.kind === 'entry').length, 6);
+assert.strictEqual(out.hiddenNewer, 0);
+assert.strictEqual(out.hiddenOlder, 0);
+assert.strictEqual(out.rows[out.rows.length - 1].isOlder, true, 'older rows say so, so they can be muted');
 "
 
-    check_js "a build off the channel still shows recent history" "$MODEL" "Model" "
+    check_js "a build off the channel still shows its history" "$MODEL" "Model" "
 const commits = [$(commit a1 'feat: a'),$(commit a2 'feat: b')];
 const entries = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: commits, installedCommitHash: 'gone', offBranch: true});
 assert.deepStrictEqual(entries.map(e => e.state), ['past', 'past'], 'nothing is newer than a build that is not on the channel');
-const out = Model.disclosure(entries, false, false, 1);
-assert.deepStrictEqual(out.entries.map(e => e.id), ['a1'], 'the newest entry is still previewed');
-assert.strictEqual(out.hiddenByCap, 1);
+const out = Model.historyRows(entries, {limit: 1});
+assert.strictEqual(out.hasCurrent, false, 'there is no divider to draw');
+assert.strictEqual(out.rows.length, 0, 'and the older rows wait behind a control');
+assert.strictEqual(out.hiddenOlder, 2);
+const shown = Model.historyRows(entries, {expanded: true});
+assert.deepStrictEqual(shown.rows.map(r => r.entry.id), ['a1', 'a2']);
 "
 
-    check_js "a release list keeps three per group" "$MODEL" "Model" "
+    check_js "a release list reads the same way" "$MODEL" "Model" "
 const versions = ['9.0.0','8.0.0','7.0.0','6.0.0','5.0.0','4.0.0','3.0.0'];
 const entries = Model.deriveEntries({versionSummaryMode: true, availableVersions: versions, currentVersion: '7.0.0', commits: [], installedCommitHash: ''});
-const out = Model.disclosure(entries, false, false, 3);
-assert.deepStrictEqual(out.entries.map(e => e.label), ['9.0.0','8.0.0','7.0.0','6.0.0','5.0.0','4.0.0'], 'two pending, the installed one, and three earlier releases');
-assert.strictEqual(out.hiddenByCap, 1);
-assert.strictEqual(out.capped, true);
+const out = Model.historyRows(entries, {limit: 3});
+assert.deepStrictEqual(out.rows.filter(r => r.kind === 'entry').map(r => r.entry.label), ['9.0.0','8.0.0','7.0.0'], 'two newer, then the installed release');
+assert.strictEqual(out.newerCount, 2);
+assert.strictEqual(out.olderCount, 4);
+assert.strictEqual(out.isCommitList, false);
 "
 }
 
-test_internal_commits_are_counted_and_can_be_revealed() {
+test_housekeeping_is_counted_and_can_be_revealed() {
     local commits
     commits="[$(commit n1 'feat: visible'),$(commit n2 'chore: build noise'),$(commit n3 'refactor: internal'),$(commit n4 'Merge pull request #12 from x/y' true)]"
 
-    check_js "hidden internal commits are counted, not shown" "$MODEL" "Model" "
+    check_js "hidden housekeeping is counted, not shown" "$MODEL" "Model" "
 const entries = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: $commits, installedCommitHash: 'n1'});
-const collapsed = Model.disclosure(entries, false, false, 3);
-assert.deepStrictEqual(collapsed.entries.map(e => e.id), ['n1'], 'only the installed commit survives the defaults');
-assert.strictEqual(collapsed.internalCount, 3);
+const out = Model.historyRows(entries, {});
+assert.deepStrictEqual(out.rows.filter(r => r.kind === 'entry').map(r => r.entry.id), ['n1'], 'only your build survives the defaults');
+assert.strictEqual(out.housekeepingCount, 3, 'and the filter says how much it is hiding');
+assert.strictEqual(out.newerCount, 0);
+"
 
-const shown = Model.disclosure(entries, true, true, 3);
-assert.strictEqual(shown.entries.length, 4, 'revealing internal changes shows them');
+    check_js "revealing housekeeping marks those rows" "$MODEL" "Model" "
+const entries = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: $commits, installedCommitHash: 'n1'});
+const out = Model.historyRows(entries, {showHousekeeping: true, expanded: true});
+assert.strictEqual(out.rows.filter(r => r.kind === 'entry').length, 4);
+assert.strictEqual(out.rows.filter(r => r.isHousekeeping).length, 3, 'so the row can be muted rather than dropped');
 "
 }
 
+test_the_identity_names_the_build_you_are_on() {
+    local commits
+    commits="[$(commit a1 'feat: newer'),$(commit a2 'fix: still newer'),$(commit cur 'feat: installed build')]"
+
+    check_js "the installed commit is found by its full hash" "$MODEL" "Model" "
+const commits = $commits;
+const identity = Model.installedIdentity(commits, 'cur');
+assert.strictEqual(identity.short, 'cur');
+assert.strictEqual(identity.subject, 'installed build', 'the type prefix is dropped, as in the list');
+assert.strictEqual(Model.installedIdentity(commits, 'gone'), null, 'a build that is not in the history reports nothing rather than guessing');
+assert.strictEqual(Model.installedIdentity(commits, ''), null);
+"
+
+    check_js "a newer row than the installed one is the newest" "$MODEL" "Model" "
+const newest = Model.newestIdentity($commits);
+assert.strictEqual(newest.short, 'a1', 'the list is newest first, so the first row is the newest build');
+assert.strictEqual(newest.subject, 'newer');
+"
+
+    check_js "links are built from the full hash" "$MODEL" "Model" "
+assert.strictEqual(Model.commitUrl('abc123def'), 'https://github.com/caelestia-kde/caelestia/commit/abc123def');
+assert.strictEqual(Model.compareUrl('aaa', 'bbb'), 'https://github.com/caelestia-kde/caelestia/compare/aaa...bbb');
+assert.strictEqual(Model.commitUrl(''), '', 'no hash, no link to offer');
+assert.strictEqual(Model.compareUrl('aaa', ''), '');
+"
+
+    assert_file_contains "$IDENTITY" 'qsTr("You'"'"'re on")' "the card says what the reader is running"
+    assert_file_contains "$IDENTITY" 'Tokens.font.mono.small' "and prints the revision like a revision"
+    assert_file_contains "$IDENTITY" 'wl-copy' "with a way to copy it"
+    assert_file_contains "$IDENTITY" 'root.ago(root.newestMs)' "the newest build carries when it was made"
+    assert_file_contains "$IDENTITY" 'Newest known %1' "and a failed check says the newest only as last known"
+    assert_file_contains "$IDENTITY" 'UpdateStatus.formatDuration' "relative times come from one formatter"
+}
+
+test_the_dev_hero_names_the_newest_build() {
+    assert_file_contains "$STATUS" 'qsTr("Newest %1")' "the available card names the build, not just a count"
+    assert_file_contains "$STATUS" 'qsTr("Install newest")' "and the action says what it installs"
+    assert_file_contains "$STATUS" 'which isn'"'"'t on %2' "a local build names the commit it is running"
+    assert_file_not_contains "$STATUS" 'commits ready to install' "the bare count is gone from the dev card"
+}
+
+test_the_run_log_names_builds_on_dev() {
+    local updater="$REPO_ROOT/src/bin/caelestia-update"
+    assert_file_contains "$updater" 'name_builds()' "the updater has one place that names a run"
+    assert_file_contains "$updater" 'UPDATE_LABEL="${2:0:7}"' "and it records the short hash it installed"
+    assert_file_contains "$updater" 'FROM_LABEL="${1:0:7}"' "alongside the one it started from"
+    assert_file_contains "$REPO_ROOT/update.sh" 'FROM_LABEL="${PREV_REV:0:7}"' "the checkout updater does the same"
+    assert_file_not_contains "$REPO_ROOT/update.sh" '"unknown" "$2"' "so a run no longer records an unknown origin"
+}
+
+test_the_surfaces_name_the_build() {
+    assert_file_contains "$POPOUT" 'identityText' "the popout says which build the reader is on"
+    assert_file_contains "$REPO_ROOT/src/bin/caelestia-check-updates" 'CAELESTIA_NEWEST_COMMIT' "the notification learns the newest commit"
+    assert_file_contains "$REPO_ROOT/src/bin/caelestia-check-updates" 'Newest: $CAELESTIA_NEWEST_COMMIT' "and prints it"
+}
 test_release_notes_are_readable_text() {
     check_js "markdown is reduced to lines" "$MODEL" "Model" "
 const body = ['## What is Changed', '* install the unit by [me](https://example.com)', '- fixed a crash', '', '# Skipped heading'].join('\n');
@@ -152,7 +223,7 @@ assert.strictEqual(Model.previewEntry(entries, ''), null);
 
 test_every_entry_field_always_exists() {
     check_js "one shape for both modes" "$MODEL" "Model" "
-const fields = ['author','date','details','id','isMerge','isRelease','label','state','subject','title','type','url'];
+const fields = ['author','date','dateMs','details','fullHash','id','isMerge','isRelease','label','state','subject','title','type','url'];
 const releases = Model.deriveEntries({versionSummaryMode: true, availableVersions: ['2.0.0'], currentVersion: '1.0.0', commits: [], installedCommitHash: ''});
 const commits = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: [$(commit zz 'chore: x')], installedCommitHash: ''});
 for (const entry of [releases[0], commits[0]])
@@ -202,30 +273,39 @@ test_one_description_for_every_surface() {
 }
 
 test_the_history_is_grouped_and_reachable_by_keyboard() {
-    assert_file_not_contains "$TIMELINE" "What you'll get" \
-        "the pending rows need no heading: the card is already 'Commit history'"
-    assert_file_contains "$TIMELINE" 'qsTr("Your version")' "current group"
-    assert_file_contains "$TIMELINE" 'qsTr("Earlier")' "past group"
-    assert_file_contains "$TIMELINE" 'activeFocusOnTab: !row.isHeader' "timeline rows are in the tab order"
-    assert_file_contains "$TIMELINE" 'Accessible.role: Accessible.ListItem' "and announce what they are"
-    assert_file_contains "$TIMELINE" 'Keys.onPressed' "Enter and Space select a row"
-    assert_file_not_contains "$TIMELINE" 'Flickable' "the list scrolls with the page instead of inside it"
+test_the_history_is_reachable_by_keyboard_and_expands_in_place() {
+    assert_file_contains "$HISTORY" 'qsTr("What changed")' "the section is named for what a reader wants"
+    assert_file_contains "$HISTORY" 'Your build · %1' "and marks where their build sits in the list"
+    assert_file_contains "$HISTORY" 'activeFocusOnTab: !row.isDivider' "history rows are in the tab order"
+    assert_file_contains "$HISTORY" 'Accessible.role: Accessible.ListItem' "and announce what they are"
+    assert_file_contains "$HISTORY" 'Keys.onPressed' "Enter and Space open a row"
+    assert_file_contains "$HISTORY" 'row.isOpen ? 132 : 56' "an opened row grows in place"
+    assert_file_contains "$HISTORY" 'Column {' "and the column reflows around it"
+    assert_file_not_contains "$HISTORY" 'Flickable' "the list scrolls with the page instead of inside it"
+    assert_file_not_contains "$HISTORY" 'qsTr("Available")' "no unexplained group heading"
 }
 
 test_the_rows_do_not_depend_on_the_selection() {
-    assert_file_contains "$PAGE" 'entries: root.shown.entries' \
-        "the timeline is handed the disclosure result, which the selection does not touch"
-    assert_file_contains "$PAGE" 'disclosure(root.entries, root.timelineExpanded, root.showInternal' \
-        "and nothing in that chain reads the selection"
-    assert_file_contains "$TIMELINE" 'height: row.isHeader ? root.headerHeight' \
-        "a selected row grows in place instead"
-    assert_file_contains "$TIMELINE" 'Column {' "and the column reflows around it"
+    assert_file_contains "$PAGE" 'entries: root.entries' \
+        "the history is handed every entry, which the selection does not touch"
+    assert_file_not_contains "$PAGE" 'disclosure(' "the page keeps no second copy of the row model"
+    assert_file_contains "$HISTORY" 'expandedId' "opening a row is its own state"
 }
 
-test_the_update_rows_have_one_owner() {
-    assert_file_contains "$PAGE" 'text: qsTr("Automatic Updates")' \
-        "the page owns whether checking happens"
-    assert_file_not_contains "$PAGE" 'Show Update Indicator' "and does not also own the indicator"
+test_the_row_offers_its_own_actions() {
+    assert_file_contains "$HISTORY" 'qsTr("Install this commit")' "a newer commit names the install it offers"
+    assert_file_contains "$HISTORY" 'qsTr("View on GitHub")' "and links to the commit itself"
+    assert_file_contains "$HISTORY" 'visible: row.canInstall' "the install only appears where it applies"
+    assert_file_contains "$PAGE" 'onInstallRequested: entryId => root.selectEntry(entryId)' \
+        "the page turns that into the one decision the hero owns"
+    assert_file_contains "$PAGE" 'function selectEntry(entryId)' "and puts the reader back at it"
+}
+
+test_the_housekeeping_filter_says_what_it_hides() {
+    assert_file_contains "$HISTORY" 'qsTr("Show housekeeping (%1)")' "the filter is named and counted"
+    assert_file_contains "$HISTORY" 'qsTr("Show all %1")' "the list control says how much it reveals"
+    assert_file_contains "$HISTORY" 'qsTr("Show newest %1")' "and how much it puts back"
+}
     assert_file_contains "$PAGE" 'text: qsTr("Backup folder")' "the backup it takes is a row in that group"
     assert_file_contains "$PAGE" 'label: qsTr("Update channel")' "and the channel is a setting"
 }
@@ -286,20 +366,12 @@ test_a_channel_pick_only_checks_when_it_changes_the_channel() {
         "and the loading state ends when the check it armed finishes"
 }
 
-test_the_selected_row_offers_the_selections_own_action() {
-    assert_file_contains "$PAGE" 'UpdateStatus.selectionAction(root.selection.state, root.selection.label)' \
-        "the row's action comes from the selection, not from whatever card is showing"
-    assert_file_contains "$TIMELINE" 'selectAction !== null' "and the row reserves room only for an action it has"
-}
-
-test_the_timeline_names_the_available_group() {
-    assert_file_contains "$TIMELINE" 'qsTr("Available")' \
-        "an available version needs its own heading, or it reads as the installed one"
+test_the_divider_sits_above_the_rows_content() {
     # The row's own tap area has to sit under the content: declared after it, it covers the
-    # action strip and a press on "Update to X" toggles the selection off instead.
+    # action strip and a press on "Install this commit" closes the row instead.
     local mousearea content
-    mousearea="$(grep -n 'MouseArea {' "$TIMELINE" | cut -d: -f1 | tail -n 1)"
-    content="$(grep -n 'topMargin: row.isRelease ? 7 : 10' "$TIMELINE" | cut -d: -f1)"
+    mousearea="$(grep -n 'MouseArea {' "$HISTORY" | cut -d: -f1 | tail -n 1)"
+    content="$(grep -n 'leftMargin: Tokens.padding.largeIncreased' "$HISTORY" | cut -d: -f1 | tail -n 1)"
     if [[ -z "$mousearea" || -z "$content" ]] || ((mousearea > content)); then
         fail "the row's tap area must be declared before the content it sits under"
     fi
@@ -558,7 +630,7 @@ test_the_notification_counts_what_the_page_counts() {
 test_a_package_cannot_choose_a_version() {
     assert_file_contains "$PAGE" 'selectable: !UpdateChecker.packagedUpdate' \
         "the history is reference only for a package install"
-    assert_file_contains "$TIMELINE" 'root.selectable' "and the timeline honors that"
+    assert_file_contains "$HISTORY" 'property bool selectable: true' "and the history honours that"
 }
 
 test_the_page_reads_one_phase_model() {

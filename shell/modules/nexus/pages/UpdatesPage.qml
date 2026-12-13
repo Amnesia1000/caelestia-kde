@@ -31,8 +31,8 @@ PageBase {
     property bool launchFailed: false
     property bool awaitingStart: false
     property string backupError: ""
-    property bool timelineExpanded: false
-    property bool showInternal: false
+    property bool historyExpanded: false
+    property bool historyHousekeeping: false
     property bool detailsExpanded: false
 
     property bool configuredTerminalAvailable: true
@@ -49,14 +49,13 @@ PageBase {
         offBranch: UpdateChecker.localOffBranch
     })
 
-    readonly property var shown: UpdateModel.disclosure(root.entries, root.timelineExpanded, root.showInternal, 1)
-
     readonly property var selection: {
         const entry = UpdateModel.entryById(root.entries, root.selectedVersionId);
         return entry === null ? null : {
             id: entry.id,
             state: entry.state,
-            label: entry.label
+            label: entry.label,
+            subject: entry.isRelease ? "" : entry.title
         };
     }
 
@@ -66,31 +65,9 @@ PageBase {
     readonly property string notesText: root.preview !== null && root.preview.isRelease ? UpdateModel.formatNotes(root.preview.details) : ""
     readonly property string releaseUrl: root.preview !== null && root.preview.isRelease ? root.preview.url : ""
 
-    readonly property var readableCommits: {
-        const out = [];
-        for (let i = 0; i < root.entries.length; i++) {
-            const entry = root.entries[i];
-            if (entry.state !== "available" || entry.isRelease || entry.isMerge)
-                continue;
-            if (UpdateModel.isInternal(entry))
-                continue;
-            out.push(entry);
-        }
-        return out;
-    }
+    readonly property string notesTitle: qsTr("What's new")
 
-    readonly property string notesTitle: root.preview !== null && root.preview.isRelease ? qsTr("What's new") : qsTr("What changes")
-
-    readonly property string notesBody: {
-        if (root.notesText !== "")
-            return root.notesText;
-        const lines = [];
-        for (let i = 0; i < root.readableCommits.length && i < 3; i++)
-            lines.push("• " + root.readableCommits[i].title);
-        if (root.readableCommits.length > 3)
-            lines.push(qsTr("and %1 more").arg(root.readableCommits.length - 3));
-        return lines.join("\n");
-    }
+    readonly property string notesBody: root.notesText
 
     readonly property list<string> terminalCommand: root.configuredTerminalAvailable ? GlobalConfig.general.apps.terminal : ["konsole"]
     readonly property bool terminalAvailable: root.configuredTerminalAvailable || root.konsoleAvailable
@@ -145,7 +122,7 @@ PageBase {
         } else if (key === "defer") {
             root.deferUpdate();
         } else if (key === "details") {
-            root.detailsExpanded = true;
+            root.scrollToDetails();
         } else if (key === "logout") {
             root.logOut();
         } else if (key === "restart") {
@@ -160,6 +137,45 @@ PageBase {
     function checkNow(): void {
         root.launchFailed = false;
         UpdateChecker.checkNow();
+    }
+
+    function scrollToTop(): void {
+        root.flickable.contentY = 0;
+    }
+
+    function scrollTo(y): void {
+        const max = Math.max(0, root.flickable.contentHeight - root.flickable.height);
+        root.flickable.contentY = Math.max(0, Math.min(max, y));
+    }
+
+    function scrollToDetails(): void {
+        root.detailsExpanded = true;
+        Qt.callLater(function() {
+            root.scrollTo(detailsSection.mapToItem(root.flickable.contentItem, 0, 0).y - Tokens.padding.large);
+        });
+    }
+
+    function scrollToHero(): void {
+        root.scrollTo(0);
+    }
+
+    function maybeLoadMore(): void {
+        if (!root.historyExpanded)
+            return;
+        const wanted = Math.min(UpdateChecker.pendingCount, 50);
+        if (wanted <= 0 || UpdateChecker.loadedCommitCount >= wanted)
+            return;
+        if (!UpdateChecker.hasMoreCommits || UpdateChecker.loadingMoreCommits)
+            return;
+        UpdateChecker.loadMoreCommits();
+    }
+
+    function selectEntry(entryId): void {
+        const entry = UpdateModel.entryById(root.entries, entryId);
+        if (entry === null)
+            return;
+        root.selectedVersionId = entryId;
+        root.scrollToHero();
     }
 
     function deferUpdate(): void {
@@ -223,6 +239,13 @@ PageBase {
 
     title: qsTr("Updates")
 
+    Component.onCompleted: root.scrollToTop()
+
+    onVisibleChanged: {
+        if (root.visible)
+            root.scrollToTop();
+    }
+
     Item {
         visible: false
 
@@ -261,6 +284,15 @@ PageBase {
             function onCheckingUpdatesChanged(): void {
                 if (!UpdateChecker.checkingUpdates)
                     root.pendingBranch = "";
+            }
+
+            function onLoadingMoreCommitsChanged(): void {
+                if (!UpdateChecker.loadingMoreCommits)
+                    root.maybeLoadMore();
+            }
+
+            function onCommitsChanged(): void {
+                root.maybeLoadMore();
             }
 
             target: UpdateChecker
@@ -350,8 +382,35 @@ PageBase {
             onAction: key => root.runAction(key)
         }
 
+        UpdateIdentity {
+            Layout.fillWidth: true
+            heldUntilMs: root.status.heldUntilMs === undefined ? 0 : root.status.heldUntilMs
+        }
+
+        UpdateHistory {
+            Layout.fillWidth: true
+            entries: root.entries
+            channel: UpdateChecker.currentBranch
+            behindCount: UpdateChecker.pendingCount
+            expanded: root.historyExpanded
+            showHousekeeping: root.historyHousekeeping
+            selectable: !UpdateChecker.packagedUpdate
+            onInstallRequested: entryId => root.selectEntry(entryId)
+            onOpenUrl: url => Qt.openUrlExternally(url)
+            onExpandRequested: value => {
+                root.historyExpanded = value;
+                if (value)
+                    root.maybeLoadMore();
+            }
+            onHousekeepingRequested: value => {
+                root.historyHousekeeping = value;
+                root.maybeLoadMore();
+            }
+        }
+
         UpdateNotes {
             Layout.fillWidth: true
+            visible: UpdateChecker.versionSummaryMode
             title: root.notesTitle
             body: root.notesBody
             url: root.releaseUrl
@@ -364,6 +423,8 @@ PageBase {
         }
 
         UpdateDetails {
+            id: detailsSection
+
             expanded: root.detailsExpanded
             onToggled: root.detailsExpanded = !root.detailsExpanded
 
@@ -556,109 +617,6 @@ PageBase {
                                     backupFolderProcess.running = true;
                                 }
                             }
-                        }
-                    }
-                }
-
-                ConnectedRect {
-                    Layout.fillWidth: true
-                    first: true
-                    last: true
-                    implicitHeight: versions.implicitHeight + Tokens.padding.medium * 2
-
-                    ColumnLayout {
-                        id: versions
-
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.leftMargin: root.inset
-                        anchors.rightMargin: root.inset
-                        anchors.topMargin: Tokens.padding.medium
-                        spacing: Tokens.spacing.small
-
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: Tokens.spacing.extraSmall
-
-                            StyledText {
-                                Layout.fillWidth: true
-                                text: root.shown.isCommitList ? qsTr("Commit history") : qsTr("Version history")
-                                font: Tokens.font.body.small
-                                color: Colours.palette.m3onSurface
-                            }
-
-                            TextButton {
-                                visible: !root.timelineExpanded && root.shown.hiddenByCap > 0
-                                text: qsTr("More…")
-                                type: TextButton.Text
-                                font: NexusStyle.secondaryFont
-                                horizontalPadding: Tokens.padding.medium
-                                verticalPadding: Tokens.padding.extraSmall
-                                onClicked: root.timelineExpanded = true
-                            }
-
-                            TextButton {
-                                visible: root.timelineExpanded && root.shown.capped
-                                text: qsTr("Less")
-                                type: TextButton.Text
-                                font: NexusStyle.secondaryFont
-                                horizontalPadding: Tokens.padding.medium
-                                verticalPadding: Tokens.padding.extraSmall
-                                onClicked: root.timelineExpanded = false
-                            }
-
-                            TextButton {
-                                visible: root.shown.internalCount > 0
-                                text: root.showInternal ? qsTr("Hide internal") : qsTr("Internal (%1)").arg(root.shown.internalCount)
-                                type: TextButton.Text
-                                font: NexusStyle.secondaryFont
-                                horizontalPadding: Tokens.padding.medium
-                                verticalPadding: Tokens.padding.extraSmall
-                                onClicked: root.showInternal = !root.showInternal
-                            }
-                        }
-
-                        StyledText {
-                            Layout.fillWidth: true
-                            visible: UpdateChecker.packagedUpdate && root.shown.entries.length > 0
-                            text: qsTr("Your package manager chooses the version that gets installed, so this list is reference only")
-                            font: NexusStyle.secondaryFont
-                            color: Colours.palette.m3onSurfaceVariant
-                            wrapMode: Text.Wrap
-                        }
-
-                        UpdateTimeline {
-                            Layout.fillWidth: true
-                            visible: root.shown.entries.length > 0
-                            entries: root.shown.entries
-                            selectedId: root.selectedVersionId
-                            selectable: !UpdateChecker.packagedUpdate
-                            selectAction: root.selection !== null ? UpdateStatus.selectionAction(root.selection.state, root.selection.label) : null
-                            onEntryClicked: (entryId, entryState) => {
-                                root.selectedVersionId = root.selectedVersionId === entryId ? "" : entryId;
-                            }
-                            onActionRequested: key => root.runAction(key)
-                        }
-
-                        StyledText {
-                            Layout.fillWidth: true
-                            visible: !root.branchDataLoading && root.entries.length === 0
-                            text: qsTr("No history yet.")
-                            font: NexusStyle.secondaryFont
-                            color: Colours.palette.m3onSurfaceVariant
-                            wrapMode: Text.Wrap
-                        }
-
-                        TextButton {
-                            visible: root.shown.isCommitList && UpdateChecker.hasMoreCommits
-                            text: UpdateChecker.loadingMoreCommits ? qsTr("Loading…") : qsTr("Load older commits")
-                            type: TextButton.Text
-                            font: NexusStyle.secondaryFont
-                            horizontalPadding: Tokens.padding.medium
-                            verticalPadding: Tokens.padding.extraSmall
-                            disabled: UpdateChecker.loadingMoreCommits
-                            onClicked: UpdateChecker.loadMoreCommits()
                         }
                     }
                 }

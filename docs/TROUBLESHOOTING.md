@@ -1625,6 +1625,29 @@ the update never starts at all, the card offers **Run in terminal** and
 **Copy command** instead, and the backup under `~/.config/caelestia-update/backups`
 still holds the settings.
 
+### 10.8 Which build am I on
+
+The card under the status names the revision this shell is running: the channel, the
+short commit, what that commit changed, and when it was committed. **Copy hash** puts
+the full revision on the clipboard; **Compare** opens the whole diff on GitHub.
+
+```bash
+# What the shell believes it is running
+cat ~/.config/quickshell/caelestia/.current_commit
+
+# What was actually built into the installed files
+cat ~/.config/quickshell/caelestia/build-provenance.json | head -20
+```
+
+When those two disagree the page reports a failed install check and the updater rolls
+back, which is what "Stopped at verification (provenance)" means. **What changed** then
+lists the commits between your build and the newest one, with your build marked in the
+middle; a row opens in place to offer **Install this commit** and **View on GitHub**.
+
+If the card says **Newest known** instead of **Newest**, the last check could not reach
+GitHub, so the newest revision it reports is as old as the last successful check named
+beside it. That is a stale answer, not an error in your install.
+
 ## 11. Diagnostic Commands Reference
 
 ### System State Checks

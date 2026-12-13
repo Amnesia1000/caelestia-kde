@@ -460,7 +460,7 @@ class ShellSurfaceTests(unittest.TestCase):
             ROOT / "shell" / "modules" / "nexus" / "common" / "updateModel.js"
         ).read_text(encoding="utf-8")
         timeline = (
-            ROOT / "shell" / "modules" / "nexus" / "common" / "UpdateTimeline.qml"
+            ROOT / "shell" / "modules" / "nexus" / "common" / "UpdateHistory.qml"
         ).read_text(encoding="utf-8")
 
         self.assertIn(

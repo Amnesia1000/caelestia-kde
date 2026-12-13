@@ -8,6 +8,7 @@ import Quickshell.Io
 import Caelestia
 import Caelestia.Config
 import qs.services
+import "../modules/nexus/common/updateModel.js" as UpdateModel
 
 Singleton {
     id: root
@@ -30,6 +31,14 @@ Singleton {
     property string currentVersion: "unknown"
     property string previousVersion: "unknown"
     property string installedCommitHash: ""
+    readonly property var installedIdentity: UpdateModel.installedIdentity(root.commits, root.installedCommitHash)
+    readonly property var newestIdentity: root.versionSummaryMode ? null : UpdateModel.newestIdentity(root.commits)
+    readonly property string installedShort: {
+        if (root.installedIdentity !== null && root.installedIdentity !== undefined)
+            return root.installedIdentity.short;
+        return root.installedCommitHash.substring(0, 7);
+    }
+    readonly property int loadedCommitCount: root.commits.length
 
     property bool packagedUpdate: false
 
@@ -630,6 +639,7 @@ fi
                                     subject: tag,
                                     author: qsTr("GitHub release"),
                                     date: published ? new Date(published).toLocaleString(Qt.locale(), Locale.ShortFormat) : "",
+                                    dateMs: isNaN(publishedMs) ? 0 : publishedMs,
                                     details: body
                                 });
                                 parsedVersions.push(tag);
@@ -654,6 +664,7 @@ fi
                                 subject: tag,
                                 author: qsTr("Tag"),
                                 date: created ? new Date(created).toLocaleString(Qt.locale(), Locale.ShortFormat) : "",
+                                dateMs: isNaN(createdMs) ? 0 : createdMs,
                                 details: ""
                             });
                             parsedVersions.push(tag);
@@ -664,12 +675,14 @@ fi
                             parsedVersionSummaryMode = false;
                             const parentsField = (parts[6] || "").trim();
                             const parentCount = parentsField === "" ? 0 : parentsField.split(/\s+/).length;
+                            const parsedDate = Date.parse(parts[5]);
                             parsedCommits.push({
                                 hash: parts[2] || "",
                                 fullHash: parts[1] || "",
                                 subject: parts[3] || "",
                                 author: parts[4] || "",
-                                date: new Date(parts[5]).toLocaleString(Qt.locale(), Locale.ShortFormat),
+                                date: isNaN(parsedDate) ? "" : new Date(parsedDate).toLocaleString(Qt.locale(), Locale.ShortFormat),
+                                dateMs: isNaN(parsedDate) ? 0 : parsedDate,
                                 isMerge: parentCount > 1
                             });
                             if (line.startsWith("COMMIT\u001f"))
