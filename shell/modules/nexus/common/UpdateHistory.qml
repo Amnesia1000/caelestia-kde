@@ -90,7 +90,7 @@ Item {
         if (root.offBranch)
             return qsTr("Recent commits on %1").arg(root.channel);
         if (!root.versionMode && root.behindCount > 0 && UpdateChecker.sinceTag !== "" && UpdateChecker.sinceCount > 0)
-            return qsTr("%1 commits past %2").arg(UpdateChecker.sinceCount).arg(UpdateChecker.sinceTag);
+            return qsTr("%1 commits since %2").arg(UpdateChecker.sinceCount).arg(UpdateChecker.sinceTag);
         if (root.behindCount > 0)
             return root.versionMode ? (root.behindCount === 1 ? qsTr("1 release since yours") : qsTr("%1 releases since yours").arg(root.behindCount)) : (root.behindCount === 1 ? qsTr("1 commit on %1 since your build").arg(root.channel) : qsTr("%1 commits on %2 since your build").arg(root.behindCount).arg(root.channel));
         return root.versionMode ? qsTr("No release newer than yours") : qsTr("Your build is the newest on %1").arg(root.channel);
@@ -108,10 +108,9 @@ Item {
             kinds.push(qsTr("%1 new").arg(counts.features));
         if (counts.fixes > 0)
             kinds.push(qsTr("%1 fixed").arg(counts.fixes));
-        if (counts.faster > 0)
-            kinds.push(qsTr("%1 faster").arg(counts.faster));
-        if (counts.other > 0)
-            kinds.push(qsTr("%1 other").arg(counts.other));
+        const other = counts.other + counts.faster;
+        if (other > 0)
+            kinds.push(qsTr("%1 other").arg(other));
         if (kinds.length > 0)
             parts.push(kinds.join(", "));
         return parts.join(" · ");
@@ -128,7 +127,7 @@ Item {
         if (!root.expanded) {
             if (root.wantedCount > 0) {
                 if (root.wantedCount > root.loadCap)
-                    return qsTr("Show the newest %1").arg(root.loadCap);
+                    return qsTr("Show newest %1").arg(root.loadCap);
                 return root.wantedCount === 1 ? qsTr("Show the newer commit") : qsTr("Show all %1").arg(root.wantedCount);
             }
             if (root.info.hiddenOlder > 0)
@@ -651,7 +650,7 @@ Item {
                             StyledText {
                                 width: parent.width
                                 visible: row.isOpen && row.areaText !== ""
-                                text: row.isOpen ? "— " + row.areaText : ""
+                                text: row.isOpen ? row.areaText : ""
                                 font: NexusStyle.secondaryFont
                                 color: Colours.palette.m3onSurfaceVariant
                                 elide: Text.ElideRight

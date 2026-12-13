@@ -1627,7 +1627,7 @@ still holds the settings.
 
 ### 10.8 Which build am I on
 
-The card under the status names the revision this shell is running: the channel, the
+The card below the status names the revision this shell is running: the channel, the
 short commit, what that commit changed, and when it was committed. **Copy hash** puts
 the full revision on the clipboard; **Compare** opens the whole diff on GitHub.
 
@@ -1639,14 +1639,13 @@ cat ~/.config/quickshell/caelestia/.current_commit
 cat ~/.config/quickshell/caelestia/build-provenance.json | head -20
 ```
 
-When those two disagree the page reports a failed install check and the updater rolls
-back, which is what "Stopped at verification (provenance)" means. **What changed** then
-lists the commits between your build and the newest one, with your build marked in the
-middle; a row opens in place to offer **Install this commit** and **View on GitHub**.
+When those two disagree, the updater rolls back and the page says
+`Stopped at verification (provenance)`. **What changed** then lists the commits
+between your build and the newest one, with your build marked in the middle. Open a
+row for **Install this commit** and **View on GitHub**.
 
-If the card says **Newest known** instead of **Newest**, the last check could not reach
-GitHub, so the newest revision it reports is as old as the last successful check named
-beside it. That is a stale answer, not an error in your install.
+If the card says **Newest known**, the last check could not reach GitHub. The revision
+it names is only as fresh as the last successful check beside it.
 
 **What changed** groups the list by day, marks the row where a release was cut, and folds
 each pull request into one row:
@@ -1658,11 +1657,12 @@ restore dock context font metrics         fe848782cf · 2 h ago · Solanaceae   
 
 Opening a merged row lists the commits that PR landed, the files it touched
 (`7 files · the bar, the dashboard`) and offers **View PR** and **View merge commit**.
-The line above the list counts what is in it — `62 changes since your build · 3 new,
-20 fixed, 39 other` — **Copy digest** puts that and the visible rows on the clipboard.
+The line above the list counts what is in it: `62 changes since your build · 3 new,
+20 fixed, 39 other`. **Copy digest** puts that line and the visible rows on the
+clipboard.
 
-There are no added/removed line counts, on purpose: the update clone is
-`--filter=blob:none`, so computing them would fetch file contents from GitHub for every
+The list shows file names, not added and removed counts. The clone is
+`--filter=blob:none`, so counting lines would fetch file contents from GitHub for every
 row. File names come from the trees the clone already has.
 
 ## 11. Diagnostic Commands Reference
