@@ -276,12 +276,22 @@ Item {
                                 parts.push(row.entry.author);
                             return parts.join(" · ");
                         }
+                        readonly property string detailText: {
+                            if (row.entry === null)
+                                return "";
+                            const parts = [];
+                            if (row.entry.author !== "" && !row.isRelease)
+                                parts.push(row.entry.author);
+                            if (row.entry.date !== "")
+                                parts.push(row.entry.date);
+                            return parts.join(" · ");
+                        }
                         readonly property bool canInstall: row.entry !== null && root.selectable && (row.isNewer || row.isRelease)
 
                         property bool hovered: false
 
                         width: list.width
-                        height: row.isDivider ? 42 : (row.isOpen ? 148 : 56)
+                        height: row.isDivider ? 42 : (row.isOpen ? 132 : 56)
 
                         activeFocusOnTab: !row.isDivider && root.selectable
 
@@ -447,11 +457,9 @@ Item {
                             StyledText {
                                 width: parent.width
                                 visible: row.isOpen && row.entry !== null
-                                text: row.isOpen && row.entry !== null ? row.entry.subject : ""
+                                text: row.isOpen && row.entry !== null ? row.detailText : ""
                                 font: NexusStyle.secondaryFont
                                 color: Colours.palette.m3onSurface
-                                wrapMode: Text.Wrap
-                                maximumLineCount: 2
                                 elide: Text.ElideRight
                             }
 
