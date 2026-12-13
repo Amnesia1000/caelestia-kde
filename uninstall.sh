@@ -641,6 +641,9 @@ kwriteconfig6 --file kwinrc --group "Plugins" --key "krohnkiteEnabled"          
 kwriteconfig6 --file kwinrc --group "Plugins" --key "kwin_workspace_trackerEnabled" "false" 2>/dev/null || true
 ok "Disabled KWin plugins: quickshell-kde-bridge, krohnkite, kwin_workspace_tracker"
 
+# The groups and the keys each one writes come from scripts/lib/kwin-rules.sh, the same
+# list the installer applies them from. Deleting the action key is what removes a rule: a
+# group left with only its match keys is empty as far as KWin is concerned.
 for rule_entry in "${CAELESTIA_RULE_KEYS[@]}"; do
     rule_group="${rule_entry%%|*}"
     for rule_key in ${rule_entry#*|}; do
