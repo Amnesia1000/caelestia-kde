@@ -6,7 +6,6 @@ import Caelestia.Config
 import qs.components
 import qs.components.controls
 import qs.services
-import qs.utils
 
 ConnectedRect {
     id: root
@@ -14,25 +13,34 @@ ConnectedRect {
     property string icon: ""
     property string label: ""
     property string subtext: ""
-    property string targetDock: "panel"
+    property var tabs: []
+    property string activeTab: tabs.length > 0 ? tabs[0].id : ""
     property bool paired: false
-    property bool showPair: true
-    property bool showReset: true
+    property bool showReset: false
+    property bool showTabs: true
     property var resetProperties: []
+    property string resetTooltip: root.paired ? qsTr("Reset all settings") : qsTr("Reset %1 settings").arg(root.activeTabLabel)
 
-    readonly property var activeConfig: root.targetDock === "bar" ? Config.bar.dock : Config.dockPanel
-    readonly property var activeGlobalConfig: root.targetDock === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel
-    readonly property bool isBarTarget: root.targetDock === "bar"
+    readonly property var activeTabObj: {
+        for (const t of root.tabs) {
+            if (t.id === root.activeTab)
+                return t;
+        }
+        return root.tabs[0] ?? ({});
+    }
+    readonly property string activeTabLabel: root.activeTabObj?.label ?? ""
+    readonly property var activeConfig: root.activeTabObj?.config ?? null
+    readonly property var activeGlobalConfig: root.activeTabObj?.globalConfig ?? null
     readonly property bool isDirty: {
         if (!root.showReset || !root.resetProperties || root.resetProperties.length === 0)
             return false;
         for (const p of root.resetProperties) {
-            const pName = typeof p === "string" ? p : p.panel;
-            const bName = typeof p === "string" ? p : p.bar;
             if (root.paired) {
-                if (root._propDirty(Config.dockPanel, pName) || root._propDirty(Config.bar.dock, bName))
-                    return true;
-            } else if (root._propDirty(root.activeConfig, root.isBarTarget ? bName : pName)) {
+                for (const t of root.tabs) {
+                    if (root._propDirty(t.config, root._propName(p, t.id)))
+                        return true;
+                }
+            } else if (root._propDirty(root.activeConfig, root._propName(p, root.activeTab))) {
                 return true;
             }
         }
@@ -40,12 +48,18 @@ ConnectedRect {
     }
 
     default property alias content: bodyLayout.data
+    property alias headerActions: headerActionsLayout.data
 
-    signal syncPair(string fromDock)
-    signal resetRequested(string targetDock)
+    signal resetRequested(string targetTab)
+
+    function _propName(propOrMap: var, tabId: string): string {
+        if (typeof propOrMap === "string")
+            return propOrMap;
+        return propOrMap?.[tabId] ?? "";
+    }
 
     function _propDirty(node: var, prop: string): bool {
-        if (!node)
+        if (!node || !prop)
             return false;
         const cur = node[prop];
         const def = node.descriptorFor(prop).defaultValue;
@@ -54,52 +68,66 @@ ConnectedRect {
         return cur !== def;
     }
 
-    function resetFor(panelProp: string, barProp: string): var {
-        const bProp = barProp || panelProp;
+    function resetFor(propOrMap: var): var {
         if (root.paired) {
-            const pNode = GlobalConfig.dockPanel;
-            const bNode = GlobalConfig.bar.dock;
             return {
-                customGet: () => root._propDirty(pNode, panelProp) || root._propDirty(bNode, bProp),
+                customGet: () => {
+                    for (const t of root.tabs) {
+                        if (root._propDirty(t.globalConfig, root._propName(propOrMap, t.id)))
+                            return true;
+                    }
+                    return false;
+                },
                 customDef: false,
                 customSet: () => {
-                    pNode.resetOption(panelProp);
-                    bNode.resetOption(bProp);
+                    for (const t of root.tabs) {
+                        const name = root._propName(propOrMap, t.id);
+                        if (t.globalConfig && name)
+                            t.globalConfig.resetOption(name);
+                    }
                 }
             };
         }
         return {
             node: root.activeGlobalConfig,
-            setting: root.isBarTarget ? bProp : panelProp
+            setting: root._propName(propOrMap, root.activeTab)
         };
     }
 
     function resetProps(props: var): void {
         if (root.paired) {
-            const panelNode = GlobalConfig.dockPanel;
-            const barNode = GlobalConfig.bar.dock;
-            for (const p of props) {
-                panelNode.resetOption(p.panel ?? p);
-                barNode.resetOption(p.bar ?? p);
+            for (const t of root.tabs) {
+                if (!t.globalConfig)
+                    continue;
+                for (const p of props) {
+                    const name = root._propName(p, t.id);
+                    if (name)
+                        t.globalConfig.resetOption(name);
+                }
             }
             return;
         }
-        const node = root.isBarTarget ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
-        for (const p of props)
-            node.resetOption(root.isBarTarget ? (p.bar ?? p) : (p.panel ?? p));
+        if (!root.activeGlobalConfig)
+            return;
+        for (const p of props) {
+            const name = root._propName(p, root.activeTab);
+            if (name)
+                root.activeGlobalConfig.resetOption(name);
+        }
     }
 
-    function setSetting(prop: string, value: var, barProp: string): void {
-        const bProp = barProp || prop;
+    function setSetting(propOrMap: var, value: var): void {
         if (root.paired) {
-            GlobalConfig.dockPanel[prop] = value;
-            GlobalConfig.bar.dock[bProp] = value;
+            for (const t of root.tabs) {
+                const name = root._propName(propOrMap, t.id);
+                if (t.globalConfig && name)
+                    t.globalConfig[name] = value;
+            }
             return;
         }
-        if (root.isBarTarget)
-            GlobalConfig.bar.dock[bProp] = value;
-        else
-            GlobalConfig.dockPanel[prop] = value;
+        const name = root._propName(propOrMap, root.activeTab);
+        if (root.activeGlobalConfig && name)
+            root.activeGlobalConfig[name] = value;
     }
 
     Layout.fillWidth: true
@@ -149,6 +177,7 @@ ConnectedRect {
             StyledRect {
                 id: scopeSwitcher
 
+                visible: root.showTabs && root.tabs.length > 1
                 enabled: !root.paired
                 opacity: enabled ? 1.0 : 0.45
                 color: Colours.palette.m3surfaceContainerHigh
@@ -163,43 +192,29 @@ ConnectedRect {
                     anchors.centerIn: parent
                     spacing: 2
 
-                    ScopeTab {
-                        label: qsTr("Panel")
-                        icon: "dock_to_bottom"
-                        selected: root.targetDock === "panel"
-                        onClicked: root.targetDock = "panel"
-                    }
+                    Repeater {
+                        model: root.tabs.length
 
-                    ScopeTab {
-                        label: qsTr("Bar")
-                        icon: "toolbar"
-                        selected: root.targetDock === "bar"
-                        onClicked: root.targetDock = "bar"
+                        ScopeTab {
+                            required property int index
+
+                            readonly property var tabData: root.tabs[index] ?? ({})
+
+                            label: tabData.label ?? ""
+                            icon: tabData.icon ?? ""
+                            selected: root.activeTab === tabData.id
+                            onClicked: root.activeTab = tabData.id
+                        }
                     }
                 }
             }
 
-            IconButton {
-                id: pairBtn
+            RowLayout {
+                id: headerActionsLayout
 
-                visible: root.showPair
-                type: IconButton.Text
-                isToggle: true
-                checked: root.paired
-                icon: root.paired ? "link" : "link_off"
-                font: Tokens.font.icon.medium
-                padding: Tokens.padding.extraSmall
-                onClicked: {
-                    root.paired = !root.paired;
-                    if (root.paired)
-                        root.syncPair(root.targetDock);
-                }
+                visible: children.length > 0
+                spacing: Tokens.spacing.extraSmall
                 Layout.alignment: Qt.AlignVCenter
-
-                Tooltip {
-                    target: pairBtn
-                    text: root.paired ? qsTr("Unlink Panel and Bar settings") : qsTr("Link Panel and Bar settings")
-                }
             }
 
             IconButton {
@@ -216,13 +231,13 @@ ConnectedRect {
                 onClicked: {
                     if (root.resetProperties && root.resetProperties.length > 0)
                         root.resetProps(root.resetProperties);
-                    root.resetRequested(root.targetDock);
+                    root.resetRequested(root.activeTab);
                 }
                 Layout.alignment: Qt.AlignVCenter
 
                 Tooltip {
                     target: resetBtn
-                    text: root.paired ? qsTr("Reset Panel and Bar settings") : qsTr("Reset %1 settings").arg(root.isBarTarget ? qsTr("Bar") : qsTr("Panel"))
+                    text: root.resetTooltip
                 }
             }
         }
@@ -270,6 +285,7 @@ ConnectedRect {
             spacing: Tokens.spacing.extraSmall
 
             MaterialIcon {
+                visible: tab.icon.length > 0
                 text: tab.icon
                 fill: tab.selected ? 1 : 0
                 fontStyle: Tokens.font.icon.small
