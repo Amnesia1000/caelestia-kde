@@ -86,16 +86,27 @@ Item {
     }
 
     readonly property string primaryControl: {
-        if (!root.expanded && root.info.hiddenNewer > 0)
-            return root.info.newerCount === 1 ? qsTr("Show the newer commit") : qsTr("Show all %1").arg(root.info.newerCount);
-        if (root.expanded && root.info.newerCount > root.limit)
-            return root.info.newerCount === 1 ? qsTr("Show the newer commit") : qsTr("Show newest %1").arg(root.limit);
-        if (root.info.hiddenOlder > 0)
-            return qsTr("Show %1 older").arg(root.info.hiddenOlder);
+        if (root.loading)
+            return qsTr("Loading…");
+        if (!root.expanded) {
+            if (root.wantedCount > 0) {
+                if (root.wantedCount > root.loadCap)
+                    return qsTr("Show the newest %1").arg(root.loadCap);
+                return root.wantedCount === 1 ? qsTr("Show the newer commit") : qsTr("Show all %1").arg(root.wantedCount);
+            }
+            if (root.info.hiddenOlder > 0)
+                return qsTr("Show %1 older").arg(root.info.hiddenOlder);
+            return "";
+        }
+        if (root.info.newerCount > root.limit)
+            return qsTr("Show newest %1").arg(root.limit);
         return "";
     }
 
     readonly property string housekeepingControl: root.showHousekeeping ? qsTr("Hide housekeeping") : qsTr("Show housekeeping (%1)").arg(root.info.housekeepingCount)
+    readonly property int wantedCount: Math.max(root.behindCount, root.info.newerCount)
+    readonly property int loadCap: 50
+    readonly property bool loading: UpdateChecker.loadingMoreCommits
 
     signal installRequested(string entryId)
     signal openUrl(string url)
@@ -119,16 +130,9 @@ Item {
     }
 
     function toggleControl(): void {
-        if (!root.expanded && root.info.hiddenNewer > 0) {
-            root.expandRequested(true);
+        if (root.loading)
             return;
-        }
-        if (root.expanded && root.info.newerCount > root.limit) {
-            root.expandRequested(false);
-            return;
-        }
-        if (root.info.hiddenOlder > 0)
-            root.expandRequested(true);
+        root.expandRequested(!root.expanded);
     }
 
     function toggleRow(entryId): void {
@@ -269,7 +273,7 @@ Item {
                         property bool hovered: false
 
                         width: list.width
-                        height: row.isDivider ? 42 : (row.isOpen ? 132 : 56)
+                        height: row.isDivider ? 42 : (row.isOpen ? 148 : 56)
 
                         activeFocusOnTab: !row.isDivider && root.selectable
 

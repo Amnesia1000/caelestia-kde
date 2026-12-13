@@ -279,7 +279,7 @@ test_the_history_is_reachable_by_keyboard_and_expands_in_place() {
     assert_file_contains "$HISTORY" 'activeFocusOnTab: !row.isDivider' "history rows are in the tab order"
     assert_file_contains "$HISTORY" 'Accessible.role: Accessible.ListItem' "and announce what they are"
     assert_file_contains "$HISTORY" 'Keys.onPressed' "Enter and Space open a row"
-    assert_file_contains "$HISTORY" 'row.isOpen ? 132 : 56' "an opened row grows in place"
+    assert_file_contains "$HISTORY" 'row.isOpen ? 148 : 56' "an opened row grows in place"
     assert_file_contains "$HISTORY" 'Column {' "and the column reflows around it"
     assert_file_not_contains "$HISTORY" 'Flickable' "the list scrolls with the page instead of inside it"
     assert_file_not_contains "$HISTORY" 'qsTr("Available")' "no unexplained group heading"

@@ -20,6 +20,7 @@ Item {
     readonly property var newest: UpdateChecker.newestIdentity
     readonly property bool versionMode: UpdateChecker.versionSummaryMode
     readonly property bool known: root.versionMode ? (UpdateChecker.currentVersion !== "unknown" && UpdateChecker.currentVersion !== "") : (root.identity !== null && root.identity !== undefined)
+    readonly property int behind: UpdateChecker.pendingCount
 
     readonly property string shortLabel: {
         if (root.versionMode)

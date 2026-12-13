@@ -244,7 +244,7 @@ function installedIdentity(commits, installedFullHash) {
         return {
             short: commit.hash || installedFullHash.substring(0, 7),
             fullHash: full,
-            subject: strippedSubject(commit.subject),
+            subject: commit.isMerge ? mergeSubject(commit.subject) : strippedSubject(commit.subject),
             author: commit.author || "",
             dateMs: commit.dateMs || 0
         };
@@ -261,7 +261,7 @@ function newestIdentity(commits) {
         return {
             short: commits[i].hash || "",
             fullHash: commits[i].fullHash,
-            subject: strippedSubject(commits[i].subject),
+            subject: commits[i].isMerge ? mergeSubject(commits[i].subject) : strippedSubject(commits[i].subject),
             author: commits[i].author || "",
             dateMs: commits[i].dateMs || 0
         };
