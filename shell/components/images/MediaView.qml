@@ -14,6 +14,7 @@ Item {
     property real speed: 1.0
     property bool playing: true
     property bool colourise: false
+    property color colouriseColor: Colours.palette.m3onSurface
     property int fillMode: Image.PreserveAspectFit
 
     readonly property string resolvedPath: root.path ? Paths.absolutePath(root.path) : ""
@@ -36,7 +37,7 @@ Item {
         layer.enabled: root.colourise && visible
 
         layer.effect: Colouriser {
-            colorizationColor: Colours.palette.m3onSurface
+            colorizationColor: root.colouriseColor
             sourceColor: "white"
         }
     }
@@ -53,7 +54,7 @@ Item {
         layer.enabled: root.colourise && visible
 
         layer.effect: Colouriser {
-            colorizationColor: Colours.palette.m3onSurface
+            colorizationColor: root.colouriseColor
             sourceColor: "white"
         }
     }
@@ -81,6 +82,12 @@ Item {
 
                 anchors.fill: parent
                 fillMode: root.fillMode === Image.PreserveAspectCrop ? VideoOutput.PreserveAspectCrop : VideoOutput.PreserveAspectFit
+                layer.enabled: root.colourise && videoLoader.visible
+
+                layer.effect: Colouriser {
+                    colorizationColor: root.colouriseColor
+                    sourceColor: "white"
+                }
             }
         }
     }

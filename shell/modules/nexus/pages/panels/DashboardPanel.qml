@@ -7,6 +7,7 @@ import M3Shapes
 import Caelestia.Config
 import qs.components
 import qs.components.controls
+import qs.components.filedialog
 import qs.services
 import qs.utils
 import qs.modules.nexus.common
@@ -74,6 +75,29 @@ PageBase {
             property int value: MaterialShape.Cookie12Sided
 
             text: qsTr("Cookie 12-Sided")
+        }
+    ]
+
+    readonly property list<MenuItem> mediaVisualItems: [
+        MenuItem {
+            property int value: DashboardMediaVisual.None
+
+            text: qsTr("None")
+        },
+        MenuItem {
+            property int value: DashboardMediaVisual.Media
+
+            text: qsTr("Custom media")
+        },
+        MenuItem {
+            property int value: DashboardMediaVisual.Shapes
+
+            text: qsTr("Shapes")
+        },
+        MenuItem {
+            property int value: DashboardMediaVisual.Vinyl
+
+            text: qsTr("Vinyl")
         }
     ]
 
@@ -181,22 +205,56 @@ PageBase {
                 onToggled: GlobalConfig.dashboard.showTerminal = checked
             }
 
+            SelectRow {
+                Layout.fillWidth: true
+                label: qsTr("Media visual")
+                subtext: qsTr("Item shown below media player")
+                fallbackIcon: "music_note"
+                fallbackText: qsTr("Custom media")
+                menuItems: root.mediaVisualItems
+                active: {
+                    for (let i = 0; i < root.mediaVisualItems.length; i++) {
+                        if (root.mediaVisualItems[i].value === Config.dashboard.mediaVisual)
+                            return root.mediaVisualItems[i];
+                    }
+                    return root.mediaVisualItems[1];
+                }
+                onSelected: item => {
+                    GlobalConfig.dashboard.mediaVisual = item.value;
+                    GlobalConfig.save();
+                }
+            }
+
             ToggleRow {
                 Layout.fillWidth: true
-                text: qsTr("Recolor media GIF")
-                subtext: qsTr("Apply system theme colors to the media GIF")
+                visible: Config.dashboard.mediaVisual === DashboardMediaVisual.Media
+                text: qsTr("Recolor custom media")
+                subtext: qsTr("Apply system theme colors to the custom media")
                 reset: ({ node: GlobalConfig.dashboard, setting: "colorizeMediaGif" })
                 checked: Config.dashboard.colorizeMediaGif
                 onToggled: GlobalConfig.dashboard.colorizeMediaGif = checked
             }
 
-            ToggleRow {
+            NavRow {
                 Layout.fillWidth: true
-                text: qsTr("Material shapes")
-                subtext: qsTr("Replace the media GIF with audio-reactive material shapes")
-                reset: ({ node: GlobalConfig.dashboard, setting: "useMediaShapes" })
-                checked: Config.dashboard.useMediaShapes
-                onToggled: GlobalConfig.dashboard.useMediaShapes = checked
+                visible: Config.dashboard.mediaVisual === DashboardMediaVisual.Media
+                icon: "perm_media"
+                label: qsTr("Media file")
+                status: Config.paths.mediaGif ? Config.paths.mediaGif.split("/").pop() : qsTr("Select a media file...")
+                reset: ({ node: GlobalConfig.paths, setting: "mediaGif" })
+                onClicked: mediaGifDialog.open()
+
+                FileDialog {
+                    id: mediaGifDialog
+
+                    title: qsTr("Select media file")
+                    filterLabel: qsTr("Media files (Images, GIFs, Videos)")
+                    filters: [...Images.validImageExtensions, ...Images.validVideoExtensions]
+                    onAccepted: path => {
+                        GlobalConfig.paths.mediaGif = path;
+                        GlobalConfig.save();
+                    }
+                }
             }
 
             ToggleRow {

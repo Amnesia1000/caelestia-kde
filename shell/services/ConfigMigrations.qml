@@ -84,6 +84,15 @@ Singleton {
         workspaces.resetOption("useIcon");
     }
 
+    function migrateDashboardMediaVisual(): void {
+        const dashboard = GlobalConfig.dashboard;
+        if (!dashboard.isOverride("useMediaShapes"))
+            return;
+
+        dashboard.mediaVisual = dashboard.useMediaShapes ? DashboardMediaVisual.Shapes : DashboardMediaVisual.Media;
+        dashboard.resetOption("useMediaShapes");
+    }
+
     function migrateQuickToggles(): void {
         const utilities = GlobalConfig.utilities;
         if (!utilities.isOverride("quickToggles"))
@@ -202,6 +211,7 @@ Singleton {
 
     Component.onCompleted: {
         root.migrateWorkspaceDisplay();
+        root.migrateDashboardMediaVisual();
         root.migrateQuickToggles();
         root.migrateTemperatureUnits();
         root.migrateClockFormat();
