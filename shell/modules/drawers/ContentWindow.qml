@@ -955,29 +955,29 @@ StyledWindow {
         Region {
             x: root.edgeThicknessLeft
             y: root.edgeThicknessTop
-            width: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
             intersection: Intersection.Combine
         }
         Region {
             x: root.width - root.edgeThicknessRight - root.borderRounding
             y: root.edgeThicknessTop
-            width: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
             intersection: Intersection.Combine
         }
         Region {
             x: root.edgeThicknessLeft
             y: root.height - root.edgeThicknessBottom - root.borderRounding
-            width: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
             intersection: Intersection.Combine
         }
         Region {
             x: root.width - root.edgeThicknessRight - root.borderRounding
             y: root.height - root.edgeThicknessBottom - root.borderRounding
-            width: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
             intersection: Intersection.Combine
         }
         // Cut 2px into the border at each corner so the arc's anti-aliased edge
@@ -992,33 +992,33 @@ StyledWindow {
             inRight: root.width - root.edgeThicknessRight - root.borderRounding
             inTop: root.edgeThicknessTop + root.borderRounding
             inBottom: root.height - root.edgeThicknessBottom - root.borderRounding
-            rTop: !bar.isIsland ? root.borderRounding + 2 : 0
-            rBottom: !bar.isIsland ? root.borderRounding + 2 : 0
-            rLeft: !bar.isIsland ? root.borderRounding + 2 : 0
-            rRight: !bar.isIsland ? root.borderRounding + 2 : 0
+            rTop: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
+            rBottom: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
+            rLeft: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
+            rRight: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
         }
         Region {
             x: 0; y: 0
-            width: (!bar.isIsland && GlobalConfig.appearance.blur) ? root.edgeThicknessLeft : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessLeft : 0
             height: root.height
             intersection: Intersection.Combine
         }
         Region {
             x: root.width - root.edgeThicknessRight; y: 0
-            width: (!bar.isIsland && GlobalConfig.appearance.blur) ? root.edgeThicknessRight : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessRight : 0
             height: root.height
             intersection: Intersection.Combine
         }
         Region {
             x: 0; y: 0
             width: root.width
-            height: (!bar.isIsland && GlobalConfig.appearance.blur) ? root.edgeThicknessTop : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessTop : 0
             intersection: Intersection.Combine
         }
         Region {
             x: 0; y: root.height - root.edgeThicknessBottom
             width: root.width
-            height: (!bar.isIsland && GlobalConfig.appearance.blur) ? root.edgeThicknessBottom : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessBottom : 0
             intersection: Intersection.Combine
         }
         BlurMask {
