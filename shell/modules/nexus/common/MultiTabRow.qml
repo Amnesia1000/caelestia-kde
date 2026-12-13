@@ -37,10 +37,10 @@ ConnectedRect {
         for (const p of root.resetProperties) {
             if (root.paired) {
                 for (const t of root.tabs) {
-                    if (root._propDirty(t.config, root._propName(p, t.id)))
+                    if (root._entryDirty(p, t))
                         return true;
                 }
-            } else if (root._propDirty(root.activeConfig, root._propName(p, root.activeTab))) {
+            } else if (root._entryDirty(p, root.activeTabObj)) {
                 return true;
             }
         }
@@ -55,7 +55,30 @@ ConnectedRect {
     function _propName(propOrMap: var, tabId: string): string {
         if (typeof propOrMap === "string")
             return propOrMap;
+        if (propOrMap?.tab !== undefined)
+            return propOrMap.tab === tabId ? (propOrMap.prop ?? "") : "";
         return propOrMap?.[tabId] ?? "";
+    }
+
+    function _entryDirty(entry: var, tabObj: var): bool {
+        if (!tabObj)
+            return false;
+        const name = root._propName(entry, tabObj.id);
+        if (!name)
+            return false;
+        const node = (typeof entry === "object" && entry?.node) ? entry.node : tabObj.config;
+        return root._propDirty(node, name);
+    }
+
+    function _resetEntry(entry: var, tabObj: var): void {
+        if (!tabObj)
+            return;
+        const name = root._propName(entry, tabObj.id);
+        if (!name)
+            return;
+        const globalNode = (typeof entry === "object" && entry?.globalNode) ? entry.globalNode : tabObj.globalConfig;
+        if (globalNode)
+            globalNode.resetOption(name);
     }
 
     function _propDirty(node: var, prop: string): bool {
@@ -97,23 +120,13 @@ ConnectedRect {
     function resetProps(props: var): void {
         if (root.paired) {
             for (const t of root.tabs) {
-                if (!t.globalConfig)
-                    continue;
-                for (const p of props) {
-                    const name = root._propName(p, t.id);
-                    if (name)
-                        t.globalConfig.resetOption(name);
-                }
+                for (const p of props)
+                    root._resetEntry(p, t);
             }
             return;
         }
-        if (!root.activeGlobalConfig)
-            return;
-        for (const p of props) {
-            const name = root._propName(p, root.activeTab);
-            if (name)
-                root.activeGlobalConfig.resetOption(name);
-        }
+        for (const p of props)
+            root._resetEntry(p, root.activeTabObj);
     }
 
     function setSetting(propOrMap: var, value: var): void {

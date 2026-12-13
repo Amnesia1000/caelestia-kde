@@ -1093,65 +1093,52 @@ QtObject {
             subPage: "dashboard"
         },
         {
-            label: qsTr("Dashboard profile picture shape"),
-            description: qsTr("Choose the shape of the profile picture on the dashboard"),
+            label: qsTr("Hover trigger depth"),
+            description: qsTr("Distance in from the screen edge that opens the dashboard"),
+            section: qsTr("Dashboard"),
+            pageIdx: 2,
+            subPage: "dashboard"
+        },
+        {
+            label: qsTr("Hover trigger width"),
+            description: qsTr("How much of the top edge opens the dashboard, as a percentage of its width"),
+            section: qsTr("Dashboard"),
+            pageIdx: 2,
+            subPage: "dashboard"
+        },
+        {
+            label: qsTr("Drag threshold"),
+            description: qsTr("Pixels dragged before the dashboard opens"),
+            section: qsTr("Dashboard"),
+            pageIdx: 2,
+            subPage: "dashboard"
+        },
+        {
+            label: qsTr("Enable Tab"),
+            section: qsTr("Dashboard"),
+            pageIdx: 2,
+            subPage: "dashboard"
+        },
+        {
+            label: qsTr("Profile picture shape"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
             label: qsTr("Show clock seconds"),
-            description: qsTr("Display seconds below the clock in the dashboard"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
-            label: qsTr("Dashboard"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Media"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Performance"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Weather"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Notes"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Terminal"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Media visual"),
-            description: qsTr("Item shown below media player"),
+            label: qsTr("Media player flair"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
             label: qsTr("Recolor custom media"),
-            description: qsTr("Apply system theme colors to the custom media"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
@@ -1163,20 +1150,19 @@ QtObject {
             subPage: "dashboard"
         },
         {
-            label: qsTr("Ambient color mode"),
+            label: qsTr("Welcome message"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
-            label: qsTr("Ambient glow opacity"),
+            label: qsTr("Glow opacity"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
-            label: qsTr("Welcome splash"),
-            description: qsTr("Show a welcome message on the dashboard"),
+            label: qsTr("Update interval (ms)"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
@@ -1218,36 +1204,25 @@ QtObject {
             subPage: "dashboard"
         },
         {
-            label: qsTr("Hover trigger depth"),
-            description: qsTr("Distance in from the screen edge that opens the dashboard"),
+            label: qsTr("Update interval (s)"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
-            label: qsTr("Hover trigger width"),
-            description: qsTr("How much of the top edge opens the dashboard, as a percentage of its width"),
+            label: qsTr("Weather"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
-            label: qsTr("Drag threshold"),
-            description: qsTr("Pixels dragged before the dashboard opens"),
+            label: qsTr("Notes"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
         },
         {
-            label: qsTr("Media refresh"),
-            description: qsTr("How often the media position updates (ms)"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("System stats refresh"),
-            description: qsTr("CPU, memory and GPU update interval (seconds)"),
+            label: qsTr("Terminal"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
