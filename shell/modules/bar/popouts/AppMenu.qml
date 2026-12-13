@@ -73,6 +73,38 @@ ColumnLayout {
         return (Kwin.windowList || []).filter(w => w && (w.class === root.appClass || (root.desktopEntry && Kwin.windowMatchesApp(w, [root.desktopEntry.id]))));
     }
     readonly property bool hasMultipleWindows: allAppWindows.length > 1
+    readonly property var openApps: {
+        const list = Kwin.windowList || [];
+        const groups = {};
+        const order = [];
+        const activeKey = (root.desktopEntry?.id || root.appClass || "").toLowerCase();
+        for (let i = 0; i < list.length; i++) {
+            const w = list[i];
+            if (!w || !w.class)
+                continue;
+            const entry = DesktopEntries.heuristicLookup(w.class);
+            const key = (entry?.id || w.class).toLowerCase();
+            if (!groups[key]) {
+                const name = entry?.name || w.class;
+                const icon = entry
+                    ? (WinIcons.sourceFor(entry, w.class, w.iconName ?? "", w.pid ?? 0) || Icons.getAppIcon(w.class, "application-x-executable"))
+                    : (WinIcons.sourceForClient(w) || Icons.getAppIcon(w.class, "application-x-executable"));
+                groups[key] = {
+                    key: key,
+                    name: name,
+                    iconSource: icon,
+                    entry: entry,
+                    primaryAddress: w.address,
+                    count: 1,
+                    isCurrent: root.hasActiveWindow && key === activeKey
+                };
+                order.push(groups[key]);
+            } else {
+                groups[key].count += 1;
+            }
+        }
+        return order;
+    }
     readonly property bool hasNativeMenu: Boolean(activeWindow?.menuService && activeWindow?.menuObject)
     readonly property int currentWsId: {
         if (root.activeWindow?.workspace?.id !== undefined && root.activeWindow.workspace.id !== -1)
@@ -767,6 +799,103 @@ ColumnLayout {
                                 onClicked: mouse => {
                                     mouse.accepted = true;
                                     Kwin.closeWindow(winRow.modelData.address);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    StyledRect {
+        Layout.fillWidth: true
+        implicitHeight: openAppsCol.implicitHeight + Tokens.padding.medium * 2 * root.scaleOffset
+        radius: Tokens.rounding.medium * root.scaleOffset
+        color: Colours.tPalette.m3surfaceContainer
+        visible: root.openApps.length > (root.hasActiveWindow ? 1 : 0)
+
+        ColumnLayout {
+            id: openAppsCol
+
+            anchors.fill: parent
+            anchors.margins: Tokens.padding.medium * root.scaleOffset
+            spacing: Tokens.spacing.extraSmall * root.scaleOffset
+
+            StyledText {
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+                text: qsTr("Open apps (%1)").arg(root.openApps.length)
+                color: Colours.palette.m3onSurfaceVariant
+                font: Tokens.font.label.builders.medium.size(Tokens.font.label.medium.pointSize * root.fontScale).build()
+            }
+
+            Repeater {
+                model: ScriptModel {
+                    values: [...root.openApps]
+                }
+
+                delegate: StyledRect {
+                    id: appRow
+
+                    required property var modelData
+
+                    Layout.fillWidth: true
+                    implicitHeight: 36 * root.scaleOffset
+                    radius: Tokens.rounding.small * root.scaleOffset
+                    color: modelData?.isCurrent ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
+
+                    StateLayer {
+                        anchors.fill: parent
+                        radius: appRow.radius
+                        onClicked: {
+                            Kwin.focusWindow(appRow.modelData.primaryAddress);
+                            root.popouts.hasCurrent = false;
+                        }
+                    }
+
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: Tokens.padding.small * root.scaleOffset
+                        anchors.rightMargin: Tokens.padding.small * root.scaleOffset
+                        spacing: Tokens.spacing.small * root.scaleOffset
+
+                        IconImage {
+                            Layout.preferredWidth: 18 * root.scaleOffset
+                            Layout.preferredHeight: 18 * root.scaleOffset
+                            source: appRow.modelData?.iconSource ?? ""
+                            asynchronous: true
+                        }
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: appRow.modelData?.name ?? ""
+                            font: Tokens.font.body.builders.small.size(Tokens.font.body.small.pointSize * root.fontScale).build()
+                            color: appRow.modelData?.isCurrent ? Colours.palette.m3primary : Colours.palette.m3onSurface
+                            elide: Text.ElideRight
+                        }
+
+                        StyledText {
+                            visible: (appRow.modelData?.count ?? 0) > 1
+                            text: String(appRow.modelData?.count ?? "")
+                            font: Tokens.font.label.builders.small.size(Tokens.font.label.small.pointSize * root.fontScale).build()
+                            color: Colours.palette.m3onSurfaceVariant
+                        }
+
+                        MaterialIcon {
+                            visible: Boolean(appRow.modelData?.entry)
+                            text: "add"
+                            color: Colours.palette.m3onSurfaceVariant
+                            fontStyle: Tokens.font.icon.builders.small.size(16 * root.scaleOffset).build()
+
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: mouse => {
+                                    mouse.accepted = true;
+                                    if (appRow.modelData?.entry)
+                                        Launch.launchEntry(appRow.modelData.entry);
+                                    root.popouts.hasCurrent = false;
                                 }
                             }
                         }
