@@ -389,7 +389,7 @@ PageBase {
 
         signal syncRequested(string fromTab)
 
-        type: IconButton.Text
+        type: row.isActionFocused(pairBtn) ? IconButton.Tonal : IconButton.Text
         isToggle: true
         checked: row.paired
         icon: row.paired ? "link" : "link_off"

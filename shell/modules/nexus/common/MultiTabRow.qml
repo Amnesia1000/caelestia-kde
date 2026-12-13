@@ -47,10 +47,20 @@ ConnectedRect {
         return false;
     }
 
+    readonly property bool isNavContainer: true
+
     default property alias content: bodyLayout.data
     property alias headerActions: headerActionsLayout.data
 
     signal resetRequested(string targetTab)
+
+    function isActionFocused(item: var): bool {
+        if (!headerNav.isSelected || !item)
+            return false;
+        const targets = headerNav._targets();
+        const idx = targets.findIndex(t => t.type === "action" && t.item === item);
+        return idx >= 0 && headerNav.subIndex === idx;
+    }
 
     function _propName(propOrMap: var, tabId: string): string {
         if (typeof propOrMap === "string")
@@ -153,104 +163,183 @@ ConnectedRect {
         anchors.margins: Tokens.padding.large
         spacing: Tokens.spacing.medium
 
-        RowLayout {
+        StyledRect {
+            id: headerNav
+
+            readonly property bool navigable: (root.showTabs && root.tabs.length > 1 && !root.paired) || headerActionsLayout.visible || (root.showReset && root.isDirty)
+            property bool isSelected: false
+            property int subIndex: 0
+
+            function _targets(): var {
+                const list = [];
+                if (root.showTabs && root.tabs.length > 1 && !root.paired) {
+                    for (let i = 0; i < root.tabs.length; i++)
+                        list.push({ type: "tab", index: i });
+                }
+                for (let i = 0; i < headerActionsLayout.children.length; i++) {
+                    const child = headerActionsLayout.children[i];
+                    if (child.visible && child.enabled !== false)
+                        list.push({ type: "action", item: child });
+                }
+                if (root.showReset && root.isDirty)
+                    list.push({ type: "reset" });
+                return list;
+            }
+
+            function stepLeft(): bool {
+                const targets = _targets();
+                if (targets.length === 0)
+                    return false;
+                subIndex = (subIndex - 1 + targets.length) % targets.length;
+                return true;
+            }
+
+            function stepRight(): bool {
+                const targets = _targets();
+                if (targets.length === 0)
+                    return false;
+                subIndex = (subIndex + 1) % targets.length;
+                return true;
+            }
+
+            function activate(): void {
+                const targets = _targets();
+                if (targets.length === 0)
+                    return;
+                const idx = Math.max(0, Math.min(subIndex, targets.length - 1));
+                const t = targets[idx];
+                if (t.type === "tab")
+                    root.activeTab = root.tabs[t.index].id;
+                else if (t.type === "action" && typeof t.item?.clicked === "function")
+                    t.item.clicked();
+                else if (t.type === "reset")
+                    resetBtn.clicked();
+            }
+
+            onIsSelectedChanged: {
+                if (!isSelected)
+                    return;
+                const targets = _targets();
+                const tabIdx = targets.findIndex(t => t.type === "tab" && root.tabs[t.index]?.id === root.activeTab);
+                subIndex = tabIdx >= 0 ? tabIdx : 0;
+            }
+
             Layout.fillWidth: true
-            spacing: Tokens.spacing.medium
+            implicitHeight: headerRow.implicitHeight + Tokens.padding.extraSmall * 2
+            radius: Tokens.rounding.medium
+            color: headerNav.isSelected ? Colours.layer(Colours.palette.m3surfaceContainerHigh, 2) : "transparent"
 
-            MaterialIcon {
-                visible: root.icon.length > 0
-                text: root.icon
-                color: Colours.palette.m3primary
-                fontStyle: Tokens.font.icon.large
-                Layout.alignment: Qt.AlignVCenter
-            }
+            RowLayout {
+                id: headerRow
 
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 2
+                anchors.fill: parent
+                anchors.margins: Tokens.padding.extraSmall
+                spacing: Tokens.spacing.medium
 
-                StyledText {
-                    Layout.fillWidth: true
-                    text: root.label
-                    font: Tokens.font.body.large
-                    color: Colours.palette.m3onSurface
-                    elide: Text.ElideRight
+                MaterialIcon {
+                    visible: root.icon.length > 0
+                    text: root.icon
+                    color: Colours.palette.m3primary
+                    fontStyle: Tokens.font.icon.large
+                    Layout.alignment: Qt.AlignVCenter
                 }
 
-                StyledText {
+                ColumnLayout {
                     Layout.fillWidth: true
-                    visible: root.subtext.length > 0
-                    text: root.subtext
-                    font: Tokens.font.body.small
-                    color: Colours.palette.m3onSurfaceVariant
-                    wrapMode: Text.WordWrap
-                }
-            }
-
-            StyledRect {
-                id: scopeSwitcher
-
-                visible: root.showTabs && root.tabs.length > 1
-                enabled: !root.paired
-                opacity: enabled ? 1.0 : 0.45
-                color: Colours.palette.m3surfaceContainerHigh
-                radius: Tokens.rounding.full
-                implicitWidth: scopeRow.implicitWidth + Tokens.padding.extraSmall * 2
-                implicitHeight: scopeRow.implicitHeight + Tokens.padding.extraSmall * 2
-                Layout.alignment: Qt.AlignVCenter
-
-                RowLayout {
-                    id: scopeRow
-
-                    anchors.centerIn: parent
                     spacing: 2
 
-                    Repeater {
-                        model: root.tabs.length
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: root.label
+                        font: Tokens.font.body.large
+                        color: Colours.palette.m3onSurface
+                        elide: Text.ElideRight
+                    }
 
-                        ScopeTab {
-                            required property int index
+                    StyledText {
+                        Layout.fillWidth: true
+                        visible: root.subtext.length > 0
+                        text: root.subtext
+                        font: Tokens.font.body.small
+                        color: Colours.palette.m3onSurfaceVariant
+                        wrapMode: Text.WordWrap
+                    }
+                }
 
-                            readonly property var tabData: root.tabs[index] ?? ({})
+                StyledRect {
+                    id: scopeSwitcher
 
-                            label: tabData.label ?? ""
-                            icon: tabData.icon ?? ""
-                            selected: root.activeTab === tabData.id
-                            onClicked: root.activeTab = tabData.id
+                    visible: root.showTabs && root.tabs.length > 1
+                    enabled: !root.paired
+                    opacity: enabled ? 1.0 : 0.45
+                    color: Colours.palette.m3surfaceContainerHigh
+                    radius: Tokens.rounding.full
+                    implicitWidth: scopeRow.implicitWidth + Tokens.padding.extraSmall * 2
+                    implicitHeight: scopeRow.implicitHeight + Tokens.padding.extraSmall * 2
+                    Layout.alignment: Qt.AlignVCenter
+
+                    RowLayout {
+                        id: scopeRow
+
+                        anchors.centerIn: parent
+                        spacing: 2
+
+                        Repeater {
+                            model: root.tabs.length
+
+                            ScopeTab {
+                                required property int index
+
+                                readonly property var tabData: root.tabs[index] ?? ({})
+                                readonly property bool focused: headerNav.isSelected && !root.paired && headerNav.subIndex === index
+
+                                label: tabData.label ?? ""
+                                icon: tabData.icon ?? ""
+                                selected: root.activeTab === tabData.id
+                                border.width: focused ? 2 : 0
+                                border.color: Colours.palette.m3primary
+                                onClicked: root.activeTab = tabData.id
+                            }
                         }
                     }
                 }
-            }
 
-            RowLayout {
-                id: headerActionsLayout
+                RowLayout {
+                    id: headerActionsLayout
 
-                visible: children.length > 0
-                spacing: Tokens.spacing.extraSmall
-                Layout.alignment: Qt.AlignVCenter
-            }
-
-            IconButton {
-                id: resetBtn
-
-                visible: root.showReset
-                opacity: root.isDirty ? 1 : 0
-                disabled: !root.isDirty
-                activeFocusOnTab: root.isDirty
-                type: IconButton.Text
-                icon: "restore"
-                font: Tokens.font.icon.medium
-                padding: Tokens.padding.extraSmall
-                onClicked: {
-                    if (root.resetProperties && root.resetProperties.length > 0)
-                        root.resetProps(root.resetProperties);
-                    root.resetRequested(root.activeTab);
+                    visible: children.length > 0
+                    spacing: Tokens.spacing.extraSmall
+                    Layout.alignment: Qt.AlignVCenter
                 }
-                Layout.alignment: Qt.AlignVCenter
 
-                Tooltip {
-                    target: resetBtn
-                    text: root.resetTooltip
+                IconButton {
+                    id: resetBtn
+
+                    readonly property int _targetIndex: {
+                        const targets = headerNav._targets();
+                        return targets.findIndex(t => t.type === "reset");
+                    }
+                    readonly property bool isNavFocused: headerNav.isSelected && _targetIndex >= 0 && headerNav.subIndex === _targetIndex
+
+                    visible: root.showReset
+                    opacity: root.isDirty ? 1 : 0
+                    disabled: !root.isDirty
+                    activeFocusOnTab: root.isDirty
+                    type: isNavFocused ? IconButton.Tonal : IconButton.Text
+                    icon: "restore"
+                    font: Tokens.font.icon.medium
+                    padding: Tokens.padding.extraSmall
+                    onClicked: {
+                        if (root.resetProperties && root.resetProperties.length > 0)
+                            root.resetProps(root.resetProperties);
+                        root.resetRequested(root.activeTab);
+                    }
+                    Layout.alignment: Qt.AlignVCenter
+
+                    Tooltip {
+                        target: resetBtn
+                        text: root.resetTooltip
+                    }
                 }
             }
         }

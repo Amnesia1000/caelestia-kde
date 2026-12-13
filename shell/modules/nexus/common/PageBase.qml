@@ -57,7 +57,16 @@ ColumnLayout {
             return;
         }
 
-        const isRow = (typeof item.clicked === "function" && item.parent !== null) ||
+        if (item.isNavContainer) {
+            if (item.children) {
+                for (let i = 0; i < item.children.length; i++)
+                    collectItems(item.children[i], list);
+            }
+            return;
+        }
+
+        const isRow = (typeof item.activate === "function") ||
+                      (typeof item.clicked === "function" && item.parent !== null) ||
                       (typeof item.toggle === "function") ||
                       (typeof item.toggled === "function") ||
                       (item.first !== undefined && item.last !== undefined) ||
@@ -76,7 +85,7 @@ ColumnLayout {
         const isSectionHeader = item.font !== undefined && item.text !== undefined &&
                                 typeof item.clicked !== "function" && typeof item.toggle !== "function";
 
-        if (isRow && !isContainer && !isSectionHeader) {
+        if (isRow && item.navigable !== false && !isContainer && !isSectionHeader) {
             list.push(item);
             return;
         }
