@@ -486,24 +486,29 @@ Item {
         StyledRect {
             id: countBadge
 
-            readonly property int badgeHeight: Math.max(12, Math.round(root.iconSize * root.currentScale * 0.55))
-            readonly property int dotSize: Math.max(6, Math.round(badgeHeight * 0.75))
+            readonly property int badgeMaxHeight: Math.max(12, Math.round(root.iconSize * root.maxMag * 0.55))
+            readonly property int dotMaxSize: Math.max(6, Math.round(badgeMaxHeight * 0.75))
             readonly property bool asDot: (delegateItem.badge?.count ?? 0) <= 0
+            readonly property real badgeScale: root.currentScale / root.maxMag
 
             visible: root.showBadges && (delegateItem.badge?.countVisible ?? false)
             color: Colours.palette.m3error
             radius: Tokens.rounding.full
-            width: asDot ? dotSize : Math.max(badgeHeight, badgeLabel.implicitWidth + Tokens.padding.extraSmall)
-            height: asDot ? dotSize : badgeHeight
+            width: asDot ? dotMaxSize : Math.max(badgeMaxHeight, Math.ceil(badgeLabel.implicitWidth + badgeMaxHeight * 0.55))
+            height: asDot ? dotMaxSize : badgeMaxHeight
+            transformOrigin: Item.TopRight
+            scale: badgeScale
             anchors.right: iconContainer.right
             anchors.top: iconContainer.top
-            anchors.rightMargin: Math.round((iconContainer.width - root.iconSize * root.currentScale) / 2) - Math.round(height * 0.25)
-            anchors.topMargin: Math.round((iconContainer.height - root.iconSize * root.currentScale) / 2) - Math.round(height * 0.25)
+            anchors.rightMargin: Math.round((iconContainer.width - root.iconSize * root.currentScale) / 2) - Math.round(height * badgeScale * 0.25)
+            anchors.topMargin: Math.round((iconContainer.height - root.iconSize * root.currentScale) / 2) - Math.round(height * badgeScale * 0.25)
 
             Text {
                 id: badgeLabel
 
-                anchors.centerIn: parent
+                anchors.fill: parent
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
                 visible: !countBadge.asDot
                 text: {
                     const count = delegateItem.badge?.count ?? 0;
@@ -512,7 +517,7 @@ Item {
                     return `${count}`;
                 }
                 color: Colours.palette.m3onError
-                font: Tokens.font.label.builders.small.size(Math.max(6, Math.round(countBadge.badgeHeight * 0.62))).weight(Font.DemiBold).build()
+                font: Tokens.font.label.builders.small.size(Math.max(6, Math.round(countBadge.badgeMaxHeight * 0.62))).weight(Font.DemiBold).build()
             }
         }
 
