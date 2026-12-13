@@ -81,12 +81,14 @@ ColumnLayout {
     onAppNamesChanged: root.loadRecents()
     Component.onCompleted: root.loadRecents()
 
-    width: 200 * scaleOffset
-    implicitWidth: 200 * scaleOffset
+    implicitWidth: Math.max(200 * scaleOffset, cardRect.visible ? cardRect.implicitWidth : 0)
     spacing: Tokens.spacing.medium * scaleOffset
 
     StyledRect {
+        id: cardRect
+
         Layout.fillWidth: true
+        implicitWidth: cardLayout.implicitWidth + Tokens.padding.medium * 2 * root.scaleOffset
         implicitHeight: cardLayout.implicitHeight + Tokens.padding.medium * 2 * root.scaleOffset
         radius: Tokens.rounding.medium * root.scaleOffset
         color: Colours.tPalette.m3surfaceContainer
@@ -247,6 +249,7 @@ ColumnLayout {
         signal activated
 
         Layout.fillWidth: true
+        implicitWidth: actionLabel.implicitWidth
         implicitHeight: actionLabel.implicitHeight
         radius: Tokens.rounding.full
         color: "transparent"
