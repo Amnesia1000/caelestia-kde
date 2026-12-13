@@ -322,7 +322,7 @@ StyledWindow {
         anchors.fill: parent
         visible: active || opacity > 0
         layer.enabled: visible
-        opacity: (visibilities.overview && wallpaperLoader.status === Loader.Ready) ? 1 : 0
+        opacity: (visibilities.overview && wallpaperLoader.item?.status === Image.Ready) ? 1 : 0
 
         Behavior on opacity { NumberAnimation { duration: animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
         Item {
@@ -390,19 +390,19 @@ StyledWindow {
 
             sourceItem: scaledWallpaperContainer
             anchors.fill: parent
-            hideSource: false
+            hideSource: !GlobalConfig.overview.disableWallpaperBlur
             visible: false
         }
         MultiEffect {
             anchors.fill: parent
             source: overviewWallpaperSource
             autoPaddingEnabled: false
-            maskEnabled: true
+            maskEnabled: GlobalConfig.overview.disableWallpaperBlur
             maskSource: ShaderEffectSource {
                 sourceItem: maskContainer
                 hideSource: true
             }
-            blurEnabled: GlobalConfig.appearance.blur && GlobalConfig.overview.enableOverviewBlur
+            blurEnabled: GlobalConfig.appearance.blur && (GlobalConfig.overview.enableOverviewBlur || !GlobalConfig.overview.disableWallpaperBlur)
             blurMax: 64
             blur: 1.0
         }
@@ -1166,7 +1166,7 @@ StyledWindow {
             deformMatrix: contextMenuBg.deformMatrix
         }
         BlurMask {
-            target: (visibilities.overview && !GlobalConfig.overview.disableWallpaperBlur) ? panels.overview : null
+            target: (visibilities.overview && !GlobalConfig.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
             contentItem: root.contentItem
             blurOffsetTop: root.blurOffsetTop
             blurOffsetBottom: root.blurOffsetBottom
