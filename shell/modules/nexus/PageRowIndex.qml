@@ -1156,6 +1156,12 @@ QtObject {
             subPage: "dashboard"
         },
         {
+            label: qsTr("Welcome message text"),
+            section: qsTr("Dashboard"),
+            pageIdx: 2,
+            subPage: "dashboard"
+        },
+        {
             label: qsTr("Glow opacity"),
             section: qsTr("Dashboard"),
             pageIdx: 2,

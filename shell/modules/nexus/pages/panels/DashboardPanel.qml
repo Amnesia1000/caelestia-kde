@@ -289,9 +289,21 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Welcome message")
-                        reset: ({ node: GlobalConfig.dashboard, setting: "showHyprlandSplash" })
-                        checked: Config.dashboard.showHyprlandSplash
-                        onToggled: GlobalConfig.dashboard.showHyprlandSplash = checked
+                        reset: ({ node: GlobalConfig.dashboard, setting: "showKdeSplash" })
+                        checked: Config.dashboard.showKdeSplash
+                        onToggled: GlobalConfig.dashboard.showKdeSplash = checked
+                    }
+
+                    TextFieldRow {
+                        Layout.fillWidth: true
+                        visible: Config.dashboard.showKdeSplash
+                        label: qsTr("Welcome message text")
+                        placeholderText: qsTr("Blank for default")
+                        value: Config.dashboard.welcomeMessage
+                        onEditingFinished: text => {
+                            GlobalConfig.dashboard.welcomeMessage = text;
+                            GlobalConfig.save();
+                        }
                     }
                 }
 
