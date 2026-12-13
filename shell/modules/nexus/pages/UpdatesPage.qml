@@ -642,13 +642,13 @@ PageBase {
                 }
             }
         }
-    }
 
-    UpdateConfirmDialog {
-        id: confirmDialog
+        UpdateConfirmDialog {
+            id: confirmDialog
 
-        toVersion: root.selection !== null ? root.selection.label : ""
-        fromVersion: UpdateChecker.currentVersion !== "unknown" ? UpdateChecker.currentVersion : ""
-        onConfirmed: root.launchUpdater()
+            toVersion: root.selection !== null ? root.selection.label : ""
+            fromVersion: UpdateChecker.currentVersion !== "unknown" ? UpdateChecker.currentVersion : ""
+            onConfirmed: root.launchUpdater()
+        }
     }
 }
