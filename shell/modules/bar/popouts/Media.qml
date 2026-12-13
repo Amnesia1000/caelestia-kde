@@ -66,14 +66,14 @@ Item {
 
         anchors.fill: parent
 
-        layer.enabled: true
+        layer.enabled: root.visible
         layer.effect: Mask {
             maskSource: ambientMask
 
             Rectangle {
                 id: ambientMask
 
-                layer.enabled: true
+                layer.enabled: root.visible
                 visible: false
                 implicitWidth: ambientCard.width
                 implicitHeight: ambientCard.height
@@ -84,7 +84,7 @@ Item {
         AmbientGlow {
             anchors.fill: parent
             source: root.artUrl
-            active: Config.dashboard.ambientColor && !Colours.light
+            active: root.visible && Config.dashboard.ambientColor && !Colours.light
             glowOpacity: Config.dashboard.ambientOpacity
             useFallback: false
             radius: Tokens.rounding.large * root.scaleOffset
