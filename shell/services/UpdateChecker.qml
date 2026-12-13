@@ -462,6 +462,7 @@ else
         MERGE_COUNT="$(git -C "$REPO" rev-list --count --no-merges "$merge^1..$merge" 2>/dev/null || echo 0)"
         printf 'PRCOUNT\\037%s\\037%s\\n' "$merge" "$MERGE_COUNT"
         git -C "$REPO" log --no-merges --format="PRCHILD%x1f$merge%x1f%h%x1f%s%x1f%an" -n 6 "$merge^1..$merge" 2>/dev/null
+        git -C "$REPO" diff --name-only "$merge^1" "$merge" 2>/dev/null | head -n 60 | awk -v m="$merge" '{ print "MPATH\t" m "\t" $0 }'
     done
     if [ -n "$LOCAL_COMMIT" ] && git -C "$REPO" merge-base --is-ancestor "$LOCAL_COMMIT" "$CURRENT_BRANCH" 2>/dev/null; then
         AHEAD_COUNT="$(git -C "$REPO" rev-list --count "$LOCAL_COMMIT..$CURRENT_BRANCH" 2>/dev/null || echo 0)"
@@ -519,6 +520,7 @@ git -C "$REPO" log --merges --format="%H" --skip="$SKIP" -n "$LIMIT" "$BRANCH" 2
     MERGE_COUNT="$(git -C "$REPO" rev-list --count --no-merges "$merge^1..$merge" 2>/dev/null || echo 0)"
     printf 'PRCOUNT\\037%s\\037%s\\n' "$merge" "$MERGE_COUNT"
     git -C "$REPO" log --no-merges --format="PRCHILD%x1f$merge%x1f%h%x1f%s%x1f%an" -n 6 "$merge^1..$merge" 2>/dev/null
+    git -C "$REPO" diff --name-only "$merge^1" "$merge" 2>/dev/null | head -n 60 | awk -v m="$merge" '{ print "MPATH\t" m "\t" $0 }'
 done
 TOTAL="$(git -C "$REPO" rev-list --count "$BRANCH" 2>/dev/null || echo 0)"
 if [ "$TOTAL" -gt "$((SKIP + LIMIT))" ]; then echo "MORE|1"; else echo "MORE|0"; fi
@@ -744,6 +746,13 @@ fi
                                 lastCommit.files.push(line.substring(5));
                             continue;
                         }
+                        if (line.startsWith("MPATH\t")) {
+                            const parts = line.split("\t");
+                            const target = byHash.get(parts[1]);
+                            if (target !== undefined)
+                                target.files.push(parts[2] || "");
+                            continue;
+                        }
                         if (line.startsWith("PRCOUNT\u001f")) {
                             const parts = line.split("\u001f");
                             const target = byHash.get(parts[1]);
@@ -926,6 +935,11 @@ fi
                         } else if (line.startsWith("PATH\t")) {
                             if (lastCommit !== null)
                                 lastCommit.files.push(line.substring(5));
+                        } else if (line.startsWith("MPATH\t")) {
+                            const parts = line.split("\t");
+                            const target = byHash.get(parts[1]);
+                            if (target !== undefined)
+                                target.files.push(parts[2] || "");
                         } else if (line.startsWith("PRCOUNT\u001f")) {
                             const parts = line.split("\u001f");
                             const target = byHash.get(parts[1]);
