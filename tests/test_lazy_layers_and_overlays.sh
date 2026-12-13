@@ -22,12 +22,10 @@ test_edit_mode_overlay_is_lazy_loaded_and_lockfrost_removed() {
         "shell.qml must not reference removed LockFrost"
 }
 
-test_content_window_gates_overview_blur_and_shadow_layers() {
+test_content_window_gates_shadow_layer() {
     local cw_src
     cw_src="$(cat "$SHELL_DIR/modules/drawers/ContentWindow.qml")"
 
-    assert_contains "$cw_src" 'active: overviewWallpaperLayer.visible' \
-        "ContentWindow overview ShaderEffectSource/MultiEffect must be gated on overviewWallpaperLayer.visible"
     assert_contains "$cw_src" 'layer.enabled: root.shadowOpacity > 0.01' \
         "ContentWindow layoutContainer layer must disable when shadowOpacity is zero"
 }

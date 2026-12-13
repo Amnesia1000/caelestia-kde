@@ -378,36 +378,26 @@ StyledWindow {
                 Config.screen: root.screen.name
             }
         }
-        Loader {
+        ShaderEffectSource {
+            id: overviewWallpaperSource
+
+            sourceItem: scaledWallpaperContainer
             anchors.fill: parent
-            active: overviewWallpaperLayer.visible
-            sourceComponent: Component {
-                Item {
-                    anchors.fill: parent
-
-                    ShaderEffectSource {
-                        id: overviewWallpaperSource
-
-                        sourceItem: scaledWallpaperContainer
-                        anchors.fill: parent
-                        hideSource: false
-                        visible: false
-                    }
-                    MultiEffect {
-                        anchors.fill: parent
-                        source: overviewWallpaperSource
-                        autoPaddingEnabled: false
-                        maskEnabled: true
-                        maskSource: ShaderEffectSource {
-                            sourceItem: maskContainer
-                            hideSource: true
-                        }
-                        blurEnabled: GlobalConfig.appearance.blur && GlobalConfig.overview.enableOverviewBlur
-                        blurMax: 64
-                        blur: 1.0
-                    }
-                }
+            hideSource: false
+            visible: false
+        }
+        MultiEffect {
+            anchors.fill: parent
+            source: overviewWallpaperSource
+            autoPaddingEnabled: false
+            maskEnabled: true
+            maskSource: ShaderEffectSource {
+                sourceItem: maskContainer
+                hideSource: true
             }
+            blurEnabled: GlobalConfig.appearance.blur && GlobalConfig.overview.enableOverviewBlur
+            blurMax: 64
+            blur: 1.0
         }
     }
     Item {
