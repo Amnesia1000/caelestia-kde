@@ -107,37 +107,13 @@ StyledRect {
             }
         }
 
-        StyledRect {
+        IconButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: root.hasOverrides
-            width: resetRow.implicitWidth + Tokens.padding.medium * 2
-            height: 28
-            radius: Tokens.rounding.full
-            color: Colours.palette.m3secondaryContainer
-
-            StateLayer {
-                radius: parent.radius
-                onClicked: root.resetAllOverrides()
-            }
-
-            RowLayout {
-                id: resetRow
-
-                anchors.centerIn: parent
-                spacing: Tokens.spacing.extraSmall
-
-                MaterialIcon {
-                    text: "restart_alt"
-                    color: Colours.palette.m3onSecondaryContainer
-                    fontStyle: Tokens.font.icon.small
-                }
-
-                StyledText {
-                    text: qsTr("Reset (%1)").arg(root.configNode?.overrides?.length ?? 0)
-                    font: Tokens.font.label.small
-                    color: Colours.palette.m3onSecondaryContainer
-                }
-            }
+            icon: "restore"
+            type: IconButton.Text
+            Accessible.name: qsTr("Reset monitor overrides")
+            onClicked: root.resetAllOverrides()
         }
     }
 }
