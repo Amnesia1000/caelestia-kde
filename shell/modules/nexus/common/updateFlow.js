@@ -45,7 +45,7 @@ function phaseOf(input) {
     if (input.resultStatus === "failed")
         return "failed";
     if (input.resultStatus === "ok")
-        return "succeeded";
+        return input.resultLogout ? "reload" : "succeeded";
     if (input.staged)
         return "downloaded";
     if (input.checking)
@@ -123,6 +123,40 @@ function stepperFor(input, phase) {
     return out;
 }
 
+function stagesFor(input, phase) {
+    const states = {
+        download: "pending",
+        install: "pending",
+        restart: "pending"
+    };
+    if (phase === "downloaded") {
+        states.download = "done";
+    } else if (phase === "starting" || phase === "applying") {
+        states.download = input.staged ? "done" : "skipped";
+        states.install = "active";
+    } else if (phase === "reload") {
+        states.download = "done";
+        states.install = "done";
+        states.restart = "active";
+    } else if (phase === "succeeded") {
+        states.download = "done";
+        states.install = "done";
+        states.restart = "done";
+    } else if (phase === "failed") {
+        states.download = "done";
+        states.install = "failed";
+    } else if (phase === "rolledback") {
+        states.download = "done";
+        states.install = "failed";
+        states.restart = "done";
+    }
+    return [
+        { key: "download", state: states.download },
+        { key: "install", state: states.install },
+        { key: "restart", state: states.restart }
+    ];
+}
+
 function derive(input) {
     const phase = phaseOf(input);
     const held = heldUntil(input);
@@ -135,6 +169,8 @@ function derive(input) {
         heldUntilMs: held,
         deferred: deferred,
         stepper: stepperFor(input, phase),
+        stages: stagesFor(input, phase),
+        showProgress: phase === "starting" || phase === "applying",
         progressFraction: num(input.progressTotal) > 0 ? Math.min(1, num(input.progressIndex) / num(input.progressTotal)) : 0,
         canStage: !!input.packaged && !!input.hasUpdate && !input.staged && !input.selected,
         canApply: canApply,

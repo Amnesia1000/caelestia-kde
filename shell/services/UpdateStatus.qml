@@ -103,19 +103,8 @@ Singleton {
         return root.action("install", qsTr("Update to %1").arg(label), "system_update_alt");
     }
 
-    function handoffDetail(): string {
-        return UpdateChecker.packagedUpdate ? qsTr("Log out and back in when it finishes") : qsTr("The shell restarts, or asks you to log out if it was rebuilt");
-    }
-
     function afterwardsText(): string {
         return UpdateChecker.packagedUpdate ? qsTr("also upgrades system packages") : qsTr("the shell restarts or asks you to log out");
-    }
-
-    function updateDetail(): string {
-        const detail = root.baseDetail();
-        if (UpdateChecker.stagedLabel !== "")
-            return qsTr("Downloaded and ready to apply");
-        return UpdateChecker.packagedUpdate ? qsTr("%1 · %2").arg(detail).arg(root.afterwardsText()) : detail;
     }
 
     function selectionDetail(state): string {
@@ -173,12 +162,18 @@ Singleton {
         card.phase = flow.phase;
         card.urgency = flow.urgency;
         card.stepper = flow.stepper;
+        card.stages = flow.stages;
+        card.showProgress = flow.showProgress;
         card.canStage = flow.canStage;
         card.canApply = flow.canApply;
         card.canDefer = flow.canDefer;
         card.canRetry = flow.canRetry;
         card.heldUntilMs = flow.heldUntilMs;
         card.deferred = flow.deferred;
+        card.chip = card.chip === undefined ? null : card.chip;
+        card.footnote = card.footnote === undefined ? "" : card.footnote;
+        card.danger = card.danger === true;
+        card.attention = flow.phase === "downloaded" || flow.phase === "reload" || flow.phase === "failed";
         if (flow.progressFraction > 0)
             card.progress = flow.progressFraction;
         return card;
@@ -188,70 +183,77 @@ Singleton {
         return ms > 0 ? Qt.formatDateTime(new Date(ms), "ddd d MMM") : "";
     }
 
+    function installedLabel(): string {
+        const label = UpdateChecker.lastResultLabel;
+        if (/^v?\d/.test(label))
+            return label.replace(/^v/i, "");
+        return root.latestVersion();
+    }
+
+    function doneAction(): var {
+        return root.action("dismissResult", qsTr("Done"), "check");
+    }
+
+    function footnoteText(): string {
+        return UpdateChecker.packagedUpdate ? qsTr("Your package manager handles the install") : qsTr("Settings are backed up · undo available");
+    }
+
     function describe(selection, launchFailed): var {
         const flow = UpdateFlow.derive(root.flowInput(selection, launchFailed));
-        const selectedId = selection !== null && selection !== undefined ? selection.id : undefined;
-        const command = UpdateChecker.updaterArgs(selectedId).join(" ");
         const latest = root.latestVersion();
-        const dismissResult = root.action("dismissResult", qsTr("Dismiss"), "close");
+        const label = root.installedLabel();
         const terminalAction = root.action("terminal", qsTr("Run in terminal"), "open_in_new");
+        const detailsAction = root.action("details", qsTr("Details"), "info");
+        const version = root.versionText();
 
         if (launchFailed) {
-            return root.withFlow(root.card("error", qsTr("Couldn't start the update"), qsTr("Run %1 in a terminal instead").arg(command), root.action("copy", qsTr("Copy command"), "content_copy"), terminalAction, {
-                highlight: true
+            return root.withFlow(root.card("error", qsTr("Couldn't start the update"), qsTr("The update didn't start. You can run it in a terminal instead."), terminalAction, root.action("copy", qsTr("Copy command"), "content_copy"), {
+                danger: true
             }), flow);
         }
 
         if (flow.phase === "applying") {
-            if (UpdateChecker.progressTotal > 0 && root.now - UpdateChecker.progressAtMs < 60000) {
-                const step = qsTr("Step %1 of %2").arg(UpdateChecker.progressIndex).arg(UpdateChecker.progressTotal);
-                return root.withFlow(root.card("sync", UpdateChecker.progressText, step, null, terminalAction, {
-                    dismissible: true,
-                    highlight: true
-                }), flow);
-            }
-            return root.withFlow(root.card("terminal", qsTr("Updating in the terminal"), root.handoffDetail(), terminalAction, root.action("copy", qsTr("Copy command"), "content_copy"), {
-                dismissible: true,
+            const fresh = UpdateChecker.progressTotal > 0 && root.now - UpdateChecker.progressAtMs < 60000;
+            const title = latest !== "" ? qsTr("Installing Caelestia %1").arg(latest) : qsTr("Installing the update");
+            return root.withFlow(root.card("sync", title, qsTr("You can keep using the desktop while it runs"), null, terminalAction, {
+                sentence: fresh ? UpdateChecker.progressText : qsTr("Working in the background"),
                 highlight: true
             }), flow);
         }
 
         if (flow.phase === "starting") {
-            return root.withFlow(root.card("terminal", qsTr("Starting the update…"), qsTr("Running %1").arg(command), terminalAction, root.action("copy", qsTr("Copy command"), "content_copy"), {
-                dismissible: true,
+            return root.withFlow(root.card("sync", qsTr("Starting the update…"), qsTr("Waiting for permission"), null, terminalAction, {
+                sentence: "",
                 highlight: true
             }), flow);
+        }
+
+        if (flow.phase === "reload") {
+            const title = label !== "" ? qsTr("Caelestia %1 is installed").arg(label) : qsTr("Update installed");
+            return root.withFlow(root.card("restart_alt", title, qsTr("Log out and back in to finish"), root.action("logout", qsTr("Log out now"), "logout"), detailsAction, {}), flow);
         }
 
         if (flow.phase === "rolledback") {
-            return root.withFlow(root.card("history", qsTr("Update rolled back"), qsTr("The version installed before it was restored"), dismissResult, null, {
-                highlight: true
-            }), flow);
+            const detail = version !== "" ? qsTr("The new version didn't check out. Caelestia %1 is running again").arg(version) : qsTr("The new version didn't check out, so the previous one was restored");
+            return root.withFlow(root.card("history", qsTr("Previous version restored"), detail, null, root.doneAction(), {}), flow);
         }
 
         if (flow.phase === "failed") {
-            if (UpdateChecker.verifyStatus === "failed") {
-                const check = UpdateChecker.verifyCheck !== "" ? qsTr("Verification failed: %1").arg(UpdateChecker.verifyCheck) : qsTr("Run the update again to see why");
-                return root.withFlow(root.card("error", qsTr("The installed update did not check out"), check, dismissResult, terminalAction, {
-                    highlight: true
-                }), flow);
-            }
-            const label = UpdateChecker.lastResultLabel;
-            return root.withFlow(root.card("error", qsTr("The last update did not finish"), label === "" ? qsTr("Run the update again to see why") : qsTr("%1 did not finish").arg(label), dismissResult, null, {
-                highlight: true
+            const check = UpdateChecker.verifyCheck !== "" ? qsTr("Stopped at verification (%1). Your previous version is still installed.").arg(UpdateChecker.verifyCheck) : qsTr("Your previous version is still installed. Try again, or read the details.");
+            return root.withFlow(root.card("error", qsTr("The update didn't finish"), check, root.action("install", qsTr("Try again"), "refresh"), detailsAction, {
+                danger: true
             }), flow);
         }
 
         if (flow.phase === "succeeded") {
-            const label = UpdateChecker.lastResultLabel;
-            const named = /^v?\d/.test(label);
-            const logout = qsTr("Log out and back in to load it");
-            const detail = UpdateChecker.lastResultLogout ? logout : named ? "" : qsTr("The %1 channel was updated").arg(label);
-            return root.withFlow(root.card("check_circle", named ? qsTr("Updated to %1").arg(label) : qsTr("Update finished"), detail, null, dismissResult, {}), flow);
+            const detail = version !== "" ? qsTr("Caelestia %1 is running").arg(version) : qsTr("The update is running");
+            return root.withFlow(root.card("check_circle", qsTr("Update installed"), detail, null, root.doneAction(), {}), flow);
         }
 
         if (flow.phase === "downloaded") {
-            return root.withFlow(root.card("download_done", qsTr("Update downloaded"), root.updateDetail(), root.action("install", qsTr("Restart & Update"), "system_update_alt"), root.action("check", qsTr("Check again"), "refresh"), {
+            const detail = latest !== "" ? qsTr("Caelestia %1 is downloaded").arg(latest) : qsTr("The update is downloaded");
+            return root.withFlow(root.card("download_done", qsTr("Ready to install"), detail, root.action("install", qsTr("Restart & install"), "system_update_alt"), root.action("defer", qsTr("Later"), "schedule"), {
+                footnote: root.footnoteText(),
                 highlight: true
             }), flow);
         }
@@ -261,23 +263,24 @@ Singleton {
         }
 
         if (flow.phase === "unknown") {
-            return root.withFlow(root.card("cloud_off", qsTr("Couldn't check for updates"), root.baseDetail(), root.action("check", qsTr("Try again"), "refresh"), null, {
+            return root.withFlow(root.card("cloud_off", qsTr("Can't check for updates"), root.baseDetail(), root.action("check", qsTr("Try again"), "refresh"), detailsAction, {
                 highlight: true
             }), flow);
         }
 
         if (flow.phase === "held") {
             const title = latest !== "" ? qsTr("Caelestia %1 is out").arg(latest) : qsTr("An update is waiting");
-            const detail = qsTr("Released %1 ago · offered from %2").arg(root.formatDuration(root.now - UpdateChecker.latestReleaseMs)).arg(root.dayText(flow.heldUntilMs));
-            return root.withFlow(root.card("schedule", title, detail, root.action("install", qsTr("Update now"), "system_update_alt"), root.action("defer", qsTr("Later"), "schedule"), {
+            const detail = qsTr("Released %1 ago · offered to you %2").arg(root.formatDuration(root.now - UpdateChecker.latestReleaseMs)).arg(root.dayText(flow.heldUntilMs));
+            return root.withFlow(root.card("schedule", title, detail, root.action("install", qsTr("Install now"), "system_update_alt"), root.action("defer", qsTr("Later"), "schedule"), {
+                footnote: root.footnoteText(),
                 highlight: true
             }), flow);
         }
 
         if (flow.phase === "deferred") {
             const title = latest !== "" ? qsTr("Caelestia %1 is waiting").arg(latest) : qsTr("An update is waiting");
-            const detail = qsTr("Offered again %1").arg(root.dayText(UpdateChecker.deferredUntilMs));
-            return root.withFlow(root.card("schedule", title, detail, root.action("install", qsTr("Update now"), "system_update_alt"), root.action("check", qsTr("Check again"), "refresh"), {
+            return root.withFlow(root.card("schedule", title, qsTr("Back %1").arg(root.dayText(UpdateChecker.deferredUntilMs)), root.action("install", qsTr("Install now"), "system_update_alt"), root.action("check", qsTr("Check again"), "refresh"), {
+                footnote: root.footnoteText(),
                 highlight: true
             }), flow);
         }
@@ -293,24 +296,31 @@ Singleton {
             const title = UpdateChecker.versionSummaryMode
                 ? (latest !== "" ? qsTr("Caelestia %1 is available").arg(latest) : qsTr("An update is available"))
                 : qsTr("%1 new commits on %2").arg(UpdateChecker.pendingCount).arg(UpdateChecker.currentBranch);
-            const primary = root.action("install", latest !== "" && UpdateChecker.versionSummaryMode ? qsTr("Update to %1").arg(latest) : qsTr("Update now"), "system_update_alt");
+            const detail = UpdateChecker.versionSummaryMode && UpdateChecker.latestReleaseMs > 0
+                ? qsTr("Released %1 ago").arg(root.formatDuration(root.now - UpdateChecker.latestReleaseMs))
+                : qsTr("%1 changes ready to install").arg(UpdateChecker.pendingCount);
+            const primary = root.action("install", UpdateChecker.versionSummaryMode ? qsTr("Update now") : qsTr("Install now"), "system_update_alt");
             const secondary = UpdateChecker.packagedUpdate && GlobalConfig.general.updates.autoStage
                 ? root.action("stage", qsTr("Download first"), "download")
                 : root.action("defer", qsTr("Later"), "schedule");
-            return root.withFlow(root.card("update", title, root.updateDetail(), primary, secondary, {
+            return root.withFlow(root.card("update", title, detail, primary, secondary, {
+                chip: flow.urgency === "immediate" ? {
+                    label: qsTr("Security update")
+                } : null,
+                footnote: root.footnoteText(),
                 highlight: true
             }), flow);
         }
 
         if (flow.phase === "local") {
-            return root.withFlow(root.card("build", qsTr("Running a local build"), qsTr("This revision is not on the update channel, so there is nothing to compare it with"), root.action("check", qsTr("Check again"), "refresh"), null), flow);
+            return root.withFlow(root.card("build", qsTr("Development build"), qsTr("This build isn't on %1, so there's nothing to compare").arg(UpdateChecker.currentBranch), root.action("check", qsTr("Check again"), "refresh"), detailsAction, {}), flow);
         }
 
         if (!UpdateChecker.checkingEnabled) {
             return root.withFlow(root.card("sync_disabled", qsTr("Update checking is off"), root.baseDetail(), root.action("turnOn", qsTr("Turn on"), "sync"), null), flow);
         }
 
-        if (root.versionText() === "") {
+        if (version === "") {
             return root.withFlow(root.card("help", qsTr("Installed version unknown"), root.baseDetail(), root.action("check", qsTr("Check again"), "refresh"), null), flow);
         }
 

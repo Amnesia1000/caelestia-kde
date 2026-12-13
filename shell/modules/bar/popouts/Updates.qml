@@ -188,6 +188,44 @@ ColumnLayout {
 
             StyledRect {
                 Layout.fillWidth: true
+                implicitHeight: laterRow.implicitHeight
+                visible: root.status.canDefer === true
+                radius: Tokens.rounding.full
+                color: "transparent"
+
+                StateLayer {
+                    anchors.margins: -Tokens.padding.medium / 2 * root.scaleOffset
+                    anchors.leftMargin: -Tokens.padding.medium * root.scaleOffset
+                    anchors.rightMargin: -Tokens.padding.medium * root.scaleOffset
+
+                    radius: parent.radius
+                    onClicked: UpdateChecker.defer(UpdateChecker.updateTarget, Date.now() + 24 * 60 * 60 * 1000, "later")
+                }
+
+                RowLayout {
+                    id: laterRow
+
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    spacing: Tokens.spacing.small * root.scaleOffset
+
+                    MaterialIcon {
+                        text: "schedule"
+                        color: Colours.palette.m3onSurfaceVariant
+                        fontStyle.pointSize: Tokens.font.icon.medium.pointSize * root.fontScale
+                    }
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: qsTr("Later")
+                        color: Colours.palette.m3onSurface
+                        font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
+                    }
+                }
+            }
+
+            StyledRect {
+                Layout.fillWidth: true
                 implicitHeight: hideRow.implicitHeight
                 radius: Tokens.rounding.full
                 color: "transparent"

@@ -138,15 +138,16 @@ assert.strictEqual(flow.stepper[1].state, 'done');
 }
 
 test_the_outcome_states_name_the_step_that_matters() {
-    check_js "a finished update keeps logout as the active step" "$FLOW" "Flow" "
+    check_js "a finished update that needs a log out is its own phase" "$FLOW" "Flow" "
 const flow = Flow.derive(Object.assign($(base), { resultStatus: 'ok', resultLogout: true }));
-assert.strictEqual(flow.phase, 'succeeded');
-assert.strictEqual(flow.stepper[4].state, 'active', 'the reboot still has to happen');
+assert.strictEqual(flow.phase, 'reload');
+assert.strictEqual(flow.stages[2].state, 'active', 'the restart still has to happen');
 "
 
     check_js "a finished update without logout is done" "$FLOW" "Flow" "
 const flow = Flow.derive(Object.assign($(base), { resultStatus: 'ok', resultLogout: false }));
-assert.strictEqual(flow.stepper[4].state, 'done');
+assert.strictEqual(flow.phase, 'succeeded');
+assert.strictEqual(flow.stages[2].state, 'done');
 "
 
     check_js "a failure is a failure" "$FLOW" "Flow" "

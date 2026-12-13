@@ -12,6 +12,11 @@ CHECKER="$REPO_ROOT/shell/services/UpdateChecker.qml"
 STATUS="$REPO_ROOT/shell/services/UpdateStatus.qml"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/UpdatesPage.qml"
 TIMELINE="$COMMON/UpdateTimeline.qml"
+HERO="$COMMON/UpdateHero.qml"
+PROGRESS="$COMMON/UpdateProgress.qml"
+NOTES="$COMMON/UpdateNotes.qml"
+RUNS="$COMMON/UpdateRuns.qml"
+DETAILS="$COMMON/UpdateDetails.qml"
 POPOUT="$REPO_ROOT/shell/modules/bar/popouts/Updates.qml"
 INDICATOR="$REPO_ROOT/shell/modules/bar/components/UpdateIndicator.qml"
 REGISTRY="$REPO_ROOT/shell/modules/nexus/PageCompRegistry.qml"
@@ -301,12 +306,12 @@ test_the_timeline_names_the_available_group() {
 }
 
 test_the_card_says_what_the_update_does() {
-    assert_file_contains "$STATUS" 'function handoffDetail' "the restart promise matches the path"
-    assert_file_contains "$STATUS" 'qsTr("also upgrades system packages")' \
-        "a packaged update is a system upgrade and says so"
+    assert_file_contains "$STATUS" 'function footnoteText' "the card states what is kept safe"
+    assert_file_contains "$STATUS" 'qsTr("Settings are backed up · undo available")' \
+        "a checkout says the settings are backed up"
+    assert_file_contains "$STATUS" 'qsTr("Your package manager handles the install")' \
+        "a package says who performs the install"
     assert_file_contains "$CHECKER" 'packagedUpdate' "which the checker detects from the install"
-    assert_file_contains "$STATUS" 'UpdateChecker.updaterArgs(selectedId)' \
-        "the command the card prints is the one Copy hands over"
 }
 
 test_the_outcome_of_a_run_comes_back() {
@@ -359,7 +364,9 @@ test_the_run_reports_its_own_progress() {
     assert_file_contains "$CHECKER" 'progressFile' "the checker watches that record"
     assert_file_contains "$CHECKER" 'progressFraction' "and turns it into a fraction"
     assert_file_contains "$STATUS" 'flow.progressFraction' "the card carries it"
-    assert_file_contains "$PAGE" 'root.status.progress' "and the row draws it"
+    assert_file_contains "$HERO" 'status.showProgress === true' "and the hero draws it"
+    assert_file_contains "$REPO_ROOT/shell/modules/nexus/common/UpdateProgress.qml" 'Accessible.ProgressBar' \
+        "with a progress role a screen reader can follow"
 }
 
 test_the_update_runs_without_taking_over_the_screen() {
@@ -382,7 +389,7 @@ test_a_run_the_shell_started_restarts_the_shell() {
     assert_file_contains "$updater" 'NEEDS_LOGOUT=1' "a rebuilt plugin is reported, not acted on"
     assert_file_contains "$updater" '"${NEEDS_LOGOUT:-0}"' "and the record carries it"
     assert_file_contains "$CHECKER" 'lastResultLogout' "which the shell reads back"
-    assert_file_contains "$STATUS" 'qsTr("Log out and back in to load it")' "and says so after the restart"
+    assert_file_contains "$STATUS" 'qsTr("Log out and back in to finish")' "and says so after the restart"
 }
 
 test_both_update_paths_make_the_same_restart_decision() {
@@ -506,10 +513,11 @@ test_the_release_distance_strips_the_tag_prefix() {
 }
 
 test_a_channel_run_keeps_the_restart_truth() {
-    assert_file_contains "$STATUS" 'UpdateChecker.lastResultLogout ? logout' \
-        "a rebuild reports the log out whatever label the run recorded"
-    assert_file_contains "$STATUS" 'asks you to log out' \
-        "the running card does not promise a restart the rebuild cannot deliver"
+    assert_file_contains "$STATUS" 'qsTr("Log out and back in to finish")' \
+        "a rebuild says the log out is what finishes it"
+    assert_file_contains "$STATUS" 'flow.phase === "reload"' \
+        "and that state is its own phase"
+    assert_file_contains "$STATUS" 'qsTr("Log out now")' "with the action that does it"
 }
 
 test_a_stable_update_asks_for_the_release_it_names() {
@@ -555,8 +563,9 @@ test_a_package_cannot_choose_a_version() {
 
 test_the_page_reads_one_phase_model() {
     assert_file_contains "$STATUS" 'UpdateFlow.derive' "the card is derived from the flow model"
-    assert_file_contains "$PAGE" 'root.status.stepper' "the page renders the steps the model returns"
-    assert_file_contains "$PAGE" 'function stepLabel' "and names them"
+    assert_file_contains "$PAGE" 'UpdateHero {' "the hero renders it"
+    assert_file_contains "$STATUS" 'card.stages = flow.stages' "the model carries three stages"
+    assert_file_not_contains "$PAGE" 'root.status.stepper' "and the five-step row is gone"
     assert_file_contains "$CHECKER" 'readonly property string updateTarget' \
         "the model needs one target to defer and to pin"
     assert_file_contains "$CHECKER" 'localOffBranch' \
@@ -584,6 +593,26 @@ test_updates_are_logged() {
     assert_file_contains "$CHECKER" 'update-log' "the shell reads the log"
     assert_file_contains "$REPO_ROOT/src/bin/caelestia-update" 'update-log' "the updater writes it"
     assert_file_contains "$REPO_ROOT/update.sh" 'update-log' "and so does the checkout updater"
+}
+
+test_the_revamp_keeps_the_hero_to_one_decision() {
+    assert_file_contains "$PAGE" 'UpdateHero {' "the answer is its own component"
+    assert_file_contains "$PAGE" 'UpdateNotes {' "what changes is its own component"
+    assert_file_contains "$PAGE" 'UpdateRuns {' "recent results are their own component"
+    assert_file_contains "$PAGE" 'UpdateDetails {' "and everything technical is behind one disclosure"
+    assert_file_contains "$PAGE" 'expanded: root.detailsExpanded' "which starts collapsed"
+    assert_file_contains "$DETAILS" 'text: qsTr("Details")' "named plainly"
+    assert_file_not_contains "$STATUS" 'updaterArgs(' "the hero never prints a command"
+    assert_file_not_contains "$PAGE" 'Undo point 2026' "nor a raw backup directory name"
+    assert_file_contains "$STATUS" 'qsTr("Security update")' "security is named, not implied"
+}
+
+test_the_progress_is_three_human_stages() {
+    assert_file_contains "$PROGRESS" 'return qsTr("Download")' "download is a stage"
+    assert_file_contains "$PROGRESS" 'return qsTr("Install")' "install is a stage"
+    assert_file_contains "$PROGRESS" 'return qsTr("Restart")' "restart is a stage"
+    assert_file_not_contains "$PROGRESS" 'Verify' "the implementation steps stay off the page"
+    assert_file_contains "$NOTES" 'text: root.title' "what changes has a title"
 }
 
 run_tests
