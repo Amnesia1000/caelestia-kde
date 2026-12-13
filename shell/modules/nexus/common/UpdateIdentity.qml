@@ -39,6 +39,8 @@ Item {
     readonly property bool hasNewest: root.newestShort !== ""
 
     readonly property string distanceText: {
+        if (UpdateChecker.localOffBranch && !root.versionMode)
+            return qsTr("Not on %1").arg(UpdateChecker.currentBranch);
         if (root.hasNewest && UpdateChecker.hasUpdate)
             return root.versionMode ? qsTr("%1 is out").arg(root.newestShort) : (root.behind === 1 ? qsTr("1 commit behind") : qsTr("%1 commits behind").arg(root.behind));
         return root.known ? qsTr("Up to date") : qsTr("Build unknown");
@@ -69,8 +71,6 @@ Item {
         }
         if (root.identity !== null && root.identity !== undefined && root.committedMs > 0)
             parts.push(qsTr("Committed %1").arg(root.ago(root.committedMs)));
-        if (UpdateChecker.localOffBranch)
-            parts.push(qsTr("not on %1").arg(UpdateChecker.currentBranch));
         return parts.join(" · ");
     }
 

@@ -169,6 +169,7 @@ function historyRows(entries, options) {
     var limit = opts.limit === undefined ? 5 : opts.limit;
     var expanded = !!opts.expanded;
     var showHousekeeping = !!opts.showHousekeeping;
+    var installed = opts.installed || null;
 
     var newer = [];
     var older = [];
@@ -196,12 +197,18 @@ function historyRows(entries, options) {
     var rows = [];
     for (var n = 0; n < shownNewer.length; n++)
         rows.push(entryRow(shownNewer[n], true, false));
-    if (current !== null) {
+    var divider = null;
+    if (current !== null)
+        divider = current;
+    else if (installed !== null && newer.length > shownNewer.length)
+        divider = installed;
+    if (divider !== null) {
         rows.push({
             kind: "divider",
-            entry: current
+            entry: divider
         });
-        rows.push(entryRow(current, false, false));
+        if (current !== null)
+            rows.push(entryRow(current, false, false));
     }
     if (expanded) {
         for (var o = 0; o < older.length; o++)

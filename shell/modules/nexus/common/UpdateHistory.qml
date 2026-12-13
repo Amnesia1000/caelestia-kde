@@ -17,6 +17,8 @@ Item {
     property int limit: 5
     property int behindCount: 0
     property string channel: ""
+    property string installedShort: ""
+    property bool offBranch: false
     property bool expanded: false
     property bool showHousekeeping: false
     property string expandedId: ""
@@ -26,7 +28,11 @@ Item {
     readonly property var info: UpdateModel.historyRows(root.entries, {
         limit: root.limit,
         expanded: root.expanded,
-        showHousekeeping: root.showHousekeeping
+        showHousekeeping: root.showHousekeeping,
+        installed: root.installedShort === "" ? null : {
+            id: root.installedShort,
+            label: root.installedShort
+        }
     })
     readonly property var rows: root.info.rows
     readonly property bool versionMode: !root.info.isCommitList
@@ -82,6 +88,8 @@ Item {
     readonly property string subtitle: {
         if (root.behindCount > 0)
             return root.versionMode ? (root.behindCount === 1 ? qsTr("1 release since yours") : qsTr("%1 releases since yours").arg(root.behindCount)) : (root.behindCount === 1 ? qsTr("1 commit on %1 since your build").arg(root.channel) : qsTr("%1 commits on %2 since your build").arg(root.behindCount).arg(root.channel));
+        if (root.offBranch)
+            return qsTr("Nothing to compare: this build isn't on %1").arg(root.channel);
         return root.versionMode ? qsTr("No release newer than yours") : qsTr("Your build is the newest on %1").arg(root.channel);
     }
 

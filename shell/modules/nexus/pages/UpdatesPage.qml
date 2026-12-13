@@ -391,6 +391,8 @@ PageBase {
             Layout.fillWidth: true
             entries: root.entries
             channel: UpdateChecker.currentBranch
+            installedShort: UpdateChecker.installedShort
+            offBranch: UpdateChecker.localOffBranch
             behindCount: UpdateChecker.pendingCount
             expanded: root.historyExpanded
             showHousekeeping: root.historyHousekeeping
