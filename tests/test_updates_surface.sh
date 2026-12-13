@@ -70,6 +70,9 @@ assert.strictEqual(Model.isInternal({isRelease: false, isMerge: false, state: 'a
 assert.strictEqual(Model.isInternal({isRelease: false, isMerge: false, state: 'available', type: 'feat'}), false, 'a feature is what the reader came for');
 assert.strictEqual(Model.isInternal({isRelease: false, isMerge: true, state: 'current', type: ''}), false, 'the installed commit is always shown');
 assert.strictEqual(Model.isInternal({isRelease: true, isMerge: false, state: 'available', type: ''}), false);
+assert.strictEqual(Model.isInternal({isRelease: false, isMerge: true, state: 'available', type: '', children: [{subject: 'fix: a real fix'}]}), false, 'a pull request is judged by what it landed');
+assert.strictEqual(Model.isInternal({isRelease: false, isMerge: true, state: 'available', type: '', children: [{subject: 'chore: tidy'}, {subject: 'docs: words'}]}), true, 'one carrying only housekeeping stays out of the way');
+assert.strictEqual(Model.isInternal({isRelease: false, isMerge: true, state: 'available', type: '', children: [{subject: 'Update OsIcon.qml'}]}), false, 'an untyped child is still a change');
 "
 }
 

@@ -389,8 +389,15 @@ function deriveEntries(input) {
 function isInternal(item) {
     if (!item || item.isRelease || item.state === "current")
         return false;
-    if (item.isMerge)
+    if (item.isMerge) {
+        if (!item.children || item.children.length === 0)
+            return true;
+        for (var i = 0; i < item.children.length; i++) {
+            if (internalTypes.indexOf(commitTypeName(item.children[i].subject)) < 0)
+                return false;
+        }
         return true;
+    }
     return internalTypes.indexOf(item.type) >= 0;
 }
 
