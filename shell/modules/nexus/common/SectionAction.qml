@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Caelestia.Config
 import qs.components
+import qs.services
 
 // The link that sits beside a group's heading, for the one action that belongs
 // to the whole group rather than to a row inside it.
