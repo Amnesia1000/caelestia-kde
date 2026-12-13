@@ -283,7 +283,7 @@ Item {
             clip: true
             opacity: root.hasLyrics ? 1 : 0
 
-            layer.enabled: true
+            layer.enabled: fadeContainer.opacity > 0
             layer.effect: Mask {
                 maskSource: fadeMask
             }
@@ -297,7 +297,7 @@ Item {
             Rectangle {
                 id: fadeMask
 
-                layer.enabled: true
+                layer.enabled: fadeContainer.opacity > 0
                 visible: false
                 implicitWidth: fadeContainer.width
                 implicitHeight: fadeContainer.height
