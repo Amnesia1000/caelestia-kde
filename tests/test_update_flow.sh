@@ -58,6 +58,11 @@ assert.strictEqual(flow.phase, 'idle');
 assert.strictEqual(flow.urgency, 'quiet');
 "
 
+    check_js "a build off the channel says so instead of up to date" "$FLOW" "Flow" "
+const flow = Flow.derive(Object.assign($(base), { hasUpdate: false, offBranch: true }));
+assert.strictEqual(flow.phase, 'local');
+"
+
     check_js "a check in flight is checking" "$FLOW" "Flow" "
 assert.strictEqual(Flow.derive(Object.assign($(base), { checking: true })).phase, 'checking');
 "

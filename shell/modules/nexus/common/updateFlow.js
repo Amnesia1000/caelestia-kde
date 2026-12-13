@@ -53,7 +53,7 @@ function phaseOf(input) {
     if (input.checkFailed)
         return "unknown";
     if (!input.hasUpdate)
-        return "idle";
+        return input.offBranch ? "local" : "idle";
     if (deferralApplies(input))
         return "deferred";
     if (heldUntil(input) > 0)

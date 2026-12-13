@@ -8,7 +8,7 @@ record_installed_revision() {
         return 1
     fi
 
-    if [[ ! -d "$bundle/.git" ]]; then
+    if ! git -C "$bundle" rev-parse --git-dir >/dev/null 2>&1; then
         return 1
     fi
 

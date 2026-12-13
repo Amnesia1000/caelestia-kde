@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-CONFIG="${CAELESTIA_SHELL_CONFIG:-$HOME/.config/quickshell/caelestia}"
+CONFIG="$HOME/.config/quickshell/caelestia"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia"
 EXPECT=""
 LIVENESS=1

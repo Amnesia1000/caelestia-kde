@@ -245,4 +245,19 @@ test_update_state_dir_follows_the_state_home() {
     XDG_STATE_HOME="$previous"
 }
 
+test_record_installed_revision_works_from_a_worktree() {
+    require_git || return 0
+    local tmp status
+    tmp="$(new_tmpdir)"
+    make_repo "$tmp/repo" "v9.9.9"
+    git -C "$tmp/repo" worktree add -q "$tmp/worktree" -b side
+
+    record_installed_revision "$tmp/worktree" "$tmp/config" dev
+    status=$?
+
+    assert_status 0 "$status" "a worktree has a .git file, which is still a checkout"
+    assert_eq "$(git -C "$tmp/worktree" rev-parse HEAD)" "$(cat "$tmp/config/.current_commit")" \
+        "a worktree install records the revision it built"
+}
+
 run_tests

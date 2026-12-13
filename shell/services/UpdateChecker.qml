@@ -65,6 +65,7 @@ Singleton {
     property string verifyStatus: ""
     property string verifyCheck: ""
     property var logLines: []
+    property bool localOffBranch: false
 
     property int checkIntervalMs: 1800000
 
@@ -515,9 +516,9 @@ if [ -n "$STATE_HELPER" ]; then
     . "$STATE_HELPER"
 fi
 if command -v update_state_read_commit >/dev/null 2>&1; then
-    printf '%s|%s|%s\\n' "$(update_state_read_commit "$CONFIG")" "$(update_state_read_branch "$CONFIG")" "$([ -x /usr/bin/caelestia-update ] && echo 1 || echo 0)"
+    printf '%s|%s|%s|%s\\n' "$(update_state_read_commit "$CONFIG")" "$(update_state_read_branch "$CONFIG")" "$([ -x /usr/bin/caelestia-update ] && echo 1 || echo 0)" "$(sed -nE 's/^VERSION[[:space:]]*=[[:space:]]*//p' "$CONFIG/.current_version" 2>/dev/null | head -n 1)"
 else
-    printf '|main|%s\\n' "$([ -x /usr/bin/caelestia-update ] && echo 1 || echo 0)"
+    printf '|main|%s|%s\\n' "$([ -x /usr/bin/caelestia-update ] && echo 1 || echo 0)" "$(sed -nE 's/^VERSION[[:space:]]*=[[:space:]]*//p' "$CONFIG/.current_version" 2>/dev/null | head -n 1)"
 fi
 `]
         stdout: StdioCollector {
@@ -529,6 +530,8 @@ fi
                 }
                 if (parts.length > 2)
                     root.packagedUpdate = parts[2] === "1";
+                if (parts.length > 3 && parts[3] !== "")
+                    root.currentVersion = parts[3];
                 root.loaded = true;
                 verifyProcess.running = true;
                 root.checkInBackground();
@@ -717,6 +720,16 @@ fi
                             byKey.set(key, commit);
                     }
                     root.commits = Array.from(byKey.values());
+                    let localFound = false;
+                    if (parsedLocalCommitFull !== "") {
+                        for (let i = 0; i < root.commits.length; i++) {
+                            if (root.commits[i].fullHash === parsedLocalCommitFull) {
+                                localFound = true;
+                                break;
+                            }
+                        }
+                    }
+                    root.localOffBranch = !parsedVersionSummaryMode && parsedLocalCommitFull !== "" && !localFound;
                     if (parsedVersionSummaryMode) {
                         root.devCommitOffset = 0;
                         root.hasMoreCommits = false;

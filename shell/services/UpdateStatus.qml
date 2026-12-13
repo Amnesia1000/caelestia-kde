@@ -164,6 +164,7 @@ Singleton {
             selected: selection !== null && selection !== undefined,
             security: UpdateChecker.securityUpdate,
             internalOnly: UpdateChecker.internalOnly,
+            offBranch: UpdateChecker.localOffBranch,
             packaged: UpdateChecker.packagedUpdate
         };
     }
@@ -299,6 +300,10 @@ Singleton {
             return root.withFlow(root.card("update", title, root.updateDetail(), primary, secondary, {
                 highlight: true
             }), flow);
+        }
+
+        if (flow.phase === "local") {
+            return root.withFlow(root.card("build", qsTr("Running a local build"), qsTr("This revision is not on the update channel, so there is nothing to compare it with"), root.action("check", qsTr("Check again"), "refresh"), null), flow);
         }
 
         if (!UpdateChecker.checkingEnabled) {

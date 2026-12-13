@@ -549,6 +549,8 @@ test_the_page_reads_one_phase_model() {
     assert_file_contains "$PAGE" 'function stepLabel' "and names them"
     assert_file_contains "$CHECKER" 'readonly property string updateTarget' \
         "the model needs one target to defer and to pin"
+    assert_file_contains "$CHECKER" 'localOffBranch' \
+        "a build that is not on the channel is reported as one"
 }
 
 test_a_release_can_be_held_or_deferred() {

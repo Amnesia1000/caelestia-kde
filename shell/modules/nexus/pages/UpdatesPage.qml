@@ -47,7 +47,8 @@ PageBase {
         availableVersions: UpdateChecker.availableVersions,
         currentVersion: UpdateChecker.currentVersion,
         commits: UpdateChecker.commits,
-        installedCommitHash: UpdateChecker.installedCommitHash
+        installedCommitHash: UpdateChecker.installedCommitHash,
+        offBranch: UpdateChecker.localOffBranch
     })
 
     readonly property var shown: UpdateModel.disclosure(root.entries, root.timelineExpanded, root.showInternal, 1)
@@ -85,7 +86,7 @@ PageBase {
 
     readonly property string undoText: root.lastBackup !== "" ? root.lastBackup : qsTr("None yet")
     readonly property string targetText: UpdateChecker.updateTarget !== "" ? UpdateChecker.updateTarget : UpdateChecker.currentBranch
-    readonly property string verifyText: UpdateChecker.verifyStatus === "" ? qsTr("Not checked since an install") : UpdateChecker.verifyStatus === "ok" ? qsTr("The last install checked out") : qsTr("Failed: %1").arg(UpdateChecker.verifyCheck)
+    readonly property string verifyText: UpdateChecker.verifyStatus === "ok" ? qsTr("The last install checked out") : UpdateChecker.verifyStatus === "failed" ? qsTr("Failed: %1").arg(UpdateChecker.verifyCheck) : qsTr("Not checked since an install")
 
     readonly property int inset: Tokens.padding.largeIncreased
 
@@ -517,7 +518,7 @@ PageBase {
 
                     MaterialIcon {
                         fontStyle: Tokens.font.icon.small
-                        text: UpdateChecker.verifyStatus === "failed" ? "error" : UpdateChecker.verifyStatus === "ok" ? "check_circle" : "help"
+                        text: UpdateChecker.verifyStatus === "failed" ? "error" : UpdateChecker.verifyStatus === "ok" ? "check_circle" : "info"
                         color: UpdateChecker.verifyStatus === "failed" ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
                     }
 

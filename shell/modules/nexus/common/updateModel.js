@@ -84,7 +84,7 @@ function releaseEntries(versions, currentVersion, commits) {
     return entries;
 }
 
-function commitEntries(commits, installedHash) {
+function commitEntries(commits, installedHash, offBranch) {
     var index = -1;
     if (installedHash !== "") {
         for (var i = 0; i < commits.length; i++) {
@@ -99,7 +99,9 @@ function commitEntries(commits, installedHash) {
     for (var c = 0; c < commits.length; c++) {
         var commit = commits[c];
         var state;
-        if (installedHash === "")
+        if (offBranch)
+            state = "past";
+        else if (installedHash === "")
             state = c === 0 ? "current" : "past";
         else if (index === -1)
             state = "available";
@@ -129,7 +131,7 @@ function commitEntries(commits, installedHash) {
 function deriveEntries(input) {
     if (input.versionSummaryMode && input.availableVersions.length > 0)
         return releaseEntries(input.availableVersions, input.currentVersion, input.commits || []);
-    return commitEntries(input.commits || [], input.installedCommitHash || "");
+    return commitEntries(input.commits || [], input.installedCommitHash || "", !!input.offBranch);
 }
 
 // Merges and housekeeping commits are developer bookkeeping. They stay out of the
