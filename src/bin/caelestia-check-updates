@@ -44,7 +44,7 @@ newest_title() { # <subject>
             tail="$subject"
             ;;
     esac
-    printf '%s' "$tail" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*//; s/[-_]+/ /g' | cut -c1-56
+    printf '%s' "$tail" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*//; s/[-_]+/ /g' | cut -c1-56 | awk '{ if (length($0) > 0) print toupper(substr($0, 1, 1)) substr($0, 2) }'
 }
 
 close_notification() { # <id>
