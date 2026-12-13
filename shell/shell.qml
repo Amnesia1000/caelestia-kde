@@ -77,7 +77,10 @@ ShellRoot {
 
     Background {}
 
-    EditModeOverlay {}
+    Loader {
+        active: ContextMenuStore.editMode || WidgetEditor.active
+        source: active ? Qt.resolvedUrl("modules/background/EditModeOverlay.qml") : ""
+    }
 
     Drawers {}
 
@@ -108,7 +111,7 @@ ShellRoot {
     IpcHandler {
         function lock(): void {
             Audio.playLock();
-            LockFrost.frost(() => Quickshell.execDetached(["loginctl", "lock-session"]));
+            Quickshell.execDetached(["loginctl", "lock-session"]);
         }
 
         function unlock(): void {
@@ -120,7 +123,6 @@ ShellRoot {
 
     Shortcuts {}
     ScreenCorners {}
-    LockFrost {}
 
     Timer {
         id: deferredStartup
@@ -150,7 +152,7 @@ ShellRoot {
     }
 
     Services.StartupTasks {}
-    WhatsNew.WhatsNewWindow {}
+    WhatsNew.WhatsNewGate {}
 
     Process {
         id: bbdxCheckProcess

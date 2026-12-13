@@ -1,5 +1,4 @@
 import QtQuick
-import QtMultimedia
 import Quickshell
 import Caelestia.Config
 import Caelestia.Models
@@ -97,24 +96,11 @@ Item {
 
         // The tile only shows the extracted frame; play the video itself while the
         // pointer is on it so the motion is visible before choosing it.
-        Loader {
+        LazyVideo {
             anchors.fill: parent
             active: root.isVideo && stateLayer.containsMouse
-
-            sourceComponent: Item {
-                MediaPlayer {
-                    source: root.previewSource
-                    autoPlay: true
-                    loops: MediaPlayer.Infinite
-                    videoOutput: previewOutput
-                }
-                VideoOutput {
-                    id: previewOutput
-
-                    anchors.fill: parent
-                    fillMode: VideoOutput.PreserveAspectCrop
-                }
-            }
+            source: root.previewSource
+            fillMode: Image.PreserveAspectCrop
         }
     }
 

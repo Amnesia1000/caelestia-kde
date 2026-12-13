@@ -51,8 +51,10 @@ test_session_drawer_renders_dynamic_entries_and_all_media() {
         "Session drawer renders media slots via MediaView"
     assert_file_contains "$MEDIA_VIEW" "Images.isVideo" \
         "MediaView detects video files"
-    assert_file_contains "$MEDIA_VIEW" "MediaPlayer" \
-        "MediaView supports video playback via lazy Loader"
+    assert_file_contains "$MEDIA_VIEW" "LazyVideo" \
+        "MediaView supports video playback via lazy LazyVideo"
+    assert_file_contains "$REPO_ROOT/shell/components/images/LoopingVideo.qml" "MediaPlayer" \
+        "LoopingVideo provides MediaPlayer for LazyVideo"
 }
 
 test_nexus_session_page_supports_rearrange_media_and_add_remove() {

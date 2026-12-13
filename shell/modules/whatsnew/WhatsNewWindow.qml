@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import QtMultimedia
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io
@@ -12,6 +11,7 @@ import Caelestia.Config
 import Caelestia.Blobs
 import qs.components
 import qs.components.controls
+import qs.components.images
 import qs.components.misc
 import qs.services
 import qs.utils
@@ -40,6 +40,9 @@ FloatingWindow {
     property bool shown: false
     property bool hasAnimated: false
     property string expandedId: ""
+    property var initialState: null
+
+    signal dismissed()
 
     function isUnread(entry: var): bool {
         return !root.acknowledged.includes(entry.revision);
@@ -116,6 +119,8 @@ FloatingWindow {
         root.loaded = true;
         if (root.unreadCount > 0 && root.showAfterUpdate)
             root.reveal(true);
+        else if (!root.shown)
+            root.dismissed();
     }
 
     function reveal(animate: bool): void {
@@ -164,6 +169,16 @@ FloatingWindow {
         if (!root.visible && root.shown) {
             root.shown = false;
             root.acknowledgeAll();
+            root.dismissed();
+        }
+    }
+
+    onInitialStateChanged: {
+        if (root.initialState && !root.stateResolved) {
+            root.acknowledged = Array.isArray(root.initialState.acknowledged) ? root.initialState.acknowledged : [];
+            root.showAfterUpdate = root.initialState.showAfterUpdate !== false;
+            root.stateResolved = true;
+            root.resolveState();
         }
     }
 
@@ -201,26 +216,6 @@ FloatingWindow {
             root.stateResolved = true;
             root.resolveState();
         }
-    }
-
-    // qmllint disable unresolved-type
-    CustomShortcut {
-        // qmllint enable unresolved-type
-        name: "whatsnew"
-        description: qsTr("What's New")
-        onPressed: root.toggle()
-    }
-
-    IpcHandler {
-        function open(): void {
-            root.reveal(false);
-        }
-
-        function toggle(): void {
-            root.toggle();
-        }
-
-        target: "whatsnew"
     }
 
     Item {
@@ -673,33 +668,12 @@ FloatingWindow {
                             playing: visible
                         }
 
-                        VideoOutput {
-                            id: vidOut
-
+                        LazyVideo {
                             anchors.fill: parent
                             anchors.margins: Tokens.padding.small
-                            visible: row.expanded && row.hasMedia && root.isVideo(row.entry.mediaUrl)
-                            fillMode: VideoOutput.PreserveAspectFit
-                        }
-
-                        AudioOutput {
-                            id: aOut
-
-                            muted: true
-                        }
-
-                        MediaPlayer {
-                            id: mediaPlayer
-
-                            videoOutput: vidOut
-                            audioOutput: aOut
-                            source: vidOut.visible ? entriesModel.mediaSource(row.entry) : ""
-                            loops: MediaPlayer.Infinite
-
-                            onSourceChanged: {
-                                if (vidOut.visible)
-                                    mediaPlayer.play();
-                            }
+                            active: row.expanded && row.hasMedia && root.isVideo(row.entry.mediaUrl)
+                            source: entriesModel.mediaSource(row.entry)
+                            fillMode: Image.PreserveAspectFit
                         }
                     }
 

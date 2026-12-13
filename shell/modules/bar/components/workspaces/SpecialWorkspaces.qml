@@ -22,7 +22,7 @@ Item {
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
 
 
-    layer.enabled: true
+    layer.enabled: root.visible
     layer.effect: Mask {
         maskSource: mask
     }
@@ -31,7 +31,7 @@ Item {
         id: mask
 
         anchors.fill: parent
-        layer.enabled: true
+        layer.enabled: root.visible
         visible: false
 
         Rectangle {

@@ -35,7 +35,7 @@ Item {
         id: wrapper
 
         anchors.fill: parent
-        layer.enabled: true
+        layer.enabled: root.opacity > 0 && root.opacity < 1
 
         Loader {
             asynchronous: true

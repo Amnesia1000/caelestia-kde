@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import QtMultimedia
 import Quickshell
 import Caelestia.Config
 import qs.components
@@ -98,24 +97,11 @@ Item {
 
             // Videos are listed as their extracted frame, which says nothing about
             // how the wallpaper moves. Play the real thing under the pointer.
-            Loader {
+            LazyVideo {
                 anchors.fill: parent
                 active: root.isVideo && stateLayer.containsMouse
-
-                sourceComponent: Item {
-                    MediaPlayer {
-                        source: root.previewSource
-                        autoPlay: true
-                        loops: MediaPlayer.Infinite
-                        videoOutput: previewOutput
-                    }
-                    VideoOutput {
-                        id: previewOutput
-
-                        anchors.fill: parent
-                        fillMode: VideoOutput.PreserveAspectCrop
-                    }
-                }
+                source: root.previewSource
+                fillMode: Image.PreserveAspectCrop
             }
 
             StyledRect {

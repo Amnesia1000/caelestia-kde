@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Effects
-import QtMultimedia
 import Quickshell
 import M3Shapes
 import Caelestia.Config
@@ -386,19 +385,25 @@ Item {
             Loader {
                 id: wallpaperVideo
 
-                readonly property bool playing: (item as CachingVideo)?.playing ?? false
+                readonly property bool playing: item?.playing ?? false
 
                 anchors.fill: parent
                 active: img.isVideoImage && img.videoPath !== ""
+                source: active ? Qt.resolvedUrl("../../components/images/CachingVideo.qml") : ""
 
-                sourceComponent: CachingVideo {
-                    path: img.videoPath
-                    screen: root.screen
-                    fillMode: root.fillMode
-                    onPlayingChanged: {
-                        if (playing && img.isVideoImage)
+                onLoaded: {
+                    item.path = Qt.binding(() => img.videoPath);
+                    item.screen = Qt.binding(() => root.screen);
+                    item.fillMode = Qt.binding(() => root.fillMode);
+                }
+
+                Connections {
+                    function onPlayingChanged(): void {
+                        if (wallpaperVideo.item?.playing && img.isVideoImage)
                             root.current = img;
                     }
+
+                    target: wallpaperVideo.item
                 }
             }
         }

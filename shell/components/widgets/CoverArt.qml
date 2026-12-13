@@ -18,7 +18,7 @@ Item {
     property bool hadPrevious
     property color fallbackColour: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
 
-    layer.enabled: true
+    layer.enabled: root.visible
     layer.effect: MultiEffect {
         shadowEnabled: true
         blurMax: 1
@@ -34,7 +34,7 @@ Item {
         id: shapeWrapper
 
         anchors.fill: parent
-        layer.enabled: true
+        layer.enabled: root.visible
         opacity: root.fallbackColour.a
 
         MaterialShape {
@@ -97,9 +97,9 @@ Item {
 
         anchors.fill: parent
 
-        source: Players.getArtUrl(Players.active)
+        source: root.visible ? Players.getArtUrl(Players.active) : ""
 
-        layer.enabled: true
+        layer.enabled: root.visible
         layer.effect: Mask {
             maskSource: shapeWrapper
         }

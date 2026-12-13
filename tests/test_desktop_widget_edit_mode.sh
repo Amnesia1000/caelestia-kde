@@ -97,7 +97,7 @@ test_the_pill_carries_both_modes() {
     assert_file_contains "$OVERLAY" 'WidgetEditor.close()' "the toolbar must be a way out"
     assert_file_contains "$OVERLAY" 'enabled: win.plasma' "the pill is a button itself only in the Plasma mode"
     assert_file_contains "$OVERLAY" 'win.controller.requestWidgetGallery()' "the toolbar must not invent gallery coordinates"
-    assert_eq "1" "$(grep -c 'EditModeOverlay {}' "$SHELL_ROOT")" "one overlay must serve both modes"
+    assert_eq "1" "$(grep -c 'EditModeOverlay\.qml' "$SHELL_ROOT")" "one overlay must serve both modes"
 }
 
 test_editing_never_launches_anything() {

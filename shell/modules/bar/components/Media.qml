@@ -113,14 +113,14 @@ StyledRect {
                     anchors.fill: parent
                     visible: root.artUrl !== ""
 
-                    layer.enabled: true
+                    layer.enabled: coverClip.visible
                     layer.effect: Mask {
                         maskSource: coverMask
 
                         Rectangle {
                             id: coverMask
 
-                            layer.enabled: true
+                            layer.enabled: coverClip.visible
                             visible: false
                             implicitWidth: coverClip.width
                             implicitHeight: coverClip.height
@@ -134,7 +134,7 @@ StyledRect {
                         anchors.centerIn: parent
                         width: coverClip.width * 1.4143
                         height: width
-                        source: root.artUrl
+                        source: root.visible ? root.artUrl : ""
 
                         NumberAnimation on rotation {
                             running: root.visible && root.isPlaying && root.artUrl !== "" && Tokens.anim.enabled

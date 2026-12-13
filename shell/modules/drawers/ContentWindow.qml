@@ -322,7 +322,7 @@ StyledWindow {
         anchors.fill: parent
         visible: active || opacity > 0
         layer.enabled: visible
-        opacity: (visibilities.overview && wallpaperLoader.status === Loader.Ready) ? 1 : 0
+        opacity: (visibilities.overview && wallpaperLoader.item?.status === Image.Ready) ? 1 : 0
 
         Behavior on opacity { NumberAnimation { duration: animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
         Item {
@@ -341,16 +341,23 @@ StyledWindow {
                 scale: overviewWallpaperLayer.bgScale
                 active: overviewWallpaperLayer.active || overviewWallpaperLayer.opacity > 0
                 sourceComponent: Component {
-                    Wallpaper {
-                        screen: root.screen
-                        skipTransition: true
-                        source: {
-                            const cur = Wallpapers.current;
+                    Image {
+                        readonly property string rawSource: {
+                            const cur = (Config.background.perScreenWallpapers && root.screen ? Wallpapers.screenPaths[root.screen.name] : "") || Wallpapers.current;
                             if (Images.isVideo(cur)) {
                                 const hifi = Wallpapers.thumbHifi(cur);
                                 return hifi !== "" ? hifi : Wallpapers.getThumbnailHifiPath(cur);
                             }
                             return cur;
+                        }
+
+                        asynchronous: true
+                        cache: false
+                        fillMode: root.fillMode !== undefined ? root.fillMode : Image.PreserveAspectCrop
+                        source: rawSource ? (rawSource.startsWith("file://") ? rawSource : `file://${rawSource}`) : ""
+                        sourceSize: {
+                            const dpr = root.screen?.devicePixelRatio ?? 1;
+                            return Qt.size(Math.max(1, Math.round(root.width * dpr)), Math.max(1, Math.round(root.height * dpr)));
                         }
                     }
                 }
@@ -383,19 +390,19 @@ StyledWindow {
 
             sourceItem: scaledWallpaperContainer
             anchors.fill: parent
-            hideSource: false
+            hideSource: !GlobalConfig.overview.disableWallpaperBlur
             visible: false
         }
         MultiEffect {
             anchors.fill: parent
             source: overviewWallpaperSource
             autoPaddingEnabled: false
-            maskEnabled: true
+            maskEnabled: GlobalConfig.overview.disableWallpaperBlur
             maskSource: ShaderEffectSource {
                 sourceItem: maskContainer
                 hideSource: true
             }
-            blurEnabled: GlobalConfig.appearance.blur && GlobalConfig.overview.enableOverviewBlur
+            blurEnabled: GlobalConfig.appearance.blur && (GlobalConfig.overview.enableOverviewBlur || !GlobalConfig.overview.disableWallpaperBlur)
             blurMax: 64
             blur: 1.0
         }
@@ -405,7 +412,7 @@ StyledWindow {
 
         anchors.fill: parent
         opacity: GlobalConfig.appearance.pitchBlack ? 1 : (Colours.transparency.enabled ? Colours.transparency.base : 1.0)
-        layer.enabled: true
+        layer.enabled: root.shadowOpacity > 0.01
         layer.effect: MultiEffect {
             shadowEnabled: true
             blurMax: 15
@@ -948,29 +955,29 @@ StyledWindow {
         Region {
             x: root.edgeThicknessLeft
             y: root.edgeThicknessTop
-            width: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
             intersection: Intersection.Combine
         }
         Region {
             x: root.width - root.edgeThicknessRight - root.borderRounding
             y: root.edgeThicknessTop
-            width: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
             intersection: Intersection.Combine
         }
         Region {
             x: root.edgeThicknessLeft
             y: root.height - root.edgeThicknessBottom - root.borderRounding
-            width: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
             intersection: Intersection.Combine
         }
         Region {
             x: root.width - root.edgeThicknessRight - root.borderRounding
             y: root.height - root.edgeThicknessBottom - root.borderRounding
-            width: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
             intersection: Intersection.Combine
         }
         // Cut 2px into the border at each corner so the arc's anti-aliased edge
@@ -985,33 +992,33 @@ StyledWindow {
             inRight: root.width - root.edgeThicknessRight - root.borderRounding
             inTop: root.edgeThicknessTop + root.borderRounding
             inBottom: root.height - root.edgeThicknessBottom - root.borderRounding
-            rTop: !bar.isIsland ? root.borderRounding + 2 : 0
-            rBottom: !bar.isIsland ? root.borderRounding + 2 : 0
-            rLeft: !bar.isIsland ? root.borderRounding + 2 : 0
-            rRight: !bar.isIsland ? root.borderRounding + 2 : 0
+            rTop: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
+            rBottom: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
+            rLeft: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
+            rRight: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
         }
         Region {
             x: 0; y: 0
-            width: (!bar.isIsland && GlobalConfig.appearance.blur) ? root.edgeThicknessLeft : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessLeft : 0
             height: root.height
             intersection: Intersection.Combine
         }
         Region {
             x: root.width - root.edgeThicknessRight; y: 0
-            width: (!bar.isIsland && GlobalConfig.appearance.blur) ? root.edgeThicknessRight : 0
+            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessRight : 0
             height: root.height
             intersection: Intersection.Combine
         }
         Region {
             x: 0; y: 0
             width: root.width
-            height: (!bar.isIsland && GlobalConfig.appearance.blur) ? root.edgeThicknessTop : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessTop : 0
             intersection: Intersection.Combine
         }
         Region {
             x: 0; y: root.height - root.edgeThicknessBottom
             width: root.width
-            height: (!bar.isIsland && GlobalConfig.appearance.blur) ? root.edgeThicknessBottom : 0
+            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessBottom : 0
             intersection: Intersection.Combine
         }
         BlurMask {
@@ -1159,7 +1166,7 @@ StyledWindow {
             deformMatrix: contextMenuBg.deformMatrix
         }
         BlurMask {
-            target: (visibilities.overview && !GlobalConfig.overview.disableWallpaperBlur) ? panels.overview : null
+            target: (visibilities.overview && !GlobalConfig.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
             contentItem: root.contentItem
             blurOffsetTop: root.blurOffsetTop
             blurOffsetBottom: root.blurOffsetBottom

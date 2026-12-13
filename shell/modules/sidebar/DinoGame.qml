@@ -127,7 +127,7 @@ Item {
             source: Paths.absolutePath("root:/assets/dino_ground.png")
             fillMode: Image.PreserveAspectFit
 
-            layer.enabled: true
+            layer.enabled: root.visible
             layer.effect: Colouriser {
                 colorizationColor: root.activeColor
                 brightness: 1
@@ -141,7 +141,7 @@ Item {
             source: Paths.absolutePath("root:/assets/dino_ground.png")
             fillMode: Image.PreserveAspectFit
 
-            layer.enabled: true
+            layer.enabled: root.visible
             layer.effect: Colouriser {
                 colorizationColor: root.activeColor
                 brightness: 1
@@ -169,7 +169,7 @@ Item {
 
                 Behavior on opacity { Anim { type: Anim.Standard } }
 
-                layer.enabled: true
+                layer.enabled: root.visible
 
                 layer.effect: Colouriser {
                     colorizationColor: root.activeColor
@@ -199,7 +199,7 @@ Item {
                         horizontalAlignment: Image.AlignLeft
                         verticalAlignment: Image.AlignTop
 
-                        layer.enabled: true
+                        layer.enabled: root.visible
                         layer.effect: Colouriser {
                             colorizationColor: root.activeColor
                             brightness: 1
@@ -214,7 +214,7 @@ Item {
                         source: Paths.absolutePath("root:/assets/dino_cloud.png")
                         fillMode: Image.PreserveAspectFit
 
-                        layer.enabled: true
+                        layer.enabled: root.visible
                         layer.effect: Colouriser {
                             colorizationColor: root.activeColor
                             brightness: 1
@@ -229,7 +229,7 @@ Item {
                         source: Paths.absolutePath("root:/assets/dino_cloud.png")
                         fillMode: Image.PreserveAspectFit
 
-                        layer.enabled: true
+                        layer.enabled: root.visible
                         layer.effect: Colouriser {
                             colorizationColor: root.activeColor
                             brightness: 1
@@ -253,7 +253,7 @@ Item {
                         source: Paths.absolutePath("root:/assets/cactus_large.png")
                         fillMode: Image.PreserveAspectFit
 
-                        layer.enabled: true
+                        layer.enabled: root.visible
                         layer.effect: Colouriser {
                             colorizationColor: root.activeColor
                             sourceColor: "white"
@@ -301,7 +301,7 @@ Item {
                 source: Paths.absolutePath("root:/assets/dino_cloud.png")
                 fillMode: Image.PreserveAspectFit
 
-                layer.enabled: true
+                layer.enabled: root.visible
                 layer.effect: Colouriser {
                     colorizationColor: root.activeColor
                     brightness: 1
@@ -359,7 +359,7 @@ Item {
                 x: obstacle.x ?? 0
                 y: parent.height - 30 - height - (obstacle.yOffset || 0)
 
-                layer.enabled: true
+                layer.enabled: root.visible
                 layer.effect: Colouriser {
                     colorizationColor: root.activeColor
                     sourceColor: "white"

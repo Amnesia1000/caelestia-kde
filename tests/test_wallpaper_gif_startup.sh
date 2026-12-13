@@ -21,7 +21,7 @@ from pathlib import Path
 import sys
 source = Path(sys.argv[1]).read_text()
 start = source.index('            CachingAnimatedImage {')
-end = source.index('            CachingVideo {', start)
+end = source.index('            Loader {\n                id: wallpaperVideo', start)
 block = source[start:end].replace('Config.background.wallpaperFillMode', 'Image.PreserveAspectCrop')
 block = block.replace('                onStatusChanged: {',
     '                onCurrentFrameChanged: { if (currentFrame > 0) root.frameSeen = true; }\n                onStatusChanged: {')
