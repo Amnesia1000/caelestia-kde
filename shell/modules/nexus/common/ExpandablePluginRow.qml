@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import QtMultimedia
 import Quickshell
 import Caelestia
 import Caelestia.Config
@@ -290,13 +289,12 @@ StyledRect {
                     playing: visible
                 }
 
-                VideoOutput {
-                    id: vidOut
-
+                LazyVideo {
                     anchors.fill: parent
                     anchors.margins: Tokens.padding.small
-                    visible: root.isVideo(root.mediaUrl) && root.isExpanded
-                    fillMode: VideoOutput.PreserveAspectFit
+                    active: root.isVideo(root.mediaUrl) && root.isExpanded
+                    source: root.mediaUrl
+                    fillMode: Image.PreserveAspectFit
                 }
             }
 
@@ -314,26 +312,6 @@ StyledRect {
                     text: root.authorNameText ? "by " + root.authorNameText : ""
                     font: NexusStyle.secondaryFont
                     color: Colours.palette.m3primary
-                }
-            }
-
-            AudioOutput {
-                id: aOut
-
-                muted: true
-            }
-
-            MediaPlayer {
-                id: mediaPlay
-
-                videoOutput: vidOut
-                audioOutput: aOut
-                source: (root.isVideo(root.mediaUrl) && root.isExpanded) ? root.mediaUrl : ""
-                loops: MediaPlayer.Infinite
-
-                onSourceChanged: {
-                    if (root.isVideo(root.mediaUrl) && root.isExpanded) play()
-                    else pause()
                 }
             }
         }

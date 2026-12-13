@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtMultimedia
 import Quickshell
 import qs.components.effects
 import qs.services
@@ -59,36 +58,19 @@ Item {
         }
     }
 
-    Loader {
+    LazyVideo {
         id: videoLoader
 
         anchors.fill: parent
         active: root.visible && root.playing && root.isVideo && root.resolvedPath !== ""
-        visible: active
+        source: root.resolvedPath
+        fillMode: root.fillMode === Image.PreserveAspectCrop ? Image.PreserveAspectCrop : Image.PreserveAspectFit
+        playbackRate: root.speed
+        layer.enabled: root.colourise && videoLoader.visible
 
-        sourceComponent: Item {
-            MediaPlayer {
-                id: mediaPlayer
-
-                source: root.resolvedPath
-                videoOutput: videoOutput
-                loops: MediaPlayer.Infinite
-                autoPlay: true
-                playbackRate: root.speed
-            }
-
-            VideoOutput {
-                id: videoOutput
-
-                anchors.fill: parent
-                fillMode: root.fillMode === Image.PreserveAspectCrop ? VideoOutput.PreserveAspectCrop : VideoOutput.PreserveAspectFit
-                layer.enabled: root.colourise && videoLoader.visible
-
-                layer.effect: Colouriser {
-                    colorizationColor: root.colouriseColor
-                    sourceColor: "white"
-                }
-            }
+        layer.effect: Colouriser {
+            colorizationColor: root.colouriseColor
+            sourceColor: "white"
         }
     }
 }

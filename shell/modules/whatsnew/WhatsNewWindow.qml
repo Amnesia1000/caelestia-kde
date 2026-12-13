@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import QtMultimedia
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io
@@ -12,6 +11,7 @@ import Caelestia.Config
 import Caelestia.Blobs
 import qs.components
 import qs.components.controls
+import qs.components.images
 import qs.components.misc
 import qs.services
 import qs.utils
@@ -673,33 +673,12 @@ FloatingWindow {
                             playing: visible
                         }
 
-                        VideoOutput {
-                            id: vidOut
-
+                        LazyVideo {
                             anchors.fill: parent
                             anchors.margins: Tokens.padding.small
-                            visible: row.expanded && row.hasMedia && root.isVideo(row.entry.mediaUrl)
-                            fillMode: VideoOutput.PreserveAspectFit
-                        }
-
-                        AudioOutput {
-                            id: aOut
-
-                            muted: true
-                        }
-
-                        MediaPlayer {
-                            id: mediaPlayer
-
-                            videoOutput: vidOut
-                            audioOutput: aOut
-                            source: vidOut.visible ? entriesModel.mediaSource(row.entry) : ""
-                            loops: MediaPlayer.Infinite
-
-                            onSourceChanged: {
-                                if (vidOut.visible)
-                                    mediaPlayer.play();
-                            }
+                            active: row.expanded && row.hasMedia && root.isVideo(row.entry.mediaUrl)
+                            source: entriesModel.mediaSource(row.entry)
+                            fillMode: Image.PreserveAspectFit
                         }
                     }
 
