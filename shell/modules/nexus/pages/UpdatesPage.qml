@@ -107,8 +107,21 @@ PageBase {
         return items.length > 0 ? items[0] : null;
     }
 
-    readonly property string undoText: root.lastBackup !== "" ? root.lastBackup : qsTr("None yet")
-    readonly property string targetText: UpdateChecker.updateTarget !== "" ? UpdateChecker.updateTarget : UpdateChecker.currentBranch
+    readonly property string undoText: {
+        if (root.lastBackup === "")
+            return qsTr("None yet");
+        const match = /^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})$/.exec(root.lastBackup);
+        if (match === null)
+            return root.lastBackup;
+        const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4]), Number(match[5]), Number(match[6]));
+        return date.toLocaleString(Qt.locale(), Locale.ShortFormat);
+    }
+    readonly property string targetText: {
+        const target = UpdateChecker.updateTarget;
+        if (target === "")
+            return UpdateChecker.currentBranch;
+        return /^[0-9a-f]{7,40}$/.test(target) ? target.substring(0, 8) : target;
+    }
     readonly property string verifyText: UpdateChecker.verifyStatus === "ok" ? qsTr("The last install checked out") : UpdateChecker.verifyStatus === "failed" ? qsTr("Failed: %1").arg(UpdateChecker.verifyCheck) : qsTr("Not checked since an install")
 
     readonly property int inset: Tokens.padding.largeIncreased
@@ -507,14 +520,41 @@ PageBase {
                             }
                         }
 
-                        NavRow {
-                            last: true
-                            icon: "folder"
-                            label: qsTr("Backup folder")
-                            status: root.backupError !== "" ? root.backupError : qsTr("Your settings are saved here before each update")
-                            onClicked: {
-                                root.backupError = "";
-                                backupFolderProcess.running = true;
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: Tokens.spacing.small
+
+                            MaterialIcon {
+                                fontStyle: Tokens.font.icon.small
+                                text: "folder"
+                                color: Colours.palette.m3onSurfaceVariant
+                            }
+
+                            StyledText {
+                                Layout.fillWidth: true
+                                text: qsTr("Backup folder")
+                                font: NexusStyle.secondaryFont
+                                color: Colours.palette.m3onSurfaceVariant
+                            }
+
+                            StyledText {
+                                visible: root.backupError !== ""
+                                text: root.backupError
+                                font: NexusStyle.secondaryFont
+                                color: Colours.palette.m3error
+                                elide: Text.ElideRight
+                            }
+
+                            TextButton {
+                                text: qsTr("Open")
+                                type: TextButton.Text
+                                font: NexusStyle.secondaryFont
+                                horizontalPadding: Tokens.padding.medium
+                                verticalPadding: Tokens.padding.extraSmall
+                                onClicked: {
+                                    root.backupError = "";
+                                    backupFolderProcess.running = true;
+                                }
                             }
                         }
                     }

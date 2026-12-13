@@ -298,7 +298,7 @@ Singleton {
                 : qsTr("%1 new commits on %2").arg(UpdateChecker.pendingCount).arg(UpdateChecker.currentBranch);
             const detail = UpdateChecker.versionSummaryMode && UpdateChecker.latestReleaseMs > 0
                 ? qsTr("Released %1 ago").arg(root.formatDuration(root.now - UpdateChecker.latestReleaseMs))
-                : qsTr("%1 changes ready to install").arg(UpdateChecker.pendingCount);
+                : qsTr("%1 commits ready to install").arg(UpdateChecker.pendingCount);
             const primary = root.action("install", UpdateChecker.versionSummaryMode ? qsTr("Update now") : qsTr("Install now"), "system_update_alt");
             const secondary = UpdateChecker.packagedUpdate && GlobalConfig.general.updates.autoStage
                 ? root.action("stage", qsTr("Download first"), "download")
