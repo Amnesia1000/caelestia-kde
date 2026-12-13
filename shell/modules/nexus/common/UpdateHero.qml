@@ -20,9 +20,29 @@ Item {
     readonly property bool hasSecondary: root.status.secondary !== null && root.status.secondary !== undefined
     readonly property bool compact: root.width < 420
 
+    property string lastPhase: ""
+
     signal action(string key)
 
     implicitHeight: card.implicitHeight
+
+    onStatusChanged: {
+        if (root.status.phase === root.lastPhase)
+            return;
+        root.lastPhase = root.status.phase;
+        content.opacity = 0.86;
+        fade.restart();
+    }
+
+    NumberAnimation {
+        id: fade
+
+        target: content
+        property: "opacity"
+        to: 1
+        duration: Tokens.anim.durations.expressiveFastEffects
+        easing.type: Easing.OutCubic
+    }
 
     ConnectedRect {
         id: card
