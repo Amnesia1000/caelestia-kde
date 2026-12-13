@@ -27,6 +27,8 @@ IconButton {
     readonly property bool dirty: {
         if (!root.active)
             return false;
+        if (!root.isCustom && root.options.perScreen)
+            return Boolean(root.options.node.overrides && root.options.node.overrides.includes(root.options.setting));
         if (typeof root.current === "number" && typeof root.fallback === "number")
             return Math.abs(root.current - root.fallback) > 0.005;
         return root.current !== root.fallback;
@@ -45,11 +47,21 @@ IconButton {
         root.latched = false;
     }
 
+    onOptionsChanged: root.latched = root.dirty
     onDirtyChanged: {
         if (root.dirty)
             root.latched = true;
     }
 
+    Connections {
+        function onOverridesChanged(): void {
+            if (!root.dirty)
+                root.latched = false;
+        }
+
+        target: (!root.isCustom && root.options?.node) ? root.options.node : null
+        ignoreUnknownSignals: true
+    }
     visible: root.active
     opacity: root.dirty || root.latched ? 1 : 0
     activeFocusOnTab: root.dirty || root.latched
