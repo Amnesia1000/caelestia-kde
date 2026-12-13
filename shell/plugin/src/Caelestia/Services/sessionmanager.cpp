@@ -189,6 +189,8 @@ bool SessionManager::callPlasmaShutdown(const QString& method) {
     if (!bus.isConnected())
         return false;
 
+    // plasma-shutdown isn't a running daemon: it's D-Bus activated on demand, so on a fresh
+    // session it is only activatable. The message below auto-starts it.
     const auto* const iface = bus.interface();
     if (!iface->isServiceRegistered(PLASMA_SHUTDOWN_SERVICE) &&
         !iface->activatableServiceNames().value().contains(PLASMA_SHUTDOWN_SERVICE))
@@ -200,7 +202,7 @@ bool SessionManager::callPlasmaShutdown(const QString& method) {
 }
 
 void SessionManager::callManager(const QString& method) {
-    call(LOGIN_PATH, LOGIN_IFACE, method, { true });
+    call(LOGIN_PATH, LOGIN_IFACE, method, { /* interactive = */ true });
 }
 
 void SessionManager::callSession(const QString& method) {

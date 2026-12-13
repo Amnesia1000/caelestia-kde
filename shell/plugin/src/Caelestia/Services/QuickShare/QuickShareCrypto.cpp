@@ -38,6 +38,8 @@ static QByteArray serializePublicKey(EVP_PKEY* key) {
         length, nullptr);
     EC_KEY_free(ecKey);
 
+    // A coordinate is big-endian two's complement, so one whose top bit is set
+    // needs a leading zero byte to stay positive.
     const auto coordinate = [](const QByteArray& raw) {
         std::string encoded;
         if (static_cast<unsigned char>(raw.at(0)) >= 0x80)
@@ -78,7 +80,7 @@ static QByteArray peerPublicKey(const std::string& bytes) {
         return {};
 
     QByteArray point;
-    point.append(static_cast<char>(0x04));
+    point.append(static_cast<char>(0x04)); // an uncompressed point: x then y
     point.append(x);
     point.append(y);
     return point;
@@ -333,6 +335,8 @@ bool QuickShareCrypto::processClientFinished(const QByteArray& data) {
     if (!clientFinished.ParseFromString(msg.message_data()))
         return false;
 
+    // Verify the commitment made in CLIENT_INIT over these exact bytes before the
+    // key they carry can become the session key.
     unsigned char digest[SHA512_DIGEST_LENGTH];
     SHA512(reinterpret_cast<const unsigned char*>(data.constData()), static_cast<size_t>(data.size()), digest);
     bool committed = false;
@@ -366,6 +370,7 @@ QByteArray QuickShareCrypto::generateClientInit() {
     finishFrame.set_message_data(clientFinished.SerializeAsString());
     m_clientFinishedMsgData = serialize(finishFrame);
 
+    // The commitment is the hash of the frame carrying that public key.
     unsigned char hash[SHA512_DIGEST_LENGTH];
     SHA512(reinterpret_cast<const unsigned char*>(m_clientFinishedMsgData.constData()),
         static_cast<size_t>(m_clientFinishedMsgData.size()), hash);
@@ -546,6 +551,9 @@ QByteArray QuickShareCrypto::openDeviceToDevice(const QByteArray& secureMessage)
     if (!deviceToDevice.ParseFromArray(plaintext.constData(), static_cast<int>(plaintext.size())))
         return {};
 
+    // A frame may only be used once and only in order: the sender counts up, so
+    // anything that does not advance the count is a replay. The first frame is
+    // taken as the origin, since peers need not start the count at the same value.
     if (m_lastRecvSequence && deviceToDevice.sequence_number() <= *m_lastRecvSequence) {
         qWarning() << u"QuickShareCrypto: refusing a replayed or reordered frame"_s;
         return {};

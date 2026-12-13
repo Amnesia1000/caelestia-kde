@@ -63,6 +63,7 @@ bool TrackedNode::looksLikeShare() const {
     }
 
     if (mediaClass == u"Video/Source"_s) {
+        // Exclude hardware webcams and V4L2 devices
         return mediaRole != u"Camera"_s && !nodeName.startsWith(u"v4l2_input"_s);
     }
 
@@ -435,7 +436,7 @@ void PipewireStreamWatcherPrivate::onNodeInfo(void* data, const pw_node_info* in
 }
 
 void PipewireStreamWatcherPrivate::onGlobal(
-    void* data, uint32_t id, uint32_t, const char* type, uint32_t version, const spa_dict* props) {
+    void* data, uint32_t id, uint32_t /*permissions*/, const char* type, uint32_t version, const spa_dict* props) {
     if (!type || strcmp(type, PW_TYPE_INTERFACE_Node) != 0 || !props) {
         return;
     }
