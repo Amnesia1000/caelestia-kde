@@ -127,7 +127,7 @@ Item {
             id: avatarClip
 
             anchors.fill: parent
-            layer.enabled: true
+            layer.enabled: avatarClip.visible && root.visible
             layer.smooth: true
             layer.effect: Mask {
                 maskSource: avatarMask
@@ -172,7 +172,7 @@ Item {
 
             anchors.fill: parent
             visible: false
-            layer.enabled: true
+            layer.enabled: avatarClip.visible && root.visible
 
             Rectangle {
                 anchors.fill: parent

@@ -45,6 +45,19 @@ test_only_background_instantiates_desktop_wallpaper() {
         "ContentWindow overview must use a lightweight Image instead of Wallpaper"
 }
 
+test_keepalive_and_bar_layers_gate_on_visible() {
+    local f
+    for f in \
+        "$SHELL_DIR/modules/launcher/Content.qml" \
+        "$SHELL_DIR/modules/dashboard/dash/User.qml" \
+        "$SHELL_DIR/modules/dashboard/media/LyricList.qml" \
+        "$SHELL_DIR/modules/bar/components/workspaces/SpecialWorkspaces.qml" \
+        "$SHELL_DIR/modules/sidebar/DinoGame.qml"; do
+        assert_not_contains "$(cat "$f")" 'layer.enabled: true' \
+            "$(basename "$f") must gate layer.enabled on visibility"
+    done
+}
+
 test_background_effects_gate_layer_enabled() {
     local vis_src lyrics_src
     vis_src="$(cat "$SHELL_DIR/modules/background/Visualiser.qml")"

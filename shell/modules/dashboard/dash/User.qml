@@ -54,7 +54,7 @@ Item {
             shape: GlobalConfig.dashboard.profilePicShape
             color: Qt.alpha(root.pfpFallbackColour, 1)
             opacity: root.pfpFallbackColour.a
-            layer.enabled: true
+            layer.enabled: root.visible
 
             MouseArea {
                 id: mouse
@@ -77,7 +77,7 @@ Item {
 
         Item {
             anchors.fill: parent
-            layer.enabled: true
+            layer.enabled: root.visible
             layer.effect: Mask {
                 maskSource: shape
             }
