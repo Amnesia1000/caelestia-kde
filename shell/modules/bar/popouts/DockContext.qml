@@ -57,10 +57,6 @@ ColumnLayout {
     property real scaleOffset: 1.0
     property real fontScale: 1.0
     property bool _isSidebarOpen: false
-
-    // The menu sizes itself to the longest line it shows rather than to a fixed
-    // width, so translated labels and long recent file names are not cut off. The
-    // popout host still clamps it to the available screen width.
     readonly property real minWidth: 200 * root.scaleOffset
     readonly property real maxWidth: 480 * root.scaleOffset
     readonly property real metricsWidth: Math.max(metrics.advanceWidth(qsTr("Pin to dock")), metrics.advanceWidth(qsTr("Unpin from dock")), metrics.advanceWidth(qsTr("Show all windows")), metrics.advanceWidth(qsTr("Open new window")), metrics.advanceWidth(qsTr("End task")) + 36 * root.scaleOffset)
