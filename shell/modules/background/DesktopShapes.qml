@@ -91,93 +91,25 @@ Item {
             readonly property string artwork: Players.getArtUrl(Players.active)
             readonly property bool canControl: visible && !root.shouldHide && !(root.controller?.widgetEditMode ?? false) && (Players.active?.canTogglePlaying ?? false)
 
-            Item {
+            VinylDisc {
                 id: spinningRecord
-
-                // One frame callback moves the record; it stops after the deceleration.
-                property real spinSpeed: recordPlayer.visible && root.isPlaying && Tokens.anim.enabled ? 40 : 0
 
                 anchors.centerIn: parent
                 width: parent.width * 0.92
                 height: width
-
-                Behavior on spinSpeed {
-                    NumberAnimation { duration: Tokens.anim.enabled ? 1100 : 0; easing.type: Easing.InOutQuad }
-                }
-                FrameAnimation {
-                    running: recordPlayer.visible && Tokens.anim.enabled && (root.isPlaying || spinningRecord.spinSpeed > 0.01)
-                    onTriggered: spinningRecord.rotation = (spinningRecord.rotation + spinningRecord.spinSpeed * frameTime) % 360
-                }
-                Rectangle {
-                    anchors.fill: parent
-                    radius: Tokens.rounding.full
-                    color: "#16191e"
-                    border.width: 2
-                    border.color: "#52606a"
-                }
-                Repeater {
-                    model: 5
-
-                    Rectangle {
-                        required property int index
-
-                        anchors.centerIn: parent
-                        width: spinningRecord.width * (0.61 + index * 0.065)
-                        height: width
-                        radius: Tokens.rounding.full
-                        color: "transparent"
-                        border.width: 1
-                        border.color: "#48515a"
-                        opacity: 0.45
-                    }
-                }
-                StyledClippingRect {
-                    anchors.centerIn: parent
-                    width: parent.width * 0.56
-                    height: width
-                    radius: Tokens.rounding.full
-                    color: Colours.palette.m3primaryContainer
-
-                    Repeater {
-                        model: 2
-
-                        Rectangle {
-                            required property int index
-
-                            anchors.centerIn: parent
-                            width: parent.width * (index === 0 ? 0.86 : 0.68)
-                            height: width
-                            radius: Tokens.rounding.full
-                            color: "transparent"
-                            border.width: 1
-                            border.color: Colours.palette.m3onPrimaryContainer
-                            opacity: 0.28
-                        }
-                    }
-                    MaterialIcon {
-                        anchors.centerIn: parent
-                        visible: recordArt.status !== Image.Ready
-                        text: "music_note"
-                        color: Colours.palette.m3onPrimaryContainer
-                        fontStyle: Tokens.font.icon.extraLarge
-                        fontScale: Math.max(0.5, (parent.width * 0.42) / Math.max(1, fontStyle.pointSize * 1.33))
-                    }
-                    FadeImage {
-                        id: recordArt
-
-                        anchors.fill: parent
-                        source: recordPlayer.artwork
-                    }
-                }
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: Math.max(4, parent.width * 0.035)
-                    height: width
-                    radius: Tokens.rounding.full
-                    color: "#e2e4e6"
-                    border.width: 1
-                    border.color: "#44474b"
-                }
+                isPlaying: root.isPlaying
+                artUrl: recordPlayer.artwork
+                targetSpinSpeed: 40
+                discColor: "#16191e"
+                discBorderWidth: 2
+                discBorderColor: "#52606a"
+                grooveColor: "#48515a"
+                grooveOpacity: 0.45
+                labelRatio: 0.56
+                labelRingRatios: [0.86, 0.68]
+                artScale: 1.0
+                spindleColor: "#e2e4e6"
+                spindleBorderColor: "#44474b"
             }
 
             Rectangle {

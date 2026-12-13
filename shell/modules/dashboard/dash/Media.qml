@@ -238,9 +238,9 @@ Item {
 
             anchors.fill: parent
 
-            playing: root.player?.isPlaying ?? false
+            playing: visible && (root.player?.isPlaying ?? false)
             speed: Audio.beatTracker.bpm / Config.general.mediaGifSpeedAdjustment // qmllint disable unresolved-type
-            source: Paths.absolutePath(Config.paths.mediaGif)
+            source: visible ? Paths.absolutePath(Config.paths.mediaGif) : ""
             asynchronous: true
             fillMode: AnimatedImage.PreserveAspectFit
             visible: root.mediaVisual === DashboardMediaVisual.Media
@@ -258,12 +258,15 @@ Item {
         MediaShapes {
             anchors.fill: parent
             visible: root.mediaVisual === DashboardMediaVisual.Shapes
-            active: root.mediaVisual === DashboardMediaVisual.Shapes
+            active: root.showVisual && root.mediaVisual === DashboardMediaVisual.Shapes
         }
 
-        MediaVinyl {
+        Loader {
             anchors.fill: parent
-            visible: root.mediaVisual === DashboardMediaVisual.Vinyl
+            active: root.showVisual && root.mediaVisual === DashboardMediaVisual.Vinyl
+            sourceComponent: MediaVinyl {
+                player: root.player
+            }
         }
     }
 }

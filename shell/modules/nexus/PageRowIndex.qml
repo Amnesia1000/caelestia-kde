@@ -1241,6 +1241,12 @@ QtObject {
             subPage: "dashboard"
         },
         {
+            label: qsTr("Media GIF"),
+            section: qsTr("Dashboard"),
+            pageIdx: 2,
+            subPage: "dashboard"
+        },
+        {
             label: qsTr("Ambient color mode"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
