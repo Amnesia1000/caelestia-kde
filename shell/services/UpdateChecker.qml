@@ -460,7 +460,7 @@ else
     git -C "$REPO" log --merges --format="%H" --skip="$DEV_SKIP" -n "$DEV_LOG_LIMIT" "$CURRENT_BRANCH" 2>/dev/null | while IFS= read -r merge; do
         [ -n "$merge" ] || continue
         MERGE_COUNT="$(git -C "$REPO" rev-list --count --no-merges "$merge^1..$merge" 2>/dev/null || echo 0)"
-        printf 'PRCOUNT\037%s\037%s\n' "$merge" "$MERGE_COUNT"
+        printf 'PRCOUNT\\037%s\\037%s\n' "$merge" "$MERGE_COUNT"
         git -C "$REPO" log --no-merges --format="PRCHILD%x1f$merge%x1f%h%x1f%s%x1f%an" -n 6 "$merge^1..$merge" 2>/dev/null
     done
     if [ -n "$LOCAL_COMMIT" ] && git -C "$REPO" merge-base --is-ancestor "$LOCAL_COMMIT" "$CURRENT_BRANCH" 2>/dev/null; then
@@ -517,7 +517,7 @@ git -C "$REPO" log --format="COMMIT%x1f%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1f%P%x1f%d"
 git -C "$REPO" log --merges --format="%H" --skip="$SKIP" -n "$LIMIT" "$BRANCH" 2>/dev/null | while IFS= read -r merge; do
     [ -n "$merge" ] || continue
     MERGE_COUNT="$(git -C "$REPO" rev-list --count --no-merges "$merge^1..$merge" 2>/dev/null || echo 0)"
-    printf 'PRCOUNT\037%s\037%s\n' "$merge" "$MERGE_COUNT"
+    printf 'PRCOUNT\\037%s\\037%s\n' "$merge" "$MERGE_COUNT"
     git -C "$REPO" log --no-merges --format="PRCHILD%x1f$merge%x1f%h%x1f%s%x1f%an" -n 6 "$merge^1..$merge" 2>/dev/null
 done
 TOTAL="$(git -C "$REPO" rev-list --count "$BRANCH" 2>/dev/null || echo 0)"
