@@ -279,6 +279,50 @@ PageBase {
                 value: modelData
             }
         }
+
+        Process {
+            id: terminalCheck
+
+            command: ["bash", "-c", "command -v \"$1\" >/dev/null 2>&1", "--", GlobalConfig.general.apps.terminal[0] || ""]
+            running: true
+            onExited: code => {
+                root.configuredTerminalAvailable = code === 0;
+                if (code === 0)
+                    root.launchFailed = false;
+            }
+        }
+
+        Process {
+            id: konsoleCheck
+
+            command: ["bash", "-c", "command -v konsole >/dev/null 2>&1"]
+            running: true
+            onExited: code => root.konsoleAvailable = code === 0
+        }
+
+        Process {
+            id: backupListing
+
+            command: ["sh", "-c", 'ls -1t "$1" 2>/dev/null | head -n 1', "--", Paths.absolutePath(root.backupDir)]
+            running: UpdateChecker.loaded
+            stdout: StdioCollector {
+                onStreamFinished: root.lastBackup = text.trim()
+            }
+        }
+
+        Process {
+            id: backupFolderProcess
+
+            command: ["sh", "-c",
+                'dir="$1"; shift; mkdir -p "$dir" && exec "$@" "$dir"',
+                "--",
+                Paths.absolutePath(root.backupDir)
+            ].concat(GlobalConfig.general.apps.explorer)
+            onExited: code => {
+                if (code !== 0)
+                    root.backupError = qsTr("Couldn't open the folder. It is at %1").arg(root.backupDir);
+            }
+        }
     }
 
     ColumnLayout {
@@ -597,50 +641,6 @@ PageBase {
                     }
                 }
             }
-        }
-    }
-
-    Process {
-        id: terminalCheck
-
-        command: ["bash", "-c", "command -v \"$1\" >/dev/null 2>&1", "--", GlobalConfig.general.apps.terminal[0] || ""]
-        running: true
-        onExited: code => {
-            root.configuredTerminalAvailable = code === 0;
-            if (code === 0)
-                root.launchFailed = false;
-        }
-    }
-
-    Process {
-        id: konsoleCheck
-
-        command: ["bash", "-c", "command -v konsole >/dev/null 2>&1"]
-        running: true
-        onExited: code => root.konsoleAvailable = code === 0
-    }
-
-    Process {
-        id: backupListing
-
-        command: ["sh", "-c", 'ls -1t "$1" 2>/dev/null | head -n 1', "--", Paths.absolutePath(root.backupDir)]
-        running: UpdateChecker.loaded
-        stdout: StdioCollector {
-            onStreamFinished: root.lastBackup = text.trim()
-        }
-    }
-
-    Process {
-        id: backupFolderProcess
-
-        command: ["sh", "-c",
-            'dir="$1"; shift; mkdir -p "$dir" && exec "$@" "$dir"',
-            "--",
-            Paths.absolutePath(root.backupDir)
-        ].concat(GlobalConfig.general.apps.explorer)
-        onExited: code => {
-            if (code !== 0)
-                root.backupError = qsTr("Couldn't open the folder. It is at %1").arg(root.backupDir);
         }
     }
 
