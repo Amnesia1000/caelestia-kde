@@ -1208,7 +1208,7 @@ StyledWindow {
         screen: root.screen
         source: "dockPanel"
         position: Config.dockPanel.position
-        active: dockPanel.visible
+        active: DockManager._shown("dockPanel")
     }
 
     component DockEdgeAnchor: PanelWindow {

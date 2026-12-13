@@ -603,7 +603,7 @@ Item {
     Timer {
         interval: 500
         repeat: true
-        running: root.visible && DockManager.dock(root.screen.name, "dockPanel").count > 0
+        running: DockManager._shown("dockPanel") && DockManager.dock(root.screen.name, "dockPanel").count > 0
         onTriggered: root.publishMinimizeGeometry()
     }
 
