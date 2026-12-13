@@ -121,6 +121,17 @@ assert.strictEqual(out.olderCount, 4);
 assert.strictEqual(out.isCommitList, false);
 "
 
+    check_js "a build off the channel reads as recent history" "$MODEL" "Model" "
+const commits = [$(commit a1 'feat: a'),$(commit a2 'feat: b')];
+const entries = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: commits, installedCommitHash: 'gone', offBranch: true});
+const out = Model.historyRows(entries, {limit: 1, offBranch: true});
+assert.strictEqual(out.recentCount, 2, 'nothing is newer or older when the build is not on the channel');
+assert.strictEqual(out.rows.length, 1, 'so the list simply shows the newest one');
+assert.strictEqual(out.rows[0].isNewer, false, 'and offers no install for a build it cannot compare');
+assert.strictEqual(out.rows[0].isOlder, false);
+assert.strictEqual(out.hiddenRecent, 1);
+"
+
     check_js "a build the window never reached still gets its divider" "$MODEL" "Model" "
 const commits = [$(commit a1 'feat: a'),$(commit a2 'feat: b'),$(commit a3 'feat: c')];
 const entries = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: commits, installedCommitHash: 'far'});
@@ -292,7 +303,7 @@ test_the_history_is_reachable_by_keyboard_and_expands_in_place() {
     assert_file_contains "$HISTORY" 'Column {' "and the column reflows around it"
     assert_file_not_contains "$HISTORY" 'Flickable' "the list scrolls with the page instead of inside it"
     assert_file_not_contains "$HISTORY" 'qsTr("Available")' "no unexplained group heading"
-    assert_file_contains "$HISTORY" 'Nothing to compare: this build isn'"'"'t on %1' "a build off the channel says so instead of claiming to be newest"
+    assert_file_contains "$HISTORY" 'qsTr("Recent commits on %1")' "a build off the channel gets recent history rather than a comparison it cannot make"
 }
 
 test_the_rows_do_not_depend_on_the_selection() {

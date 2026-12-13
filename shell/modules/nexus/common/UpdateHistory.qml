@@ -29,6 +29,7 @@ Item {
         limit: root.limit,
         expanded: root.expanded,
         showHousekeeping: root.showHousekeeping,
+        offBranch: root.offBranch,
         installed: root.installedShort === "" ? null : {
             id: root.installedShort,
             label: root.installedShort
@@ -86,16 +87,21 @@ Item {
 
     readonly property string title: root.versionMode ? qsTr("Release history") : qsTr("What changed")
     readonly property string subtitle: {
+        if (root.offBranch)
+            return qsTr("Recent commits on %1").arg(root.channel);
         if (root.behindCount > 0)
             return root.versionMode ? (root.behindCount === 1 ? qsTr("1 release since yours") : qsTr("%1 releases since yours").arg(root.behindCount)) : (root.behindCount === 1 ? qsTr("1 commit on %1 since your build").arg(root.channel) : qsTr("%1 commits on %2 since your build").arg(root.behindCount).arg(root.channel));
-        if (root.offBranch)
-            return qsTr("Nothing to compare: this build isn't on %1").arg(root.channel);
         return root.versionMode ? qsTr("No release newer than yours") : qsTr("Your build is the newest on %1").arg(root.channel);
     }
 
     readonly property string primaryControl: {
         if (root.loading)
             return qsTr("Loading…");
+        if (root.offBranch) {
+            if (!root.expanded)
+                return root.info.recentCount === 0 ? "" : (root.info.recentCount === 1 ? qsTr("Show the commit") : qsTr("Show all %1").arg(root.info.recentCount));
+            return root.info.recentCount > root.limit ? qsTr("Show newest %1").arg(root.limit) : "";
+        }
         if (!root.expanded) {
             if (root.wantedCount > 0) {
                 if (root.wantedCount > root.loadCap)
@@ -224,7 +230,7 @@ Item {
 
             StyledText {
                 Layout.fillWidth: true
-                visible: root.rows.length === 0
+                visible: root.rows.length === 0 && root.info.recentCount === 0 && root.info.newerCount === 0 && root.info.olderCount === 0
                 text: root.versionMode ? qsTr("No releases recorded yet.") : qsTr("No commits recorded yet.")
                 font: NexusStyle.secondaryFont
                 color: Colours.palette.m3onSurfaceVariant

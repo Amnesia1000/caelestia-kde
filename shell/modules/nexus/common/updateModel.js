@@ -173,6 +173,7 @@ function historyRows(entries, options) {
 
     var newer = [];
     var older = [];
+    var recent = [];
     var current = null;
     var housekeeping = 0;
 
@@ -187,10 +188,33 @@ function historyRows(entries, options) {
             housekeeping++;
         if (internal && !showHousekeeping)
             continue;
+        if (opts.offBranch) {
+            recent.push(item);
+            continue;
+        }
         if (item.state === "available")
             newer.push(item);
         else
             older.push(item);
+    }
+
+    if (opts.offBranch) {
+        var shownRecent = expanded ? recent : recent.slice(0, limit);
+        var recentRows = [];
+        for (var r = 0; r < shownRecent.length; r++)
+            recentRows.push(entryRow(shownRecent[r], false, false));
+        return {
+            rows: recentRows,
+            newerCount: 0,
+            olderCount: 0,
+            recentCount: recent.length,
+            housekeepingCount: housekeeping,
+            hiddenNewer: 0,
+            hiddenOlder: 0,
+            hiddenRecent: recent.length - shownRecent.length,
+            hasCurrent: false,
+            isCommitList: isCommitList(entries)
+        };
     }
 
     var shownNewer = expanded ? newer : newer.slice(0, limit);
@@ -219,9 +243,11 @@ function historyRows(entries, options) {
         rows: rows,
         newerCount: newer.length,
         olderCount: older.length,
+        recentCount: 0,
         housekeepingCount: housekeeping,
         hiddenNewer: newer.length - shownNewer.length,
         hiddenOlder: expanded ? 0 : older.length,
+        hiddenRecent: 0,
         hasCurrent: current !== null,
         isCommitList: isCommitList(entries)
     };
