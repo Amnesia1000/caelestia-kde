@@ -181,7 +181,7 @@ Singleton {
         if (volume <= 0)
             return;
 
-        const path = sourcePath.startsWith("file://") ? sourcePath.slice(7) : sourcePath;
+        const path = sourcePath.startsWith("file://") ? decodeURIComponent(sourcePath.slice(7)) : sourcePath;
         Quickshell.execDetached(["pw-play", "--volume", String(Math.max(0, Math.min(1, volume))), path]);
     }
 
