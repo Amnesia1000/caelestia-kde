@@ -289,7 +289,6 @@ Item {
     component SpecialWsDelegate: GridLayout {
         id: ws
 
-        // A workspace map, not a HyprlandWorkspace: the backend hands out plain objects.
         required property var modelData
         readonly property int size: isHorizontal ? (label.Layout.preferredWidth + (hasWindows ? windows.implicitWidth + Tokens.padding.extraSmall : 0)) : (label.Layout.preferredHeight + (hasWindows ? windows.implicitHeight + Tokens.padding.extraSmall : 0))
         property string wsId
@@ -400,7 +399,6 @@ Item {
             }
         }
 
-        // MOVED COMPONENTS INSIDE DELEGATE: This fixes the "ws is not defined" error
         Component {
             id: columnComponent
 

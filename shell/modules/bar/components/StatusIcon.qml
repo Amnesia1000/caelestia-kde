@@ -12,8 +12,6 @@ import qs.services
 import qs.utils
 import qs.modules.bar
 
-// One status icon: the same glyph icon the rest of the tray uses, so it lifts, names
-// itself and opens its menu the way every other icon on the bar does.
 BarIcon {
     id: root
 
@@ -40,8 +38,6 @@ BarIcon {
 
     onActivated: {
         if (root.iconId === "notifications") {
-            // Hovering the bell may have opened the small notification popout already;
-            // leaving it open on top of the sidebar makes both panels jitter.
             if (root.popouts)
                 root.popouts.hasCurrent = false;
 
@@ -53,8 +49,6 @@ BarIcon {
             return;
         }
 
-        // Hover popouts are a convenience, not the only way in: a click opens the same
-        // popout when they are disabled.
         if (root.popouts && root.popouts.hasCurrent && root.popouts.currentName === root.popoutName) {
             root.popouts.hasCurrent = false;
             return;
@@ -302,9 +296,6 @@ BarIcon {
 
                     required property BluetoothDevice modelData
 
-                    // Neither connected nor gone: connecting or disconnecting. The dimmed
-                    // icon carries that state on its own, so the pulse below is
-                    // reinforcement rather than the only thing saying it.
                     readonly property bool pending: modelData?.state !== BluetoothDeviceState.Connected // qmllint disable unresolved-type
 
                     animate: true
@@ -357,9 +348,6 @@ BarIcon {
         }
     }
 
-    // A peripheral's own glyph rather than a battery: the bar already has one battery, and
-    // a mouse's charge drawn as a second battery read as a duplicate of it. The list is the
-    // one that keeps a device for a moment after it stops reporting, so it stays put.
     Component {
         id: peripheralBatteryComp
 

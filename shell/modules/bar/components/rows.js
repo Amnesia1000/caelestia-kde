@@ -46,8 +46,6 @@ function plan(current, wanted) {
     return ops;
 }
 
-// ── Where the rows stand ────────────────────────────────────────────────────────────
-
 function rankOf(ids, id) {
     var at = indexOf(ids, id);
     return at < 0 ? (ids || []).length : at;

@@ -19,8 +19,6 @@ QtObject {
 
     property date time: new Date()
     property string timeStr: qsTr("now")
-    /// A toast that has only just arrived does not need to say so; the relative time earns its
-    /// place once the notification has been sitting on screen, and tells old from new in a stack.
     readonly property bool fresh: timeStr === qsTr("now")
 
     readonly property Timer timeStrTimer: Timer {
@@ -35,32 +33,25 @@ QtObject {
     property string summary
     property string body
     property string appIcon
-    // A Material Symbols name to fall back on when there is no icon theme entry to
-    // resolve through appIcon, as is the case for shell-raised notifications.
     property string materialIcon
     property string appName
     property string image
     // Chromium-based browsers lead a site's notification body with its origin
     // (`<a href="https://web.whatsapp.com/">web.whatsapp.com</a>` and a blank line),
     // which pushes the message itself down. Drop that line for display only.
-    // The sender is identified in notifquery.js, where the match can be tested.
     readonly property string displayBody: NotifQuery.isChromiumSender(appName, hints?.["desktop-entry"]) ? NotifQuery.stripOrigin(body) : body
     // Body with markup stripped, for single-line previews (eliding raw markup cuts tags in half)
     readonly property string bodyPlain: notif.cleanPreview(displayBody)
     readonly property string bodyStyled: notif.cleanBody(displayBody)
-    // Summary is always shown on a single line, so collapse any whitespace too
     readonly property string summaryPlain: summary.replace(/<\/?([a-zA-Z][a-zA-Z0-9]*)\b[^>]*\/?>/gi, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim()
     property var hints
     property real expireTimeout: GlobalConfig.notifs.defaultExpireTimeout
     property int urgency: NotificationUrgency.Normal
     property bool resident
     property bool hasActionIcons
-    // A notification the shell raised itself. Kept out of the on-disk history:
-    // its actions hold live callbacks that would not survive a restart.
     property bool shellRaised
     property list<var> actions
 
-    /// Only notifications whose sender offered a reply field can be answered.
     readonly property bool hasInlineReply: notif.notification?.hasInlineReply ?? false
     readonly property string inlineReplyPlaceholder: notif.notification?.inlineReplyPlaceholder || qsTr("Reply…")
 
@@ -246,14 +237,12 @@ QtObject {
     }
 
     function maybeTriggerDummyImageLoader(): void {
-        // Absolute image-path hints (e.g. Chromium) arrive as image://icon//abs/path, which renders as a missing icon
         if (image.startsWith("image://icon//"))
             image = "file://" + image.slice("image://icon/".length);
         if (image && !image.startsWith("image://icon/") && !image.startsWith(Paths.notifimagecache))
             dummyImageLoader.active = true;
     }
 
-    /// Runs the sender's default action, or opens the sending app when it has none.
     /// Returns false if there was nothing to do.
     function activate(): bool {
         const action = actions.find(a => a.identifier === "default")
@@ -287,8 +276,6 @@ QtObject {
         return true;
     }
 
-    /// Answers a notification whose sender offered a reply field. The notification
-    /// stays put: the sender usually replaces it with the answer.
     function sendReply(text: string): void {
         const trimmed = (text ?? "").trim();
         if (!notification || !hasInlineReply || !trimmed)

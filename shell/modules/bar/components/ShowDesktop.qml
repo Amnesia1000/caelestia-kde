@@ -7,8 +7,6 @@ import qs.services
 import qs.utils
 import qs.modules.nexus
 
-// A strip that needs no aiming, in place of the chevron the tray used to carry:
-// it lights up when the pointer reaches the end of the bar.
 Item {
     id: root
 

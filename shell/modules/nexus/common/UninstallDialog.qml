@@ -3,9 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.modules.nexus.common
 
-// The uninstaller decides for itself whether it can run and asks its own
-// confirmation in the terminal, so this only explains what will happen and hands
-// over the command when the install belongs to a package.
 NexusDialog {
     id: root
 

@@ -19,11 +19,8 @@ Item {
     required property DrawerVisibilities visibilities
     readonly property int notifCount: Notifs.openCount
 
-    /// What the list is being narrowed to, empty when nothing is.
     property string query: ""
 
-    /// Searching only makes sense once there is something to search through, and keeps
-    /// making sense while a query is narrowing what is left.
     readonly property bool canSearch: root.notifCount > 0 || root.query !== ""
 
     anchors.fill: parent
@@ -79,8 +76,6 @@ Item {
             elide: Text.ElideRight
         }
 
-        // Clearing belongs in the header, worded out next to the count it acts on,
-        // instead of floating as an unlabelled glyph over the Caelestia Mode card.
         TextButton {
             id: clearButton
 
@@ -102,7 +97,6 @@ Item {
             }
         }
 
-        // Only worth offering once there is something to search through.
         IconButton {
             id: searchButton
 

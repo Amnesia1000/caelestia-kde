@@ -22,9 +22,6 @@ StyledListView {
     readonly property string requestedState: stateForText(search.text)
     readonly property string displayState: stateForText(displayText)
 
-    // KRunner answers asynchronously, so its query is driven from the search text
-    // instead of resultsForText, which has to stay synchronous to feed the model.
-    //
     // krunnerResults is an explicit binding dependency: QML does not track property
     // reads inside function bodies, so Search.results must appear directly in a
     // binding expression for the model to re-evaluate when results arrive.
@@ -72,9 +69,6 @@ StyledListView {
         case "search": {
             const q = root.searchQueryForText(text).trim();
             const url = WebSearch.searchUrl(q);
-            // KRunner offers the configured engine itself once nothing else matched —
-            // and for "ddg:cats" style keyword queries — so the launcher only adds a
-            // row of its own when there is none, which keeps the two from doubling up.
             if (!url || Search.results.some(match => match.runner === "krunner_webshortcuts"))
                 return Search.results;
 
@@ -115,7 +109,6 @@ StyledListView {
             if (!blendsSystemSearch(text))
                 return apps;
 
-            // KRunner answers in batches, so this binding re-runs as results arrive.
             return MergeResults.mergeResults(apps, root.krunnerResults);
         }
         }
@@ -380,9 +373,6 @@ StyledListView {
         }
     }
 
-    // One row for both kinds of result: the launcher's own app entries and the
-    // KRunner matches blended into the same list. The delegate owns activation so
-    // Enter keeps working without knowing which half the row came from.
     Component {
         id: mixedItem
 
@@ -398,8 +388,6 @@ StyledListView {
             // property, which a Loader cannot supply, so the row is built directly.
             function rebuild(): void {
                 if (content) {
-                    // destroy() is deferred, so hide the old row while the new one
-                    // is built underneath it.
                     content.visible = false;
                     content.destroy();
                     content = null;

@@ -15,8 +15,6 @@ EDITOR="$REPO_ROOT/shell/services/WidgetEditor.qml"
 LAYOUT="$REPO_ROOT/shell/services/DesktopLayout.qml"
 SHELL_ROOT="$REPO_ROOT/shell/shell.qml"
 
-# The body of a top-level QML function: from its signature to the closing brace at
-# the same indent, so a test can talk about one function rather than a whole file.
 function_body() {
     awk -v name="$2" '
         index($0, "function " name "(") { capture = 1 }

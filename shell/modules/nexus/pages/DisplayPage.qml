@@ -71,9 +71,6 @@ PageBase {
         }
     ]
 
-    /// The density worth scaling to, which depends on how far the screen sits: a 13.5" laptop
-    /// is read from about 40 cm, a 27" monitor from about 70 cm, and a desktop is drawn for
-    /// 96 dpi at 63 cm, so the same pixels-per-inch wants a different scale on each.
     function targetDpi(diagonalInches: real): real {
         const distance = Math.max(30, 40 + 2.2 * (diagonalInches - 13.5));
         return 96 * 63 / distance;
@@ -123,8 +120,6 @@ PageBase {
 
     title: qsTr("Displays")
 
-    // The layout can be changed from System Settings while Nexus is closed, so the page
-    // asks KScreen again when it is shown instead of trusting what it read last time.
     Component.onCompleted: Displays.refresh()
 
     ColumnLayout {

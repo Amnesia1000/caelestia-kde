@@ -97,8 +97,6 @@ PageBase {
             SettingsRow {
                 icon: "signal_wifi_4_bar"
                 label: qsTr("Signal")
-                // The connection's own strength, from the same reading the bar's icon uses:
-                // NetworkManager's snapshot of the associated access point reads low on 6 GHz.
                 readout: root.ap ? qsTr("%1%").arg(root.isActive ? WifiSignal.strength : root.ap.strength) : qsTr("Unavailable")
                 visible: root.isActive
             }

@@ -407,8 +407,6 @@ test_prune_install_root_tolerates_a_missing_root() {
     rm -rf "$tmp"
 }
 
-# The copy helpers escalate through caelestia_sudo. These tests write into a directory the
-# running user owns, so the shim only has to run the command it was given.
 caelestia_sudo() { "$@"; }
 
 make_stage_fixture() {
@@ -515,8 +513,6 @@ test_privileged_copy_tree_refuses_a_setuid_file() {
     assert_file_missing "$tmp/dest/usr/bin/app"
 }
 
-# The staged tree is a directory this user wrote, so root copying all of it wherever it points
-# would let a build write /etc/sudoers.d/anything and have the installer place it.
 test_privileged_copy_tree_refuses_a_stage_that_reaches_outside_the_install_prefixes() {
     local tmp status
     tmp="$(new_tmpdir)"

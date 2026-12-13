@@ -28,8 +28,6 @@ Item {
     readonly property bool isClipboardMode: search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}clipboard `)
     readonly property int footerSpacing: Tokens.spacing.small
 
-    // The modern header greets with the login name, capitalised so it reads
-    // like a name instead of a shell variable.
     readonly property string userName: {
         const user = Quickshell.env("USER") || qsTr("there");
         return user.charAt(0).toUpperCase() + user.slice(1);
@@ -40,8 +38,6 @@ Item {
     readonly property int avatarSize: Math.round(Tokens.sizes.launcher.browseTileHeight * 1.3)
     readonly property int headerHeight: root.modernStyle && !root.windowSwitcherMode ? Math.round(root.avatarSize / 2 - 6) : 0
     readonly property bool isBrowsing: list.showAppsBrowser
-    // The switcher is driven by the keyboard, so the launcher's search field and
-    // session buttons are hidden while it is open.
     readonly property bool windowSwitcherMode: list.showWindowSwitcher
     // Classic keeps the launcher as it shipped (session row under the search
     // field); Modern is the profile picture header with the corner actions.
@@ -113,7 +109,6 @@ Item {
     Item {
         id: avatar
 
-        // No card sits behind the avatar, so the picture fills the circle.
         property int ring: 2
 
         visible: root.modernStyle && !root.windowSwitcherMode
@@ -256,8 +251,6 @@ Item {
 
         visible: root.modernStyle && !root.windowSwitcherMode
         anchors.left: parent.left
-        // Line the greeting up with the category labels: the browser adds its
-        // own padding and each button insets its content by the medium padding.
         anchors.leftMargin: root.padding * 2 + Tokens.padding.medium
         anchors.verticalCenter: headerActions.verticalCenter
         text: qsTr("Hello, %1").arg(root.userName)
@@ -424,8 +417,6 @@ Item {
             }
         ]
 
-        // Keep the field instantiated and focused for the switcher's keys, but
-        // collapse the row so it takes no space and is not drawn.
         opacity: root.windowSwitcherMode ? 0 : 1
         implicitHeight: root.windowSwitcherMode ? 0 : Math.max(searchIcon.implicitHeight, search.implicitHeight, clearClipboardIcon.implicitHeight, clearIcon.implicitHeight, commandsBtn.implicitHeight)
 
@@ -463,9 +454,6 @@ Item {
                 if (!currentItem)
                     return;
 
-                // The wallpapers list is the one surface whose rows are not launcher
-                // delegates, so it activates by path here; everything else owns its
-                // activation and does not need to be re-derived from the text.
                 if (list.showWallpapers) {
                     Wallpapers.setWallpaper(currentItem.modelData.path);
                     root.visibilities.launcher = false;
@@ -594,7 +582,6 @@ Item {
             }
 
             Component.onCompleted: {
-                // The launcher may have opened before this content was created.
                 if (root.visibilities.launcher)
                     text = root.searchTextForMode(Visibilities.launcherMode);
                 forceActiveFocus();
@@ -624,9 +611,6 @@ Item {
                     if (root.visibilities.launcher) {
                         search.text = root.searchTextForMode(Visibilities.launcherMode);
                         search.forceActiveFocus();
-                        // The drawers window may still be activating, and the keyboard
-                        // handler holds focus until something in here claims it. Ask
-                        // again once that settles so typing always lands in the field.
                         keyboardRetry.restart();
                     } else {
                         Windows.isSwitching = false;
@@ -644,7 +628,6 @@ Item {
             }
 
             Connections {
-                // A different mode asked for while the panel is already open.
                 function onLauncherOpened(mode: string): void {
                     if (Visibilities.launcherScreen === root.visibilities)
                         search.text = root.searchTextForMode(mode);

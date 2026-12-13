@@ -12,8 +12,6 @@ Singleton {
     property bool hasSystemdCat: false
     property bool hasApp2Unit: false
 
-    /// Wraps a command so it does not run on the shell's stdio.
-    /// Returns the command unchanged when nothing is available to wrap it.
     function wrap(command: list<string>): list<string> {
         if (command.length === 0)
             return command;
@@ -36,16 +34,10 @@ Singleton {
             Quickshell.execDetached(root.wrap(command));
     }
 
-    /// Whether `url` names a web page. The two callers that need this — a link in a
-    /// notification body and a portal's redirect — both act on text someone else
-    /// chose, and only a page may be opened from either.
     function isWebUrl(url: string): bool {
         return /^https?:\/\//i.test(url || "");
     }
 
-    /// Opens a link clicked in a notification. The URL is sender-controlled text, so
-    /// only web and mail links go through: another scheme (`file://`, `smb://`, an
-    /// application's own handler) would turn one click into whatever the sender named.
     function openUrl(url: string): void {
         if (!root.isWebUrl(url) && !/^mailto:/i.test(url || ""))
             return;
@@ -63,7 +55,6 @@ Singleton {
         return roots.some(root => subdirs.some(sub => IUtils.fileExists(`${root}/${sub}/${name}.so`)));
     }
 
-    /// Opens one of those modules.
     function kcm(name: string): void {
         root.exec(["systemsettings", name]);
     }

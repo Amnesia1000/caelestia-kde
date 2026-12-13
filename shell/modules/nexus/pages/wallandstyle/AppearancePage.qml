@@ -116,8 +116,6 @@ PageBase {
             }
         }
 
-        // The parent switch lives above, so the controls it governs can say
-        // why they are unavailable instead of just greying out.
         SettingsSection {
             title: qsTr("Blur & opacity")
             enabled: GlobalConfig.appearance.transparency.enabled

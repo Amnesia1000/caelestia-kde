@@ -40,7 +40,6 @@ test_launcher_opens_mode_before_becoming_visible() {
     assert_contains "$open_fn" 'launcherOpened(mode);' "launcherOpened signal must be emitted in openLauncher"
     assert_contains "$open_fn" 'v.launcher = true;' "v.launcher must be activated"
 
-    # Ensure launcherOpened occurs before v.launcher = true so sizing takes place while hidden
     local emit_line set_line
     emit_line="$(echo "$open_fn" | grep -n 'launcherOpened(mode);' | cut -d: -f1)"
     set_line="$(echo "$open_fn" | grep -n 'v.launcher = true;' | cut -d: -f1)"

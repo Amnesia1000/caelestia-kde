@@ -53,7 +53,6 @@ PageBase {
             "statusIcon:clipboard": { icon: "content_paste", name: qsTr("Clipboard"), category: "utilities" }
         };
 
-        // Plugin widgets add themselves here; built-in ids win on collision.
         for (const widget of BarWidgetRegistry.widgets) {
             if (meta[widget.id])
                 continue;
@@ -381,7 +380,6 @@ PageBase {
         if (!pushedTrayOverrides)
             newEntries.push(...trayOverrides);
 
-        // Sync statusIcons list enabled flags for any statusIcon:* moved to/from library.
         const iconDisabled = {};
         for (let i = 0; i < libraryModel.count; i++) {
             const id = libraryModel.get(i).compId;

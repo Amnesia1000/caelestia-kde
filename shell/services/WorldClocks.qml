@@ -5,29 +5,21 @@ import Quickshell
 import Quickshell.Io
 import qs.utils
 
-// World clocks. Everything comes from the system: the list of zones and their
-// coordinates from tzdata's zone.tab, current UTC offsets from `date` (so DST is
-// always right), and sunrise/sunset from the standard NOAA solar formula. No network.
 Singleton {
     id: root
 
     readonly property int maxCities: 5
 
-    // Every zone on the system: { zone, city, region, cc, lat, lon }
     property var zones: []
-    // Your cities, in the order you added them: ["Asia/Tokyo", ...]
     property var cities: []
-    // zone -> UTC offset in minutes
     property var offsets: ({})
     // Set when a city is added while the offset process is still running; the process
     // reads the city list when it starts, so a rerun is needed to pick the new one up.
     property bool offsetsDirty: false
-    // True while the add field is open (feeds the popout's keyboard focus).
     property bool adding
 
     readonly property int homeOffset: -new Date().getTimezoneOffset() + 0 * Time.hours
 
-    // Your cities with everything the page needs, west to east.
     readonly property var list: {
         void Time.minutes;
         const out = [];
@@ -52,7 +44,6 @@ Singleton {
         return zone.split("/").pop().replace(/_/g, " ");
     }
 
-    // "New York" -> "NY", "Tokyo" -> "TOK"
     function shortName(city: string): string {
         const words = city.split(/[\s-]+/).filter(w => w.length > 0);
         return (words.length > 1 ? words.map(w => w[0]).join("").slice(0, 3) : city.slice(0, 3)).toUpperCase();
@@ -60,7 +51,7 @@ Singleton {
 
     function describe(info: var, off: int): var {
         const now = Date.now();
-        const local = new Date(now + off * 60000); // read with getUTC*
+        const local = new Date(now + off * 60000);
         const mins = local.getUTCHours() * 60 + local.getUTCMinutes();
         const home = new Date();
         const homeDay = Date.UTC(home.getFullYear(), home.getMonth(), home.getDate());
@@ -93,8 +84,6 @@ Singleton {
         };
     }
 
-    // Sunrise and sunset in the city's local minutes for its current date, or
-    // { polar: "day" | "night" } when the sun doesn't cross the horizon.
     function sunTimes(lat: real, lon: real, local: date, off: int): var {
         if (isNaN(lat) || isNaN(lon))
             return {
@@ -194,7 +183,6 @@ Singleton {
         storage.setText(JSON.stringify(cities));
     }
 
-    // Zones with coordinates, one per line: CC  +DDMM+DDDMM  Zone  [comment]
     Process {
         id: zoneProc
 
@@ -249,8 +237,6 @@ Singleton {
         }
     }
 
-    // Offsets only change at DST switches, which happen on the hour or half hour,
-    // so a check every 15 minutes keeps them right.
     Timer {
         running: root.cities.length > 0
         repeat: true

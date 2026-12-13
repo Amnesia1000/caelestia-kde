@@ -7,7 +7,6 @@ import qs.components.controls
 import qs.services
 import qs.modules.nexus.common
 
-// A row that runs an action in place, without leaving the page.
 SettingsRow {
     id: root
 

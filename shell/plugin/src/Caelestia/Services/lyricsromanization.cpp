@@ -8,9 +8,6 @@
 #include <string>
 #endif
 
-// Kept out of the header: ICU's transliteration headers are large enough that
-// inlining this body put their parse and template instantiation into every
-// translation unit that included lyricsromanization.hpp.
 namespace caelestia::services::lyricsromanization {
 
 bool available() {
@@ -57,8 +54,6 @@ QString romanize(const QString& text) {
         std::string utf8;
         converted.toUTF8String(utf8);
         word = QString::fromStdString(utf8);
-        // Suppress only a final inherent schwa, before stripping diacritics so
-        // an explicitly written long vowel (ā) is not removed.
         if (word.size() > 1 && word.endsWith(QLatin1Char('a')))
             word.chop(1);
         word.replace(QStringLiteral("c"), QStringLiteral("ch"));

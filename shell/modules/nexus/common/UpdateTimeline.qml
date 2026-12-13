@@ -8,10 +8,6 @@ import qs.components.controls
 import qs.services
 import "updateModel.js" as UpdateModel
 
-// The history the check returned, grouped by what it means for the reader. The
-// page owns what is shown and what is selected; this renders it. A selected row
-// grows to hold its own action, and the column reflows, so choosing a version
-// never rebuilds the list or moves keyboard focus.
 Item {
     id: root
 
@@ -40,12 +36,8 @@ Item {
         revert: { label: qsTr("Reverted"), color: Colours.palette.m3error }
     })
 
-    // The rows to render, and whether each one sits between two entries - the
-    // thread the dots hang from. Nothing here depends on the selection.
     readonly property var rows: {
         const rows = [];
-        // The available entries need a heading of their own: without one they sit
-        // directly above "Your version" and read as the version already installed.
         const available = root.entries.filter(e => e.state === "available");
         if (available.length > 0)
             rows.push({ kind: "header", title: qsTr("Available") });

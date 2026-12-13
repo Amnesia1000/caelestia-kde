@@ -8,8 +8,6 @@ import qs.components.controls
 import qs.services
 import qs.modules.nexus.common
 
-// A numeric setting with an exact value: spin box, wheel and arrow keys. Use it
-// for counts and short lists; ranges belong on SliderRow.
 SettingsRow {
     id: root
 

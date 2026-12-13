@@ -8,9 +8,6 @@ import qs.components
 import qs.components.controls
 import qs.services
 
-// Focus stats: streak, today, totals and the last seven days. Everything enters off a
-// single `reveal` value (0 to 1) that plays once each time the page opens, staggered
-// per element, so there's one short animation and nothing running afterwards.
 ColumnLayout {
     id: root
 
@@ -42,8 +39,6 @@ ColumnLayout {
         }
     }
 
-    // Built straight into the open state (if you open stats before the background
-    // build finished): play the entrance anyway.
     Component.onCompleted: {
         if (active)
             revealAnim.restart();
@@ -82,7 +77,6 @@ ColumnLayout {
         }
     }
 
-    // Streak in a big cookie that spins and grows in, with today and best streak beside it.
     RowLayout {
         Layout.fillWidth: true
         spacing: Tokens.spacing.medium
@@ -96,7 +90,6 @@ ColumnLayout {
             implicitWidth: size
             implicitHeight: size
 
-            // Rotation sits on a plain Item so the shape itself isn't rebuilt per frame.
             Item {
                 anchors.fill: parent
                 rotation: (1 - hero.s) * -140
@@ -163,7 +156,6 @@ ColumnLayout {
         }
     }
 
-    // Totals.
     RowLayout {
         Layout.fillWidth: true
         spacing: Tokens.spacing.small
@@ -187,7 +179,6 @@ ColumnLayout {
         }
     }
 
-    // The last seven days. Bars grow in one after another; hover one for its total.
     StyledRect {
         id: chart
 
@@ -299,7 +290,6 @@ ColumnLayout {
         }
     }
 
-    // A row tile: a small morphing shape with an icon, a counting number and a label.
     component StatTile: StyledRect {
         id: tile
 
@@ -376,7 +366,6 @@ ColumnLayout {
         }
     }
 
-    // A compact total: big number over a label, rising in.
     component TotalTile: StyledRect {
         id: total
 

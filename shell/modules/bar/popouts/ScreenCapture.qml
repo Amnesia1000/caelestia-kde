@@ -8,7 +8,6 @@ import qs.components
 import "../../utilities/cards"
 import qs.services
 
-// Screen capture popout: the utilities card, reused as is.
 ColumnLayout {
     id: root
 

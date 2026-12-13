@@ -23,12 +23,9 @@ Item {
     property string installingId: ""
     property var updatesAvailable: []
 
-    // The branch every part of the store reads. It lives here rather than on the page so
-    // a check made before the settings page exists uses the same one the page shows.
     property string branch: "main"
 
     // An update run installs one plugin at a time, because the install process is shared.
-    // The queue is what is left to install, and the counts are what the button reads.
     property bool updatingAll: false
     property var updateQueue: []
     property int updateTotal: 0
@@ -76,8 +73,6 @@ Item {
         const previous = updatesAvailable;
         const fresh = updates.filter(id => previous.indexOf(id) === -1);
         updatesAvailable = updates;
-        // Only what this check turned up is worth a notification: the check runs again on
-        // every index fetch, and the same three updates every few hours is noise.
         if (fresh.length === 1) {
             Toaster.toast(qsTr("Plugin update available"), qsTr("1 plugin can be updated"), "update");
         } else if (fresh.length > 1) {
@@ -149,8 +144,6 @@ Item {
         fetchProc.running = true;
     }
 
-    // Store ids come from a remote index and become filesystem paths, so only
-    // plain directory names are accepted.
     function isValidPluginId(id) {
         return typeof id === "string" && /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id) && !id.includes("..");
     }
@@ -162,8 +155,6 @@ Item {
         return typeof ref === "string" && ref.length <= 128 && /^[A-Za-z0-9][A-Za-z0-9._\/-]*$/.test(ref) && !ref.includes("..");
     }
 
-    // A plugin is cloned from a URL the user typed. Only the two transports that name a
-    // host are offered, and nothing git or the shell would treat as an option.
     function isValidGitUrl(url) {
         if (typeof url !== "string" || url === "" || url.length > 2048)
             return false;
@@ -258,17 +249,11 @@ echo "DONE"`;
                 storeRoot.installedPluginIds = ids;
                 console.log("PluginStore: baseline loaded, installed:", JSON.stringify(ids));
             }
-            // The index and the installed list arrive independently, and a check that ran
-            // before the plugins were known compared against nothing: whichever of the two
-            // arrives second is the one that can compare them.
             if (storeRoot.indexData)
                 storeRoot.checkForUpdates();
         }
     }
 
-    // A plugin with a newer version should say so before the settings page is opened, so
-    // the index is fetched once the shell is up and again every few hours. The page still
-    // fetches for itself when it opens, which is what Refresh does too.
     Component.onCompleted: storeRoot.fetchIndex(storeRoot.branch, true)
     Timer {
         interval: 4 * 60 * 60 * 1000

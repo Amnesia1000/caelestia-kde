@@ -78,15 +78,9 @@ Item {
         return Math.max(0, bottom - lowestPanelEdge);
     }
 
-    /// The column the sidebar and the utilities drawer share down one side of the window,
-    /// as wide as the part of it that is showing. A panel that centres itself has to keep
-    /// out of it: with both open, a centred dashboard had its right side under the cards.
     readonly property real sideColumnWidth: Math.max(sidebar.visible ? sidebar.width * (1 - sidebar.offsetScale) : 0, utilities.visible ? utilities.width * (1 - utilities.offsetScale) : 0)
-    /// The column follows the bar: a bar on the right is where the column is not.
     readonly property bool sideColumnOnLeft: sidebar.hAnchor === "left"
 
-    /// The Alt+Tab grid layout is a free-floating card rather than a bottom drawer, so
-    /// it keeps the overview's detached look instead of sitting on the screen edge.
     readonly property bool launcherDetached: visibilities.launcher && Visibilities.launcherMode === "windows" && Config.tabSwitch.layout === TabSwitchLayout.Grid
     readonly property bool launcherAtOsLogo: Config.launcher.openAtOsLogo && !root.launcherDetached && root.bar.osIconItem !== null
     property point osLogoPos: Qt.point(0, 0)
@@ -97,8 +91,6 @@ Item {
     /// to grow a text field cannot be forgotten in another file.
     readonly property bool wantsKeyboard: launcher.offsetScale < 1 || session.offsetScale < 1 || dashboard.offsetScale < 1 || sidebar.offsetScale < 1 || overview.visible || utilities.offsetScale < 1 || (popouts.hasCurrent && !popouts.isDockPopout)
 
-    /// Whether an open bar popout, where it ends up, overlaps the notification stack
-    /// on both axes; the popout then draws over the stack on a backing of its own.
     readonly property bool popoutCoversNotifications: {
         if (!popoutsWrapper.visible || popoutsWrapper.offsetScale >= 1 || popoutsWrapper.content.isDockPopout)
             return false;
@@ -111,26 +103,18 @@ Item {
         const popH = content.nonAnimHeight;
         const popX = popoutsWrapper.targetX;
         let popY = popoutsWrapper.y;
-        // The popout follows its own panel, which for the dock can be vertical while the
-        // bar is not.
         if (popoutsWrapper.isHorizontal && !content.isDetached)
             popY = popoutsWrapper.activePanel.position === "bottom" ? root.height - popH : 0;
         return popX < notifications.x + notifW && popX + popW > notifications.x
             && popY < notifications.y + notifH && popY + popH > notifications.y;
     }
 
-    /// The corner the notification stack grows out of, as a rectangle. A bar popout that
-    /// opens into it shares the corner with the stack, and the stack is what gives way.
     readonly property rect notifCornerRect: {
         const w = notifications.implicitWidth > 0 ? notifications.implicitWidth : Tokens.sizes.notifs.width;
         const h = notifications.implicitHeight;
         return Qt.rect(root.notifPosition.endsWith("left") ? 0 : root.width - w, root.notifAtTop ? 0 : root.height - h, w, h);
     }
 
-    /// How far a popout in that corner pushes the stack: the column sits above the menu (or
-    /// below it, when the stack grows down from the top edge) instead of over the thing the
-    /// user just opened. Measured from the popout and the corner, never from where the stack
-    /// currently is, or the two would chase each other.
     readonly property real notifPopoutInset: {
         if (!popoutsWrapper.visible || popoutsWrapper.offsetScale >= 1 || popoutsWrapper.content.isDockPopout)
             return 0;
@@ -414,9 +398,6 @@ Item {
         borderThickness: root.borderThickness
         visibilities: root.visibilities
     }
-    // Above the popouts: a notification that arrives while one is open is the thing the user
-    // has not seen yet, and an open network menu was covering it completely. Everything after
-    // this still draws over it, so a toast or the sidebar keeps its place.
     Notifications.Wrapper {
         id: notifications
 
@@ -444,7 +425,6 @@ Item {
             return Math.max(0, parent.height - implicitHeight - popoutInset);
         }
 
-        // The bar and stack height already animate. Follow their positions every frame.
         Behavior on popoutInset {
             Anim {}
         }
@@ -464,22 +444,14 @@ Item {
     Toasts.Toasts {
         id: toasts
 
-        /// The corner the stack grows from, with `auto` resolved against the bar and an
-        /// unknown value treated as `auto`: the setting's own vocabulary lives in
-        /// corner.js, so nothing else has to know what a corner is called.
         readonly property string corner: Corner.resolve(GlobalConfig.utilities.toasts.position, bar.position)
-        /// Which side the sidebar slides in from. It follows the bar, so a right-hand
-        /// corner is not always the sidebar's side.
         readonly property bool sidebarOnRight: sidebar.hAnchor === "right"
-        /// How much of each edge a panel that is open already occupies.
         readonly property real sidebarInset: sidebar.visible && Corner.isLeft(toasts.corner) !== toasts.sidebarOnRight ? sidebar.width : 0
         readonly property real drawerInset: utilities.visible && utilities.vAnchor === "bottom" ? utilities.implicitHeight : 0
 
         fromTop: Corner.isTop(toasts.corner)
         fromLeft: Corner.isLeft(toasts.corner)
         visibilities: root.visibilities
-        // The corner is the only owner of these edges: the bar-position states below must
-        // not move the stack, or the setting quietly stops meaning anything.
         anchors.top: Corner.isTop(toasts.corner) ? parent.top : undefined
         anchors.bottom: Corner.isTop(toasts.corner) ? undefined : parent.bottom
         anchors.left: Corner.isLeft(toasts.corner) ? parent.left : undefined
@@ -495,8 +467,6 @@ Item {
         property string vAnchor: "bottom"
         property string hAnchor: bar.position === "right" ? "left" : "right"
         property bool shouldPush: root.popoutIntersectsSidebar && !popoutsWrapper.content.isDockPopout
-        // A popout no wider than the sidebar is drawn joined to it (ContentWindow.qml),
-        // so it goes right below the sidebar instead of leaving a gap.
         readonly property real pushSpacing: popoutsWrapper.content.implicitWidth <= Visibilities.sidebarWidthFor(Tokens.sizes.sidebar.width) + 1 ? 0 : Tokens.spacing.extraLarge
 
         visibilities: root.visibilities

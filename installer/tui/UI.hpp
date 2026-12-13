@@ -14,16 +14,14 @@ namespace UI {
 
     std::string action_select();
 
-    // The typed shape every menu consumer reads. menu.json is parsed into this
-    // exactly once, in one pass that also seeds the answers.
     struct MenuItem {
         std::string type = "action";
         std::string title;
         std::string id;
         std::string help;
         std::vector<std::string> options;
-        std::unordered_map<std::string, int> option_index; // option -> index into options
-        std::vector<MenuItem> items;                       // parsed children of a submenu
+        std::unordered_map<std::string, int> option_index;
+        std::vector<MenuItem> items;
     };
 
     std::vector<MenuItem> parse_menu(const nlohmann::json& menu_items);
@@ -35,12 +33,12 @@ namespace UI {
     void log_view(const std::string& log_path);
 
     struct LogViewState {
-        bool redraw = true;   // force a full redraw on the next tick
-        long last_size = -1;  // install.log size at the last parse
-        std::vector<std::string> lines;   // ANSI-stripped log lines
-        std::vector<size_t> issues;       // indices of lines with [WARN]/[ERR]
-        long view_top = 0;    // index of the first visible line
-        bool follow = true;   // auto-scroll to the newest line
+        bool redraw = true;
+        long last_size = -1;
+        std::vector<std::string> lines;
+        std::vector<size_t> issues;
+        long view_top = 0;
+        bool follow = true;
     };
 
     void log_view_tick(const std::string& log_path, LogViewState& state);

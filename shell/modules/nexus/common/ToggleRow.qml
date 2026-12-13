@@ -25,7 +25,6 @@ SettingsRow {
         root.toggle();
     }
 
-    // The whole row is the target, not just the switch.
     rowClickable: true
     badge: root.beta ? qsTr("Beta") : ""
 

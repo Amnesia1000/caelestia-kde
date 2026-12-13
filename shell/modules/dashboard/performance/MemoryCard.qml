@@ -106,7 +106,6 @@ StyledRect {
         StyledText {
             Layout.alignment: Qt.AlignHCenter
             visible: SwapUsage.total > 0
-            // TRANSLATORS: %1 = swap used / total, e.g. "1.2 / 16 GiB"
             text: qsTr("Swap %1").arg(Units.formatKibUsage(SwapUsage.used, SwapUsage.total))
             font: Tokens.font.body.small
             color: Colours.palette.m3onSurfaceVariant

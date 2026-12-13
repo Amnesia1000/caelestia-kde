@@ -115,7 +115,7 @@ namespace Draw {
         if (status == "WARN") return "warning";
         if (status == "FAILED") return "error";
         if (status == "IGNORED") return "warning";
-        return "muted"; // PENDING, SKIPPED
+        return "muted";
     }
 
     string to(int line, int col) {

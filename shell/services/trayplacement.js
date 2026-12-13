@@ -1,19 +1,9 @@
 .pragma library
 
-// Where an icon is and how to move it. An icon's place is one of three words, and the
-// bar's entry list is the one place that holds it: a row says "off" while it is
-// disabled, "tray" while its zone is the box's, and "bar" everywhere else. Icons the
-// bar's lists declare rather than place (the status icons, the tray's own apps) answer
-// from those lists until a drag writes a row of their own.
-//
-// Kept free of QML types so the rules can be tested on their own; BarPlacements.qml
-// owns the writes.
-
 var OFF = "off";
 var TRAY = "tray";
 var BAR = "bar";
 
-// The zone a row carries while the icon it stands for is in the box.
 var TRAY_ZONE = "tray";
 var BAR_ZONE = "right";
 
@@ -26,7 +16,6 @@ function rowOf(rows, id) {
     return null;
 }
 
-// Where a row puts an icon. Without a row, the list that declares the icon decides.
 function placeOf(row, fallback) {
     if (!row)
         return fallback;
@@ -35,8 +24,6 @@ function placeOf(row, fallback) {
     return row.zone === TRAY_ZONE ? TRAY : BAR;
 }
 
-// A tray app without a row of its own is placed by its state lists: compact mode keeps
-// only the pinned icons on the bar, and a collapsed icon waits in the box.
 function trayFallback(state, compact) {
     if (state === "hidden")
         return OFF;
@@ -45,8 +32,6 @@ function trayFallback(state, compact) {
     return compact ? TRAY : BAR;
 }
 
-// A status icon is placed by the icons list before anything else: switched out of the
-// list it is off, whatever a row left behind says.
 function statusPlace(enabled, row, fallback) {
     return enabled ? placeOf(row, fallback) : OFF;
 }
@@ -72,8 +57,6 @@ function declaredIndex(widgets, id) {
     return -1;
 }
 
-// Where a row for `id` belongs in the list: beside the neighbours the registry declares
-// it with, or in front of the group it was dragged out of.
 function insertIndex(rows, id, widgets, anchorId) {
     var list = rows || [];
     var target = declaredIndex(widgets, id);
@@ -94,8 +77,6 @@ function insertIndex(rows, id, widgets, anchorId) {
     return list.length;
 }
 
-// The rows with `row` in place of the one `id` already had, or with a new row where the
-// registry's order says it belongs.
 function withRow(rows, id, row, widgets, anchorId) {
     var next = (rows || []).slice();
     for (var i = 0; i < next.length; i++) {
@@ -117,8 +98,6 @@ function withoutRow(rows, id) {
     return list;
 }
 
-// The rows with `id` in front of `beforeId`. Both need a row: an icon the bar draws from
-// a group has no row of its own until one is written, and a move needs somewhere to land.
 function movedBefore(rows, id, beforeId, widgets, zones, anchorOf) {
     if (!beforeId || id === beforeId)
         return rows || [];
@@ -156,15 +135,6 @@ function indexOfRow(rows, id) {
     return list.length;
 }
 
-// What a request writes, so the caller can apply it in one go: every write makes the bar
-// draw all of its widgets again. Each field is null when it does not change.
-//
-// request = {
-//     rows, id, place, beforeId, zone,
-//     kind: "trayItem" | "statusIcon" | "widget",
-//     declaredZone, widgets, zones, anchorOf,
-//     trayKey, compact
-// }
 function plan(request) {
     var rows = request.rows || [];
     var id = request.id;
@@ -180,13 +150,7 @@ function plan(request) {
     };
 
     if (request.kind === "trayItem") {
-        // The tray's own lists decide which of its icons exist and where; a row is the
-        // override a drag writes. Shown without a place of its own is a state, not a row.
         if (place === TRAY) {
-            // A drag into the box can say where in it the icon goes, and the box draws what
-            // it holds in the order the rows give: a row is what makes that place sayable,
-            // so an app can be put between the bar's own icons rather than only among the
-            // tray's.
             var inBox = withRow(rows, id, {
                 id: id,
                 enabled: true,
@@ -209,8 +173,6 @@ function plan(request) {
                 trayKey: request.trayKey
             };
         if (!beforeId && zone === undefined)
-            // Shown is a state rather than a place: a row it already holds is where it
-            // shows, and without one the tray's own list puts it on the bar.
             return {
                 rows: row ? withRow(rows, id, {
                     id: id,
@@ -232,10 +194,6 @@ function plan(request) {
         };
     }
 
-    // In the box: a row that says so, shown again whatever it said before. A status icon
-    // keeps its place in the icons list, so it is switched back on there. The box draws
-    // what it holds in the order the rows give, so a drop on another cell moves the row in
-    // front of that one rather than only writing the place it already had.
     if (place === TRAY) {
         var boxed = withRow(rows, id, {
             id: id,
@@ -249,7 +207,6 @@ function plan(request) {
     }
 
     if (request.kind === "statusIcon") {
-        // The icons list is whether the icon exists at all; its row only says where.
         if (place === OFF)
             return {
                 rows: row ? withRow(rows, id, {
@@ -284,8 +241,6 @@ function plan(request) {
                 rows: switchedOn,
                 iconEnabled: true
             };
-        // Dropped on the bar: its own place in the list again when that is where it
-        // already belongs, a row when it is being moved out of the box.
         if (zone === declaredZone && request.inStatusPill === undefined)
             return {
                 rows: withoutRow(switchedOn, id),
@@ -304,7 +259,6 @@ function plan(request) {
         };
     }
 
-    // A widget's row is its place among the bar's icons, so a row always says both.
     if (place === OFF)
         return {
             rows: withRow(rows, id, {

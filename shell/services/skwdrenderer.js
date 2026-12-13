@@ -5,10 +5,6 @@
 // restarts one that exits and nothing reports it: the plugin keeps painting the last
 // frame, and after a plasmashell restart there is no frame at all, so the desktop is
 // black while the shell's own bar, dock and widgets stay up (issue #1535).
-//
-// Asking the daemon to apply the wallpaper again starts a fresh renderer, so the shell
-// polls for the renderer and re-applies. This module is only the policy: how many empty
-// polls mean an outage, and how long to back off after a repair that did not hold.
 
 // One empty poll can be a renderer still starting after an apply; two in a row cannot.
 var MISSES_BEFORE_REPAIR = 2;
@@ -35,7 +31,6 @@ function cooldownFor(attempts) {
 //   lastRepairAt / now: milliseconds, Date.now()
 // }
 //
-// Returns one of:
 //   "idle"   nothing to watch,
 //   "reset"  the renderer is there, forget the outage,
 //   "count"  first empty poll, wait for another,

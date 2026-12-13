@@ -27,7 +27,6 @@ test_the_day_summary_and_the_notes_are_built_from_fetched_data() {
 }
 
 test_wind_follows_the_unit_that_is_actually_shown() {
-    # The setting can be Auto; only the resolved unit says which scale is on screen.
     assert_file_contains "$TAB" 'Units.toTemperature(0, GlobalConfig.services.weatherUnit)' \
         "the wind unit follows the resolved temperature unit"
     assert_file_not_contains "$TAB" 'GlobalConfig.services.weatherUnits' \

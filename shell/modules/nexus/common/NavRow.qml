@@ -7,7 +7,6 @@ import qs.components.controls
 import qs.services
 import qs.modules.nexus.common
 
-// A row that goes somewhere: another page, a sub-page, a different section.
 SettingsRow {
     id: root
 
@@ -15,7 +14,6 @@ SettingsRow {
     // readout, because a destination's second line explains it.
     property alias status: root.subtext
 
-    // The destination, for lists that navigate on the row's behalf.
     property string pageKey: ""
     property int pageIdx: -1
     property bool isCurrent: false

@@ -248,8 +248,6 @@ test_the_updates_page_index_has_one_lookup() {
 }
 
 test_the_updates_entry_opens_the_page_without_a_hub() {
-    # A sidebar entry that opens a list of one asks for a second click to reach the only
-    # thing on the list.
     assert_file_contains "$REGISTRY" 'singlePage: true' "the Updates category is a single page"
     assert_file_contains "$REGISTRY" 'const list = [];' \
         "so its stack starts at the page, with no hub in front of it"
@@ -372,7 +370,6 @@ test_a_run_the_shell_started_restarts_the_shell() {
     # started it already answered the only question the prompt would ask.
     assert_file_contains "$updater" '[ "$INTERACTIVE" -eq 0 ] || ask_yes_no' \
         "so an unwatched run restarts the shell instead of waiting for an answer"
-    # A logout closes everything open, so it is reported rather than taken.
     assert_file_contains "$updater" 'NEEDS_LOGOUT=1' "a rebuilt plugin is reported, not acted on"
     assert_file_contains "$updater" '"${NEEDS_LOGOUT:-0}"' "and the record carries it"
     assert_file_contains "$CHECKER" 'lastResultLogout' "which the shell reads back"
@@ -395,10 +392,6 @@ test_granted_privileges_need_no_prompt() {
         "privileges that are already granted must not raise a prompt"
 }
 
-# The install writes the shell's config tree to ~/.config whatever XDG_CONFIG_HOME says
-# (install_shell_config), and 08-build-shell.sh records the installed revision there. An
-# updater deriving the path from XDG_CONFIG_HOME read a file nobody writes, so every
-# update looked like a rebuilt shell and the recorded revision never moved.
 test_both_updaters_read_the_config_path_the_install_writes() {
     assert_file_contains "$REPO_ROOT/scripts/08-build-shell.sh" \
         '"$HOME/.config/quickshell/caelestia"' \

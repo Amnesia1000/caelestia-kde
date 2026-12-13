@@ -35,7 +35,6 @@ ln -s "$shell_dir"/{assets,components,modules,scripts,services,utils} "$test_dir
 # and runs the same compositor without requiring additional privileges.
 install -m 755 "$(command -v kwin_wayland)" "$test_dir/kwin_wayland"
 
-# A separate bus and runtime directory keep the test's windows and focus changes off the user's desktop.
 dbus-run-session -- bash -s -- "$test_dir" <<'SESSION'
 set -euo pipefail
 test_dir=$1

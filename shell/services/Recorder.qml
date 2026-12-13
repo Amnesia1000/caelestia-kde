@@ -115,9 +115,6 @@ Singleton {
     }
 
     Timer {
-        // Half a second while something is waiting on the answer: the state
-        // changing under the pointer. Ten seconds is enough to notice a recording
-        // started or stopped outside the shell, and costs one `pidof` per tick.
         interval: root.probing || root.refCount > 0 ? 500 : 10000
         repeat: true
         running: true
@@ -129,8 +126,6 @@ Singleton {
         }
     }
 
-    // After a stop there is nothing left to poll quickly for; check once the
-    // recorder has had time to finalise instead of waiting for the slow tick.
     Timer {
         id: probeSoon
 

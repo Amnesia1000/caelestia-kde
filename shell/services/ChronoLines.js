@@ -1,8 +1,6 @@
 
 .pragma library
 
-// Flavour text for Focus (Pomodoro). One line is picked per phase and shown under the dial and in the phase notification. Edit freely; keep them short so they fit.
-
 var focus = [
     "One thing at a time.",
     "Phone face down. You've got this.",

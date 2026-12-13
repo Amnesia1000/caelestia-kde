@@ -44,7 +44,6 @@ PageBase {
         "videoWallpaperPauseOnTiled", "videoWallpaperPauseOnAllDisplays", "videoWallpaperMuteOnMedia"
     ]
     readonly property bool hasScreenWallpapers: {
-        // Reading the map is what makes this re-evaluate when a picker changes another screen.
         const paths = Wallpapers.screenPaths;
         return Quickshell.screens.some(screen => paths[screen.name] !== undefined);
     }
@@ -253,7 +252,6 @@ PageBase {
             }
 
             SelectRow {
-                // Per-screen mode gives every monitor its own scaling, so this one does not apply.
                 enabled: !Config.background.perScreenWallpapers
                 opacity: enabled ? 1 : 0.5
                 label: qsTr("Wallpaper scaling")
@@ -264,7 +262,6 @@ PageBase {
             }
 
             ToggleRow {
-                // Spanning is about the shared picture, which per-screen mode replaces.
                 enabled: !Config.background.perScreenWallpapers
                 opacity: enabled ? 1 : 0.5
                 text: qsTr("Span across screens")
@@ -273,7 +270,6 @@ PageBase {
                 checked: Config.background.spanScreens
                 onToggled: {
                     root.setFallbackOption("spanScreens", checked, false);
-                    // The two modes are exclusive: both decide what the shared desktop shows.
                     if (checked)
                         root.setFallbackOption("perScreenWallpapers", false, false);
                     GlobalConfig.save();
@@ -292,7 +288,6 @@ PageBase {
                 checked: Config.background.perScreenWallpapers
                 onToggled: {
                     root.setFallbackOption("perScreenWallpapers", checked, false);
-                    // The two modes are exclusive: both decide what the shared desktop shows.
                     if (checked)
                         root.setFallbackOption("spanScreens", false, false);
                     GlobalConfig.save();

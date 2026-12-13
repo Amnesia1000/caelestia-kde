@@ -112,7 +112,6 @@ Variants {
                 if (button === Qt.RightButton && onEmptyDesktop) {
                     ContextMenuStore.openDesktopContextMenu(eventPoint.position.x, eventPoint.position.y, win.modelData.name);
                 } else if (button === Qt.MiddleButton && onEmptyDesktop) {
-                    // Middle click on empty desktop shows or hides the icons.
                     ContextMenuStore.toggleIcons(win.modelData.name);
                 } else if (button === Qt.LeftButton) {
                     if (true) {
@@ -184,8 +183,6 @@ Variants {
                     win.widgetUpdateTrigger++;
                 }
                 onRevisionChanged: {
-                    // Widgets read their settings once, when they are created: reload the
-                    // component so a change made in Nexus takes effect without a restart.
                     active = false;
                     Qt.callLater(() => {
                         active = true;
@@ -193,9 +190,6 @@ Variants {
                 }
             }
         }
-        // Above the background widgets a plugin registers: the wallpaper depth
-        // foreground repaints the wallpaper over the cards, so the card edges and the
-        // selection box are drawn over it rather than inside the icons layer.
         DesktopOverlay {
             anchors.fill: parent
             icons: desktopIcons

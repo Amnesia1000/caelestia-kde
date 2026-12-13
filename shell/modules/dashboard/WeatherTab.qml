@@ -11,23 +11,16 @@ import qs.utils
 Item {
     id: root
 
-    // Ticks once a minute, so time-based text updates while the dashboard stays loaded.
     readonly property real nowMinute: Math.floor(Time.date.getTime() / 60000)
     readonly property int hourNow: Time.hours
     readonly property string dateKey: Time.format("yyyyMMdd")
 
-    // The service drops hours that have already started and only refetches hourly,
-    // so drop entries that have gone stale since the last fetch. An entry counts until
-    // half past its hour.
     readonly property var allHourly: {
         const now = nowMinute * 60000;
         return (Weather.hourlyForecast ?? []).filter(h => parseTime(h.timestamp).getTime() >= now - 30 * 60000);
     }
-    // The first entry is labelled "Now" when it starts within the next hour.
     readonly property bool firstIsNow: allHourly.length > 0 && parseTime(allHourly[0].timestamp).getTime() - nowMinute * 60000 < 60 * 60000
 
-    // The card shows a window onto allHourly. The arrows move hourOffset
-    // and scrollPos glides after it, so the whole strip scrolls as one piece.
     readonly property int windowSize: 12
     readonly property int step: 6
     readonly property int rainHours: 3
@@ -35,8 +28,6 @@ Item {
 
     property int hourOffset: 0
     property real scrollPos: hourOffset
-    // true starts with the hourly forecast collapsed, so the tab opens at a size the
-    // other tabs share and the strip is one click away.
     readonly property bool startCollapsed: true
 
     property bool hourlyExpanded: !startCollapsed
@@ -45,7 +36,6 @@ Item {
         return new Date(ts.replace("T", " ").replace(/-/g, "/"));
     }
 
-    // Imperial when the resolved temperature unit is Fahrenheit (this also covers Auto).
     function useImperial(): bool {
         return Math.round(Units.toTemperature(0, GlobalConfig.services.weatherUnit)) === 32;
     }
@@ -71,7 +61,6 @@ Item {
         return qsTr("Very humid");
     }
 
-    // How far the temperature feels from the real one, in the units on display.
     function feelsLikeNote(): string {
         if (!Weather.cc)
             return "";
@@ -83,7 +72,6 @@ Item {
         return (d < 0 ? qsTr("%1° colder") : qsTr("%1° warmer")).arg(Math.abs(d));
     }
 
-    // Beaufort scale, from the wind speed in km/h.
     function windNote(): string {
         if (!Weather.cc)
             return "";
@@ -94,13 +82,11 @@ Item {
         return names[i < 0 ? names.length - 1 : i];
     }
 
-    // Highest rain chance over the next few hours.
     function rainChance(): int {
         const hours = allHourly.slice(0, rainHours);
         return hours.reduce((m, h) => Math.max(m, h.precipChance), 0);
     }
 
-    // One sentence for the day, built from data we already fetch.
     function summary(): string {
         const today = Weather.forecast && Weather.forecast.length > 0 ? Weather.forecast[0] : null;
         const hours = allHourly.slice(0, 12);
@@ -326,7 +312,6 @@ Item {
             id: hourlyCard
 
             Layout.fillWidth: true
-            // Leaves the layout once fully closed, so it doesn't add an empty gap.
             visible: root.allHourly.length > 0 && (root.hourlyExpanded || height > 0)
             implicitHeight: root.hourlyExpanded ? hourStrip.implicitHeight + Tokens.padding.medium * 2 : 0
 
@@ -340,7 +325,6 @@ Item {
                 }
             }
 
-            // Not anchored to the bottom, so collapsing clips the strip instead of squashing it.
             HourStrip {
                 id: hourStrip
 
@@ -438,7 +422,6 @@ Item {
         }
     }
 
-    // Every hour as one continuous strip. Only columns near the viewport are built.
     component HourStrip: ColumnLayout {
         id: strip
 
@@ -452,8 +435,6 @@ Item {
         readonly property int firstIdx: Math.max(0, Math.floor(scrollPos) - 1)
         readonly property int slotCount: Math.max(0, Math.min(windowSize + 3, entries.length - firstIdx))
 
-        // Temperature range of the page the strip is scrolling to. Uses restPos rather
-        // than scrollPos so the highlighted dots don't change size mid-scroll.
         readonly property var visibleRange: {
             const n = entries.length;
             if (n === 0)
@@ -478,8 +459,6 @@ Item {
             };
         }
 
-        // The scale looks at a few pages around the view rather than only the page on screen,
-        // so it shifts gradually instead of re-fitting every time the window moves.
         readonly property int scaleSpan: 3
         readonly property var scaleRange: {
             const n = entries.length;
@@ -506,7 +485,6 @@ Item {
             };
         }
 
-        // The chart eases toward that range so the scale glides.
         property real viewMin: scaleRange.lo
         property real viewMax: scaleRange.hi
 
@@ -529,7 +507,6 @@ Item {
             return `${String(h).padStart(2, "0")}:00`;
         }
 
-        // Midnight shows the weekday instead of 00:00.
         function hourLabel(entry: var): string {
             if (entry.hour === 0) {
                 const d = new Date(entry.timestamp.replace("T", " ").replace(/-/g, "/"));
@@ -559,7 +536,6 @@ Item {
             readonly property real padBottom: 12
             readonly property real plotH: height - padTop - padBottom
 
-            // Smooth curve: cubic segments with horizontal handles.
             readonly property string curvePath: {
                 const n = strip.slotCount;
                 if (n < 2)
@@ -671,7 +647,6 @@ Item {
             }
         }
 
-        // Columns use strip.xAt so they line up with the dots.
         Item {
             id: hourRow
 
@@ -679,7 +654,6 @@ Item {
             Layout.topMargin: Tokens.spacing.small
             implicitHeight: sizer.implicitHeight
 
-            // Never shown. Gives the row the height of a real cell.
             HourCell {
                 id: sizer
 
@@ -744,7 +718,6 @@ Item {
             color: Colours.palette.m3secondary
         }
 
-        // Hidden under 20%, but keeps its space so columns don't shift.
         StyledRect {
             Layout.alignment: Qt.AlignHCenter
             implicitWidth: rainLabel.implicitWidth + Tokens.padding.small * 2

@@ -29,10 +29,8 @@ make_bundle() {
     done
 }
 
-# The step as update.sh and the installer run it: nothing hands it a backup directory.
 run_step() {
     local root="$1" home="$2" bin="$3" fresh="$4"
-    # env wants its own flags before the assignments it runs with.
     local -a opts=(-u BACKUP_DIR)
     if [[ "$fresh" == "1" ]]; then
         opts+=(CAELESTIA_FRESH_INSTALL=1)
@@ -49,10 +47,6 @@ run_step() {
         bash "$root/scripts/03-deploy-configs.sh" 2>&1
 }
 
-# caelestia-update exports a backup directory; update.sh and setup.sh do not, and the step
-# runs under `set -u`. Reading the variable before giving it a default took the whole step
-# down on those two paths with "BACKUP_DIR: unbound variable", before a single config was
-# deployed - so a run with nothing exported is the case that has to work.
 test_the_step_runs_with_no_backup_directory_handed_to_it() {
     local root home bin out status snapshot
     root="$(new_tmpdir)"
@@ -90,9 +84,6 @@ test_an_update_snapshot_is_marked_as_one() {
     assert_file_missing "$snapshot/install-backup"
 }
 
-# The install's own backup is the one complete restore point there is, so the config step
-# adds to it rather than taking a second snapshot on top of it. 00-backup-themes.sh took it
-# and filled it with the KDE files; what this step has to do is write into the same one.
 test_a_fresh_install_adds_to_the_snapshot_it_was_handed() {
     local root home bin shared out snapshots
     root="$(new_tmpdir)"

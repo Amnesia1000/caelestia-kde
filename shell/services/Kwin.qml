@@ -290,7 +290,6 @@ Singleton {
         return false;
     }
 
-    /// Whether a window belongs to the application known by any of `names`.
     function windowMatchesApp(w: var, names: var): bool {
         return root.classNamesApp(w?.class ?? "", names);
     }
@@ -511,7 +510,6 @@ Singleton {
     }
 
     function monitorFor(screen: ShellScreen): var {
-        // the screen is null while its window is being torn down
         if (!screen)
             return null;
 

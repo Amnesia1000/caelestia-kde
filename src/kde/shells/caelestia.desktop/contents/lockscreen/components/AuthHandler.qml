@@ -22,7 +22,6 @@ Item {
     // set after the conversation ends, so track whether a live prompt is waiting.
     property bool promptPending: false
     property bool authenticationSucceeded: false
-    // PamAuthenticators::AuthenticatorsState values (Idle = 0, Authenticating = 1).
     // Plasma <= 6.6 does not register PamAuthenticators as a QML type, so avoid its QML enum namespace.
     readonly property int idleState: 0
     readonly property int authenticatingState: 1
@@ -190,10 +189,6 @@ Item {
         root.respond(pass);
     }
 
-    // Heart beat keeping the backend active for as long as we are in visible state
-    // Exact 1:1 match with upstream LockScreenUi.qml:170-175
-    // Authentication has succeeded. Keep the lock surface alive briefly for
-    // its exit animation, with a fallback in case that animation never finishes.
     Timer {
         id: successfulUnlockFailsafe
         interval: 1500
@@ -242,7 +237,6 @@ Item {
 
         function onFailed(kind, auth) {
             if (root.authenticationSucceeded || root.unlocked) return;
-            // Only interactive (password) failure resets the conversation; non-interactive errors are handled separately
             if (kind !== 0) {
                 if (kind & ScreenLocker.Authenticator.Fingerprint) {
                     root.fprintTries++;

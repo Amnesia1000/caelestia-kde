@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 #
 # Classify an issue into one of the three type labels this repository uses:
-# "bug", "feature", or "help me".
-#
 # Usage: classify_issue_type.sh "<issue title>"   # issue body on stdin
 #
 # The label is printed on stdout, the reason for it on stderr, so the workflow
@@ -14,12 +12,9 @@
 #
 #   1. The ticked "Issue type" box from .github/ISSUE_TEMPLATE/1-issue.yml. That
 #      is the reporter's own statement of intent, so it beats every guess below.
-#   2. A tag in the title: "[Bug]", "[Feature request]", "[HELP]", "fix:", "feat:".
 #      Issues filed through the API never carry the form's checkboxes - the title
 #      is the only signal they have.
 #   3. A keyword in the title ("crash", "not working", "add support for").
-#   4. Fallback: "help me".
-#
 # Step 3 reads the title only, on purpose. Issue bodies are full of stack traces
 # and log excerpts, where a word like "error" says nothing about the issue's type.
 
@@ -45,8 +40,6 @@ emit() {
     return 0
 }
 
-# The form options the reporter actually ticked, lowercased. Unchecked boxes
-# ("- [ ]") are not a statement of intent, so they are dropped here.
 checked_options() {
     local body="$1" lines
     lines="$(printf '%s\n' "$body" | grep -Ei '^[[:space:]]*[-*][[:space:]]*\[[xX]\]' || true)"

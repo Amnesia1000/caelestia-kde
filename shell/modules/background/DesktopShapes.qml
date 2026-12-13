@@ -76,7 +76,6 @@ Item {
         active: !root.recordMode && root.visible && root.isPlaying && (!root.immersiveMusic || !root.windowHidesShapes)
     }
 
-    // A record and its tonearm replace the media shape in this optional style.
     Loader {
         anchors.centerIn: parent
         width: Math.min(root.width, root.height) * 0.72

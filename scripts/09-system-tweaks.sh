@@ -210,8 +210,6 @@ tweak_user_avatar_symlinks() {
         return 0
     fi
 
-    # A real ~/.face is the user's own avatar file; linking over it replaces the picture
-    # they chose with the AccountsService one.
     if [[ -e "$HOME/.face" ]] && [[ ! -L "$HOME/.face" ]]; then
         # shellcheck disable=SC2088
         info "~/.face is a file of your own. Skipping avatar setup."

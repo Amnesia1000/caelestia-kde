@@ -25,19 +25,13 @@ GENERIC_VERBS = ("Set ", "Change ", "Edit ", "Modify ", "Manage ", "Use ", "Sele
                  "Set the", "Change the")
 NEGATIVE = ("Don't ", "Never ")
 DEVELOPER_TERMS = ("TODO", "FIXME", "WIP", "XXX")
-# A reader of the settings window is not reading the source. These name the
-# plumbing behind the control, or argue for a design decision instead of saying
-# what the control does.
 DEVELOPER_NOTES = (
     (re.compile(r"\bconfig (file|directory|folder)\b", re.I), "points at a config file"),
     (re.compile(r"\b\w+\.(json|conf|ini)\b", re.I), "names a config file"),
     (re.compile(r"\b[a-z]+[A-Z][A-Za-z]*\b"), "names a config key"),
     (re.compile(r"\b(the two disagree|the shell follows|does not reach|would only)\b", re.I), "explains the implementation"),
 )
-# Words that look like a config key but are names.
 NOT_CONFIG_KEYS = {"iCal"}
-# The UI text is written in US English; these are the British spellings that
-# tend to creep back in.
 BRITISH = {
     "colour": "color",
     "colours": "colors",
@@ -71,7 +65,6 @@ BRITISH = {
     "cancelled": "canceled",
     "labelled": "labeled",
 }
-# Names own their capitalisation; the guidance is about labels we write.
 ALLOWED_LABELS = {
     "Discord Rich Presence",
     "Do not disturb while sharing",

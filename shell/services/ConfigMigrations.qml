@@ -29,8 +29,6 @@ Singleton {
         })
     readonly property string orderFilePath: `${Paths.config}/status_icons_order.txt`
 
-    // The order the file asked for, as the list spells the ids, without anything the
-    // list has no entry for.
     function retiredOrder(order: string): var {
         const ids = [];
         for (const name of order.split(",")) {
@@ -149,9 +147,6 @@ Singleton {
         }
     }
 
-    // Tray icon settings used to be keyed by the notifier id, which changes when an
-    // app restarts. `aliases` maps the ids of the running notifiers to their stable
-    // aliases; TrayRegistry calls this whenever those ids become known. Idempotent:
     // anything it cannot map is left alone, and nothing is written unless a key moves.
     function migrateTrayIcons(aliases: var): void {
         const tray = GlobalConfig.bar.tray;
@@ -172,11 +167,6 @@ Singleton {
                 sub.id = aliases[sub.id];
     }
 
-    // A bar saved by a version from before the unified tray holds rows for the clock and
-    // the icons but none for the tray, so the tray's own icons have nowhere to be drawn
-    // and every icon lands in the old status-icons group. The row the schema ships goes
-    // back where it belongs; a row that says the tray is off is the user's answer, so
-    // only its absence is taken as an older bar.
     function migrateBarEntries(): void {
         const bar = GlobalConfig.bar;
         if (bar.statusIcons.isOverride("values") && !(bar.statusIcons.values ?? []).some(icon => icon.id === "clipboard"))
@@ -190,8 +180,6 @@ Singleton {
         let changed = false;
 
         if (!entries.some(entry => entry.id === "tray")) {
-            // The neighbours the tray is declared with, in the order they are declared, so it
-            // lands where the schema puts it whatever else the list has been arranged around.
             const after = ["updateIndicator", "github", "media", "clock", "statusIcons", "power"];
             let at = next.length;
             for (const id of after) {
@@ -225,8 +213,6 @@ Singleton {
         id: orderReader
 
         // `cat` rather than a declarative read so that the answer arrives either way:
-        // what the status icons need to know is not only what the file says but that it
-        // is not there at all.
         command: ["cat", root.orderFilePath]
 
         stdout: StdioCollector {

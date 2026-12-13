@@ -144,7 +144,6 @@ test_the_page_is_registered_next_to_its_neighbours() {
     assert_contains "$registry" 'Component { DisplayModesPage {} }' "with its mode list"
     assert_contains "$state" 'property string selectedOutput' "the mode list needs to know which screen it edits"
 
-    # Pages live in the registry in their category's displayed order.
     local registry_bluetooth registry_displays registry_audio
     registry_bluetooth="$(grep -n 'key: "bluetoothPairing"' "$REGISTRY" | cut -d: -f1)"
     registry_displays="$(grep -n 'key: "displays"' "$REGISTRY" | head -n1 | cut -d: -f1)"

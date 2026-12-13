@@ -3,7 +3,6 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// Moving a tray icon or a bar widget between the bar and the hidden-icons box.
 // Qt's own drag and drop is no use here: the gesture starts on the bar, which is
 // a layer surface whose input region covers only its panels, so the pointer leaves
 // the surface the drop would be delivered on. Tracking the pointer and resolving
@@ -16,8 +15,6 @@ Singleton {
     property string kind: ""
     property string key: ""
     property string widgetId: ""
-    // On the screen, not in any one window: the bar, the box and the popouts are
-    // separate surfaces, so a point in one is not a point in the others.
     property point pos: Qt.point(0, 0)
     property var window: null
 
@@ -27,12 +24,8 @@ Singleton {
     property var ghost: null
     property real ghostWidth: 0
     property real ghostHeight: 0
-    // Where in the snapshot the pointer was, so an item longer than one slot can be
-    // carried by the part of it that was grabbed.
     property point ghostOffset: Qt.point(0, 0)
 
-    // The surfaces that take a drop, in the order they registered. Anything that wants one
-    // registers itself and answers the two calls below.
     readonly property var targets: []
 
     function begin(kind: string, key: string, widgetId: string, window: var): void {

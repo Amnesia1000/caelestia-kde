@@ -350,7 +350,6 @@ int Lyrics::newRequestId() {
 }
 
 void Lyrics::cancelInFlight() {
-    // abort() can emit finished synchronously: invalidate before invoking callbacks.
     newRequestId();
     const auto pending = std::exchange(m_pendingReplies, {});
     for (auto it = pending.begin(); it != pending.end(); ++it) {

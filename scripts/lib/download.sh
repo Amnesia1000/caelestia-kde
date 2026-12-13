@@ -21,10 +21,6 @@ fetch_asset() {
     "$curl" -fsSL --connect-timeout 10 "$@" "$url" -o "$dest"
 }
 
-# 0 when the artifact matches the checksum published beside it, 1 when it does not
-# match, 2 when the release publishes none. What that means for the artifact is the
-# caller's decision: an executable has to match, an archive may be allowed through
-# with a warning.
 verify_download() {
     local url="$1" file="$2" sidecar expected cut
     cut="$(system_tool cut)"
@@ -41,8 +37,6 @@ verify_download() {
 
 # 0 when the file matches the digest the release API reported for it, 1 when it does not,
 # 2 when there is no digest to compare against or it names an algorithm this cannot check.
-# GitHub reports a sha256 for each asset in the same response that names it, which is what
-# makes a pinned download checkable on its own.
 asset_matches_digest() {
     local file="$1" digest="$2"
 
@@ -65,15 +59,10 @@ is_own_release() {
     esac
 }
 
-# Whether an artifact with no published checksum may be installed. A hash someone else
-# publishes is the only thing tying the bytes to a build, so installing without one is a
-# decision this user has to make out loud, once, by name.
 unverified_download_allowed() {
     [[ "${CAELESTIA_ALLOW_UNVERIFIED_DOWNLOAD:-0}" == "1" ]]
 }
 
-# The sha256 GitHub reports for one asset of a release, resolved from the URL that names it.
-#
 # A tag that is republished - a continuous build, or one this project republishes under the
 # same asset name - cannot have its digest written down here, so the release the asset lives
 # in is asked for the digest of that asset. Prints nothing when the API cannot answer, which
@@ -119,20 +108,12 @@ release_digest_for_url() {
     printf '%s\n' "$digest"
 }
 
-# Fetches "$1" into "$2" and decides whether those bytes may be used. Returns 0 when they
-# may, and 1 - having said why - when they may not.
-#
 # This is the one place that answers "may this be installed". `$3` is the digest the
 # release reported for the asset, when its resolver had one; without it the release the URL
 # names is asked for one, and the `.sha256` sidecar beside the URL is tried when even that
 # answers nothing. `$4` names the action for the messages, because an archive is unpacked
 # and a package is installed.
-#
-# Every caller used to spell this out, which meant one policy written five times and four
-# chances to forget a change. The rule is short enough to state once: the bytes have to
-# match what a release published, and a release that publishes nothing is the user's
-# decision rather than a silent default.
-fetch_verified_asset() { # url dest [digest] [verb]
+fetch_verified_asset() {
     local url="$1" dest="$2" digest="${3:-}" verb="${4:-install}" status=0
 
     if ! fetch_asset "$url" "$dest" 2>/dev/null; then
@@ -156,7 +137,7 @@ fetch_verified_asset() { # url dest [digest] [verb]
             err "Checksum mismatch for $url - not ${verb}ing it."
             return 1
             ;;
-        2) ;; # nothing published a hash, so the block below decides
+        2) ;;
     esac
 
     # Nothing published a hash for these bytes. The project's own releases are named as

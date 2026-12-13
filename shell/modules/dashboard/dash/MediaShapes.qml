@@ -132,7 +132,6 @@ Item {
     FrameAnimation {
         id: frameAnim
 
-        // The whole visualiser is decoration: no frames, no spin, no swell.
         running: root.visible && root.active && Tokens.anim.enabled
 
         onTriggered: {

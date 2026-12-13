@@ -1,19 +1,10 @@
 .pragma library
 
-// Tray icon identity and ordering. Per-icon settings are keyed by a value that
-// survives the notifier id changing between launches, which is what makes a pinned
-// or hidden icon stay that way after the app restarts.
-//
-// Kept free of QML types so the rules can be tested on their own; TrayRegistry.qml
-// owns the state.
-
 function pidOf(id) {
     const match = /^(\d+)-\d+$/.exec(id);
     return match ? match[1] : "";
 }
 
-// A notifier that ships no theme icon (a pixmap) names nothing stable, so it keeps
-// its id as its key.
 function themeIconName(icon) {
     if (!icon || !icon.startsWith("image://icon/"))
         return "";
@@ -43,8 +34,6 @@ function iconNameOf(key) {
     return String(key ?? "").replace(/^(proc|icon):/, "");
 }
 
-// A title read by a person names the app ("Cachy-Update"); a notifier id, bus name, or
-// Chromium status icon id names the plumbing, and the alias the icon name gives is longer than any of them.
 function readableTitle(title) {
     const value = String(title ?? "").trim();
     if (value.length === 0)
@@ -54,7 +43,6 @@ function readableTitle(title) {
     return value;
 }
 
-// hidden wins over visible: an icon in both lists stays hidden.
 function stateOf(key, hidden, visible) {
     if (hidden.includes(key))
         return "hidden";
@@ -63,8 +51,6 @@ function stateOf(key, hidden, visible) {
     return "collapsed";
 }
 
-// Whether a list already says what the next one would: writing it again only costs a
-// config write and a redraw of everything that reads it.
 function sameList(a, b) {
     const left = a ?? [];
     const right = b ?? [];
@@ -77,8 +63,6 @@ function sameList(a, b) {
     return true;
 }
 
-// Rows carry a `key`. Listed keys come first, in the order the list gives them;
-// everything else follows in the order it was handed in.
 function ordered(rows, order) {
     if (order.length === 0)
         return rows;

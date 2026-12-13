@@ -25,8 +25,6 @@ function_body() {
     ' "$1"
 }
 
-# --- LayoutEngine.js Tests (Node.js runtime) ---------------------------------
-
 test_plan_move_never_displaces_immovable_keys() {
     have_node || { skip_test "node is not installed"; return 0; }
     check_engine_js "planMove must not displace immovable keys when target collides" '
@@ -140,8 +138,6 @@ assert.deepStrictEqual(free, { col: 0, row: 0 }, "unoccupied target must remain 
 const empty = snapOutOf({ col: 2, row: 2 }, { w: 1, h: 1 }, [], pos, spans, 10, 6);
 assert.deepStrictEqual(empty, { col: 2, row: 2 }, "empty occupiedKeys must return place unchanged");'
 }
-
-# --- Static Invariant & Integration Tests (DesktopIcons.qml & LayoutEngine.js)
 
 test_layout_engine_safely_iterates_own_properties() {
     assert_not_contains "$ENGINE_SRC" 'for (const key in positions)' "for..in on positions risks prototype pollution"

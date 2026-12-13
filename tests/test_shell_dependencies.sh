@@ -25,8 +25,6 @@ test_installer_pulls_the_peers_those_features_need() {
     assert_contains "$arch" 'print-manager plasma-keyboard' \
         "printing and touch typing need their KDE peers installed"
 
-    # KF6Runner is optional in the build, so a list that forgets it loses the
-    # launcher's search mode with nothing but a missing feature to show for it.
     assert_contains "$fedora" 'kf6-krunner-devel' \
         "Fedora has to ship the runner headers the bridge compiles against"
     assert_contains "$fedora" 'kf6-baloo' \

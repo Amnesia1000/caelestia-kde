@@ -9,22 +9,15 @@ import qs.components
 import qs.components.controls
 import qs.services
 
-// A month at a glance with, when the card is wide enough, the agenda of the day
-// picked in it. The month itself belongs to CalendarMonth, so the grid, the dots on
-// days with events and the shape on the selected day are the ones the bar shows.
 DesktopWidget {
     id: root
 
     readonly property bool showEvents: cfg.showEvents
-    // Wide cards trade half the month's width for the agenda; narrow ones keep the
-    // whole width for the month and mark the days that have events instead.
     readonly property bool agenda: root.showEvents && root.width > root.height * 1.25
     readonly property real fontScale: Math.max(0.8, Math.min(1.25, root.height / 260))
 
     property date viewDate: new Date()
     property date selectedDate: new Date()
-    // Not bound to Time.date: the handler needs the day that just ended, and a binding
-    // would hand it the new one instead.
     property date previousToday
 
     readonly property var selectedEvents: CalendarEvents.eventsOn(root.selectedDate)
@@ -42,7 +35,6 @@ DesktopWidget {
 
     function pick(date: date): void {
         root.selectedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-        // A trailing day belongs to the month it is shown in, so follow it there.
         if (date.getMonth() !== root.viewDate.getMonth() || date.getFullYear() !== root.viewDate.getFullYear())
             root.viewDate = new Date(date.getFullYear(), date.getMonth(), 1);
     }
@@ -50,7 +42,6 @@ DesktopWidget {
     function eventTime(event: var): string {
         if (event.allDay)
             return qsTr("All day");
-        // The bar clock's 12/24-hour choice, so the two never disagree.
         return Time.clockTime(event.start);
     }
 
@@ -63,8 +54,6 @@ DesktopWidget {
         CalendarEvents.refresh();
     }
 
-    // The widget lives for the whole session, so a day that was following today has to
-    // move on at midnight; a day picked by hand stays put.
     Connections {
         function onDateChanged(): void {
             const now = Time.date;

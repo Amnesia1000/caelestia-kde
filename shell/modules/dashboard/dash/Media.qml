@@ -15,9 +15,6 @@ import qs.utils
 Item {
     id: root
 
-    // The player to control. Defaults to the active player, so the
-    // dashboard renders exactly as before; embedders (e.g. the bar
-    // popout) pass their filtered player instead.
     property MprisPlayer player: Players.active
 
     property real playerProgress: {
@@ -27,13 +24,8 @@ Item {
 
     readonly property real arcCoverGap: Tokens.spacing.extraSmall
 
-    // Lets embedders (e.g. the bar popout) show extra controls in the
-    // built-in row. Defaults to false, so the dashboard renders exactly
-    // as before.
     property bool extraButtons: false
 
-    // Lets embedders hide the visual block to compact the player.
-    // Defaults to true, so the dashboard renders exactly as before.
     property bool showGif: true
 
     readonly property int mediaVisual: Config.dashboard.mediaVisual

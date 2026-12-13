@@ -18,8 +18,6 @@ with_unverified_allowed() {
     ( export CAELESTIA_ALLOW_UNVERIFIED_DOWNLOAD=1; "$@" )
 }
 
-# verify_download reads the published checksum with coreutils, and PATH holds only the stubs
-# in these tests, so the tools it needs are linked in beside them.
 add_coreutils() {
     local stub="$1" tool resolved
     for tool in mktemp sha256sum cut rm cat; do
@@ -295,8 +293,6 @@ test_the_cava_sdk_archive_is_checked_against_the_digest_the_release_reports() {
     digest="$(printf 'cava sdk\n' | sha256sum | cut -d' ' -f1)"
 
     stub_bin "$stub" uname "echo x86_64"
-    # The API names the digest for the archive, and the download writes those same bytes to
-    # whatever -o names.
     stub_bin "$stub" curl "case \"\$*\" in
     *api.github.com*) printf '%s' '{\"assets\":[{\"name\":\"cava-x86_64-arch.tar.gz\",\"digest\":\"sha256:$digest\"}]}' ;;
     *) while [[ \$# -gt 0 ]]; do
@@ -304,8 +300,6 @@ test_the_cava_sdk_archive_is_checked_against_the_digest_the_release_reports() {
            shift
        done ;;
 esac"
-    # jq answers the way the release does: this test is about the digest reaching the check,
-    # not about parsing the fixture above.
     stub_bin "$stub" jq "cat >/dev/null
 printf '%s\n' 'sha256:$digest'"
     recording_stub "$stub" tar "$log"

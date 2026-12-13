@@ -10,9 +10,6 @@ import qs.utils
 import qs.modules.bar
 import qs.modules.nexus
 
-// What the bar shows, as one list: every icon it can draw, each with a single switch.
-// Off is the only thing the list decides; an icon switched on lands in the tray's box,
-// where dragging it is what puts it somewhere else on the bar.
 ColumnLayout {
     id: root
 
@@ -23,8 +20,6 @@ ColumnLayout {
     property bool _isSidebarOpen: false
 
     readonly property var rows: BarPlacements.rows
-    // The tray's apps name and draw themselves; the bar's icons are named by the map the
-    // settings pages read too.
     readonly property var trayItems: {
         const items = {};
         for (const item of TrayRegistry.entries ?? [])
@@ -53,9 +48,6 @@ ColumnLayout {
         return item ? Icons.getTrayIcon(item.key, item.icon) : "";
     }
 
-    // The rows live in a list model that is updated in place. Handing the view a new
-    // array instead would throw every row away on any change the config makes, and a
-    // switch drawn from nothing animates on its way to where it already was.
     function syncRows(): void {
         const rows = root.rows;
         for (let i = 0; i < rows.length; i++) {
@@ -93,8 +85,6 @@ ColumnLayout {
 
     onRowsChanged: root.syncRows()
 
-    // Wide enough for an app's own title next to its switch: eliding "cachy update
-    // updates available" to "cachy update upd…" says nothing.
     width: Math.max(360 * root.scaleOffset, root._isSidebarOpen ? (Visibilities.sidebarWidthFor(Tokens.sizes.sidebar.width) * root.scaleOffset) - Tokens.padding.extraLargeIncreased : 0)
     implicitWidth: width
     spacing: Tokens.spacing.medium * root.scaleOffset
@@ -135,9 +125,6 @@ ColumnLayout {
                 readonly property real wantedHeight: Math.max(0, Math.min(rowModel.count, list.visibleRows) * (root.rowHeight + list.spacing) - list.spacing)
 
                 Layout.fillWidth: true
-                // As tall as the icons it holds, up to ten whole rows: half a row at the
-                // bottom would read as an icon cut off rather than as more below. The
-                // maximum is what keeps the layout from growing the panel instead.
                 Layout.preferredHeight: list.wantedHeight
                 Layout.maximumHeight: list.wantedHeight
                 clip: true
@@ -191,8 +178,6 @@ ColumnLayout {
                         Layout.fillWidth: true
                         text: rowItem.label
                         // An icon with nothing to say is dimmed rather than taken away:
-                        // it is still the user's to switch on, and it appears when it
-                        // has something to say.
                         color: rowItem.active ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
                         elide: Text.ElideRight
                         font: Tokens.font.body.small
@@ -221,8 +206,6 @@ ColumnLayout {
         }
     }
 
-    // Where the order and the rest of the tray's options are, for the times this list is
-    // not enough.
     StyledRect {
         Layout.fillWidth: true
         implicitWidth: settingsRow.implicitWidth + Tokens.padding.medium * 2 * root.scaleOffset

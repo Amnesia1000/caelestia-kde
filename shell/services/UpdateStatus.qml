@@ -5,11 +5,6 @@ import QtQuick
 import Quickshell
 import qs.services
 
-// One description of the update state for every surface that reports it: the
-// page, the bar popout and the bar indicator all render `describe()` rather than
-// deciding for themselves what to say. A surface that knows more (the page knows
-// about a selected version, and about a terminal it failed to open) passes that in
-// and gets the same object back.
 Singleton {
     id: root
 
@@ -60,8 +55,6 @@ Singleton {
         return version === "unknown" || version === "" ? "" : version;
     }
 
-    // When the check itself last worked, which is what a failure has to report:
-    // the last attempt is useless once it failed.
     function checkTiming(): string {
         if (UpdateChecker.checkingUpdates)
             return qsTr("checking now");
@@ -114,7 +107,6 @@ Singleton {
         return UpdateChecker.packagedUpdate ? qsTr("Log out and back in when it finishes") : qsTr("The shell restarts when it finishes");
     }
 
-    // What the update leaves behind, said the same way wherever the card describes it.
     function afterwardsText(): string {
         return UpdateChecker.packagedUpdate ? qsTr("also upgrades system packages") : qsTr("the shell restarts");
     }
@@ -147,10 +139,6 @@ Singleton {
     }
 
     function describe(selection, launchFailed): var {
-        // The command this card is about. A selection names a version; with none, the
-        // updater falls back to the version the running handoff is for. Passing "" for
-        // "nothing selected" would drop that version, so Copy would hand over a different
-        // command than the one the card shows.
         const selectedId = selection !== null && selection !== undefined ? selection.id : undefined;
         const command = UpdateChecker.updaterArgs(selectedId).join(" ");
 
@@ -161,9 +149,6 @@ Singleton {
         }
 
         if (UpdateChecker.handoff === UpdateChecker.Handoff.Running || UpdateChecker.handoff === UpdateChecker.Handoff.Pending) {
-            // What the run itself reports, when it reports anything: the stage it is in and
-            // how far through the five it is. A minute of silence means the record is left
-            // over from a run that stopped, so the state below speaks instead.
             if (UpdateChecker.progressTotal > 0 && root.now - UpdateChecker.progressAtMs < 60000) {
                 const step = qsTr("Step %1 of %2").arg(UpdateChecker.progressIndex).arg(UpdateChecker.progressTotal);
                 return root.card("sync", UpdateChecker.progressText, step, null, root.action("terminal", qsTr("Run in terminal"), "open_in_new"), {
@@ -227,9 +212,6 @@ Singleton {
                 ? (latest !== "" ? qsTr("Caelestia %1 is available").arg(latest) : qsTr("An update is available"))
                 : qsTr("%1 new commits on %2").arg(UpdateChecker.pendingCount).arg(UpdateChecker.currentBranch);
             const primary = root.action("install", staged ? qsTr("Restart & Update") : latest !== "" && UpdateChecker.versionSummaryMode ? qsTr("Update to %1").arg(latest) : qsTr("Update now"), "system_update_alt");
-            // Downloading first costs the user nothing and takes the slow half off the one
-            // click that changes the system. It is only separable where the package manager
-            // owns the install, so a checkout keeps its single action.
             const secondary = UpdateChecker.stagedLabel !== "" || !UpdateChecker.packagedUpdate ? root.action("check", qsTr("Check again"), "refresh") : root.action("stage", qsTr("Download first"), "download");
             return root.card("update", title, root.updateDetail(), primary, secondary, {
                 highlight: true

@@ -13,8 +13,6 @@ StyledRect {
     property var bar: null
     readonly property var popouts: bar?.popouts ?? null
 
-    // While a timer is going the clock shows the countdown in a draining pill. The
-    // timer (and Focus) wins over the stopwatch if both are going.
     readonly property bool timerMode: Chrono.timerActive || Chrono.timerFinished
     readonly property bool swMode: !timerMode && Chrono.swStarted
     readonly property bool swPaused: swMode && !Chrono.swRunning
@@ -35,18 +33,12 @@ StyledRect {
     readonly property font countdownFont: Tokens.font.body.builders.small.size(root.textSize).scale(1.1).weight(Font.Bold).build()
 
     // Pomodoro breaks swap primary for tertiary, so the phase reads from the bar alone.
-    // The stopwatch uses secondary, so it never gets mistaken for a timer.
     readonly property color countdownFill: Chrono.timerFinished ? Colours.palette.m3error : Chrono.timerPaused || root.swPaused ? Colours.palette.m3outline : Chrono.pomoBreak ? Colours.palette.m3tertiary : root.swMode ? Colours.palette.m3secondary : Colours.palette.m3primary
     readonly property color countdownFillText: Chrono.timerFinished ? Colours.palette.m3onError : Chrono.timerPaused || root.swPaused ? Colours.palette.m3surface : Chrono.pomoBreak ? Colours.palette.m3onTertiary : root.swMode ? Colours.palette.m3onSecondary : Colours.palette.m3onPrimary
     readonly property color countdownTrack: Chrono.timerFinished ? Colours.palette.m3errorContainer : Chrono.pomoBreak ? Colours.palette.m3tertiaryContainer : Colours.palette.m3secondaryContainer
     readonly property color countdownTextColour: Chrono.timerFinished ? Colours.palette.m3onErrorContainer : Chrono.pomoBreak ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSecondaryContainer
 
-    // Stopwatch seconds for the bar. The poll is cheap; the value (and so the bar)
-    // only changes once a second, so nothing redraws in between.
     property int swSec: Math.floor(Chrono.swElapsed() / 1000)
-    // Wall clock for the draining fill. It ticks just often enough for the fill to move
-    // half a pixel at a time, rather than keeping the whole shell redrawing at the
-    // display's refresh rate.
     property real frameNow: Date.now()
 
     // Over an hour shows hours over minutes, otherwise minutes over seconds.
@@ -57,8 +49,6 @@ StyledRect {
             return [`${Math.floor(total / 3600)}h`, pad(Math.floor(total / 60) % 60)];
         return [pad(Math.floor(total / 60)), pad(total % 60)];
     }
-    // How full the pill is, 1 at the start of the timer down to 0. For the stopwatch
-    // it is the other way round: it fills up over each minute.
     readonly property real level: {
         if (root.swMode)
             return (root.swSec % 60) / 60;
@@ -98,9 +88,6 @@ StyledRect {
         swSec = Math.floor(Chrono.swElapsed() / 1000);
     }
 
-    // A shortcut opens the popout at the clock on the active screen. Every screen has
-    // its own clock, so only the one there answers: the registry holds the bar's wrapper
-    // while a widget is handed the bar itself, hence comparing screens rather than objects.
     function onActiveScreen(): bool {
         const active = Visibilities.activeBar();
         if (!active || !root.bar)
@@ -159,7 +146,6 @@ StyledRect {
         target: Chrono
     }
 
-    // Middle-click pauses or resumes whatever's running, or dismisses a finished timer.
     TapHandler {
         acceptedButtons: Qt.MiddleButton
         onTapped: Chrono.togglePause()
@@ -265,9 +251,6 @@ StyledRect {
             color: root.colour
         }
 
-        // Loaded inline rather than through an asynchronous Loader: the extra
-        // width used to appear a moment after the bar slid in, which read as the
-        // am/pm label jumping next to the time.
         StyledText {
             Layout.alignment: Qt.AlignVCenter
             visible: Units.twelveHourClock
@@ -277,17 +260,11 @@ StyledRect {
         }
     }
 
-    // Horizontal bars have no room for a compartment above the time, so the countdown
-    // takes the whole widget: the digits sit on the widget's own track, and a bar along
-    // the bottom drains as the time runs out. One run of digits, not two, so nothing
-    // can end up drawn twice over itself.
     Item {
         id: horizontalCountdown
 
         anchors.centerIn: parent
         visible: root.isHorizontal && root.countdown
-        // Roomier than the clock's own padding: the pill has to stay wide enough for
-        // the bar along its bottom to sit inside the rounded ends.
         implicitWidth: horizontalDigits.implicitWidth + Tokens.padding.large * 2
         implicitHeight: horizontalDigits.implicitHeight
 
@@ -295,7 +272,6 @@ StyledRect {
             id: horizontalDigits
 
             anchors.centerIn: parent
-            // Lifted a touch, so the digits and the bar below have room of their own.
             anchors.verticalCenterOffset: -Math.round(root.padding * 0.3)
             text: `${root.countdownParts[0]}:${root.countdownParts[1]}`
             animate: true
@@ -304,8 +280,6 @@ StyledRect {
         }
     }
 
-    // The part of the timer that is left. Anchored to the widget rather than to the
-    // digits, and inset from its rounded edge, so neither end runs under the curve.
     StyledRect {
         id: horizontalBar
 
@@ -313,8 +287,6 @@ StyledRect {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        // Insets measured from the pill's height: the sides are a semicircle, so a bar
-        // near the bottom has to start past its curve, and stay clear of the floor.
         anchors.leftMargin: Math.round(root.height * 0.3)
         anchors.rightMargin: Math.round(root.height * 0.3)
         anchors.bottomMargin: Math.round(root.height * 0.2)
@@ -322,7 +294,6 @@ StyledRect {
         radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
         color: Qt.alpha(root.countdownTextColour, 0.2)
 
-        // A full bar on a finished timer, and a minute's worth on the stopwatch.
         StyledRect {
             anchors.left: parent.left
             anchors.top: parent.top

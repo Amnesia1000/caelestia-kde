@@ -29,8 +29,6 @@ PAGES = NEXUS / "pages"
 REGISTRY = NEXUS / "PageCompRegistry.qml"
 OUTPUT = NEXUS / "PageRowIndex.qml"
 
-# Components that render a single setting or a menu entry. Each one is a row a
-# query should be able to find, so its label is what the user will type.
 # Every row type that is not here must be listed in SEARCH_EXCLUDED, and
 # check_row_coverage() fails when a new row type is in neither, so a component
 # cannot silently fall out of search.
@@ -45,25 +43,23 @@ ROW_COMPONENTS = (
     "ShortcutRow",
 )
 
-# Rows that exist but should not be searchable on their own: they are list
-# entries reached from the page that owns them, not settings a query names.
 SEARCH_EXCLUDED = {
-    "RelatedRow",       # a link inside another row's detail
-    "MultiTabRow",      # a container grouping ToggleRow/SelectRow/StepperRow entries
-    "RowButton",        # an action, not a setting
-    "PopupRow",         # a value shown in a popup
-    "ItemList",         # a container, its entries are not settings
-    "SessionEntryList", # the session menu editor
-    "ListEditor",       # the tray icon editor
-    "EthernetSection",  # a device list
-    "NetworkList",      # a network list
-    "AudioDeviceList",  # an audio device list
-    "AppPickerRow",     # a picker inside another row
-    "FontPickerRow",    # a picker inside another row
-    "WindowPickerRow",  # a picker inside another row
-    "ExpandablePluginRow",  # a plugin entry, reached from the Plugins page
-    "DialogRowButton",  # a dialog trigger
-    "SectionAction",    # a heading link
+    "RelatedRow",
+    "MultiTabRow",
+    "RowButton",
+    "PopupRow",
+    "ItemList",
+    "SessionEntryList",
+    "ListEditor",
+    "EthernetSection",
+    "NetworkList",
+    "AudioDeviceList",
+    "AppPickerRow",
+    "FontPickerRow",
+    "WindowPickerRow",
+    "ExpandablePluginRow",
+    "DialogRowButton",
+    "SectionAction",
     "StepperRowDelegate",
 }
 

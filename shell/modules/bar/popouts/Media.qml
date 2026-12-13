@@ -15,9 +15,6 @@ import qs.utils
 import qs.modules.nexus
 import qs.modules.dashboard.media
 
-// Bar popout media player: the album art with the vinyl behind it and the
-// synchronised lyrics on the right, with a wavy seek bar and the transport
-// row underneath.
 Item {
     id: root
 
@@ -45,8 +42,6 @@ Item {
     readonly property real vinylOffset: Math.round(root.coverSize * 0.5)
     readonly property real topHeight: root.coverSize + Tokens.spacing.extraLarge * root.scaleOffset
 
-    // Same scroll volume as the bar icon: matching PipeWire stream app
-    // volume, global sink when nothing is playing.
     readonly property var playerStream: Audio.appStreams ? Players.playerStream(root.player, Audio) : null
     readonly property real currentVolume: (root.playerStream && root.playerStream.audio) ? root.playerStream.audio.volume : (root.playerStream ? Audio.getAppVolume(root.playerStream) : Audio.volume)
 
@@ -57,10 +52,6 @@ Item {
     width: 640 * root.scaleOffset
     height: 400 * root.scaleOffset
 
-    // The dashboard's media tab tints its surface with the album art and lets
-    // a few shapes drift across it; the popout mirrors that so the two feel
-    // like the same player. The whole backdrop is masked to a rounded card so
-    // it does not run into the popout's own corners.
     Item {
         id: ambientCard
 
@@ -104,8 +95,6 @@ Item {
         anchors.margins: Tokens.padding.small * root.scaleOffset
         spacing: Tokens.spacing.small * root.scaleOffset
 
-    // MPRIS players only publish position changes on request; the seek bar and
-    // the lyric highlight would freeze without this.
     Timer {
         running: root.visible && root.isPlaying
         interval: GlobalConfig.dashboard.mediaUpdateInterval

@@ -46,7 +46,6 @@ StyledRect {
             } else {
                 const vis = Visibilities.getForActive();
                 vis.sidebar = !vis.sidebar;
-                // Opened by the click, so it stays until it is clicked off.
                 vis.sidebarHeld = vis.sidebar;
             }
         }

@@ -25,9 +25,6 @@ source "${BUNDLE_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}/sc
 # shellcheck source=scripts/lib/download.sh
 source "${BUNDLE_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}/scripts/lib/download.sh"
 
-# Where the Darkly package comes from. A release page named `latest` moves, and what it
-# points at is handed to dnf as root, so the version this installer ships is fixed here and
-# the asset is resolved from that tag alone.
 DARKLY_VERSION="0.5.43"
 
 # The pinned release, as "<url>\t<digest>" for the asset this Fedora uses. GitHub reports a
@@ -50,8 +47,6 @@ darkly_rpm_asset_url() {
         ' 2>/dev/null)"
         [[ -n "$asset" && "$asset" != $'\t' ]] && { printf '%s\n' "$asset"; return 0; }
     fi
-    # No RPM built for this Fedora: the newest one there is still installs, and dnf says so
-    # if it does not.
     asset="$(printf '%s' "$release_json" | "$jq" -r '
         first(.assets[] | select((.browser_download_url // "") | test("\\.fc[0-9]+\\.x86_64\\.rpm$")))
         | "\(.browser_download_url // "")\t\(.digest // "")"
@@ -284,8 +279,6 @@ for pkg in "${COPR_PKGS[@]}"; do
             fi
             ;;
         gpu-screen-recorder)
-            # Install the package that was asked for: the COPR also ships -ui, and
-            # reporting success for it would leave gpu-screen-recorder itself missing.
             if caelestia_sudo dnf copr enable -y brycensranch/gpu-screen-recorder-git && caelestia_sudo dnf install -y gpu-screen-recorder; then
                 COPR_FAILED="no"
             fi
@@ -392,7 +385,6 @@ font_dir="$(user_font_dir)"
 mkdir -p "$font_dir"
 # Every archive goes into a directory only this user can name: a predictable name in /tmp
 # is a file someone else can leave behind, and the unzip would take whatever is there.
-# Nothing reaches the font directory until the transfer it came from has been checked.
 font_tmp="$(mktemp -d)"
 
 fetch_asset "https://github.com/google/material-design-icons/raw/master/variablefont/MaterialSymbolsRounded%5BFILL%2CGRAD%2Copsz%2Cwght%5D.ttf" "$font_tmp/MaterialSymbolsRounded.ttf" &
@@ -441,8 +433,6 @@ rm -rf "$font_tmp"
 
 fc-cache -f
 
-# SDDM runs as its own user and never reads the user's font directory, so the
-# fonts above are mirrored system-wide.
 mirror_login_fonts || FAILED_PKGS+=("Login screen fonts")
 
 info "Installing Darkly KDE Theme from COPR..."
@@ -452,8 +442,6 @@ if [[ "$INSTALL_DARKLY" == "true" ]]; then
             info "Enabling Darkly COPR (deltacopy/darkly)..."
             if ! (caelestia_sudo dnf copr enable -y deltacopy/darkly && caelestia_sudo dnf install -y darkly); then
                 info "COPR install failed; falling back to prebuilt RPM from GitHub releases..."
-                # dnf runs a package's maintainer scripts as root, so the bytes are only
-                # handed over once they are the ones the pinned release published.
                 _darkly_dir="$(mktemp -d)" || _darkly_dir=""
                 if [[ -n "$_darkly_dir" ]] && fetch_darkly_package darkly_rpm_asset_url rpm "$_darkly_dir"; then
                     if ! caelestia_sudo dnf install -y "$_darkly_dir/darkly.rpm"; then
@@ -493,8 +481,6 @@ if command -v sassc >/dev/null 2>&1 && ! command -v sass >/dev/null 2>&1; then
 fi
 
 if ! command -v qdbus6 >/dev/null 2>&1; then
-    # PATH also holds this user's own directories, and /usr/local/bin/qdbus6 outlives the
-    # file it points at: only a path root owns is linked.
     _qdbus_qt6="$(command -v qdbus-qt6 2>/dev/null || true)"
     case "$_qdbus_qt6" in
         /usr/bin/*|/usr/lib/*|/usr/lib64/*)

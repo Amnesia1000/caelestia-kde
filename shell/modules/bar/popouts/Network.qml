@@ -59,9 +59,6 @@ ColumnLayout {
         return capped;
     }
 
-    // Joining a network is the menu's job: the row that opens it is how a network is looked
-    // at, and the button inside is what connects. A secure one hands off to the password
-    // popout the same way it did when the row itself was the button.
     function joinNetwork(network: var): void {
         if (!network)
             return;
@@ -90,8 +87,6 @@ ColumnLayout {
     }
 
     spacing: Tokens.spacing.medium * scaleOffset
-    // With the sidebar open, match its width so the popout joins it (like the
-    // narrower popouts do) instead of sticking out past it.
     width: _isSidebarOpen ? Math.max(300 * scaleOffset, (Visibilities.sidebarWidthFor(Tokens.sizes.sidebar.width) * scaleOffset) - Tokens.padding.extraLargeIncreased) : 400 * scaleOffset
 
     RowLayout {
@@ -108,8 +103,6 @@ ColumnLayout {
             font.pointSize: Tokens.font.title.small.pointSize * root.fontScale
         }
 
-        // The count belongs beside the title it counts, not on a row of its own: it is the
-        // only thing that row carried, and a popout is short on rows.
         StyledText {
             visible: root.view === "wireless"
             text: qsTr("%1 networks").arg(Nmcli.networks.length)
@@ -140,8 +133,6 @@ ColumnLayout {
             onClicked: root.openSection = root.openSection === "vpn" ? "" : "vpn"
         }
 
-        // Rescanning is a small, repeatable action that belongs beside the settings that own
-        // it, not a full-width button that costs the popout a row every time it is shown.
         Item {
             visible: root.view === "wireless"
 
@@ -201,9 +192,6 @@ ColumnLayout {
             y: Tokens.padding.medium * root.scaleOffset
             spacing: Tokens.spacing.small * root.scaleOffset
 
-            // The list is capped at five rows: a popout that grew with every visible access
-            // point pushed the rescan button and the sections below it off the panel. The list
-            // scrolls to reach anything past the fifth.
             ListView {
                 id: networkList
 
@@ -261,8 +249,6 @@ ColumnLayout {
                     radius: Tokens.rounding.small * root.scaleOffset
                     color: networkItem.active ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
 
-                    // Joining or leaving a network changes what this row is, so the highlight fades
-                    // in or out with it instead of appearing under the pointer.
                     Behavior on color {
                         CAnim {}
                     }
@@ -284,7 +270,6 @@ ColumnLayout {
                             // of icon and name, plus the row's padding. Measured here rather than from
                             // the whole delegate because the menu below grows the delegate, and a row
                             // opened and closed would otherwise teach the cap its own expanded height.
-                            // Only a taller row moves it: see the list's rowHeight.
                             onImplicitHeightChanged: {
                                 const height = networkRow.implicitHeight + Tokens.padding.small * 2 * root.scaleOffset;
                                 if (height > networkList.rowHeight)
@@ -368,8 +353,6 @@ ColumnLayout {
                                         fontStyle.pointSize: Tokens.font.icon.medium.pointSize * root.fontScale
                                         opacity: networkItem.loading ? 0 : 1
 
-                                        // The tick and the spinner are the two ends of the same
-                                        // answer, so one fades out as the other turns up.
                                         Behavior on opacity {
                                             Anim {
                                                 type: Anim.DefaultEffects
@@ -398,10 +381,6 @@ ColumnLayout {
 
                             Layout.fillWidth: true
                             Layout.leftMargin: Math.round((Tokens.font.icon.medium.pointSize + Tokens.spacing.small) * root.scaleOffset)
-                            // Whole pixels only: a fractional height is a pixel the row below can be
-                            // given and have to give back, which is the last thing that ticked. The
-                            // host stays in the row at no height while it is shut, so nothing about
-                            // the row's own layout changes when the menu opens or closes.
                             implicitHeight: Math.round(shown * openHeight)
                             clip: true
 
@@ -421,11 +400,6 @@ ColumnLayout {
                                 opacity: disclosureHost.shown
 
                                 Repeater {
-                                    // The addresses are the ones the link that is up got, so they are
-                                    // only this row's to show while this row is the link. They are
-                                    // built while the menu is shut as well: the height the menu drops
-                                    // to is measured off them, and a menu that only measures itself
-                                    // once it is open snaps the last of its content into place.
                                     model: networkItem.active ? root.activeDetails.rows : []
 
                                     RowLayout {
@@ -464,9 +438,6 @@ ColumnLayout {
                                     verticalPadding: Tokens.padding.extraSmall * root.scaleOffset
                                     inactiveColour: networkItem.active ? Colours.palette.m3errorContainer : Colours.palette.m3primary
                                     inactiveOnColour: networkItem.active ? Colours.palette.m3onErrorContainer : Colours.palette.m3onPrimary
-                                    // The button is the last of the menu the growing window uncovers, and
-                                    // it is short: on the reveal alone it would arrive whole in the last
-                                    // frame or two, so it fades up over the second half of the drop.
                                     opacity: Math.min(1, Math.max(0, disclosureHost.shown - 0.5) * 2)
                                     onClicked: {
                                         root.openSection = "";
@@ -629,8 +600,6 @@ ColumnLayout {
             ListView {
                 id: ethernetList
 
-                // Same rule as the network list: the cap starts at one line of row and a
-                // measurement can only raise it.
                 property real rowHeight: Tokens.font.icon.medium.pointSize * root.fontScale + Tokens.padding.small * 2 * root.scaleOffset
 
                 visible: root.view === "ethernet"

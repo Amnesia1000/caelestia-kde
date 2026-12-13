@@ -7,7 +7,6 @@ import qs.components
 import qs.services
 import qs.modules.bar
 
-// Compact weather entry: icon plus temperature. Hover opens the popout.
 StyledRect {
     id: root
 

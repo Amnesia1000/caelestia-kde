@@ -33,9 +33,6 @@ test_mirror_login_fonts_installs_the_theme_fonts() {
     done
 }
 
-# The copy is the thing a same-user writer would race: a font that is a file when it is
-# checked can be a link by the time root opens it. The helper opens each source with
-# O_NOFOLLOW, so the test asks the shim what it was actually asked to run.
 test_mirror_login_fonts_copies_each_font_without_following_a_link() {
     local tmp log
     tmp="$(new_tmpdir)"

@@ -19,8 +19,6 @@ ColumnLayout {
 
     Repeater {
         model: ScriptModel {
-            // The same list the bar draws, so a device that stops reporting stays on both
-            // for the same moment instead of leaving the popout mid-read.
             values: DeviceBatteries.batteries
         }
 

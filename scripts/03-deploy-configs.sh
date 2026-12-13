@@ -42,8 +42,6 @@ if [[ -z "$BACKUP_DIR" ]]; then
         if [[ "$BACKUP_IS_INSTALL" -eq 1 ]]; then
             printf 'install\n' > "$BACKUP_DIR/install-backup"
         else
-            # An update snapshot holds the state as it is after installing, not the
-            # desktop the user had before; the uninstaller warns when one is chosen.
             printf 'update\n' > "$BACKUP_DIR/update-backup"
         fi
     fi
@@ -53,7 +51,6 @@ if [[ "$BACKUP_SHARED" -eq 0 ]]; then
 fi
 
 # Snapshots are only useful as a history, so the ones this project keeps are bounded:
-# an update still leaves the install-time copy and a few more behind it.
 prune_old_snapshots() {
     local root="${1%/}" keep=5
     local -a snapshots

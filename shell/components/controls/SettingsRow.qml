@@ -7,17 +7,11 @@ import qs.components
 import qs.components.controls
 import qs.services
 
-// One settings row: label, optional supporting text, an optional state readout,
-// a trailing control and an optional reset affordance. Every row type builds on
-// this so the label column, the padding and the reset button land in the same
-// place in every group, whatever control the row carries.
 ConnectedRect {
     id: root
 
     property string label
     property string subtext
-    // The setting's current value or state, shown when the row has no trailing
-    // control that already displays it. Sentences belong in subtext.
     property string readout
     property string icon
     property string badge
@@ -30,13 +24,9 @@ ConnectedRect {
     property real horizontalPadding: Tokens.padding.largeIncreased
     property real verticalPadding: Tokens.padding.medium
     property bool rowClickable: false
-    // Rows that are the control themselves (a destination, an action) join the
-    // tab order. Rows that carry a control do not: the control is the tab stop.
     property bool rowActivatable: false
-    // Off for rows whose supporting text has to stay on one line.
     property bool wrapSubtext: true
 
-    // The row's control: SettingsRow { StyledSwitch { checked: ... } }
     default property alias trailing: trailingRow.data
 
     readonly property bool hasReadout: root.readout.length > 0

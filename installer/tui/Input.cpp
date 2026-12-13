@@ -13,8 +13,6 @@ extern volatile sig_atomic_t g_sigterm_received;
 
 namespace Input {
     namespace {
-        // A zero-length read is only an EOF when select() said there was something to
-        // read; in raw mode with VMIN=0 a plain read returns 0 when no key is waiting.
         bool g_input_eof = false;
     }
 
@@ -38,7 +36,7 @@ namespace Input {
         g_input_eof = false;
         string key(buf, n);
 
-        if (key.length() == 1 && key[0] == 3) { // Ctrl+C
+        if (key.length() == 1 && key[0] == 3) {
             g_quit = true;
             return "signal_interrupt";
         }
@@ -67,15 +65,13 @@ namespace Input {
             int res = select(STDIN_FILENO + 1, &fds, nullptr, nullptr, ptv);
             if (res > 0) {
                 string key = get();
-                // The terminal went away: a loop that kept calling wait_key would spin
-                // forever, returning "" without ever seeing another key.
                 if (key.empty() && g_input_eof) {
                     g_quit = true;
                     return "signal_interrupt";
                 }
                 return key;
             } else if (res == 0) {
-                return ""; // timeout
+                return "";
             } else {
                 if (errno == EINTR) {
                     if (g_resized) return "resize";

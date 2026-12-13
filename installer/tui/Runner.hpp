@@ -11,8 +11,8 @@ namespace Runner {
     struct Step {
         std::string name;
         std::string script_path;
-        std::string status; // "PENDING", "RUNNING", "OK", "WARN", "FAILED", "SKIPPED", "IGNORED"
-        std::string phase;  // phase id
+        std::string status;
+        std::string phase;
     };
 
     extern const std::vector<Phase> phases;

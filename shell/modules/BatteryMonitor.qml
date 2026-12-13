@@ -13,7 +13,6 @@ Scope {
 
     readonly property list<var> warnLevels: [...GlobalConfig.general.battery.warnLevels.values].sort((a, b) => b.level - a.level)
 
-    // UPower reports its initial state as a change shortly after startup, which is not a plug event.
     property bool settled: false
 
     Timer {

@@ -160,9 +160,6 @@ configure_quick_share() {
         return 0
     fi
 
-    # The port the service listens on, read from the file the plugin build bakes it in
-    # from: the rule below has to open the port the listener actually binds, and a second
-    # copy of the number here is what would let the two drift apart.
     port="$(<"$port_file")"
     if ! [[ "$port" =~ ^[0-9]+$ ]]; then
         warn "Quick Share's transfer port in $port_file is not a port number; it may not be able to receive."
@@ -175,8 +172,6 @@ configure_quick_share() {
         return 0
     fi
 
-    # The run is elevated, so it happens against the root-owned copy rather than the one
-    # in this checkout: sudo given a script this user can rewrite would run the rewrite.
     local privileged=""
     if ! privileged="$(install_privileged_helper "$setup")"; then
         warn "Quick Share setup did not finish; retry from Settings -> Services -> Quick Share."

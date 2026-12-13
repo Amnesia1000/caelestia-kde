@@ -23,7 +23,6 @@ PageBase {
                 Layout.fillWidth: true
                 text: qsTr("Enable component")
                 checked: BarPlacements.placementOf("dock") !== "off"
-                // Custom reset: enabled state lives in bar.entries, default is true
                 reset: ({
                     customGet: () => BarPlacements.placementOf("dock") !== "off",
                     customDef: true,

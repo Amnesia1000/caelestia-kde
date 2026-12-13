@@ -78,9 +78,6 @@ assert_matched_something() {
 
 test_the_registry_and_the_bar_draw_the_same_widgets() {
     local registry drawn
-    # The status icons group is drawn as one widget per icon, so the chooser answers
-    # to the kind its entries carry rather than to the group id itself. The tray's own
-    # icons are rows of the same list now, drawn by the kind a tray row carries.
     registry="$(registry_ids | sed 's/^statusIcons$/statusIcon/' | sort)"
     drawn="$(bar_choice_ids | grep -vE '^(trayItem|statusIcons)$')"
 
@@ -108,7 +105,6 @@ test_the_editor_labels_every_registered_widget() {
     assert_same_lines "the taskbar editor's label table and the registry disagree" "$registry" "$editor"
 }
 
-# The rows of `bar.entries` as they are written in the schema: id, enabled, zone.
 default_rows() {
     python3 - "$CONFIG" <<'PY'
 import re, sys
@@ -125,10 +121,6 @@ for row in re.findall(r"vmap\(\{(.*?)\}\)", block, re.S):
 PY
 }
 
-# The bar a fresh install draws, and the one the reset button restores: the tray's arrow,
-# the four icons that answer what the machine is doing, the clock and the power button, in
-# that order, and nothing else. The rows are drawn in list order, so this list's order is
-# the order on the bar.
 test_the_default_bar_is_the_tray_four_icons_the_clock_and_power() {
     local on_bar
     on_bar="$(default_rows | awk '$2 == "true" && $3 == "right" { print $1 }' | paste -sd' ' -)"
@@ -138,9 +130,6 @@ test_the_default_bar_is_the_tray_four_icons_the_clock_and_power() {
         "the bar itself is the tray, four icons, the clock and power, in that order"
 }
 
-# Everything that answers a question rather than tells the time of day waits behind the
-# arrow, so it is one click away instead of gone: the box is the only place the install
-# puts the icons the bar does not carry.
 test_the_rest_of_the_icons_wait_in_the_arrow_s_box() {
     local boxed
     boxed="$(default_rows | awk '$2 == "true" && $3 == "tray" { print $1 }' | paste -sd' ' -)"
@@ -159,10 +148,6 @@ test_resetting_the_layout_asks_the_schema_for_its_defaults() {
         "a widget dragged out of the bar keeps the zone it had, or it comes back on the left"
 }
 
-# A place is not held in the row list alone: a status icon switched off is off through its
-# own switch in the icons list, and a tray app moved out of the box is held by the tray's
-# lists. Resetting the rows only would bring the bar's own widgets back and leave the pill
-# empty, which is what the reset button was reported to do.
 test_resetting_the_layout_resets_the_icon_switches_and_the_tray_lists() {
     local body
     body="$(sed -n '/function resetToDefaults/,/^    }$/p' "$PLACEMENT")"
@@ -739,8 +724,6 @@ test_a_drop_in_the_box_lands_before_the_cell_it_marks() {
         return 0
     fi
 
-    # The grid keeps still while an icon is in the air, so a slot is counted with the
-    # carried icon still drawn and has to come out of the count before it names a cell.
     check_js "a drop to the left of where the icon was lands in front of the cell it marks" "$PLACEMENT_JS" Placement '
 const cells = ["a", "b", "c", "d"];
 const rest = id => cells.filter(other => other !== id);
@@ -913,8 +896,6 @@ assert.deepEqual(Rows.plan(["a"], []), [{ op: "remove", index: 0 }]);
 assert.deepEqual(Rows.plan([], [{ id: "a" }]), [{ op: "insert", index: 0, entry: { id: "a" } }]);
 '
 
-    # The writes have to be applied in the order they are planned, and the zone has to be
-    # drawn from the model rather than from the list, or there is nothing incremental about it.
     assert_file_contains "$BAR_ZONE" 'for (const op of Rows.plan(root.rowIds(), root.entries ?? []))' \
         "the zone's rows are diffed against the ids the model holds"
     assert_file_contains "$BAR_ZONE" 'model: rowModel' "the zone is drawn from its row model"
@@ -987,8 +968,6 @@ test_a_row_is_written_to_its_place_so_it_can_be_taken_there() {
         "no zone hands its rows to a layout, which would rebuild them where they land"
     assert_file_contains "$BAR_ZONE" 'root.implicitWidth = root.isHorizontal ? placed.length : placed.breadth' \
         "a zone is as long as the places it hands out"
-    # A row the entries do not name still gets a place after them, so no row can be left where
-    # another one now goes and end up drawn on top of it.
     assert_file_contains "$ROWS_JS" 'return at < 0 ? (ids || []).length : at;' \
         "every row the zone can see is placed, named by the entries or not"
     assert_file_contains "$ROWS_JS" 'return !!row && row.visible !== false && row.length > 0;' \

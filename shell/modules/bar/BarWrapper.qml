@@ -28,8 +28,6 @@ Item {
     readonly property int contentWidth: Math.round(Tokens.sizes.bar.innerWidth * barScale) + padding * 2
     readonly property Item osIconItem: content.item?.osIconItem ?? null
     readonly property bool dodgeEnabled: Config.bar.dodgeWindows && Config.bar.persistent && !disabled
-    // The strip the bar occupies, in the absolute multi-monitor coordinates
-    // KWin reports window geometry in — hence the screen origin offset.
     readonly property rect dodgeRect: {
         const ox = screen.x ?? 0;
         const oy = screen.y ?? 0;

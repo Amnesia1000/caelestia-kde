@@ -47,9 +47,6 @@ Item {
         return Rows.ordered(list, (GlobalConfig.bar.entries ?? []).map(entry => entry.id), cell => cell.id);
     }
 
-    // The grid is as square as the icons in it, never more than four rows, and a column
-    // wider once those are full. A box is a place to put things, so it keeps room for a
-    // few before it holds any: one icon should not leave a hole the size of one icon.
     readonly property int maxRows: 4
     readonly property int minColumns: 1
     readonly property int minRows: 1
@@ -62,14 +59,8 @@ Item {
     readonly property real innerPadding: Tokens.padding.medium * root.scaleOffset
     readonly property real gridWidth: root.columns * root.cell + (root.columns - 1) * root.gap + root.innerPadding * 2
     readonly property real gridHeight: root.rows * root.cell + (root.rows - 1) * root.gap + root.innerPadding * 2
-    // The box leans in when a drag is over it, so it is obvious the icon will land
-    // here rather than being dropped somewhere else.
     readonly property bool targeted: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y)
 
-    // A drag that starts on the bar is lifted from the bar's window and released
-    // over the popout's, so the move has to work across the two: they are compared by
-    // screen, and only when both report one, which keeps another output's box from
-    // answering for this one.
     function onDragScreen(window: var): bool {
         const mine = root.Window.window;
         if (!window || !mine)
@@ -85,14 +76,6 @@ Item {
         return p.x >= 0 && p.y >= 0 && p.x <= root.width && p.y <= root.height;
     }
 
-    // The cell a drop lands in, as the entry it holds: a tray icon answers with its key, a
-    // widget with its id.
-    //
-    // The slot comes from the grid as it is drawn, carried cell and all, and the order
-    // written is the one that puts the carried icon in that slot: the box keeps still while
-    // an icon is in the air, so counting only the other cells would read one place short of
-    // where the pointer is. A tray icon is ordered by the tray's own list, which only its
-    // own icons are in, so it can only be put in front of another of them.
     function entryAt(x: real, y: real): var {
         const cell = root.dropCell(x, y);
         if (!cell)
@@ -143,14 +126,9 @@ Item {
             }
         }
 
-        // The box reads left to right, so the half that decides is the horizontal one; a
-        // single column is read top to bottom.
         const nearest = cells[best];
         const pastMiddle = root.columns > 1 ? own.x > nearest.origin.x + nearest.child.width / 2 : own.y > nearest.origin.y + nearest.child.height / 2;
         const slot = pastMiddle ? best + 1 : best;
-        // Put back in at that slot, the carried icon takes exactly the place the pointer is
-        // over, and everything after it shifts along. The carried icon is still drawn, so
-        // its own place has to come out of the count first.
         const rest = cells.filter(cell => !carried(cell));
         return rest[Placement.dropIndex(slot, cells.findIndex(carried))];
     }
@@ -159,8 +137,6 @@ Item {
         if (!source)
             return;
 
-        // The cell the pointer is on decides the place; the last cell is a place too,
-        // so an icon dropped past the end simply lands last.
         const target = root.entryAt(x, y);
         const id = source.kind === "icon" ? TrayRegistry.rowFor(source.key) : source.widgetId;
         BarPlacements.setPlacement(id, BarPlacements.trayZone, {
@@ -179,9 +155,6 @@ Item {
         }
     }
 
-    // The panel frames the grid; the box is exactly the cells it holds. Measuring the
-    // grid instead would let whatever a cell holds set the size, and one wide widget put
-    // in a cell would open the box halfway across the screen.
     implicitWidth: root.gridWidth
     implicitHeight: root.gridHeight
     width: implicitWidth
@@ -210,7 +183,6 @@ Item {
         }
     }
 
-    // Highlight the box border when a drag is hovering over it.
     StyledRect {
         anchors.fill: parent
         z: -1
@@ -231,8 +203,6 @@ Item {
         anchors.centerIn: parent
         columns: root.columns
         spacing: root.gap
-        // A widget drawn by the bar can be wider or taller than a cell; centred, its
-        // glyph sits on the same optical line as the icons around it.
         horizontalItemAlignment: Grid.AlignHCenter
         verticalItemAlignment: Grid.AlignVCenter
         scale: root.targeted ? 1.06 : 1
@@ -264,8 +234,6 @@ Item {
 
                 readonly property bool isTrayItem: cell.modelData.kind === "trayItem"
                 readonly property bool isIcon: !cell.isTrayItem && cell.modelData.item.kind === "statusIcon"
-                // What a drop reads back from the cell: a tray icon says which one it is by
-                // its key, everything else by the row it holds.
                 readonly property string trayKey: cell.isTrayItem ? cell.modelData.key : ""
                 readonly property string widgetId: cell.isTrayItem ? "" : cell.modelData.id
                 readonly property bool hovered: trayIcon.item ? trayIcon.item.hovered : icon.item ? icon.item.hovered : false
@@ -284,9 +252,6 @@ Item {
                     }
                 }
 
-                // One cell draws whatever it holds: the tray's own app, a status icon, or the
-                // live widget the bar would draw. They share a cell rather than a list each so
-                // that a drag can put any of them in any place.
                 Loader {
                     id: trayIcon
 
@@ -322,9 +287,6 @@ Item {
                     }
                 }
 
-                // A cell is one cell whatever it holds: a widget drawn wider than that
-                // is fitted into it, the way a thumbnail is, rather than being allowed
-                // to push the box open.
                 Loader {
                     id: widget
 
@@ -368,10 +330,6 @@ Item {
         y: Math.round(dropMarker.across ? dropMarker.lead.y : dropMarker.lead.y - root.gap / 2 - dropMarker.height / 2)
     }
 
-    // What the pointer is over, in words. It is drawn on the window's own content item
-    // instead of inside the box: the box cuts its content to its surface, so a name
-    // wider than the icon it belongs to lost its end. Nothing here takes input, so the
-    // icon under the pointer keeps its hover.
     Item {
         id: nameOverlay
 

@@ -41,7 +41,6 @@ Singleton {
         GlobalConfig.dockPanel.syncPinnedApps
     ]
 
-    // A dock is only worth rebuilding while something draws it.
     readonly property bool _barDockShown: (GlobalConfig.bar.entries || []).some(e => e && e.id === "dock" && e.enabled !== false)
 
     readonly property bool reordering: _reorderActive
@@ -272,12 +271,9 @@ Singleton {
         return tiles;
     }
 
-    // Which windows one dock lists. Free of singletons so the monitor and desktop rules
-    // can be exercised directly; Kwin supplies the workspace lookups.
     function _selectToplevels(list: var, screen: string, screenCount: int, allMonitors: bool, currentDesktopOnly: bool): var {
         const singleScreen = !screen || screenCount <= 1;
 
-        // Only the dock's own monitor narrows the list; allMonitors keeps every window.
         const onScreen = allMonitors || singleScreen ? list : list.filter(w => {
             const out = w.output || w.monitor;
             return !out || out === screen;
@@ -286,8 +282,6 @@ Singleton {
         if (!currentDesktopOnly)
             return onScreen;
 
-        // With per-output virtual desktops each monitor shows its own desktop, so a window
-        // counts as current when it is on the desktop its own monitor shows, not the dock's.
         if (allMonitors && !singleScreen)
             return onScreen.filter(w => Kwin.isWindowOnWorkspace(w, Kwin.activeWorkspaceFor(w.output || w.monitor || screen), true));
 
@@ -298,8 +292,6 @@ Singleton {
         return root._selectToplevels(Kwin.windowList || [], screen, Quickshell.screens.length, root._allMonitorsFor(source), root._currentDesktopOnlyFor(source));
     }
 
-    // Keyed by the pinned list rather than a single slot: the two docks usually pin
-    // different apps, and a one-slot cache would be thrown away by their alternating keys.
     function _resolvePinned(pinnedIds: var): var {
         const key = pinnedIds.join("\n");
         const cached = _pinnedCache[key];

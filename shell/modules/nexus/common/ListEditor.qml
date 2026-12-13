@@ -21,7 +21,6 @@ ListView {
     property bool allowExpand: false
     property int expandedIndex: -1
     property Component leadingComponent
-    // A control that sits between the label and the switch, e.g. a per-row menu.
     property Component trailingComponent
     property Component expandedComponent
 

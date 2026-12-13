@@ -68,12 +68,8 @@ ColumnLayout {
     }
     readonly property real contentWidth: Math.max(root.metricsWidth, root.recentMetricsWidth) + Tokens.padding.medium * 4 * root.scaleOffset
 
-    /// The names this application is known by, for the recent-documents lookup: the
-    /// desktop entry id, the window class, and whatever the menu model carries.
     readonly property var appNames: [model?.id, model?.appClass, model?.entry?.id].filter(name => typeof name === "string" && name.length > 0)
 
-    /// Whether the overview would show anything for this application when opened from
-    /// here: it opens on the active workspace, so windows parked elsewhere do not count.
     readonly property bool hasWindows: {
         const wins = Kwin.filterWindows(Kwin.windowList || [], Kwin.activeWsId, "");
         return wins.some(w => Kwin.windowMatchesApp(w, root.appNames));
@@ -158,9 +154,6 @@ ColumnLayout {
         }
     }
 
-    // Jump list: what this application opened last, straight out of the freedesktop
-    // recent-documents list. Absent when the application has no history or the list
-    // does not name it.
     StyledRect {
         Layout.fillWidth: true
         visible: Recents.entries.length > 0
@@ -250,8 +243,6 @@ ColumnLayout {
         font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
     }
 
-    /// One tappable line in the application card. The menu is a list of these, and
-    /// only what it says and does differs.
     component DockAction: StyledRect {
         id: action
 

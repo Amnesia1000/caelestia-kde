@@ -27,7 +27,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 QML_SUFFIX = ".qml"
 
-# The literal first argument, with escaped quotes allowed inside it.
 QS_TR = re.compile(r'qsTr\(\s*"((?:[^"\\]|\\.)*)"')
 PLACEHOLDER = re.compile(r"%(\d+)")
 TRANSLATORS = re.compile(r"^\s*//\s*TRANSLATORS:")

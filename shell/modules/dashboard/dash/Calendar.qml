@@ -6,16 +6,12 @@ import qs.components
 import qs.components.controls
 import qs.services
 
-/// The dashboard's month: the same view the bar popout shows, so only where the date
-/// lives differs. The wheel and the middle click belong here; the grid is shared.
 CustomMouseArea {
     id: root
 
     required property ScreenState screenState
 
     property date currentDate: screenState.dashboardDate
-    // Not bound to Time.date: the handler needs the day that just ended, and a binding
-    // would hand it the new one instead.
     property date previousToday
     readonly property int currMonth: currentDate.getMonth()
     readonly property int currYear: currentDate.getFullYear()
@@ -48,8 +44,6 @@ CustomMouseArea {
     acceptedButtons: Qt.MiddleButton
     onClicked: root.goToToday()
 
-    // Kept alive with the dashboard, so a month that was following today has to move on
-    // at midnight; a month browsed to by hand stays put.
     Connections {
         function onDateChanged(): void {
             const now = Time.date;

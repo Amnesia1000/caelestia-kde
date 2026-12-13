@@ -77,7 +77,6 @@ test_the_branch_is_the_store_s() {
 }
 
 test_plugins_are_a_root_category() {
-    # A category of its own is a root entry: the root list is the category list.
     assert_eq 2 "$(grep -c 'key: "plugins"' "$REGISTRY")" \
         "the plugins page needs a category keyed plugins as well as the page itself"
 }

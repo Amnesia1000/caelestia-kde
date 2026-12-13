@@ -266,8 +266,6 @@ ColumnLayout {
         if (!root.selectionActive || !root.selectedItem)
             return;
         const item = root.selectedItem;
-        // Rows say what activating them means; the duck typing below only
-        // remains for the composites that are not rows.
         if (typeof item.activate === "function") {
             item.activate();
         } else if (item.splitButton !== undefined) {
@@ -292,7 +290,6 @@ ColumnLayout {
             item.isExpanded = !item.isExpanded;
         } else if (typeof item.toggle === "function") {
             item.toggle();
-            // if missing, onToggled / onClicked action is missed and only the switch flips with no action.
             if (typeof item.toggled === "function")
                 item.toggled();
             if (typeof item.clicked === "function")
@@ -406,8 +403,6 @@ ColumnLayout {
             topMargin: 0
             bottomMargin: Tokens.padding.large
 
-            // The trailing space is what lets the last row scroll clear of the
-            // window edge instead of being cut in half at the bottom.
             contentHeight: root.scrollable ? (root.contentChild?.implicitHeight ?? 0) + Tokens.padding.large : height
             contentItem.children: [root.contentChild]
         }

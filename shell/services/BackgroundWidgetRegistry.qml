@@ -5,13 +5,8 @@ import QtQuick
 QtObject {
     id: root
 
-    // Background widgets declared by plugins through their metadata.json `backgroundWidgets`
-    // field. Each entry is normalised to:
-    // { id, name, z, componentUrl, pluginId }
     property var widgets: []
 
-    // Bumped on every change of `widgets`. Desktops follow it to reload their
-    // widget loaders, since a Repeater bound to a plain array keeps its delegates.
     property int revision: 0
 
     // Copy of `widgets` whose identity changes with `revision`, so a Repeater

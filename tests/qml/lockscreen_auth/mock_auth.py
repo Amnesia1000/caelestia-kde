@@ -107,8 +107,6 @@ class MockAuthenticator(QObject):
     def unavailable(self):
         return self._unavailable
 
-    # ---- invokables -----------------------------------------------------
-
     @Slot()
     def startAuthenticating(self):
         self.start_calls += 1
@@ -149,8 +147,6 @@ class MockAuthenticator(QObject):
         self._event(f"respond -> delivered ({len(response)} chars)")
         self._pending = False
         QTimer.singleShot(self.verify_delay_ms, lambda: self._verify(response))
-
-    # ---- internals ------------------------------------------------------
 
     def fingerprint_failure(self):
         """A scan that did not match: failed(Fingerprint, auth), and the interactive

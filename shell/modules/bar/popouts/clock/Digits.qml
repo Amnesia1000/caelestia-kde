@@ -5,9 +5,6 @@ import Caelestia.Config
 import qs.components
 import qs.services
 
-// Text where every digit takes the same width, so a running clock doesn't jiggle.
-// With `animate`, a digit that changes rolls like an odometer: up when the number
-// grows, down when it shrinks.
 Row {
     id: root
 
@@ -34,7 +31,6 @@ Row {
         prevText = text;
         prevValue = value;
 
-        // A length change reshuffles every cell, so just swap without rolling.
         if (!animate || !visible || old.length !== text.length)
             return;
         for (let i = 0; i < text.length; i++)

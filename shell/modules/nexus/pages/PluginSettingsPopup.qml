@@ -17,9 +17,6 @@ Popup {
 
     property string pluginName: ""
 
-    // The settings file is read once when the popup opens: `Settings.value()` is a plain
-    // function, so binding a control straight to it never updates after a write. Keeping
-    // the values here lets the controls follow what the user just changed.
     property var values: ({})
 
     property bool dirty: false
@@ -61,8 +58,6 @@ Popup {
         root.dirty = true;
     }
 
-    // Restores the widgets the plugin contributes with the values just written, so the
-    // change is visible without restarting the shell.
     function apply() {
         if (!root.dirty)
             return;

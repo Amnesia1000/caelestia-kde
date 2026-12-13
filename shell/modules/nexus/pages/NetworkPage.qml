@@ -94,7 +94,6 @@ PageBase {
                 }
             }
 
-            // All networks button, only when > max networks
             NavRow {
                 Layout.preferredHeight: Nmcli.wifiEnabled && Nmcli.networks.length > GlobalConfig.nexus.maxNetworksShown ? implicitHeight : 0
                 clip: true
@@ -110,7 +109,6 @@ PageBase {
                 }
             }
 
-            // Saved networks button
             NavRow {
                 icon: "bookmark"
                 label: qsTr("Saved networks")
@@ -123,7 +121,6 @@ PageBase {
                 onClicked: root.nState.openSubPage("addNetwork")
             }
 
-            // Sits with the Wi-Fi controls rather than with the saved-network rows:
             // it is a per-machine switch, not a profile.
             NavRow {
                 icon: "wifi_tethering"

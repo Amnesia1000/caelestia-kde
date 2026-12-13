@@ -8,8 +8,6 @@ import qs.services
 Item {
     id: root
 
-    // Defaults to the active player, so the dashboard renders exactly as before;
-    // embedders pass their filtered player instead.
     property MprisPlayer player: Players.active
 
     readonly property string artUrl: Players.getArtUrl(root.player)

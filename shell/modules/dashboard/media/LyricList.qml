@@ -18,9 +18,6 @@ Item {
     readonly property real fadeAmount: 0.1
     property list<string> lyricList: Lyrics.lyrics
 
-    // The player whose lyrics to show. Defaults to the active one, so the
-    // dashboard renders exactly as before; embedders (e.g. the bar media
-    // popout) pass the player they follow instead.
     property var player: Players.active
     property real scaleOffset: 1.0
     property real fontScale: 1.0
@@ -175,7 +172,6 @@ Item {
             root.reloadTrack();
         }
 
-        // Browser track fields may arrive after the track-change notification.
         function onTrackTitleChanged() { root.reloadTrack(); }
         function onTrackArtistChanged() { root.reloadTrack(); }
         function onTrackAlbumChanged() { root.reloadTrack(); }

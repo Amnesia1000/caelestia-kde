@@ -61,22 +61,11 @@ Item {
         return root.statusEntries[zone] ?? [];
     }
 
-    // ── Dropping something on the bar ───────────────────────────────────────────────
-    // The tray cell, the status pill and the box answer for their own icons. The rest of
-    // the bar is this: whatever is dropped lands before the icon it was dropped on, in
-    // the zone it was dropped in, so an icon can be put anywhere along the bar rather
-    // than only where a group happens to be.
-
-    // The pointer travels between windows, so it reaches the bar as a point in the scene
-    // rather than as one of the bar's own: read it that way before anything here measures
-    // it against the bar's size.
     function barPoint(x: real, y: real): point {
         const scene = TrayDrag.toLocal(root.Window.window, x, y);
         return root.mapFromItem(null, scene.x, scene.y);
     }
 
-    // The zone the pointer is in, or the nearest one when it is in none: an empty zone
-    // has no width to be inside of.
     function zoneAt(x: real, y: real): var {
         const own = root.barPoint(x, y);
         const along = root.isHorizontal ? own.x : own.y;
@@ -97,7 +86,6 @@ Item {
         return best;
     }
 
-    // The row of whatever a drag is carrying, so it is not offered to itself as a place.
     function draggedRow(): string {
         if (TrayDrag.kind === "icon")
             return TrayRegistry.rowOf(TrayDrag.key);
@@ -111,8 +99,6 @@ Item {
         return !window.screen || !mine.screen || window.screen === mine.screen;
     }
 
-    // The bar is the place a drop lands when nothing on it takes the drop itself: a group
-    // that claims it keeps its own marker, and the bar stays out of the way.
     function trayDropAt(window: var, x: real, y: real): bool {
         if (!root.onDragScreen(window) || TrayDrag.claimedByAnother(root, x, y))
             return false;
@@ -128,14 +114,10 @@ Item {
         const zone = root.zoneAt(x, y);
         const slot = zone ? zone.slotAt(x, y) : null;
         const id = source.kind === "icon" ? TrayRegistry.rowOf(source.key) : source.widgetId;
-        // The tray's cell is the chevron that opens the box, not a place icons are drawn in:
-        // a drop on the bar is a row of the bar, in front of the icon the line marks.
         const beforeId = slot?.id ?? "";
         BarPlacements.setPlacement(id, "bar", {
             zone: zone ? zone.zone : "right",
             beforeId: beforeId,
-            // A tray icon that lands on another tray icon is ordered by the tray's own
-            // list as well, which is what a row of icons beside each other is drawn from.
             beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : "",
             inStatusPill: false
         });
@@ -174,14 +156,11 @@ Item {
     function closeTray(): void {
         if (popouts.currentName !== "trayOverflow")
             return;
-        // A box the user opened stays until they dismiss it.
         if (popouts.staysOpen)
             return;
         popouts.hasCurrent = false;
     }
 
-    // Icons tell you what they are on hover, and that is all: the panel behind one of
-    // them opens on a click, or on a right-click when it is a menu.
     function isInfoOnlyOnHover(id: string): bool {
         switch (id) {
         case "appmenu":
@@ -200,8 +179,6 @@ Item {
     }
 
     function checkPopout(pos: real): void {
-        // The launcher owns hover while it is open. Nothing on the bar takes it
-        // over, and nothing here closes what the launcher's dismissal owns.
         if (popouts.hoverSuppressed)
             return;
 
@@ -251,8 +228,6 @@ Item {
             if ((ch.item as Tray).arrowHit(root, pos) && popouts.currentName !== "trayOverflow")
                 popouts.hasCurrent = false;
         } else if (root.isInfoOnlyOnHover(id)) {
-            // Hovering an icon says what it is. Its panel opens on a click, or on a
-            // right-click for an icon with a menu, so nothing opens here.
             return;
         } else if (id === "greeter") {
             if (Config.bar.popouts.greeter && Config.bar.greeter.showOnHover) {
@@ -477,8 +452,6 @@ Item {
         anchors.bottomMargin: !root.isHorizontal ? root.vPadding + showDesktop.implicitHeight : 0
     }
 
-    // Show desktop stays on the bar's edge instead of in the tray, where Windows puts
-    // it: one strip at the far right, anchored to the bar so no layout can move it in.
     ShowDesktop {
         id: showDesktop
 

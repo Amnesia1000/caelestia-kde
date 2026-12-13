@@ -8,8 +8,6 @@ import qs.services
 import qs.utils
 import qs.modules.nexus
 
-// The updates indicator: one icon of the bar's own kind, so it lifts and names itself
-// the way the status icons do.
 BarIcon {
     id: root
 
@@ -30,6 +28,5 @@ BarIcon {
     }
 
     onActivated: WindowFactory.create(null, { initialPageIdx: "updates", initialSubPage: "updates" })
-    // The menu behind the icon: check for updates, open the page, hide the indicator.
     onContextMenuRequested: root.openPopout("updateIndicator")
 }

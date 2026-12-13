@@ -40,16 +40,12 @@ StyledRect {
         pointSize: Tokens.font.body.medium.pointSize,
         weight: Font.DemiBold
     })
-    // A notch under the body small size: two lines have to share the bar's
-    // height, and the source line is the one that can give.
     readonly property font sourceFont: Qt.font({
         family: Tokens.font.body.small.family,
         pointSize: Math.max(8, Tokens.font.body.small.pointSize - 2),
         weight: Font.Normal
     })
 
-    // Same scroll volume as the popout: matching PipeWire stream app volume,
-    // the global sink when nothing is playing.
     readonly property PwNode playerStream: Audio.appStreams ? Players.playerStream(root.player, Audio) : null
     readonly property real currentVolume: (root.playerStream && root.playerStream.audio) ? root.playerStream.audio.volume : (root.playerStream ? Audio.getAppVolume(root.playerStream) : Audio.volume)
 
@@ -63,8 +59,6 @@ StyledRect {
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.media.background ? Config.bar.widgetBackgroundOpacity : 0)
     radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
 
-    // MPRIS players only publish position changes on request; without this the
-    // ring would stay frozen while the track plays.
     Timer {
         running: root.visible && root.isPlaying
         interval: GlobalConfig.dashboard.mediaUpdateInterval
@@ -73,8 +67,6 @@ StyledRect {
         onTriggered: root.player?.positionChanged()
     }
 
-    // Below the card so the transport buttons keep their own clicks; clicks on
-    // the rest of the card still open the popout.
     PopoutMouseArea {
         target: root
         popouts: root.popouts
@@ -129,8 +121,6 @@ StyledRect {
                     }
 
                     FadeImage {
-                        // Overscan so the square art still covers the circle once
-                        // it starts spinning.
                         anchors.centerIn: parent
                         width: coverClip.width * 1.4143
                         height: width

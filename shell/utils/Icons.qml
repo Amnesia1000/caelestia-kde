@@ -8,7 +8,6 @@ import Caelestia.Config
 Singleton {
     id: root
 
-    /// What a notification may point `app_icon` at.
     readonly property list<string> notificationIconExtensions: ["png", "jpg", "jpeg", "webp", "gif", "bmp", "ico", "svg", "xpm", "avif", "tiff"]
 
     readonly property var weatherIcons: ({
@@ -82,7 +81,6 @@ Singleton {
             Office: "content_paste"
         })
 
-    // Checks if a name matches an icon rule. See the IconRule type in the config module.
     function matchIconRule(name: string, iconRule: var): bool {
         if (!iconRule.icon)
             return false;
@@ -133,9 +131,6 @@ Singleton {
     }
 
     function getNetworkIcon(strength: int, isSecure = false): string {
-        // The four bar glyphs are the outline family: `network_wifi` is one step short of
-        // solid, so a full-strength link read as a bar short at the top. The 4-bar glyph is
-        // the solid one, and it is what a full signal has to look like.
         if (isSecure) {
             if (strength >= 80)
                 return "signal_wifi_4_bar_lock";
@@ -209,9 +204,6 @@ Singleton {
         return root.resolveNotifIconPath(icon, Quickshell.iconPath("application-x-executable"));
     }
 
-    // AppImage and Electron packages (e.g. WeChat, Signal) often emit an app_icon
-    // theme name that isn't installed in the active icon theme while their .desktop
-    // entry points directly to a bundled PNG/SVG.
     function notifDesktopIcon(name: string): string {
         const apps = DesktopEntries.applications.values;
         const wanted = name.toLowerCase();
@@ -282,8 +274,6 @@ Singleton {
     }
 
     function getVolumeIcon(volume: real, isMuted: bool): string {
-        // A sink turned all the way down is silent whatever its mute flag says: the flag
-        // only reports the mute button, and turning the volume to zero does not set it.
         if (isMuted || volume <= 0)
             return "no_sound";
         if (volume >= 0.5)
@@ -337,8 +327,6 @@ Singleton {
         return name[0].toUpperCase();
     }
 
-    // `key` is the stable alias TrayRegistry names tray icons by; ConfigMigrations
-    // rewrites substitutions written against a notifier id into that form.
     function getTrayIcon(key: string, icon: string): string {
         for (const sub of GlobalConfig.bar.tray.iconSubs.values) {
             if (sub.id !== key)

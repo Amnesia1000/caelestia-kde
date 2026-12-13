@@ -6,8 +6,6 @@ import qs.components
 import qs.components.controls
 import qs.modules.nexus.common
 
-// A row whose value is one of a discrete list: the current value is the
-// trailing control, the alternatives live in its menu.
 SettingsRow {
     id: root
 

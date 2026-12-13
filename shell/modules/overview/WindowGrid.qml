@@ -72,7 +72,6 @@ Item {
         return filter.length === 0 ? wins : wins.filter(w => Kwin.windowMatchesApp(w, filter));
     }
 
-    /// The screen containing a point in global coordinates, or null.
     function screenAtGlobal(gx: real, gy: real): var {
         const all = Quickshell.screens;
         for (let i = 0; i < all.length; ++i) {
@@ -236,15 +235,12 @@ Item {
             id: page
 
             required property int index
-            // A workspace can be missing from the list for a moment while KWin adds or removes one.
             readonly property int wsId: Kwin.workspaces?.[index]?.index ?? index + 1
             readonly property string wsName: Kwin.workspaces?.[index]?.name ?? wsId.toString()
             property var wsWindows: []
             readonly property var _winTrigger: Kwin.windowList
-            // Read here so a filter change re-runs the page, the way window changes do.
             readonly property var _appFilter: Visibilities.overviewAppFilter
 
-            // Skip window updates while the overview is hidden. Catch up when it opens.
             readonly property bool _shown: root.opacity > 0
 
             function _updateWsWindows(): void {
@@ -276,10 +272,8 @@ Item {
             height: listView.height
             Component.onCompleted: {
                 _updateWsWindows();
-                //console.log("WindowGrid Page initialized. wsId:", wsId, "windows found:", wsWindows.length, "Total windows globally:", Kwin.windowList.length);
             }
             onWsWindowsChanged: {
-                //console.log("WindowGrid Page updated. wsId:", wsId, "windows found:", wsWindows.length);
             }
 
             TapHandler {

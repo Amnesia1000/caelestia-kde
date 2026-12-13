@@ -31,9 +31,6 @@ Item {
         return meta.enabled && (meta.type === "quickshell" || meta.type === "kwineffect");
     }
 
-    // The plugins page reads the plugins out of a ListModel, which drops nested
-    // arrays, so the manifest's settings schema is kept in this list instead and
-    // looked up by id when the settings popup needs it.
     function settingsSchemaFor(idOrName) {
         for (let i = 0; i < discovered.length; i++) {
             const meta = discovered[i];
@@ -52,10 +49,6 @@ Item {
         enabledCount = count;
     }
 
-    // A plugin declares bar widgets in metadata.json under `barWidgets`:
-    // [{ id, name, icon, defaultZone, component, popout, available,
-    // unavailableText }]. `component` and `popout` are paths relative to the
-    // plugin folder.
     function normalizeBarWidgets(meta): void {
         const specs = meta.barWidgets;
         const normalized = [];
@@ -66,8 +59,6 @@ Item {
             // Refuse to load a component outside the plugin folder.
             if (spec.component.startsWith("/") || spec.component.indexOf("..") !== -1)
                 continue;
-            // A popout is optional, and only the popout itself is dropped when
-            // it escapes the folder: the widget still renders.
             const popout = spec.popout ?? "";
             const hasPopout = popout.length > 0 && !popout.startsWith("/") && popout.indexOf("..") === -1;
             normalized.push({
@@ -131,8 +122,6 @@ Item {
         if (safeMode) return;
         let id = meta.id || meta.name;
         if (pluginInstances[id]) return;
-        // Other types (a kwineffect that ships a settings front-end) opt in
-        // through the manifest's `ui` field.
         let ui = meta.ui || (meta.type === "quickshell" ? "main.qml" : "");
         if (!ui) return;
 
@@ -171,9 +160,6 @@ Item {
         }
     }
 
-    // A plugin reads its settings when its objects are created, so writing them from the
-    // Nexus is not enough: rebuild the plugin and the widgets it contributes, which also
-    // re-registers them so their instances pick the new values up.
     function applySettings(id): void {
         for (let i = 0; i < discovered.length; i++) {
             const meta = discovered[i];
@@ -437,8 +423,6 @@ Item {
 
                     console.log("addPluginToAvailable: adding", meta.id, "to available list. mediaurl:", meta.mediaurl);
 
-                    // Updating an already listed plugin replaces the stale entry instead of
-                    // duplicating it, so the row reflects the fresh version right away.
                     let replacedKey = meta.id || meta.name;
                     for (let j = 0; j < pluginLoader.discovered.length; j++) {
                         if ((pluginLoader.discovered[j].id || pluginLoader.discovered[j].name) === replacedKey) {

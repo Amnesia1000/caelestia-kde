@@ -102,8 +102,6 @@ PageBase {
             NavRow {
                 icon: "account_circle"
                 label: qsTr("Custom avatar")
-                // Only the modern header draws the avatar, so the row stays visible
-                // but faded in classic to signal where the option lives.
                 enabled: Style.launcherStyle === "modern"
                 opacity: enabled ? 1 : 0.4
                 status: Style.avatarPath !== "" ? Style.avatarPath : (enabled ? qsTr("Using your profile picture") : qsTr("Only used by the modern launcher style"))
@@ -133,7 +131,6 @@ PageBase {
                 text: qsTr("Alternative logo")
                 subtext: qsTr("Use the Caelestia logo or a custom image instead of your distribution's logo")
                 checked: GlobalConfig.general.logo !== ""
-                // Custom reset: default is the distro logo (empty path)
                 reset: ({
                     customGet: () => GlobalConfig.general.logo !== "",
                     customDef: false,

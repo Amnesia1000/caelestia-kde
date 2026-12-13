@@ -49,8 +49,6 @@ test_a_running_meeting_can_start_a_session() {
         "and its end time is formatted the way the bar formats time"
     assert_contains "$service" 'function onEventsChanged(): void' \
         "a calendar that has just been read has to be acted on"
-    # The calendar's own cadence belongs to the calendar: focus asks for a refresh instead of
-    # reaching into another service's timer.
     assert_contains "$service" 'onTriggered: CalendarEvents.refresh()' \
         "a meeting start is a deadline, so focus asks the calendar to refresh every minute"
     assert_contains "$service" 'running: root.followCalendar && CalendarEvents.configured' \
@@ -64,7 +62,6 @@ test_overnight_windows_belong_to_the_day_they_started() {
 
     assert_contains "$service" 'function scheduleActive(schedule: var, at: date): bool' \
         "the window logic must be one testable function"
-    # 22:00-07:00 is a normal focus window; taken literally it would never match.
     assert_contains "$service" 'const yesterday = new Date(at.getFullYear(), at.getMonth(), at.getDate() - 1)' \
         "an overnight window must check the day it started on"
     assert_contains "$service" 'if (start < 0 || end < 0 || start === end)' \
@@ -88,8 +85,6 @@ test_allowlisted_apps_pass_through_the_session() {
     local notifs
     notifs="$(cat "$NOTIFS")"
 
-    # The popup and the sound ask the same question, so the DND + focus + fullscreen
-    # policy is stated once instead of copied into each decision.
     assert_contains "$notifs" 'function isSilenced(appName: string): bool' \
         "silencing must be one predicate"
     assert_contains "$notifs" 'if (root.quiet && !Focus.allows(appName))' \

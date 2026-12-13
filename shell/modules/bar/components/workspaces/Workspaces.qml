@@ -23,9 +23,6 @@ Item {
     StyledClippingRect {
         id: container
 
-        // True while the focused monitor shows a special workspace, which is what swaps the
-        // strip for the specials and dims the normal one. The KWin backend has no special
-        // workspaces, so this stays false there and the Hyprland-shaped source answers.
         readonly property bool onSpecial: ((Config.bar.workspaces.perMonitor ? Kwin.monitorFor(root.screen) : Kwin.focusedMonitor)?.lastIpcObject?.specialWorkspace?.name ?? "") !== ""
         readonly property bool isHorizontal: root.bar.isHorizontal
         property var kwinWindowList: Kwin.windowList

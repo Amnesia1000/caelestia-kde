@@ -28,8 +28,6 @@ Column {
         changeUser: qsTr("Switch user")
     })
 
-    // Localised labels vary a lot in width ("Log out" vs "Перезагрузка"), so the
-    // buttons share the width of the longest one instead of a fixed square.
     readonly property real buttonWidth: {
         let maxW = Tokens.sizes.session.button;
         for (let i = 0; i < entriesRepeater.count; i++) {

@@ -20,7 +20,6 @@ Item {
 
     readonly property var selectedNote: root.selectedIndex >= 0 && root.selectedIndex < root.notes.length ? root.notes[root.selectedIndex] : null
 
-    // Search: every word in the query has to appear in the title or body.
     property string query: ""
 
     readonly property var visibleIdx: {
@@ -38,29 +37,16 @@ Item {
 
     readonly property var queryWords: root.query.toLowerCase().split(/\s+/).filter(w => w.length > 0)
 
-    // Note colours are M3 roles, so they follow the wallpaper scheme. "" is no colour.
     readonly property var noteColours: ["", "primary", "secondary", "tertiary", "error"]
 
-    // A deleted note waits here for a few seconds so it can be undone before its file goes.
     property var pendingDelete: null
 
-    // Each note is its own markdown file, named by its id, with a small frontmatter block:
-    //
-    //   ---
-    //   title: "Shopping"
-    //   created: 2026-12-08T10:00:00.000Z
-    //   updated: 2026-12-08T10:05:00.000Z
-    //   ---
-    //   body...
-    //
-    // Frontmatter keys we don't use (tags from Obsidian, say) are kept as they are.
     readonly property string stateDir: decodeURIComponent(String(Paths.state).replace(/^file:\/\//, ""))
 
     readonly property string notesDir: `${root.stateDir}/notes`
 
     readonly property string legacyFile: `${root.stateDir}/notes_tab.json`
 
-    // Ids of notes with changes not yet written to disk.
     property var dirty: ({})
 
     // Prints every note as <RS>name<US>mtime<US>contents. With no notes but a v1
@@ -89,8 +75,6 @@ Item {
         return Colours.tPalette.m3surfaceContainerHighest;
     }
 
-    // The role's main colour, for swatches: containers are too dark to tell apart on a
-    // dark scheme.
     function accentOf(c: string): color {
         switch (c) {
         case "primary":
@@ -119,7 +103,6 @@ Item {
         return Colours.palette.m3onSurface;
     }
 
-    // Wraps search matches in bold + underline for the list (Text.StyledText).
     function mark(str: string): string {
         const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         const low = str.toLowerCase();
@@ -145,7 +128,6 @@ Item {
         return out;
     }
 
-    // While searching, the list snippet starts near the first match in the body.
     function searchSnippet(body: string): string {
         const text = root.snippet(body);
         const low = text.toLowerCase();
@@ -166,7 +148,6 @@ Item {
         searchInput.text = "";
     }
 
-    // Display helpers for the list and editor. They only format text for the view.
     function stamp(ms: real): string {
         const d = new Date(ms);
         const now = new Date();
@@ -233,7 +214,6 @@ Item {
             }
         }
 
-        // Files written by hand: take the first heading as the title, else the file name.
         if (!hasTitle) {
             const h = /^#{1,6}\s+(.+)$/m.exec(body);
             title = h ? h[1].trim() : id;
@@ -316,7 +296,6 @@ Item {
         root.applyNotes(list);
     }
 
-    // One-off move from v1's notes_tab.json. The JSON is kept as notes_tab.json.bak.
     function migrate(json: string): void {
         let data;
         try {
@@ -330,8 +309,6 @@ Item {
             return;
         }
         const now = Date.now();
-        // The v1 tab kept checklist notes as items and media notes as a file plus a
-        // caption. Both become markdown here, so nothing the user wrote is dropped.
         const bodyOf = n => {
             const parts = [];
             if (n.body)
@@ -427,7 +404,6 @@ Item {
         arr.splice(i, 0, p.note);
         root.notes = arr;
         root.selectedIndex = i;
-        // Edits made just before the delete may not have reached the file yet.
         root.markDirty(p.note.id);
     }
 
@@ -443,7 +419,6 @@ Item {
         root.markDirty(arr[root.selectedIndex].id);
     }
 
-    // For pin and colour: saved, but doesn't count as an edit.
     function setField(index: int, field: string, value: var): void {
         if (index < 0 || index >= root.notes.length)
             return;
@@ -517,12 +492,9 @@ Item {
         anchors.fill: parent
         spacing: Tokens.spacing.medium
 
-        // ── Note list ────────────────────────────────────────────────────────────
         StyledRect {
             id: listPane
 
-            // Segmented list items take this radius on the group's outer corners so they nest
-            // inside the pane (inner = outer - padding).
             readonly property real groupRadius: Math.max(Tokens.rounding.extraSmall, radius - Tokens.padding.large)
 
             Layout.preferredWidth: 300
@@ -557,7 +529,6 @@ Item {
                     }
                 }
 
-                // Search pill. Ctrl+F focuses it, Esc clears it, Enter opens the top match.
                 StyledRect {
                     Layout.fillWidth: true
                     implicitHeight: 44
@@ -634,7 +605,6 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     contentWidth: width
-                    // Room under the last note so the FAB never sits on top of it.
                     contentHeight: list.implicitHeight + fab.height + Tokens.padding.large
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds
@@ -651,8 +621,6 @@ Item {
                             delegate: StyledRect {
                                 id: noteItem
 
-                                // modelData is the note's index in root.notes; index is its
-                                // position in the filtered list.
                                 required property int modelData
                                 required property int index
 
@@ -663,7 +631,6 @@ Item {
                                 readonly property bool last: index === root.visibleIdx.length - 1
                                 readonly property bool active: itemArea.containsMouse || deleteArea.containsMouse
                                 readonly property string tone: note.colour || ""
-                                // Text colour that sits on this item's background.
                                 readonly property color fg: selected ? (tone ? root.onContainerOf(tone) : Colours.palette.m3onSecondaryContainer) : Colours.palette.m3onSurface
                                 readonly property color fgVariant: selected ? fg : Colours.palette.m3onSurfaceVariant
 
@@ -749,13 +716,10 @@ Item {
                                             elide: Text.ElideRight
                                             textFormat: root.queryWords.length > 0 ? Text.StyledText : Text.PlainText
                                             text: root.queryWords.length > 0 ? root.mark(noteItem.note.title || qsTr("Untitled")) : (noteItem.note.title || qsTr("Untitled"))
-                                            // Emphasized type marks the selected note.
                                             font: Tokens.font.body.builders.large.weight(noteItem.selected ? Font.DemiBold : Font.Normal).build()
                                             color: noteItem.fg
                                         }
 
-                                        // The date and the delete button share a slot: the date at
-                                        // rest, delete on hover or when selected.
                                         Item {
                                             implicitWidth: Math.max(stamp.implicitWidth, deleteIcon.implicitWidth)
                                             implicitHeight: Math.max(stamp.implicitHeight, deleteIcon.implicitHeight)
@@ -958,7 +922,6 @@ Item {
             }
         }
 
-        // ── Editor ───────────────────────────────────────────────────────────────
         StyledRect {
             Layout.fillWidth: true
             Layout.fillHeight: true
@@ -1022,7 +985,6 @@ Item {
                     }
                 }
 
-                // Overline: when it was edited, then colour and pin controls.
                 RowLayout {
                     id: overline
 
@@ -1039,7 +1001,6 @@ Item {
                         color: Colours.palette.m3tertiary
                     }
 
-                    // Swatches slide out to the left of the palette button.
                     Row {
                         spacing: Tokens.spacing.extraSmall
                         visible: opacity > 0
@@ -1311,8 +1272,6 @@ Item {
                 spacing: Tokens.spacing.large
                 visible: root.selectedNote === null
 
-                // Decorative shape that slowly morphs between a circle and a turned
-                // rounded square.
                 StyledRect {
                     id: emptyShape
 
@@ -1364,7 +1323,6 @@ Item {
 
                     MaterialIcon {
                         anchors.centerIn: parent
-                        // Counter-rotate so the glyph stays upright while the shape turns.
                         rotation: -emptyShape.rotation
                         text: "sticky_note_2"
                         fill: 1
@@ -1390,7 +1348,6 @@ Item {
         }
     }
 
-    // Snackbar for undoing a delete. Slides up from the bottom edge.
     StyledRect {
         id: snackbar
 
@@ -1535,8 +1492,6 @@ Item {
         }
     }
 
-    // A TextEdit that keeps the note as plain markdown but shows it styled while you type:
-    // markers stay visible but dimmed, bold looks bold, and so on.
     component LiveEdit: TextEdit {
         id: ed
 
@@ -1557,12 +1512,9 @@ Item {
         property var undoStack: []
         property var redoStack: []
 
-        // Decorations drawn over hidden markers (bullets, checkboxes, quote bars, rules),
-        // and which lines were shown raw in the last render.
         property var marks: []
         property int shownA: -1
         property int shownB: -1
-        // Search words to highlight, and where they are in the note (capped).
         property var highlightWords: []
         readonly property var hits: {
             const out = [];
@@ -1579,12 +1531,10 @@ Item {
             }
             return out;
         }
-        // Hanging indent for bullet and checkbox lines; the bullet dot sits in it.
         property real listIndent: 20
 
         signal edited(string text)
 
-        // <pure>
         function runBefore(src, i, ch) {
             let n = 0;
             while (i - 1 - n >= 0 && src[i - 1 - n] === ch)
@@ -1599,7 +1549,6 @@ Item {
             return n;
         }
 
-        // Adds or removes bold, italic, strikethrough or code around the selection.
         function toggleInline(src, s, e, kind) {
             const ch = {
                 bold: "*",
@@ -1615,7 +1564,6 @@ Item {
             }[kind];
             const mark = ch.repeat(len);
 
-            // Content between any markers the selection already includes.
             let a = s;
             let b = e;
             while (a < b && src[a] === ch)
@@ -1691,7 +1639,6 @@ Item {
             };
         }
 
-        // None, #, ##, ### on the line the caret is in.
         function cycleHeading(src, s, e) {
             const ls = s === 0 ? 0 : src.lastIndexOf("\n", s - 1) + 1;
             let le = src.indexOf("\n", ls);
@@ -1710,7 +1657,6 @@ Item {
             };
         }
 
-        // [selection](url) with "url" selected, or [text](url) with "text" selected.
         function makeLink(src, s, e) {
             const sel = src.slice(s, e);
             const label = sel || "text";
@@ -1728,7 +1674,6 @@ Item {
             };
         }
 
-        // Per-character style flags for one line.
         function styleLine(line, inFence) {
             const BOLD = 1, ITALIC = 2, STRIKE = 4, CODE = 8, DIM = 16, ACCENT = 32, HEAD = 64;
             const n = line.length;
@@ -1775,7 +1720,6 @@ Item {
                 }
             }
 
-            // Inline styles. Consumed characters are masked so later patterns skip them.
             let work = line.slice(0, start).replace(/[\s\S]/g, "\u0001") + line.slice(start);
             const mask = (a, b) => {
                 work = work.slice(0, a) + "\u0001".repeat(b - a) + work.slice(b);
@@ -1842,7 +1786,6 @@ Item {
             };
         }
 
-        // Turns a line and its flags into rich text runs.
         function runs(line, f, level, col) {
             const BOLD = 1, ITALIC = 2, STRIKE = 4, CODE = 8, DIM = 16, ACCENT = 32, HEAD = 64, HIDE = 128, GHOST = 256, MUTED = 512;
             const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1856,7 +1799,6 @@ Item {
                 const fl = f[i];
                 let css = [];
                 if (fl & HIDE) {
-                    // Still in the document so positions line up, just not visible.
                     css = ["font-size:1px", "color:transparent"];
                 } else {
                     let colour = "";
@@ -1890,7 +1832,6 @@ Item {
 
         // Live preview for lines the cursor isn't on: markers are hidden, and bullets,
         // checkboxes, quotes and rules get drawn over their (invisible) source characters.
-        // Returns those decorations as offsets into the line.
         function decorate(line, f) {
             const STRIKE = 4, DIM = 16, HIDE = 128, GHOST = 256, MUTED = 512;
             const marks = [];
@@ -1904,7 +1845,6 @@ Item {
                 return marks;
             }
 
-            // Dimmed characters are the syntax markers. Leave the line alone if that's all it is.
             const g = f.map(v => (v & DIM) ? HIDE : v);
             if (g.every(v => v === HIDE))
                 return marks;
@@ -1914,7 +1854,6 @@ Item {
             let start = 0;
             let m;
             if ((m = /^(\s*)(>+\s?)/.exec(line))) {
-                // Keep the quote marker's width so the bar has room.
                 for (let i = m[1].length; i < m[0].length; i++)
                     f[i] = GHOST;
                 marks.push({
@@ -1945,8 +1884,6 @@ Item {
                         at: c
                     });
                 } else {
-                    // Hide "- " entirely; the dot is drawn in the paragraph's indent,
-                    // lined up with the first word.
                     const c = a + l[2].length + l[3].length;
                     if (c < line.length) {
                         for (let i = a; i < c; i++)
@@ -1961,7 +1898,6 @@ Item {
             return marks;
         }
 
-        // Which line a position falls on.
         function lineAt(src, pos) {
             let n = 0;
             for (let i = 0; i < pos && i < src.length; i++)
@@ -2004,8 +1940,6 @@ Item {
                     }
                     if (fenceLine)
                         fence = !fence;
-                    // Bullet and checkbox lines get a hanging indent, raw or not, so wrapped
-                    // lines line up and the text barely moves when the cursor lands on it.
                     const listy = !fence && !fenceLine && /^\s*(>+\s?)?\s*[-*+]\s+/.test(line);
                     const pm = listy ? margins.replace("margin-left:0px", "margin-left:" + col.indent + "px") : margins;
                     out += '<p style="' + pm + '">' + runs(line, st.f, st.level, col) + "</p>";
@@ -2018,7 +1952,6 @@ Item {
                 marks: marks
             };
         }
-        // </pure>
 
         function hex(c) {
             if (!c)
@@ -2033,10 +1966,8 @@ Item {
             return getText(0, length).replace(/[\u2028\u2029]/g, "\n");
         }
 
-        // Shows src, styled, with the selection from..to.
         function render(src, from, to) {
             busy = true;
-            // The cursor's lines (none if the editor isn't focused) are shown raw.
             const la = activeFocus ? lineAt(src, Math.min(from, to)) : -1;
             const lb = activeFocus ? lineAt(src, Math.max(from, to)) : -1;
             shownA = la;
@@ -2083,7 +2014,6 @@ Item {
             lastPos = 0;
         }
 
-        // Called after every change the user makes.
         function sync() {
             if (!ready || busy || inputMethodComposing)
                 return;
@@ -2119,7 +2049,6 @@ Item {
             lastPos = cursorPosition;
         }
 
-        // Applies a toolbar change as one undo step.
         function commit(r, keepFocus) {
             undoStack.push({
                 src: current,
@@ -2183,7 +2112,6 @@ Item {
             commit(makeLink(current, selectionStart, selectionEnd));
         }
 
-        // Ticks or unticks the checkbox whose "[" is at pos.
         function toggleTask(pos) {
             const ch = current[pos + 1];
             const src = current.slice(0, pos + 1) + (ch === " " ? "x" : " ") + current.slice(pos + 2);
@@ -2265,8 +2193,6 @@ Item {
             onTriggered: ed.checkLines()
         }
 
-        // Search highlights, drawn as a tint over the matched text. Re-measured after every
-        // render too, since revealing or hiding markers moves text sideways.
         Repeater {
             model: ed.hits
 
@@ -2306,7 +2232,6 @@ Item {
 
                 readonly property string kind: modelData.kind
                 readonly property int span: kind === "todo" || kind === "done" ? 3 : 0
-                // Re-measured whenever the editor reflows.
                 readonly property rect r: {
                     ed.width;
                     ed.contentHeight;

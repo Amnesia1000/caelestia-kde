@@ -7,11 +7,6 @@ import qs.components.controls
 import "items"
 import "services"
 
-// An overview-style alternative to the carousel: windows fill a grid in reading
-// order. `Windows.items` is kept most-recently-focused first (the active window
-// moves to the front on every focus change), so the latest windows take the
-// first cells. Selection still comes from Windows, so Alt+Tab cycling works the
-// same in both layouts.
 Item {
     id: root
 

@@ -4,9 +4,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 
-// Where the window is: one page, and the pages opened from it. The location is
-// written in one step, so nothing has to observe a half-applied navigation and
-// no view has to guess whether a notification is meant for it.
 QtObject {
     id: root
 
@@ -14,11 +11,8 @@ QtObject {
     property bool isWindow
     property bool animatingContainer
     property int currentPageIdx: -1
-    // Where the window opens. Resolved once, here, so every view that reads the
-    // location sees a complete one.
     property int initialPageIdx: -1
     property string initialPageKey: ""
-    // Pages opened from the current page, outermost last.
     property var openPages: []
     property bool searchOpen
     property string searchQuery
@@ -36,7 +30,6 @@ QtObject {
     property string pendingNetworkSsid: ""
 
     readonly property string rootPageKey: root.currentPageIdx >= 0 ? PageCompRegistry.defaultPageForCategory(root.currentPageIdx) : ""
-    // The page the pane shows: the deepest page opened from the root, or the root.
     readonly property string activeSubPageKey: root.openPages.length > 0 ? root.openPages[root.openPages.length - 1] : root.rootPageKey
     readonly property bool hasOpenPages: root.openPages.length > 0
 

@@ -337,7 +337,6 @@ void draw_progress_ui(size_t current_index) {
     }
   }
 
-  // Scroll so the current step stays visible when the list overflows.
   int max_rows = h - 4;
   if (max_rows < 1)
     max_rows = 1;
@@ -448,9 +447,6 @@ void execute() {
     exit(1);
   }
 
-  // The log view is a display mode, not a blocking screen: the step loop keeps
-  // polling and advancing while it is open, so watching the full log never
-  // stalls the install.
   bool log_open = false;
   UI::LogViewState log_state;
 
@@ -463,7 +459,6 @@ void execute() {
   retry_step:
     if (step_is_skipped(steps[i])) {
       steps[i].status = "SKIPPED";
-      // Keep the shared log a complete record when a step is gated off.
       dprintf(log_fd, "\n[CAELESTIA] %s (skipped)\n", steps[i].name.c_str());
       if (log_open) {
         UI::log_view_tick(log_path, log_state);
@@ -476,8 +471,6 @@ void execute() {
     steps[i].status = "RUNNING";
     show_progress(i);
 
-    // Where this step's output starts, so its segment can be scanned for [WARN]
-    // afterwards.
     long start_offset = 0;
     if (log_fd >= 0) {
       struct stat st{};
@@ -533,7 +526,6 @@ void execute() {
       bool closed_log = false;
       if (key == "l" || key == "L" || key == "KEY_shift_tab" ||
           (log_open && key == "escape")) {
-        // Opening resets scroll so the view follows the newest output.
         log_open = !log_open;
         if (log_open) {
           log_state = UI::LogViewState();
@@ -547,8 +539,6 @@ void execute() {
       if (log_open) {
         UI::log_view_tick(log_path, log_state);
       } else if (closed_log || g_resized || key.empty()) {
-        // Advance the spinner each poll timeout so a running step shows
-        // activity.
         if (key.empty())
           g_spin_frame++;
         draw_progress_ui(i);
@@ -592,8 +582,6 @@ void execute() {
     }
   }
 
-  // Record the steps that failed and were ignored, so the completion screen's
-  // "completed with warnings" summary (and TROUBLESHOOTING's `cat` advice) is real.
   // The file is cleared at the start of this run, so a stale failure cannot leak in.
   {
     ofstream failed_steps(cache_dir + "/failed_steps.txt", ios::app);
@@ -609,8 +597,6 @@ void execute() {
     close(log_fd);
 
   if (log_open) {
-    // Every step is done, so the (now static) log can go to the blocking
-    // viewer: nothing is left running to stall.
     UI::log_view(log_path);
   } else {
     draw_progress_ui(steps.size());

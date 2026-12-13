@@ -57,9 +57,6 @@ PipeWireWorker::PipeWireWorker(
         return;
     }
 
-    // Output taps the default sink's monitor - everything the system is playing,
-    // and so the only case that is actually "Music". Input stays a plain capture
-    // stream, which PipeWire auto-connects to the default source.
     auto props = pw_properties_new(PW_KEY_MEDIA_TYPE, "Audio", PW_KEY_MEDIA_CATEGORY, "Capture", nullptr);
     if (captureMode == caelestia::config::VisualiserInput::Output) {
         pw_properties_set(props, PW_KEY_STREAM_CAPTURE_SINK, "true");
@@ -114,10 +111,6 @@ PipeWireWorker::PipeWireWorker(
     }
 
     {
-        // stop() joins this thread from the main thread. While the stream is STREAMING the
-        // timer is off, so with no audio flowing (e.g. a bluetooth sink went away) no callback
-        // ever checks the token, the loop never exits and the whole shell hangs on join().
-        // The event wakes the loop up.
         std::stop_callback onStop(m_token, [this] {
             pw_loop_signal_event(pw_main_loop_get_loop(m_loop), m_stopEvent);
         });
@@ -215,7 +208,6 @@ void AudioCollector::loadChunk(const qint16* samples, quint32 count) {
         return static_cast<float>(sample) / 32768.0f;
     };
 
-    // Called on the RT thread, so stash the chunk until the next callback rather than wait on a reader
     const std::unique_lock lock(m_samplesLock, std::try_to_lock);
     if (!lock.owns_lock()) {
         m_pending.push(std::span(samples, count), toFloat);
@@ -235,7 +227,6 @@ template <typename T> quint32 AudioCollector::readLatest(T* out, quint32 count) 
     const std::span dest(out, count);
     const std::scoped_lock lock(m_samplesLock);
 
-    // Pad the front with silence until the window has filled after a clear
     const auto available = static_cast<size_t>(std::min(m_samples.count(), static_cast<qsizetype>(count)));
     std::ranges::fill(dest.first(count - available), T(0));
     m_samples.copyLatest(dest.last(available), [](float sample) {

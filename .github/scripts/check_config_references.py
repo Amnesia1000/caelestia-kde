@@ -103,9 +103,6 @@ def parse_headers() -> tuple[dict[str, dict[str, str]], dict[str, str], list[str
             continue
 
         if FONT_DEFINITIONS_MARKER in text:
-            # Only this header defines the font macros: read the members out of their bodies
-            # first, then drop the definitions and expand the invocations into the classes
-            # they declare.
             leaf_props = MACRO_PROPERTY_RE.findall(macro_body(text, "FONT_CONFIG"))
             style_props = MACRO_PROPERTY_RE.findall(macro_body(text, "FONT_STYLE"))
             style_children = MACRO_SUBOBJECT_RE.findall(macro_body(text, "FONT_STYLE"))
