@@ -341,16 +341,23 @@ StyledWindow {
                 scale: overviewWallpaperLayer.bgScale
                 active: overviewWallpaperLayer.active || overviewWallpaperLayer.opacity > 0
                 sourceComponent: Component {
-                    Wallpaper {
-                        screen: root.screen
-                        skipTransition: true
-                        source: {
-                            const cur = Wallpapers.current;
+                    Image {
+                        readonly property string rawSource: {
+                            const cur = (Config.background.perScreenWallpapers && root.screen ? Wallpapers.screenPaths[root.screen.name] : "") || Wallpapers.current;
                             if (Images.isVideo(cur)) {
                                 const hifi = Wallpapers.thumbHifi(cur);
                                 return hifi !== "" ? hifi : Wallpapers.getThumbnailHifiPath(cur);
                             }
                             return cur;
+                        }
+
+                        asynchronous: true
+                        cache: false
+                        fillMode: root.fillMode !== undefined ? root.fillMode : Image.PreserveAspectCrop
+                        source: rawSource ? (rawSource.startsWith("file://") ? rawSource : `file://${rawSource}`) : ""
+                        sourceSize: {
+                            const dpr = root.screen?.devicePixelRatio ?? 1;
+                            return Qt.size(Math.max(1, Math.round(root.width * dpr)), Math.max(1, Math.round(root.height * dpr)));
                         }
                     }
                 }

@@ -30,6 +30,21 @@ test_content_window_gates_shadow_layer() {
         "ContentWindow layoutContainer layer must disable when shadowOpacity is zero"
 }
 
+test_only_background_instantiates_desktop_wallpaper() {
+    local callers expected cw_src
+    callers="$(grep -rnE '\bWallpaper\s*\{' "$SHELL_DIR" --include='*.qml' | cut -d: -f1 | sort -u)"
+    expected="$SHELL_DIR/modules/background/Background.qml"
+
+    assert_eq "$expected" "$callers" \
+        "only Background.qml may instantiate the full desktop Wallpaper component"
+
+    cw_src="$(cat "$SHELL_DIR/modules/drawers/ContentWindow.qml")"
+    assert_contains "$cw_src" 'id: wallpaperLoader' \
+        "ContentWindow overview must keep wallpaperLoader"
+    assert_not_contains "$cw_src" 'Wallpaper {' \
+        "ContentWindow overview must use a lightweight Image instead of Wallpaper"
+}
+
 test_background_effects_gate_layer_enabled() {
     local vis_src lyrics_src
     vis_src="$(cat "$SHELL_DIR/modules/background/Visualiser.qml")"
