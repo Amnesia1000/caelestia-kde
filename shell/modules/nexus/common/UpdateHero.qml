@@ -155,9 +155,11 @@ Item {
                     elide: Text.ElideRight
                 }
 
-                TextButton {
+                IconTextButton {
                     visible: root.hasSecondary
                     text: root.hasSecondary ? root.status.secondary.label : ""
+                    icon: root.hasSecondary ? root.status.secondary.icon : ""
+                    spacing: root.hasSecondary && root.status.secondary.icon ? Tokens.spacing.small : 0
                     type: TextButton.Text
                     font: Tokens.font.body.small
                     horizontalPadding: Tokens.padding.medium
