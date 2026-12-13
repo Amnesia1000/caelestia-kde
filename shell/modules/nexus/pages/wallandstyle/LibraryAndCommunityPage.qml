@@ -66,7 +66,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Library management")
 
-            SectionAction {
+            action: SectionAction {
                 text: qsTr("Troubleshooting")
                 onClicked: Qt.openUrlExternally("https://github.com/caelestia-kde/caelestia/blob/main/docs/TROUBLESHOOTING.md#710-skwd-wall")
             }

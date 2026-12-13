@@ -155,7 +155,7 @@ PageBase {
         SettingsSection {
             title: qsTr("Visualizer")
 
-            SectionAction {
+            action: SectionAction {
                 text: qsTr("Troubleshooting")
                 onClicked: Qt.openUrlExternally("https://github.com/caelestia-kde/caelestia/blob/main/docs/TROUBLESHOOTING.md#79-desktop-audio-visualizer")
             }

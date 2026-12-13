@@ -58,4 +58,13 @@ test_every_row_type_shares_one_row_base() {
     done
 }
 
+test_section_actions_are_bound_to_action_slot() {
+    assert_file_contains "$NEXUS/common/SectionAction.qml" 'import qs.services' \
+        "SectionAction must import qs.services for Colours"
+    local bare
+    bare="$(cd "$REPO_ROOT" && git grep -nE '^[[:space:]]*SectionAction[[:space:]]*\{' -- shell/modules/nexus 2>/dev/null || true)"
+    assert_eq "" "$bare" \
+        "SectionAction must be assigned to SettingsSection.action (found bare usages: $bare)"
+}
+
 run_tests

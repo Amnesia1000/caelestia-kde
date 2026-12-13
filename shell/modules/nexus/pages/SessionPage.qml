@@ -82,7 +82,7 @@ PageBase {
             title: qsTr("Menu entries")
             description: qsTr("Drag entries to rearrange the session menu. Predefined actions keep their shared Launcher commands; custom entries and media are fully configurable.")
 
-            SectionAction {
+            action: SectionAction {
                 text: qsTr("Reset defaults")
                 onClicked: resetDialog.open()
             }
