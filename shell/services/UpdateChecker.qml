@@ -460,7 +460,7 @@ else
     git -C "$REPO" log --merges --format="%H" --skip="$DEV_SKIP" -n "$DEV_LOG_LIMIT" "$CURRENT_BRANCH" 2>/dev/null | while IFS= read -r merge; do
         [ -n "$merge" ] || continue
         MERGE_COUNT="$(git -C "$REPO" rev-list --count --no-merges "$merge^1..$merge" 2>/dev/null || echo 0)"
-        printf 'PRCOUNT\\037%s\\037%s\n' "$merge" "$MERGE_COUNT"
+        printf 'PRCOUNT\\037%s\\037%s\\n' "$merge" "$MERGE_COUNT"
         git -C "$REPO" log --no-merges --format="PRCHILD%x1f$merge%x1f%h%x1f%s%x1f%an" -n 6 "$merge^1..$merge" 2>/dev/null
     done
     if [ -n "$LOCAL_COMMIT" ] && git -C "$REPO" merge-base --is-ancestor "$LOCAL_COMMIT" "$CURRENT_BRANCH" 2>/dev/null; then
@@ -474,7 +474,7 @@ else
     if [ "$AHEAD_COUNT" -gt 0 ] && [ -n "$LOCAL_COMMIT" ]; then
         git -C "$REPO" log --no-merges --format='%s' "$LOCAL_COMMIT..$CURRENT_BRANCH" 2>/dev/null | awk -F'[(:!]' '
             { n++; t = $1; if (t == "feat") f++; else if (t == "fix") x++; else if (t == "perf") p++; else o++ }
-            END { printf "DIGEST|%d|%d|%d|%d|%d\n", n+0, f+0, x+0, p+0, o+0 }
+            END { printf "DIGEST|%d|%d|%d|%d|%d\\n", n+0, f+0, x+0, p+0, o+0 }
         '
     fi
     SINCE_TAG="$(git -C "$REPO" describe --tags --abbrev=0 "$CURRENT_BRANCH" 2>/dev/null || true)"
@@ -517,7 +517,7 @@ git -C "$REPO" log --format="COMMIT%x1f%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1f%P%x1f%d"
 git -C "$REPO" log --merges --format="%H" --skip="$SKIP" -n "$LIMIT" "$BRANCH" 2>/dev/null | while IFS= read -r merge; do
     [ -n "$merge" ] || continue
     MERGE_COUNT="$(git -C "$REPO" rev-list --count --no-merges "$merge^1..$merge" 2>/dev/null || echo 0)"
-    printf 'PRCOUNT\\037%s\\037%s\n' "$merge" "$MERGE_COUNT"
+    printf 'PRCOUNT\\037%s\\037%s\\n' "$merge" "$MERGE_COUNT"
     git -C "$REPO" log --no-merges --format="PRCHILD%x1f$merge%x1f%h%x1f%s%x1f%an" -n 6 "$merge^1..$merge" 2>/dev/null
 done
 TOTAL="$(git -C "$REPO" rev-list --count "$BRANCH" 2>/dev/null || echo 0)"
