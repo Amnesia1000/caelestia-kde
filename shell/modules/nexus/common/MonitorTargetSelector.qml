@@ -113,7 +113,7 @@ StyledRect {
             width: resetRow.implicitWidth + Tokens.padding.medium * 2
             height: 28
             radius: Tokens.rounding.full
-            color: Colours.palette.m3errorContainer
+            color: Colours.palette.m3secondaryContainer
 
             StateLayer {
                 radius: parent.radius
@@ -128,14 +128,14 @@ StyledRect {
 
                 MaterialIcon {
                     text: "restart_alt"
-                    color: Colours.palette.m3onErrorContainer
+                    color: Colours.palette.m3onSecondaryContainer
                     fontStyle: Tokens.font.icon.small
                 }
 
                 StyledText {
                     text: qsTr("Reset (%1)").arg(root.configNode?.overrides?.length ?? 0)
                     font: Tokens.font.label.small
-                    color: Colours.palette.m3onErrorContainer
+                    color: Colours.palette.m3onSecondaryContainer
                 }
             }
         }
