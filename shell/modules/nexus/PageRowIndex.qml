@@ -1162,7 +1162,8 @@ QtObject {
             subPage: "dashboard"
         },
         {
-            label: qsTr("Update interval (ms)"),
+            label: qsTr("Update interval"),
+            description: qsTr("Milliseconds"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
@@ -1199,12 +1200,6 @@ QtObject {
         },
         {
             label: qsTr("Network"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Update interval (s)"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
             subPage: "dashboard"
