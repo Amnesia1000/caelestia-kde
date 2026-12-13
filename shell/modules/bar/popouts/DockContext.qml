@@ -237,6 +237,12 @@ ColumnLayout {
         }
     }
 
+    FontMetrics {
+        id: metrics
+
+        font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
+    }
+
     component DockAction: StyledRect {
         id: action
 
