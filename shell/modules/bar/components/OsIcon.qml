@@ -10,11 +10,10 @@ Item {
     id: root
 
     required property var bar
-    // The dock's launcher tile asks for a larger logo than the bar's default.
+
     property real iconSize: Math.round(Tokens.font.body.large.pointSize * 1.2)
     property bool registerForLauncher: false
-    // The dock tile handles hover and clicks as a full-size slot; the icon's own small
-    // state layer (and its ripple) would draw a second square inside that slot.
+
     property bool interactive: true
 
     implicitWidth: Math.round(root.iconSize)
