@@ -1,7 +1,6 @@
 pragma Singleton
 
 import QtQuick
-import QtMultimedia
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pipewire
@@ -48,8 +47,6 @@ Singleton {
 
     property var cava: null
     readonly property alias beatTracker: beatTracker
-
-    property var _sfxCache: ({})
 
     function setVolume(newVolume: real): void {
         if (sink?.ready && sink?.audio) {
@@ -180,24 +177,12 @@ Singleton {
         }
     }
 
-    Component {
-        id: sfxComponent
-
-        SoundEffect {}
-    }
-
     function _playAudioFile(sourcePath: string, volume: real): void {
         if (volume <= 0)
             return;
 
-        let sfx = root._sfxCache[sourcePath];
-        if (!sfx) {
-            sfx = sfxComponent.createObject(root, { source: sourcePath, volume: volume });
-            root._sfxCache[sourcePath] = sfx;
-        } else {
-            sfx.volume = volume;
-        }
-        sfx.play();
+        const path = sourcePath.startsWith("file://") ? sourcePath.slice(7) : sourcePath;
+        Quickshell.execDetached(["pw-play", "--volume", String(Math.max(0, Math.min(1, volume))), path]);
     }
 
     function playSoundSource(sourcePath: string, enabled: bool, volume: real): void {
