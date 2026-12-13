@@ -412,7 +412,7 @@ PageBase {
 
         UpdateNotes {
             Layout.fillWidth: true
-            visible: UpdateChecker.versionSummaryMode
+            visible: UpdateChecker.versionSummaryMode && (root.notesBody !== "" || root.releaseUrl !== "")
             title: root.notesTitle
             body: root.notesBody
             url: root.releaseUrl

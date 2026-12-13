@@ -354,7 +354,7 @@ Item {
                             }
 
                             StyledText {
-                                text: row.entry !== null ? qsTr("Your build · %1").arg(row.entry.label) : ""
+                                text: row.isDivider && modelData.entry !== null && modelData.entry !== undefined ? qsTr("Your build · %1").arg(modelData.entry.label) : ""
                                 font: Tokens.font.label.small
                                 color: Colours.palette.m3primary
                             }
