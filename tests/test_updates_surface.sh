@@ -87,6 +87,15 @@ assert.strictEqual(out.entries.length, 6);
 assert.strictEqual(out.hiddenByCap, 0);
 "
 
+    check_js "a build off the channel still shows recent history" "$MODEL" "Model" "
+const commits = [$(commit a1 'feat: a'),$(commit a2 'feat: b')];
+const entries = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: commits, installedCommitHash: 'gone', offBranch: true});
+assert.deepStrictEqual(entries.map(e => e.state), ['past', 'past'], 'nothing is newer than a build that is not on the channel');
+const out = Model.disclosure(entries, false, false, 1);
+assert.deepStrictEqual(out.entries.map(e => e.id), ['a1'], 'the newest entry is still previewed');
+assert.strictEqual(out.hiddenByCap, 1);
+"
+
     check_js "a release list keeps three per group" "$MODEL" "Model" "
 const versions = ['9.0.0','8.0.0','7.0.0','6.0.0','5.0.0','4.0.0','3.0.0'];
 const entries = Model.deriveEntries({versionSummaryMode: true, availableVersions: versions, currentVersion: '7.0.0', commits: [], installedCommitHash: ''});

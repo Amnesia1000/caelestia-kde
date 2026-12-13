@@ -167,9 +167,18 @@ function isCommitList(entries) {
     return false;
 }
 
+function onlyPast(entries) {
+    for (var i = 0; i < entries.length; i++) {
+        if (entries[i].state !== "past")
+            return false;
+    }
+    return entries.length > 0;
+}
+
 function disclosure(entries, expanded, includeInternal, perGroup) {
     var readable = readableEntries(entries, includeInternal);
     var commitList = isCommitList(entries);
+    var nothingCurrent = onlyPast(entries);
     var shown = [];
     var hidden = 0;
     var capped = false;
@@ -180,7 +189,7 @@ function disclosure(entries, expanded, includeInternal, perGroup) {
         var group = readable.filter(function(item) {
             return item.state === state;
         });
-        var cap = collapsedLimit(commitList, state, perGroup);
+        var cap = nothingCurrent ? perGroup : collapsedLimit(commitList, state, perGroup);
         if (group.length > cap)
             capped = true;
         var limit = expanded ? group.length : Math.min(group.length, cap);
