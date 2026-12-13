@@ -420,4 +420,9 @@ test_a_run_that_never_started_is_reported() {
     assert_file_contains "$STATUS" 'root.action("terminal"' "and offers the terminal as the way through"
 }
 
+test_build_shell_does_not_download_wallpapers() {
+    assert_file_not_contains "$REPO_ROOT/scripts/08-build-shell.sh" '03a-wallpapers.sh' \
+        "08-build-shell.sh must not invoke 03a-wallpapers.sh"
+}
+
 run_tests
