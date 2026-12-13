@@ -23,6 +23,8 @@ Singleton {
     property var commits: []
     property var availableBranches: ["main", "dev"]
     property var availableVersions: []
+    readonly property string latestTag: root.availableVersions.length > 0 ? root.availableVersions[0] : ""
+    readonly property string updateTarget: root.versionSummaryMode ? root.latestTag : (root.commits.length > 0 ? (root.commits[0].fullHash || root.commits[0].hash) : "")
     property int pendingCount: 0
     property bool versionSummaryMode: false
     property string currentVersion: "unknown"
@@ -57,6 +59,13 @@ Singleton {
     property double lastCheckSuccessMs: 0
     property string checkError: ""
 
+    property double latestReleaseMs: 0
+    property double deferredUntilMs: 0
+    property string deferredTarget: ""
+    property string verifyStatus: ""
+    property string verifyCheck: ""
+    property var logLines: []
+
     property int checkIntervalMs: 1800000
 
     property int devCommitLimit: 10
@@ -75,6 +84,30 @@ Singleton {
     readonly property bool checkFailed: root.checkError !== ""
     readonly property bool everChecked: root.lastCheckSuccessMs > 0
 
+    readonly property bool securityUpdate: {
+        const pattern = /cve-\d+|(?:^|[^a-z])security/i;
+        const count = root.versionSummaryMode ? Math.min(1, root.commits.length) : Math.min(root.commits.length, root.pendingCount);
+        for (let i = 0; i < count; i++) {
+            const commit = root.commits[i] || {};
+            if (pattern.test(commit.subject || "") || pattern.test(commit.details || ""))
+                return true;
+        }
+        return false;
+    }
+
+    readonly property bool internalOnly: {
+        if (root.versionSummaryMode || root.pendingCount === 0)
+            return false;
+        const internal = /^(refactor|style|docs|test|build|ci|chore)(\(|!?:)/;
+        const count = Math.min(root.commits.length, root.pendingCount);
+        for (let i = 0; i < count; i++) {
+            const subject = root.commits[i].subject || "";
+            if (!/^Merge pull request/.test(subject) && !internal.test(subject))
+                return false;
+        }
+        return count > 0;
+    }
+
     function clampBranch(branch: string): string {
         return (branch === "dev" || branch === "main") ? branch : "main";
     }
@@ -90,8 +123,10 @@ Singleton {
         return [args[0], "--stage", ...args.slice(1)];
     }
 
-    function markStaged(version): void {
-        root.stagedLabel = version === undefined ? "" : version;
+    function defer(target, untilMs, reason): void {
+        Quickshell.execDetached(["sh", "-c",
+            'mkdir -p "$1" && printf "%s|%s|%s\\n" "$2" "$3" "$4" > "$1/deferral"',
+            "--", root.stateDir, target || "", String(Math.floor((untilMs || 0) / 1000)), reason || ""]);
     }
 
     function clearResult(): void {
@@ -280,7 +315,8 @@ if [ "$CURRENT_BRANCH" = "main" ]; then
 
     if [ "$FROM_VERSION" != "$LATEST_VERSION" ] && [ "$FROM_VERSION" != "unknown" ] && [ -n "$LATEST_VERSION" ]; then
         DISTANCE="$(printf '%s\n' "$TAG_LINES" | cut -d'|' -f1 | nl -v0 | awk -v local="$FROM_VERSION" '
-            $2 == local { print $1; found=1; exit }
+            { tag = $2; sub(/^v/, "", tag) }
+            tag == local { print $1; found = 1; exit }
             END { if (!found) print -1 }
         ')"
         if ! [[ "$DISTANCE" =~ ^[0-9]+$ ]] || [ "$DISTANCE" -lt 1 ]; then
@@ -494,6 +530,7 @@ fi
                 if (parts.length > 2)
                     root.packagedUpdate = parts[2] === "1";
                 root.loaded = true;
+                verifyProcess.running = true;
                 root.checkInBackground();
             }
         }
@@ -503,6 +540,12 @@ fi
                 localCommitProcess.running = true;
             }
         }
+    }
+
+    Process {
+        id: verifyProcess
+
+        command: ["sh", "-c", 'H="$(command -v caelestia-verify-install 2>/dev/null || true)"; [ -n "$H" ] || H="$HOME/.local/bin/caelestia-verify-install"; [ -x "$H" ] && exec "$H"']
     }
 
     Process {
@@ -530,6 +573,7 @@ fi
                     let parsedLocalCommitFull = "";
                     let parsedCommitCount = 0;
                     let parsedHasMore = false;
+                    let parsedLatestMs = 0;
                     root.availableBranches = ["main", "dev"];
 
                     for (let i = 0; i < lines.length; i++) {
@@ -574,6 +618,10 @@ fi
                                 if (tag === "")
                                     continue;
 
+                                const publishedMs = Date.parse(published);
+                                if (!isNaN(publishedMs) && publishedMs > parsedLatestMs)
+                                    parsedLatestMs = publishedMs;
+
                                 parsedCommits.push({
                                     hash: qsTr("Release"),
                                     subject: tag,
@@ -593,6 +641,10 @@ fi
                             parsedVersionSummaryMode = true;
                             if (tag === "")
                                 continue;
+
+                            const createdMs = Date.parse(created);
+                            if (!isNaN(createdMs) && createdMs > parsedLatestMs)
+                                parsedLatestMs = createdMs;
 
                             parsedCommits.push({
                                 hash: qsTr("Release"),
@@ -654,17 +706,17 @@ fi
                     }
                     root.installedCommitHash = parsedVersionSummaryMode ? "" : parsedLocalCommitFull;
 
-                    const dedupedCommits = [];
-                    const seenKeys = new Set();
+                    const byKey = new Map();
                     for (let i = 0; i < parsedCommits.length; i++) {
-                        const key = parsedCommits[i].fullHash || `${parsedCommits[i].hash}|${parsedCommits[i].subject}`;
-                        if (seenKeys.has(key))
-                            continue;
-                        seenKeys.add(key);
-                        dedupedCommits.push(parsedCommits[i]);
+                        const commit = parsedCommits[i];
+                        const key = commit.fullHash || `${commit.hash}|${commit.subject}`;
+                        const seen = byKey.get(key);
+                        if (seen === undefined)
+                            byKey.set(key, commit);
+                        else if (!seen.details && commit.details)
+                            byKey.set(key, commit);
                     }
-
-                    root.commits = dedupedCommits;
+                    root.commits = Array.from(byKey.values());
                     if (parsedVersionSummaryMode) {
                         root.devCommitOffset = 0;
                         root.hasMoreCommits = false;
@@ -689,6 +741,7 @@ fi
                     }
                     root.pendingCount = parsedPendingCount;
                     root.hasUpdate = parsedHasUpdate;
+                    root.latestReleaseMs = parsedVersionSummaryMode ? parsedLatestMs : 0;
                     root.versionSummaryMode = parsedVersionSummaryMode;
                 } catch(e) {
                     console.log("UpdateChecker git parse error:", e);
@@ -864,6 +917,8 @@ exit 1
 
         path: `${root.stateDir}/staged-update`
         printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
         onLoaded: {
             const record = root.parseRecord(text());
             root.stagedLabel = record === null ? "" : record.label;
@@ -890,6 +945,56 @@ exit 1
             root.progressAtMs = (parseFloat(parts[3]) || 0) * 1000;
         }
         onLoadFailed: root.progressTotal = 0
+    }
+
+    FileView {
+        id: deferralFile
+
+        path: `${root.stateDir}/deferral`
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            const parts = text().trim().split("|");
+            root.deferredTarget = parts[0] || "";
+            root.deferredUntilMs = (parseFloat(parts[1]) || 0) * 1000;
+        }
+        onLoadFailed: {
+            root.deferredTarget = "";
+            root.deferredUntilMs = 0;
+        }
+    }
+
+    FileView {
+        id: verifyFile
+
+        path: `${root.stateDir}/verify`
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            const parts = text().trim().split("|");
+            root.verifyStatus = parts[0] || "";
+            root.verifyCheck = parts[1] || "";
+        }
+        onLoadFailed: {
+            root.verifyStatus = "";
+            root.verifyCheck = "";
+        }
+    }
+
+    FileView {
+        id: logFile
+
+        path: `${root.stateDir}/update-log`
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            const lines = text().trim().split("\n").filter(line => line !== "");
+            root.logLines = lines.slice(-10).reverse();
+        }
+        onLoadFailed: root.logLines = []
     }
 
     Timer {

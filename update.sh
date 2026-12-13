@@ -29,6 +29,7 @@ UPDATE_LABEL="main"
 record_result() {
     mkdir -p "$STATE_DIR" 2>/dev/null || return 0
     printf '%s|%s|%s|%s\n' "$1" "$2" "${3:-0}" "${4:-0}" > "$STATE_DIR/last-update" 2>/dev/null || true
+    printf '%s|%s|%s|%s|%s|%s|%s|%s|%s\n' "$(date -Iseconds 2>/dev/null || date)" "unknown" "$2" "$UPDATE_LABEL" "$1" "0" "" "checkout" "" >> "$STATE_DIR/update-log" 2>/dev/null || true
 }
 
 # A step that fails is news too. Without a record the page goes back to offering the

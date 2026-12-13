@@ -14,6 +14,7 @@ Item {
     required property var entries
     property string selectedId: ""
     property var selectAction: null
+    property bool selectable: true
 
     readonly property bool commitList: UpdateModel.isCommitList(root.entries)
     readonly property int rowHeight: root.commitList ? 56 : 44
@@ -140,14 +141,14 @@ Item {
                 signal clicked
 
                 function activate(): void {
-                    if (row.isHeader)
+                    if (row.isHeader || !root.selectable)
                         return;
                     root.entryClicked(row.entry.id, row.entry.state);
                 }
 
                 width: column.width
                 height: row.isHeader ? root.headerHeight : (root.rowHeight + (row.entrySelected ? root.actionHeight : 0))
-                activeFocusOnTab: !row.isHeader
+                activeFocusOnTab: !row.isHeader && root.selectable
                 Accessible.role: Accessible.ListItem
                 Accessible.name: row.isHeader ? modelData.title : `${root.stateLabel(row.entry.state)}: ${row.entry.title}`
                 Accessible.description: row.metaLine
@@ -273,9 +274,9 @@ Item {
                 // buttons, and a press on "Update to X" toggles the selection off instead.
                 MouseArea {
                     anchors.fill: parent
-                    enabled: !row.isHeader
+                    enabled: !row.isHeader && root.selectable
                     hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
+                    cursorShape: root.selectable ? Qt.PointingHandCursor : Qt.ArrowCursor
                     onEntered: row.hovered = true
                     onExited: row.hovered = false
                     onClicked: row.clicked()

@@ -71,6 +71,22 @@ PageBase {
     readonly property bool terminalAvailable: root.configuredTerminalAvailable || root.konsoleAvailable
     readonly property bool busy: UpdateChecker.checkingUpdates && root.status.primary === null
 
+    readonly property string backupDir: UpdateChecker.packagedUpdate ? "~/.cache/caelestia-kde/backups" : "~/.config/caelestia-update/backups"
+    property string lastBackup: ""
+
+    readonly property var holdItem: {
+        const items = holdVariants.instances;
+        for (let i = 0; i < items.length; i++) {
+            if (items[i].value === GlobalConfig.general.updates.holdDays)
+                return items[i];
+        }
+        return items.length > 0 ? items[0] : null;
+    }
+
+    readonly property string undoText: root.lastBackup !== "" ? root.lastBackup : qsTr("None yet")
+    readonly property string targetText: UpdateChecker.updateTarget !== "" ? UpdateChecker.updateTarget : UpdateChecker.currentBranch
+    readonly property string verifyText: UpdateChecker.verifyStatus === "" ? qsTr("Not checked since an install") : UpdateChecker.verifyStatus === "ok" ? qsTr("The last install checked out") : qsTr("Failed: %1").arg(UpdateChecker.verifyCheck)
+
     readonly property int inset: Tokens.padding.largeIncreased
 
     function runAction(key): void {
@@ -89,6 +105,8 @@ PageBase {
             root.stageUpdate();
         } else if (key === "copy") {
             root.copyCommand();
+        } else if (key === "defer") {
+            root.deferUpdate();
         } else if (key === "clear") {
             root.selectedVersionId = "";
         } else if (key === "dismiss") {
@@ -103,6 +121,34 @@ PageBase {
         UpdateChecker.checkNow();
     }
 
+    function deferUpdate(): void {
+        const target = root.selection !== null ? root.selection.id : UpdateChecker.updateTarget;
+        UpdateChecker.defer(target, Date.now() + 24 * 60 * 60 * 1000, "later");
+    }
+
+    function stepLabel(key): string {
+        if (key === "check")
+            return qsTr("Check");
+        if (key === "download")
+            return qsTr("Download");
+        if (key === "apply")
+            return qsTr("Apply");
+        if (key === "verify")
+            return qsTr("Verify");
+        return qsTr("Load");
+    }
+
+    function logLineText(line): string {
+        const parts = String(line).split("|");
+        if (parts.length < 5)
+            return String(line);
+        const when = parts[0] !== "" ? new Date(parts[0]).toLocaleString(Qt.locale(), Locale.ShortFormat) : "";
+        const from = parts[1] !== "" ? parts[1] : qsTr("unknown");
+        const to = parts[2] !== "" ? parts[2] : parts[3];
+        const result = parts[4];
+        return `${when} · ${from} → ${to} · ${result}`;
+    }
+
     function copyCommand(): void {
         const version = root.selectedVersionId === "" ? undefined : root.selectedVersionId;
         const command = UpdateChecker.updaterArgs(version).join(" ");
@@ -113,13 +159,18 @@ PageBase {
     // output is what the user needs to read. The arguments are exec'd as they are - naming
     // the program again would hand the updater "caelestia-update" as its first argument,
     // which is not a branch, so it falls back to main and drops the version asked for.
+    function terminalInvocation(command): list<string> {
+        const exe = root.terminalCommand.length > 0 ? root.terminalCommand[0].split("/").pop() : "";
+        return exe === "konsole" ? [...root.terminalCommand, "-e", ...command] : [...root.terminalCommand, ...command];
+    }
+
     function launchInTerminal(args): void {
         if (!root.terminalAvailable) {
             root.launchFailed = true;
             return;
         }
         const hold = '"$@"; s=$?; printf "\\n[update exited with status %s] Press Enter to close..." "$s"; read -r _';
-        Launch.exec([...root.terminalCommand, "sh", "-c", hold, "sh", ...args]);
+        Launch.exec(root.terminalInvocation(["sh", "-c", hold, "sh", ...args]));
     }
 
     // The update runs on its own, not in a terminal the user has to watch: it restarts the
@@ -128,7 +179,11 @@ PageBase {
     // for an escalation prompt or a failure worth reading.
     function launchUpdater(): void {
         root.launchFailed = false;
-        const version = root.selectedVersionId !== "" ? root.selectedVersionId : UpdateChecker.handoffVersion;
+        const version = root.selectedVersionId !== ""
+            ? root.selectedVersionId
+            : UpdateChecker.versionSummaryMode && UpdateChecker.latestTag !== ""
+                ? UpdateChecker.latestTag
+                : UpdateChecker.handoffVersion;
         root.selectedVersionId = "";
         Launch.exec(UpdateChecker.updaterArgs(version));
         UpdateChecker.markHandoff(version);
@@ -146,7 +201,6 @@ PageBase {
         root.launchFailed = false;
         const version = root.selectedVersionId === "" ? undefined : root.selectedVersionId;
         root.launchInTerminal(UpdateChecker.stageArgs(version));
-        UpdateChecker.markStaged(version);
     }
 
     title: qsTr("Updates")
@@ -154,17 +208,35 @@ PageBase {
     Item {
         visible: false
 
-        // A run started from here has no terminal to fail in, so nothing would tell the
-        // reader that it never began. Eight seconds is enough for the process to reach its
-        // first stage; after that the pane offers the terminal and the command instead.
         Timer {
-            interval: 8000
+            interval: 20000
             repeat: false
             running: root.awaitingStart && UpdateChecker.handoff === UpdateChecker.Handoff.Pending && UpdateChecker.progressTotal === 0
             onTriggered: {
                 root.awaitingStart = false;
                 root.launchFailed = true;
             }
+        }
+
+        Connections {
+            function onProgressTotalChanged(): void {
+                if (UpdateChecker.progressTotal === 0)
+                    return;
+                root.awaitingStart = false;
+                root.launchFailed = false;
+            }
+
+            function onHandoffChanged(): void {
+                if (UpdateChecker.handoff !== UpdateChecker.Handoff.Pending)
+                    root.awaitingStart = false;
+            }
+
+            function onLastResultStatusChanged(): void {
+                if (UpdateChecker.lastResultStatus !== "")
+                    root.launchFailed = false;
+            }
+
+            target: UpdateChecker
         }
 
         Connections {
@@ -186,6 +258,20 @@ PageBase {
 
                 text: modelData
                 icon: "call_split"
+            }
+        }
+
+        Variants {
+            id: holdVariants
+
+            model: [0, 2, 7, 14]
+
+            MenuItem {
+                required property int modelData
+
+                text: modelData === 0 ? qsTr("Offer immediately") : qsTr("%1 days").arg(modelData)
+                icon: "schedule"
+                value: modelData
             }
         }
     }
@@ -256,6 +342,39 @@ PageBase {
                         elide: Text.ElideRight
                     }
 
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Layout.topMargin: Tokens.spacing.extraSmall
+                        visible: root.status.stepper !== undefined
+                        spacing: Tokens.spacing.small
+
+                        Repeater {
+                            model: root.status.stepper ?? []
+
+                            delegate: RowLayout {
+                                required property var modelData
+
+                                spacing: Tokens.spacing.extraSmall
+
+                                MaterialIcon {
+                                    fontStyle: Tokens.font.icon.small
+                                    text: modelData.state === "done" ? "check_circle" : modelData.state === "active" ? "progress_activity" : modelData.state === "failed" ? "error" : "radio_button_unchecked"
+                                    color: modelData.state === "done" || modelData.state === "active" ? Colours.palette.m3primary : modelData.state === "failed" ? Colours.palette.m3error : Colours.palette.m3outline
+                                }
+
+                                StyledText {
+                                    text: root.stepLabel(modelData.key)
+                                    font: NexusStyle.secondaryFont
+                                    color: modelData.state === "pending" ? Colours.palette.m3outline : Colours.palette.m3onSurfaceVariant
+                                }
+                            }
+                        }
+
+                        Item {
+                            Layout.fillWidth: true
+                        }
+                    }
+
                     StyledRect {
                         Layout.fillWidth: true
                         Layout.topMargin: Tokens.spacing.extraSmall
@@ -318,6 +437,102 @@ PageBase {
                     onClicked: {
                         if (root.status.primary !== null)
                             root.runAction(root.status.primary.key);
+                    }
+                }
+            }
+        }
+
+        ConnectedRect {
+            first: true
+            last: true
+            Layout.fillWidth: true
+            implicitHeight: safetyBlock.implicitHeight + Tokens.padding.medium * 2
+
+            ColumnLayout {
+                id: safetyBlock
+
+                anchors {
+                    left: parent.left
+                    right: parent.right
+                    top: parent.top
+                    leftMargin: root.inset
+                    rightMargin: root.inset
+                    topMargin: Tokens.padding.medium
+                }
+                spacing: Tokens.spacing.extraSmall
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: Tokens.spacing.small
+
+                    MaterialIcon {
+                        fontStyle: Tokens.font.icon.small
+                        text: "history"
+                        color: Colours.palette.m3onSurfaceVariant
+                    }
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: qsTr("Undo point")
+                        font: NexusStyle.secondaryFont
+                        color: Colours.palette.m3onSurfaceVariant
+                    }
+
+                    StyledText {
+                        text: root.undoText
+                        font: NexusStyle.secondaryFont
+                        color: Colours.palette.m3onSurface
+                        elide: Text.ElideLeft
+                    }
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: Tokens.spacing.small
+
+                    MaterialIcon {
+                        fontStyle: Tokens.font.icon.small
+                        text: "system_update_alt"
+                        color: Colours.palette.m3onSurfaceVariant
+                    }
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: qsTr("Next")
+                        font: NexusStyle.secondaryFont
+                        color: Colours.palette.m3onSurfaceVariant
+                    }
+
+                    StyledText {
+                        text: root.targetText
+                        font: NexusStyle.secondaryFont
+                        color: Colours.palette.m3onSurface
+                        elide: Text.ElideRight
+                    }
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: Tokens.spacing.small
+
+                    MaterialIcon {
+                        fontStyle: Tokens.font.icon.small
+                        text: UpdateChecker.verifyStatus === "failed" ? "error" : UpdateChecker.verifyStatus === "ok" ? "check_circle" : "help"
+                        color: UpdateChecker.verifyStatus === "failed" ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                    }
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: qsTr("Install check")
+                        font: NexusStyle.secondaryFont
+                        color: Colours.palette.m3onSurfaceVariant
+                    }
+
+                    StyledText {
+                        text: root.verifyText
+                        font: NexusStyle.secondaryFont
+                        color: UpdateChecker.verifyStatus === "failed" ? Colours.palette.m3error : Colours.palette.m3onSurface
+                        elide: Text.ElideRight
                     }
                 }
             }
@@ -405,6 +620,21 @@ PageBase {
                 }
             }
 
+            SelectRow {
+                visible: GlobalConfig.general.checkUpdates && UpdateChecker.currentBranch === "main"
+                label: qsTr("Wait before offering a release")
+                subtext: qsTr("A new release is offered once it has settled")
+                menuItems: holdVariants.instances
+                active: root.holdItem
+                fallbackText: qsTr("%1 days").arg(GlobalConfig.general.updates.holdDays)
+                fallbackIcon: "schedule"
+                onSelected: function(item) {
+                    const days = parseInt(item.value);
+                    if (!isNaN(days))
+                        GlobalConfig.general.updates.holdDays = days;
+                }
+            }
+
             ToggleRow {
                 visible: GlobalConfig.general.checkUpdates
                 text: qsTr("System packages")
@@ -444,6 +674,22 @@ PageBase {
                     topMargin: Tokens.padding.medium
                 }
                 spacing: Tokens.spacing.small
+
+                Repeater {
+                    model: UpdateChecker.logLines
+
+                    delegate: StyledText {
+                        required property string modelData
+
+                        Layout.fillWidth: true
+                        text: root.logLineText(modelData)
+                        font: NexusStyle.secondaryFont
+                        color: Colours.palette.m3onSurfaceVariant
+                        wrapMode: Text.Wrap
+                        elide: Text.ElideRight
+                        maximumLineCount: 1
+                    }
+                }
 
                 RowLayout {
                     Layout.fillWidth: true
@@ -487,11 +733,21 @@ PageBase {
                     }
                 }
 
+                StyledText {
+                    Layout.fillWidth: true
+                    visible: UpdateChecker.packagedUpdate && root.shown.entries.length > 0
+                    text: qsTr("Your package manager chooses the version that gets installed, so this list is reference only")
+                    font: NexusStyle.secondaryFont
+                    color: Colours.palette.m3onSurfaceVariant
+                    wrapMode: Text.Wrap
+                }
+
                 UpdateTimeline {
                     Layout.fillWidth: true
                     visible: root.shown.entries.length > 0
                     entries: root.shown.entries
                     selectedId: root.selectedVersionId
+                    selectable: !UpdateChecker.packagedUpdate
                     selectAction: root.selection !== null ? UpdateStatus.selectionAction(root.selection.state, root.selection.label) : null
                     onEntryClicked: (entryId, entryState) => {
                         root.selectedVersionId = root.selectedVersionId === entryId ? "" : entryId;
@@ -562,16 +818,26 @@ PageBase {
         }
 
         Process {
+            id: backupListing
+
+            command: ["sh", "-c", 'ls -1t "$1" 2>/dev/null | head -n 1', "--", Paths.absolutePath(root.backupDir)]
+            running: UpdateChecker.loaded
+            stdout: StdioCollector {
+                onStreamFinished: root.lastBackup = text.trim()
+            }
+        }
+
+        Process {
             id: backupFolderProcess
 
             command: ["sh", "-c",
                 'dir="$1"; shift; mkdir -p "$dir" && exec "$@" "$dir"',
                 "--",
-                Paths.absolutePath("~/.config/caelestia-update/backups")
+                Paths.absolutePath(root.backupDir)
             ].concat(GlobalConfig.general.apps.explorer)
             onExited: code => {
                 if (code !== 0)
-                    root.backupError = qsTr("Couldn't open the folder. It is at ~/.config/caelestia-update/backups");
+                    root.backupError = qsTr("Couldn't open the folder. It is at %1").arg(root.backupDir);
             }
         }
 

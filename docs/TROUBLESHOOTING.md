@@ -1594,6 +1594,34 @@ answers a manual **Check** only. **Turn on** in the Updates page restores both,
 and the same switch lives under Panels → Taskbar → Update indicator, which opens
 the page for you when checking is off.
 
+### 10.6 A release is out but the page says it is offered later
+
+The stable channel waits before offering a new release, so a freshly published
+tag has time to settle. The card names the date it becomes eligible; **Update
+now** installs it immediately. **Wait before offering a release** in the Updates
+page sets the window (0, 2, 7 or 14 days). Security releases skip it.
+
+**Later** on an available update postpones it for a day; the deferral is
+remembered across restarts and only applies to the target it named.
+
+### 10.7 An update failed or was rolled back
+
+Every run records what happened in:
+
+```bash
+ls ~/.local/state/caelestia/
+cat ~/.local/state/caelestia/last-update      # status|label|code|needs_logout
+cat ~/.local/state/caelestia/update-log       # append-only history
+cat ~/.local/state/caelestia/verify           # status|check|timestamp
+```
+
+`caelestia-verify-install` checks the installed revision against
+`build-provenance.json`, the QML module and the plugin library after a build.
+When that check fails the updater restores the previous revision from
+`rollback-point`, records `rolled-back`, and restarts the shell. If the rollback
+itself fails, the failure card keeps the terminal and copy-command paths, and
+the backup under `~/.config/caelestia-update/backups` still holds the settings.
+
 ## 11. Diagnostic Commands Reference
 
 ### System State Checks

@@ -181,4 +181,68 @@ test_record_installed_revision_keeps_the_channel_on_a_feature_branch() {
         "a feature checkout must not re-point the tracked update channel"
 }
 
+test_update_state_records_deferral_seen_and_highest() {
+    local tmp dir
+    tmp="$(new_tmpdir)"
+    dir="$tmp/state"
+
+    update_state_set_deferral "$dir" "v2.9.0" "1700000000" "later"
+    assert_eq "v2.9.0|1700000000|later" "$(update_state_read_deferral "$dir")" \
+        "the deferral names the target it is about"
+    update_state_remove "$dir" deferral
+    assert_eq "" "$(update_state_read_deferral "$dir")" "a cleared deferral is gone"
+
+    update_state_mark_seen "$dir" "v2.9.0" "1700000001"
+    update_state_mark_seen "$dir" "v2.9.0" "1800000000"
+    assert_eq "v2.9.0|1700000001" "$(update_state_read_seen "$dir")" \
+        "the first sighting is what staleness counts from"
+
+    update_state_mark_highest "$dir" "v2.9.0" "1700000000" "1700000001"
+    update_state_mark_highest "$dir" "v2.8.0" "1600000000" "1700000002"
+    assert_eq "v2.9.0|1700000000|1700000001" "$(update_state_read_highest "$dir")" \
+        "an older release must not lower what has been seen"
+    update_state_mark_highest "$dir" "v3.0.0" "1800000000" "1700000003"
+    assert_eq "v3.0.0|1800000000|1700000003" "$(update_state_read_highest "$dir")" \
+        "a newer release raises it"
+}
+
+test_update_state_keeps_a_rollback_point_and_verify_result() {
+    local tmp dir
+    tmp="$(new_tmpdir)"
+    dir="$tmp/state"
+
+    update_state_set_rollback_point "$dir" "abc1234" "2.8.0" "1700000000"
+    assert_eq "abc1234|2.8.0|1700000000" "$(update_state_read_rollback_point "$dir")" \
+        "the rollback point names what to return to"
+    update_state_clear_rollback_point "$dir"
+    assert_eq "" "$(update_state_read_rollback_point "$dir")" "a used rollback point is cleared"
+
+    update_state_write_verify "$dir" "failed" "provenance" "1700000001"
+    assert_eq "failed|provenance|1700000001" "$(update_state_read_verify "$dir")" \
+        "the self-check records which check failed"
+}
+
+test_update_state_appends_the_update_log() {
+    local tmp dir
+    tmp="$(new_tmpdir)"
+    dir="$tmp/state"
+
+    update_state_append_log "$dir" "one"
+    update_state_append_log "$dir" "two"
+    update_state_append_log "$dir" "three"
+    assert_eq "three" "$(update_state_read_log "$dir" 1)" "the newest entry comes last"
+    assert_eq "one
+two
+three" "$(update_state_read_log "$dir" 10)" "the log is append only"
+}
+
+test_update_state_dir_follows_the_state_home() {
+    local tmp previous
+    tmp="$(new_tmpdir)"
+    previous="${XDG_STATE_HOME:-}"
+    XDG_STATE_HOME="$tmp/xdg"
+    assert_eq "$tmp/xdg/caelestia" "$(update_state_dir)" "the state directory follows XDG_STATE_HOME"
+    XDG_STATE_HOME="$previous"
+}
+
 run_tests

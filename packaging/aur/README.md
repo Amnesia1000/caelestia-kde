@@ -75,6 +75,9 @@ package) and asks for a log out. `caelestia-check-updates` still compares the in
 version against the project's newest tag, which is what the Update row reports from -
 that is why `git` is a dependency.
 
+The page lists releases as reference only in a packaged install: the package manager
+chooses the version, so a row cannot be selected and a restore cannot be promised.
+
 
 ## Reusable path fixes a package needs
 

@@ -61,12 +61,48 @@ else
     _localCommit="$(cat "$STATE_CONFIG/.current_commit" 2>/dev/null)"
 fi
 CAELESTIA_PENDING=0
+CAELESTIA_NEWEST=""
 
-# The bare clone the commit count is taken from. It is a cache of the upstream history,
-# so it lives with the other cached state rather than anywhere the user owns directly.
+# The bare clone both counts are taken from. It is a cache of the upstream history, so it
+# lives with the other cached state rather than anywhere the user owns directly.
 REPO="$HOME/.cache/caelestia-kde/upstream.git"
 
-if [ -n "$_localCommit" ]; then
+installed_version() {
+    local version=""
+    if [ -f "$STATE_CONFIG/.current_version" ]; then
+        version="$(sed -nE 's/^VERSION[[:space:]]*=[[:space:]]*([A-Za-z0-9._-]+).*/\1/p' "$STATE_CONFIG/.current_version" | head -n 1)"
+    fi
+    if [ -z "$version" ] && [ -n "$_localCommit" ] && [ -d "$REPO" ]; then
+        version="$(git -C "$REPO" describe --tags --abbrev=0 "$_localCommit" 2>/dev/null || true)"
+    fi
+    if [ -z "$version" ]; then
+        local libdir="${CAELESTIA_LIB_DIR:-/usr/lib/caelestia}"
+        if [ -x "$libdir/version" ]; then
+            version="$("$libdir/version" -s 2>/dev/null | awk '{ sub(/,/, "", $2); print $2 }')"
+        fi
+    fi
+    printf '%s' "${version#v}"
+}
+
+if [ "$BRANCH" = "main" ]; then
+    if [ ! -d "$REPO" ]; then
+        timeout ${GIT_TIMEOUT} git clone --bare --filter=blob:none https://github.com/caelestia-kde/caelestia.git "$REPO" >/dev/null 2>&1 || true
+    fi
+    timeout ${GIT_TIMEOUT} git -C "$REPO" fetch --tags --force origin >/dev/null 2>&1 || true
+
+    INSTALLED_VERSION="$(installed_version)"
+    TAGS=""
+    if [ -n "$INSTALLED_VERSION" ]; then
+        TAGS="$(git -C "$REPO" for-each-ref --sort=-creatordate --format='%(refname:short)' 'refs/tags/v*' 2>/dev/null | sed 's/^v//' || true)"
+    fi
+    if [ -n "$TAGS" ]; then
+        CAELESTIA_NEWEST="$(printf '%s\n' "$TAGS" | sed -n '1p')"
+        CAELESTIA_PENDING="$(printf '%s\n' "$TAGS" | awk -v local="$INSTALLED_VERSION" '
+            { if ($1 == local) { print count; found = 1; exit } count++ }
+            END { if (!found) print 0 }
+        ')"
+    fi
+elif [ -n "$_localCommit" ]; then
     if [ ! -d "$REPO" ]; then
         timeout ${GIT_TIMEOUT} git clone --bare --filter=blob:none https://github.com/caelestia-kde/caelestia.git "$REPO" >/dev/null 2>&1 || true
     else
@@ -125,12 +161,21 @@ if [ "$CAELESTIA_PENDING" -gt "${OLD_C:-0}" ] || [ "$SYSTEM_PENDING" -gt "${OLD_
     TITLE="System Update Available"
     BODY=""
 
+    CAELESTIA_BODY=""
+    if [ "$CAELESTIA_PENDING" -gt 0 ]; then
+        if [ "$BRANCH" = "main" ] && [ -n "$CAELESTIA_NEWEST" ]; then
+            CAELESTIA_BODY="Caelestia $CAELESTIA_NEWEST is available."
+        else
+            CAELESTIA_BODY="$CAELESTIA_PENDING new commits on $BRANCH branch."
+        fi
+    fi
+
     if [ "$CAELESTIA_PENDING" -gt 0 ] && [ "$SYSTEM_PENDING" -gt 0 ]; then
         TITLE="System & UI Updates Available"
-        BODY="$CAELESTIA_PENDING UI commits and $SYSTEM_PENDING system packages."
+        BODY="$CAELESTIA_BODY $SYSTEM_PENDING system packages."
     elif [ "$CAELESTIA_PENDING" -gt 0 ]; then
         TITLE="Caelestia Update Available"
-        BODY="$CAELESTIA_PENDING new commits on $BRANCH branch."
+        BODY="$CAELESTIA_BODY"
     elif [ "$SYSTEM_PENDING" -gt 0 ]; then
         BODY="$SYSTEM_PENDING new system packages."
     fi

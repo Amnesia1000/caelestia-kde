@@ -60,6 +60,15 @@ class GeneralBattery : public settings::ObjectNode {
         }))
 };
 
+class GeneralUpdates : public settings::ObjectNode {
+    CONFIG_NODE(GeneralUpdates, settings::ObjectNode)
+
+    CONFIG_PROPERTY(int, holdDays, 2)
+    CONFIG_PROPERTY(bool, autoStage, true)
+    CONFIG_PROPERTY(QString, applyPolicy, QStringLiteral("ask"))
+    CONFIG_PROPERTY(QString, notifyPolicy, QStringLiteral("all"))
+};
+
 class GeneralConfig : public settings::ObjectNode {
     CONFIG_NODE(GeneralConfig, settings::ObjectNode)
 
@@ -77,6 +86,7 @@ class GeneralConfig : public settings::ObjectNode {
     CONFIG_PROPERTY(QString, krohnkiteLastLayout, QStringLiteral("BTree"))
     CONFIG_SUBOBJECT(GeneralApps, apps)
     CONFIG_SUBOBJECT(GeneralBattery, battery)
+    CONFIG_SUBOBJECT(GeneralUpdates, updates)
 };
 
 } // namespace caelestia::config

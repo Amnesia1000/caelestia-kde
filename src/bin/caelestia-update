@@ -9,6 +9,7 @@ die()  {
     # lock is held, so a run that never started leaves the previous outcome alone.
     if [ "${RECORDING:-0}" -eq 1 ]; then
         record last-update failed "${UPDATE_LABEL:-}" 1
+        log_line failed
         clear_progress
     fi
     exit 1
@@ -24,6 +25,15 @@ STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia"
 record() { # <file> <status> <label> [code] [logout]
     mkdir -p "$STATE_DIR" 2>/dev/null || return 0
     printf '%s|%s|%s|%s\n' "$2" "$3" "${4:-0}" "${5:-0}" > "$STATE_DIR/$1" 2>/dev/null || true
+}
+
+log_line() { # <result> [verify] [note]
+    mkdir -p "$STATE_DIR" 2>/dev/null || return 0
+    printf '%s|%s|%s|%s|%s|%s|%s|%s|%s\n' \
+        "$(date -Iseconds 2>/dev/null || date)" \
+        "${FROM_LABEL:-unknown}" "${UPDATE_LABEL:-}" "${BRANCH:-}" "$1" \
+        "$(( $(date +%s) - ${START_EPOCH:-$(date +%s)} ))" "${2:-}" "updater" "${3:-}" \
+        >> "$STATE_DIR/update-log" 2>/dev/null || true
 }
 
 # What the run is doing, where the shell can read it. The terminal that starts this may
@@ -78,6 +88,9 @@ export GIT_TERMINAL_PROMPT=0
 REPO_URL="https://github.com/caelestia-kde/caelestia.git"
 
 UPD_DIR="$HOME/.config/caelestia-update"
+QUICKSHELL_DIR="$HOME/.config/quickshell/caelestia"
+START_EPOCH="$(date +%s)"
+FROM_LABEL="$(sed -nE 's/^VERSION[[:space:]]*=[[:space:]]*//p' "$QUICKSHELL_DIR/.current_version" 2>/dev/null | head -n 1)"
 
 # Prevent concurrent update runs from racing on git/CMake/config writes. This helper is
 # installed on its own and cannot source scripts/lib, so it claims the directory itself
@@ -123,6 +136,8 @@ else
     echo "  Caelestia Update (Branch: $BRANCH)"
 fi
 echo "---------------------------------------------"
+
+stage 1 6 "Starting the update"
 
 # git ls-remote exits 2 when no ref matched and something else when the query itself
 # failed. Only the first is an answer: treating an unreachable remote as "this branch is
@@ -341,6 +356,13 @@ info "Checking for local repository cache..."
 export BACKUP_DIR="$UPD_DIR/backups/$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$BACKUP_DIR"
 
+PREV_POINT_COMMIT="$(cat "$QUICKSHELL_DIR/.current_commit" 2>/dev/null || true)"
+PREV_POINT_VERSION="$(sed -nE 's/^VERSION[[:space:]]*=[[:space:]]*//p' "$QUICKSHELL_DIR/.current_version" 2>/dev/null | head -n 1)"
+if [ -n "$PREV_POINT_COMMIT" ]; then
+    mkdir -p "$STATE_DIR" 2>/dev/null || true
+    printf '%s|%s|%s\n' "$PREV_POINT_COMMIT" "$PREV_POINT_VERSION" "$(date +%s)" > "$STATE_DIR/rollback-point" 2>/dev/null || true
+fi
+
 if [[ ! -d "$UPD_DIR/repo/.git" ]]; then
     mkdir -p "$UPD_DIR/repo"
     cd "$UPD_DIR/repo" || die "Failed to enter $UPD_DIR/repo"
@@ -390,6 +412,8 @@ else
     git fetch -q --depth 1 origin "$BRANCH" || die "Failed to fetch repository"
     git reset --hard -q origin/"$BRANCH" || die "Failed to apply updates"
 fi
+
+TARGET_COMMIT="$(git -C "$UPD_DIR/repo" rev-parse HEAD 2>/dev/null || true)"
 
 # Initialize submodules
 if [[ -f "$UPD_DIR/repo/.gitmodules" ]]; then
@@ -566,6 +590,44 @@ restart_shell_now() {
     fi
 }
 
+rollback_install() {
+    local point prev_commit
+    point="$(cat "$STATE_DIR/rollback-point" 2>/dev/null || true)"
+    prev_commit="$(printf '%s' "$point" | cut -d'|' -f1)"
+    [ -n "$prev_commit" ] || return 1
+    if ! git -C "$UPD_DIR/repo" cat-file -e "$prev_commit^{commit}" 2>/dev/null; then
+        git -C "$UPD_DIR/repo" fetch -q --depth=50 --filter=blob:none origin "$BRANCH" || return 1
+    fi
+    git -C "$UPD_DIR/repo" reset --hard -q "$prev_commit" || return 1
+    run_stage 900 bash "$UPD_DIR/repo/scripts/03-deploy-configs.sh" || return 1
+    run_stage 3600 bash "$UPD_DIR/repo/scripts/08-build-shell.sh" || return 1
+    record_installed_revision "$UPD_DIR/repo" "$QUICKSHELL_DIR" "$BRANCH" || return 1
+    return 0
+}
+
+if [[ "${CAELESTIA_SKIP_BUILD:-0}" != "1" ]]; then
+    VERIFY_BIN="$(command -v caelestia-verify-install 2>/dev/null || true)"
+    [ -n "$VERIFY_BIN" ] || VERIFY_BIN="$SELF_DIR/caelestia-verify-install"
+    if [ -x "$VERIFY_BIN" ] && ! "$VERIFY_BIN" --expect "$TARGET_COMMIT" --no-liveness; then
+        warn "The installed files did not check out; restoring the previous revision."
+        if rollback_install; then
+            record last-update rolled-back "$UPDATE_LABEL" 1 1
+            log_line rolled-back failed "rolled back"
+            clear_progress
+            NEW_REV="$(cat "$QUICKSHELL_DIR/.current_commit" 2>/dev/null || true)"
+            restart_shell_now || true
+        else
+            log_line failed failed "rollback"
+            die "The installed files did not check out and the previous revision could not be restored."
+        fi
+        notify_update "The update did not check out, so the previous version was restored. Log out if the shell does not reload."
+        echo "---------------------------------------------"
+        echo "  Update Rolled Back"
+        echo "---------------------------------------------"
+        exit 1
+    fi
+fi
+
 NEW_REV="$(cat "$QUICKSHELL_DIR/.current_commit" 2>/dev/null || true)"
 SHELL_CHANGED=0
 if [[ -z "$PREV_REV" || -z "$NEW_REV" ]]; then
@@ -613,6 +675,7 @@ fi
 
 stage 6 6 "Finishing up"
 record last-update ok "$UPDATE_LABEL" 0 "${NEEDS_LOGOUT:-0}"
+log_line ok ok
 clear_progress
 echo
 echo "---------------------------------------------"

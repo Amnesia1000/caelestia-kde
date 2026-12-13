@@ -77,3 +77,87 @@ update_state_read_commit() {
     local config="$1"
     cat "$config/.current_commit" 2>/dev/null || true
 }
+
+update_state_dir() {
+    printf '%s\n' "${XDG_STATE_HOME:-$HOME/.local/state}/caelestia"
+}
+
+update_state_read_line() { # <dir> <file>
+    local line=""
+    line="$(cat "$1/$2" 2>/dev/null)" || line=""
+    printf '%s\n' "$line"
+}
+
+update_state_write_line() { # <dir> <file> <line>
+    local dir="$1" file="$2" line="$3"
+    mkdir -p -- "$dir" 2>/dev/null || return 1
+    printf '%s\n' "$line" > "$dir/$file" 2>/dev/null || return 1
+}
+
+update_state_remove() { # <dir> <file>
+    rm -f -- "$1/$2" 2>/dev/null || true
+}
+
+update_state_set_deferral() { # <dir> <target> <until> [reason]
+    update_state_write_line "$1" deferral "${2}|${3}|${4:-}"
+}
+
+update_state_read_deferral() {
+    update_state_read_line "$1" deferral
+}
+
+update_state_mark_seen() { # <dir> <target> <epoch>
+    local dir="$1" seen
+    seen="$(update_state_read_line "$dir" seen)"
+    [ -n "$seen" ] && return 0
+    update_state_write_line "$dir" seen "${2}|${3}"
+}
+
+update_state_read_seen() {
+    update_state_read_line "$1" seen
+}
+
+update_state_mark_highest() { # <dir> <target> <released> <now>
+    local dir="$1" line previous
+    line="$(update_state_read_line "$dir" highest)"
+    previous="$(printf '%s' "$line" | cut -d'|' -f2)"
+    if [ -n "$previous" ] && [ "${3:-0}" -le "${previous:-0}" ]; then
+        return 0
+    fi
+    update_state_write_line "$dir" highest "${2}|${3}|${4}"
+}
+
+update_state_read_highest() {
+    update_state_read_line "$1" highest
+}
+
+update_state_set_rollback_point() { # <dir> <commit> <version> <now>
+    update_state_write_line "$1" rollback-point "${2}|${3}|${4}"
+}
+
+update_state_read_rollback_point() {
+    update_state_read_line "$1" rollback-point
+}
+
+update_state_clear_rollback_point() {
+    update_state_remove "$1" rollback-point
+}
+
+update_state_write_verify() { # <dir> <status> <check> <now>
+    update_state_write_line "$1" verify "${2}|${3}|${4}"
+}
+
+update_state_read_verify() {
+    update_state_read_line "$1" verify
+}
+
+update_state_append_log() { # <dir> <line>
+    mkdir -p -- "$1" 2>/dev/null || return 1
+    printf '%s\n' "$2" >> "$1/update-log" 2>/dev/null || return 1
+}
+
+update_state_read_log() { # <dir> [count]
+    local file="$1/update-log"
+    [ -f "$file" ] || return 0
+    tail -n "${2:-10}" "$file" 2>/dev/null || true
+}

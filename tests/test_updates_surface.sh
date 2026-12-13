@@ -349,7 +349,7 @@ test_the_run_reports_its_own_progress() {
 
     assert_file_contains "$CHECKER" 'progressFile' "the checker watches that record"
     assert_file_contains "$CHECKER" 'progressFraction' "and turns it into a fraction"
-    assert_file_contains "$STATUS" 'progress: UpdateChecker.progressFraction' "the card carries it"
+    assert_file_contains "$STATUS" 'flow.progressFraction' "the card carries it"
     assert_file_contains "$PAGE" 'root.status.progress' "and the row draws it"
 }
 
@@ -416,6 +416,162 @@ test_a_run_that_never_started_is_reported() {
 test_build_shell_does_not_download_wallpapers() {
     assert_file_not_contains "$REPO_ROOT/scripts/08-build-shell.sh" '03a-wallpapers.sh' \
         "08-build-shell.sh must not invoke 03a-wallpapers.sh"
+}
+
+check_checker_output() {
+    local message="$1" fixture="$2" script="$3" out dir
+    dir="$(new_tmpdir)"
+    cat > "$dir/run.js" <<'NODE'
+const fs = require("fs");
+const src = fs.readFileSync(process.env.CHECKER_FILE, "utf8");
+const lines = src.split("\n");
+const start = lines.findIndex(l => l.includes('root.availableBranches = ["main", "dev"];'));
+const catchAt = lines.findIndex((l, i) => i > start && l.includes("} catch(e) {"));
+let tryAt = -1;
+for (let i = start - 1; i >= 0; i--) {
+    if (/^\s*try \{\s*$/.test(lines[i])) {
+        tryAt = i;
+        break;
+    }
+}
+if (start < 0 || catchAt < 0 || tryAt < 0) {
+    console.log("parse block not found in UpdateChecker.qml");
+    process.exit(1);
+}
+const body = lines.slice(tryAt, catchAt + 3).join("\n");
+const root = {
+    checkError: "",
+    currentBranch: "main",
+    availableBranches: [],
+    availableVersions: [],
+    previousVersion: "unknown",
+    currentVersion: "unknown",
+    commits: [],
+    installedCommitHash: "",
+    devCommitOffset: 0,
+    hasMoreCommits: false,
+    pendingCount: 0,
+    hasUpdate: false,
+    versionSummaryMode: false
+};
+const qsTr = s => s;
+const Qt = { locale: () => ({}) };
+const Locale = { ShortFormat: 0 };
+const text = fs.readFileSync(process.env.FIXTURE, "utf8");
+new Function("root", "qsTr", "Qt", "Locale", "text", "assert", body + "\n" + process.env.TEST_SCRIPT)(root, qsTr, Qt, Locale, text, require("assert"));
+console.log("ok");
+NODE
+    out="$(CHECKER_FILE="$CHECKER" FIXTURE="$fixture" TEST_SCRIPT="$script" node "$dir/run.js" 2>&1)"
+    [[ "$out" == "ok" ]] || fail_with_output "$message" "$out"
+    rm -rf "$dir"
+}
+
+test_release_notes_survive_the_duplicate_release_rows() {
+    local dir fixture
+    dir="$(new_tmpdir)"
+    fixture="$dir/main.txt"
+    cat > "$fixture" <<'EOF'
+BRANCHES|main,dev
+META|2.8.0|2.9.0|2.8.0
+VERSION|2.8.0|2.9.0|1
+RELEASE_TAG|v2.9.0|2025-12-01T10:00:00+00:00
+RELEASE_TAG|v2.8.0|2025-11-01T10:00:00+00:00
+META|2.8.0|2.9.0|2.8.0
+VERSION|2.8.0|2.9.0|1
+RELEASE_JSON|{"tag":"v2.9.0","published":"2025-12-01T10:00:00Z","body":"* added things"}
+EOF
+    check_checker_output "the row carrying the notes is the one kept" "$fixture" '
+assert.strictEqual(root.commits.length, 2, "one row per release");
+assert.strictEqual(root.commits[0].subject, "v2.9.0");
+assert.strictEqual(root.commits[0].details, "* added things");
+assert.strictEqual(root.commits[1].details, "");
+assert.deepStrictEqual(root.availableVersions, ["v2.9.0", "v2.8.0"]);
+assert.strictEqual(root.hasUpdate, true);
+'
+    rm -rf "$dir"
+}
+
+test_the_release_distance_strips_the_tag_prefix() {
+    assert_file_contains "$CHECKER" 'sub(/^v/, "", tag)' \
+        "the tag distance has to compare the normalized version with the tag"
+}
+
+test_a_channel_run_keeps_the_restart_truth() {
+    assert_file_contains "$STATUS" 'UpdateChecker.lastResultLogout ? logout' \
+        "a rebuild reports the log out whatever label the run recorded"
+    assert_file_contains "$STATUS" 'asks you to log out' \
+        "the running card does not promise a restart the rebuild cannot deliver"
+}
+
+test_a_stable_update_asks_for_the_release_it_names() {
+    assert_file_contains "$CHECKER" 'readonly property string latestTag' \
+        "the checker names the tag the card is about"
+    assert_file_contains "$PAGE" 'UpdateChecker.latestTag' \
+        "and the run asks for that tag instead of the channel head"
+}
+
+test_the_staged_download_is_observed() {
+    assert_file_not_contains "$CHECKER" 'function markStaged' \
+        "the card waits for the record instead of claiming the download"
+    assert_file_contains "$CHECKER" 'id: stagedFile' "the staged record is read"
+    assert_file_matches "$CHECKER" 'onFileChanged: reload\(\)' \
+        "and watched after the download lands"
+}
+
+test_the_terminal_fallback_runs_the_command() {
+    assert_file_contains "$PAGE" '"konsole"' "the fallback still names konsole"
+    assert_file_contains "$PAGE" 'exe === "konsole"' "and detects it by name"
+    assert_file_contains "$PAGE" '"-e", ...command' "which needs -e before the command"
+}
+
+test_the_backup_folder_matches_the_install_kind() {
+    assert_file_contains "$PAGE" 'readonly property string backupDir' "the page resolves one path"
+    assert_file_contains "$PAGE" '"~/.cache/caelestia-kde/backups"' "a package stages under the cache"
+    assert_file_contains "$PAGE" '"~/.config/caelestia-update/backups"' "a checkout under the updater directory"
+}
+
+test_the_notification_counts_what_the_page_counts() {
+    local timer="$REPO_ROOT/src/bin/caelestia-check-updates"
+    assert_file_contains "$timer" 'for-each-ref' "the stable channel counts releases"
+    assert_file_contains "$timer" 'CAELESTIA_NEWEST' "and names the newest one"
+    assert_file_contains "$timer" 'INSTALLED_VERSION' "against the installed version"
+}
+
+test_a_package_cannot_choose_a_version() {
+    assert_file_contains "$PAGE" 'selectable: !UpdateChecker.packagedUpdate' \
+        "the history is reference only for a package install"
+    assert_file_contains "$TIMELINE" 'root.selectable' "and the timeline honors that"
+}
+
+test_the_page_reads_one_phase_model() {
+    assert_file_contains "$STATUS" 'UpdateFlow.derive' "the card is derived from the flow model"
+    assert_file_contains "$PAGE" 'root.status.stepper' "the page renders the steps the model returns"
+    assert_file_contains "$PAGE" 'function stepLabel' "and names them"
+    assert_file_contains "$CHECKER" 'readonly property string updateTarget' \
+        "the model needs one target to defer and to pin"
+}
+
+test_a_release_can_be_held_or_deferred() {
+    assert_file_contains "$PAGE" 'GlobalConfig.general.updates.holdDays' "the hold is a setting"
+    assert_file_contains "$PAGE" 'holdVariants' "with a picker"
+    assert_file_contains "$STATUS" 'root.action("defer"' "and the card can postpone the update"
+    assert_file_contains "$PAGE" 'UpdateChecker.defer(' "which the page writes"
+}
+
+test_a_finished_install_is_checked() {
+    local updater="$REPO_ROOT/src/bin/caelestia-update"
+    assert_file_exists "$REPO_ROOT/src/bin/caelestia-verify-install" "the self-check is its own helper"
+    assert_file_contains "$CHECKER" 'verifyProcess' "the shell runs it at start"
+    assert_file_contains "$CHECKER" 'verifyStatus' "and reads what it found"
+    assert_file_contains "$updater" 'rollback-point' "the updater records where to return"
+    assert_file_contains "$updater" 'rollback_install' "and can go back"
+    assert_file_contains "$updater" 'record last-update rolled-back' "reporting that it did"
+}
+
+test_updates_are_logged() {
+    assert_file_contains "$CHECKER" 'update-log' "the shell reads the log"
+    assert_file_contains "$REPO_ROOT/src/bin/caelestia-update" 'update-log' "the updater writes it"
+    assert_file_contains "$REPO_ROOT/update.sh" 'update-log' "and so does the checkout updater"
 }
 
 run_tests
