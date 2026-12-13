@@ -390,8 +390,9 @@ Item {
                                 parts.push(row.entry.author);
                             if (row.entry.date !== "")
                                 parts.push(row.entry.date);
-                            if (row.entry.files !== undefined && row.entry.files.length > 0)
-                                parts.push(row.entry.files.length === 1 ? qsTr("1 file") : qsTr("%1 files").arg(row.entry.files.length));
+                            const count = row.entry.fileCount !== undefined && row.entry.fileCount > 0 ? row.entry.fileCount : (row.entry.files !== undefined ? row.entry.files.length : 0);
+                            if (count > 0)
+                                parts.push(count === 1 ? qsTr("1 file") : qsTr("%1 files").arg(count));
                             return parts.join(" · ");
                         }
                         readonly property string areaText: row.hasEntry && row.entry.files !== undefined ? root.areaSummary(row.entry.files) : ""

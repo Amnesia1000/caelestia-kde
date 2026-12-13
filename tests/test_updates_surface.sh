@@ -324,7 +324,7 @@ assert.strictEqual(Model.previewEntry(entries, ''), null);
 
 test_every_entry_field_always_exists() {
     check_js "one shape for both modes" "$MODEL" "Model" "
-const fields = ['author','childCount','children','date','dateMs','details','files','fullHash','id','isMerge','isRelease','label','prNumber','prTitle','state','subject','tags','title','type','url'];
+const fields = ['author','childCount','children','date','dateMs','details','fileCount','files','fullHash','id','isMerge','isRelease','label','prNumber','prTitle','state','subject','tags','title','type','url'];
 const releases = Model.deriveEntries({versionSummaryMode: true, availableVersions: ['2.0.0'], currentVersion: '1.0.0', commits: [], installedCommitHash: ''});
 const commits = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: [$(commit zz 'chore: x')], installedCommitHash: ''});
 for (const entry of [releases[0], commits[0]])
