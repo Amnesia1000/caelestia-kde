@@ -4,7 +4,7 @@
   <context>
     <name>AboutPage</name>
     <message>
-      <location filename="../modules/nexus/pages/AboutPage.qml" line="+19"/>
+      <location filename="../modules/nexus/pages/AboutPage.qml" line="+20"/>
       <source>Save shell.json as YAML</source>
       <translation type="unfinished"/>
     </message>
@@ -152,24 +152,14 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+24"/>
-      <source>Accessibility</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Text</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-32"/>
+      <location line="+1"/>
       <source>Zoom into part of the screen with Meta+=</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+4"/>
       <source>Invert colors</source>
-      <translation type="unfinished">反色</translation>
+      <translation>反色</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -202,7 +192,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+3"/>
+      <source>Accessibility</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Text</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>KDE sets the base text size. The shell scale adjusts it further.</source>
       <translation type="unfinished"/>
     </message>
@@ -292,7 +292,7 @@
     <message>
       <location line="+1"/>
       <source>Wallpaper</source>
-      <translation type="unfinished">桌布</translation>
+      <translation>桌布</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -302,17 +302,17 @@
     <message>
       <location line="+1"/>
       <source>Random</source>
-      <translation type="unfinished">隨機</translation>
+      <translation>隨機</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Light</source>
-      <translation type="unfinished">淺色</translation>
+      <translation>淺色</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dark</source>
-      <translation type="unfinished">深色</translation>
+      <translation>深色</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -337,7 +337,7 @@
     <message>
       <location line="+1"/>
       <source>Sleep</source>
-      <translation type="unfinished">睡眠</translation>
+      <translation>睡眠</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -377,7 +377,7 @@
     <message>
       <location line="+1"/>
       <source>Animations</source>
-      <translation type="unfinished">動畫</translation>
+      <translation>動畫</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -566,7 +566,7 @@
     <message>
       <location line="+1"/>
       <source>Connection failed. Check the password</source>
-      <translation type="unfinished">連線失敗——請檢查密碼</translation>
+      <translation>連線失敗——請檢查密碼</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -606,7 +606,7 @@
     <message>
       <location line="+1"/>
       <source>Add</source>
-      <translation type="unfinished">新增</translation>
+      <translation>新增</translation>
     </message>
     <message>
       <location line="+38"/>
@@ -622,7 +622,7 @@
       <location line="+6"/>
       <location line="+261"/>
       <source>Media</source>
-      <translation type="unfinished">媒體</translation>
+      <translation>媒體</translation>
     </message>
     <message>
       <location line="-231"/>
@@ -664,7 +664,7 @@
       <location line="+12"/>
       <location line="+8"/>
       <source>Command</source>
-      <translation type="unfinished">命令</translation>
+      <translation>命令</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -684,7 +684,7 @@
     <message>
       <location line="+19"/>
       <source>Multimedia files (Images, GIFs, Videos)</source>
-      <translation type="unfinished">多媒體檔案（圖片、GIF、影片）</translation>
+      <translation>多媒體檔案（圖片、GIF、影片）</translation>
     </message>
   </context>
   <context>
@@ -957,7 +957,7 @@
     <message>
       <location line="+1"/>
       <source>Auto</source>
-      <translation type="unfinished">自動</translation>
+      <translation>自動</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -967,7 +967,7 @@
     <message>
       <location line="+1"/>
       <source>Default</source>
-      <translation type="unfinished">預設</translation>
+      <translation>預設</translation>
     </message>
     <message>
       <location line="+502"/>
@@ -1028,7 +1028,7 @@
     <message>
       <location line="+36"/>
       <source>History</source>
-      <translation type="unfinished">歷史記錄</translation>
+      <translation>歷史記錄</translation>
     </message>
     <message>
       <location line="+38"/>
@@ -1089,7 +1089,12 @@
       <translation>API 金鑰</translation>
     </message>
     <message>
-      <location line="+99"/>
+      <location line="+20"/>
+      <source>Stored in your session keyring. The %1 environment variable overrides it.</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+79"/>
       <source>API key saved</source>
       <translation type="unfinished"/>
     </message>
@@ -1152,7 +1157,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+43"/>
+      <location line="+41"/>
+      <source>Canceled.</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Ollama install failed (%1)</source>
       <translation type="unfinished"/>
     </message>
@@ -1232,17 +1242,7 @@
       <translation>其他服務商</translation>
     </message>
     <message>
-      <location line="-522"/>
-      <source>Stored in your session keyring. The %1 environment variable overrides it.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+404"/>
-      <source>Canceled.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+121"/>
+      <location line="+3"/>
       <source>OpenAI</source>
       <translation type="unfinished"/>
     </message>
@@ -1406,7 +1406,7 @@
   <context>
     <name>AllApps</name>
     <message>
-      <location filename="../modules/nexus/pages/apps/AllApps.qml" line="+17"/>
+      <location filename="../modules/nexus/pages/apps/AllApps.qml" line="+18"/>
       <source>All Apps</source>
       <translation type="unfinished"/>
     </message>
@@ -1536,7 +1536,7 @@
   <context>
     <name>AppInfo</name>
     <message>
-      <location filename="../modules/nexus/pages/apps/AppInfo.qml" line="+26"/>
+      <location filename="../modules/nexus/pages/apps/AppInfo.qml" line="+27"/>
       <source>App info</source>
       <translation>應用資訊</translation>
     </message>
@@ -1552,17 +1552,17 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Show on the dock even when not running</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
       <location line="+19"/>
       <source>Pinned by a pattern instead of this switch</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-4"/>
+      <location line="-19"/>
+      <source>Show on the dock even when not running</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
       <source>Launcher</source>
       <translation>啟動器</translation>
     </message>
@@ -1583,13 +1583,13 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Hide from the launcher</source>
-      <translation>從啟動器隱藏</translation>
+      <source>Hidden by a pattern instead of this switch</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+0"/>
-      <source>Hidden by a pattern instead of this switch</source>
-      <translation type="unfinished"/>
+      <source>Hide from the launcher</source>
+      <translation>從啟動器隱藏</translation>
     </message>
     <message>
       <location line="+11"/>
@@ -1597,12 +1597,12 @@
       <translation>詳情</translation>
     </message>
     <message>
-      <location line="+5"/>
+      <location line="+3"/>
       <source>App ID</source>
       <translation>應用 ID</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+5"/>
       <source>Command</source>
       <translation>命令</translation>
     </message>
@@ -1658,7 +1658,7 @@
     <message>
       <location line="+50"/>
       <source>Open new window</source>
-      <translation type="unfinished">開啟新視窗</translation>
+      <translation>開啟新視窗</translation>
     </message>
     <message>
       <location line="+40"/>
@@ -1717,7 +1717,7 @@
   <context>
     <name>AppStreamRow</name>
     <message>
-      <location filename="../components/controls/AppStreamRow.qml" line="+19"/>
+      <location filename="../components/controls/AppStreamRow.qml" line="+20"/>
       <source>Muted</source>
       <translation>已靜音</translation>
     </message>
@@ -1756,8 +1756,18 @@
       <translation>主題與效果</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+4"/>
+      <source>Restart shell</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
       <source>Sure?</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Reset theme</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -1766,58 +1776,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+28"/>
-      <source>Transparency</source>
-      <translation>透明度</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Enable transparency across the shell</source>
-      <translation>在整個 Shell 啟用透明度</translation>
-    </message>
-    <message>
       <location line="+20"/>
-      <source>Base opacity</source>
-      <translation>基礎不透明度</translation>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Layers opacity</source>
-      <translation>圖層不透明度</translation>
-    </message>
-    <message>
-      <location line="+69"/>
-      <location line="+4"/>
-      <source>Animations</source>
-      <translation type="unfinished">動畫</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Animation preset</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Motion curves and timing profile</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+37"/>
-      <source>Border thickness</source>
-      <translation>邊框粗細</translation>
-    </message>
-    <message>
-      <location line="-224"/>
-      <source>Restart shell</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Reset theme</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+56"/>
       <source>Bezel blend</source>
       <translation type="unfinished"/>
     </message>
@@ -1827,7 +1786,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+22"/>
+      <location line="+7"/>
+      <source>Transparency</source>
+      <translation>透明度</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Enable transparency across the shell</source>
+      <translation>在整個 Shell 啟用透明度</translation>
+    </message>
+    <message>
+      <location line="+14"/>
       <source>Blur &amp; opacity</source>
       <translation type="unfinished"/>
     </message>
@@ -1837,10 +1806,20 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+4"/>
+      <source>Base opacity</source>
+      <translation>基礎不透明度</translation>
+    </message>
+    <message>
+      <location line="+10"/>
+      <source>Layers opacity</source>
+      <translation>圖層不透明度</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+56"/>
       <source>Restart</source>
-      <translation type="unfinished">重啟</translation>
+      <translation>重啟</translation>
     </message>
     <message>
       <location line="-46"/>
@@ -1878,12 +1857,28 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+11"/>
+      <location line="+4"/>
+      <source>Animations</source>
+      <translation>動畫</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Animate the shell&apos;s surfaces as they open, move and close</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+30"/>
+      <location line="+7"/>
+      <source>Animation preset</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Motion curves and timing profile</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+22"/>
       <source>Animation speed</source>
       <translation type="unfinished"/>
     </message>
@@ -1898,7 +1893,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+5"/>
+      <location line="+4"/>
+      <source>Border thickness</source>
+      <translation>邊框粗細</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Pixels. Set to 0 for a borderless look</source>
       <translation type="unfinished"/>
     </message>
@@ -2089,22 +2089,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+156"/>
-      <source>Custom label, e.g. Playing {title}</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+40"/>
-      <source>Hidden Steam games</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+67"/>
-      <source>Steam app ID: %1</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-262"/>
+      <location line="+1"/>
       <source>Used to fetch game icons for Steam games</source>
       <translation>用於獲取 Steam 遊戲圖示</translation>
     </message>
@@ -2129,7 +2114,17 @@
       <translation>選擇已開啟的視窗以新增到 ARPC</translation>
     </message>
     <message>
-      <location line="+152"/>
+      <location line="+107"/>
+      <source>Custom label, e.g. Playing {title}</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+40"/>
+      <source>Hidden Steam games</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Hide a running Steam game</source>
       <translation>隱藏正在執行的 Steam 遊戲</translation>
     </message>
@@ -2139,7 +2134,12 @@
       <translation>選擇開啟的 Steam 遊戲以阻止其廣播</translation>
     </message>
     <message>
-      <location line="+95"/>
+      <location line="+61"/>
+      <source>Steam app ID: %1</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+34"/>
       <source>Manual custom presence</source>
       <translation>手動自定義狀態</translation>
     </message>
@@ -2161,7 +2161,7 @@
     <message>
       <location line="+16"/>
       <source>Details</source>
-      <translation type="unfinished">詳情</translation>
+      <translation>詳情</translation>
     </message>
     <message>
       <location line="+16"/>
@@ -2203,12 +2203,12 @@
     </message>
     <message>
       <location line="+160"/>
-      <location line="+43"/>
+      <location line="+44"/>
       <source>Muted</source>
       <translation>已靜音</translation>
     </message>
     <message>
-      <location line="-27"/>
+      <location line="-28"/>
       <source>Input</source>
       <translation>輸入</translation>
     </message>
@@ -2218,7 +2218,7 @@
       <translation>無輸入裝置</translation>
     </message>
     <message>
-      <location line="+21"/>
+      <location line="+22"/>
       <source>Input volume</source>
       <translation>輸入音量</translation>
     </message>
@@ -2234,7 +2234,7 @@
     </message>
     <message>
       <location line="+57"/>
-      <location filename="../services/Audio.qml" line="+128"/>
+      <location filename="../services/Audio.qml" line="+125"/>
       <source>Unknown</source>
       <translation>未知</translation>
     </message>
@@ -2249,7 +2249,7 @@
       <translation>未知應用程式</translation>
     </message>
     <message>
-      <location line="+199"/>
+      <location line="+187"/>
       <source>Audio output changed</source>
       <translation>音訊輸出已更改</translation>
     </message>
@@ -2419,19 +2419,19 @@
   <context>
     <name>BarAppMenu</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarAppMenu.qml" line="+11"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarAppMenu.qml" line="+12"/>
       <source>App menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+10"/>
       <source>General Settings</source>
-      <translation type="unfinished">常規設定</translation>
+      <translation>常規設定</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Enable component</source>
-      <translation type="unfinished">啟用元件</translation>
+      <translation>啟用元件</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -2501,7 +2501,7 @@
     <message>
       <location line="+11"/>
       <source>Display</source>
-      <translation type="unfinished">顯示</translation>
+      <translation>顯示</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -2517,7 +2517,7 @@
   <context>
     <name>BarClock</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarClock.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarClock.qml" line="+11"/>
       <source>Clock</source>
       <translation>時鐘</translation>
     </message>
@@ -2547,7 +2547,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
       <source>Calendar popout</source>
       <translation type="unfinished"/>
     </message>
@@ -2587,7 +2587,7 @@
     <message>
       <location line="+2"/>
       <source>Now playing</source>
-      <translation type="unfinished">正在播放</translation>
+      <translation>正在播放</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -2687,17 +2687,17 @@
     <message>
       <location line="+1"/>
       <source>Keep Awake</source>
-      <translation type="unfinished">保持喚醒</translation>
+      <translation>保持喚醒</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Performance</source>
-      <translation type="unfinished">效能</translation>
+      <translation>效能</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Weather</source>
-      <translation type="unfinished">天氣</translation>
+      <translation>天氣</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -2707,7 +2707,7 @@
     <message>
       <location line="+44"/>
       <source>All</source>
-      <translation type="unfinished">全部</translation>
+      <translation>全部</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -2717,7 +2717,7 @@
     <message>
       <location line="+2"/>
       <source>System</source>
-      <translation type="unfinished">系統</translation>
+      <translation>系統</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -2727,12 +2727,12 @@
     <message>
       <location line="+2"/>
       <source>Utilities</source>
-      <translation type="unfinished">實用工具</translation>
+      <translation>實用工具</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Plugins</source>
-      <translation type="unfinished">外掛</translation>
+      <translation>外掛</translation>
     </message>
     <message>
       <location line="+297"/>
@@ -2808,7 +2808,7 @@
   <context>
     <name>BarDock</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+17"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+12"/>
       <source>Dock</source>
       <translation>底座</translation>
     </message>
@@ -2818,113 +2818,13 @@
       <translation>啟用元件</translation>
     </message>
     <message>
-      <location line="+13"/>
-      <source>Icon size</source>
-      <translation>圖示大小</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Background</source>
-      <translation type="unfinished">背景</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Render a solid background behind the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Launcher button</source>
+      <location line="+16"/>
+      <source>Dock settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Pin a launcher tile to the start of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Magnify on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Grow the icons under the pointer, like the floating dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Recolor icons</source>
-      <translation>重新著色圖示</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Recolor application icons using the system theme</source>
-      <translation>使用系統主題重新著色應用圖示</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Show app badges</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the badge count, progress, and urgency an app publishes on its icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Filter by current virtual desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+26"/>
-      <source>Whether an app&apos;s windows share one icon, put only the first window on the pinned icon, or each get their own</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Preview on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-34"/>
-      <source>Only show applications and windows belonging to the active virtual desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Launch animation style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Animation or indicator style when an application is launching</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Window grouping</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Preview window on desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
+      <source>Configure dock panel, bar dock, and shared options</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -3097,87 +2997,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+27"/>
-      <source>Morning greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Afternoon media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Afternoon greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Evening media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Evening greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Night media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Night greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Slideshow timing &amp; order</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
-      <source>Slideshow greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Custom text in the bar; supports {user}</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Slideshow greeting icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Add media folder</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Media folder</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+63"/>
-      <source>Slideshow media</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Add media file</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Media file</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-322"/>
       <location line="+46"/>
       <location line="+46"/>
       <location line="+46"/>
@@ -3191,7 +3011,12 @@
       <translation>早晨開始時間</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Morning greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Morning</source>
       <translation type="unfinished"/>
     </message>
@@ -3201,12 +3026,22 @@
       <translation>下午媒體</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Afternoon media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Afternoon start time</source>
       <translation>下午開始時間</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Afternoon greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Afternoon</source>
       <translation type="unfinished"/>
     </message>
@@ -3216,12 +3051,22 @@
       <translation>晚間媒體</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Evening media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Evening start time</source>
       <translation>晚間開始時間</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Evening greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Evening</source>
       <translation type="unfinished"/>
     </message>
@@ -3231,17 +3076,32 @@
       <translation>夜間媒體</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Night media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Night start time</source>
       <translation>夜間開始時間</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+15"/>
+      <source>Night greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Good Night</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+10"/>
+      <source>Slideshow timing &amp; order</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Slide interval</source>
       <translation>輪播間隔</translation>
     </message>
@@ -3261,13 +3121,28 @@
       <translation>隨機選取媒體而非順序迴圈</translation>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+11"/>
+      <source>Slideshow greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Custom text in the bar; supports {user}</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+12"/>
       <source>Blank for defaults</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1"/>
+      <location line="-2"/>
+      <source>Slideshow greeting icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Material icon name for the bar widget</source>
       <translation>頂欄元件的 Material 圖示名</translation>
     </message>
@@ -3277,14 +3152,39 @@
       <translation>幻燈片資料夾</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
+      <source>Add media folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Select a folder containing images, GIFs, or videos</source>
       <translation>選擇包含圖片、GIF 或影片的資料夾</translation>
     </message>
     <message>
-      <location line="+77"/>
+      <location line="+6"/>
+      <source>Media folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+63"/>
+      <source>Slideshow media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Add media file</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Select specific image, GIF, or video file to include</source>
       <translation>選擇要包含的特定圖片、GIF 或影片檔案</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Media file</source>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -3317,22 +3217,22 @@
     <message>
       <location line="+1"/>
       <source>Network</source>
-      <translation type="unfinished">網路</translation>
+      <translation>網路</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Ethernet</source>
-      <translation type="unfinished">有線網路</translation>
+      <translation>有線網路</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Bluetooth</source>
-      <translation type="unfinished">藍牙</translation>
+      <translation>藍牙</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Battery</source>
-      <translation type="unfinished">電池</translation>
+      <translation>電池</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -3347,7 +3247,7 @@
     <message>
       <location line="+1"/>
       <source>Notifications</source>
-      <translation type="unfinished">通知</translation>
+      <translation>通知</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -3362,15 +3262,15 @@
     <message>
       <location line="+1"/>
       <source>Updates</source>
-      <translation type="unfinished">更新</translation>
+      <translation>更新</translation>
     </message>
   </context>
   <context>
     <name>BarKeepAwake</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarKeepAwake.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarKeepAwake.qml" line="+11"/>
       <source>Keep Awake</source>
-      <translation type="unfinished">保持喚醒</translation>
+      <translation>保持喚醒</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -3391,43 +3291,23 @@
   <context>
     <name>BarMedia</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarMedia.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarMedia.qml" line="+11"/>
       <source>Media</source>
-      <translation type="unfinished">媒體</translation>
+      <translation>媒體</translation>
     </message>
     <message>
       <location line="+10"/>
       <source>Configuration</source>
-      <translation type="unfinished">配置</translation>
+      <translation>配置</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Background</source>
-      <translation type="unfinished">背景</translation>
+      <translation>背景</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Render a solid background behind the widget</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Show visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display animated frequency bars next to the title</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Inverted text direction</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Rotate the title the opposite way when the bar is vertical</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -3447,7 +3327,17 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Show the track title in the bar, otherwise show an icon</source>
+      <source>Show the track title and source in the horizontal bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
+      <source>Show controls</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show previous, play/pause, and next buttons in the bar</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -3491,28 +3381,28 @@
     <message>
       <location line="+2"/>
       <source>Memory</source>
-      <translation type="unfinished">記憶體</translation>
+      <translation>記憶體</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Storage</source>
-      <translation type="unfinished">儲存</translation>
+      <translation>儲存</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Network</source>
-      <translation type="unfinished">網路</translation>
+      <translation>網路</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Battery</source>
-      <translation type="unfinished">電池</translation>
+      <translation>電池</translation>
     </message>
     <message>
       <location line="+6"/>
       <location line="+10"/>
       <source>Pill</source>
-      <translation type="unfinished">藥丸形</translation>
+      <translation>藥丸形</translation>
     </message>
     <message>
       <location line="-8"/>
@@ -3528,7 +3418,7 @@
     <message>
       <location line="+10"/>
       <source>Performance</source>
-      <translation type="unfinished">效能</translation>
+      <translation>效能</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -3702,20 +3592,20 @@
     <message>
       <location line="+14"/>
       <source>Now playing</source>
-      <translation type="unfinished">正在播放</translation>
+      <translation>正在播放</translation>
     </message>
   </context>
   <context>
     <name>BarScreenCapture</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarScreenCapture.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarScreenCapture.qml" line="+11"/>
       <source>Screen Capture</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+10"/>
       <source>Configuration</source>
-      <translation type="unfinished">配置</translation>
+      <translation>配置</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -3751,7 +3641,7 @@
   <context>
     <name>BarStatusIcons</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarStatusIcons.qml" line="+10"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarStatusIcons.qml" line="+11"/>
       <source>Status icons</source>
       <translation>狀態圖示</translation>
     </message>
@@ -3763,7 +3653,7 @@
     <message>
       <location line="+4"/>
       <source>Toggle &amp; rearrange</source>
-      <translation type="unfinished">切換與重排</translation>
+      <translation>切換與重排</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -3829,7 +3719,7 @@
       <translation>緊湊模式</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
       <source>Popout on hover</source>
       <translation>懸停彈出</translation>
     </message>
@@ -3839,7 +3729,7 @@
       <translation>懸停時顯示托盤選單彈出</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Icons</source>
       <translation type="unfinished"/>
     </message>
@@ -3856,7 +3746,7 @@
     <message>
       <location line="+48"/>
       <source>Forget</source>
-      <translation type="unfinished">忘記</translation>
+      <translation>忘記</translation>
     </message>
     <message>
       <location line="+20"/>
@@ -3872,7 +3762,7 @@
   <context>
     <name>BarUpdates</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarUpdates.qml" line="+19"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarUpdates.qml" line="+20"/>
       <source>Updates</source>
       <translation>更新</translation>
     </message>
@@ -3892,7 +3782,7 @@
       <translation>工作列中常駐圖示，有 Caelestia 更新時變化</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+13"/>
       <source>Turn on update checking</source>
       <translation type="unfinished"/>
     </message>
@@ -3907,7 +3797,7 @@
     <message>
       <location filename="../modules/nexus/pages/panels/taskbar/BarWeather.qml" line="+15"/>
       <source>Auto</source>
-      <translation type="unfinished">自動</translation>
+      <translation>自動</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -3922,22 +3812,22 @@
     <message>
       <location line="+5"/>
       <source>Weather</source>
-      <translation type="unfinished">天氣</translation>
+      <translation>天氣</translation>
     </message>
     <message>
       <location line="+10"/>
       <source>Units</source>
-      <translation type="unfinished">單位</translation>
+      <translation>單位</translation>
     </message>
     <message>
       <location line="+3"/>
       <source>Temperature</source>
-      <translation type="unfinished">溫度</translation>
+      <translation>溫度</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Units for weather temperatures</source>
-      <translation type="unfinished">天氣溫度單位</translation>
+      <translation>天氣溫度單位</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -4033,7 +3923,7 @@
       <translation>最大視窗圖示數</translation>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+10"/>
       <source>Per monitor</source>
       <translation type="unfinished"/>
     </message>
@@ -4048,7 +3938,7 @@
     <message>
       <location filename="../modules/bar/popouts/Battery.qml" line="+51"/>
       <source>Full</source>
-      <translation type="unfinished">已滿</translation>
+      <translation>已滿</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -4297,7 +4187,7 @@
     <message>
       <location filename="../modules/nexus/pages/bluetooth/BluetoothPairing.qml" line="+24"/>
       <source>Pair new device</source>
-      <translation type="unfinished">配對新裝置</translation>
+      <translation>配對新裝置</translation>
     </message>
     <message>
       <location line="+35"/>
@@ -4493,114 +4383,7 @@
   <context>
     <name>CalendarPage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/CalendarPage.qml" line="+18"/>
-      <source>7 days</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+4"/>
-      <source>14 days</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+4"/>
-      <source>30 days</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <location line="+27"/>
-      <location line="+110"/>
-      <source>Calendar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-121"/>
-      <source>Reading calendars…</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>%1: %2</source>
-      <translation type="unfinished">%1：%2</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>No calendar added yet</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Not read yet</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Updated %1 · %2 events ahead</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Calendars</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Add the calendar&apos;s iCal address. In Google Calendar it is under Settings, then your calendar, then Secret address in iCal format. Nextcloud and Fastmail call it an export or subscription link, and a local .ics file works too. The address is read only and refreshed every few minutes, so changes in Google show up here on their own.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Name</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Work</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>iCal address</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Paste the address, then add it</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Add</source>
-      <translation type="unfinished">新增</translation>
-    </message>
-    <message>
-      <location line="+67"/>
-      <source>Agenda</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+4"/>
-      <source>Look ahead</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>How far the agenda and the calendar popout look for events</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>%1 days</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+33"/>
-      <source>Refresh</source>
-      <translation type="unfinished">重新整理</translation>
-    </message>
-    <message>
-      <location filename="../modules/bar/popouts/clock/CalendarPage.qml" line="+79"/>
+      <location filename="../modules/bar/popouts/clock/CalendarPage.qml" line="+81"/>
       <source>Today</source>
       <translation type="unfinished"/>
     </message>
@@ -4653,6 +4436,113 @@
       <location line="+0"/>
       <source>days</source>
       <translation type="unfinished"/>
+    </message>
+    <message>
+      <location filename="../modules/nexus/pages/services/CalendarPage.qml" line="+18"/>
+      <source>7 days</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>14 days</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>30 days</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <location line="+27"/>
+      <location line="+110"/>
+      <source>Calendar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-121"/>
+      <source>Reading calendars…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>%1: %2</source>
+      <translation>%1：%2</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>No calendar added yet</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Not read yet</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Updated %1 · %2 events ahead</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Calendars</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Add the calendar&apos;s iCal address. In Google Calendar it is under Settings, then your calendar, then Secret address in iCal format. Nextcloud and Fastmail call it an export or subscription link, and a local .ics file works too. The address is read only and refreshed every few minutes, so changes in Google show up here on their own.</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
+      <source>Name</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Work</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>iCal address</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+21"/>
+      <source>Paste the address, then add it</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Add</source>
+      <translation>新增</translation>
+    </message>
+    <message>
+      <location line="+67"/>
+      <source>Agenda</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>Look ahead</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>How far the agenda and the calendar popout look for events</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>%1 days</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+33"/>
+      <source>Refresh</source>
+      <translation>重新整理</translation>
     </message>
   </context>
   <context>
@@ -4776,7 +4666,7 @@
     <message>
       <location line="+13"/>
       <source>Recognize text</source>
-      <translation type="unfinished">識別文字</translation>
+      <translation>識別文字</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -4804,7 +4694,7 @@
     <message>
       <location filename="../modules/osd/floating/CardOsd.qml" line="+72"/>
       <source>Muted</source>
-      <translation type="unfinished">已靜音</translation>
+      <translation>已靜音</translation>
     </message>
     <message>
       <location line="+98"/>
@@ -5025,7 +4915,7 @@
     <message>
       <location line="+5"/>
       <source>Launcher</source>
-      <translation type="unfinished">啟動器</translation>
+      <translation>啟動器</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -5035,7 +4925,7 @@
     <message>
       <location line="+10"/>
       <source>Behavior</source>
-      <translation type="unfinished">行為</translation>
+      <translation>行為</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -5198,7 +5088,7 @@
       <location line="+12"/>
       <location line="+10"/>
       <source>Elements &amp; Modules</source>
-      <translation type="unfinished">元素與模組</translation>
+      <translation>元素與模組</translation>
     </message>
     <message>
       <location line="-326"/>
@@ -5316,7 +5206,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+41"/>
+      <location line="+42"/>
       <source>Clipboard history cleared</source>
       <translation>已清空剪貼簿歷史</translation>
     </message>
@@ -5326,38 +5216,38 @@
       <translation>清除剪貼簿歷史失敗</translation>
     </message>
     <message>
-      <location line="+139"/>
-      <location line="+127"/>
+      <location line="+141"/>
+      <location line="+129"/>
       <source>Log Out</source>
       <translation>登出</translation>
     </message>
     <message>
-      <location line="-119"/>
-      <location line="+128"/>
+      <location line="-121"/>
+      <location line="+130"/>
       <location filename="../modules/session/Content.qml" line="+24"/>
       <source>Sleep</source>
       <translation>睡眠</translation>
     </message>
     <message>
-      <location line="-120"/>
-      <location line="+129"/>
+      <location line="-122"/>
+      <location line="+131"/>
       <location filename="../modules/session/Content.qml" line="+2"/>
       <source>Restart</source>
       <translation>重啟</translation>
     </message>
     <message>
-      <location line="-119"/>
-      <location line="+128"/>
+      <location line="-121"/>
+      <location line="+130"/>
       <source>Shut Down</source>
       <translation>關機</translation>
     </message>
     <message>
-      <location line="-110"/>
+      <location line="-112"/>
       <source>Hello, %1</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+49"/>
+      <location line="+51"/>
       <source>Most used</source>
       <translation type="unfinished"/>
     </message>
@@ -5367,7 +5257,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+101"/>
+      <location line="+130"/>
       <source>Type &quot;%1&quot; for commands</source>
       <translation>輸入 &quot;%1&quot; 搜尋命令</translation>
     </message>
@@ -5394,17 +5284,17 @@
     <message>
       <location filename="../modules/session/Content.qml" line="-4"/>
       <source>Log out</source>
-      <translation type="unfinished">登出</translation>
+      <translation>登出</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Shut down</source>
-      <translation type="unfinished">關機</translation>
+      <translation>關機</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Hibernate</source>
-      <translation type="unfinished">休眠</translation>
+      <translation>休眠</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -5414,7 +5304,7 @@
     <message>
       <location line="+1"/>
       <source>Switch user</source>
-      <translation type="unfinished">切換使用者</translation>
+      <translation>切換使用者</translation>
     </message>
     <message>
       <location filename="../modules/sidebar/Content.qml" line="+114"/>
@@ -5498,9 +5388,9 @@
     <message>
       <location line="+2"/>
       <source>Try adding .lua files to
-  ~/.config/caelestia/animations/</source>
+~/.config/caelestia/animations/</source>
       <translation>嘗試將 .lua 檔案新增到
-  ~/.config/caelestia/animations/</translation>
+~/.config/caelestia/animations/</translation>
     </message>
   </context>
   <context>
@@ -5513,6 +5403,11 @@
     <message>
       <location line="+20"/>
       <source>Paste</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Create New</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -5605,7 +5500,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+3"/>
       <source>Icons</source>
       <translation type="unfinished"/>
     </message>
@@ -5661,12 +5556,17 @@
     </message>
     <message>
       <location line="+5"/>
-      <location line="+74"/>
+      <source>Create New</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <location line="+80"/>
       <source>Widgets</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-46"/>
+      <location line="-52"/>
       <source>Icon</source>
       <translation type="unfinished"/>
     </message>
@@ -5705,7 +5605,7 @@
   <context>
     <name>DashboardPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/DashboardPanel.qml" line="+21"/>
+      <location filename="../modules/nexus/pages/panels/DashboardPanel.qml" line="+22"/>
       <source>Circle</source>
       <translation>圓形</translation>
     </message>
@@ -5716,12 +5616,12 @@
     </message>
     <message>
       <location line="+5"/>
-      <location line="+82"/>
+      <location line="+185"/>
       <source>Pill</source>
       <translation>藥丸形</translation>
     </message>
     <message>
-      <location line="-77"/>
+      <location line="-180"/>
       <source>Diamond</source>
       <translation>菱形</translation>
     </message>
@@ -5766,13 +5666,33 @@
       <translation>12 邊曲奇形</translation>
     </message>
     <message>
+      <location line="+8"/>
+      <source>None</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <location line="+153"/>
+      <source>Custom media</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-148"/>
+      <source>Shapes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Vinyl</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
       <location line="+4"/>
-      <location line="+60"/>
       <source>Dashboard</source>
       <translation>儀表盤</translation>
     </message>
     <message>
-      <location line="-50"/>
+      <location line="+10"/>
       <source>General</source>
       <translation>常規</translation>
     </message>
@@ -5792,147 +5712,7 @@
       <translation>游標到達螢幕邊緣時顯示</translation>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Dashboard profile picture shape</source>
-      <translation>儀表盤個人資料圖片形狀</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Choose the shape of the profile picture on the dashboard</source>
-      <translation>選擇儀表盤上個人資料圖片的形狀</translation>
-    </message>
-    <message>
-      <location line="+17"/>
-      <source>Show clock seconds</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display seconds below the clock in the dashboard</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Tabs</source>
-      <translation>標籤頁</translation>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Media</source>
-      <translation>媒體</translation>
-    </message>
-    <message>
       <location line="+7"/>
-      <source>Performance</source>
-      <translation>效能</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Weather</source>
-      <translation>天氣</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Notes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Terminal</source>
-      <translation>終端</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Recolor media GIF</source>
-      <translation>重新著色媒體 GIF</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Apply system theme colors to the media GIF</source>
-      <translation>將系統主題色應用到媒體 GIF</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Material shapes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Replace the media GIF with audio-reactive material shapes</source>
-      <translation>用音訊響應的 Material 形狀替換媒體 GIF</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Ambient color mode</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Ambient glow is unavailable in light mode</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>Ambient light glow in media tab</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Ambient glow opacity</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Welcome splash</source>
-      <translation>歡迎啟動畫面</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Show a welcome message on the dashboard</source>
-      <translation>在儀表盤顯示歡迎訊息</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Performance widgets</source>
-      <translation>效能元件</translation>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Battery</source>
-      <translation>電池</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>GPU</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>CPU</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Memory</source>
-      <translation>記憶體</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Storage</source>
-      <translation>儲存</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Network</source>
-      <translation>網路</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Behavior</source>
-      <translation>行為</translation>
-    </message>
-    <message>
-      <location line="+3"/>
       <source>Hover trigger depth</source>
       <translation>懸停觸發深度</translation>
     </message>
@@ -5963,28 +5743,157 @@
     </message>
     <message>
       <location line="+11"/>
-      <source>Refresh</source>
-      <translation type="unfinished">重新整理</translation>
+      <source>Tabs</source>
+      <translation>標籤頁</translation>
     </message>
     <message>
-      <location line="+3"/>
-      <source>Media refresh</source>
+      <location line="+6"/>
+      <source>Tab settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>How often the media position updates (ms)</source>
+      <source>Visibility and options for configurable dashboard tabs</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+3"/>
+      <source>Dash</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Media</source>
+      <translation>媒體</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Performance</source>
+      <translation>效能</translation>
+    </message>
+    <message>
+      <location line="+28"/>
+      <location line="+98"/>
+      <location line="+46"/>
+      <source>Enable Tab</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-136"/>
+      <source>Profile picture shape</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+18"/>
+      <source>Show clock seconds</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Media player flair</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+20"/>
+      <source>Recolor custom media</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+10"/>
-      <source>System stats refresh</source>
+      <location line="+8"/>
+      <source>Media file</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+1"/>
-      <source>CPU, memory and GPU update interval (seconds)</source>
+      <location line="-7"/>
+      <source>Select a media file...</source>
       <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Media files (Images, GIFs, Videos)</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Welcome message</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+22"/>
+      <source>Ambient color glow</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Ambient color glow unavailable in light mode</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Glow opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <location line="+73"/>
+      <source>Update interval</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-72"/>
+      <source>Milliseconds</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+25"/>
+      <source>Battery</source>
+      <translation>電池</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>GPU</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>CPU</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Memory</source>
+      <translation>記憶體</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Storage</source>
+      <translation>儲存</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Network</source>
+      <translation>網路</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Seconds</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Weather</source>
+      <translation>天氣</translation>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Notes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Terminal</source>
+      <translation>終端</translation>
     </message>
   </context>
   <context>
@@ -6037,12 +5946,12 @@
     <message>
       <location line="+5"/>
       <source>Circle</source>
-      <translation type="unfinished">圓形</translation>
+      <translation>圓形</translation>
     </message>
     <message>
       <location line="+8"/>
       <source>Auto</source>
-      <translation type="unfinished">自動</translation>
+      <translation>自動</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -6091,27 +6000,12 @@
       <translation>有視窗開啟時隱藏歌詞</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Visualizer</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+43"/>
-      <source>Center gap</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Space left between the two halves of the visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+72"/>
-      <source>Right-click the desktop, choose Edit Plasma Widgets, then right-click the visualizer and choose Configure</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-115"/>
+      <location line="+3"/>
       <source>Troubleshooting</source>
       <translation type="unfinished"/>
     </message>
@@ -6146,7 +6040,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+15"/>
+      <source>Center gap</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Space left between the two halves of the visualizer</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>%1%</source>
       <translation type="unfinished"/>
     </message>
@@ -6196,7 +6100,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+1"/>
+      <source>Right-click the desktop, choose Edit Plasma Widgets, then right-click the visualizer and choose Configure</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Music snowfall</source>
       <translation type="unfinished"/>
     </message>
@@ -6229,7 +6138,7 @@
   <context>
     <name>DesktopContextMenu</name>
     <message>
-      <location filename="../modules/background/DesktopContextMenu.qml" line="+109"/>
+      <location filename="../modules/background/DesktopContextMenu.qml" line="+113"/>
       <source>Done Editing Widgets</source>
       <translation type="unfinished"/>
     </message>
@@ -6249,7 +6158,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+52"/>
+      <location line="+77"/>
       <source>Widgets</source>
       <translation type="unfinished"/>
     </message>
@@ -6269,7 +6178,7 @@
     <message>
       <location line="+0"/>
       <source>Open</source>
-      <translation type="unfinished">開放</translation>
+      <translation>開放</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -6279,12 +6188,12 @@
     <message>
       <location line="+9"/>
       <source>Unpin from dock</source>
-      <translation type="unfinished">從底座取消固定</translation>
+      <translation>從底座取消固定</translation>
     </message>
     <message>
       <location line="+0"/>
       <source>Pin to dock</source>
-      <translation type="unfinished">固定到底座</translation>
+      <translation>固定到底座</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -6385,7 +6294,7 @@
   <context>
     <name>DesktopIcons</name>
     <message>
-      <location filename="../modules/background/DesktopIcons.qml" line="+721"/>
+      <location filename="../modules/background/DesktopIcons.qml" line="+734"/>
       <location line="+3"/>
       <source>Group</source>
       <translation type="unfinished"/>
@@ -6406,6 +6315,16 @@
       <location line="+26"/>
       <location line="+4"/>
       <source>File operation failed</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+35"/>
+      <source>Could not create the folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Could not create the file</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -6452,37 +6371,27 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
-      <source>Show desktop icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Material You icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+65"/>
-      <source>Desktop icon size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Arrange icons automatically</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-112"/>
+      <location line="+1"/>
       <source>Turn off desktop icons, widgets and the wallpaper so Plasma&apos;s own desktop takes over</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+16"/>
+      <source>Show desktop icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Enable icons for Caelestia desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+21"/>
+      <location line="+20"/>
+      <source>Material You icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Override the KDE icon theme for desktop icons only</source>
       <translation type="unfinished"/>
     </message>
@@ -6507,12 +6416,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+24"/>
+      <location line="+23"/>
+      <source>Desktop icon size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Ctrl+scroll on the desktop also changes it</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+9"/>
+      <source>Arrange icons automatically</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Keep desktop icons packed; dragging one reorders the rest</source>
       <translation type="unfinished"/>
     </message>
@@ -6624,13 +6543,13 @@
     <message>
       <location line="+99"/>
       <source>G A M E   O V E R
-  Click to restart</source>
+Click to restart</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+12"/>
       <source>Y O U   W I N !
-  Now go touch grass</source>
+Now go touch grass</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -6642,7 +6561,7 @@
     <message>
       <location line="+14"/>
       <source>P A U S E D
-  Click to continue</source>
+Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -6729,7 +6648,7 @@
     <message>
       <location line="+4"/>
       <source>Left</source>
-      <translation type="unfinished">左</translation>
+      <translation>左</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -6739,7 +6658,7 @@
     <message>
       <location line="+4"/>
       <source>Right</source>
-      <translation type="unfinished">右</translation>
+      <translation>右</translation>
     </message>
     <message>
       <location line="+30"/>
@@ -6764,7 +6683,7 @@
     <message>
       <location line="+3"/>
       <source>Enabled</source>
-      <translation type="unfinished">已啟用</translation>
+      <translation>已啟用</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -6784,7 +6703,7 @@
     <message>
       <location line="+9"/>
       <source>Scale</source>
-      <translation type="unfinished">縮放</translation>
+      <translation>縮放</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -6814,7 +6733,7 @@
     <message>
       <location line="+8"/>
       <source>Input</source>
-      <translation type="unfinished">輸入</translation>
+      <translation>輸入</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -6896,29 +6815,248 @@
   <context>
     <name>DockPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/DockPanel.qml" line="+17"/>
+      <location filename="../modules/nexus/pages/panels/DockPanel.qml" line="+22"/>
+      <source>Panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+3"/>
+      <source>Dock</source>
+      <translation>底座</translation>
+    </message>
+    <message>
+      <location line="+16"/>
+      <source>Dock Panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Independent floating dock panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+14"/>
+      <source>Dock panel settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Bar Dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Embedded dock inside the taskbar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+16"/>
+      <source>Bar dock background</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Shared Settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Window Management</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Grouping, workspace filtering, and hover previews</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+3"/>
+      <location line="+65"/>
+      <location line="+43"/>
+      <location line="+92"/>
+      <source>Reset Panel and Bar settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-200"/>
+      <location line="+65"/>
+      <location line="+43"/>
+      <location line="+92"/>
+      <source>Reset %1 settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-183"/>
+      <source>Window grouping</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Filter by current desktop</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Show apps from all monitors</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Preview on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Preview window on desktop</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Icons &amp; Launcher</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Icon sizing and launcher button</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+20"/>
+      <source>Icon size</source>
+      <translation>圖示大小</translation>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Show app launcher icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Appearance &amp; Magnification</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Magnification, indicators, badges, and theme coloring</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+21"/>
+      <source>Icon magnification on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Maximum magnification</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Launch animation style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
+      <source>Running indicator style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
+      <source>Show unread badges</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Recolor icons</source>
+      <translation>重新著色圖示</translation>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Display text label next to each dock application icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+20"/>
+      <source>Show labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+16"/>
+      <source>Label size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
+      <source>Fixed label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <source>Maximum label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+11"/>
+      <source>Sync pinned apps</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Share the same pinned applications list between Dock Panel and Bar Dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+29"/>
+      <source>Unlink Panel and Bar settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Link Panel and Bar settings</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>DockPanelSettings</name>
+    <message>
+      <location filename="../modules/nexus/pages/panels/DockPanelSettings.qml" line="+17"/>
       <source>Bottom</source>
-      <translation type="unfinished">底部</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
       <source>Top</source>
-      <translation type="unfinished">頂部</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
       <source>Left</source>
-      <translation type="unfinished">左</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
       <source>Right</source>
-      <translation type="unfinished">右</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+8"/>
       <source>Center</source>
-      <translation type="unfinished">居中</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+5"/>
@@ -6931,52 +7069,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Pill / Dash</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Dot</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Line / Bar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>None</source>
-      <translation type="unfinished">無</translation>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Application name</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Window title</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+4"/>
-      <source>Dock</source>
-      <translation type="unfinished">底座</translation>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>General</source>
-      <translation type="unfinished">常規</translation>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Enable dock panel</source>
+      <source>Dock panel settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+11"/>
       <source>Position &amp; Alignment</source>
       <translation type="unfinished"/>
     </message>
@@ -6993,7 +7091,7 @@
     <message>
       <location line="+14"/>
       <source>Alignment</source>
-      <translation type="unfinished">對齊方式</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
@@ -7016,17 +7114,27 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
+      <source>Intelligent auto-hide</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Only hide the dock when an open window overlaps its area</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
       <source>Dodge focused window only</source>
-      <translation type="unfinished">僅避開聚焦的視窗</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+1"/>
+      <source>Only hide when the focused window overlaps the dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
       <source>Reveal on mouse hover</source>
       <translation type="unfinished"/>
     </message>
@@ -7048,7 +7156,7 @@
     <message>
       <location line="+12"/>
       <source>Drag threshold</source>
-      <translation type="unfinished">拖拽閾值</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
@@ -7061,38 +7169,8 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
-      <source>Window Management</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Window grouping</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>How multiple windows of the same app share a dock icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Filter by current desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Only show applications and windows belonging to the active virtual workspace</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Preview window on desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
+      <source>Keep maximized windows out of the dock&apos;s area</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -7136,13 +7214,8 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
-      <source>Icon size</source>
-      <translation type="unfinished">圖示大小</translation>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Size of application icons in the dock</source>
+      <source>Thickness of the dock</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -7151,7 +7224,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+1"/>
+      <source>Gap between the dock pill and the screen edge</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
       <source>Inner padding</source>
       <translation type="unfinished"/>
     </message>
@@ -7170,186 +7248,6 @@
       <source>Distance between adjacent icons</source>
       <translation type="unfinished"/>
     </message>
-    <message>
-      <location line="+11"/>
-      <source>Appearance &amp; Magnification</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Icon magnification on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-244"/>
-      <source>A dock of its own, separate from the taskbar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+53"/>
-      <source>Intelligent auto-hide</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Only hide when the focused window overlaps the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+44"/>
-      <source>Keep maximized windows out of the dock&apos;s area</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Preview on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+49"/>
-      <source>Thickness of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+22"/>
-      <source>Gap between the dock pill and the screen edge</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+37"/>
-      <source>Smoothly magnify icons and their neighbors under the mouse pointer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Maximum magnification</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Peak scale multiplier for hovered dock icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Launch animation style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Animation or indicator style when an application is launching</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Running indicator style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Visual shape for active and running application indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Show running indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display pips or bars below running applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show unread badges</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display notification count, progress, and urgency badges on app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show app launcher icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display an application launcher button directly on the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Recolor icons</source>
-      <translation type="unfinished">重新著色圖示</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Apply system theme palette colors to monochrome and app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Show labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display text label next to each dock application icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Label size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Font size in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Fixed label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Use a uniform fixed width instead of adapting to text length</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fixed width in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Maximum label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Maximum width cap in pixels before truncating with ellipsis</source>
-      <translation type="unfinished"/>
-    </message>
   </context>
   <context>
     <name>DockSharedSettings</name>
@@ -7364,17 +7262,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
-      <source>Orbiting Satellite</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-5"/>
+      <location line="+5"/>
       <source>Breathing glow / aura</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+5"/>
+      <source>Orbiting Satellite</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Pulsing wave dots</source>
       <translation type="unfinished"/>
     </message>
@@ -7393,13 +7291,44 @@
       <source>No grouping</source>
       <translation type="unfinished"/>
     </message>
+    <message>
+      <location line="+8"/>
+      <location line="+33"/>
+      <source>None</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-28"/>
+      <source>Application name</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Window title</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Pill / Dash</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Dot</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Line / Bar</source>
+      <translation type="unfinished"/>
+    </message>
   </context>
   <context>
     <name>DrawerConfirmModal</name>
     <message>
       <location filename="../modules/utilities/DrawerConfirmModal.qml" line="+45"/>
       <source>Cancel</source>
-      <translation type="unfinished">取消</translation>
+      <translation>取消</translation>
     </message>
   </context>
   <context>
@@ -7422,7 +7351,7 @@
     <message>
       <location line="+6"/>
       <source>Cancel</source>
-      <translation type="unfinished">取消</translation>
+      <translation>取消</translation>
     </message>
   </context>
   <context>
@@ -7455,7 +7384,7 @@
     <message>
       <location line="+7"/>
       <source>Done</source>
-      <translation type="unfinished">完成</translation>
+      <translation>完成</translation>
     </message>
   </context>
   <context>
@@ -7597,7 +7526,7 @@
       <location line="+6"/>
       <location line="+6"/>
       <source>Unavailable</source>
-      <translation type="unfinished">不可用</translation>
+      <translation>不可用</translation>
     </message>
     <message>
       <location line="-20"/>
@@ -7707,7 +7636,7 @@
     <message>
       <location filename="../modules/osd/floating/FloatingOsd.qml" line="+28"/>
       <source>Volume</source>
-      <translation type="unfinished">音量</translation>
+      <translation>音量</translation>
     </message>
   </context>
   <context>
@@ -7806,7 +7735,7 @@
     <message>
       <location line="+19"/>
       <source>Add</source>
-      <translation type="unfinished">新增</translation>
+      <translation>新增</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -7852,7 +7781,7 @@
     <message>
       <location line="+31"/>
       <source>Open</source>
-      <translation type="unfinished">開放</translation>
+      <translation>開放</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -7885,7 +7814,7 @@
     <message>
       <location line="+27"/>
       <source>Monospace font</source>
-      <translation type="unfinished">等寬字型</translation>
+      <translation>等寬字型</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -7905,7 +7834,7 @@
     <message>
       <location line="+1"/>
       <source>Apply</source>
-      <translation type="unfinished">應用</translation>
+      <translation>應用</translation>
     </message>
     <message>
       <location line="+25"/>
@@ -8021,7 +7950,7 @@
     <message>
       <location line="+5"/>
       <source>Animations</source>
-      <translation type="unfinished">動畫</translation>
+      <translation>動畫</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -8300,7 +8229,7 @@
     <message>
       <location line="+0"/>
       <source>Delete</source>
-      <translation type="unfinished">刪除</translation>
+      <translation>刪除</translation>
     </message>
     <message>
       <location line="+37"/>
@@ -8340,7 +8269,7 @@
     <message>
       <location line="+0"/>
       <source>Clear all</source>
-      <translation type="unfinished">全部清除</translation>
+      <translation>全部清除</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -8389,7 +8318,7 @@
     <message>
       <location line="+0"/>
       <source>Off</source>
-      <translation type="unfinished">關閉</translation>
+      <translation>關閉</translation>
     </message>
     <message>
       <location line="+12"/>
@@ -8404,7 +8333,7 @@
     <message>
       <location line="+11"/>
       <source>Password</source>
-      <translation type="unfinished">密碼</translation>
+      <translation>密碼</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -8419,12 +8348,12 @@
     <message>
       <location line="+28"/>
       <source>Cancel</source>
-      <translation type="unfinished">取消</translation>
+      <translation>取消</translation>
     </message>
     <message>
       <location line="+21"/>
       <source>Save</source>
-      <translation type="unfinished">儲存</translation>
+      <translation>儲存</translation>
     </message>
   </context>
   <context>
@@ -8593,7 +8522,7 @@
     <message>
       <location line="+62"/>
       <source>XKB supports only 4 layouts at a time</source>
-      <translation type="unfinished">XKB 同時最多支援 4 種佈局</translation>
+      <translation>XKB 同時最多支援 4 種佈局</translation>
     </message>
   </context>
   <context>
@@ -8629,7 +8558,7 @@
     <message>
       <location line="+15"/>
       <source>Cancel</source>
-      <translation type="unfinished">取消</translation>
+      <translation>取消</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -8687,14 +8616,13 @@
     <message>
       <location line="+8"/>
       <source>Settings</source>
-      <translation type="unfinished">設定</translation>
+      <translation>設定</translation>
     </message>
   </context>
   <context>
     <name>KeepAwakeWidget</name>
     <message>
       <location filename="../modules/bar/components/KeepAwakeWidget.qml" line="+24"/>
-      <location line="+0"/>
       <source>Keep awake</source>
       <translation type="unfinished"/>
     </message>
@@ -8759,66 +8687,66 @@
     </message>
     <message>
       <location line="+1"/>
-      <location line="+322"/>
+      <location line="+314"/>
       <source>Monocle</source>
       <translation>單片鏡</translation>
     </message>
     <message>
-      <location line="-321"/>
-      <location line="+314"/>
+      <location line="-313"/>
+      <location line="+306"/>
       <source>Floating</source>
       <translation>浮動</translation>
     </message>
     <message>
-      <location line="-313"/>
-      <location line="+327"/>
+      <location line="-305"/>
+      <location line="+319"/>
       <source>Quarter</source>
       <translation>四分之一</translation>
     </message>
     <message>
-      <location line="-326"/>
-      <location line="+340"/>
+      <location line="-318"/>
+      <location line="+332"/>
       <source>Spread</source>
       <translation>鋪開</translation>
     </message>
     <message>
-      <location line="-339"/>
-      <location line="+346"/>
+      <location line="-331"/>
+      <location line="+338"/>
       <source>Stacked</source>
       <translation>堆疊</translation>
     </message>
     <message>
-      <location line="-345"/>
-      <location line="+352"/>
+      <location line="-337"/>
+      <location line="+344"/>
       <source>Stair</source>
       <translation>階梯</translation>
     </message>
     <message>
-      <location line="-351"/>
-      <location line="+379"/>
+      <location line="-343"/>
+      <location line="+371"/>
       <source>Columns</source>
       <translation>列</translation>
     </message>
     <message>
-      <location line="-378"/>
-      <location line="+357"/>
+      <location line="-370"/>
+      <location line="+349"/>
       <source>Three Column</source>
       <translation>三列</translation>
     </message>
     <message>
-      <location line="-356"/>
-      <location line="+328"/>
+      <location line="-348"/>
+      <location line="+320"/>
       <source>Spiral</source>
       <translation>螺旋</translation>
     </message>
     <message>
-      <location line="-327"/>
-      <location line="+362"/>
+      <location line="-319"/>
+      <location line="+354"/>
       <source>Tile</source>
       <translation>平鋪</translation>
     </message>
     <message>
-      <location line="-343"/>
+      <location line="-335"/>
       <location line="+78"/>
       <source>Window Tiling</source>
       <translation>視窗平鋪</translation>
@@ -8864,32 +8792,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+60"/>
-      <source>Gap between windows</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+46"/>
-      <source>Ignored window classes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Comma-separated window classes to leave untiled</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-133"/>
+      <location line="+1"/>
       <source>Enable the magic lamp effect when minimizing windows</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+40"/>
+      <location line="+34"/>
       <source>Gaps</source>
       <translation>間距</translation>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+16"/>
+      <source>Gap between windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Space between tiled windows</source>
       <translation>平鋪視窗之間的間距</translation>
     </message>
@@ -8934,12 +8852,22 @@
       <translation>距螢幕右邊緣的距離</translation>
     </message>
     <message>
-      <location line="+29"/>
+      <location line="+9"/>
+      <source>Ignored window classes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+21"/>
       <source>Window Classes</source>
       <translation>視窗類</translation>
     </message>
     <message>
-      <location line="+37"/>
+      <location line="+7"/>
+      <source>Comma-separated window classes to leave untiled</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+30"/>
       <source>Enabled Layouts</source>
       <translation>已啟用的佈局</translation>
     </message>
@@ -9260,7 +9188,7 @@
     <message>
       <location filename="../modules/nexus/pages/panels/LauncherPanel.qml" line="+22"/>
       <source>Default</source>
-      <translation type="unfinished">預設</translation>
+      <translation>預設</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -9270,7 +9198,7 @@
     <message>
       <location line="+5"/>
       <source>Compact</source>
-      <translation type="unfinished">緊湊模式</translation>
+      <translation>緊湊模式</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -9311,6 +9239,16 @@
       <location line="+3"/>
       <source>Enabled</source>
       <translation>已啟用</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Open at OS logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open the launcher anchored to the OS logo button position</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+7"/>
@@ -9355,7 +9293,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+5"/>
+      <source>Alternative logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Use the Caelestia logo or a custom image instead of your distribution&apos;s logo</source>
       <translation>使用 Caelestia 標誌或自定義圖片代替發行版標誌</translation>
     </message>
@@ -9370,7 +9313,17 @@
       <translation>從本地檔案中選擇圖片</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+6"/>
+      <source>Custom logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <source>KDE icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Pick an icon from your system theme</source>
       <translation>從你的系統主題中選擇圖示</translation>
     </message>
@@ -9385,7 +9338,12 @@
       <translation>將 Material You 強調色應用到你的自定義標誌</translation>
     </message>
     <message>
-      <location line="+28"/>
+      <location line="+13"/>
+      <source>Logo size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
       <source>Show on hover</source>
       <translation>懸停顯示</translation>
     </message>
@@ -9405,7 +9363,12 @@
       <translation>搜尋為空時瀏覽應用</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Show the categorized app grid in the launcher when the search field is empty</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Search the system with KRunner</source>
       <translation type="unfinished"/>
     </message>
@@ -9440,32 +9403,7 @@
       <translation>顯示電源選單</translation>
     </message>
     <message>
-      <location line="-136"/>
-      <source>Alternative logo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+30"/>
-      <source>Custom logo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>KDE icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+35"/>
-      <source>Logo size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Show the categorized app grid in the launcher when the search field is empty</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
+      <location line="+1"/>
       <source>Shutdown, sleep, logout, and restart from the launcher</source>
       <translation type="unfinished"/>
     </message>
@@ -9568,12 +9506,17 @@
   <context>
     <name>LibraryAndCommunityPage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/LibraryAndCommunityPage.qml" line="+37"/>
+      <location filename="../modules/nexus/pages/wallandstyle/LibraryAndCommunityPage.qml" line="+38"/>
       <source>Library &amp; Components</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+9"/>
+      <source>Online sources</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
       <source>Wallhaven</source>
       <translation type="unfinished"/>
     </message>
@@ -9583,7 +9526,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
       <source>Online Wallpapers</source>
       <translation type="unfinished"/>
     </message>
@@ -9594,16 +9537,16 @@
     </message>
     <message>
       <location line="+8"/>
-      <source>Library Management</source>
+      <source>Library management</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+1"/>
+      <location line="+3"/>
       <source>Troubleshooting</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+6"/>
       <source>Tags &amp; Filters</source>
       <translation type="unfinished"/>
     </message>
@@ -9613,7 +9556,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+8"/>
       <source>Open skwd-wall</source>
       <translation type="unfinished"/>
     </message>
@@ -9628,7 +9571,7 @@
     <message>
       <location filename="../modules/nexus/pages/panels/taskbar/LibraryPane.qml" line="+137"/>
       <source>Library</source>
-      <translation type="unfinished">庫</translation>
+      <translation>庫</translation>
     </message>
     <message>
       <location line="+30"/>
@@ -10028,12 +9971,12 @@
   <context>
     <name>LyricList</name>
     <message>
-      <location filename="../modules/dashboard/media/LyricList.qml" line="+209"/>
+      <location filename="../modules/dashboard/media/LyricList.qml" line="+216"/>
       <source>Loading lyrics...</source>
       <translation>載入歌詞中...</translation>
     </message>
     <message>
-      <location line="+32"/>
+      <location line="+36"/>
       <source>No lyrics found</source>
       <translation>未找到歌詞</translation>
     </message>
@@ -10175,19 +10118,62 @@
   <context>
     <name>Media</name>
     <message>
-      <location filename="../modules/bar/components/Media.qml" line="+24"/>
+      <location filename="../modules/bar/components/Media.qml" line="+28"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+36"/>
       <location filename="../modules/dashboard/Media.qml" line="+161"/>
       <source>Nothing playing</source>
       <translation>無播放內容</translation>
     </message>
     <message>
-      <location filename="../modules/bar/popouts/Media.qml" line="+69"/>
-      <location filename="../modules/dashboard/dash/Media.qml" line="+108"/>
+      <location line="+2"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+3"/>
+      <location line="+108"/>
+      <location filename="../modules/dashboard/dash/Media.qml" line="+111"/>
       <source>No media</source>
       <translation>無媒體</translation>
     </message>
     <message>
-      <location filename="../modules/dashboard/dash/Media.qml" line="+0"/>
+      <location line="+184"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+201"/>
+      <source>Previous</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+12"/>
+      <source>Pause</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+0"/>
+      <source>Play</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <location filename="../modules/bar/popouts/Media.qml" line="+11"/>
+      <source>Next</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location filename="../modules/bar/popouts/Media.qml" line="-331"/>
+      <location filename="../modules/dashboard/dash/Media.qml" line="+28"/>
+      <source>Unknown artist</source>
+      <translation>未知藝術家</translation>
+    </message>
+    <message>
+      <location line="+294"/>
+      <source>Shuffle</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+49"/>
+      <source>Repeat</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location filename="../modules/dashboard/dash/Media.qml" line="-28"/>
       <source>Unknown title</source>
       <translation>未知標題</translation>
     </message>
@@ -10195,11 +10181,6 @@
       <location line="+14"/>
       <source>Unknown album</source>
       <translation>未知專輯</translation>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Unknown artist</source>
-      <translation>未知藝術家</translation>
     </message>
     <message>
       <location filename="../modules/dashboard/Media.qml" line="+5"/>
@@ -10212,7 +10193,7 @@
     <message>
       <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/MediaCard.qml" line="+76"/>
       <source>Nothing playing</source>
-      <translation type="unfinished">無播放內容</translation>
+      <translation>無播放內容</translation>
     </message>
     <message>
       <location line="+9"/>
@@ -10225,12 +10206,12 @@
     <message>
       <location filename="../modules/background/desktopicons/widgets/MediaWidget.qml" line="+38"/>
       <source>Nothing playing</source>
-      <translation type="unfinished">無播放內容</translation>
+      <translation>無播放內容</translation>
     </message>
     <message>
       <location line="+85"/>
       <source>Unknown title</source>
-      <translation type="unfinished">未知標題</translation>
+      <translation>未知標題</translation>
     </message>
   </context>
   <context>
@@ -10256,6 +10237,19 @@
     <message>
       <location filename="../components/controls/Menu.qml" line="+147"/>
       <source>(Recommended)</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>MultiTabRow</name>
+    <message>
+      <location filename="../modules/nexus/common/MultiTabRow.qml" line="+22"/>
+      <source>Reset all settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Reset %1 settings</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -10295,7 +10289,7 @@
       <translation>MAC 地址</translation>
     </message>
     <message>
-      <location line="+61"/>
+      <location line="+64"/>
       <source>Network</source>
       <translation>網路</translation>
     </message>
@@ -10322,12 +10316,12 @@
     <message>
       <location line="+301"/>
       <source>Disconnect</source>
-      <translation type="unfinished">斷開</translation>
+      <translation>斷開</translation>
     </message>
     <message>
       <location line="+0"/>
       <source>Connect</source>
-      <translation type="unfinished">連線</translation>
+      <translation>連線</translation>
     </message>
     <message>
       <location line="+226"/>
@@ -10407,15 +10401,10 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Unavailable</source>
-      <translation type="unfinished">不可用</translation>
+      <translation>不可用</translation>
     </message>
     <message>
-      <location line="+6"/>
-      <source>Behavior</source>
-      <translation type="unfinished">行為</translation>
-    </message>
-    <message>
-      <location line="-35"/>
+      <location line="-29"/>
       <source>Security</source>
       <translation>安全性</translation>
     </message>
@@ -10450,7 +10439,12 @@
       <translation>MAC 地址</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+7"/>
+      <source>Behavior</source>
+      <translation>行為</translation>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Connect automatically</source>
       <translation>自動連線</translation>
     </message>
@@ -10629,7 +10623,7 @@
     <message>
       <location line="+9"/>
       <source>Advanced</source>
-      <translation type="unfinished">高階</translation>
+      <translation>高階</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -10649,6 +10643,54 @@
     <message>
       <location line="+1"/>
       <source>Install plasma-desktop to set the system proxy</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>NewFileTemplates</name>
+    <message>
+      <location filename="../services/NewFileTemplates.qml" line="+21"/>
+      <source>Folder…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>New Folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Text File…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Text File</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Empty File…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Empty File</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>HTML File…</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>HTML File</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+52"/>
+      <source>New Document</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -10680,7 +10722,7 @@
     <message>
       <location filename="../modules/nexus/common/NexusDialog.qml" line="+22"/>
       <source>Cancel</source>
-      <translation type="unfinished">取消</translation>
+      <translation>取消</translation>
     </message>
   </context>
   <context>
@@ -10747,7 +10789,6 @@
     <message>
       <location filename="../modules/dashboard/NotesTab.qml" line="+380"/>
       <location line="+371"/>
-      <location line="+0"/>
       <source>Untitled</source>
       <translation type="unfinished"/>
     </message>
@@ -10798,7 +10839,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+249"/>
+      <location line="+131"/>
+      <source>Edited %1</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+118"/>
       <source>Title</source>
       <translation type="unfinished"/>
     </message>
@@ -10808,27 +10854,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+95"/>
-      <source>Your notes are saved as markdown files</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+54"/>
-      <source>Note deleted</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Undo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-421"/>
-      <source>Edited %1</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+265"/>
+      <location line="+12"/>
       <source>1 word</source>
       <translation type="unfinished"/>
     </message>
@@ -10840,6 +10866,21 @@
     <message>
       <location line="+76"/>
       <source>Select a note or create one</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Your notes are saved as markdown files</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+54"/>
+      <source>Note deleted</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+19"/>
+      <source>Undo</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -10883,7 +10924,7 @@
     <message>
       <location line="+18"/>
       <source>Clear all</source>
-      <translation type="unfinished">全部清除</translation>
+      <translation>全部清除</translation>
     </message>
     <message>
       <location line="+30"/>
@@ -10911,7 +10952,7 @@
       <location line="+4"/>
       <location line="+5"/>
       <source>now</source>
-      <translation type="unfinished">剛剛</translation>
+      <translation>剛剛</translation>
     </message>
     <message>
       <location line="-4"/>
@@ -10957,7 +10998,7 @@
     <message>
       <location filename="../modules/notifications/Notification.qml" line="+49"/>
       <source>Notifications off</source>
-      <translation type="unfinished">通知已關閉</translation>
+      <translation>通知已關閉</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -11048,7 +11089,12 @@
       <translation>右下</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+6"/>
+      <source>Notification Behavior</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
       <source>Display</source>
       <translation>顯示</translation>
     </message>
@@ -11083,14 +11129,9 @@
       <translation>通知彈窗出現的位置</translation>
     </message>
     <message>
-      <location line="-30"/>
-      <source>Notification Behavior</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+38"/>
+      <location line="+8"/>
       <source>Behavior</source>
-      <translation type="unfinished">行為</translation>
+      <translation>行為</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -11215,7 +11256,7 @@
     <message>
       <location line="+7"/>
       <source>Muted notification apps</source>
-      <translation type="unfinished">已靜音通知的應用</translation>
+      <translation>已靜音通知的應用</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11310,7 +11351,7 @@
   <context>
     <name>NotificationsPage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/NotificationsPage.qml" line="+9"/>
+      <location filename="../modules/nexus/pages/services/NotificationsPage.qml" line="+10"/>
       <source>Notifications</source>
       <translation>通知</translation>
     </message>
@@ -11436,7 +11477,7 @@
     <message>
       <location filename="../modules/osd/OsdFunctions.qml" line="+36"/>
       <source>Volume</source>
-      <translation type="unfinished">音量</translation>
+      <translation>音量</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -11446,13 +11487,19 @@
     <message>
       <location line="+2"/>
       <source>Brightness</source>
-      <translation type="unfinished">亮度</translation>
+      <translation>亮度</translation>
     </message>
   </context>
   <context>
     <name>OsdPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/OsdPanel.qml" line="+24"/>
+      <location filename="../modules/nexus/pages/panels/OsdPanel.qml" line="+19"/>
+      <location line="+33"/>
+      <source>Default</source>
+      <translation>預設</translation>
+    </message>
+    <message>
+      <location line="-28"/>
       <source>Pill / Dynamic Island</source>
       <translation type="unfinished"/>
     </message>
@@ -11462,7 +11509,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+5"/>
+      <source>Radial dial</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Elevated Card</source>
       <translation type="unfinished"/>
     </message>
@@ -11472,18 +11524,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-25"/>
-      <location line="+33"/>
-      <source>Default</source>
-      <translation type="unfinished">預設</translation>
-    </message>
-    <message>
-      <location line="-18"/>
-      <source>Radial dial</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+23"/>
+      <location line="+13"/>
       <source>Fast</source>
       <translation type="unfinished"/>
     </message>
@@ -11495,17 +11536,17 @@
     <message>
       <location line="+8"/>
       <source>Bottom Center</source>
-      <translation type="unfinished">底部居中</translation>
+      <translation>底部居中</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Top Center</source>
-      <translation type="unfinished">頂部居中</translation>
+      <translation>頂部居中</translation>
     </message>
     <message>
       <location line="+5"/>
       <source>Center</source>
-      <translation type="unfinished">居中</translation>
+      <translation>居中</translation>
     </message>
     <message>
       <location line="+5"/>
@@ -11565,7 +11606,7 @@
     <message>
       <location line="+3"/>
       <source>Enabled</source>
-      <translation type="unfinished">已啟用</translation>
+      <translation>已啟用</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11575,7 +11616,7 @@
     <message>
       <location line="+7"/>
       <source>Volume</source>
-      <translation type="unfinished">音量</translation>
+      <translation>音量</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11595,7 +11636,7 @@
     <message>
       <location line="+7"/>
       <source>Brightness</source>
-      <translation type="unfinished">亮度</translation>
+      <translation>亮度</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11645,7 +11686,7 @@
     <message>
       <location line="+3"/>
       <source>Show on hover</source>
-      <translation type="unfinished">懸停顯示</translation>
+      <translation>懸停顯示</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -11682,7 +11723,7 @@
       <location line="+12"/>
       <location line="+13"/>
       <source>Volume</source>
-      <translation type="unfinished">音量</translation>
+      <translation>音量</translation>
     </message>
     <message>
       <location line="+26"/>
@@ -11855,17 +11896,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+24"/>
-      <source>Blur the overview wallpaper</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+78"/>
-      <source>How fast the window grid fades</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-86"/>
+      <location line="+16"/>
       <source>Disable wallpaper blur</source>
       <translation>停用桌布模糊</translation>
     </message>
@@ -11880,7 +11911,12 @@
       <translation>啟用概覽模糊</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Blur the overview wallpaper</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Ambient color mode</source>
       <translation type="unfinished"/>
     </message>
@@ -11949,18 +11985,28 @@
       <source>Grid fade speed</source>
       <translation>網格淡入淡出速度</translation>
     </message>
+    <message>
+      <location line="+1"/>
+      <source>How fast the window grid fades</source>
+      <translation type="unfinished"/>
+    </message>
   </context>
   <context>
     <name>PageCompRegistry</name>
     <message>
       <location filename="../modules/nexus/PageCompRegistry.qml" line="+34"/>
       <source>Appearance</source>
-      <translation type="unfinished">外觀</translation>
+      <translation>外觀</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+2"/>
+      <source>Wallpapers, colors, typography, effects</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Wallpapers</source>
-      <translation type="unfinished">桌布</translation>
+      <translation>桌布</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -11968,7 +12014,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Local wallpapers, online sources, and collections</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Wallpaper Category</source>
       <translation type="unfinished"/>
     </message>
@@ -11995,7 +12046,7 @@
     <message>
       <location line="+7"/>
       <source>Wallpaper Settings</source>
-      <translation type="unfinished">桌布設定</translation>
+      <translation>桌布設定</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12003,34 +12054,54 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+55"/>
-      <source>Lock Screen</source>
-      <translation type="unfinished">鎖屏</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Wallpaper sync and lock screen settings</source>
+      <location line="+0"/>
+      <source>Wallpaper scaling, recoloring, video playback, and slideshows</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-49"/>
-      <source>Colors</source>
-      <translation type="unfinished">顏色</translation>
+      <location line="+1"/>
+      <source>Wallpaper engine, scaling, slideshow timing, and video playback</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+3"/>
+      <location line="+7"/>
+      <source>Colors</source>
+      <translation>顏色</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Scheme, accent color, and contrast</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Material You color palette, scheme styles, and accent colors</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
       <source>Advanced Colors</source>
-      <translation type="unfinished">高階顏色</translation>
+      <translation>高階顏色</translation>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+8"/>
+      <source>Typography</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>%1% text, %2% spacing</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Fonts, the monospace font, and the shell&apos;s text, spacing and padding scales</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Theme &amp; Effects</source>
-      <translation type="unfinished">主題與效果</translation>
+      <translation>主題與效果</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12038,10 +12109,15 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Blur, opacity, pitch black bezel mode, and corner radius</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <location line="+121"/>
       <source>Performance</source>
-      <translation type="unfinished">效能</translation>
+      <translation>效能</translation>
     </message>
     <message>
       <location line="-119"/>
@@ -12059,13 +12135,33 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Lock Screen</source>
+      <translation>鎖屏</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Wallpaper sync and lock screen settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Lock screen wallpaper sync and fingerprint unlock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
       <location line="+7"/>
       <source>Desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="-5"/>
+      <source>Desktop, icons, tiling, overview</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Disabled (Plasma)</source>
       <translation type="unfinished"/>
     </message>
@@ -12087,22 +12183,37 @@
     <message>
       <location line="+7"/>
       <source>Desktop Addons</source>
-      <translation type="unfinished">桌面元件</translation>
+      <translation>桌面元件</translation>
     </message>
     <message>
-      <location line="+3"/>
+      <location line="+2"/>
+      <source>Visualizer, auto-hide, styling</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Audio visualizer, wallpaper clock, auto-hide, and desktop widgets</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+8"/>
+      <source>Right-click menu</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Configure desktop right click menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+1"/>
+      <source>Desktop context menu entries, actions, and tools</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
       <source>Window Tiling</source>
-      <translation type="unfinished">視窗平鋪</translation>
+      <translation>視窗平鋪</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12114,7 +12225,7 @@
       <location line="+10"/>
       <location line="+19"/>
       <location line="+38"/>
-      <location line="+10"/>
+      <location line="+12"/>
       <location line="+10"/>
       <location line="+10"/>
       <location line="+10"/>
@@ -12125,97 +12236,32 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-200"/>
+      <location line="-202"/>
       <source>Automatic window tiling, Krohnkite layout rules, and floating exceptions</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+26"/>
-      <source>Dashboard</source>
-      <translation type="unfinished">儀表盤</translation>
+      <location line="+7"/>
+      <source>Overview</source>
+      <translation>概覽</translation>
     </message>
     <message>
-      <location line="-17"/>
+      <location line="+2"/>
       <location line="+19"/>
-      <location line="+48"/>
+      <location line="+50"/>
       <location line="+10"/>
       <location line="+10"/>
       <location line="+104"/>
       <source>Enabled</source>
-      <translation type="unfinished">已啟用</translation>
+      <translation>已啟用</translation>
     </message>
     <message>
-      <location line="-349"/>
-      <source>Wallpapers, colors, typography, effects</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Local wallpapers, online sources, and collections</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
-      <source>Wallpaper scaling, recoloring, video playback, and slideshows</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Wallpaper engine, scaling, slideshow timing, and video playback</source>
+      <location line="-192"/>
+      <source>Window overview, workspace thumbnails, and gesture hot corners</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source>Scheme, accent color, and contrast</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Typography</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>%1% text, %2% spacing</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fonts, the monospace font, and the shell&apos;s text, spacing and padding scales</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Blur, opacity, pitch black bezel mode, and corner radius</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Lock screen wallpaper sync and fingerprint unlock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+11"/>
-      <source>Desktop, icons, tiling, overview</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+17"/>
-      <source>Visualizer, auto-hide, styling</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Desktop context menu entries, actions, and tools</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+30"/>
       <source>Panels</source>
       <translation type="unfinished"/>
     </message>
@@ -12225,14 +12271,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+5"/>
+      <source>Dashboard</source>
+      <translation>儀表盤</translation>
+    </message>
+    <message>
+      <location line="+3"/>
       <source>Performance monitor, media visualizer, and dashboard clock widgets</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+7"/>
       <source>Taskbar</source>
-      <translation type="unfinished">工作列</translation>
+      <translation>工作列</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12258,12 +12309,12 @@
     <message>
       <location line="+4"/>
       <source>Components</source>
-      <translation type="unfinished">元件</translation>
+      <translation>元件</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Workspaces</source>
-      <translation type="unfinished">工作區</translation>
+      <translation>工作區</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12273,12 +12324,12 @@
     <message>
       <location line="+1"/>
       <source>Greeter</source>
-      <translation type="unfinished">歡迎器</translation>
+      <translation>歡迎器</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tray</source>
-      <translation type="unfinished">托盤</translation>
+      <translation>托盤</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12288,13 +12339,13 @@
     <message>
       <location line="+1"/>
       <source>Clock</source>
-      <translation type="unfinished">時鐘</translation>
+      <translation>時鐘</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+14"/>
       <source>Dock</source>
-      <translation type="unfinished">底座</translation>
+      <translation>底座</translation>
     </message>
     <message>
       <location line="-13"/>
@@ -12309,7 +12360,7 @@
     <message>
       <location line="+1"/>
       <source>Elements &amp; Modules</source>
-      <translation type="unfinished">元素與模組</translation>
+      <translation>元素與模組</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12319,12 +12370,12 @@
     <message>
       <location line="+1"/>
       <source>Media</source>
-      <translation type="unfinished">媒體</translation>
+      <translation>媒體</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Weather</source>
-      <translation type="unfinished">天氣</translation>
+      <translation>天氣</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12334,7 +12385,7 @@
     <message>
       <location line="+1"/>
       <source>Keep Awake</source>
-      <translation type="unfinished">保持喚醒</translation>
+      <translation>保持喚醒</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -12347,9 +12398,14 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+4"/>
+      <source>Panel Settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Launcher</source>
-      <translation type="unfinished">啟動器</translation>
+      <translation>啟動器</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -12359,7 +12415,7 @@
     <message>
       <location line="+7"/>
       <source>Sidebar</source>
-      <translation type="unfinished">側邊欄</translation>
+      <translation>側邊欄</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -12377,47 +12433,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+269"/>
-      <source>Disks, partition free space, mount points, and removable drives</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Hardware specs, kernel release, Quickshell version, and license details</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Applications</source>
-      <translation type="unfinished">應用程式</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Default apps, installed apps, shortcuts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+18"/>
-      <source>Installed applications, launcher favorites, and uninstalled items</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>System hotkeys, window management keys, and custom scripts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-410"/>
-      <source>Overview</source>
-      <translation type="unfinished">概覽</translation>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Window overview, workspace thumbnails, and gesture hot corners</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+94"/>
+      <location line="+7"/>
       <source>Window Switcher</source>
       <translation type="unfinished"/>
     </message>
@@ -12444,12 +12460,12 @@
     <message>
       <location line="+5"/>
       <source>Pill</source>
-      <translation type="unfinished">藥丸形</translation>
+      <translation>藥丸形</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Compact</source>
-      <translation type="unfinished">緊湊模式</translation>
+      <translation>緊湊模式</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12477,9 +12493,34 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+26"/>
+      <location line="+7"/>
+      <source>Clipboard</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>History limit, clear confirmation, and default panel</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Clipboard history panel, bar icon, and Meta+V target</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Connections &amp; Devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Network, Bluetooth, displays, sound</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Network</source>
-      <translation type="unfinished">網路</translation>
+      <translation>網路</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12494,7 +12535,7 @@
     <message>
       <location line="+4"/>
       <source>Ethernet</source>
-      <translation type="unfinished">有線網路</translation>
+      <translation>有線網路</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -12522,7 +12563,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Wi-Fi access points in range</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Saved Networks</source>
       <translation type="unfinished"/>
     </message>
@@ -12532,14 +12578,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Remembered Wi-Fi profiles and stored credentials</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Hotspot</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+2"/>
       <source>Active</source>
-      <translation type="unfinished">啟用</translation>
+      <translation>啟用</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -12547,17 +12598,47 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Bluetooth</source>
-      <translation type="unfinished">藍牙</translation>
+      <location line="+1"/>
+      <source>Wi-Fi hotspot sharing with other devices</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+7"/>
+      <source>Bluetooth</source>
+      <translation>藍牙</translation>
+    </message>
+    <message>
+      <location line="+3"/>
+      <source>Paired Bluetooth accessories, discoverable visibility, and audio sinks</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
       <source>Device Info</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+1"/>
+      <source>Pair new device</source>
+      <translation>配對新裝置</translation>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Quick Share</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Send files to nearby devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Nearby file sharing over Wi-Fi and Bluetooth to Android and Linux devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Displays</source>
       <translation type="unfinished"/>
     </message>
@@ -12579,12 +12660,12 @@
     <message>
       <location line="+5"/>
       <source>Audio</source>
-      <translation type="unfinished">音訊</translation>
+      <translation>音訊</translation>
     </message>
     <message>
       <location line="+2"/>
       <source>Muted</source>
-      <translation type="unfinished">已靜音</translation>
+      <translation>已靜音</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -12612,12 +12693,37 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+34"/>
-      <source>Notifications</source>
-      <translation type="unfinished">通知</translation>
+      <location line="+7"/>
+      <source>Services</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-8"/>
+      <location line="+2"/>
+      <source>Notifications, calendar, integrations</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>System Services</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Lyrics, GPU, and system integration</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Background services, cava audio visualizer, GPU monitors, and systemd daemons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Notification Behavior</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Popup corner, timeout, and display behavior</source>
       <translation type="unfinished"/>
     </message>
@@ -12642,7 +12748,57 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+36"/>
+      <location line="+1"/>
+      <source>Notifications</source>
+      <translation>通知</translation>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Calendar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Sync calendar events and accounts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Google, Nextcloud, and local ICS calendar sync with taskbar popout</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Discord Rich Presence</source>
+      <translation>Discord 富媒體狀態</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Broadcast your activity to Discord</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>System media playback and active games on Discord</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>AI Assistant</source>
+      <translation>AI 助手</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Models, providers, and parameters</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Ollama local models, Claude accounts, and API provider configurations</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Game Mode</source>
       <translation type="unfinished"/>
     </message>
@@ -12659,105 +12815,25 @@
     <message>
       <location line="+4"/>
       <source>Auto-enable rules</source>
-      <translation type="unfinished">自動啟用規則</translation>
+      <translation>自動啟用規則</translation>
     </message>
     <message>
-      <location line="-107"/>
-      <source>Quick Share</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Send files to nearby devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Nearby file sharing over Wi-Fi and Bluetooth to Android and Linux devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-80"/>
-      <source>Clipboard</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>History limit, clear confirmation, and default panel</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Clipboard history panel, bar icon, and Meta+V target</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+164"/>
-      <source>AI Assistant</source>
-      <translation type="unfinished">AI 助手</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Models, providers, and parameters</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Ollama local models, Claude accounts, and API provider configurations</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+88"/>
-      <source>Apps</source>
-      <translation type="unfinished">應用</translation>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Default openers, installed apps, and search</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Default web browser, email client, file manager, and MIME file associations</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>All Apps</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Browse and manage desktop apps</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>App Info</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Keyboard Shortcuts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>View and configure shell keybindings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-83"/>
-      <source>Session</source>
-      <translation type="unfinished">會話</translation>
-    </message>
-    <message>
-      <location line="-7"/>
+      <location line="+8"/>
       <source>System</source>
-      <translation type="unfinished">系統</translation>
+      <translation>系統</translation>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+2"/>
+      <source>Session, language, accessibility, storage</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Session</source>
+      <translation>會話</translation>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Power, lock, and logout options</source>
       <translation type="unfinished"/>
     </message>
@@ -12767,77 +12843,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-80"/>
-      <source>System Services</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-110"/>
-      <source>Connections &amp; Devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+2"/>
-      <source>Network, Bluetooth, displays, sound</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+23"/>
-      <source>Wi-Fi access points in range</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Remembered Wi-Fi profiles and stored credentials</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Wi-Fi hotspot sharing with other devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Paired Bluetooth accessories, discoverable visibility, and audio sinks</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+5"/>
-      <source>Pair new device</source>
-      <translation type="unfinished">配對新裝置</translation>
-    </message>
-    <message>
-      <location line="+45"/>
-      <source>Notifications, calendar, integrations</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+7"/>
-      <source>Lyrics, GPU, and system integration</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Background services, cava audio visualizer, GPU monitors, and systemd daemons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Notification Behavior</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>System media playback and active games on Discord</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+34"/>
-      <source>Session, language, accessibility, storage</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
       <source>Language &amp; Region</source>
       <translation type="unfinished"/>
     </message>
@@ -12869,7 +12875,7 @@
     <message>
       <location line="+7"/>
       <source>Storage</source>
-      <translation type="unfinished">儲存</translation>
+      <translation>儲存</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12877,9 +12883,14 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Disks, partition free space, mount points, and removable drives</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>About</source>
-      <translation type="unfinished">關於</translation>
+      <translation>關於</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -12887,51 +12898,75 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-84"/>
-      <source>Discord Rich Presence</source>
-      <translation type="unfinished">Discord 富媒體狀態</translation>
-    </message>
-    <message>
-      <location line="-42"/>
-      <source>Services</source>
+      <location line="+1"/>
+      <source>Hardware specs, kernel release, Quickshell version, and license details</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+44"/>
-      <source>Broadcast your activity to Discord</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-12"/>
-      <source>Calendar</source>
-      <translation type="unfinished"/>
+      <location line="+9"/>
+      <source>Applications</source>
+      <translation>應用程式</translation>
     </message>
     <message>
       <location line="+2"/>
-      <source>Sync calendar events and accounts</source>
+      <source>Default apps, installed apps, shortcuts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Apps</source>
+      <translation>應用</translation>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>Default openers, installed apps, and search</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Google, Nextcloud, and local ICS calendar sync with taskbar popout</source>
+      <source>Default web browser, email client, file manager, and MIME file associations</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+162"/>
-      <location line="+8"/>
-      <source>Plugins</source>
-      <translation type="unfinished">外掛</translation>
+      <location line="+7"/>
+      <source>All Apps</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+2"/>
-      <source>Manage installed extensions and add-ons</source>
+      <source>Browse and manage desktop apps</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-30"/>
+      <location line="+1"/>
+      <source>Installed applications, launcher favorites, and uninstalled items</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>App Info</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Keyboard Shortcuts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+2"/>
+      <source>View and configure shell keybindings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>System hotkeys, window management keys, and custom scripts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
       <location line="+8"/>
       <source>Updates</source>
-      <translation type="unfinished">更新</translation>
+      <translation>更新</translation>
     </message>
     <message>
       <location line="-6"/>
@@ -12949,17 +12984,28 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+9"/>
+      <location line="+8"/>
+      <source>Plugins</source>
+      <translation>外掛</translation>
+    </message>
+    <message>
+      <location line="-6"/>
       <source>Installed extensions and the plugin store</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+8"/>
+      <source>Manage installed extensions and add-ons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Caelestia shell plugins and extensions</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+92"/>
+      <location line="+85"/>
       <source>Page under construction</source>
       <translation>此頁面正在建設中</translation>
     </message>
@@ -12972,22 +13018,33 @@
   <context>
     <name>PageRowIndex</name>
     <message>
-      <location filename="../modules/nexus/PageRowIndex.qml" line="+14"/>
+      <location filename="../modules/nexus/PageRowIndex.qml" line="+12"/>
+      <location line="+2594"/>
+      <source>Plugins</source>
+      <translation>外掛</translation>
+    </message>
+    <message>
+      <location line="-2593"/>
+      <source>%1 installed</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
       <source>About</source>
-      <translation type="unfinished">關於</translation>
+      <translation>關於</translation>
     </message>
     <message>
       <location line="-14"/>
       <source>Debug Mode</source>
-      <translation type="unfinished">除錯模式</translation>
+      <translation>除錯模式</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Enable verbose debug logging for troubleshooting. Run &apos;caelestia shell -l&apos; to view.</source>
-      <translation type="unfinished">啟用詳細除錯日誌以便排查。執行 ‘caelestia shell -l’ 檢視。</translation>
+      <translation>啟用詳細除錯日誌以便排查。執行 ‘caelestia shell -l’ 檢視。</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13000,17 +13057,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+3371"/>
-      <source>Follow system text size</source>
+      <location line="+6"/>
+      <source>KDE text size</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Match the text size set in KDE&apos;s settings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-3365"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -13018,12 +13070,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+3350"/>
-      <source>Font scale</source>
-      <translation type="unfinished">字型縮放</translation>
+      <location line="-16"/>
+      <source>Shell font scale</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-3359"/>
+      <location line="+1"/>
+      <source>Only affects the shell</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Reduce motion</source>
       <translation type="unfinished"/>
     </message>
@@ -13033,9 +13090,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+6"/>
+      <source>KDE accessibility settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Zoom, filters, and their shortcuts</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Smart color scheme</source>
-      <translation type="unfinished">智慧配色</translation>
+      <translation>智慧配色</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13051,51 +13118,51 @@
       <location line="+6"/>
       <location line="+6"/>
       <source>Advanced Colors</source>
-      <translation type="unfinished">高階顏色</translation>
+      <translation>高階顏色</translation>
     </message>
     <message>
       <location line="-34"/>
       <source>Automatic light and dark</source>
-      <translation type="unfinished">自動淺色與深色</translation>
+      <translation>自動淺色與深色</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Switch the theme mode on a schedule</source>
-      <translation type="unfinished">按計劃切換主題模式</translation>
+      <translation>按計劃切換主題模式</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Schedule</source>
-      <translation type="unfinished">計劃安排</translation>
+      <translation>計劃安排</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Light mode hour</source>
-      <translation type="unfinished">淺色模式時段</translation>
+      <translation>淺色模式時段</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Switches at %1</source>
-      <translation type="unfinished">在 %1 時切換</translation>
+      <translation>在 %1 時切換</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Dark mode hour</source>
-      <translation type="unfinished">深色模式時段</translation>
+      <translation>深色模式時段</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Switches at %1, also used when sunrise and sunset are unavailable</source>
-      <translation type="unfinished">在 %1 時切換；不可用日出日落時也使用此時間</translation>
+      <translation>在 %1 時切換；不可用日出日落時也使用此時間</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+540"/>
+      <location line="+463"/>
       <source>Mode</source>
-      <translation type="unfinished">模式</translation>
+      <translation>模式</translation>
     </message>
     <message>
-      <location line="-534"/>
+      <location line="-457"/>
       <source>Color intensity</source>
       <translation type="unfinished"/>
     </message>
@@ -13122,7 +13189,7 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>AI Assistant</source>
-      <translation type="unfinished">AI 助手</translation>
+      <translation>AI 助手</translation>
     </message>
     <message>
       <location line="-97"/>
@@ -13137,7 +13204,7 @@
     <message>
       <location line="+1"/>
       <source>Uses the Claude CLI and your Claude login</source>
-      <translation type="unfinished">使用 Claude CLI 與你的 Claude 登入</translation>
+      <translation>使用 Claude CLI 與你的 Claude 登入</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13157,12 +13224,17 @@
     <message>
       <location line="+1"/>
       <source>Pay-per-token API with an Anthropic key</source>
-      <translation type="unfinished">使用 Anthropic 金鑰的按 token 計費 API</translation>
+      <translation>使用 Anthropic 金鑰的按 token 計費 API</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>OpenAI</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Pay-per-token API with an OpenAI key</source>
-      <translation type="unfinished">使用 OpenAI 金鑰的按 token 計費 API</translation>
+      <translation>使用 OpenAI 金鑰的按 token 計費 API</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13172,7 +13244,7 @@
     <message>
       <location line="+1"/>
       <source>Google&apos;s OpenAI-compatible endpoint</source>
-      <translation type="unfinished">Google 的 OpenAI 相容端點</translation>
+      <translation>Google 的 OpenAI 相容端點</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13182,7 +13254,7 @@
     <message>
       <location line="+1"/>
       <source>One key for models from multiple vendors</source>
-      <translation type="unfinished">一個金鑰用於多家廠商的模型</translation>
+      <translation>一個金鑰用於多家廠商的模型</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13202,7 +13274,7 @@
     <message>
       <location line="+1"/>
       <source>Monthly subscription; shares Zen&apos;s key</source>
-      <translation type="unfinished">按月訂閱；與 Zen 共享金鑰</translation>
+      <translation>按月訂閱；與 Zen 共享金鑰</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13217,12 +13289,12 @@
     <message>
       <location line="+6"/>
       <source>Log in to selected account</source>
-      <translation type="unfinished">登入所選賬戶</translation>
+      <translation>登入所選賬戶</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Add another account &amp; log in</source>
-      <translation type="unfinished">新增另一個賬戶並登入</translation>
+      <translation>新增另一個賬戶並登入</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -13235,7 +13307,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Show Caelestia mode</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Show the Caelestia Mode toggle at the bottom of notifications</source>
       <translation type="unfinished"/>
     </message>
@@ -13252,197 +13329,37 @@
     <message>
       <location line="+6"/>
       <source>Pin to dock</source>
-      <translation type="unfinished">固定到底座</translation>
+      <translation>固定到底座</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+6"/>
       <location line="+6"/>
       <source>App info</source>
-      <translation type="unfinished">應用資訊</translation>
+      <translation>應用資訊</translation>
     </message>
     <message>
       <location line="-7"/>
       <source>Favorite</source>
-      <translation type="unfinished">收藏</translation>
+      <translation>收藏</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Hidden</source>
-      <translation type="unfinished">隱藏</translation>
-    </message>
-    <message>
-      <location line="+2562"/>
-      <source>Played when a timer or focus phase ends</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Broadcast your status to Vesktop</source>
-      <translation type="unfinished">向 Vesktop 廣播你的狀態</translation>
+      <translation>隱藏</translation>
     </message>
     <message>
       <location line="+6"/>
-      <source>Visualizer bars</source>
+      <source>Bezel blend</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Number of bars in the audio visualizers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Visualizer input</source>
+      <source>Paint the shell pure black so it disappears into the display bezel</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Audio the visualizers react to</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+31"/>
-      <source>Screen reader, sticky keys, bounce keys</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>System proxy</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Startup applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+142"/>
-      <source>Window switcher</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+22"/>
-      <source>Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Indicators, window icons</source>
-      <translation type="unfinished">指示器、視窗圖示</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Icon, title, popout</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Greeting display, popout</source>
-      <translation type="unfinished">問候顯示、彈出</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>System tray icons</source>
-      <translation type="unfinished">系統托盤圖示</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Visible indicators</source>
-      <translation type="unfinished">可見指示器</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Date, icon, background</source>
-      <translation type="unfinished">日期、圖示、背景</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Positioning, recoloring</source>
-      <translation type="unfinished">定位、換色</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Contributions, token setup</source>
-      <translation type="unfinished">貢獻、令牌設定</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Media widget, visualizer, volume</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Widget units</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Widget pill</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Indicator visibility, automatic checks</source>
-      <translation type="unfinished">指示器可見性、自動檢查</translation>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Widget background opacity</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Rounded rectangle widgets</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+49"/>
-      <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Customize scale and font for each popout type</source>
-      <translation type="unfinished">為每種彈出型別自定義比例和字型</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Add, remove or reorder components</source>
-      <translation type="unfinished">新增、移除或重排元件</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Workspaces, tray, status icons, clock, dock and more</source>
-      <translation type="unfinished">工作區、托盤、狀態圖示、時鐘、底座等</translation>
-    </message>
-    <message>
-      <location line="+133"/>
-      <source>Where the stack grows from. Automatic keeps the current corner</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Volume and sound selector</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Font</source>
-      <translation type="unfinished">字型</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Used by every text style in the shell</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-3151"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -13458,51 +13375,66 @@
       <location line="+7"/>
       <location line="+6"/>
       <source>Theme &amp; Effects</source>
-      <translation type="unfinished">主題與效果</translation>
+      <translation>主題與效果</translation>
     </message>
     <message>
-      <location line="+3065"/>
-      <source>Monospace font</source>
-      <translation type="unfinished">等寬字型</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Used by code, terminal previews and fixed width labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-3153"/>
-      <location line="+3125"/>
+      <location line="-87"/>
+      <location line="+3018"/>
       <source>Transparency</source>
-      <translation type="unfinished">透明度</translation>
+      <translation>透明度</translation>
     </message>
     <message>
-      <location line="-3124"/>
+      <location line="-3017"/>
       <source>Enable transparency across the shell</source>
-      <translation type="unfinished">在整個 Shell 啟用透明度</translation>
+      <translation>在整個 Shell 啟用透明度</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Base opacity</source>
-      <translation type="unfinished">基礎不透明度</translation>
+      <translation>基礎不透明度</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Layers opacity</source>
-      <translation type="unfinished">圖層不透明度</translation>
-    </message>
-    <message>
-      <location line="+3160"/>
-      <source>Spacing scale</source>
-      <translation type="unfinished">間距縮放</translation>
+      <translation>圖層不透明度</translation>
     </message>
     <message>
       <location line="+6"/>
-      <source>Padding scale</source>
-      <translation type="unfinished">內邊距縮放</translation>
+      <source>Background blur</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-3133"/>
+      <location line="+6"/>
+      <source>High quality blur masks</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Off uses KWin&apos;s faster blur</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Blur corner quality</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Higher values cost frames</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Animations</source>
+      <translation>動畫</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Animate the shell&apos;s surfaces as they open, move and close</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Animation preset</source>
       <translation type="unfinished"/>
     </message>
@@ -13512,55 +13444,80 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
-      <source>Border thickness</source>
-      <translation type="unfinished">邊框粗細</translation>
+      <location line="+6"/>
+      <source>Animation speed</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Multiplier applied to every animation duration</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Border thickness</source>
+      <translation>邊框粗細</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Pixels. Set to 0 for a borderless look</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Border rounding</source>
-      <translation type="unfinished">邊框圓角</translation>
+      <translation>邊框圓角</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Border smoothing</source>
-      <translation type="unfinished">邊框平滑</translation>
+      <translation>邊框平滑</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Corner radius scale</source>
-      <translation type="unfinished">圓角半徑縮放</translation>
+      <translation>圓角半徑縮放</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Multiplies the shell&apos;s corner rounding</source>
-      <translation type="unfinished">乘數：放大 Shell 的圓角</translation>
+      <translation>乘數：放大 Shell 的圓角</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Blur deform</source>
-      <translation type="unfinished">模糊變形</translation>
+      <translation>模糊變形</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Force system defaults</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Override applications to use KDE system defaults</source>
-      <translation type="unfinished">覆蓋應用以使用 KDE 系統預設</translation>
+      <translation>覆蓋應用以使用 KDE 系統預設</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+1818"/>
+      <location line="+1699"/>
       <source>Apps</source>
-      <translation type="unfinished">應用</translation>
+      <translation>應用</translation>
     </message>
     <message>
-      <location line="-1827"/>
+      <location line="-1708"/>
       <source>All apps</source>
-      <translation type="unfinished">全部應用</translation>
+      <translation>全部應用</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Browse installed apps, set favorites and hidden</source>
+      <translation>瀏覽已安裝應用，設定收藏與隱藏</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Web search engine</source>
       <translation type="unfinished"/>
     </message>
@@ -13572,12 +13529,12 @@
     <message>
       <location line="+6"/>
       <source>Enable rich presence</source>
-      <translation type="unfinished">啟用富媒體狀態</translation>
+      <translation>啟用富媒體狀態</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Broadcast custom presence to Vesktop</source>
-      <translation type="unfinished">向 Vesktop 廣播自定義狀態</translation>
+      <translation>向 Vesktop 廣播自定義狀態</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13585,49 +13542,49 @@
       <location line="+7"/>
       <location line="+6"/>
       <location line="+7"/>
-      <location line="+2413"/>
+      <location line="+2294"/>
       <source>Discord Rich Presence</source>
-      <translation type="unfinished">Discord 富媒體狀態</translation>
+      <translation>Discord 富媒體狀態</translation>
     </message>
     <message>
-      <location line="-2435"/>
+      <location line="-2316"/>
       <source>Auto-detect Steam games</source>
-      <translation type="unfinished">自動檢測 Steam 遊戲</translation>
+      <translation>自動檢測 Steam 遊戲</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Automatically broadcast running Steam games</source>
-      <translation type="unfinished">自動廣播正在執行的 Steam 遊戲</translation>
+      <translation>自動廣播正在執行的 Steam 遊戲</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Broadcast Caelestia info</source>
-      <translation type="unfinished">廣播 Caelestia 資訊</translation>
+      <translation>廣播 Caelestia 資訊</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Broadcast shell uptime and system info</source>
-      <translation type="unfinished">廣播 Shell 執行時長與系統資訊</translation>
+      <translation>廣播 Shell 執行時長與系統資訊</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clear when idle</source>
-      <translation type="unfinished">空閒時清除</translation>
+      <translation>空閒時清除</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Enable manual override</source>
-      <translation type="unfinished">啟用手動覆蓋</translation>
+      <translation>啟用手動覆蓋</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Force broadcast this custom presence and ignore all other apps</source>
-      <translation type="unfinished">強制廣播此自定義狀態並忽略所有其他應用</translation>
+      <translation>強制廣播此自定義狀態並忽略所有其他應用</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Output</source>
-      <translation type="unfinished">輸出</translation>
+      <translation>輸出</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -13637,28 +13594,33 @@
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+433"/>
+      <location line="+349"/>
       <source>Audio</source>
-      <translation type="unfinished">音訊</translation>
+      <translation>音訊</translation>
     </message>
     <message>
-      <location line="-466"/>
+      <location line="-382"/>
       <source>Muted</source>
-      <translation type="unfinished">已靜音</translation>
+      <translation>已靜音</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Show inactive devices</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Input</source>
-      <translation type="unfinished">輸入</translation>
+      <translation>輸入</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>App volumes</source>
-      <translation type="unfinished">應用音量</translation>
+      <translation>應用音量</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2506"/>
+      <location line="+2387"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -13673,19 +13635,29 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2560"/>
+      <location line="-2447"/>
+      <source>Notification and feedback sounds</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Muted notification apps</source>
-      <translation type="unfinished">已靜音通知的應用</translation>
+      <translation>已靜音通知的應用</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Applications that send nothing, or send without a sound</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <location line="+88"/>
-      <location line="+90"/>
+      <location line="+13"/>
       <source>Enable component</source>
-      <translation type="unfinished">啟用元件</translation>
+      <translation>啟用元件</translation>
     </message>
     <message>
-      <location line="-177"/>
+      <location line="-100"/>
       <source>Display the focused application&apos;s menu in the bar</source>
       <translation type="unfinished"/>
     </message>
@@ -13698,13 +13670,13 @@
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+371"/>
-      <location line="+2191"/>
+      <location line="+287"/>
+      <location line="+2168"/>
       <source>App menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2606"/>
+      <location line="-2499"/>
       <source>Show application icon</source>
       <translation type="unfinished"/>
     </message>
@@ -13745,78 +13717,77 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+318"/>
+      <location line="+227"/>
       <source>Auto-hide</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-317"/>
+      <location line="-226"/>
       <source>Hide the widget when no application window is active</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+148"/>
+      <location line="+71"/>
       <source>Enable popout</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-147"/>
+      <location line="-70"/>
       <source>Show the application menu panel on click</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+318"/>
+      <location line="+234"/>
       <source>Max title length</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-317"/>
+      <location line="-233"/>
       <source>Maximum characters to display for the application name</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+45"/>
-      <location line="+231"/>
-      <location line="+216"/>
+      <location line="+199"/>
+      <location line="+209"/>
       <source>Background</source>
-      <translation type="unfinished">背景</translation>
+      <translation>背景</translation>
     </message>
     <message>
-      <location line="-491"/>
+      <location line="-407"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+363"/>
-      <location line="+2195"/>
+      <location line="+279"/>
+      <location line="+2172"/>
       <source>Clock</source>
-      <translation type="unfinished">時鐘</translation>
+      <translation>時鐘</translation>
     </message>
     <message>
-      <location line="-2579"/>
+      <location line="-2472"/>
       <source>Show date</source>
-      <translation type="unfinished">顯示日期</translation>
+      <translation>顯示日期</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Show icon</source>
-      <translation type="unfinished">顯示圖示</translation>
+      <translation>顯示圖示</translation>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Add a seconds line to the clock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1"/>
+      <location line="+6"/>
       <source>Show seconds</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Add a seconds line to the clock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Calendar popout</source>
       <translation type="unfinished"/>
     </message>
@@ -13827,151 +13798,49 @@
     </message>
     <message>
       <location line="+7"/>
+      <location line="+279"/>
+      <location line="+600"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
       <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+286"/>
-      <location line="+625"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+1333"/>
+      <location line="+1464"/>
       <source>Dock</source>
-      <translation type="unfinished">底座</translation>
+      <translation>底座</translation>
     </message>
     <message>
-      <location line="-2554"/>
-      <location line="+1107"/>
-      <source>Icon size</source>
-      <translation type="unfinished">圖示大小</translation>
-    </message>
-    <message>
-      <location line="-1093"/>
-      <source>Launcher button</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Pin a launcher tile to the start of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <location line="+432"/>
-      <location line="+724"/>
-      <source>Recolor icons</source>
-      <translation type="unfinished">重新著色圖示</translation>
-    </message>
-    <message>
-      <location line="-1155"/>
-      <source>Recolor application icons using the system theme</source>
-      <translation type="unfinished">使用系統主題重新著色應用圖示</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show app badges</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1023"/>
-      <location line="+1419"/>
-      <source>Filter by current desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-2434"/>
-      <source>Only show applications and windows belonging to the active virtual desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+1100"/>
-      <source>Launch animation style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1099"/>
-      <location line="+1100"/>
-      <source>Animation or indicator style when an application is launching</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1094"/>
-      <location line="+995"/>
-      <source>Window grouping</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-981"/>
-      <location line="+1002"/>
-      <location line="+1412"/>
-      <source>Preview window on desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-2413"/>
-      <location line="+1002"/>
-      <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-996"/>
+      <location line="-2447"/>
       <source>Component background</source>
-      <translation type="unfinished">元件背景</translation>
+      <translation>元件背景</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Render a solid background behind the GitHub activity widget</source>
-      <translation type="unfinished">在 GitHub 活動元件後繪製純色背景</translation>
+      <translation>在 GitHub 活動元件後繪製純色背景</translation>
     </message>
     <message>
       <location line="+1"/>
-      <location line="+285"/>
-      <location line="+2197"/>
+      <location line="+278"/>
+      <location line="+2174"/>
       <source>GitHub</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2476"/>
+      <location line="-2446"/>
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -13994,15 +13863,15 @@
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+96"/>
-      <location line="+2204"/>
+      <location line="+89"/>
+      <location line="+2181"/>
       <source>Greeter</source>
-      <translation type="unfinished">歡迎器</translation>
+      <translation>歡迎器</translation>
     </message>
     <message>
-      <location line="-2436"/>
+      <location line="-2406"/>
       <source>Inverted</source>
-      <translation type="unfinished">反轉</translation>
+      <translation>反轉</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -14022,75 +13891,130 @@
     <message>
       <location line="+7"/>
       <source>Switch media according to time of day or cycle through a slideshow</source>
-      <translation type="unfinished">按時間段切換媒體，或迴圈幻燈片</translation>
+      <translation>按時間段切換媒體，或迴圈幻燈片</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Morning Media</source>
-      <translation type="unfinished">早晨媒體</translation>
+      <translation>早晨媒體</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Morning start time</source>
-      <translation type="unfinished">早晨開始時間</translation>
+      <translation>早晨開始時間</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Morning greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Afternoon Media</source>
-      <translation type="unfinished">下午媒體</translation>
+      <translation>下午媒體</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Afternoon start time</source>
-      <translation type="unfinished">下午開始時間</translation>
+      <translation>下午開始時間</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Afternoon greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Evening Media</source>
-      <translation type="unfinished">晚間媒體</translation>
+      <translation>晚間媒體</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Evening start time</source>
-      <translation type="unfinished">晚間開始時間</translation>
+      <translation>晚間開始時間</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Evening greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Night Media</source>
-      <translation type="unfinished">夜間媒體</translation>
+      <translation>夜間媒體</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Night start time</source>
-      <translation type="unfinished">夜間開始時間</translation>
+      <translation>夜間開始時間</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>Night greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Slide interval</source>
-      <translation type="unfinished">輪播間隔</translation>
+      <translation>輪播間隔</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>%1 seconds</source>
-      <translation type="unfinished">%1 秒</translation>
+      <translation>%1 秒</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Random shuffle</source>
-      <translation type="unfinished">隨機洗牌</translation>
+      <translation>隨機洗牌</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Pick random media instead of cycling sequentially</source>
-      <translation type="unfinished">隨機選取媒體而非順序迴圈</translation>
+      <translation>隨機選取媒體而非順序迴圈</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+6"/>
+      <source>Slideshow greeting</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Custom text in the bar; supports {user}</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Slideshow greeting icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Material icon name for the bar widget</source>
-      <translation type="unfinished">頂欄元件的 Material 圖示名</translation>
+      <translation>頂欄元件的 Material 圖示名</translation>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+6"/>
+      <source>Add media folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Select a folder containing images, GIFs, or videos</source>
+      <translation>選擇包含圖片、GIF 或影片的資料夾</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Add media file</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Select specific image, GIF, or video file to include</source>
+      <translation>選擇要包含的特定圖片、GIF 或影片檔案</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Auto-hide when inactive</source>
       <translation type="unfinished"/>
     </message>
@@ -14102,7 +14026,7 @@
     <message>
       <location line="+1"/>
       <source>Keep Awake</source>
-      <translation type="unfinished">保持喚醒</translation>
+      <translation>保持喚醒</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -14116,28 +14040,11 @@
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+7"/>
-      <location line="+389"/>
       <source>Media</source>
-      <translation type="unfinished">媒體</translation>
+      <translation>媒體</translation>
     </message>
     <message>
-      <location line="-425"/>
-      <source>Display animated frequency bars next to the title</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Inverted text direction</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Rotate the title the opposite way when the bar is vertical</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
+      <location line="-29"/>
       <source>Hide the widget when no media source is available</source>
       <translation type="unfinished"/>
     </message>
@@ -14148,7 +14055,17 @@
     </message>
     <message>
       <location line="+1"/>
-      <source>Show the track title in the bar, otherwise show an icon</source>
+      <source>Show the track title and source in the horizontal bar</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show controls</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Show previous, play/pause, and next buttons in the bar</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -14181,13 +14098,12 @@
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+367"/>
-      <location line="+1905"/>
+      <location line="+2249"/>
       <source>Performance</source>
-      <translation type="unfinished">效能</translation>
+      <translation>效能</translation>
     </message>
     <message>
-      <location line="-2288"/>
+      <location line="-2265"/>
       <source>Show values</source>
       <translation type="unfinished"/>
     </message>
@@ -14219,37 +14135,57 @@
     <message>
       <location line="+6"/>
       <source>Enable per-element offsets</source>
-      <translation type="unfinished">啟用逐元素偏移</translation>
+      <translation>啟用逐元素偏移</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Customize preview scale and font for each popout type</source>
-      <translation type="unfinished">為每種彈出型別自定義預覽比例和字型</translation>
+      <translation>為每種彈出型別自定義預覽比例和字型</translation>
     </message>
     <message>
-      <location line="+24"/>
-      <location line="+394"/>
+      <location line="+1"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <source>Per-element scaling offset</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-67"/>
+      <location line="+387"/>
       <source>Battery</source>
-      <translation type="unfinished">電池</translation>
+      <translation>電池</translation>
     </message>
     <message>
-      <location line="-388"/>
+      <location line="-381"/>
       <location line="+225"/>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <source>Bluetooth</source>
-      <translation type="unfinished">藍牙</translation>
+      <translation>藍牙</translation>
     </message>
     <message>
       <location line="-216"/>
       <source>Lock status</source>
-      <translation type="unfinished">鎖定狀態</translation>
+      <translation>鎖定狀態</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+388"/>
-      <location line="+1054"/>
+      <location line="+381"/>
+      <location line="+1026"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -14258,41 +14194,41 @@
       <location line="+7"/>
       <location line="+6"/>
       <source>Network</source>
-      <translation type="unfinished">網路</translation>
+      <translation>網路</translation>
     </message>
     <message>
-      <location line="-1480"/>
-      <location line="+1585"/>
+      <location line="-1445"/>
+      <location line="+1550"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+6"/>
       <source>Notifications</source>
-      <translation type="unfinished">通知</translation>
+      <translation>通知</translation>
     </message>
     <message>
-      <location line="-1599"/>
+      <location line="-1564"/>
       <source>Peripheral battery</source>
-      <translation type="unfinished">外設電池</translation>
+      <translation>外設電池</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Tray menu</source>
-      <translation type="unfinished">托盤選單</translation>
+      <translation>托盤選單</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Wireless password</source>
-      <translation type="unfinished">無線密碼</translation>
+      <translation>無線密碼</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2162"/>
+      <location line="+2139"/>
       <location line="+203"/>
       <source>Now playing</source>
-      <translation type="unfinished">正在播放</translation>
+      <translation>正在播放</translation>
     </message>
     <message>
-      <location line="-2359"/>
+      <location line="-2336"/>
       <source>Show screenshot buttons</source>
       <translation type="unfinished"/>
     </message>
@@ -14305,12 +14241,12 @@
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+2532"/>
+      <location line="+2509"/>
       <source>Screen Capture</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2541"/>
+      <location line="-2518"/>
       <source>Show recording buttons</source>
       <translation type="unfinished"/>
     </message>
@@ -14332,23 +14268,28 @@
     <message>
       <location line="+6"/>
       <source>Toggle &amp; rearrange</source>
-      <translation type="unfinished">切換與重排</translation>
+      <translation>切換與重排</translation>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+1"/>
+      <source>Rearranging moved to Toggle &amp; rearrange</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
-      <location line="+2098"/>
+      <location line="+2075"/>
       <source>Status icons</source>
-      <translation type="unfinished">狀態圖示</translation>
+      <translation>狀態圖示</translation>
     </message>
     <message>
-      <location line="-2100"/>
-      <location line="+1377"/>
+      <location line="-2077"/>
+      <location line="+1342"/>
       <source>Wi-Fi</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1376"/>
+      <location line="-1341"/>
       <source>Show the Wi-Fi icon alongside the network icon</source>
       <translation type="unfinished"/>
     </message>
@@ -14368,398 +14309,147 @@
       <location line="+6"/>
       <location line="+6"/>
       <location line="+7"/>
-      <location line="+2059"/>
+      <location line="+2036"/>
       <source>Tray</source>
-      <translation type="unfinished">托盤</translation>
+      <translation>托盤</translation>
     </message>
     <message>
-      <location line="-2067"/>
+      <location line="-2050"/>
+      <location line="+569"/>
+      <source>Recolor icons</source>
+      <translation>重新著色圖示</translation>
+    </message>
+    <message>
+      <location line="-563"/>
       <source>Compact</source>
-      <translation type="unfinished">緊湊模式</translation>
+      <translation>緊湊模式</translation>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Show the tray menu popout when hovering</source>
-      <translation type="unfinished">懸停時顯示托盤選單彈出</translation>
-    </message>
-    <message>
-      <location line="-1"/>
+      <location line="+6"/>
       <source>Popout on hover</source>
-      <translation type="unfinished">懸停彈出</translation>
+      <translation>懸停彈出</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Show the tray menu popout when hovering</source>
+      <translation>懸停時顯示托盤選單彈出</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Show update indicator</source>
-      <translation type="unfinished">顯示更新指示器</translation>
+      <translation>顯示更新指示器</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+7"/>
-      <location line="+2102"/>
+      <location line="+2079"/>
       <location line="+313"/>
       <location line="+6"/>
       <location line="+7"/>
       <location line="+6"/>
       <source>Updates</source>
-      <translation type="unfinished">更新</translation>
+      <translation>更新</translation>
     </message>
     <message>
-      <location line="-2436"/>
+      <location line="-2413"/>
       <source>Turn on update checking</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <location line="+974"/>
-      <source>Temperature</source>
-      <translation type="unfinished">溫度</translation>
-    </message>
-    <message>
-      <location line="-973"/>
-      <location line="+974"/>
-      <source>Units for weather temperatures</source>
-      <translation type="unfinished">天氣溫度單位</translation>
-    </message>
-    <message>
-      <location line="-973"/>
-      <location line="+7"/>
-      <location line="+182"/>
-      <location line="+1892"/>
-      <source>Weather</source>
-      <translation type="unfinished">天氣</translation>
-    </message>
-    <message>
-      <location line="-2076"/>
-      <source>Location</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Shown</source>
-      <translation type="unfinished">顯示數量</translation>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Number of workspaces displayed</source>
-      <translation type="unfinished">顯示的工作區數量</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+7"/>
-      <location line="+1946"/>
-      <location line="+195"/>
-      <source>Workspaces</source>
-      <translation type="unfinished">工作區</translation>
-    </message>
-    <message>
-      <location line="-2194"/>
-      <source>Active indicator</source>
-      <translation type="unfinished">活動指示器</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Active trail</source>
-      <translation type="unfinished">活動軌跡</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Occupied background</source>
-      <translation type="unfinished">已佔用背景</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Draw each workspace as a material shape or as its number</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1"/>
-      <source>Indicator style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1047"/>
-      <source>%1 installed</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+25"/>
-      <source>KDE text size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Shell font scale</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Only affects the shell</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>KDE accessibility settings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Zoom, filters, and their shortcuts</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+85"/>
-      <source>OpenAI</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+61"/>
-      <source>Show Caelestia mode</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+32"/>
-      <source>Bezel blend</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Paint the shell pure black so it disappears into the display bezel</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+25"/>
-      <source>Background blur</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>High quality blur masks</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Off uses KWin&apos;s faster blur</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Blur corner quality</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Higher values cost frames</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Animations</source>
-      <translation type="unfinished">動畫</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Animate the shell&apos;s surfaces as they open, move and close</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Animation speed</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Multiplier applied to every animation duration</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Pixels. Set to 0 for a borderless look</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+31"/>
-      <source>Force system defaults</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Browse installed apps, set favorites and hidden</source>
-      <translation type="unfinished">瀏覽已安裝應用，設定收藏與隱藏</translation>
-    </message>
-    <message>
-      <location line="+59"/>
-      <source>Show inactive devices</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Notification and feedback sounds</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Applications that send nothing, or send without a sound</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+101"/>
-      <source>Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Render a solid background behind the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Magnify on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Grow the icons under the pointer, like the floating dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Show the badge count, progress, and urgency an app publishes on its icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Filter by current virtual desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+15"/>
-      <source>Whether an app&apos;s windows share one icon, put only the first window on the pinned icon, or each get their own</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+1002"/>
-      <source>Preview on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1001"/>
-      <location line="+1002"/>
-      <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-937"/>
-      <source>Morning greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+18"/>
-      <source>Afternoon greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+18"/>
-      <source>Evening greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+18"/>
-      <source>Night greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Slideshow greeting</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Custom text in the bar; supports {user}</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Slideshow greeting icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Add media folder</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Select a folder containing images, GIFs, or videos</source>
-      <translation type="unfinished">選擇包含圖片、GIF 或影片的資料夾</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Add media file</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Select specific image, GIF, or video file to include</source>
-      <translation type="unfinished">選擇要包含的特定圖片、GIF 或影片檔案</translation>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Show visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+72"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <source>Per-element scaling offset</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Rearranging moved to Toggle &amp; rearrange</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+52"/>
       <source>Periodic checks and the indicator are off</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+6"/>
+      <location line="+932"/>
+      <source>Temperature</source>
+      <translation>溫度</translation>
+    </message>
+    <message>
+      <location line="-931"/>
+      <location line="+932"/>
+      <source>Units for weather temperatures</source>
+      <translation>天氣溫度單位</translation>
+    </message>
+    <message>
+      <location line="-931"/>
+      <location line="+7"/>
+      <location line="+262"/>
+      <location line="+1789"/>
+      <source>Weather</source>
+      <translation>天氣</translation>
+    </message>
+    <message>
+      <location line="-2053"/>
+      <source>Location</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Set the weather location</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+38"/>
+      <location line="+6"/>
+      <source>Shown</source>
+      <translation>顯示數量</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Number of workspaces displayed</source>
+      <translation>顯示的工作區數量</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+7"/>
+      <location line="+1923"/>
+      <location line="+195"/>
+      <source>Workspaces</source>
+      <translation>工作區</translation>
+    </message>
+    <message>
+      <location line="-2171"/>
+      <source>Active indicator</source>
+      <translation>活動指示器</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Active trail</source>
+      <translation>活動軌跡</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Occupied background</source>
+      <translation>已佔用背景</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Indicator style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Draw each workspace as a material shape or as its number</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Show windows</source>
-      <translation type="unfinished">顯示視窗</translation>
+      <translation>顯示視窗</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show icons of open windows on each workspace</source>
-      <translation type="unfinished">在每個工作區顯示已開啟視窗的圖示</translation>
+      <translation>在每個工作區顯示已開啟視窗的圖示</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -14774,12 +14464,12 @@
     <message>
       <location line="+6"/>
       <source>Windows on special workspaces</source>
-      <translation type="unfinished">特殊工作區上的視窗</translation>
+      <translation>特殊工作區上的視窗</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max window icons</source>
-      <translation type="unfinished">最大視窗圖示數</translation>
+      <translation>最大視窗圖示數</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -14793,33 +14483,33 @@
     </message>
     <message>
       <location line="+12"/>
-      <location line="+1630"/>
+      <location line="+1595"/>
       <source>Discoverable</source>
-      <translation type="unfinished">可被發現</translation>
+      <translation>可被發現</translation>
     </message>
     <message>
-      <location line="-1629"/>
+      <location line="-1594"/>
       <source>Allow nearby devices to find this one</source>
-      <translation type="unfinished">允許附近裝置發現此裝置</translation>
+      <translation>允許附近裝置發現此裝置</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Pairable</source>
-      <translation type="unfinished">可被配對</translation>
+      <translation>可被配對</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Allow nearby devices to pair with this one</source>
-      <translation type="unfinished">允許附近裝置與此裝置配對</translation>
+      <translation>允許附近裝置與此裝置配對</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+649"/>
+      <location line="+607"/>
       <source>Name</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-648"/>
+      <location line="-606"/>
       <location line="+6"/>
       <location line="+7"/>
       <source>Calendar</source>
@@ -14890,36 +14580,27 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+296"/>
-      <location line="+560"/>
-      <location line="+512"/>
+      <location line="+272"/>
+      <location line="+542"/>
+      <location line="+519"/>
       <location line="+328"/>
       <location line="+21"/>
-      <location line="+571"/>
+      <location line="+583"/>
       <source>Enabled</source>
-      <translation type="unfinished">已啟用</translation>
+      <translation>已啟用</translation>
     </message>
     <message>
-      <location line="-2281"/>
-      <location line="+908"/>
-      <location line="+1380"/>
-      <source>Reveal when the cursor reaches the screen edge</source>
-      <translation type="unfinished">游標到達螢幕邊緣時顯示</translation>
-    </message>
-    <message>
-      <location line="-2294"/>
+      <location line="-2264"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+5"/>
-      <location line="+1"/>
+      <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
-      <location line="+7"/>
-      <location line="+7"/>
+      <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+7"/>
@@ -14929,177 +14610,156 @@
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
+      <location line="+6"/>
+      <location line="+6"/>
+      <location line="+6"/>
       <source>Dashboard</source>
-      <translation type="unfinished">儀表盤</translation>
+      <translation>儀表盤</translation>
     </message>
     <message>
-      <location line="-156"/>
-      <location line="+908"/>
+      <location line="-132"/>
+      <location line="+873"/>
       <location line="+503"/>
       <location line="+27"/>
       <location line="+280"/>
-      <location line="+282"/>
+      <location line="+294"/>
       <location line="+288"/>
       <source>Show on hover</source>
-      <translation type="unfinished">懸停顯示</translation>
+      <translation>懸停顯示</translation>
     </message>
     <message>
-      <location line="-2281"/>
-      <source>Dashboard profile picture shape</source>
-      <translation type="unfinished">儀表盤個人資料圖片形狀</translation>
+      <location line="-2264"/>
+      <location line="+873"/>
+      <location line="+1392"/>
+      <source>Reveal when the cursor reaches the screen edge</source>
+      <translation>游標到達螢幕邊緣時顯示</translation>
     </message>
     <message>
-      <location line="+1"/>
-      <source>Choose the shape of the profile picture on the dashboard</source>
-      <translation type="unfinished">選擇儀表盤上個人資料圖片的形狀</translation>
+      <location line="-2259"/>
+      <location line="+920"/>
+      <location line="+1345"/>
+      <source>Hover trigger depth</source>
+      <translation>懸停觸發深度</translation>
+    </message>
+    <message>
+      <location line="-2264"/>
+      <source>Distance in from the screen edge that opens the dashboard</source>
+      <translation>觸發儀表盤的螢幕邊緣內滑距離</translation>
     </message>
     <message>
       <location line="+6"/>
+      <location line="+920"/>
+      <location line="+1345"/>
+      <source>Hover trigger width</source>
+      <translation>懸停觸發寬度</translation>
+    </message>
+    <message>
+      <location line="-2264"/>
+      <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
+      <translation>頂部邊緣多大比例（以自身寬度百分比計）觸發儀表盤</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+456"/>
+      <location line="+464"/>
+      <location line="+476"/>
+      <location line="+280"/>
+      <location line="+589"/>
+      <source>Drag threshold</source>
+      <translation>拖拽閾值</translation>
+    </message>
+    <message>
+      <location line="-2264"/>
+      <source>Pixels dragged before the dashboard opens</source>
+      <translation>儀表盤開啟前需拖拽的畫素數</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Enable Tab</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1027"/>
+      <source>Profile picture shape</source>
+      <translation>個人資料圖片形狀</translation>
+    </message>
+    <message>
+      <location line="-1021"/>
       <source>Show clock seconds</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+1"/>
-      <source>Display seconds below the clock in the dashboard</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+30"/>
-      <source>Notes</source>
+      <location line="+6"/>
+      <source>Media player flair</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <source>Terminal</source>
-      <translation type="unfinished">終端</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Apply system theme colors to the media GIF</source>
-      <translation type="unfinished">將系統主題色應用到媒體 GIF</translation>
-    </message>
-    <message>
-      <location line="-1"/>
-      <source>Recolor media GIF</source>
-      <translation type="unfinished">重新著色媒體 GIF</translation>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Replace the media GIF with audio-reactive material shapes</source>
-      <translation type="unfinished">用音訊響應的 Material 形狀替換媒體 GIF</translation>
+      <source>Recolor custom media</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1433"/>
-      <source>Ambient color mode</source>
+      <source>Media file</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1427"/>
-      <location line="+1433"/>
-      <source>Ambient glow opacity</source>
+      <location line="+6"/>
+      <source>Welcome message</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1427"/>
-      <source>Welcome splash</source>
-      <translation type="unfinished">歡迎啟動畫面</translation>
+      <location line="+6"/>
+      <source>Glow opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Update interval</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Show a welcome message on the dashboard</source>
-      <translation type="unfinished">在儀表盤顯示歡迎訊息</translation>
+      <source>Milliseconds</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+12"/>
-      <location line="+1551"/>
+      <location line="+1523"/>
       <source>GPU</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1545"/>
+      <location line="-1517"/>
       <source>CPU</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
       <source>Memory</source>
-      <translation type="unfinished">記憶體</translation>
+      <translation>記憶體</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1707"/>
+      <location line="+1679"/>
       <source>Storage</source>
-      <translation type="unfinished">儲存</translation>
+      <translation>儲存</translation>
     </message>
     <message>
-      <location line="-1695"/>
-      <location line="+836"/>
-      <location line="+1333"/>
-      <source>Hover trigger depth</source>
-      <translation type="unfinished">懸停觸發深度</translation>
-    </message>
-    <message>
-      <location line="-2168"/>
-      <source>Distance in from the screen edge that opens the dashboard</source>
-      <translation type="unfinished">觸發儀表盤的螢幕邊緣內滑距離</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+836"/>
-      <location line="+1333"/>
-      <source>Hover trigger width</source>
-      <translation type="unfinished">懸停觸發寬度</translation>
-    </message>
-    <message>
-      <location line="-2168"/>
-      <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
-      <translation type="unfinished">頂部邊緣多大比例（以自身寬度百分比計）觸發儀表盤</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <location line="+253"/>
-      <location line="+583"/>
-      <location line="+476"/>
-      <location line="+280"/>
-      <location line="+577"/>
-      <source>Drag threshold</source>
-      <translation type="unfinished">拖拽閾值</translation>
-    </message>
-    <message>
-      <location line="-2168"/>
-      <source>Pixels dragged before the dashboard opens</source>
-      <translation type="unfinished">儀表盤開啟前需拖拽的畫素數</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Media refresh</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>How often the media position updates (ms)</source>
+      <location line="-1661"/>
+      <source>Notes</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <source>System stats refresh</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>CPU, memory and GPU update interval (seconds)</source>
-      <translation type="unfinished"/>
+      <source>Terminal</source>
+      <translation>終端</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Invert colors</source>
-      <translation type="unfinished">反色</translation>
+      <translation>反色</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15115,23 +14775,23 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Desktop Addons</source>
-      <translation type="unfinished">桌面元件</translation>
+      <translation>桌面元件</translation>
     </message>
     <message>
       <location line="-69"/>
-      <location line="+184"/>
+      <location line="+292"/>
       <source>Alignment</source>
-      <translation type="unfinished">對齊方式</translation>
+      <translation>對齊方式</translation>
     </message>
     <message>
-      <location line="-178"/>
+      <location line="-286"/>
       <source>Auto-hide lyrics</source>
-      <translation type="unfinished">自動隱藏歌詞</translation>
+      <translation>自動隱藏歌詞</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hide lyrics when a window is open</source>
-      <translation type="unfinished">有視窗開啟時隱藏歌詞</translation>
+      <translation>有視窗開啟時隱藏歌詞</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15144,7 +14804,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+6"/>
+      <source>Center gap</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Space left between the two halves of the visualizer</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Engine</source>
       <translation type="unfinished"/>
     </message>
@@ -15176,12 +14846,12 @@
     <message>
       <location line="+6"/>
       <source>Hide on all monitors</source>
-      <translation type="unfinished">在所有顯示器上隱藏</translation>
+      <translation>在所有顯示器上隱藏</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Also hide on all other monitors if disabled by a window</source>
-      <translation type="unfinished">若被視窗遮擋，在其他所有顯示器上也隱藏</translation>
+      <translation>若被視窗遮擋，在其他所有顯示器上也隱藏</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15204,7 +14874,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Disable Quickshell desktop</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Turn off desktop icons, widgets and the wallpaper so Plasma&apos;s own desktop takes over</source>
       <translation type="unfinished"/>
     </message>
@@ -15220,12 +14895,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-36"/>
+      <location line="-37"/>
+      <source>Show desktop icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Enable icons for Caelestia desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Material You icons</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Override the KDE icon theme for desktop icons only</source>
       <translation type="unfinished"/>
     </message>
@@ -15250,12 +14935,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Desktop icon size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Ctrl+scroll on the desktop also changes it</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Arrange icons automatically</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Keep desktop icons packed; dragging one reorders the rest</source>
       <translation type="unfinished"/>
     </message>
@@ -15276,17 +14971,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Scale</source>
+      <translation>縮放</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>How large everything is drawn</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1"/>
-      <source>Scale</source>
-      <translation type="unfinished">縮放</translation>
-    </message>
-    <message>
-      <location line="+7"/>
+      <location line="+6"/>
       <source>Rotation</source>
       <translation type="unfinished"/>
     </message>
@@ -15301,33 +14996,160 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>High dynamic range, and the wide color gamut that goes with it</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Mouse &amp; touchpad</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Speed, tap to click, natural scrolling</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Keyboard</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Enable dock panel</source>
+      <location line="+1"/>
+      <source>Repeat rate, layouts, advanced settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <location line="+1649"/>
+      <location line="+6"/>
+      <source>Window grouping</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1491"/>
+      <source>Filter by current desktop</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-1485"/>
+      <source>Show apps from all monitors</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Preview on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1480"/>
+      <source>Preview window on desktop</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-1474"/>
+      <source>Icon size</source>
+      <translation>圖示大小</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show app launcher icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Icon magnification on hover</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Maximum magnification</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Launch animation style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Running indicator style</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Show unread badges</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
+      <source>Show labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Label size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Fixed label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Maximum label width</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Sync pinned apps</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Share the same pinned applications list between Dock Panel and Bar Dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1542"/>
       <source>Screen edge</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1648"/>
+      <location line="-1541"/>
       <source>Position of the floating dock on the screen</source>
       <translation type="unfinished"/>
     </message>
     <message>
+      <location line="+1"/>
       <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <source>Dock panel settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-99"/>
       <source>Placement along the chosen screen edge</source>
       <translation type="unfinished"/>
     </message>
@@ -15342,18 +15164,28 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Intelligent auto-hide</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Only hide the dock when an open window overlaps its area</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1614"/>
+      <location line="+1507"/>
       <source>Dodge focused window only</source>
-      <translation type="unfinished">僅避開聚焦的視窗</translation>
+      <translation>僅避開聚焦的視窗</translation>
     </message>
     <message>
-      <location line="-1607"/>
+      <location line="-1506"/>
+      <source>Only hide when the focused window overlaps the dock</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Reveal on mouse hover</source>
       <translation type="unfinished"/>
     </message>
@@ -15383,23 +15215,18 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>How multiple windows of the same app share a dock icon</source>
+      <location line="+1"/>
+      <source>Keep maximized windows out of the dock&apos;s area</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Only show applications and windows belonging to the active virtual workspace</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <location line="+1524"/>
+      <location line="+6"/>
+      <location line="+1445"/>
       <source>Island mode</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1523"/>
+      <location line="-1444"/>
       <source>Detach the dock from screen edges into a floating island pill</source>
       <translation type="unfinished"/>
     </message>
@@ -15429,8 +15256,8 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
-      <source>Size of application icons in the dock</source>
+      <location line="+1"/>
+      <source>Thickness of the dock</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -15439,7 +15266,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Gap between the dock pill and the screen edge</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Inner padding</source>
       <translation type="unfinished"/>
     </message>
@@ -15460,116 +15292,6 @@
     </message>
     <message>
       <location line="+6"/>
-      <source>Icon magnification on hover</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Maximum magnification</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Peak scale multiplier for hovered dock icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Running indicator style</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Visual shape for active and running application indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show running indicators</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display pips or bars below running applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show unread badges</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display notification count, progress, and urgency badges on app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show app launcher icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display an application launcher button directly on the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Apply system theme palette colors to monochrome and app icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Show labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Display text label next to each dock application icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Label size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Font size in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Fixed label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Use a uniform fixed width instead of adapting to text length</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fixed width in pixels for application labels</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Maximum label width</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Maximum width cap in pixels before truncating with ellipsis</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
       <source>Focus sessions</source>
       <translation type="unfinished"/>
     </message>
@@ -15582,12 +15304,12 @@
       <location line="+1"/>
       <location line="+7"/>
       <location line="+6"/>
-      <location line="+745"/>
+      <location line="+752"/>
       <source>Focus Sessions</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-753"/>
+      <location line="-760"/>
       <source>Follow the calendar</source>
       <translation type="unfinished"/>
     </message>
@@ -15599,12 +15321,12 @@
     <message>
       <location line="+12"/>
       <source>Enable automatically</source>
-      <translation type="unfinished">自動啟用</translation>
+      <translation>自動啟用</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Turn on game mode when a target window is focused or running</source>
-      <translation type="unfinished">目標視窗聚焦或執行時開啟遊戲模式</translation>
+      <translation>目標視窗聚焦或執行時開啟遊戲模式</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15624,67 +15346,67 @@
     <message>
       <location line="-56"/>
       <source>Target windows</source>
-      <translation type="unfinished">目標視窗</translation>
+      <translation>目標視窗</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Add or remove auto-enable targets</source>
-      <translation type="unfinished">新增或移除自動啟用目標</translation>
+      <translation>新增或移除自動啟用目標</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable animations</source>
-      <translation type="unfinished">停用動畫</translation>
+      <translation>停用動畫</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable blur</source>
-      <translation type="unfinished">停用模糊</translation>
+      <translation>停用模糊</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable gaps and rounding</source>
-      <translation type="unfinished">停用間距與圓角</translation>
+      <translation>停用間距與圓角</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable shadows</source>
-      <translation type="unfinished">停用陰影</translation>
+      <translation>停用陰影</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable window transparency</source>
-      <translation type="unfinished">停用視窗透明度</translation>
+      <translation>停用視窗透明度</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable shell transparency</source>
-      <translation type="unfinished">停用 Shell 透明度</translation>
+      <translation>停用 Shell 透明度</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable toast notifications transparency</source>
-      <translation type="unfinished">停用提示通知的透明度</translation>
+      <translation>停用提示通知的透明度</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable desktop lyrics</source>
-      <translation type="unfinished">停用桌面歌詞</translation>
+      <translation>停用桌面歌詞</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Disable visualizer</source>
-      <translation type="unfinished">停用視覺化器</translation>
+      <translation>停用視覺化器</translation>
     </message>
     <message>
       <location line="+6"/>
       <location line="+1"/>
-      <location line="+526"/>
+      <location line="+533"/>
       <source>Hotspot</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-521"/>
+      <location line="-528"/>
       <location line="+2"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -15706,197 +15428,207 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Window Tiling</source>
-      <translation type="unfinished">視窗平鋪</translation>
+      <translation>視窗平鋪</translation>
     </message>
     <message>
       <location line="-134"/>
       <source>Automatically tile windows using Krohnkite</source>
-      <translation type="unfinished">使用 Krohnkite 自動平鋪視窗</translation>
+      <translation>使用 Krohnkite 自動平鋪視窗</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Switch Layout</source>
-      <translation type="unfinished">切換佈局</translation>
+      <translation>切換佈局</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Triggers the KWin shortcut to switch layout</source>
-      <translation type="unfinished">觸發 KWin 快捷鍵以切換佈局</translation>
+      <translation>觸發 KWin 快捷鍵以切換佈局</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Magic lamp minimize</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Enable the magic lamp effect when minimizing windows</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Gap between windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Space between tiled windows</source>
-      <translation type="unfinished">平鋪視窗之間的間距</translation>
+      <translation>平鋪視窗之間的間距</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Top Gap</source>
-      <translation type="unfinished">頂部間距</translation>
+      <translation>頂部間距</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the top screen edge</source>
-      <translation type="unfinished">距螢幕頂部邊緣的距離</translation>
+      <translation>距螢幕頂部邊緣的距離</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bottom Gap</source>
-      <translation type="unfinished">底部間距</translation>
+      <translation>底部間距</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the bottom screen edge</source>
-      <translation type="unfinished">距螢幕底部邊緣的距離</translation>
+      <translation>距螢幕底部邊緣的距離</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Left Gap</source>
-      <translation type="unfinished">左側間距</translation>
+      <translation>左側間距</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the left screen edge</source>
-      <translation type="unfinished">距螢幕左邊緣的距離</translation>
+      <translation>距螢幕左邊緣的距離</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Right Gap</source>
-      <translation type="unfinished">右側間距</translation>
+      <translation>右側間距</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Distance from the right screen edge</source>
-      <translation type="unfinished">距螢幕右邊緣的距離</translation>
+      <translation>距螢幕右邊緣的距離</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Binary Tree</source>
-      <translation type="unfinished">二叉樹</translation>
+      <translation>二叉樹</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Splits the screen in half recursively</source>
-      <translation type="unfinished">遞迴地將螢幕分半</translation>
+      <translation>遞迴地將螢幕分半</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Floating</source>
-      <translation type="unfinished">浮動</translation>
+      <translation>浮動</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Windows are placed freely, without tiling</source>
-      <translation type="unfinished">視窗自由放置，不平鋪</translation>
+      <translation>視窗自由放置，不平鋪</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Monocle</source>
-      <translation type="unfinished">單片鏡</translation>
+      <translation>單片鏡</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Displays one window maximized at a time</source>
-      <translation type="unfinished">一次只最大化顯示一個視窗</translation>
+      <translation>一次只最大化顯示一個視窗</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Quarter</source>
-      <translation type="unfinished">四分之一</translation>
+      <translation>四分之一</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tiles windows into four equal quarters</source>
-      <translation type="unfinished">將視窗平鋪為四個相等的部分</translation>
+      <translation>將視窗平鋪為四個相等的部分</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Spiral</source>
-      <translation type="unfinished">螺旋</translation>
+      <translation>螺旋</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tiles windows in an inward-spiraling pattern</source>
-      <translation type="unfinished">以向內螺旋的方式平鋪視窗</translation>
+      <translation>以向內螺旋的方式平鋪視窗</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Spread</source>
-      <translation type="unfinished">鋪開</translation>
+      <translation>鋪開</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Evenly spreads all windows across the screen</source>
-      <translation type="unfinished">將所有視窗均勻鋪滿螢幕</translation>
+      <translation>將所有視窗均勻鋪滿螢幕</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Stacked</source>
-      <translation type="unfinished">堆疊</translation>
+      <translation>堆疊</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>One main window with the rest stacked below or beside</source>
-      <translation type="unfinished">一個主視窗，其餘堆疊在下方或旁邊</translation>
+      <translation>一個主視窗，其餘堆疊在下方或旁邊</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Stair</source>
-      <translation type="unfinished">階梯</translation>
+      <translation>階梯</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tiles windows descending like a staircase</source>
-      <translation type="unfinished">像樓梯一樣遞減平鋪視窗</translation>
+      <translation>像樓梯一樣遞減平鋪視窗</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Three Column</source>
-      <translation type="unfinished">三列</translation>
+      <translation>三列</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Splits the screen into three vertical columns</source>
-      <translation type="unfinished">將螢幕分成三列垂直列</translation>
+      <translation>將螢幕分成三列垂直列</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Tile</source>
-      <translation type="unfinished">平鋪</translation>
+      <translation>平鋪</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Standard master and stack tiling layout</source>
-      <translation type="unfinished">標準的主從平鋪佈局</translation>
+      <translation>標準的主從平鋪佈局</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Cascade</source>
-      <translation type="unfinished">瀑布式</translation>
+      <translation>瀑布式</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Windows overlap sequentially like a waterfall</source>
-      <translation type="unfinished">視窗像瀑布一樣依次重疊</translation>
+      <translation>視窗像瀑布一樣依次重疊</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Columns</source>
-      <translation type="unfinished">列</translation>
+      <translation>列</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Splits the screen into equal vertical columns</source>
-      <translation type="unfinished">將螢幕分成相等的垂直列</translation>
+      <translation>將螢幕分成相等的垂直列</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Shell language</source>
-      <translation type="unfinished">Shell 語言</translation>
+      <translation>Shell 語言</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -15910,12 +15642,12 @@
     <message>
       <location line="-16"/>
       <source>System temperatures</source>
-      <translation type="unfinished">系統溫度</translation>
+      <translation>系統溫度</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Units for CPU and GPU temperatures</source>
-      <translation type="unfinished">CPU 和 GPU 溫度單位</translation>
+      <translation>CPU 和 GPU 溫度單位</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -15930,20 +15662,16 @@
     <message>
       <location line="+6"/>
       <source>Clock format</source>
-      <translation type="unfinished">時鐘格式</translation>
+      <translation>時鐘格式</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>How times are shown across the shell</source>
-      <translation type="unfinished">整個 Shell 中時間的顯示方式</translation>
+      <translation>整個 Shell 中時間的顯示方式</translation>
     </message>
     <message>
-      <location line="+13"/>
-      <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-6"/>
+      <location line="+7"/>
+      <location line="+7"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+7"/>
@@ -15971,15 +15699,30 @@
       <location line="+6"/>
       <location line="+6"/>
       <source>Launcher</source>
-      <translation type="unfinished">啟動器</translation>
+      <translation>啟動器</translation>
     </message>
     <message>
-      <location line="-166"/>
+      <location line="-173"/>
+      <source>Open at OS logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open the launcher anchored to the OS logo button position</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Launcher style</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Custom avatar</source>
       <translation type="unfinished"/>
     </message>
@@ -15989,32 +15732,57 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Go back to your profile picture</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Alternative logo</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Use the Caelestia logo or a custom image instead of your distribution&apos;s logo</source>
-      <translation type="unfinished">使用 Caelestia 標誌或自定義圖片代替發行版標誌</translation>
+      <translation>使用 Caelestia 標誌或自定義圖片代替發行版標誌</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Pick custom logo</source>
-      <translation type="unfinished">選擇自定義標誌</translation>
+      <translation>選擇自定義標誌</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+6"/>
+      <source>KDE icon</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Tint custom logo</source>
-      <translation type="unfinished">為自定義標誌著色</translation>
+      <translation>為自定義標誌著色</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Apply the Material You accent color to your custom logo</source>
-      <translation type="unfinished">將 Material You 強調色應用到你的自定義標誌</translation>
+      <translation>將 Material You 強調色應用到你的自定義標誌</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+6"/>
+      <source>Logo size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+13"/>
       <source>Browse apps when search is empty</source>
-      <translation type="unfinished">搜尋為空時瀏覽應用</translation>
+      <translation>搜尋為空時瀏覽應用</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Show the categorized app grid in the launcher when the search field is empty</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Search the system with KRunner</source>
       <translation type="unfinished"/>
     </message>
@@ -16046,73 +15814,78 @@
     <message>
       <location line="+6"/>
       <source>Show power menu</source>
-      <translation type="unfinished">顯示電源選單</translation>
+      <translation>顯示電源選單</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Shutdown, sleep, logout, and restart from the launcher</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Max items shown</source>
-      <translation type="unfinished">最大顯示數</translation>
+      <translation>最大顯示數</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max wallpapers</source>
-      <translation type="unfinished">最大桌布數</translation>
+      <translation>最大桌布數</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Distance in from the screen edge that opens the launcher</source>
-      <translation type="unfinished">觸發啟動器的螢幕邊緣內滑距離</translation>
+      <translation>觸發啟動器的螢幕邊緣內滑距離</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>How much of the bottom edge opens the launcher, as a percentage of its width</source>
-      <translation type="unfinished">底部邊緣多大比例（以自身寬度百分比計）觸發啟動器</translation>
+      <translation>底部邊緣多大比例（以自身寬度百分比計）觸發啟動器</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Pixels dragged before the launcher opens</source>
-      <translation type="unfinished">啟動器開啟前需拖拽的畫素數</translation>
+      <translation>啟動器開啟前需拖拽的畫素數</translation>
     </message>
     <message>
       <location line="+6"/>
       <location line="+714"/>
       <source>Vim keybinds</source>
-      <translation type="unfinished">Vim 快捷鍵</translation>
+      <translation>Vim 快捷鍵</translation>
     </message>
     <message>
       <location line="-713"/>
       <source>Navigate results with Ctrl+hjkl</source>
-      <translation type="unfinished">使用 Ctrl+hjkl 導航結果</translation>
+      <translation>使用 Ctrl+hjkl 導航結果</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Enable dangerous actions</source>
-      <translation type="unfinished">啟用危險操作</translation>
+      <translation>啟用危險操作</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Allow actions that shut down or log out</source>
-      <translation type="unfinished">允許關機和登出操作</translation>
+      <translation>允許關機和登出操作</translation>
     </message>
     <message>
       <location line="+12"/>
       <source>Actions</source>
-      <translation type="unfinished">操作</translation>
+      <translation>操作</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Schemes</source>
-      <translation type="unfinished">配色方案</translation>
+      <translation>配色方案</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Variants</source>
-      <translation type="unfinished">變體</translation>
+      <translation>變體</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Wallpapers</source>
-      <translation type="unfinished">桌布</translation>
+      <translation>桌布</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16120,7 +15893,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+1"/>
+      <source>Download wallpapers from Wallhaven</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -16133,24 +15911,39 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Browse and download community wallpapers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Tags &amp; Filters</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Organize library with custom tags</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Open skwd-wall</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Launch the main wallpaper picker interface</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Sync with desktop wallpaper</source>
-      <translation type="unfinished">與桌面桌布同步</translation>
+      <translation>與桌面桌布同步</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Keep the lock screen wallpaper in sync with the desktop wallpaper</source>
-      <translation type="unfinished">保持鎖屏桌布與桌面桌布同步</translation>
+      <translation>保持鎖屏桌布與桌面桌布同步</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -16171,37 +15964,42 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Lock Screen</source>
-      <translation type="unfinished">鎖屏</translation>
+      <translation>鎖屏</translation>
     </message>
     <message>
       <location line="-106"/>
       <source>Lock screen wallpaper</source>
-      <translation type="unfinished">鎖屏桌布</translation>
+      <translation>鎖屏桌布</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Blur wallpaper</source>
-      <translation type="unfinished">模糊桌布</translation>
+      <translation>模糊桌布</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Blur the whole wallpaper instead of only the area behind the widgets</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Fingerprint unlock</source>
-      <translation type="unfinished">指紋解鎖</translation>
+      <translation>指紋解鎖</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Allow fingerprint authentication on the lock screen</source>
-      <translation type="unfinished">允許在鎖屏上使用指紋認證</translation>
+      <translation>允許在鎖屏上使用指紋認證</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Fingerprint attempts</source>
-      <translation type="unfinished">指紋嘗試次數</translation>
+      <translation>指紋嘗試次數</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tries before falling back to password</source>
-      <translation type="unfinished">回退到密碼前的嘗試次數</translation>
+      <translation>回退到密碼前的嘗試次數</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16214,134 +16012,134 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
-      <source>Profile picture shape</source>
-      <translation type="unfinished">個人資料圖片形狀</translation>
-    </message>
-    <message>
-      <location line="+1"/>
+      <location line="+7"/>
       <source>Choose the shape of the profile picture on the lock screen</source>
-      <translation type="unfinished">選擇鎖屏上個人資料圖片的形狀</translation>
+      <translation>選擇鎖屏上個人資料圖片的形狀</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Rotate profile picture shape</source>
-      <translation type="unfinished">旋轉個人資料圖片形狀</translation>
+      <translation>旋轉個人資料圖片形狀</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Continuously rotate the profile picture shape</source>
-      <translation type="unfinished">持續旋轉個人資料圖片形狀</translation>
+      <translation>持續旋轉個人資料圖片形狀</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Lock on startup</source>
-      <translation type="unfinished">啟動時鎖定</translation>
+      <translation>啟動時鎖定</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Lock the session shortly after logging in</source>
-      <translation type="unfinished">登入後立即鎖定會話</translation>
+      <translation>登入後立即鎖定會話</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Hide notifications</source>
-      <translation type="unfinished">隱藏通知</translation>
+      <translation>隱藏通知</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hide notification previews until you unlock</source>
-      <translation type="unfinished">解鎖前隱藏通知預覽</translation>
+      <translation>解鎖前隱藏通知預覽</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Recolor logo</source>
-      <translation type="unfinished">重新著色標誌</translation>
+      <translation>重新著色標誌</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Tint the lock screen artwork to match the palette</source>
-      <translation type="unfinished">給鎖屏藝術圖著色以匹配調色盤</translation>
+      <translation>給鎖屏藝術圖著色以匹配調色盤</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Sleep</source>
-      <translation type="unfinished">睡眠</translation>
+      <translation>睡眠</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show sleep action on the lock screen</source>
-      <translation type="unfinished">在鎖屏顯示睡眠操作</translation>
+      <translation>在鎖屏顯示睡眠操作</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Hibernate</source>
-      <translation type="unfinished">休眠</translation>
+      <translation>休眠</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show hibernate action on the lock screen</source>
-      <translation type="unfinished">在鎖屏顯示休眠操作</translation>
+      <translation>在鎖屏顯示休眠操作</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Switch user</source>
-      <translation type="unfinished">切換使用者</translation>
+      <translation>切換使用者</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show switch user action on the lock screen</source>
-      <translation type="unfinished">在鎖屏顯示切換使用者操作</translation>
+      <translation>在鎖屏顯示切換使用者操作</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Log out</source>
-      <translation type="unfinished">登出</translation>
+      <translation>登出</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show log out action on the lock screen</source>
-      <translation type="unfinished">在鎖屏顯示登出操作</translation>
+      <translation>在鎖屏顯示登出操作</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Restart</source>
-      <translation type="unfinished">重啟</translation>
+      <translation>重啟</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show restart action on the lock screen</source>
-      <translation type="unfinished">在鎖屏顯示重啟操作</translation>
+      <translation>在鎖屏顯示重啟操作</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Shut down</source>
-      <translation type="unfinished">關機</translation>
+      <translation>關機</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Show shut down action on the lock screen</source>
-      <translation type="unfinished">在鎖屏顯示關機操作</translation>
+      <translation>在鎖屏顯示關機操作</translation>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+12"/>
+      <source>Show all networks</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Saved networks</source>
-      <translation type="unfinished">已儲存的網路</translation>
+      <translation>已儲存的網路</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Add network</source>
-      <translation type="unfinished">新增網路</translation>
+      <translation>新增網路</translation>
     </message>
     <message>
       <location line="+12"/>
       <source>VPN providers</source>
-      <translation type="unfinished">VPN 服務商</translation>
+      <translation>VPN 服務商</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>WireGuard, WARP, NetBird, and Tailscale</source>
-      <translation type="unfinished">WireGuard、WARP、NetBird 與 Tailscale</translation>
+      <translation>WireGuard、WARP、NetBird 與 Tailscale</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16366,10 +16164,29 @@
     <message>
       <location line="+1"/>
       <source>Allow notifications over fullscreen apps</source>
-      <translation type="unfinished">允許在全屏應用上顯示通知</translation>
+      <translation>允許在全屏應用上顯示通知</translation>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+5"/>
+      <source>Notification Behavior</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-91"/>
       <source>Display on screen</source>
       <translation type="unfinished"/>
     </message>
@@ -16386,17 +16203,17 @@
     <message>
       <location line="+1"/>
       <source>Where notification popups appear</source>
-      <translation type="unfinished">通知彈窗出現的位置</translation>
+      <translation>通知彈窗出現的位置</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Expire automatically</source>
-      <translation type="unfinished">自動過期</translation>
+      <translation>自動過期</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dismiss notifications after their timeout</source>
-      <translation type="unfinished">超時後關閉通知</translation>
+      <translation>超時後關閉通知</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16406,7 +16223,7 @@
     <message>
       <location line="+1"/>
       <source>Show notifications expanded by default</source>
-      <translation type="unfinished">預設展開顯示通知</translation>
+      <translation>預設展開顯示通知</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -16421,47 +16238,47 @@
     <message>
       <location line="+6"/>
       <source>Default timeout</source>
-      <translation type="unfinished">預設超時</translation>
+      <translation>預設超時</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Seconds before a notification dismisses</source>
-      <translation type="unfinished">通知消失前的秒數</translation>
+      <translation>通知消失前的秒數</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Group preview count</source>
-      <translation type="unfinished">分組預覽數量</translation>
+      <translation>分組預覽數量</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Notifications shown before a group collapses</source>
-      <translation type="unfinished">組摺疊前顯示的通知數</translation>
+      <translation>組摺疊前顯示的通知數</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max popup notifications</source>
-      <translation type="unfinished">最大彈窗通知數</translation>
+      <translation>最大彈窗通知數</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Only the newest popups are shown; the rest stay in the sidebar</source>
-      <translation type="unfinished">僅顯示最新的彈窗，其餘保留在側邊欄</translation>
+      <translation>僅顯示最新的彈窗，其餘保留在側邊欄</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max stored notifications</source>
-      <translation type="unfinished">最大儲存通知數</translation>
+      <translation>最大儲存通知數</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Older notifications are dropped when the limit is reached</source>
-      <translation type="unfinished">超過限制時丟棄更舊的通知</translation>
+      <translation>超過限制時丟棄更舊的通知</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Click to activate</source>
-      <translation type="unfinished">單擊啟用</translation>
+      <translation>單擊啟用</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -16471,41 +16288,41 @@
     <message>
       <location line="+6"/>
       <source>Expand threshold</source>
-      <translation type="unfinished">展開閾值</translation>
+      <translation>展開閾值</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Hover pixels before a docked notification expands</source>
-      <translation type="unfinished">停靠通知展開前的懸停畫素數</translation>
+      <translation>停靠通知展開前的懸停畫素數</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Fullscreen timeout</source>
-      <translation type="unfinished">全屏超時</translation>
+      <translation>全屏超時</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Milliseconds a notification stays over a fullscreen app</source>
-      <translation type="unfinished">通知在全屏應用上停留的毫秒數</translation>
+      <translation>通知在全屏應用上停留的毫秒數</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clear threshold</source>
-      <translation type="unfinished">清除閾值</translation>
+      <translation>清除閾值</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Swipe distance before a notification is dismissed</source>
-      <translation type="unfinished">通知被消除前的滑動距離</translation>
+      <translation>通知被消除前的滑動距離</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Position, timeout, and display behavior</source>
-      <translation type="unfinished">位置、超時與顯示行為</translation>
+      <translation>位置、超時與顯示行為</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+849"/>
+      <location line="+861"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -16515,13 +16332,13 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-882"/>
+      <location line="-894"/>
       <source>Fullscreen behavior, appearance, and sound</source>
-      <translation type="unfinished">全屏行為、外觀與聲音</translation>
+      <translation>全屏行為、外觀與聲音</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+757"/>
+      <location line="+769"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -16539,9 +16356,9 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-834"/>
+      <location line="-846"/>
       <source>Choose which system changes show a toast</source>
-      <translation type="unfinished">選擇哪些系統變化顯示提示</translation>
+      <translation>選擇哪些系統變化顯示提示</translation>
     </message>
     <message>
       <location line="+12"/>
@@ -16586,12 +16403,12 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+701"/>
+      <location line="+713"/>
       <source>Volume</source>
-      <translation type="unfinished">音量</translation>
+      <translation>音量</translation>
     </message>
     <message>
-      <location line="-700"/>
+      <location line="-712"/>
       <source>Show indicator on speaker volume changes</source>
       <translation type="unfinished"/>
     </message>
@@ -16607,12 +16424,12 @@
     </message>
     <message>
       <location line="+6"/>
-      <location line="+694"/>
+      <location line="+706"/>
       <source>Brightness</source>
-      <translation type="unfinished">亮度</translation>
+      <translation>亮度</translation>
     </message>
     <message>
-      <location line="-693"/>
+      <location line="-705"/>
       <source>Show indicator on display brightness changes</source>
       <translation type="unfinished"/>
     </message>
@@ -16674,15 +16491,10 @@
     <message>
       <location line="+6"/>
       <source>Enable overview</source>
-      <translation type="unfinished">啟用概覽</translation>
+      <translation>啟用概覽</translation>
     </message>
     <message>
-      <location line="+7"/>
-      <source>Open overview by hovering a corner instead of dragging</source>
-      <translation type="unfinished">通過懸停角落而非拖動來開啟概覽</translation>
-    </message>
-    <message>
-      <location line="-6"/>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -16701,329 +16513,159 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Overview</source>
-      <translation type="unfinished">概覽</translation>
+      <translation>概覽</translation>
     </message>
     <message>
-      <location line="-101"/>
+      <location line="-107"/>
+      <source>Open overview by hovering a corner instead of dragging</source>
+      <translation>通過懸停角落而非拖動來開啟概覽</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Trigger area size</source>
-      <translation type="unfinished">觸發區域大小</translation>
+      <translation>觸發區域大小</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Size of the corner activation areas in pixels</source>
-      <translation type="unfinished">角落啟用區域的大小（畫素）</translation>
+      <translation>角落啟用區域的大小（畫素）</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Distance to drag from corner to open overview</source>
-      <translation type="unfinished">從角落拖動的距離以開啟概覽</translation>
+      <translation>從角落拖動的距離以開啟概覽</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Top-Left corner</source>
-      <translation type="unfinished">左上角</translation>
+      <translation>左上角</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Top-Right corner</source>
-      <translation type="unfinished">右上角</translation>
+      <translation>右上角</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bottom-Left corner</source>
-      <translation type="unfinished">左下角</translation>
+      <translation>左下角</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bottom-Right corner</source>
-      <translation type="unfinished">右下角</translation>
+      <translation>右下角</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Window layout style</source>
-      <translation type="unfinished">窗口布局樣式</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Disable wallpaper blur</source>
-      <translation type="unfinished">停用桌布模糊</translation>
+      <translation>窗口布局樣式</translation>
     </message>
     <message>
       <location line="+1"/>
-      <source>Do not blur the background wallpaper when opening overview</source>
-      <translation type="unfinished">開啟概覽時不模糊背景桌布</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Enable overview blur</source>
-      <translation type="unfinished">啟用概覽模糊</translation>
-    </message>
-    <message>
-      <location line="+19"/>
-      <source>Animation easing type</source>
-      <translation type="unfinished">動畫緩動型別</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Choose the easing curve for overview animations</source>
-      <translation type="unfinished">選擇概覽動畫的緩動曲線</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Base duration</source>
-      <translation type="unfinished">基礎時長</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Base duration for overview opening/closing in milliseconds</source>
-      <translation type="unfinished">概覽開啟/關閉的基礎時長（毫秒）</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Blob scale speed</source>
-      <translation type="unfinished">氣泡縮放速度</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Scaling speed modifier for background blobs</source>
-      <translation type="unfinished">背景氣泡的縮放速度係數</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Wallpaper fade speed</source>
-      <translation type="unfinished">桌布淡入淡出速度</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Fade speed modifier for the wallpaper</source>
-      <translation type="unfinished">桌布的淡入淡出速度係數</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Grid fade speed</source>
-      <translation type="unfinished">網格淡入淡出速度</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Git URL</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-2712"/>
-      <location line="+2713"/>
-      <source>Plugins</source>
-      <translation type="unfinished">外掛</translation>
-    </message>
-    <message>
-      <location line="+12"/>
-      <source>Advertise this machine so nearby devices can send to it</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-7"/>
-      <location line="+1"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+758"/>
-      <source>Quick Share</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-2266"/>
-      <source>Material shapes</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+128"/>
-      <source>Center gap</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Space left between the two halves of the visualizer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+48"/>
-      <source>Disable Quickshell desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Show desktop icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Material You icons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Desktop icon size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Arrange icons automatically</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+34"/>
-      <source>High dynamic range, and the wide color gamut that goes with it</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Speed, tap to click, natural scrolling</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Repeat rate, layouts, advanced settings</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>A dock of its own, separate from the taskbar</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+27"/>
-      <source>Intelligent auto-hide</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+8"/>
-      <source>Only hide when the focused window overlaps the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Keep maximized windows out of the dock&apos;s area</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+56"/>
-      <source>Thickness of the dock</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Gap between the dock pill and the screen edge</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+21"/>
-      <source>Smoothly magnify icons and their neighbors under the mouse pointer</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+198"/>
-      <source>Magic lamp minimize</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Gap between windows</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+173"/>
-      <source>Go back to your profile picture</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Alternative logo</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>KDE icon</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+13"/>
-      <source>Logo size</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Show the categorized app grid in the launcher when the search field is empty</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+28"/>
-      <source>Shutdown, sleep, logout, and restart from the launcher</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+84"/>
-      <source>Download wallpapers from Wallhaven</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Browse and download community wallpapers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Organize library with custom tags</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Launch the main wallpaper picker interface</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+20"/>
-      <source>Blur the whole wallpaper instead of only the area behind the widgets</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+110"/>
-      <source>Show all networks</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+46"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+7"/>
-      <location line="+5"/>
-      <source>Notification Behavior</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+163"/>
       <source>How window previews are arranged</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+6"/>
+      <source>Disable wallpaper blur</source>
+      <translation>停用桌布模糊</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Do not blur the background wallpaper when opening overview</source>
+      <translation>開啟概覽時不模糊背景桌布</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Enable overview blur</source>
+      <translation>啟用概覽模糊</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Blur the overview wallpaper</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+47"/>
+      <location line="+6"/>
+      <source>Ambient color mode</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Ambient glow opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Animation easing type</source>
+      <translation>動畫緩動型別</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Choose the easing curve for overview animations</source>
+      <translation>選擇概覽動畫的緩動曲線</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Base duration</source>
+      <translation>基礎時長</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Base duration for overview opening/closing in milliseconds</source>
+      <translation>概覽開啟/關閉的基礎時長（毫秒）</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Blob scale speed</source>
+      <translation>氣泡縮放速度</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Scaling speed modifier for background blobs</source>
+      <translation>背景氣泡的縮放速度係數</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Wallpaper fade speed</source>
+      <translation>桌布淡入淡出速度</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Fade speed modifier for the wallpaper</source>
+      <translation>桌布的淡入淡出速度係數</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Grid fade speed</source>
+      <translation>網格淡入淡出速度</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>How fast the window grid fades</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+25"/>
+      <location line="+6"/>
+      <source>Git URL</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <location line="+1"/>
+      <location line="+7"/>
+      <location line="+7"/>
+      <location line="+770"/>
+      <source>Quick Share</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-778"/>
+      <source>Advertise this machine so nearby devices can send to it</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Start automatically</source>
       <translation type="unfinished"/>
     </message>
@@ -17035,12 +16677,12 @@
     <message>
       <location line="+6"/>
       <source>Lyrics backend</source>
-      <translation type="unfinished">歌詞後端</translation>
+      <translation>歌詞後端</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Source used to fetch synced lyrics</source>
-      <translation type="unfinished">用於獲取同步歌詞的來源</translation>
+      <translation>用於獲取同步歌詞的來源</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17076,42 +16718,42 @@
     <message>
       <location line="+6"/>
       <source>Default player</source>
-      <translation type="unfinished">預設播放器</translation>
+      <translation>預設播放器</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Preferred media player when several are open</source>
-      <translation type="unfinished">多個播放器開啟時的首選</translation>
+      <translation>多個播放器開啟時的首選</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Volume step</source>
-      <translation type="unfinished">音量步長</translation>
+      <translation>音量步長</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Amount the volume changes per scroll (%)</source>
-      <translation type="unfinished">每次滾輪音量變化量（%）</translation>
+      <translation>每次滾輪音量變化量（%）</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Brightness step</source>
-      <translation type="unfinished">亮度步長</translation>
+      <translation>亮度步長</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Amount the brightness changes per scroll (%)</source>
-      <translation type="unfinished">每次滾輪亮度變化量（%）</translation>
+      <translation>每次滾輪亮度變化量（%）</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Max volume</source>
-      <translation type="unfinished">最大音量</translation>
+      <translation>最大音量</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Upper limit for output volume (%)</source>
-      <translation type="unfinished">輸出音量上限（%）</translation>
+      <translation>輸出音量上限（%）</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17119,7 +16761,37 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+34"/>
+      <location line="+1"/>
+      <source>Played when a timer or focus phase ends</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Broadcast your status to Vesktop</source>
+      <translation>向 Vesktop 廣播你的狀態</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Visualizer bars</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Number of bars in the audio visualizers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Visualizer input</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Audio the visualizers react to</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Calendars &amp; agenda</source>
       <translation type="unfinished"/>
     </message>
@@ -17139,21 +16811,36 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+1"/>
+      <source>Screen reader, sticky keys, bounce keys</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>System proxy</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Startup applications</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Show the session (power) menu</source>
-      <translation type="unfinished">顯示會話（電源）選單</translation>
+      <translation>顯示會話（電源）選單</translation>
     </message>
     <message>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <source>Session</source>
-      <translation type="unfinished">會話</translation>
+      <translation>會話</translation>
     </message>
     <message>
       <location line="-8"/>
       <source>Navigate the session menu with hjkl</source>
-      <translation type="unfinished">使用 hjkl 鍵在會話選單中導航</translation>
+      <translation>使用 hjkl 鍵在會話選單中導航</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17178,7 +16865,7 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Sidebar</source>
-      <translation type="unfinished">側邊欄</translation>
+      <translation>側邊欄</translation>
     </message>
     <message>
       <location line="-29"/>
@@ -17198,17 +16885,17 @@
     <message>
       <location line="+7"/>
       <source>Pixels dragged before the sidebar opens</source>
-      <translation type="unfinished">側邊欄開啟前需拖拽的畫素數</translation>
+      <translation>側邊欄開啟前需拖拽的畫素數</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Grab width</source>
-      <translation type="unfinished">抓取寬度</translation>
+      <translation>抓取寬度</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Pixels of screen edge reserved for grabbing the sidebar</source>
-      <translation type="unfinished">為抓取側邊欄保留的螢幕邊緣畫素</translation>
+      <translation>為抓取側邊欄保留的螢幕邊緣畫素</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17238,47 +16925,47 @@
     <message>
       <location line="+6"/>
       <source>Enable sound effects</source>
-      <translation type="unfinished">啟用音效</translation>
+      <translation>啟用音效</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Sound effect volume</source>
-      <translation type="unfinished">音效音量</translation>
+      <translation>音效音量</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Camera click</source>
-      <translation type="unfinished">相機快門聲</translation>
+      <translation>相機快門聲</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Volume tick</source>
-      <translation type="unfinished">音量刻度聲</translation>
+      <translation>音量刻度聲</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Charging started</source>
-      <translation type="unfinished">開始充電</translation>
+      <translation>開始充電</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Screen lock</source>
-      <translation type="unfinished">螢幕鎖定</translation>
+      <translation>螢幕鎖定</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Screen unlock</source>
-      <translation type="unfinished">螢幕解鎖</translation>
+      <translation>螢幕解鎖</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Low battery</source>
-      <translation type="unfinished">電量不足</translation>
+      <translation>電量不足</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Screen recording</source>
-      <translation type="unfinished">螢幕錄製</translation>
+      <translation>螢幕錄製</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17286,12 +16973,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Window switcher</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Use Caelestia&apos;s window switcher for Alt+Tab</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
+      <location line="+6"/>
+      <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -17301,7 +16995,17 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-29"/>
+      <location line="-42"/>
+      <source>Forward</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Backward</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Only show windows belonging to the active virtual desktop</source>
       <translation type="unfinished"/>
     </message>
@@ -17316,7 +17020,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Show minimized windows</source>
       <translation type="unfinished"/>
     </message>
@@ -17336,7 +17045,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+7"/>
+      <source>Indicators, window icons</source>
+      <translation>指示器、視窗圖示</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -17350,17 +17064,72 @@
       <location line="+7"/>
       <location line="+109"/>
       <source>Elements &amp; Modules</source>
-      <translation type="unfinished">元素與模組</translation>
+      <translation>元素與模組</translation>
     </message>
     <message>
-      <location line="-104"/>
+      <location line="-180"/>
+      <source>Icon, title, popout</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Greeting display, popout</source>
+      <translation>問候顯示、彈出</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>System tray icons</source>
+      <translation>系統托盤圖示</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Visible indicators</source>
+      <translation>可見指示器</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Date, icon, background</source>
+      <translation>日期、圖示、背景</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Positioning, recoloring</source>
+      <translation>定位、換色</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Contributions, token setup</source>
+      <translation>貢獻、令牌設定</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Media widget, visualizer, volume</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Widget units</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Widget pill</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Indicator visibility, automatic checks</source>
+      <translation>指示器可見性、自動檢查</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Persistent</source>
-      <translation type="unfinished">常駐顯示</translation>
+      <translation>常駐顯示</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Keep the bar visible at all times</source>
-      <translation type="unfinished">始終保持工作列可見</translation>
+      <translation>始終保持工作列可見</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17384,7 +17153,7 @@
       <location line="+7"/>
       <location line="+7"/>
       <source>Taskbar</source>
-      <translation type="unfinished">工作列</translation>
+      <translation>工作列</translation>
     </message>
     <message>
       <location line="-126"/>
@@ -17392,89 +17161,124 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+6"/>
+      <source>Widget background opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Rounded rectangle widgets</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Dodge windows</source>
-      <translation type="unfinished">避開視窗</translation>
+      <translation>避開視窗</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Retract the bar while a window covers it, and let windows sit underneath</source>
-      <translation type="unfinished">視窗覆蓋頂欄時收起，讓視窗位於其下</translation>
+      <translation>視窗覆蓋頂欄時收起，讓視窗位於其下</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Ignore background windows over the bar, and dodge only what you are using</source>
-      <translation type="unfinished">忽略頂欄上方的後臺視窗，只避開正在使用的視窗</translation>
+      <translation>忽略頂欄上方的後臺視窗，只避開正在使用的視窗</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Screen edge to place the bar on</source>
-      <translation type="unfinished">頂欄放置的螢幕邊緣</translation>
+      <translation>頂欄放置的螢幕邊緣</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Reveal the bar when the cursor reaches the screen edge</source>
-      <translation type="unfinished">游標到達螢幕邊緣時顯示工作列</translation>
+      <translation>游標到達螢幕邊緣時顯示工作列</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Bar scale</source>
-      <translation type="unfinished">頂欄縮放</translation>
+      <translation>頂欄縮放</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Scales taskbar thickness and component sizing</source>
-      <translation type="unfinished">縮放工作列厚度與元件尺寸</translation>
+      <translation>縮放工作列厚度與元件尺寸</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Preview scale</source>
-      <translation type="unfinished">預覽縮放</translation>
+      <translation>預覽縮放</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Scales taskbar hover previews</source>
-      <translation type="unfinished">縮放工作列懸停預覽</translation>
+      <translation>縮放工作列懸停預覽</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Live window previews</source>
-      <translation type="unfinished">即時視窗預覽</translation>
+      <translation>即時視窗預覽</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+1"/>
+      <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Scale with bar size</source>
-      <translation type="unfinished">隨頂欄大小縮放</translation>
+      <translation>隨頂欄大小縮放</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Multiply the preview scale with the bar scale</source>
-      <translation type="unfinished">預覽比例與頂欄比例相乘</translation>
+      <translation>預覽比例與頂欄比例相乘</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Font scaling offset</source>
-      <translation type="unfinished">字型縮放偏移</translation>
+      <translation>字型縮放偏移</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Scales the text size across taskbar popouts</source>
-      <translation type="unfinished">縮放工作列彈出視窗的文本大小</translation>
+      <translation>縮放工作列彈出視窗的文本大小</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Per-element scaling offsets</source>
-      <translation type="unfinished">逐元素縮放偏移</translation>
+      <translation>逐元素縮放偏移</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Customize scale and font for each popout type</source>
+      <translation>為每種彈出型別自定義比例和字型</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Toggle &amp; Rearrange</source>
+      <translation>切換與重排</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Add, remove or reorder components</source>
+      <translation>新增、移除或重排元件</translation>
     </message>
     <message>
       <location line="+7"/>
-      <source>Toggle &amp; Rearrange</source>
-      <translation type="unfinished">切換與重排</translation>
+      <source>Workspaces, tray, status icons, clock, dock and more</source>
+      <translation>工作區、托盤、狀態圖示、時鐘、底座等</translation>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+7"/>
       <source>Scroll over the workspace indicator to switch workspaces</source>
-      <translation type="unfinished">在工作區指示器上滾動以切換工作區</translation>
+      <translation>在工作區指示器上滾動以切換工作區</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -17499,67 +17303,67 @@
     <message>
       <location line="+6"/>
       <source>Charging changes</source>
-      <translation type="unfinished">充電狀態變化</translation>
+      <translation>充電狀態變化</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Game mode changes</source>
-      <translation type="unfinished">遊戲模式變化</translation>
+      <translation>遊戲模式變化</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Night light changes</source>
-      <translation type="unfinished">夜間模式變化</translation>
+      <translation>夜間模式變化</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Configuration loaded</source>
-      <translation type="unfinished">配置已載入</translation>
+      <translation>配置已載入</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Audio output changes</source>
-      <translation type="unfinished">音訊輸出變化</translation>
+      <translation>音訊輸出變化</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Audio input changes</source>
-      <translation type="unfinished">音訊輸入變化</translation>
+      <translation>音訊輸入變化</translation>
     </message>
     <message>
       <location line="+12"/>
       <source>Caps lock changes</source>
-      <translation type="unfinished">大寫鎖定變化</translation>
+      <translation>大寫鎖定變化</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Num lock changes</source>
-      <translation type="unfinished">數字鎖定變化</translation>
+      <translation>數字鎖定變化</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Keyboard layout changes</source>
-      <translation type="unfinished">鍵盤佈局變化</translation>
+      <translation>鍵盤佈局變化</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Keyboard layout limit</source>
-      <translation type="unfinished">鍵盤佈局數量限制</translation>
+      <translation>鍵盤佈局數量限制</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Do not disturb changes</source>
-      <translation type="unfinished">免打擾變化</translation>
+      <translation>免打擾變化</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>VPN changes</source>
-      <translation type="unfinished">VPN 變化</translation>
+      <translation>VPN 變化</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Clipboard changes</source>
-      <translation type="unfinished">剪貼簿變化</translation>
+      <translation>剪貼簿變化</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17569,17 +17373,17 @@
     <message>
       <location line="+1"/>
       <source>Allow toasts over fullscreen apps</source>
-      <translation type="unfinished">允許在全屏應用上顯示提示</translation>
+      <translation>允許在全屏應用上顯示提示</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Visible toasts</source>
-      <translation type="unfinished">可見 Toast</translation>
+      <translation>可見 Toast</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Maximum number shown at once</source>
-      <translation type="unfinished">同時顯示的最大數量</translation>
+      <translation>同時顯示的最大數量</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17587,14 +17391,19 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+1"/>
+      <source>Where the stack grows from. Automatic keeps the current corner</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Apply transparency and blur</source>
-      <translation type="unfinished">應用透明和模糊</translation>
+      <translation>應用透明和模糊</translation>
     </message>
     <message>
       <location line="+6"/>
       <source>Base transparency</source>
-      <translation type="unfinished">基礎透明度</translation>
+      <translation>基礎透明度</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17602,7 +17411,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+1"/>
+      <source>Volume and sound selector</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Font</source>
+      <translation>字型</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Used by every text style in the shell</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -17612,12 +17436,47 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-13"/>
+      <location line="-28"/>
+      <source>Monospace font</source>
+      <translation>等寬字型</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Used by code, terminal previews and fixed width labels</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Follow system text size</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Match the text size set in KDE&apos;s settings</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Font scale</source>
+      <translation>字型縮放</translation>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Multiplies every text size in the shell</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+6"/>
+      <source>Spacing scale</source>
+      <translation>間距縮放</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Padding scale</source>
+      <translation>內邊距縮放</translation>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Automatic Updates</source>
       <translation type="unfinished"/>
     </message>
@@ -17629,7 +17488,7 @@
     <message>
       <location line="+6"/>
       <source>Update channel</source>
-      <translation type="unfinished">更新通道</translation>
+      <translation>更新通道</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -17664,17 +17523,17 @@
     <message>
       <location line="-57"/>
       <source>Distance in from the screen edge that opens the quick toggles</source>
-      <translation type="unfinished">觸發快速切換的螢幕邊緣內滑距離</translation>
+      <translation>觸發快速切換的螢幕邊緣內滑距離</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>How much of that edge opens the quick toggles, as a percentage of their width</source>
-      <translation type="unfinished">該邊緣多大比例（以自身寬度百分比計）觸發快速切換</translation>
+      <translation>該邊緣多大比例（以自身寬度百分比計）觸發快速切換</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Pixels dragged before the quick toggle opens</source>
-      <translation type="unfinished">快速切換開啟前拖動的畫素數</translation>
+      <translation>快速切換開啟前拖動的畫素數</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -17699,7 +17558,7 @@
     <message>
       <location line="+6"/>
       <source>Quick Toggles</source>
-      <translation type="unfinished">快捷開關</translation>
+      <translation>快捷開關</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17759,13 +17618,15 @@
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
+      <location line="+7"/>
+      <location line="+7"/>
       <source>Wallpaper Settings</source>
-      <translation type="unfinished">桌布設定</translation>
+      <translation>桌布設定</translation>
     </message>
     <message>
-      <location line="-131"/>
+      <location line="-145"/>
       <source>General Settings</source>
-      <translation type="unfinished">常規設定</translation>
+      <translation>常規設定</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17825,7 +17686,7 @@
     <message>
       <location line="+6"/>
       <source>Scaling</source>
-      <translation type="unfinished">縮放</translation>
+      <translation>縮放</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -17917,6 +17778,26 @@
       <source>Random order</source>
       <translation type="unfinished"/>
     </message>
+    <message>
+      <location line="+6"/>
+      <source>skwd-wall</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Launch skwd-wall wallpaper changer</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Caelestia</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Launch Caelestia wallpaper changer</source>
+      <translation type="unfinished"/>
+    </message>
   </context>
   <context>
     <name>PasswordPill</name>
@@ -17954,7 +17835,7 @@
     <message>
       <location line="+30"/>
       <source>Overview</source>
-      <translation type="unfinished">概覽</translation>
+      <translation>概覽</translation>
     </message>
     <message>
       <location line="+8"/>
@@ -17970,7 +17851,7 @@
     <message>
       <location line="-34"/>
       <source>Memory</source>
-      <translation type="unfinished">記憶體</translation>
+      <translation>記憶體</translation>
     </message>
     <message>
       <location line="+55"/>
@@ -17985,15 +17866,15 @@
     <message>
       <location line="+0"/>
       <source>None</source>
-      <translation type="unfinished">無</translation>
+      <translation>無</translation>
     </message>
   </context>
   <context>
     <name>PerformancePage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/PerformancePage.qml" line="+23"/>
+      <location filename="../modules/nexus/pages/wallandstyle/PerformancePage.qml" line="+24"/>
       <source>Performance</source>
-      <translation type="unfinished">效能</translation>
+      <translation>效能</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -18043,7 +17924,7 @@
     <message>
       <location line="+1"/>
       <source>Apply</source>
-      <translation type="unfinished">應用</translation>
+      <translation>應用</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -18058,12 +17939,12 @@
     <message>
       <location line="+1"/>
       <source>Restore</source>
-      <translation type="unfinished">還原</translation>
+      <translation>還原</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Cancel</source>
-      <translation type="unfinished">取消</translation>
+      <translation>取消</translation>
     </message>
   </context>
   <context>
@@ -18084,7 +17965,12 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+22"/>
+      <location line="+20"/>
+      <source>Performance</source>
+      <translation>效能</translation>
+    </message>
+    <message>
+      <location line="+2"/>
       <source>Transparency, blur, animations, visualizer and overlay effects off</source>
       <translation type="unfinished"/>
     </message>
@@ -18093,18 +17979,13 @@
       <source>This turns off transparency, blur, animations, the visualizer and the compositor&apos;s effects.</source>
       <translation type="unfinished"/>
     </message>
-    <message>
-      <location line="-3"/>
-      <source>Performance</source>
-      <translation type="unfinished">效能</translation>
-    </message>
   </context>
   <context>
     <name>PillOsd</name>
     <message>
       <location filename="../modules/osd/floating/PillOsd.qml" line="+101"/>
       <source>Muted</source>
-      <translation type="unfinished">已靜音</translation>
+      <translation>已靜音</translation>
     </message>
     <message>
       <location line="+18"/>
@@ -18361,7 +18242,7 @@
     <message>
       <location filename="../modules/dashboard/performance/ProcessCard.qml" line="+56"/>
       <source>Collecting data...</source>
-      <translation type="unfinished">正在收集資料...</translation>
+      <translation>正在收集資料...</translation>
     </message>
   </context>
   <context>
@@ -18379,7 +18260,7 @@
     <message>
       <location line="+1"/>
       <source>Off</source>
-      <translation type="unfinished">關閉</translation>
+      <translation>關閉</translation>
     </message>
     <message>
       <location line="+51"/>
@@ -18392,7 +18273,7 @@
     <message>
       <location filename="../services/QuickShare.qml" line="+111"/>
       <source>Sending %1 to %2.
-  Check that %3 shows the same code before sending: %4</source>
+Check that %3 shows the same code before sending: %4</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -18403,7 +18284,7 @@
     <message>
       <location line="+5"/>
       <source>
-  Check that %1 shows this code before accepting: %2</source>
+Check that %1 shows this code before accepting: %2</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -18448,7 +18329,7 @@
     <message>
       <location line="+5"/>
       <source>Cancel</source>
-      <translation type="unfinished">取消</translation>
+      <translation>取消</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -18471,7 +18352,7 @@
     <message>
       <location line="+1"/>
       <source>Delete</source>
-      <translation type="unfinished">刪除</translation>
+      <translation>刪除</translation>
     </message>
   </context>
   <context>
@@ -18499,7 +18380,7 @@
     <message>
       <location line="+58"/>
       <source>Cancel</source>
-      <translation type="unfinished">取消</translation>
+      <translation>取消</translation>
     </message>
     <message>
       <location line="+18"/>
@@ -18527,7 +18408,7 @@
     <message>
       <location line="+0"/>
       <source>Hidden</source>
-      <translation type="unfinished">隱藏</translation>
+      <translation>隱藏</translation>
     </message>
     <message>
       <location line="+37"/>
@@ -18568,7 +18449,7 @@
   <context>
     <name>QuickSharePage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/QuickSharePage.qml" line="+12"/>
+      <location filename="../modules/nexus/pages/services/QuickSharePage.qml" line="+13"/>
       <location line="+13"/>
       <source>Quick Share</source>
       <translation type="unfinished"/>
@@ -18576,7 +18457,7 @@
     <message>
       <location line="-3"/>
       <source>Status</source>
-      <translation type="unfinished">狀態</translation>
+      <translation>狀態</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -18596,7 +18477,7 @@
     <message>
       <location line="+6"/>
       <source>Discoverable</source>
-      <translation type="unfinished">可被發現</translation>
+      <translation>可被發現</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -18661,9 +18542,7 @@
     <message numerus="yes">
       <location line="+1"/>
       <source>%n transfer(s) recorded</source>
-      <translation type="unfinished">
-        <numerusform></numerusform>
-      </translation>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -18852,27 +18731,27 @@
     <name>S:</name>
     <message>
       <location filename="../modules/bar/popouts/Battery.qml" line="-188"/>
-      <source></source>
+      <source/>
       <comment>charger or thermal warning: the battery cannot draw full power</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location filename="../modules/dashboard/performance/BatteryTank.qml" line="-27"/>
-      <source></source>
+      <source/>
       <comment>%1 = power draw in watts</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source></source>
+      <source/>
       <comment>%1 = battery health percentage</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location filename="../modules/dashboard/performance/MemoryCard.qml" line="-1"/>
-      <source></source>
+      <source/>
       <comment>%1 = swap used / total, e.g. &quot;1.2 / 16 GiB&quot;</comment>
-      <translation/>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -18909,6 +18788,39 @@
     </message>
   </context>
   <context>
+    <name>ScreenshotAction</name>
+    <message>
+      <location filename="../modules/screenshot/ScreenshotAction.qml" line="+29"/>
+      <source>Screenshot</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Screenshot Captured</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Saved to %1</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open Folder</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Text Recognized</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
     <name>ScreenshotList</name>
     <message>
       <location filename="../modules/utilities/cards/ScreenshotList.qml" line="+46"/>
@@ -18928,12 +18840,12 @@
     <message>
       <location line="+7"/>
       <source>Cancel</source>
-      <translation type="unfinished">取消</translation>
+      <translation>取消</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Delete</source>
-      <translation type="unfinished">刪除</translation>
+      <translation>刪除</translation>
     </message>
     <message>
       <location line="+100"/>
@@ -18986,12 +18898,12 @@
     <message>
       <location line="+9"/>
       <source>Output</source>
-      <translation type="unfinished">輸出</translation>
+      <translation>輸出</translation>
     </message>
     <message>
       <location line="+4"/>
       <source>Input</source>
-      <translation type="unfinished">輸入</translation>
+      <translation>輸入</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -19099,12 +19011,32 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+16"/>
+      <source>Alarm sound</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Played when a timer or focus phase ends</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+23"/>
+      <location line="+13"/>
+      <source>Service tuning</source>
+      <translation>服務調優</translation>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>Discord Rich Presence</source>
+      <translation>Discord 富媒體狀態</translation>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Broadcast your status to Vesktop</source>
+      <translation>向 Vesktop 廣播你的狀態</translation>
+    </message>
+    <message>
+      <location line="+5"/>
       <source>Visualizer bars</source>
       <translation type="unfinished"/>
     </message>
@@ -19124,57 +19056,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+54"/>
-      <source>System proxy</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>HTTP, HTTPS and SOCKS for every KDE application</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>Install plasma-desktop to set the system proxy</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Startup applications</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>What runs when you log in</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+0"/>
-      <source>Install plasma-desktop to manage what starts at log-in</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-98"/>
-      <source>Alarm sound</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+14"/>
-      <source>Service tuning</source>
-      <translation>服務調優</translation>
-    </message>
-    <message>
-      <location line="+4"/>
-      <source>Discord Rich Presence</source>
-      <translation>Discord 富媒體狀態</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Broadcast your status to Vesktop</source>
-      <translation>向 Vesktop 廣播你的狀態</translation>
-    </message>
-    <message>
-      <location line="+25"/>
+      <location line="+8"/>
       <source>GPU</source>
       <translation type="unfinished"/>
     </message>
@@ -19211,7 +19093,7 @@
     <message>
       <location line="+6"/>
       <source>System</source>
-      <translation type="unfinished">系統</translation>
+      <translation>系統</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -19253,18 +19135,48 @@
       <source>Screen reader, sticky keys, bounce keys</source>
       <translation type="unfinished"/>
     </message>
+    <message>
+      <location line="+6"/>
+      <source>System proxy</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>HTTP, HTTPS and SOCKS for every KDE application</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Install plasma-desktop to set the system proxy</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Startup applications</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>What runs when you log in</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Install plasma-desktop to manage what starts at log-in</source>
+      <translation type="unfinished"/>
+    </message>
   </context>
   <context>
     <name>Session</name>
     <message>
       <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/Session.qml" line="+55"/>
       <source>Sleep</source>
-      <translation type="unfinished">睡眠</translation>
+      <translation>睡眠</translation>
     </message>
     <message>
       <location line="+9"/>
       <source>Hibernate</source>
-      <translation type="unfinished">休眠</translation>
+      <translation>休眠</translation>
     </message>
     <message>
       <location line="+9"/>
@@ -19274,17 +19186,17 @@
     <message>
       <location line="+9"/>
       <source>Log Out</source>
-      <translation type="unfinished">登出</translation>
+      <translation>登出</translation>
     </message>
     <message>
       <location line="+9"/>
       <source>Restart</source>
-      <translation type="unfinished">重啟</translation>
+      <translation>重啟</translation>
     </message>
     <message>
       <location line="+9"/>
       <source>Shut Down</source>
-      <translation type="unfinished">關機</translation>
+      <translation>關機</translation>
     </message>
   </context>
   <context>
@@ -19319,7 +19231,7 @@
       <location line="+5"/>
       <location line="+250"/>
       <source>Media</source>
-      <translation type="unfinished">媒體</translation>
+      <translation>媒體</translation>
     </message>
     <message>
       <location line="-247"/>
@@ -19357,7 +19269,7 @@
       <location line="+12"/>
       <location line="+10"/>
       <source>Command</source>
-      <translation type="unfinished">命令</translation>
+      <translation>命令</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -19375,42 +19287,42 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+27"/>
-      <source>Images, SVG, GIF, WebP or video</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-7"/>
+      <location line="+20"/>
       <source>Reset default</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+7"/>
+      <source>Images, SVG, GIF, WebP or video</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+12"/>
       <source>Multimedia files (Images, GIFs, Videos)</source>
-      <translation type="unfinished">多媒體檔案（圖片、GIF、影片）</translation>
+      <translation>多媒體檔案（圖片、GIF、影片）</translation>
     </message>
   </context>
   <context>
     <name>SessionPage</name>
     <message>
-      <location filename="../modules/nexus/pages/SessionPage.qml" line="+15"/>
+      <location filename="../modules/nexus/pages/SessionPage.qml" line="+16"/>
       <source>Log out</source>
-      <translation type="unfinished">登出</translation>
+      <translation>登出</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Restart</source>
-      <translation type="unfinished">重啟</translation>
+      <translation>重啟</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Shut down</source>
-      <translation type="unfinished">關機</translation>
+      <translation>關機</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Sleep</source>
-      <translation type="unfinished">睡眠</translation>
+      <translation>睡眠</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -19425,7 +19337,7 @@
     <message>
       <location line="+1"/>
       <source>Switch user</source>
-      <translation type="unfinished">切換使用者</translation>
+      <translation>切換使用者</translation>
     </message>
     <message>
       <location line="+17"/>
@@ -19468,22 +19380,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+11"/>
       <source>Menu entries</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Reset defaults</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
       <source>Drag entries to rearrange the session menu. Predefined actions keep their shared Launcher commands; custom entries and media are fully configurable.</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+96"/>
+      <location line="+3"/>
+      <source>Reset defaults</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+94"/>
       <source>Reset session entries?</source>
       <translation type="unfinished"/>
     </message>
@@ -19547,7 +19459,7 @@
   <context>
     <name>ShortcutRow</name>
     <message>
-      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+234"/>
+      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+235"/>
       <source>Collides with %1</source>
       <translation type="unfinished"/>
     </message>
@@ -20051,17 +19963,17 @@
     <message>
       <location line="+1"/>
       <source>Notifications</source>
-      <translation type="unfinished">通知</translation>
+      <translation>通知</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>AI Assistant</source>
-      <translation type="unfinished">AI 助手</translation>
+      <translation>AI 助手</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>News</source>
-      <translation type="unfinished">新聞</translation>
+      <translation>新聞</translation>
     </message>
     <message>
       <location line="+4"/>
@@ -20086,7 +19998,7 @@
     <message>
       <location line="+8"/>
       <source>Show on hover</source>
-      <translation type="unfinished">懸停顯示</translation>
+      <translation>懸停顯示</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20144,7 +20056,7 @@
     <message>
       <location filename="../modules/nexus/pages/audio/SoundEffectsPage.qml" line="+91"/>
       <source>Default</source>
-      <translation type="unfinished">預設</translation>
+      <translation>預設</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -20159,7 +20071,7 @@
     <message>
       <location line="+37"/>
       <source>Notifications</source>
-      <translation type="unfinished">通知</translation>
+      <translation>通知</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -20189,7 +20101,7 @@
     <message>
       <location line="+7"/>
       <source>Interface</source>
-      <translation type="unfinished">介面</translation>
+      <translation>介面</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -20240,7 +20152,7 @@
   <context>
     <name>StatsPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/StatsPage.qml" line="+33"/>
+      <location filename="../modules/bar/popouts/clock/StatsPage.qml" line="+35"/>
       <source>%1h %2m</source>
       <translation type="unfinished"/>
     </message>
@@ -20307,7 +20219,7 @@
     <message>
       <location line="+30"/>
       <source>Last 7 days</source>
-      <translation type="unfinished">最近 7 天</translation>
+      <translation>最近 7 天</translation>
     </message>
     <message>
       <location line="+81"/>
@@ -20330,13 +20242,13 @@
     <message>
       <location line="+2"/>
       <source>Images</source>
-      <translation type="unfinished">圖片</translation>
+      <translation>圖片</translation>
     </message>
   </context>
   <context>
     <name>StopwatchPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/StopwatchPage.qml" line="+129"/>
+      <location filename="../modules/bar/popouts/clock/StopwatchPage.qml" line="+131"/>
       <source>Lap %1  %2</source>
       <translation type="unfinished"/>
     </message>
@@ -20351,7 +20263,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+130"/>
+      <location line="+132"/>
       <source>Lap %1</source>
       <translation type="unfinished"/>
     </message>
@@ -20382,7 +20294,7 @@
   <context>
     <name>StoragePage</name>
     <message>
-      <location filename="../modules/nexus/pages/StoragePage.qml" line="+14"/>
+      <location filename="../modules/nexus/pages/StoragePage.qml" line="+15"/>
       <source>%1 (removable)</source>
       <translation type="unfinished"/>
     </message>
@@ -20399,7 +20311,7 @@
     <message>
       <location line="+6"/>
       <source>Storage</source>
-      <translation type="unfinished">儲存</translation>
+      <translation>儲存</translation>
     </message>
     <message>
       <location line="+24"/>
@@ -20437,12 +20349,12 @@
     <message>
       <location line="+126"/>
       <source>Cancel</source>
-      <translation type="unfinished">取消</translation>
+      <translation>取消</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Save</source>
-      <translation type="unfinished">儲存</translation>
+      <translation>儲存</translation>
     </message>
   </context>
   <context>
@@ -20463,7 +20375,7 @@
       <location line="-38"/>
       <location line="+48"/>
       <source>Memory</source>
-      <translation type="unfinished">記憶體</translation>
+      <translation>記憶體</translation>
     </message>
     <message>
       <location line="-43"/>
@@ -20578,9 +20490,9 @@
   <context>
     <name>TaskbarElements</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/TaskbarElements.qml" line="+12"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/TaskbarElements.qml" line="+13"/>
       <source>Elements &amp; Modules</source>
-      <translation type="unfinished">元素與模組</translation>
+      <translation>元素與模組</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -20670,7 +20582,7 @@
     <message>
       <location line="+6"/>
       <source>Now playing</source>
-      <translation type="unfinished">正在播放</translation>
+      <translation>正在播放</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20680,7 +20592,7 @@
     <message>
       <location line="+6"/>
       <source>Weather</source>
-      <translation type="unfinished">天氣</translation>
+      <translation>天氣</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20690,7 +20602,7 @@
     <message>
       <location line="+6"/>
       <source>Performance</source>
-      <translation type="unfinished">效能</translation>
+      <translation>效能</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -20731,7 +20643,12 @@
       <translation>右</translation>
     </message>
     <message>
-      <location line="+30"/>
+      <location line="+6"/>
+      <source>Global position</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+24"/>
       <source>Taskbar</source>
       <translation>工作列</translation>
     </message>
@@ -20761,7 +20678,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+22"/>
+      <location line="+7"/>
+      <source>Widget background opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Rounded rectangle widgets</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
       <source>Dodge windows</source>
       <translation>避開視窗</translation>
     </message>
@@ -20846,27 +20778,7 @@
       <translation>即時視窗預覽</translation>
     </message>
     <message>
-      <location line="-165"/>
-      <source>Global position</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+53"/>
-      <source>Widget background opacity</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Rounded rectangle widgets</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
       <location line="+1"/>
-      <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+105"/>
       <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
       <translation type="unfinished"/>
     </message>
@@ -20995,18 +20907,18 @@
   <context>
     <name>TimerPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/TimerPage.qml" line="+64"/>
+      <location filename="../modules/bar/popouts/clock/TimerPage.qml" line="+66"/>
       <source>Timer</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+4"/>
-      <location line="+327"/>
+      <location line="+330"/>
       <source>Focus</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-123"/>
+      <location line="-125"/>
       <source>Time&apos;s up</source>
       <translation type="unfinished"/>
     </message>
@@ -21057,12 +20969,12 @@
     </message>
     <message>
       <location line="+0"/>
-      <location line="+210"/>
+      <location line="+214"/>
       <source>%1m</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-149"/>
+      <location line="-151"/>
       <source>Break</source>
       <translation type="unfinished"/>
     </message>
@@ -21085,7 +20997,7 @@
   <context>
     <name>ToastEventsPage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/ToastEventsPage.qml" line="+9"/>
+      <location filename="../modules/nexus/pages/services/ToastEventsPage.qml" line="+10"/>
       <source>System toast events</source>
       <translation type="unfinished"/>
     </message>
@@ -21296,7 +21208,7 @@
   <context>
     <name>ToggleRow</name>
     <message>
-      <location filename="../modules/nexus/common/ToggleRow.qml" line="+29"/>
+      <location filename="../modules/nexus/common/ToggleRow.qml" line="+30"/>
       <source>Beta</source>
       <translation type="unfinished"/>
     </message>
@@ -21316,7 +21228,7 @@
     <message>
       <location line="+1"/>
       <source>Bluetooth</source>
-      <translation type="unfinished">藍牙</translation>
+      <translation>藍牙</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21326,27 +21238,32 @@
     <message>
       <location line="+1"/>
       <source>Settings</source>
-      <translation type="unfinished">設定</translation>
+      <translation>設定</translation>
     </message>
     <message>
-      <location line="+2"/>
+      <location line="+1"/>
+      <source>Color picker</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
       <source>Launcher</source>
-      <translation type="unfinished">啟動器</translation>
+      <translation>啟動器</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Overview</source>
-      <translation type="unfinished">概覽</translation>
+      <translation>概覽</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dashboard</source>
-      <translation type="unfinished">儀表盤</translation>
+      <translation>儀表盤</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Wallpaper</source>
-      <translation type="unfinished">桌布</translation>
+      <translation>桌布</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21359,12 +21276,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-6"/>
-      <source>Color picker</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
+      <location line="+1"/>
       <source>Audio visualizer</source>
       <translation type="unfinished"/>
     </message>
@@ -21391,7 +21303,7 @@
     <message>
       <location line="+1"/>
       <source>Do not disturb</source>
-      <translation type="unfinished">請勿打擾</translation>
+      <translation>請勿打擾</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21471,7 +21383,7 @@
     <message>
       <location line="+1"/>
       <source>Hidden</source>
-      <translation type="unfinished">隱藏</translation>
+      <translation>隱藏</translation>
     </message>
   </context>
   <context>
@@ -21502,7 +21414,7 @@
       <location line="+23"/>
       <location line="+17"/>
       <source>Font</source>
-      <translation type="unfinished">字型</translation>
+      <translation>字型</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21523,7 +21435,7 @@
       <location line="+17"/>
       <location line="+18"/>
       <source>Monospace font</source>
-      <translation type="unfinished">等寬字型</translation>
+      <translation>等寬字型</translation>
     </message>
     <message>
       <location line="-17"/>
@@ -21533,7 +21445,7 @@
     <message>
       <location line="+24"/>
       <source>Scale</source>
-      <translation type="unfinished">縮放</translation>
+      <translation>縮放</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21553,7 +21465,7 @@
     <message>
       <location line="+11"/>
       <source>Font scale</source>
-      <translation type="unfinished">字型縮放</translation>
+      <translation>字型縮放</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -21563,12 +21475,12 @@
     <message>
       <location line="+15"/>
       <source>Spacing scale</source>
-      <translation type="unfinished">間距縮放</translation>
+      <translation>間距縮放</translation>
     </message>
     <message>
       <location line="+10"/>
       <source>Padding scale</source>
-      <translation type="unfinished">內邊距縮放</translation>
+      <translation>內邊距縮放</translation>
     </message>
   </context>
   <context>
@@ -21587,14 +21499,14 @@
       <location line="+2"/>
       <source>This opens the uninstaller in a terminal, where it asks for confirmation of its own. It removes the shell, its config files and its services, and can restore your pre-install configuration from a backup.
 
-  The bar disappears while it runs: Plasma&apos;s own desktop and panel come back first, so the session stays usable, and a log out afterwards finishes the job.</source>
+The bar disappears while it runs: Plasma&apos;s own desktop and panel come back first, so the session stays usable, and a log out afterwards finishes the job.</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+2"/>
       <source>This install belongs to a package, so the package manager owns its files. Remove it with:
 
-  %1</source>
+%1</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -21845,7 +21757,7 @@
     <message>
       <location line="+2"/>
       <source>Restore</source>
-      <translation type="unfinished">還原</translation>
+      <translation>還原</translation>
     </message>
   </context>
   <context>
@@ -22077,7 +21989,7 @@
     <message>
       <location line="+4"/>
       <source>Clear selection</source>
-      <translation type="unfinished">清除選擇</translation>
+      <translation>清除選擇</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -22213,7 +22125,7 @@
       <location line="+11"/>
       <location line="+49"/>
       <source>Available</source>
-      <translation type="unfinished">可用</translation>
+      <translation>可用</translation>
     </message>
     <message>
       <location line="-44"/>
@@ -22238,7 +22150,7 @@
     <message>
       <location line="+273"/>
       <source>Clear</source>
-      <translation type="unfinished">清除</translation>
+      <translation>清除</translation>
     </message>
   </context>
   <context>
@@ -22420,7 +22332,7 @@
     <message>
       <location line="+1"/>
       <source>Bluetooth</source>
-      <translation type="unfinished">藍牙</translation>
+      <translation>藍牙</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22436,32 +22348,32 @@
     <message>
       <location line="-142"/>
       <source>Settings</source>
-      <translation type="unfinished">設定</translation>
+      <translation>設定</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Color Picker</source>
-      <translation type="unfinished">取色器</translation>
+      <translation>取色器</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Launcher</source>
-      <translation type="unfinished">啟動器</translation>
+      <translation>啟動器</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Overview</source>
-      <translation type="unfinished">概覽</translation>
+      <translation>概覽</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Dashboard</source>
-      <translation type="unfinished">儀表盤</translation>
+      <translation>儀表盤</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Wallpaper</source>
-      <translation type="unfinished">桌布</translation>
+      <translation>桌布</translation>
     </message>
     <message>
       <location line="+3"/>
@@ -22491,7 +22403,7 @@
     <message>
       <location line="+1"/>
       <source>Night Light</source>
-      <translation type="unfinished">夜間模式</translation>
+      <translation>夜間模式</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22501,12 +22413,12 @@
     <message>
       <location line="+1"/>
       <source>Keep Awake</source>
-      <translation type="unfinished">保持喚醒</translation>
+      <translation>保持喚醒</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Restart Shell</source>
-      <translation type="unfinished">重啟 Shell</translation>
+      <translation>重啟 Shell</translation>
     </message>
     <message>
       <location line="+35"/>
@@ -22596,7 +22508,7 @@
     <message>
       <location line="+8"/>
       <source>Quick Toggles</source>
-      <translation type="unfinished">快捷開關</translation>
+      <translation>快捷開關</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -22641,7 +22553,7 @@
     <message>
       <location line="+16"/>
       <source>System</source>
-      <translation type="unfinished">系統</translation>
+      <translation>系統</translation>
     </message>
   </context>
   <context>
@@ -22676,7 +22588,7 @@
       <location line="+73"/>
       <location line="+46"/>
       <source>Authentication required</source>
-      <translation type="unfinished">需要認證</translation>
+      <translation>需要認證</translation>
     </message>
     <message>
       <location line="-6"/>
@@ -22781,7 +22693,7 @@
     <message>
       <location line="+12"/>
       <source>Icon size</source>
-      <translation type="unfinished">圖示大小</translation>
+      <translation>圖示大小</translation>
     </message>
     <message>
       <location line="+10"/>
@@ -22814,7 +22726,7 @@
     <message>
       <location filename="../modules/background/desktopicons/widgets/VolumeWidget.qml" line="+25"/>
       <source>Muted</source>
-      <translation type="unfinished">已靜音</translation>
+      <translation>已靜音</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -22824,7 +22736,7 @@
     <message>
       <location line="+0"/>
       <source>Volume</source>
-      <translation type="unfinished">音量</translation>
+      <translation>音量</translation>
     </message>
   </context>
   <context>
@@ -22845,7 +22757,7 @@
     <message>
       <location line="+5"/>
       <source>Find a wallpaper here and set it without leaving this panel</source>
-      <translation type="unfinished">立即搜尋、預覽並設定桌布</translation>
+      <translation>立即搜尋、預覽並設定桌布</translation>
     </message>
     <message>
       <location line="+21"/>
@@ -22903,7 +22815,7 @@
   <context>
     <name>Wallpaper</name>
     <message>
-      <location filename="../modules/background/Wallpaper.qml" line="+180"/>
+      <location filename="../modules/background/Wallpaper.qml" line="+179"/>
       <source>Wallpaper missing?</source>
       <translation>缺少桌布？</translation>
     </message>
@@ -22929,25 +22841,25 @@
       <location filename="../modules/nexus/pages/wallandstyle/WallpaperCategory.qml" line="+45"/>
       <location line="+38"/>
       <source>Videos</source>
-      <translation type="unfinished">影片</translation>
+      <translation>影片</translation>
     </message>
     <message>
       <location line="-37"/>
       <location line="+28"/>
       <source>GIFs</source>
-      <translation type="unfinished">GIF</translation>
+      <translation>GIF</translation>
     </message>
     <message>
       <location line="-27"/>
       <location line="+18"/>
       <source>Images</source>
-      <translation type="unfinished">圖片</translation>
+      <translation>圖片</translation>
     </message>
     <message>
       <location line="-17"/>
       <location line="+8"/>
       <source>All</source>
-      <translation type="unfinished">全部</translation>
+      <translation>全部</translation>
     </message>
   </context>
   <context>
@@ -22955,7 +22867,7 @@
     <message>
       <location filename="../modules/nexus/pages/wallandstyle/WallpaperSelect.qml" line="+113"/>
       <source>Wallpapers</source>
-      <translation type="unfinished">桌布</translation>
+      <translation>桌布</translation>
     </message>
     <message>
       <location line="+58"/>
@@ -23022,7 +22934,7 @@
     <message>
       <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+29"/>
       <source>Auto</source>
-      <translation type="unfinished">自動</translation>
+      <translation>自動</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23057,7 +22969,7 @@
     <message>
       <location line="+1"/>
       <source>Media files</source>
-      <translation type="unfinished">媒體檔案</translation>
+      <translation>媒體檔案</translation>
     </message>
     <message>
       <location line="+70"/>
@@ -23097,7 +23009,7 @@
     <message>
       <location line="+5"/>
       <source>General Settings</source>
-      <translation type="unfinished">常規設定</translation>
+      <translation>常規設定</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23193,7 +23105,7 @@
     <message>
       <location line="+5"/>
       <source>Scaling</source>
-      <translation type="unfinished">縮放</translation>
+      <translation>縮放</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23336,7 +23248,7 @@
     <message>
       <location line="+11"/>
       <source>Humidity</source>
-      <translation type="unfinished">溼度</translation>
+      <translation>溼度</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -23347,7 +23259,7 @@
     <message>
       <location line="+6"/>
       <source>Wind</source>
-      <translation type="unfinished">風</translation>
+      <translation>風</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23395,48 +23307,17 @@
   <context>
     <name>WeatherTab</name>
     <message>
-      <location filename="../modules/dashboard/WeatherTab.qml" line="+165"/>
-      <source>Loading...</source>
-      <translation>載入中...</translation>
-    </message>
-    <message>
-      <location line="+24"/>
-      <source>Sunrise</source>
-      <translation>日出</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Sunset</source>
-      <translation>日落</translation>
-    </message>
-    <message>
-      <location line="+73"/>
-      <source>Humidity</source>
-      <translation>溼度</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Feels like</source>
-      <comment>apparent temperature</comment>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Wind</source>
-      <translation>風</translation>
-    </message>
-    <message>
-      <location line="-225"/>
-      <source>%1 km/h</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="-1"/>
+      <location filename="../modules/dashboard/WeatherTab.qml" line="+57"/>
       <source>%1 mph</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+1"/>
+      <source>%1 km/h</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
       <source>Dry</source>
       <translation type="unfinished"/>
     </message>
@@ -23576,7 +23457,22 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+132"/>
+      <location line="+35"/>
+      <source>Loading...</source>
+      <translation>載入中...</translation>
+    </message>
+    <message>
+      <location line="+24"/>
+      <source>Sunrise</source>
+      <translation>日出</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Sunset</source>
+      <translation>日落</translation>
+    </message>
+    <message>
+      <location line="+66"/>
       <source>Rain chance</source>
       <translation type="unfinished"/>
     </message>
@@ -23586,7 +23482,23 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+36"/>
+      <location line="+5"/>
+      <source>Humidity</source>
+      <translation>溼度</translation>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Feels like</source>
+      <comment>apparent temperature</comment>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+7"/>
+      <source>Wind</source>
+      <translation>風</translation>
+    </message>
+    <message>
+      <location line="+17"/>
       <source>Hourly forecast</source>
       <translation type="unfinished"/>
     </message>
@@ -23646,20 +23558,23 @@
     </message>
   </context>
   <context>
+    <name>WhatsNewGate</name>
+    <message>
+      <location filename="../modules/whatsnew/WhatsNewGate.qml" line="+65"/>
+      <source>What&apos;s New</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
     <name>WhatsNewWindow</name>
     <message>
-      <location filename="../modules/whatsnew/WhatsNewWindow.qml" line="+156"/>
-      <location line="+143"/>
+      <location filename="../modules/whatsnew/WhatsNewWindow.qml" line="+161"/>
+      <location line="+133"/>
       <source>What&apos;s New in Caelestia</source>
       <translation>Caelestia 的新變化</translation>
     </message>
     <message>
-      <location line="-89"/>
-      <source>What&apos;s New</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+156"/>
+      <location line="+67"/>
       <source>Skip</source>
       <translation type="unfinished"/>
     </message>
@@ -23685,7 +23600,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+173"/>
+      <location line="+152"/>
       <source>Open in Settings</source>
       <translation type="unfinished"/>
     </message>
@@ -23715,7 +23630,7 @@
     <message>
       <location line="+5"/>
       <source>Weather</source>
-      <translation type="unfinished">天氣</translation>
+      <translation>天氣</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -23740,7 +23655,7 @@
     <message>
       <location line="+3"/>
       <source>Media</source>
-      <translation type="unfinished">媒體</translation>
+      <translation>媒體</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -23815,17 +23730,17 @@
     <message>
       <location line="+3"/>
       <source>Volume</source>
-      <translation type="unfinished">音量</translation>
+      <translation>音量</translation>
     </message>
     <message>
       <location line="+7"/>
       <source>Device</source>
-      <translation type="unfinished">裝置</translation>
+      <translation>裝置</translation>
     </message>
     <message>
       <location line="+1"/>
       <source>Output</source>
-      <translation type="unfinished">輸出</translation>
+      <translation>輸出</translation>
     </message>
     <message>
       <location line="+1"/>
@@ -23846,7 +23761,7 @@
       <location line="+6"/>
       <location line="+3"/>
       <source>Terminal</source>
-      <translation type="unfinished">終端</translation>
+      <translation>終端</translation>
     </message>
     <message>
       <location line="-1"/>
@@ -23866,7 +23781,7 @@
     <message>
       <location line="+1"/>
       <source>Command</source>
-      <translation type="unfinished">命令</translation>
+      <translation>命令</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -23906,7 +23821,7 @@
     <message>
       <location line="+5"/>
       <source>Background</source>
-      <translation type="unfinished">背景</translation>
+      <translation>背景</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -23980,7 +23895,7 @@
     <message>
       <location line="+0"/>
       <source>Images</source>
-      <translation type="unfinished">圖片</translation>
+      <translation>圖片</translation>
     </message>
   </context>
   <context>
@@ -24054,7 +23969,7 @@
   <context>
     <name>WorldPage</name>
     <message>
-      <location filename="../modules/bar/popouts/clock/WorldPage.qml" line="+51"/>
+      <location filename="../modules/bar/popouts/clock/WorldPage.qml" line="+53"/>
       <source>Same time</source>
       <translation type="unfinished"/>
     </message>
@@ -24125,7 +24040,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+9"/>
       <source>Add up to %1 cities, with their sunrise and sunset</source>
       <translation type="unfinished"/>
     </message>
@@ -24191,7 +24106,7 @@
     <message>
       <location line="+153"/>
       <source>Clear</source>
-      <translation type="unfinished">清除</translation>
+      <translation>清除</translation>
     </message>
     <message>
       <location line="+2"/>
@@ -24271,7 +24186,7 @@
     <message>
       <location line="+2"/>
       <source>Unknown</source>
-      <translation type="unfinished">未知</translation>
+      <translation>未知</translation>
     </message>
   </context>
 </TS>
