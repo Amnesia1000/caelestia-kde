@@ -68,6 +68,14 @@ function normalizeBackgroundWidgets(specs, base) {
 // A menu entry has to say what it does and where it belongs. An entry that opens a dialog
 // says so in its label, which is the one menu rule a plugin author cannot be trusted to
 // remember, so the label is checked instead of trusted.
+// A menu label is a label, not a sentence, so a single trailing full stop goes. An ellipsis
+// stays: it is how a label says choosing it asks something else first.
+function trimLabel(label) {
+    if (label.length > 1 && label.charAt(label.length - 1) === "." && label.charAt(label.length - 2) !== ".")
+        return label.slice(0, -1);
+    return label;
+}
+
 function normalizeMenuItems(specs, base) {
     var out = [];
     var list = specs || [];
@@ -83,7 +91,7 @@ function normalizeMenuItems(specs, base) {
         }
         out.push({
             id: spec.id,
-            label: text(spec.label, spec.id),
+            label: trimLabel(text(spec.label, spec.id)),
             icon: text(spec.icon, ""),
             target: target,
             action: spec.action,

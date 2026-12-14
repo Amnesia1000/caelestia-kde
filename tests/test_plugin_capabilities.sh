@@ -144,6 +144,17 @@ test_the_menu_registry_mirrors_the_widget_registries() {
     assert_file_contains "$MENU" 'granted: granted' "an entry knows whether the plugin was allowed to add it"
     assert_file_contains "$LOADER" 'MenuRegistry.register(' "enabling a plugin registers its entries"
     assert_file_contains "$LOADER" 'MenuRegistry.unregister(' "and disabling it drops them"
+    run_manifest '
+const plugin = Manifest.normalize({
+    id: "p", name: "P", capabilities: ["menu"],
+    menuItems: [
+        { id: "a", label: "Toggle Focus Mode.", action: "run" },
+        { id: "b", label: "Open Dashboard...", action: "run" }
+    ]
+}, "/plugins/p", "user", []);
+assert.strictEqual(plugin.menuItems[0].label, "Toggle Focus Mode", "a label is not a sentence, so it carries no full stop");
+assert.strictEqual(plugin.menuItems[1].label, "Open Dashboard...", "an ellipsis says the entry opens something else, and is kept");
+'
 }
 
 test_a_plugin_can_add_a_menu_entry() {
