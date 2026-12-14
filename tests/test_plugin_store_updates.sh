@@ -110,14 +110,17 @@ test_a_reload_that_arrives_during_a_load_is_remembered() {
     local loader
     loader="$(cat "$REPO_ROOT/shell/services/PluginLoader.qml")"
 
-    assert_contains "$loader" 'if (listProcess.running) {' \
+    assert_contains "$loader" 'if (root._loading) {' \
         "a second load request used to be dropped, and the drop looked like a page that never finished loading"
-    assert_contains "$loader" 'root._reloadPending = true;' \
+    assert_contains "$loader" 'root._again = true;' \
         "it is remembered instead"
-    assert_contains "$loader" 'Qt.callLater(root.loadPlugins);' \
+    assert_contains "$loader" 'root._again = false;
+                root.loadPlugins();' \
         "and run once the load that was already going has finished"
-    assert_contains "$loader" 'root.discovered.every(item => root._resolved[item.path] === true)' \
-        "the read is counted by path, so a duplicate report cannot stall or rush the rebuild"
+    assert_contains "$loader" 'root._read(records);' \
+        "the list and its manifests arrive in one read"
+    assert_not_contains "$loader" 'Repeater' \
+        "so nothing is left waiting on a per-file signal that may not arrive a second time"
 }
 
 test_an_update_keeps_the_answer_the_person_gave() {

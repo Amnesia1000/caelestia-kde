@@ -15,7 +15,6 @@ Item {
 
     readonly property bool safeMode: Quickshell.env("CAELESTIA_SAFE_MODE") === "1"
 
-    property var discovered: []
     property var plugins: []
     property bool loaded: false
 
@@ -24,9 +23,10 @@ Item {
 
     readonly property int enabledCount: root.plugins.filter(plugin => plugin.enabled && (plugin.type === "quickshell" || plugin.type === "kwineffect")).length
 
-    property var _byPath: ({})
-    property var _resolved: ({})
-    property bool _reloadPending: false
+    // A load that is asked for while one is running is remembered, not dropped: dropping it left
+    // `loaded` false for ever and the page showing placeholders with nothing behind them.
+    property bool _loading: false
+    property bool _again: false
 
     property Settings pluginSettings: Settings {
         property var disabledPlugins: []
@@ -75,34 +75,53 @@ Item {
         root.pluginSettings.consented = consented;
     }
 
-    function _reset(): void {
-        root._byPath = ({});
-        root._resolved = ({});
+    function _parse(record): var {
+        if (typeof record.manifest !== "string" || record.manifest === "")
+            return null;
+        try {
+            return JSON.parse(record.manifest);
+        } catch (error) {
+            console.log("Plugin manifest is not JSON:", record.path, "" + error);
+            return null;
+        }
     }
 
-    function _track(records): void {
-        root._reset();
-        root.discovered = records;
-        if (records.length === 0)
-            root.rebuild();
+    // One read, one result. The list arrives with its manifests, so nothing is left half-applied
+    // waiting for a per-file signal: a plugin folder that cannot be read is reported and skipped,
+    // and the rest of the list still becomes the list the shell runs.
+    function _read(records): void {
+        const disabled = root.pluginSettings.disabledPlugins || [];
+        const next = [];
+        for (const record of records) {
+            const parsed = root._parse(record);
+            const entry = parsed === null ? null : Manifest.normalize(parsed, record.path, record.source, disabled);
+            if (entry === null) {
+                console.log("Plugin manifest rejected:", record.path);
+                continue;
+            }
+            next.push(entry);
+        }
+        root.plugins = next;
+        root._apply();
     }
 
-    // Counted by path rather than by a running total: a report can arrive twice (a delegate is
-    // rebuilt while its predecessor is still reading) and a total would either rebuild early or
-    // never, which leaves the page loading for ever.
-    function _report(record, parsed, failure): void {
-        if (root._resolved[record.path] === true)
-            return;
-        root._resolved[record.path] = true;
+    function _apply(): void {
+        for (const key of Object.keys(root.pluginInstances))
+            root.unloadPlugin(key);
+        BarWidgetRegistry.clear();
+        BackgroundWidgetRegistry.clear();
+        MenuRegistry.clear();
+        CaelestiaApi.plugins.available.clear();
 
-        const entry = parsed === null ? null : Manifest.normalize(parsed, record.path, record.source, root.pluginSettings.disabledPlugins || []);
-        if (entry !== null)
-            root._byPath[record.path] = entry;
-        else
-            console.log("Plugin manifest rejected:", record.path, failure);
+        for (const plugin of root.plugins) {
+            CaelestiaApi.plugins.available.append(plugin);
+            if (plugin.enabled)
+                root.loadPlugin(plugin);
+            root._syncSurfaces(plugin, plugin.enabled);
+        }
 
-        if (root.discovered.every(item => root._resolved[item.path] === true))
-            root.rebuild();
+        root.loaded = true;
+        root.pluginsReloaded();
     }
 
     function _syncSurfaces(plugin, enabled): void {
@@ -165,33 +184,6 @@ Item {
         instance.destroy();
         delete root.pluginInstances[id];
         root.pluginInstances = root.pluginInstances;
-    }
-
-    function rebuild(): void {
-        const next = [];
-        for (const record of root.discovered) {
-            const entry = root._byPath[record.path];
-            if (entry !== null && entry !== undefined)
-                next.push(entry);
-        }
-        root.plugins = next;
-
-        for (const key of Object.keys(root.pluginInstances))
-            root.unloadPlugin(key);
-        BarWidgetRegistry.clear();
-        BackgroundWidgetRegistry.clear();
-        MenuRegistry.clear();
-        CaelestiaApi.plugins.available.clear();
-
-        for (const plugin of root.plugins) {
-            CaelestiaApi.plugins.available.append(plugin);
-            if (plugin.enabled)
-                root.loadPlugin(plugin);
-            root._syncSurfaces(plugin, plugin.enabled);
-        }
-
-        root.loaded = true;
-        root.pluginsReloaded();
     }
 
     function setPluginEnabled(idOrName, enable): void {
@@ -277,8 +269,6 @@ Item {
         BackgroundWidgetRegistry.unregister(key);
         MenuRegistry.unregister(key);
 
-        if (plugin !== null)
-            root.discovered = root.discovered.filter(record => record.path !== plugin.path);
         root.plugins = root.plugins.filter(entry => entry.id !== key);
 
         for (let i = CaelestiaApi.plugins.available.count - 1; i >= 0; i--) {
@@ -288,10 +278,10 @@ Item {
         root.pluginsReloaded();
     }
 
-    // The store hands over a folder it has just written. Re-reading the discovered list is what
-    // installs it, so there is no second way of parsing a manifest. A first install lands
-    // switched off: unpacking a plugin is not the same as agreeing to run it. An update replaces
-    // the files of a plugin the person already answered for, so their answer is left alone.
+    // The store hands over a folder it has just written. Re-reading the folder is what installs
+    // it, so there is no second way of parsing a manifest. A first install lands switched off:
+    // unpacking a plugin is not the same as agreeing to run it. An update replaces the files of a
+    // plugin the person already answered for, so their answer is left alone.
     function addPluginToAvailable(id): void {
         const known = root.pluginById(id) !== null;
         root.pluginSettings.disabledPlugins = Manifest.disabledAfterInstall(root.pluginSettings.disabledPlugins || [], id, known);
@@ -301,15 +291,12 @@ Item {
     function loadPlugins(): void {
         if (root.safeMode)
             console.warn("Caelestia safe mode: plugins are not loaded; installed plugins can still be disabled in settings.");
-        // Asking to load while a load is running used to be dropped, and the drop is invisible:
-        // the process that was meant to finish it had already been started, so `loaded` stayed
-        // false and the page kept its placeholders. Remember the request instead.
-        if (listProcess.running) {
-            root._reloadPending = true;
+        if (root._loading) {
+            root._again = true;
             return;
         }
+        root._loading = true;
         root.loaded = false;
-        root._reset();
         listProcess.running = true;
     }
 
@@ -326,53 +313,21 @@ Item {
         }
 
         onExited: code => {
+            root._loading = false;
+            let records = [];
             if (code !== 0) {
                 console.log("list-plugins.sh exited with code:", code, listErr.text);
-                root._track([]);
             } else {
                 try {
-                    root._track(JSON.parse(listOut.text));
+                    records = JSON.parse(listOut.text);
                 } catch (error) {
                     console.log("Error parsing plugin list:", error);
-                    root._track([]);
                 }
             }
-            if (root._reloadPending) {
-                root._reloadPending = false;
-                Qt.callLater(root.loadPlugins);
-            }
-        }
-    }
-
-    Repeater {
-        model: root.discovered
-
-        delegate: Item {
-            id: manifestSlot
-
-            required property var modelData
-
-            visible: false
-            width: 0
-            height: 0
-
-            FileView {
-                id: manifestFile
-
-                path: manifestSlot.modelData.path + "/metadata.json"
-                printErrors: false
-
-                onLoaded: {
-                    let parsed = null;
-                    let failure = "";
-                    try {
-                        parsed = JSON.parse(manifestFile.text());
-                    } catch (error) {
-                        failure = "" + error;
-                    }
-                    root._report(manifestSlot.modelData, parsed, failure);
-                }
-                onLoadFailed: root._report(manifestSlot.modelData, null, "no readable metadata.json")
+            root._read(records);
+            if (root._again) {
+                root._again = false;
+                root.loadPlugins();
             }
         }
     }
