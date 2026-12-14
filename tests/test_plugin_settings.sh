@@ -178,4 +178,16 @@ test_the_settings_schema_is_documented() {
         "along with the category a plugin reads its values back from"
 }
 
+test_settings_are_read_back_as_the_types_they_were_declared() {
+    local form
+    form="$(cat "$FORM")"
+
+    assert_contains "$form" 'pSettings.value(field.id, root.defaultFor(field))' \
+        "a setting starts from the value the manifest declares"
+    assert_contains "$form" 'value === true || value === "true"' \
+        "and a stored toggle is read as a boolean, because Qt hands it back as text"
+    assert_contains "$form" 'return Number(value)' \
+        "a stored number as a number"
+}
+
 run_tests

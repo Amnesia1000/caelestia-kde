@@ -33,10 +33,23 @@ ColumnLayout {
         return 0;
     }
 
+    /// A value written by Qt's Settings comes back as text, whatever it was stored as, so a
+    /// stored toggle would read as "true" and never as true. Read each one as the type the
+    /// manifest declared it to be.
+    function coerce(field, value): var {
+        if (value === undefined || value === null)
+            return root.defaultFor(field);
+        if (field.type === "toggle")
+            return value === true || value === "true";
+        if (field.type === "number")
+            return Number(value);
+        return value;
+    }
+
     function loadValues(): void {
         const next = {};
         for (const field of root.schema)
-            next[field.id] = pSettings.value(field.id, root.defaultFor(field));
+            next[field.id] = root.coerce(field, pSettings.value(field.id, root.defaultFor(field)));
         root.values = next;
         root.dirty = false;
     }
