@@ -408,6 +408,7 @@ PageBase {
 
                 delegate: SettingsRow {
                     required property string modelData
+                    required property int index
 
                     last: root.unknownCapabilities.length === 0 && index === root.capabilities.length - 1
                     icon: "check"
@@ -422,6 +423,7 @@ PageBase {
 
                 delegate: SettingsRow {
                     required property string modelData
+                    required property int index
 
                     last: index === root.unknownCapabilities.length - 1
                     icon: "help"
