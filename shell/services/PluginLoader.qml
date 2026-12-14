@@ -230,9 +230,10 @@ Item {
 
     /// Recompiles the shell from disk, plugin files included. A reload is what picks up an
     /// edit: QML compiles a component once per URL and keeps it, so unloading and loading the
-    /// plugin again would run the code from before the edit.
+    /// plugin again would run the code from before the edit. It has to happen after the call
+    /// that asked for it returns - reloading from inside an IPC handler deadlocks the event loop.
     function reloadShell(): void {
-        Quickshell.reload(true);
+        Qt.callLater(() => Quickshell.reload(true));
     }
 
     /// A menu entry names a function on the plugin's root item. That is the whole contract:
