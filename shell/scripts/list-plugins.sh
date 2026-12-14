@@ -35,6 +35,7 @@ for source_type in bundled user; do
     [ "$source_type" = "bundled" ] && dir="$BUNDLED" || dir="$USER"
     [ -d "$dir" ] || continue
     for p in "$dir"/*/; do
+        [ -d "$p" ] || continue
         name=$(basename "$p")
         path="${p%/}"
         manifest=""
