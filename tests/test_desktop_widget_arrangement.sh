@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 
 set -uo pipefail
 
@@ -237,4 +237,38 @@ test_desktop_grid_is_aligned_to_margin_and_margin_is_halved() {
         "grid must no longer center vertically"
 }
 
+test_the_grid_reaches_the_right_edge_of_its_area() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    ICONS_FILE="$ICONS" check_js "the last column must end at the area's right edge" "$ENGINE" Engine '
+const qmlSrc = fs.readFileSync(process.env.ICONS_FILE, "utf8");
+function formula(name) {
+    const m = qmlSrc.match(new RegExp("readonly property (?:int|real) " + name + ": ([^\\n]+)"));
+    if (!m)
+        throw new Error("missing QML property " + name);
+    return m[1].trim();
+}
+function geometry(screenW, screenH, iconSizePref) {
+    const eff = Math.max(0.75, Math.min(2.0, 1.0));
+    const baseMargin = Math.round(16 * 0.5 * eff);
+    const iconSize = Math.round(iconSizePref * eff);
+    const areaWidth = screenW - baseMargin * 2;
+    const areaHeight = screenH - baseMargin * 2;
+    const scope = { Math, DesktopLayout: { iconSize: iconSizePref }, effectiveScale: eff, iconSize,
+        gridItem: { areaWidth, areaHeight }, areaWidth, areaHeight };
+    const evalP = name => new Function(...Object.keys(scope), "return (" + formula(name) + ");")(...Object.values(scope));
+    scope.cellHeight = evalP("cellHeight");
+    scope.nominalCellWidth = evalP("nominalCellWidth");
+    scope.rows = evalP("rows");
+    scope.cols = evalP("cols");
+    scope.cellWidth = evalP("cellWidth");
+    return { baseMargin, cols: scope.cols, cellWidth: scope.cellWidth, areaWidth };
+}
+for (const [w, h, s] of [[1695, 1130, 64], [2560, 1440, 64], [3440, 1440, 64], [1366, 768, 64]]) {
+    const g = geometry(w, h, s);
+    const rightEdge = g.baseMargin + g.cols * g.cellWidth;
+    assert.ok(Math.abs(rightEdge - (w - g.baseMargin)) <= 0.01,
+        "screen " + w + ": grid right edge " + rightEdge + " must reach " + (w - g.baseMargin) + " (cols " + g.cols + ", cellWidth " + g.cellWidth + ")");
+}
+'
+}
 run_tests

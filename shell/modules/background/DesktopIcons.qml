@@ -65,9 +65,10 @@ Item {
 
     readonly property real effectiveScale: Math.max(0.75, Math.min(2.0, resolutionScale))
     readonly property int iconSize: Math.round(DesktopLayout.iconSize * effectiveScale)
-    readonly property int cellWidth: Math.round(iconSize + 36 * effectiveScale)
+    readonly property int nominalCellWidth: Math.round(iconSize + 36 * effectiveScale)
     readonly property int cellHeight: Math.round(iconSize + 56 * effectiveScale)
-    readonly property int cols: Math.max(1, Math.floor(gridItem.areaWidth / cellWidth))
+    readonly property int cols: Math.max(1, Math.floor(gridItem.areaWidth / nominalCellWidth))
+    readonly property real cellWidth: gridItem.areaWidth / cols
     readonly property int rows: Math.max(1, Math.floor(gridItem.areaHeight / cellHeight))
     readonly property bool isPrimaryScreen: Screens.screens.length > 0 && Screens.screens[0].name === screenData.name
     readonly property bool gridReady: gridItem.areaWidth > 0 && gridItem.areaHeight > 0
