@@ -96,6 +96,7 @@ Scope {
         Connections {
             function onDismissed(): void {
                 root.windowActive = false;
+                Qt.callLater(() => CUtils.trimComponentCache());
             }
 
             target: windowLoader.item

@@ -17,6 +17,10 @@ test_edit_mode_overlay_is_lazy_loaded_and_lockfrost_removed() {
         "EditModeOverlay must not be instantiated eagerly at startup"
     assert_contains "$shell_src" 'modules/background/EditModeOverlay.qml' \
         "EditModeOverlay must be loaded via Loader.source when edit mode is active"
+    assert_contains "$shell_src" 'Qt.callLater(() => CUtils.trimComponentCache())' \
+        "shell.qml must trim QML component cache when EditModeOverlay unloads"
+    assert_contains "$(cat "$SHELL_DIR/modules/nexus/WindowFactory.qml")" 'Qt.callLater(() => CUtils.trimComponentCache())' \
+        "WindowFactory must trim QML component cache when Nexus closes"
     assert_file_missing "$SHELL_DIR/modules/LockFrost.qml"
     assert_not_contains "$shell_src" 'LockFrost' \
         "shell.qml must not reference removed LockFrost"

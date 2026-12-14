@@ -416,4 +416,11 @@ QList<QQuickItem*> CUtils::findChildrenMatching(QQuickItem* root, const QString&
     return children;
 }
 
+void CUtils::trimComponentCache() const {
+    if (auto* engine = qmlEngine(this)) {
+        engine->collectGarbage();
+        engine->trimComponentCache();
+    }
+}
+
 } // namespace caelestia

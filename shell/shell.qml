@@ -80,6 +80,11 @@ ShellRoot {
     Loader {
         active: ContextMenuStore.editMode || WidgetEditor.active
         source: active ? Qt.resolvedUrl("modules/background/EditModeOverlay.qml") : ""
+
+        onActiveChanged: {
+            if (!active)
+                Qt.callLater(() => CUtils.trimComponentCache());
+        }
     }
 
     Drawers {}

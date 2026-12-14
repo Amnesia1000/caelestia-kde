@@ -33,6 +33,14 @@ test_shell_uses_lazy_whatsnew_gate() {
         "WhatsNewGate must lazy-load WhatsNewWindow.qml via Loader.source"
     assert_contains "$gate_src" 'root.windowActive = false' \
         "WhatsNewGate must unload WhatsNewWindow when dismissed"
+    assert_contains "$gate_src" 'Qt.callLater(() => CUtils.trimComponentCache())' \
+        "WhatsNewGate must trim QML component cache via a JS closure after unloading"
+    assert_not_contains "$gate_src" 'Qt.callLater(CUtils.trimComponentCache)' \
+        "WhatsNewGate must not pass a bare C++ Q_INVOKABLE reference to Qt.callLater"
+    assert_contains "$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/cutils.hpp")" 'void trimComponentCache() const;' \
+        "CUtils must expose trimComponentCache()"
+    assert_contains "$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/cutils.cpp")" 'engine->trimComponentCache();' \
+        "CUtils::trimComponentCache must call QQmlEngine::trimComponentCache()"
 }
 
 run_tests

@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import Caelestia
 import Caelestia.Config
 import qs.components
 import qs.services
@@ -112,6 +113,7 @@ Singleton {
                 Logger.mark("nexus=destroyed");
                 if (root.openWindow === win)
                     root.openWindow = null;
+                Qt.callLater(() => CUtils.trimComponentCache());
             }
 
             color: Colours.tPalette.m3surface
