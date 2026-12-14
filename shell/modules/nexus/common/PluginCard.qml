@@ -27,7 +27,7 @@ StyledRect {
     property bool blocked: false
 
     readonly property var provenance: Team.mark(root.official)
-    readonly property var shownCapabilities: (root.capabilities || []).slice(0, 3)
+    readonly property var shownCapabilities: (root.capabilities || []).slice(0, 2)
     readonly property int overflow: Math.max(0, (root.capabilities || []).length - root.shownCapabilities.length)
 
     signal activated
