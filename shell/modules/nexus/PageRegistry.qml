@@ -2,6 +2,7 @@ pragma Singleton
 
 import "../../utils/scripts/fzf.js" as Fzf
 import QtQuick
+import qs.services
 import qs.utils
 import qs.modules.nexus
 
