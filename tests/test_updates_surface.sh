@@ -271,12 +271,14 @@ test_the_dev_hero_names_the_newest_build() {
 }
 
 test_the_run_log_names_builds_on_dev() {
-    local updater="$REPO_ROOT/src/bin/caelestia-update"
+    local updater="$REPO_ROOT/src/bin/caelestia-update" lib="$REPO_ROOT/scripts/lib/update-state.sh"
     assert_file_contains "$updater" 'name_builds()' "the updater has one place that names a run"
-    assert_file_contains "$updater" 'UPDATE_LABEL="${2:0:7}"' "and it records the short hash it installed"
-    assert_file_contains "$updater" 'FROM_LABEL="${1:0:7}"' "alongside the one it started from"
-    assert_file_contains "$REPO_ROOT/update.sh" 'FROM_LABEL="${PREV_REV:0:7}"' "the checkout updater does the same"
-    assert_file_not_contains "$REPO_ROOT/update.sh" '"unknown" "$2"' "so a run no longer records an unknown origin"
+    assert_file_contains "$updater" 'update_state_build_label' "and it asks the shared helper what to call it"
+    assert_file_contains "$lib" 'update_state_build_label()' "which is the one rule for naming a build"
+    assert_file_contains "$lib" '"${2:0:7}"' "a channel run prints the short hash it installed"
+    assert_file_contains "$REPO_ROOT/update.sh" 'update_state_build_label' "the checkout updater does the same"
+    assert_file_not_contains "$REPO_ROOT/update.sh" 'FROM_LABEL="${PREV_REV:0:7}"' \
+        "rather than keeping its own copy of the rule"
 }
 
 test_the_surfaces_name_the_build() {
@@ -517,7 +519,7 @@ test_staging_is_a_separate_step() {
 test_the_run_reports_its_own_progress() {
     local updater="$REPO_ROOT/src/bin/caelestia-update"
 
-    assert_file_contains "$updater" 'printf '"'"'%s|%s|%s|%s\n'"'"' "$1" "$2" "$3"' \
+    assert_file_contains "$updater" 'update_state_write_progress' \
         "the updater writes the stage it is in where the shell can read it"
     assert_file_contains "$updater" 'stage 1 6' "and reports the first of its six stages"
     assert_file_contains "$updater" 'clear_progress' "and clears the record when it finishes"
@@ -558,7 +560,7 @@ test_both_update_paths_make_the_same_restart_decision() {
 
     assert_file_contains "$updater" 'SHELL_CHANGED' "the updater asks whether the update moved the shell"
     assert_file_contains "$checkout" 'shell_changed "$PREV_REV" "$NEW_REV"' "so does the checkout updater"
-    assert_file_contains "$checkout" 'record_result ok "$UPDATE_LABEL" 0 1' \
+    assert_file_contains "$checkout" 'record_result ok "$TARGET_LABEL" 0 1' \
         "and it reports the logout the shell should ask for"
     assert_file_contains "$checkout" 'INTERACTIVE' "with the same rule for a run nobody is watching"
     assert_file_contains "$checkout" 'last-update' "and leaves the outcome where the page reads it"
@@ -752,8 +754,11 @@ test_a_finished_install_is_checked() {
 
 test_updates_are_logged() {
     assert_file_contains "$CHECKER" 'update-log' "the shell reads the log"
-    assert_file_contains "$REPO_ROOT/src/bin/caelestia-update" 'update-log' "the updater writes it"
-    assert_file_contains "$REPO_ROOT/update.sh" 'update-log' "and so does the checkout updater"
+    assert_file_contains "$REPO_ROOT/scripts/lib/update-state.sh" 'update_state_log_run' \
+        "one helper owns the line the log is made of"
+    assert_file_contains "$REPO_ROOT/scripts/lib/update-state.sh" 'update-log' "which writes the log"
+    assert_file_contains "$REPO_ROOT/src/bin/caelestia-update" 'log_run' "the updater writes through it"
+    assert_file_contains "$REPO_ROOT/update.sh" 'update_state_log_run' "and so does the checkout updater"
 }
 
 test_the_revamp_keeps_the_hero_to_one_decision() {

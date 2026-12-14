@@ -8,12 +8,25 @@ die()  {
     # A failure is news the page has to be able to report. RECORDING is only set once the
     # lock is held, so a run that never started leaves the previous outcome alone.
     if [ "${RECORDING:-0}" -eq 1 ]; then
-        record last-update failed "${UPDATE_LABEL:-}" 1
-        log_line failed
+        record last-update failed "${TARGET_LABEL:-}" 1
+        log_run failed
         clear_progress
     fi
     exit 1
 }
+
+# The state files this run writes are the shell's to read, so their shape is owned by one
+# helper. An install without it still updates; it just cannot report back.
+for _state_helper in \
+    "${CAELESTIA_LIB_DIR:-}/update-state.sh" \
+    "$HOME/.local/lib/caelestia/update-state.sh" \
+    "/usr/share/caelestia/scripts/lib/update-state.sh"; do
+    if [ -r "$_state_helper" ]; then
+        # shellcheck source=/dev/null
+        source "$_state_helper"
+        break
+    fi
+done
 info() { echo "[INFO]  $*"; }
 ok()   { echo "[OK]    $*"; }
 warn() { echo "[WARN]  $*"; }
@@ -23,26 +36,18 @@ warn() { echo "[WARN]  $*"; }
 # restart an update causes.
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia"
 record() { # <file> <status> <label> [code] [logout]
-    mkdir -p "$STATE_DIR" 2>/dev/null || return 0
-    printf '%s|%s|%s|%s\n' "$2" "$3" "${4:-0}" "${5:-0}" > "$STATE_DIR/$1" 2>/dev/null || true
+    update_state_write_record "$STATE_DIR" "$1" "$2" "$3" "${4:-0}" "${5:-0}" || true
 }
 
-# A development-channel run moves between commits, so a record naming only the branch
-# says nothing about what changed. The main channel keeps talking in versions.
+# What this run installs, and what it started from. A channel run moves between commits, so
+# once it lands the two labels name the builds rather than the channel.
 name_builds() { # <previous revision> <new revision>
-    [ "${BRANCH:-main}" = "main" ] && return 0
-    [ -n "${1:-}" ] && FROM_LABEL="${1:0:7}"
-    [ -n "${2:-}" ] && UPDATE_LABEL="${2:0:7}"
-    return 0
+    FROM_LABEL="$(update_state_build_label "${BRANCH:-main}" "${1:-}" "${FROM_LABEL:-unknown}")"
+    TARGET_LABEL="$(update_state_build_label "${BRANCH:-main}" "${2:-}" "${TARGET_LABEL:-}")"
 }
 
-log_line() { # <result> [verify] [note]
-    mkdir -p "$STATE_DIR" 2>/dev/null || return 0
-    printf '%s|%s|%s|%s|%s|%s|%s|%s|%s\n' \
-        "$(date -Iseconds 2>/dev/null || date)" \
-        "${FROM_LABEL:-unknown}" "${UPDATE_LABEL:-}" "${BRANCH:-}" "$1" \
-        "$(( $(date +%s) - ${START_EPOCH:-$(date +%s)} ))" "${2:-}" "updater" "${3:-}" \
-        >> "$STATE_DIR/update-log" 2>/dev/null || true
+log_run() { # <result>
+    update_state_log_run "$STATE_DIR" "$FROM_LABEL" "$TARGET_LABEL" "${BRANCH:-main}" "$1" "$(( $(date +%s) - ${START_EPOCH:-$(date +%s)} ))" || true
 }
 
 # What the run is doing, where the shell can read it. The terminal that starts this may
@@ -50,8 +55,7 @@ log_line() { # <result> [verify] [note]
 # file is the only account of progress that both can see.
 stage() { # <index> <total> <text>
     echo "PROGRESS: ${1}/${2}: ${3}"
-    mkdir -p "$STATE_DIR" 2>/dev/null || return 0
-    printf '%s|%s|%s|%s\n' "$1" "$2" "$3" "$(date +%s)" > "$STATE_DIR/progress" 2>/dev/null || true
+    update_state_write_progress "$STATE_DIR" "$1" "$2" "$3"
 }
 
 clear_progress() {
@@ -128,7 +132,7 @@ RECORDING=1
 
 # What this run is for, named the way a reader would: the version when one was asked for,
 # otherwise the channel.
-UPDATE_LABEL="${TARGET_REF:-$BRANCH}"
+TARGET_LABEL="${TARGET_REF:-$BRANCH}"
 
 # A run supersedes the last outcome. Clearing it first means a crash part-way cannot leave
 # an older "updated" on the page once the shell comes back up.
@@ -178,7 +182,7 @@ fi
 
 # Named again after the fallbacks, so the record describes what was installed rather than
 # what was asked for.
-UPDATE_LABEL="${TARGET_REF:-$BRANCH}"
+TARGET_LABEL="${TARGET_REF:-$BRANCH}"
 
 # Which half owns this install: /usr/bin is a package, anything else a checkout. Nothing
 # is probed on disk, so it stays right whatever the package is called.
@@ -245,7 +249,7 @@ if [ "$STAGE_REQUEST" -eq 1 ]; then
     fi
     info "Downloading the packages this update needs..."
     if sudo pacman -Syuw --noconfirm; then
-        record staged-update staged "$UPDATE_LABEL"
+        record staged-update staged "$TARGET_LABEL"
         ok "Downloaded. Run the update again to install it."
         stage 1 1 "Downloaded"
         # The run is over, so the record that says what it is doing has to go with it.
@@ -253,7 +257,7 @@ if [ "$STAGE_REQUEST" -eq 1 ]; then
         exit 0
     else
         STAGE_STATUS=$?
-        record staged-update failed "$UPDATE_LABEL" "$STAGE_STATUS"
+        record staged-update failed "$TARGET_LABEL" "$STAGE_STATUS"
         warn "The download did not finish; nothing was installed."
         exit "$STAGE_STATUS"
     fi
@@ -301,9 +305,9 @@ if [ "$PACKAGED" -eq 1 ]; then
 
     echo "    then log out and back in."
     if [ "$PACKAGE_STATUS" -eq 0 ]; then
-        record last-update ok "$UPDATE_LABEL"
+        record last-update ok "$TARGET_LABEL"
     else
-        record last-update failed "$UPDATE_LABEL" "$PACKAGE_STATUS"
+        record last-update failed "$TARGET_LABEL" "$PACKAGE_STATUS"
     fi
     clear_progress
     # The status is this run's: reporting success for a package update that failed hides
@@ -368,8 +372,7 @@ mkdir -p "$BACKUP_DIR"
 PREV_POINT_COMMIT="$(cat "$QUICKSHELL_DIR/.current_commit" 2>/dev/null || true)"
 PREV_POINT_VERSION="$(sed -nE 's/^VERSION[[:space:]]*=[[:space:]]*//p' "$QUICKSHELL_DIR/.current_version" 2>/dev/null | head -n 1)"
 if [ -n "$PREV_POINT_COMMIT" ]; then
-    mkdir -p "$STATE_DIR" 2>/dev/null || true
-    printf '%s|%s|%s\n' "$PREV_POINT_COMMIT" "$PREV_POINT_VERSION" "$(date +%s)" > "$STATE_DIR/rollback-point" 2>/dev/null || true
+    update_state_set_rollback_point "$STATE_DIR" "$PREV_POINT_COMMIT" "$PREV_POINT_VERSION" "$(date +%s)"
 fi
 
 if [[ ! -d "$UPD_DIR/repo/.git" ]]; then
@@ -622,12 +625,12 @@ if [[ "${CAELESTIA_SKIP_BUILD:-0}" != "1" ]]; then
         if rollback_install; then
             NEW_REV="$(cat "$QUICKSHELL_DIR/.current_commit" 2>/dev/null || true)"
             name_builds "$PREV_REV" "$NEW_REV"
-            record last-update rolled-back "$UPDATE_LABEL" 1 1
-            log_line rolled-back failed "rolled back"
+            record last-update rolled-back "$TARGET_LABEL" 1 1
+            log_run rolled-back
             clear_progress
             restart_shell_now || true
         else
-            log_line failed failed "rollback"
+            log_run failed
             die "The installed files did not check out and the previous revision could not be restored."
         fi
         notify_update "The update did not check out, so the previous version was restored. Log out if the shell does not reload."
@@ -685,8 +688,8 @@ fi
 
 stage 6 6 "Finishing up"
 name_builds "$PREV_REV" "$NEW_REV"
-record last-update ok "$UPDATE_LABEL" 0 "${NEEDS_LOGOUT:-0}"
-log_line ok ok
+record last-update ok "$TARGET_LABEL" 0 "${NEEDS_LOGOUT:-0}"
+log_run ok
 clear_progress
 echo
 echo "---------------------------------------------"

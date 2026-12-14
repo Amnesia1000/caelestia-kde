@@ -236,8 +236,35 @@ two
 three" "$(update_state_read_log "$dir" 10)" "the log is append only"
 }
 
-test_update_state_dir_follows_the_state_home() {
-    local tmp previous
+test_update_state_names_a_run_the_way_the_page_reads_it() {
+    local tmp dir line
+    tmp="$(new_tmpdir)"
+    dir="$tmp/state"
+
+    update_state_write_record "$dir" last-update ok "abc1234" 0 1
+    assert_eq "ok|abc1234|0|1" "$(update_state_read_line "$dir" last-update)" \
+        "the outcome record is the one line the shell splits"
+
+    update_state_log_run "$dir" "aaa1111" "bbb2222" "dev" "ok" "12"
+    line="$(update_state_read_log "$dir" 1)"
+    assert_eq "6" "$(printf '%s' "$line" | awk -F'|' '{ print NF }')" \
+        "the logged run has the six fields the page reads, no more"
+    assert_eq "aaa1111|bbb2222|dev|ok|12" "$(printf '%s' "$line" | cut -d'|' -f2-)" \
+        "from, to, channel, result and duration in that order"
+
+    update_state_write_progress "$dir" "3" "6" "Deploying configuration files"
+    assert_eq "3|6|Deploying configuration files" "$(cut -d'|' -f1-3 "$dir/progress")" \
+        "the stage record is the one the page reads back"
+
+    assert_eq "abc1234" "$(update_state_build_label dev abc1234def5678 main)" \
+        "a channel run names the build it landed on"
+    assert_eq "main" "$(update_state_build_label main abc1234def5678 main)" \
+        "a release run keeps talking in versions"
+    assert_eq "main" "$(update_state_build_label dev "" main)" \
+        "and a run that knows no revision keeps the channel"
+}
+
+test_update_state_dir_follows_the_state_home() {    local tmp previous
     tmp="$(new_tmpdir)"
     previous="${XDG_STATE_HOME:-}"
     XDG_STATE_HOME="$tmp/xdg"

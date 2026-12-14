@@ -161,3 +161,25 @@ update_state_read_log() { # <dir> [count]
     [ -f "$file" ] || return 0
     tail -n "${2:-10}" "$file" 2>/dev/null || true
 }
+
+update_state_write_record() { # <dir> <file> <status> <label> [code] [logout]
+    update_state_write_line "$1" "$2" "${3}|${4}|${5:-0}|${6:-0}"
+}
+
+update_state_write_progress() { # <dir> <index> <total> <text>
+    update_state_write_line "$1" progress "${2}|${3}|${4}|$(date +%s)"
+}
+
+# A development run moves between commits, so a record naming only the channel says nothing
+# about what changed. The main channel keeps talking in versions.
+update_state_build_label() { # <channel> <revision> <fallback>
+    if [ "$1" = "main" ] || [ -z "${2:-}" ]; then
+        printf '%s\n' "${3:-}"
+        return 0
+    fi
+    printf '%s\n' "${2:0:7}"
+}
+
+update_state_log_run() { # <dir> <from> <to> <channel> <result> <seconds>
+    update_state_append_log "$1" "$(date -Iseconds 2>/dev/null || date)|${2:-unknown}|${3:-}|${4:-}|${5}|${6:-0}"
+}
