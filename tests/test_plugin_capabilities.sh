@@ -249,8 +249,7 @@ assert.strictEqual(plugin.authorHandle, "ladybug-me", "and the handle it was dec
 '
 }
 
-test_switching_a_plugin_on_or_off_never_asks_for_a_restart() {
-    local loader store detail
+test_switching_a_plugin_on_or_off_never_asks_for_a_restart() {    local loader store detail
     loader="$(cat "$LOADER")"
     store="$(cat "$REPO_ROOT/shell/services/PluginStore.qml")"
     detail="$(cat "$DETAIL")"
@@ -269,6 +268,16 @@ test_switching_a_plugin_on_or_off_never_asks_for_a_restart() {
         "the page offers it where the files are being edited"
     assert_contains "$detail" 'KWin effect' \
         "and says what a switch cannot do for a plugin the shell does not start"
+}
+
+test_a_store_asset_is_joined_to_the_path_it_came_from() {
+    run_manifest '
+const base = "https://example.invalid/plugins/cat";
+assert.strictEqual(Manifest.iconUrl("icon.png", "", base), base + "/icon.png", "a relative store asset needs the slash the path does not carry");
+assert.strictEqual(Manifest.mediaUrl("shot.png", "", base + "/"), base + "/shot.png", "and a base that already ends in one is not doubled");
+assert.strictEqual(Manifest.iconUrl("icon.png", "/home/me/.config/caelestia/plugins/cat", ""), "file:///home/me/.config/caelestia/plugins/cat/icon.png", "an installed one is a file url");
+assert.strictEqual(Manifest.iconUrl("extension", "", base), "", "and a ligature name is not a url at all");
+'
 }
 
 run_tests

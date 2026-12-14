@@ -224,6 +224,7 @@ function isVideo(value) {
 
 // A manifest names its icon and preview as a path beside itself. A store entry names the same
 // things relative to the index it came from, which is why one of the two bases is always empty.
+// A base that does not end in a slash still has to be joined without running the two together.
 function assetUrl(value, localBase, remoteBase) {
     if (typeof value !== "string" || value === "" || value === "default")
         return "";
@@ -233,7 +234,10 @@ function assetUrl(value, localBase, remoteBase) {
         return "file://" + value;
     if (localBase !== "" && localBase !== undefined)
         return "file://" + localBase + "/" + value;
-    return (remoteBase || "") + value;
+    const base = typeof remoteBase === "string" ? remoteBase : "";
+    if (base === "")
+        return value;
+    return base + (base.charAt(base.length - 1) === "/" ? "" : "/") + value;
 }
 
 function iconUrl(value, localBase, remoteBase) {
