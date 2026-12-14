@@ -325,7 +325,7 @@ Item {
         height: width
         visible: root.musicParticles && root.visible && !root.windowHidesShapes
 
-        NumberAnimation on rotation {
+        RotationAnimator on rotation {
             from: 0
             to: 360
             duration: 36000

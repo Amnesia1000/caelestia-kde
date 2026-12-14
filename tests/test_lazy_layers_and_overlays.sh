@@ -58,6 +58,37 @@ test_keepalive_and_bar_layers_gate_on_visible() {
     done
 }
 
+test_continuous_rotations_use_render_thread_animator() {
+    local bar_media shapes
+    bar_media="$(cat "$SHELL_DIR/modules/bar/components/Media.qml")"
+    shapes="$(cat "$SHELL_DIR/modules/background/DesktopShapes.qml")"
+
+    assert_contains "$bar_media" 'RotationAnimator on rotation' \
+        "bar Media vinyl spin must use render-thread RotationAnimator"
+    assert_not_contains "$bar_media" 'NumberAnimation on rotation' \
+        "bar Media vinyl spin must not use GUI-thread NumberAnimation"
+    assert_contains "$shapes" 'RotationAnimator on rotation' \
+        "DesktopShapes particle spin must use render-thread RotationAnimator"
+    assert_not_contains "$shapes" 'NumberAnimation on rotation' \
+        "DesktopShapes particle spin must not use GUI-thread NumberAnimation"
+}
+
+test_overview_blur_max_is_configurable_and_layer_gated() {
+    local cw_src panel_src cfg_src
+    cw_src="$(cat "$SHELL_DIR/modules/drawers/ContentWindow.qml")"
+    panel_src="$(cat "$SHELL_DIR/modules/nexus/pages/panels/OverviewPanel.qml")"
+    cfg_src="$(cat "$SHELL_DIR/plugin/src/Caelestia/Config/overviewconfig.hpp")"
+
+    assert_contains "$cfg_src" 'CONFIG_PROPERTY(int, blurMax, 32)' \
+        "OverviewConfig must define blurMax with default 32"
+    assert_contains "$cw_src" 'blurMax: GlobalConfig.overview.blurMax' \
+        "ContentWindow overview MultiEffect must bind blurMax to GlobalConfig.overview.blurMax"
+    assert_contains "$cw_src" 'layer.enabled: visible && GlobalConfig.overview.disableWallpaperBlur' \
+        "overviewWallpaperLayer must skip redundant group layer when full blur is active"
+    assert_contains "$panel_src" 'setting: "blurMax"' \
+        "OverviewPanel must expose a StepperRow for blurMax"
+}
+
 test_background_effects_gate_layer_enabled() {
     local vis_src lyrics_src
     vis_src="$(cat "$SHELL_DIR/modules/background/Visualiser.qml")"
