@@ -2,8 +2,6 @@
 
 var dayMs = 86400000;
 
-var stepKeys = ["check", "download", "apply", "verify", "load"];
-
 function num(value, fallback) {
     return typeof value === "number" && isFinite(value) ? value : (fallback === undefined ? 0 : fallback);
 }
@@ -62,65 +60,7 @@ function phaseOf(input) {
 }
 
 function urgencyOf(input) {
-    if (input.security)
-        return "immediate";
-    if (input.hasUpdate || input.staged) {
-        if (input.versionMode)
-            return "flexible";
-        return input.internalOnly ? "quiet" : "flexible";
-    }
-    return "quiet";
-}
-
-function stepperFor(input, phase) {
-    const states = {
-        check: "done",
-        download: "pending",
-        apply: "pending",
-        verify: "pending",
-        load: "pending"
-    };
-
-    if (phase === "checking")
-        states.check = "active";
-    else if (phase === "unknown")
-        states.check = "failed";
-    else if (phase === "idle" && !input.hasUpdate && !input.checkFailed)
-        states.check = input.checking ? "active" : "done";
-
-    if (phase === "downloaded")
-        states.download = "done";
-    if (phase === "starting" || phase === "applying") {
-        states.download = "done";
-        states.apply = "active";
-    }
-    if (phase === "reload") {
-        states.download = "done";
-        states.apply = "done";
-        states.verify = input.verifyStatus === "failed" ? "failed" : "done";
-        states.load = "active";
-    }
-    if (phase === "succeeded") {
-        states.download = "done";
-        states.apply = "done";
-        states.verify = "done";
-        states.load = input.resultLogout ? "active" : "done";
-    }
-    if (phase === "failed") {
-        states.download = "done";
-        states.apply = "failed";
-    }
-    if (phase === "rolledback") {
-        states.download = "done";
-        states.apply = "failed";
-        states.verify = "done";
-        states.load = "done";
-    }
-
-    const out = [];
-    for (let i = 0; i < stepKeys.length; i++)
-        out.push({ key: stepKeys[i], state: states[stepKeys[i]] });
-    return out;
+    return input.security ? "immediate" : "normal";
 }
 
 function stagesFor(input, phase) {
@@ -160,23 +100,14 @@ function stagesFor(input, phase) {
 function derive(input) {
     const phase = phaseOf(input);
     const held = heldUntil(input);
-    const deferred = phase === "deferred";
-    const canApply = phase === "available" || phase === "deferred" || phase === "held" || phase === "downloaded";
 
     return {
         phase: phase,
         urgency: urgencyOf(input),
         heldUntilMs: held,
-        deferred: deferred,
-        stepper: stepperFor(input, phase),
         stages: stagesFor(input, phase),
         showProgress: phase === "starting" || phase === "applying",
         progressFraction: num(input.progressTotal) > 0 ? Math.min(1, num(input.progressIndex) / num(input.progressTotal)) : 0,
-        canStage: !!input.packaged && !!input.hasUpdate && !input.staged && !input.selected,
-        canApply: canApply,
-        canDefer: !!input.hasUpdate && phase !== "starting" && phase !== "applying",
-        canRetry: phase === "unknown" || phase === "failed",
-        canTerminal: true,
-        canCopy: true
+        canDefer: !!input.hasUpdate && phase !== "starting" && phase !== "applying"
     };
 }

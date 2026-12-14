@@ -29,6 +29,11 @@ Singleton {
             detail: detail,
             primary: primary === undefined ? null : primary,
             secondary: secondary === undefined ? null : secondary,
+            chip: null,
+            footnote: "",
+            sentence: "",
+            progress: 0,
+            danger: false,
             dismissible: false,
             highlight: false
         };
@@ -150,8 +155,6 @@ Singleton {
             checkFailed: UpdateChecker.checkFailed,
             hasUpdate: UpdateChecker.hasUpdate,
             versionMode: UpdateChecker.versionSummaryMode,
-            pendingCount: UpdateChecker.pendingCount,
-            latestLabel: UpdateChecker.latestTag,
             latestDateMs: UpdateChecker.latestReleaseMs,
             holdDays: GlobalConfig.general.updates.holdDays,
             deferredUntilMs: UpdateChecker.deferredUntilMs,
@@ -165,30 +168,18 @@ Singleton {
             resultStatus: UpdateChecker.lastResultStatus,
             resultLogout: UpdateChecker.lastResultLogout,
             verifyStatus: UpdateChecker.verifyStatus,
-            launchFailed: launchFailed,
-            selected: selection !== null && selection !== undefined,
             security: UpdateChecker.securityUpdate,
-            internalOnly: UpdateChecker.internalOnly,
-            offBranch: UpdateChecker.localOffBranch,
-            packaged: UpdateChecker.packagedUpdate
+            offBranch: UpdateChecker.localOffBranch
         };
     }
 
     function withFlow(card, flow): var {
         card.phase = flow.phase;
         card.urgency = flow.urgency;
-        card.stepper = flow.stepper;
         card.stages = flow.stages;
         card.showProgress = flow.showProgress;
-        card.canStage = flow.canStage;
-        card.canApply = flow.canApply;
         card.canDefer = flow.canDefer;
-        card.canRetry = flow.canRetry;
         card.heldUntilMs = flow.heldUntilMs;
-        card.deferred = flow.deferred;
-        card.chip = card.chip === undefined ? null : card.chip;
-        card.footnote = card.footnote === undefined ? "" : card.footnote;
-        card.danger = card.danger === true;
         card.attention = flow.phase === "downloaded" || flow.phase === "reload" || flow.phase === "failed";
         if (flow.progressFraction > 0)
             card.progress = flow.progressFraction;

@@ -114,19 +114,6 @@ Singleton {
         return false;
     }
 
-    readonly property bool internalOnly: {
-        if (root.versionSummaryMode || root.pendingCount === 0)
-            return false;
-        const internal = /^(refactor|style|docs|test|build|ci|chore)(\(|!?:)/;
-        const count = Math.min(root.commits.length, root.pendingCount);
-        for (let i = 0; i < count; i++) {
-            const subject = root.commits[i].subject || "";
-            if (!/^Merge pull request/.test(subject) && !internal.test(subject))
-                return false;
-        }
-        return count > 0;
-    }
-
     function clampBranch(branch: string): string {
         return (branch === "dev" || branch === "main") ? branch : "main";
     }

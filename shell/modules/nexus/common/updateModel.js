@@ -144,63 +144,6 @@ function areasForPaths(paths) {
     return out;
 }
 
-function leafTypes(item) {
-    if (item.children && item.children.length > 0) {
-        var types = [];
-        for (var i = 0; i < item.children.length; i++) {
-            var type = commitTypeName(item.children[i].subject);
-            if (type !== "")
-                types.push(type);
-        }
-        return types;
-    }
-    return item.type === "" ? [] : [item.type];
-}
-
-function summariseChanges(entries) {
-    var summary = {
-        total: 0,
-        features: 0,
-        fixes: 0,
-        faster: 0,
-        other: 0,
-        files: 0,
-        areas: []
-    };
-    var files = {};
-    var allFiles = [];
-    for (var i = 0; i < entries.length; i++) {
-        var item = entries[i];
-        summary.total++;
-        var types = leafTypes(item);
-        var seen = {};
-        for (var t = 0; t < types.length; t++) {
-            var type = types[t];
-            if (seen[type])
-                continue;
-            seen[type] = true;
-            if (type === "feat")
-                summary.features++;
-            else if (type === "fix")
-                summary.fixes++;
-            else if (type === "perf")
-                summary.faster++;
-            else
-                summary.other++;
-        }
-        for (var f = 0; f < (item.files || []).length; f++) {
-            var path = item.files[f];
-            if (files[path])
-                continue;
-            files[path] = true;
-            allFiles.push(path);
-        }
-    }
-    summary.files = allFiles.length;
-    summary.areas = areasForPaths(allFiles);
-    return summary;
-}
-
 function dayStart(ms) {
     if (!ms || ms <= 0)
         return 0;

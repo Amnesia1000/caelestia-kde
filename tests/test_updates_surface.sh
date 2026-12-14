@@ -184,20 +184,6 @@ const areas = Model.areasForPaths(['shell/modules/bar/A.qml','shell/modules/bar/
 assert.deepStrictEqual(areas.map(a => a.area + ':' + a.count), ['the bar:2','docs:1']);
 "
 
-    check_js "the summary counts types and files" "$MODEL" "Model" "
-const commits = [
-    {hash:'c1',fullHash:'c1',subject:'feat(bar): one',author:'a',date:'today',files:['shell/modules/bar/A.qml'],tags:[],children:[],childCount:0},
-    {hash:'c2',fullHash:'c2',subject:'fix: two',author:'a',date:'today',files:['docs/x.md'],tags:[],children:[],childCount:0},
-    {hash:'c3',fullHash:'c3',subject:'chore: three',author:'a',date:'today',files:[],tags:[],children:[],childCount:0}
-];
-const entries = Model.deriveEntries({versionSummaryMode:false, availableVersions:[], currentVersion:'unknown', commits: commits, installedCommitHash:'zzz'});
-const summary = Model.summariseChanges(entries.filter(e => e.state === 'available'));
-assert.strictEqual(summary.features, 1);
-assert.strictEqual(summary.fixes, 1);
-assert.strictEqual(summary.other, 1);
-assert.strictEqual(summary.files, 2, 'files are counted once across the list');
-"
-
     check_js "days group the list" "$MODEL" "Model" "
 const now = Date.now();
 const commits = [

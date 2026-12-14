@@ -15,8 +15,6 @@ base() {
         checkFailed: false,
         hasUpdate: true,
         versionMode: true,
-        pendingCount: 1,
-        latestLabel: "v2.9.0",
         latestDateMs: 1699000000000,
         holdDays: 0,
         deferredUntilMs: 0,
@@ -30,11 +28,8 @@ base() {
         resultStatus: "",
         resultLogout: false,
         verifyStatus: "",
-        launchFailed: false,
-        selected: false,
         security: false,
-        internalOnly: false,
-        packaged: false
+        offBranch: false
     }'
 }
 
@@ -42,20 +37,20 @@ test_an_update_is_available_until_something_says_otherwise() {
     check_js "fresh check with an update is available" "$FLOW" "Flow" "
 const flow = Flow.derive($(base));
 assert.strictEqual(flow.phase, 'available');
-assert.strictEqual(flow.urgency, 'flexible');
-assert.strictEqual(flow.canApply, true);
+assert.strictEqual(flow.urgency, 'normal');
+assert.strictEqual(flow.canDefer, true);
 "
 
     check_js "a failed check is unknown, not up to date" "$FLOW" "Flow" "
 const flow = Flow.derive(Object.assign($(base), { checkFailed: true, hasUpdate: false }));
 assert.strictEqual(flow.phase, 'unknown');
-assert.strictEqual(flow.canRetry, true);
+assert.strictEqual(flow.canDefer, false, 'there is nothing to put off');
 "
 
     check_js "nothing pending is idle" "$FLOW" "Flow" "
 const flow = Flow.derive(Object.assign($(base), { hasUpdate: false }));
 assert.strictEqual(flow.phase, 'idle');
-assert.strictEqual(flow.urgency, 'quiet');
+assert.strictEqual(flow.urgency, 'normal');
 "
 
     check_js "a build off the channel says so instead of up to date" "$FLOW" "Flow" "
@@ -74,7 +69,7 @@ const input = Object.assign($(base), { holdDays: 2, latestDateMs: 1700000000000 
 const flow = Flow.derive(input);
 assert.strictEqual(flow.phase, 'held');
 assert.strictEqual(flow.heldUntilMs, 1700000000000 + 86400000);
-assert.strictEqual(flow.canApply, true, 'the reader can still choose it');
+assert.strictEqual(flow.canDefer, true, 'the reader can still choose it');
 "
 
     check_js "a release past the hold is available" "$FLOW" "Flow" "
@@ -132,8 +127,7 @@ assert.strictEqual(Flow.derive(input).phase, 'applying');
     check_js "a downloaded update is its own state" "$FLOW" "Flow" "
 const flow = Flow.derive(Object.assign($(base), { staged: true }));
 assert.strictEqual(flow.phase, 'downloaded');
-assert.strictEqual(flow.canStage, false);
-assert.strictEqual(flow.stepper[1].state, 'done');
+assert.strictEqual(flow.stages[0].state, 'done', 'the download is what already happened');
 "
 }
 
@@ -153,8 +147,7 @@ assert.strictEqual(flow.stages[2].state, 'done');
     check_js "a failure is a failure" "$FLOW" "Flow" "
 const flow = Flow.derive(Object.assign($(base), { resultStatus: 'failed' }));
 assert.strictEqual(flow.phase, 'failed');
-assert.strictEqual(flow.stepper[2].state, 'failed');
-assert.strictEqual(flow.canRetry, true);
+assert.strictEqual(flow.stages[1].state, 'failed', 'the install is the step that stopped');
 "
 
     check_js "a failed self-check is a failure too" "$FLOW" "Flow" "
@@ -164,19 +157,7 @@ assert.strictEqual(Flow.derive(Object.assign($(base), { verifyStatus: 'failed' }
     check_js "a rolled back run says so" "$FLOW" "Flow" "
 const flow = Flow.derive(Object.assign($(base), { resultStatus: 'rolled-back', verifyStatus: 'failed' }));
 assert.strictEqual(flow.phase, 'rolledback');
-assert.strictEqual(flow.stepper[2].state, 'failed');
-"
-}
-
-test_urgency_follows_the_change_not_the_clock() {
-    check_js "housekeeping updates are quiet" "$FLOW" "Flow" "
-const flow = Flow.derive(Object.assign($(base), { versionMode: false, pendingCount: 2, internalOnly: true }));
-assert.strictEqual(flow.urgency, 'quiet');
-"
-
-    check_js "a feature on the development channel is flexible" "$FLOW" "Flow" "
-const flow = Flow.derive(Object.assign($(base), { versionMode: false, pendingCount: 2, internalOnly: false }));
-assert.strictEqual(flow.urgency, 'flexible');
+assert.strictEqual(flow.stages[1].state, 'failed');
 "
 }
 

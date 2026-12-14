@@ -15,7 +15,7 @@ Item {
 
     readonly property bool danger: root.status.danger === true
     readonly property color accent: root.danger ? Colours.palette.m3error : Colours.palette.m3primary
-    readonly property bool hasChip: root.status.chip !== null && root.status.chip !== undefined
+    readonly property bool hasChip: root.status.chip !== null
     readonly property bool hasPrimary: root.status.primary !== null && root.status.primary !== undefined
     readonly property bool hasSecondary: root.status.secondary !== null && root.status.secondary !== undefined
     readonly property bool compact: root.width < 420
@@ -136,10 +136,10 @@ Item {
             UpdateProgress {
                 Layout.fillWidth: true
                 visible: root.status.showProgress === true
-                stages: root.status.stages ?? []
-                sentence: root.status.sentence ?? ""
-                fraction: root.status.progress ?? 0
-                accessibleText: root.status.sentence !== undefined && root.status.sentence !== "" ? qsTr("%1, %2 percent").arg(root.status.sentence).arg(Math.round((root.status.progress ?? 0) * 100)) : ""
+                stages: root.status.stages
+                sentence: root.status.sentence
+                fraction: root.status.progress
+                accessibleText: root.status.sentence !== "" ? qsTr("%1, %2 percent").arg(root.status.sentence).arg(Math.round(root.status.progress * 100)) : ""
             }
 
             RowLayout {
@@ -149,7 +149,7 @@ Item {
                 StyledText {
                     Layout.fillWidth: true
                     visible: text !== ""
-                    text: root.status.footnote ?? ""
+                    text: root.status.footnote
                     font: Tokens.font.label.small
                     color: Colours.palette.m3outline
                     elide: Text.ElideRight
