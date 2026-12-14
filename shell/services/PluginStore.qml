@@ -7,6 +7,7 @@ import Quickshell
 import Quickshell.Io
 import Caelestia
 import Caelestia.Services
+import "../modules/nexus/common/PluginTeam.js" as Team
 
 Item {
     id: storeRoot
@@ -56,7 +57,8 @@ Item {
         return entry === null ? "" : (entry.version || "");
     }
 
-    function compareVersions(a, b) {        const pa = String(a || "").split(".");
+    function compareVersions(a, b) {
+        const pa = String(a || "").split(".");
         const pb = String(b || "").split(".");
         const len = Math.max(pa.length, pb.length);
         for (let i = 0; i < len; i++) {
@@ -306,7 +308,10 @@ echo "DONE"`;
                         p.path = p.path || ("plugins/" + p.id);
                         p.mediaurl = p.mediaurl || "";
                         p.authorName = p.author ? (p.author.name || "") : "";
-                        let aUrl = p.author ? (p.author.url || "") : "";
+                        p.authorHandle = Team.handleOf(p.author ? (p.author.url || "") : "", p.authorName);
+                        // The index says who publishes what; an index written before it did
+                        // is answered from the handles the shell already carries.
+                        p.official = p.official === true || (p.official === undefined && Team.isMaintainer(p.authorHandle));
                         p.icon = p.icon || "extension";
                         p.restart = (p.restart === "true" || p.restart === true);
                         storeRoot.storePlugins.append(p);

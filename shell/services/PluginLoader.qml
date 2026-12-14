@@ -213,9 +213,18 @@ Item {
         else
             root.unloadPlugin(plugin.id || plugin.name);
         root._syncSurfaces(plugin, enable);
+    }
 
-        if (plugin.restart)
-            PluginStore.restartRequired = true;
+    /// Unloads and loads one plugin at the state it is already in. This is what an edit on
+    /// disk needs, and what the Reload action calls.
+    function reloadPlugin(idOrName): bool {
+        const plugin = root.pluginById(idOrName);
+        if (plugin === null || !plugin.enabled || root.safeMode)
+            return false;
+        root.unloadPlugin(plugin.id || plugin.name);
+        root.loadPlugin(plugin);
+        root._syncSurfaces(plugin, true);
+        return true;
     }
 
     /// A menu entry names a function on the plugin's root item. That is the whole contract:
@@ -233,12 +242,13 @@ Item {
         return true;
     }
 
-    function applySettings(idOrName): void {        const plugin = root.pluginById(idOrName);
+    function applySettings(idOrName): void {
+        const plugin = root.pluginById(idOrName);
         if (plugin === null)
             return;
-        root.unloadPlugin(plugin.id || plugin.name);
-        root.loadPlugin(plugin);
-        root._syncSurfaces(plugin, plugin.enabled);
+        // A disabled plugin is not running, so there is nothing to re-read - and loading it
+        // here would start code the person switched off.
+        root.reloadPlugin(plugin);
     }
 
     function removePluginFromAvailable(idOrName): void {
@@ -344,6 +354,10 @@ Item {
     IpcHandler {
         function count(): string {
             return root.enabledCount.toString()
+        }
+
+        function reload(id: string): string {
+            return root.reloadPlugin(id) ? "ok" : "refused"
         }
 
         target: "plugins"

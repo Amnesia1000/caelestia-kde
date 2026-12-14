@@ -10,6 +10,7 @@ import qs.services
 import qs.modules.nexus.common
 import "../../common/PluginManifest.js" as Manifest
 import "../../common/PluginCapabilities.js" as Capabilities
+import "../../common/PluginTeam.js" as Team
 
 PageBase {
     id: root
@@ -34,6 +35,9 @@ PageBase {
         : (root.fromStore ? Manifest.mediaUrl(root.storeEntry.mediaurl, "", root.remoteBase + (root.storeEntry.path || "")) : "")
     readonly property var capabilities: root.installed ? root.plugin.capabilities : (root.fromStore && root.storeEntry.capabilities ? root.storeEntry.capabilities : [])
     readonly property var unknownCapabilities: root.installed ? root.plugin.unknownCapabilities : []
+    readonly property bool official: root.installed ? root.plugin.official : (root.fromStore && root.storeEntry.official === true)
+    readonly property var provenance: Team.mark(root.official)
+    readonly property string origin: root.installed ? Team.originMark(root.plugin.source) : ""
 
     title: root.name === "" ? qsTr("Plugin") : root.name
 
@@ -110,6 +114,13 @@ PageBase {
                                 font: Tokens.font.label.medium
                                 color: Colours.palette.m3onSurfaceVariant
                             }
+
+                            Badge {
+                                Layout.alignment: Qt.AlignVCenter
+                                text: root.provenance.text
+                                icon: root.provenance.icon
+                                prominent: root.provenance.prominent
+                            }
                         }
 
                         StyledText {
@@ -118,6 +129,15 @@ PageBase {
                             text: qsTr("by %1").arg(root.author)
                             font: NexusStyle.secondaryFont
                             color: Colours.palette.m3primary
+                            elide: Text.ElideRight
+                        }
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            visible: root.origin !== ""
+                            text: root.origin
+                            font: Tokens.font.label.small
+                            color: Colours.palette.m3onSurfaceVariant
                             elide: Text.ElideRight
                         }
                     }
@@ -157,10 +177,28 @@ PageBase {
 
                 StyledText {
                     Layout.fillWidth: true
+                    text: root.provenance.detail
+                    font: Tokens.font.label.small
+                    color: Colours.palette.m3onSurfaceVariant
+                    wrapMode: Text.Wrap
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
                     visible: root.installed && root.plugin.restart
-                    text: qsTr("Changing this plugin restarts the shell.")
+                    text: qsTr("Installing this plugin restarts the shell. Switching it on and off does not.")
                     font: Tokens.font.label.small
                     color: Colours.palette.m3outline
+                    wrapMode: Text.Wrap
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    visible: root.installed && root.plugin.type === "kwineffect"
+                    text: qsTr("This is a KWin effect: the switch loads its settings front-end, not the effect itself.")
+                    font: Tokens.font.label.small
+                    color: Colours.palette.m3outline
+                    wrapMode: Text.Wrap
                 }
             }
         }
@@ -316,11 +354,23 @@ PageBase {
 
             SettingsRow {
                 first: true
+                last: false
+                icon: "refresh"
+                label: qsTr("Reload")
+                subtext: qsTr("Runs the plugin's files again, for when you are editing them.")
+                rowClickable: root.installed && root.plugin.enabled
+                rowActivatable: root.rowClickable
+                onClicked: PluginLoader.reloadPlugin(root.plugin.id)
+            }
+
+            SettingsRow {
+                first: false
                 last: true
                 icon: "delete"
                 label: qsTr("Remove")
                 subtext: qsTr("Deletes the plugin folder")
                 rowClickable: true
+                rowActivatable: true
                 onClicked: {
                     PluginStore.removePlugin(root.plugin.id);
                     root.nState.closeSubPage();

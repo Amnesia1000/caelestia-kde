@@ -10,6 +10,7 @@ import qs.utils
 import qs.modules.nexus.common
 import "../common/PluginManifest.js" as Manifest
 import "../common/PluginCapabilities.js" as Capabilities
+import "../common/PluginTeam.js" as Team
 
 PageBase {
     id: root
@@ -44,7 +45,7 @@ PageBase {
         if (root.filter === 2 && PluginStore.updatesAvailable.indexOf(plugin.id) === -1)
             return false;
         return root.pluginMatches(plugin);
-    })
+    }).sort(root.byProvenance)
 
     readonly property var storeRows: {
         if (root.filter !== 0)
@@ -58,7 +59,13 @@ PageBase {
                 continue;
             out.push(entry);
         }
-        return out;
+        return out.sort(root.byProvenance);
+    }
+
+    function byProvenance(a, b): int {
+        if (!!a.official !== !!b.official)
+            return a.official ? -1 : 1;
+        return String(a.name).localeCompare(String(b.name));
     }
 
     function matches(haystack, needle): bool {
@@ -74,11 +81,11 @@ PageBase {
     }
 
     function pluginMatches(plugin): bool {
-        return root.matches(plugin.name + " " + plugin.description, root.query);
+        return root.matches(plugin.name + " " + plugin.description + " " + plugin.authorName + " " + Team.searchWords(plugin.official), root.query);
     }
 
     function storeMatches(entry): bool {
-        return root.matches(entry.name + " " + (entry.description || ""), root.query);
+        return root.matches(entry.name + " " + (entry.description || "") + " " + (entry.authorName || "") + " " + Team.searchWords(entry.official), root.query);
     }
 
     function updateFor(plugin): string {
@@ -193,6 +200,8 @@ PageBase {
                     title: modelData.name
                     version: modelData.version
                     description: modelData.description
+                    author: modelData.authorName
+                    official: modelData.official
                     iconText: Manifest.iconText(modelData.icon)
                     iconUrl: Manifest.iconUrl(modelData.icon, modelData.path, "")
                     capabilitySummary: Capabilities.summary(modelData.capabilities)
@@ -223,6 +232,8 @@ PageBase {
                     title: modelData.name
                     version: modelData.version
                     description: modelData.description || ""
+                    author: modelData.authorName || ""
+                    official: modelData.official === true
                     iconText: Manifest.iconText(modelData.icon)
                     iconUrl: Manifest.iconUrl(modelData.icon, "", root.remoteBase + (modelData.path || ""))
                     capabilitySummary: modelData.capabilities ? Capabilities.summary(modelData.capabilities) : ""

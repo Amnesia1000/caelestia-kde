@@ -7,6 +7,7 @@ import qs.components
 import qs.components.controls
 import qs.components.images
 import qs.services
+import "PluginTeam.js" as Team
 
 StyledRect {
     id: root
@@ -14,6 +15,8 @@ StyledRect {
     property string title: ""
     property string version: ""
     property string description: ""
+    property string author: ""
+    property bool official: false
     property string iconText: "extension"
     property string iconUrl: ""
     property string capabilitySummary: ""
@@ -23,6 +26,8 @@ StyledRect {
     property string updateVersion: ""
     property bool busy: false
     property bool selected: false
+
+    readonly property var provenance: Team.mark(root.official)
 
     signal activated
     signal toggleRequested(bool value)
@@ -43,7 +48,7 @@ StyledRect {
 
     Accessible.role: Accessible.ListItem
     Accessible.name: root.title
-    Accessible.description: [root.version !== "" ? qsTr("version %1").arg(root.version) : "", root.capabilitySummary, root.isInstalled ? qsTr("Installed") : qsTr("Not installed")].filter(part => part !== "").join(", ")
+    Accessible.description: [root.provenance.text, root.version !== "" ? qsTr("version %1").arg(root.version) : "", root.author !== "" ? qsTr("by %1").arg(root.author) : "", root.capabilitySummary, root.isInstalled ? qsTr("Installed") : qsTr("Not installed")].filter(part => part !== "").join(", ")
 
     StateLayer {
         anchors.fill: parent
@@ -113,6 +118,26 @@ StyledRect {
                     text: root.version
                     font: Tokens.font.label.small
                     color: Colours.palette.m3onSurfaceVariant
+                }
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Tokens.spacing.small
+
+                Badge {
+                    text: root.provenance.text
+                    icon: root.provenance.icon
+                    prominent: root.provenance.prominent
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    visible: root.author !== ""
+                    text: qsTr("by %1").arg(root.author)
+                    font: Tokens.font.label.small
+                    color: Colours.palette.m3onSurfaceVariant
+                    elide: Text.ElideRight
                 }
             }
 

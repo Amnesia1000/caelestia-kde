@@ -1,6 +1,7 @@
 .pragma library
 
 .import "PluginCapabilities.js" as Capabilities
+.import "PluginTeam.js" as Team
 
 var menuTargets = ["desktop", "launcher", "both"];
 
@@ -110,10 +111,32 @@ function normalizeSettings(specs) {
         if (!spec || !text(spec.id))
             continue;
         out.push(Object.assign({}, spec, {
-            label: text(spec.label, spec.id)
+            label: text(spec.label, spec.id),
+            description: text(spec.description),
+            group: text(spec.group),
+            icon: text(spec.icon)
         }));
     }
     return out;
+}
+
+// Settings keep their declaration order, but the sections they are drawn in follow the order
+// the first field of each group named it, so a manifest reads top to bottom in the page too.
+function settingsByGroup(settings) {
+    var groups = [];
+    var byName = {};
+    for (var i = 0; i < (settings || []).length; i++) {
+        var field = settings[i];
+        var name = field.group === "" ? "" : field.group;
+        var group = byName[name];
+        if (group === undefined) {
+            group = { name: name, fields: [] };
+            byName[name] = group;
+            groups.push(group);
+        }
+        group.fields.push(field);
+    }
+    return groups;
 }
 
 // One manifest in, one shape out. Every field is always present, so no consumer has to guard
@@ -137,6 +160,10 @@ function normalize(raw, path, source, disabled) {
 
     var author = raw.author && typeof raw.author === "object" ? raw.author : {};
     var settings = normalizeSettings(raw.settings);
+    var source = text(source, "user");
+    var authorName = text(author.name);
+    var authorUrl = text(author.url);
+    var handle = Team.handleOf(authorUrl, authorName);
     var off = disabled || [];
 
     return {
@@ -149,10 +176,12 @@ function normalize(raw, path, source, disabled) {
         icon: text(raw.icon, "extension"),
         mediaurl: text(raw.mediaurl),
         path: base,
-        source: text(source, "user"),
+        source: source,
+        official: Team.isOfficial(source, authorUrl, authorName, raw.official),
         restart: flag(raw.restart),
-        authorName: text(author.name),
-        authorUrl: text(author.url),
+        authorName: authorName,
+        authorUrl: authorUrl,
+        authorHandle: handle,
         enabled: off.indexOf(id) === -1 && off.indexOf(name) === -1,
         settings: settings,
         settingsCount: settings.length,

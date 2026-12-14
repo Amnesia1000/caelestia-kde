@@ -9,6 +9,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 COMMON="$REPO_ROOT/shell/modules/nexus/common"
 CAPS="$COMMON/PluginCapabilities.js"
 MANIFEST="$COMMON/PluginManifest.js"
+TEAM="$COMMON/PluginTeam.js"
 LOADER="$REPO_ROOT/shell/services/PluginLoader.qml"
 API="$REPO_ROOT/shell/services/PluginApi.qml"
 MENU="$REPO_ROOT/shell/services/MenuRegistry.qml"
@@ -40,14 +41,16 @@ const load = (file, extra) => {
 };
 
 const Capabilities = load(process.env.CAPS_FILE);
-const Manifest = load(process.env.MANIFEST_FILE, { Capabilities });
+const Team = load(process.env.TEAM_FILE);
+const Manifest = load(process.env.MANIFEST_FILE, { Capabilities, Team });
 globalThis.Capabilities = Capabilities;
+globalThis.Team = Team;
 globalThis.Manifest = Manifest;
 
 new Function("assert", process.env.TEST_SCRIPT)(assert);
 console.log("ok");
 NODE
-    out="$(CAPS_FILE="$CAPS" MANIFEST_FILE="$MANIFEST" TEST_SCRIPT="$script" node "$dir/run.cjs" 2>&1)"
+    out="$(CAPS_FILE="$CAPS" TEAM_FILE="$TEAM" MANIFEST_FILE="$MANIFEST" TEST_SCRIPT="$script" node "$dir/run.cjs" 2>&1)"
     [[ "$out" == "ok" ]] || fail_with_output "the plugin manifest harness failed" "$out"
 }
 

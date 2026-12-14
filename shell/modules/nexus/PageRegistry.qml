@@ -106,6 +106,7 @@ QtObject {
         const pluginCategory = categories.find(category => category.key === "plugins");
         if (pluginCategory !== undefined) {
             for (const plugin of PluginLoader.plugins) {
+                const provenance = plugin.official ? "official" : "community";
                 for (const setting of plugin.settings) {
                     index.push({
                         settingLabel: setting.label,
@@ -116,7 +117,7 @@ QtObject {
                         pageIcon: pluginCategory.icon,
                         sectionLabel: plugin.name,
                         pluginId: plugin.id,
-                        searchText: [setting.label, plugin.name, "plugin", "extension", "settings"].filter(Boolean).join(" ")
+                        searchText: [setting.label, setting.description, plugin.name, plugin.authorName, provenance, "plugin", "extension", "settings"].filter(Boolean).join(" ")
                     });
                 }
             }
