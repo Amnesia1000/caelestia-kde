@@ -151,6 +151,15 @@ function disabledAfterInstall(disabled, id, known) {
     return list;
 }
 
+// Installing a plugin that is not there yet needs no restart: it lands switched off and nothing
+// has compiled its files. Replacing the files of a plugin that is running needs one - QML serves
+// the compiled copy of a component by its path, so the new code would not run until the shell
+// loads the whole project again. A manifest can also ask for a restart on its own account, for
+// something the shell cannot reload by itself such as a KWin effect.
+function restartAfterInstall(wasEnabled, manifestRestart) {
+    return wasEnabled === true || manifestRestart === true;
+}
+
 // One manifest in, one shape out. Every field is always present, so no consumer has to guard
 // for a field this particular plugin happened to leave out.
 function normalize(raw, path, source, disabled) {

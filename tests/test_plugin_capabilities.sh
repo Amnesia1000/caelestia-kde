@@ -11,6 +11,7 @@ CAPS="$COMMON/PluginCapabilities.js"
 MANIFEST="$COMMON/PluginManifest.js"
 TEAM="$COMMON/PluginTeam.js"
 LOADER="$REPO_ROOT/shell/services/PluginLoader.qml"
+STORE="$REPO_ROOT/shell/services/PluginStore.qml"
 API="$REPO_ROOT/shell/services/PluginApi.qml"
 MENU="$REPO_ROOT/shell/services/MenuRegistry.qml"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/PluginsPage.qml"
@@ -299,6 +300,19 @@ assert.strictEqual(Manifest.mediaUrl("shot.png", "", base + "/"), base + "/shot.
 assert.strictEqual(Manifest.iconUrl("icon.png", "/home/me/.config/caelestia/plugins/cat", ""), "file:///home/me/.config/caelestia/plugins/cat/icon.png", "an installed one is a file url");
 assert.strictEqual(Manifest.iconUrl("extension", "", base), "", "and a ligature name is not a url at all");
 '
+}
+
+test_an_update_to_a_running_plugin_asks_for_a_restart() {
+    run_manifest '
+assert.strictEqual(Manifest.restartAfterInstall(true, false), true,
+    "an enabled plugin whose files were replaced needs the shell to compile them again");
+assert.strictEqual(Manifest.restartAfterInstall(false, false), false,
+    "a fresh install lands switched off, and nothing had compiled its files");
+assert.strictEqual(Manifest.restartAfterInstall(false, true), true,
+    "and a manifest that asks for a restart gets one");
+'
+    assert_file_contains "$STORE" 'Manifest.restartAfterInstall(' \
+        "the store asks the rule rather than keeping a second copy of it"
 }
 
 run_tests

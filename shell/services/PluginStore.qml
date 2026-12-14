@@ -8,6 +8,7 @@ import Quickshell.Io
 import Caelestia
 import Caelestia.Services
 import "../modules/nexus/common/PluginTeam.js" as Team
+import "../modules/nexus/common/PluginManifest.js" as Manifest
 
 Item {
     id: storeRoot
@@ -382,7 +383,8 @@ echo "INSTALLED:$ID:$2/$ID"`;
                 console.log("PluginStore: install error for", installProc.pendingId, ":", installErr.text, installOut.text);
             } else {
                 console.log("PluginStore: install success for", installProc.pendingId);
-                if (installProc.pendingRestart)
+                const running = PluginLoader.pluginById(installProc.pendingId);
+                if (Manifest.restartAfterInstall(running !== null && running.enabled, installProc.pendingRestart))
                     storeRoot.restartRequired = true;
                 PluginLoader.addPluginToAvailable(installProc.pendingId);
             }
