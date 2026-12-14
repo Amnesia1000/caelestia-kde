@@ -3338,14 +3338,15 @@ QtObject {
             subPage: "updates"
         },
         {
-            label: qsTr("System packages"),
-            description: qsTr("Also notify about distribution and Flatpak updates. Turn off if your system already does"),
+            label: qsTr("Wait before offering a release"),
+            description: qsTr("A new release is offered once it has settled"),
             section: qsTr("Updates"),
             pageIdx: 7,
             subPage: "updates"
         },
         {
-            label: qsTr("Backup folder"),
+            label: qsTr("System packages"),
+            description: qsTr("Also notify about distribution and Flatpak updates. Turn off if your system already does"),
             section: qsTr("Updates"),
             pageIdx: 7,
             subPage: "updates"
