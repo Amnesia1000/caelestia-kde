@@ -2561,6 +2561,12 @@ QtObject {
             subPage: "overview"
         },
         {
+            label: qsTr("Overview blur intensity"),
+            section: qsTr("Overview"),
+            pageIdx: 1,
+            subPage: "overview"
+        },
+        {
             label: qsTr("Ambient color mode"),
             section: qsTr("Overview"),
             pageIdx: 1,
