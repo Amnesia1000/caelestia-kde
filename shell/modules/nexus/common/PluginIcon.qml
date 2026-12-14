@@ -13,12 +13,11 @@ StyledClippingRect {
     property string iconUrl: ""
     property string iconText: "extension"
     property int size: 40
-    property real radius: Tokens.rounding.full
     property var glyphStyle: Tokens.font.icon.builders.medium.weight(Font.Medium).build()
 
     implicitWidth: root.size
     implicitHeight: root.size
-    radius: root.radius
+    radius: Tokens.rounding.full
     color: Colours.palette.m3secondaryContainer
 
     AnimatedImage {
