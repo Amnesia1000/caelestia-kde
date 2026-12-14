@@ -202,7 +202,7 @@ function copyDigest(sentence, rows) {
             continue;
         if (row.kind === "divider") {
             lines.push("");
-            lines.push("-- your build " + (row.entry !== null && row.entry !== undefined ? row.entry.label : ""));
+            lines.push("-- your build " + (row.label || ""));
             continue;
         }
         if (row.entry === undefined || row.entry === null)
@@ -422,7 +422,7 @@ function historyRows(entries, options) {
     if (divider !== null) {
         rows.push({
             kind: "divider",
-            entry: divider
+            label: divider.label || ""
         });
         if (current !== null)
             rows.push(entryRow(current, false, false));

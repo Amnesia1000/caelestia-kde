@@ -14,6 +14,9 @@ HISTORY_LIB="$REPO_ROOT/scripts/lib/update-history.sh"
 STATUS="$REPO_ROOT/shell/services/UpdateStatus.qml"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/UpdatesPage.qml"
 HISTORY="$COMMON/UpdateHistory.qml"
+ROW="$COMMON/HistoryEntryRow.qml"
+DAY_HEADER="$COMMON/HistoryDayHeader.qml"
+DIVIDER="$COMMON/HistoryDivider.qml"
 IDENTITY="$COMMON/UpdateIdentity.qml"
 HERO="$COMMON/UpdateHero.qml"
 PROGRESS="$COMMON/UpdateProgress.qml"
@@ -142,7 +145,7 @@ const commits = [$(commit a1 'feat: a'),$(commit a2 'feat: b'),$(commit a3 'feat
 const entries = Model.deriveEntries({versionSummaryMode: false, availableVersions: [], currentVersion: 'unknown', commits: commits, installedCommitHash: 'far'});
 const out = Model.historyRows(entries, {limit: 2, installed: {id: 'far', label: 'far'}});
 assert.deepStrictEqual(out.rows.map(r => r.kind), ['entry','entry','divider'], 'the divider says where the reader is even when their commit is 30 rows down');
-assert.strictEqual(out.rows[2].entry.label, 'far');
+assert.strictEqual(out.rows[2].label, 'far');
 assert.strictEqual(out.hasCurrent, false, 'the row itself is not loaded, so it is not printed as an entry');
 "
 }
@@ -202,7 +205,7 @@ const rows = [
     {kind:'day', dayMs: 0},
     {kind:'pull', entry:{prNumber:'12', prTitle:'Reduce comment churn', childCount:2, title:'Reduce comment churn'}},
     {kind:'entry', entry:{title:'restore dock context metrics', label:'abc'}},
-    {kind:'divider', entry:{label:'a81770e'}}
+    {kind:'divider', label:'a81770e'}
 ];
 const text = Model.copyDigest('2 commits since v2.8.0', rows);
 assert.ok(text.startsWith('2 commits since v2.8.0'), 'the sentence leads');
@@ -226,8 +229,8 @@ assert.deepStrictEqual(entries[1].children.map(c => c.hash), ['c1'], 'and the en
 "
 
     assert_file_contains "$HISTORY" 'qsTr("Copy digest")' "the digest can be pasted into a bug report"
-    assert_file_contains "$HISTORY" 'qsTr("View PR")' "a pull request links to the PR"
-    assert_file_contains "$HISTORY" 'qsTr("View merge commit")' "and to the merge itself"
+    assert_file_contains "$ROW" 'qsTr("View PR")' "a pull request links to the PR"
+    assert_file_contains "$ROW" 'qsTr("View merge commit")' "and to the merge itself"
     assert_file_contains "$HISTORY" 'qsTr("Today")' "days are named in words"
 }
 
@@ -404,12 +407,12 @@ test_one_description_for_every_surface() {
 
 test_the_history_is_reachable_by_keyboard_and_expands_in_place() {
     assert_file_contains "$HISTORY" 'qsTr("What changed")' "the section is named for what a reader wants"
-    assert_file_contains "$HISTORY" 'Your build · %1' "and marks where their build sits in the list"
-    assert_file_contains "$HISTORY" 'activeFocusOnTab: row.hasEntry' "history rows are in the tab order"
-    assert_file_contains "$HISTORY" 'Accessible.role: row.hasEntry ? Accessible.ListItem : Accessible.StaticText' "and announce what they are"
-    assert_file_contains "$HISTORY" 'Keys.onPressed' "Enter and Space open a row"
-    assert_file_contains "$HISTORY" 'Math.max(56, rowBody.implicitHeight + 16)' "an opened row grows to the content it gained"
-    assert_file_contains "$HISTORY" 'Column {' "and the column reflows around it"
+    assert_file_contains "$DIVIDER" 'Your build · %1' "and marks where their build sits in the list"
+    assert_file_contains "$ROW" 'activeFocusOnTab: root.selectable' "history rows are in the tab order"
+    assert_file_contains "$ROW" 'Accessible.role: Accessible.ListItem' "and announce what they are"
+    assert_file_contains "$ROW" 'Keys.onPressed' "Enter and Space open a row"
+    assert_file_contains "$ROW" 'Math.max(56, rowBody.implicitHeight + 16)' "an opened row grows to the content it gained"
+    assert_file_contains "$ROW" 'Column {' "and the column reflows around it"
     assert_file_not_contains "$HISTORY" 'Flickable' "the list scrolls with the page instead of inside it"
     assert_file_not_contains "$HISTORY" 'qsTr("Available")' "no unexplained group heading"
     assert_file_contains "$HISTORY" 'qsTr("Recent commits on %1")' "a build off the channel gets recent history rather than a comparison it cannot make"
@@ -422,10 +425,23 @@ test_the_rows_do_not_depend_on_the_selection() {
     assert_file_contains "$HISTORY" 'expandedId' "opening a row is its own state"
 }
 
+test_the_history_rows_are_three_components() {
+    # One delegate used to carry a day header, the line marking your build and a whole
+    # commit behind a dozen visibility flags. Each row kind is now the thing it draws.
+    assert_file_contains "$HISTORY" 'HistoryEntryRow {' "a commit is its own row"
+    assert_file_contains "$HISTORY" 'HistoryDivider {' "the line marking your build is its own row"
+    assert_file_contains "$HISTORY" 'HistoryDayHeader {' "and the day that groups them is too"
+    assert_file_contains "$HISTORY" 'sourceComponent: rowLoader.isDay ? dayHeader : (rowLoader.isEntry ? entryRow : divider)' \
+        "and the list picks one by the kind of row it holds"
+    assert_file_not_contains "$ROW" 'isDay' "the commit row knows nothing about day headers"
+    assert_file_not_contains "$ROW" 'isDivider' "or about the divider"
+    assert_file_contains "$DIVIDER" 'required property string label' "a divider carries the label it prints, not a whole entry"
+}
+
 test_the_row_offers_its_own_actions() {
-    assert_file_contains "$HISTORY" 'qsTr("Install this commit")' "a newer commit names the install it offers"
-    assert_file_contains "$HISTORY" 'qsTr("View on GitHub")' "and links to the commit itself"
-    assert_file_contains "$HISTORY" 'visible: row.canInstall' "the install only appears where it applies"
+    assert_file_contains "$ROW" 'qsTr("Install this commit")' "a newer commit names the install it offers"
+    assert_file_contains "$ROW" 'qsTr("View on GitHub")' "and links to the commit itself"
+    assert_file_contains "$ROW" 'visible: root.canInstall' "the install only appears where it applies"
     assert_file_contains "$PAGE" 'onInstallRequested: entryId => root.selectEntry(entryId)' \
         "the page turns that into the one decision the hero owns"
     assert_file_contains "$PAGE" 'function selectEntry(entryId)' "and puts the reader back at it"
@@ -502,8 +518,8 @@ test_the_divider_sits_above_the_rows_content() {
     # The row's own tap area has to sit under the content: declared after it, it covers the
     # action strip and a press on "Install this commit" closes the row instead.
     local mousearea content
-    mousearea="$(grep -n 'MouseArea {' "$HISTORY" | cut -d: -f1 | tail -n 1)"
-    content="$(grep -n 'leftMargin: Tokens.padding.largeIncreased' "$HISTORY" | cut -d: -f1 | tail -n 1)"
+    mousearea="$(grep -n 'MouseArea {' "$ROW" | cut -d: -f1 | tail -n 1)"
+    content="$(grep -n 'leftMargin: Tokens.padding.largeIncreased' "$ROW" | cut -d: -f1 | tail -n 1)"
     if [[ -z "$mousearea" || -z "$content" ]] || ((mousearea > content)); then
         fail "the row's tap area must be declared before the content it sits under"
     fi
