@@ -167,6 +167,15 @@ Singleton {
                 sub.id = aliases[sub.id];
     }
 
+    function migrateBrowserDefault(): void {
+        const apps = GlobalConfig.general.apps;
+        const browser = apps.browser;
+        if (!apps.isOverride("browser") || browser.length !== 2 || browser[0] !== "xdg-open" || browser[1] !== "about:blank")
+            return;
+
+        apps.browser = ["xdg-open"];
+    }
+
     function migrateBarEntries(): void {
         const bar = GlobalConfig.bar;
         if (bar.statusIcons.isOverride("values") && !(bar.statusIcons.values ?? []).some(icon => icon.id === "clipboard"))
@@ -205,6 +214,7 @@ Singleton {
         root.migrateClockFormat();
         root.migratePerMonitor();
         root.migrateDockPinned();
+        root.migrateBrowserDefault();
         root.migrateBarEntries();
         orderReader.running = true;
     }
