@@ -464,7 +464,7 @@ PageBase {
             SettingsRow {
                 visible: root.license !== ""
                 icon: "gavel"
-                label: qsTr("Licence")
+                label: qsTr("License")
                 readout: root.license
             }
 
