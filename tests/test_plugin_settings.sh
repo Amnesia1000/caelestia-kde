@@ -9,6 +9,7 @@ LOADER="$REPO_ROOT/shell/services/PluginLoader.qml"
 MANIFEST="$REPO_ROOT/shell/modules/nexus/common/PluginManifest.js"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/PluginsPage.qml"
 FORM="$REPO_ROOT/shell/modules/nexus/common/PluginSettingsForm.qml"
+ROW="$REPO_ROOT/shell/modules/nexus/common/PluginSettingRow.qml"
 NEXUS_STATE="$REPO_ROOT/shell/modules/nexus/NexusState.qml"
 DETAIL="$REPO_ROOT/shell/modules/nexus/pages/plugins/PluginDetailPage.qml"
 README="$REPO_ROOT/shell/modules/plugins/README.md"
@@ -92,21 +93,82 @@ JSEOF
         "a plugin should be found by id or by name, and a manifest without settings should come back empty"
 }
 test_the_form_renders_every_type_a_manifest_can_declare() {
+    local form row
+    form="$(cat "$FORM")"
+    row="$(cat "$ROW")"
+
+    assert_contains "$row" 'visible: root.kind === "enum"' \
+        "the choices should still be offered"
+    assert_contains "$row" 'visible: root.kind === "toggle"' \
+        "a switch should be drawn for a toggle"
+    assert_contains "$row" 'visible: root.kind === "text"' \
+        "a field for a text setting"
+    assert_contains "$row" 'visible: root.kind === "number"' \
+        "and a spinner for a number"
+    assert_contains "$row" 'onTextEdited: root.edited(text)' \
+        "a text field should write as it is typed, not when the page closes"
+    assert_contains "$form" 'root.setValue(modelData.id' \
+        "every row should store its value under the setting's own id"
+    assert_contains "$form" 'root.valueOf(modelData.id' \
+        "and read it back from the values the form keeps, so the row follows the change"
+}
+
+test_settings_sit_in_the_same_rows_as_the_rest_of_the_shell() {
+    local row
+    row="$(cat "$ROW")"
+
+    assert_contains "$row" 'SettingsRow {' \
+        "a setting is a SettingsRow, so it gets the card, the icon and the focus ring"
+    assert_contains "$row" 'subtext: root.field.description ?? ""' \
+        "the manifest's description is the row's second line"
+    assert_contains "$row" 'icon: root.field.icon ?? ""' \
+        "and its icon the row's icon"
+    assert_contains "$row" 'customDef: root.defaultFor()' \
+        "the row can put one setting back to the value the manifest declares"
+    assert_contains "$row" 'toggled: root.current === modelData' \
+        "the chosen choice is marked as chosen, not disabled"
+}
+
+test_a_setting_is_drawn_under_the_group_it_names() {
+    if ! command -v node >/dev/null 2>&1; then
+        skip_test "node is not available"
+        return 0
+    fi
+
+    local result dir
+    dir="$(new_tmpdir)"
+    result="$({
+        printf 'const Team = {};\n'
+        sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$MANIFEST"
+        cat <<'JSEOF'
+const groups = settingsByGroup([
+    { id: "a", group: "General" },
+    { id: "b", group: "Appearance" },
+    { id: "c", group: "General" },
+    { id: "d", group: "" },
+]);
+console.log(JSON.stringify(groups.map(group => [group.name, group.fields.map(field => field.id).join(",")])));
+JSEOF
+    } | node -)"
+
+    assert_eq "$result" '[["General","a,c"],["Appearance","b"],["","d"]]' \
+        "groups should follow the first field that named them, and keep declaration order inside"
+}
+
+test_settings_apply_without_a_button() {
     local form
     form="$(cat "$FORM")"
 
-    assert_contains "$form" 'visible: delegateRow.modelData.type === "enum"' \
-        "the choices should still be offered"
-    assert_contains "$form" 'visible: delegateRow.modelData.type === "toggle"' \
-        "a switch should be drawn for a toggle"
-    assert_contains "$form" 'visible: delegateRow.modelData.type === "text"' \
-        "a field for a text setting"
-    assert_contains "$form" 'visible: delegateRow.modelData.type === "number"' \
-        "and a spinner for a number"
-    assert_contains "$form" 'root.setValue(delegateRow.modelData.id' \
-        "every row should store its value under the setting's own id"
-    assert_contains "$form" 'root.valueOf(delegateRow.modelData.id' \
-        "and read it back from the values the form keeps, so the row follows the change"
+    assert_not_contains "$form" 'text: qsTr("Apply")' \
+        "a setting should not wait for a button"
+    assert_contains "$form" 'applyTimer.restart()' \
+        "a change should schedule the write instead"
+    assert_contains "$form" 'interval: 400' \
+        "once, shortly after the last change rather than once per step"
+    assert_contains "$form" 'Component.onDestruction: root.apply()' \
+        "and before the page goes away"
+    assert_contains "$form" 'PluginLoader.applySettings(root.pluginId)' \
+        "the plugin is told to read the values back"
 }
 
 test_the_settings_schema_is_documented() {

@@ -51,6 +51,36 @@ Write the sentence for each capability as one plain statement of what it does, i
 "Reads files outside its own folder." is the shape. Not "needs file access for a better
 experience", and not "Allow file access."
 
+## Who made it
+
+Every plugin carries a marker beside its name: **Official** or **Community**. It answers one
+question — who publishes this — and nothing else. An official plugin gets the same capability
+notice as any other, and the page says so.
+
+A plugin is official when any of these is true:
+
+- the shell ships it (`modules/plugins/` in the shell itself);
+- its `author.url` names a GitHub account on the store's maintainer list (`CODEOWNERS` in
+  `caelestia-kde/plugins`), or `author.name` is that handle;
+- the store index says `"official": true` for it.
+
+The shell carries a copy of the maintainer list so the marker works offline and for a plugin
+installed from a link, and prefers the index when it has one. The list is data, not a promise:
+it is matched against what the manifest claims, which is why the marker is called provenance and
+not verification.
+
+## Switching on, and picking up edits
+
+Switching a plugin on or off is live. Its QML is created, its bar and desktop widgets are
+registered, and its menu entries appear or dim, all in the running shell; nothing asks for a
+restart. This is why a manifest almost never needs `"restart": true` — that flag is about the
+files on disk changing during an install, not about the plugin being started.
+
+Editing a plugin's files is the other case. QML compiles a component once per path and keeps the
+compiled copy, so switching the plugin off and on again runs the code from before the edit. Use
+**Restart Shell** on the plugin's page (or `caelestia shell restart`) after editing files, which
+recompiles the shell from disk.
+
 ## Registering bar widgets
 
 A plugin can add widgets to the taskbar (Nexus → Taskbar → Toggle & rearrange)
@@ -200,12 +230,18 @@ A plugin can declare the settings the shell should offer next to it in the Plugi
 | `id` | yes | Setting id, used as the key the value is stored under. |
 | `label` | yes | Label shown next to the control. |
 | `type` | yes | `toggle`, `text`, `number` or `enum`. |
-| `default` | no | Value used until another one is picked. |
+| `description` | no | One sentence under the label saying what the setting changes, or what happens when it is off. This is the line people read before they touch a control, so write it as a consequence, not as a restatement of the label. |
+| `group` | no | Heading the setting is listed under. Settings naming the same group are drawn together, in declaration order, under that heading; settings without one come last under no heading. |
+| `icon` | no | Material Symbols ligature name shown beside the setting. |
+| `default` | no | Value used until another one is picked. Rows show a restore button next to any setting that differs from it. |
 | `options` | `enum` only | Values the user can choose from. |
-| `min`, `max`, `step` | `number` only | Bounds and increment of the spin box. Default to `0`, `100` and `1`. |
+| `min`, `max`, `step` | `number` only | Bounds and increment of the spin box and its slider. Default to `0`, `100` and `1`. |
 | `placeholder` | `text` only | Hint shown while the field is empty. |
 
-Rows of an unknown type are not rendered, so a manifest can carry settings a newer shell understands. The button that opens the settings is only shown for plugins that declare at least one.
+Rows of an unknown type are not rendered, so a manifest can carry settings a newer shell understands.
+Values are written as the person changes them, once they stop moving a control, and the plugin is
+told to read them back. There is no Apply button and no restart: switching a setting is a live
+change, exactly like switching the plugin on.
 
 Values are stored with Qt's `Settings` under the `Plugin_<plugin id>` category, so a plugin reads the ones it declares back with:
 

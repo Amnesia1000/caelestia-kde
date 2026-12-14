@@ -333,17 +333,7 @@ PageBase {
                 id: form
 
                 Layout.fillWidth: true
-                Layout.margins: Tokens.padding.largeIncreased
                 pluginId: root.installed ? root.plugin.id : ""
-            }
-
-            TextButton {
-                Layout.alignment: Qt.AlignRight
-                Layout.margins: Tokens.padding.largeIncreased
-                text: qsTr("Apply")
-                type: TextButton.Filled
-                visible: form.dirty
-                onClicked: form.apply()
             }
         }
 
@@ -355,12 +345,24 @@ PageBase {
             SettingsRow {
                 first: true
                 last: false
-                icon: "refresh"
-                label: qsTr("Reload")
-                subtext: qsTr("Runs the plugin's files again, for when you are editing them.")
-                rowClickable: root.installed && root.plugin.enabled
-                rowActivatable: root.rowClickable
-                onClicked: PluginLoader.reloadPlugin(root.plugin.id)
+                icon: "restart_alt"
+                label: qsTr("Restart Shell")
+                subtext: qsTr("Runs the shell again from disk. Needed after editing a plugin's files; switching one on and off is already live.")
+                rowClickable: true
+                rowActivatable: true
+                onClicked: PluginLoader.restartShell()
+            }
+
+            SettingsRow {
+                first: false
+                last: !root.installed || root.plugin.settingsCount === 0
+                visible: root.installed && root.plugin.settingsCount > 0
+                icon: "restore"
+                label: qsTr("Reset settings")
+                subtext: qsTr("Puts every setting back to the value the plugin declares.")
+                rowClickable: true
+                rowActivatable: true
+                onClicked: form.resetAll()
             }
 
             SettingsRow {

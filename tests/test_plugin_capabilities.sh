@@ -221,4 +221,54 @@ PY
     fi
 }
 
+test_provenance_is_decided_in_one_place() {
+    run_manifest '
+assert.strictEqual(Team.isOfficial("bundled", "", "Anyone", false), true, "what the shell ships is official");
+assert.strictEqual(Team.isOfficial("user", "https://github.com/ladybug-me", "ladybug", false), true, "a maintainer handle from the author url is official");
+assert.strictEqual(Team.isOfficial("user", "", "0xSolanaceae", false), true, "a bare handle in the name counts too");
+assert.strictEqual(Team.isOfficial("user", "https://github.com/ladybug-me", "Someone", true), true, "and the index can say so on its own");
+assert.strictEqual(Team.isOfficial("user", "https://github.com/stranger", "Alejandro Di Paola", false), false, "a display name is not a handle, so it is community");
+
+const official = Team.mark(true);
+const community = Team.mark(false);
+assert.strictEqual(official.text, "Official");
+assert.strictEqual(community.text, "Community");
+assert.notStrictEqual(official.icon, community.icon, "the two markers are told apart by an icon, not only by colour");
+assert.strictEqual(official.prominent, true, "and the official one carries the emphasis");
+assert.ok(/maintainers/.test(official.detail), "the sentence says who made it");
+assert.ok(/community contributor/.test(community.detail), "and does not claim more than that for the rest");
+'
+
+    run_manifest '
+const plugin = Manifest.normalize({
+    id: "p", name: "P", path: "/plugins/p",
+    author: { name: "ladybug", url: "https://github.com/ladybug-me" }
+}, "/plugins/p", "user", []);
+assert.strictEqual(plugin.official, true, "a manifest carries the answer, so no page has to work it out");
+assert.strictEqual(plugin.authorHandle, "ladybug-me", "and the handle it was decided from");
+'
+}
+
+test_switching_a_plugin_on_or_off_never_asks_for_a_restart() {
+    local loader store detail
+    loader="$(cat "$LOADER")"
+    store="$(cat "$REPO_ROOT/shell/services/PluginStore.qml")"
+    detail="$(cat "$DETAIL")"
+
+    assert_not_contains "$loader" 'restartRequired' \
+        "the loader should not be the thing that decides a restart is needed"
+    assert_contains "$store" 'storeRoot.restartRequired = true' \
+        "installing files is, because the compiled copies on disk changed"
+    assert_contains "$loader" 'function reloadPlugin(idOrName): bool' \
+        "reloading one plugin is its own action"
+    assert_contains "$loader" 'function restartShell(): void' \
+        "and picking up an edit needs the shell to compile it again"
+    assert_contains "$loader" 'function reload(id: string): string' \
+        "the reload is reachable without the page, for scripting and for tests"
+    assert_contains "$detail" 'PluginLoader.restartShell()' \
+        "the page offers it where the files are being edited"
+    assert_contains "$detail" 'KWin effect' \
+        "and says what a switch cannot do for a plugin the shell does not start"
+}
+
 run_tests

@@ -4,10 +4,9 @@ import QtQuick
 import QtQuick.Layouts
 import QtCore
 import Caelestia.Config
-import qs.components
 import qs.components.controls
 import qs.services
-import qs.modules.nexus.common
+import "PluginManifest.js" as Manifest
 
 ColumnLayout {
     id: root
@@ -18,6 +17,8 @@ ColumnLayout {
     property var values: ({})
     property bool dirty: false
 
+    readonly property var groups: Manifest.settingsByGroup(root.schema)
+
     signal edited
 
     function defaultFor(field): var {
@@ -27,6 +28,8 @@ ColumnLayout {
             return false;
         if (field.type === "text")
             return "";
+        if (field.type === "enum")
+            return (field.options ?? []).length > 0 ? field.options[0] : "";
         return 0;
     }
 
@@ -48,15 +51,27 @@ ColumnLayout {
         next[id] = value;
         root.values = next;
         root.dirty = true;
+        applyTimer.restart();
         root.edited();
     }
 
+    /// Writes the values the form is holding and lets the plugin re-read them. They land
+    /// together, once the person stops moving a slider, instead of once per step.
     function apply(): void {
+        applyTimer.stop();
         if (!root.dirty)
             return;
         pSettings.sync();
         PluginLoader.applySettings(root.pluginId);
         root.dirty = false;
+    }
+
+    function resetAll(): void {
+        for (const field of root.schema)
+            pSettings.setValue(field.id, root.defaultFor(field));
+        root.loadValues();
+        root.dirty = true;
+        root.apply();
     }
 
     spacing: Tokens.spacing.medium
@@ -65,6 +80,7 @@ ColumnLayout {
     onPluginIdChanged: root.loadValues()
     onSchemaChanged: root.loadValues()
     Component.onCompleted: root.loadValues()
+    Component.onDestruction: root.apply()
 
     Settings {
         id: pSettings
@@ -72,65 +88,35 @@ ColumnLayout {
         category: "Plugin_" + root.pluginId
     }
 
-    Repeater {
-        model: root.schema
+    Timer {
+        id: applyTimer
 
-        delegate: RowLayout {
-            id: delegateRow
+        interval: 400
+        onTriggered: root.apply()
+    }
+
+    Repeater {
+        model: root.groups
+
+        delegate: SettingsSection {
+            id: groupSection
 
             required property var modelData
 
             Layout.fillWidth: true
+            title: groupSection.modelData.name
 
-            StyledText {
-                Layout.fillWidth: true
-                text: delegateRow.modelData.label
-                font: Tokens.font.body.medium
-                color: Colours.palette.m3onSurface
-                wrapMode: Text.Wrap
-            }
+            Repeater {
+                model: groupSection.modelData.fields
 
-            RowLayout {
-                visible: delegateRow.modelData.type === "enum"
-                spacing: Tokens.spacing.extraSmall
+                delegate: PluginSettingRow {
+                    required property var modelData
 
-                Repeater {
-                    model: delegateRow.modelData.options ?? []
-
-                    delegate: TextButton {
-                        required property string modelData
-
-                        readonly property var current: root.valueOf(delegateRow.modelData.id, delegateRow.modelData.default)
-
-                        text: modelData
-                        enabled: current !== modelData
-                        onClicked: root.setValue(delegateRow.modelData.id, modelData)
-                    }
+                    Layout.fillWidth: true
+                    field: modelData
+                    current: root.valueOf(modelData.id, root.defaultFor(modelData))
+                    onEdited: value => root.setValue(modelData.id, value)
                 }
-            }
-
-            StyledSwitch {
-                visible: delegateRow.modelData.type === "toggle"
-                checked: root.valueOf(delegateRow.modelData.id, root.defaultFor(delegateRow.modelData))
-                onToggled: root.setValue(delegateRow.modelData.id, checked)
-            }
-
-            StyledTextField {
-                visible: delegateRow.modelData.type === "text"
-                Layout.preferredWidth: 180
-                text: root.valueOf(delegateRow.modelData.id, root.defaultFor(delegateRow.modelData))
-                placeholderText: delegateRow.modelData.placeholder ?? ""
-                onEditingFinished: root.setValue(delegateRow.modelData.id, text)
-            }
-
-            CustomSpinBox {
-                visible: delegateRow.modelData.type === "number"
-                Layout.preferredWidth: 140
-                min: delegateRow.modelData.min ?? 0
-                max: delegateRow.modelData.max ?? 100
-                step: delegateRow.modelData.step ?? 1
-                value: Number(root.valueOf(delegateRow.modelData.id, root.defaultFor(delegateRow.modelData)))
-                onValueModified: value => root.setValue(delegateRow.modelData.id, value)
             }
         }
     }

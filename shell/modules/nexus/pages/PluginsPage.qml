@@ -6,7 +6,6 @@ import Caelestia.Config
 import qs.components
 import qs.components.controls
 import qs.services
-import qs.utils
 import qs.modules.nexus.common
 import "../common/PluginManifest.js" as Manifest
 import "../common/PluginCapabilities.js" as Capabilities
@@ -122,7 +121,7 @@ PageBase {
             text: qsTr("Restart Shell")
             type: TextButton.Filled
             visible: PluginStore.restartRequired
-            onClicked: Launch.exec(["bash", "-c", `bash "${Quickshell.shellPath("scripts/restart_shell.sh")}"; sleep 1; caelestia shell nexus openPage plugins plugins`])
+            onClicked: PluginLoader.restartShell()
         }
     ]
 
