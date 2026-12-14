@@ -81,7 +81,7 @@ Item {
     readonly property real sideColumnWidth: Math.max(sidebar.visible ? sidebar.width * (1 - sidebar.offsetScale) : 0, utilities.visible ? utilities.width * (1 - utilities.offsetScale) : 0)
     readonly property bool sideColumnOnLeft: sidebar.hAnchor === "left"
 
-    readonly property bool launcherDetached: visibilities.launcher && Visibilities.launcherMode === "windows" && Config.tabSwitch.layout === TabSwitchLayout.Grid
+    readonly property bool launcherDetached: visibilities.launcher && Visibilities.launcherMode === "windows"
     readonly property bool launcherAtOsLogo: Config.launcher.openAtOsLogo && !root.launcherDetached && root.bar.osIconItem !== null
     property point osLogoPos: Qt.point(0, 0)
 
@@ -324,7 +324,7 @@ Item {
         anchoredToOsLogo: root.launcherAtOsLogo
         x: {
             if (!root.launcherAtOsLogo)
-                return (parent.width - width) / 2 + (launcher.isLampActive ? (launcher.edgePanelCenterX - launcher.screenCenterX) * launcher.offsetScale : 0);
+                return (parent.width - width) / 2 + (!root.launcherDetached && launcher.isLampActive ? (launcher.edgePanelCenterX - launcher.screenCenterX) * launcher.offsetScale : 0);
             if (bar.position === "left")
                 return -width * offsetScale;
             if (bar.position === "right")

@@ -39,7 +39,7 @@ Item {
     readonly property real edgePanelCenterX: activeEdgePanel ? (activeEdgePanel.x + activeEdgePanel.width / 2) : (screen.width / 2)
     readonly property real screenCenterX: screen.width / 2
 
-    readonly property bool isLampActive: !anchoredToOsLogo && hasEdgePanelBottom && (edgePanelWidth < implicitWidth)
+    readonly property bool isLampActive: !root.detached && !anchoredToOsLogo && hasEdgePanelBottom && (edgePanelWidth < implicitWidth)
     readonly property real lampScaleX: (isLampActive && implicitWidth > 0) ? (width / implicitWidth) : 1
 
     signal closed()
@@ -56,7 +56,7 @@ Item {
     }
     // Keep the clip while the panel slides away, but not while it is open: the
     // profile picture deliberately overhangs the top edge of the card.
-    clip: !anchoredToOsLogo && hasEdgePanelBottom && !root.avatarVisible
+    clip: !root.detached && !anchoredToOsLogo && hasEdgePanelBottom && !root.avatarVisible
     visible: offsetScale < 1
     width: isLampActive ? (implicitWidth - (implicitWidth - edgePanelWidth) * offsetScale) : implicitWidth
     height: (!anchoredToOsLogo && hasEdgePanelBottom && !root.detached) ? implicitHeight * (1 - offsetScale) : implicitHeight
