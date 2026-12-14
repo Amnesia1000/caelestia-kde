@@ -26,6 +26,10 @@ Item {
     property var _byPath: ({})
     property int _reports: 0
 
+    // One counter per plugin, part of the URL every component is loaded from. QML compiles a
+    // URL once and keeps it, so the counter is what makes the next load read the files again.
+    property var revisions: ({})
+
     property Settings pluginSettings: Settings {
         property var disabledPlugins: []
         property var consented: []
@@ -73,6 +77,17 @@ Item {
         root.pluginSettings.consented = consented;
     }
 
+    function revisionFor(key): int {
+        return root.revisions[key] ?? 0;
+    }
+
+    function bumpRevision(key): int {
+        const next = root.revisionFor(key) + 1;
+        root.revisions[key] = next;
+        root.revisions = root.revisions;
+        return next;
+    }
+
     function _reset(): void {
         root._byPath = ({});
         root._reports = 0;
@@ -101,19 +116,27 @@ Item {
         if (key === "")
             return;
         const live = enabled && !root.safeMode;
+        const revision = root.revisionFor(key);
 
         if (live && plugin.barWidgets.length > 0)
-            BarWidgetRegistry.register(key, plugin.barWidgets);
+            BarWidgetRegistry.register(key, plugin.barWidgets.map(spec => Object.assign({}, spec, {
+                componentUrl: Manifest.withRevision(spec.componentUrl, revision),
+                popoutUrl: Manifest.withRevision(spec.popoutUrl, revision)
+            })));
         else
             BarWidgetRegistry.unregister(key);
 
         if (live && plugin.backgroundWidgets.length > 0)
-            BackgroundWidgetRegistry.register(key, plugin.backgroundWidgets);
+            BackgroundWidgetRegistry.register(key, plugin.backgroundWidgets.map(spec => Object.assign({}, spec, {
+                componentUrl: Manifest.withRevision(spec.componentUrl, revision)
+            })));
         else
             BackgroundWidgetRegistry.unregister(key);
 
         if (live && plugin.menuItems.length > 0)
-            MenuRegistry.register(key, plugin.name, plugin.menuItems, Manifest.may(plugin, "menu"));
+            MenuRegistry.register(key, plugin.name, plugin.menuItems.map(item => Object.assign({}, item, {
+                componentUrl: Manifest.withRevision(item.componentUrl, revision)
+            })), Manifest.may(plugin, "menu"));
         else
             MenuRegistry.unregister(key);
     }
@@ -124,7 +147,7 @@ Item {
         const key = plugin.id || plugin.name;
         if (key === "" || root.pluginInstances[key])
             return;
-        const url = Manifest.entryUrl(plugin);
+        const url = Manifest.entryUrl(plugin, root.revisionFor(key));
         if (url === "")
             return;
 
@@ -175,6 +198,7 @@ Item {
         CaelestiaApi.plugins.available.clear();
 
         for (const plugin of root.plugins) {
+            root.bumpRevision(plugin.id || plugin.name);
             CaelestiaApi.plugins.available.append(plugin);
             if (plugin.enabled)
                 root.loadPlugin(plugin);
@@ -208,10 +232,12 @@ Item {
                 CaelestiaApi.plugins.available.setProperty(i, "enabled", enable);
         }
 
-        if (enable)
+        if (enable) {
+            root.bumpRevision(plugin.id || plugin.name);
             root.loadPlugin(plugin);
-        else
+        } else {
             root.unloadPlugin(plugin.id || plugin.name);
+        }
         root._syncSurfaces(plugin, enable);
     }
 
@@ -221,7 +247,9 @@ Item {
         const plugin = root.pluginById(idOrName);
         if (plugin === null || !plugin.enabled || root.safeMode)
             return false;
-        root.unloadPlugin(plugin.id || plugin.name);
+        const key = plugin.id || plugin.name;
+        root.unloadPlugin(key);
+        root.bumpRevision(key);
         root.loadPlugin(plugin);
         root._syncSurfaces(plugin, true);
         return true;

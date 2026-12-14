@@ -195,10 +195,18 @@ function normalize(raw, path, source, disabled) {
 }
 
 // Where the plugin's entry component lives, or "" when the manifest names nothing loadable.
-function entryUrl(plugin) {
+// The revision is what makes an edit on disk visible: QML caches a compiled component per URL,
+// so the same path would keep running the code from before the edit.
+function withRevision(url, revision) {
+    if (url === "" || !revision)
+        return url;
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + "v=" + revision;
+}
+
+function entryUrl(plugin, revision) {
     if (!plugin || plugin.ui === "")
         return "";
-    return fileUrl(plugin.path, plugin.ui);
+    return withRevision(fileUrl(plugin.path, plugin.ui), revision);
 }
 
 var imageExtensions = [".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"];
