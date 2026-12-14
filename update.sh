@@ -8,6 +8,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/privileges.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/install-fs.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/runtime-dir.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/submodules.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/update-state.sh"
 
 section() {
     local title="$1"
@@ -24,18 +25,22 @@ cd "$BUNDLE_DIR" || die "Could not enter $BUNDLE_DIR"
 # has to leave the same account behind, or the Updates page cannot say what happened.
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia"
 CONFIG_DIR="$HOME/.config/quickshell/caelestia"
-UPDATE_LABEL="main"
 
-record_result() {
-    mkdir -p "$STATE_DIR" 2>/dev/null || return 0
-    printf '%s|%s|%s|%s\n' "$1" "$2" "${3:-0}" "${4:-0}" > "$STATE_DIR/last-update" 2>/dev/null || true
+# What this run installs, and what it started from. Both are the channel until the run
+# knows which build it landed on.
+TARGET_LABEL="main"
+FROM_LABEL="unknown"
+
+record_result() { # <result> <label> [code] [logout]
+    update_state_write_record "$STATE_DIR" last-update "$1" "$2" "${3:-0}" "${4:-0}" || true
+    update_state_log_run "$STATE_DIR" "$FROM_LABEL" "$2" "${BRANCH:-main}" "$1" "0" || true
 }
 
 # A step that fails is news too. Without a record the page goes back to offering the
 # update it just watched fail, as if nothing had been attempted.
 fail() {
     warn "$1"
-    record_result failed "$UPDATE_LABEL" 1
+    record_result failed "$TARGET_LABEL" 1
     exit 1
 }
 
@@ -189,7 +194,7 @@ if [ -d "$BUNDLE_DIR/.git" ]; then
             die "Could not reach origin to verify branch '$BRANCH'. Nothing was changed; try again once the network is back."
         fi
     fi
-    UPDATE_LABEL="$BRANCH"
+    TARGET_LABEL="$BRANCH"
 
     STASHED=0
     if ! git -C "$BUNDLE_DIR" diff-index --quiet HEAD --; then
@@ -267,6 +272,9 @@ caelestia_stop_sudo_keepalive
 
 NEW_REV="$(cat "$CONFIG_DIR/.current_commit" 2>/dev/null || true)"
 
+FROM_LABEL="$(update_state_build_label "${BRANCH:-main}" "${PREV_REV:-}" "$FROM_LABEL")"
+TARGET_LABEL="$(update_state_build_label "${BRANCH:-main}" "${NEW_REV:-}" "$TARGET_LABEL")"
+
 if command -v caelestia >/dev/null 2>&1; then
     CAELESTIA_BIN=$(command -v caelestia)
 elif [[ -x "$HOME/.local/bin/caelestia" ]]; then
@@ -296,14 +304,14 @@ if shell_changed "$PREV_REV" "$NEW_REV"; then
     if ask_yes_no "The shell itself was rebuilt. Restarting it is not enough, so log out to load it. Log out now? [y/N] "; then
         info "Logging out..."
         if log_out_now; then
-            record_result ok "$UPDATE_LABEL" 0 0
+            record_result ok "$TARGET_LABEL" 0 0
             exit 0
         fi
         warn "Could not log out automatically; log out manually to load the new shell."
     else
         info "Log out when convenient to load the new shell."
     fi
-    record_result ok "$UPDATE_LABEL" 0 1
+    record_result ok "$TARGET_LABEL" 0 1
     echo
     echo "Check logs by running: $CAELESTIA_BIN shell -l"
     exit 0
@@ -312,7 +320,7 @@ fi
 echo
 if [ "$INTERACTIVE" -ne 0 ] && ! ask_yes_no "Restart the Caelestia shell to load the update? [y/N] "; then
     info "The update will apply the next time the shell starts."
-    record_result ok "$UPDATE_LABEL" 0 0
+    record_result ok "$TARGET_LABEL" 0 0
     exit 0
 fi
 
@@ -375,4 +383,4 @@ else
     echo "Check logs by running: $CAELESTIA_BIN shell -l"
 fi
 
-record_result ok "$UPDATE_LABEL" 0 0
+record_result ok "$TARGET_LABEL" 0 0

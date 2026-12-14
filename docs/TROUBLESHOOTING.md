@@ -1585,14 +1585,85 @@ git -C ~/.cache/caelestia-update-repo log --oneline -1 main
 
 A stale or broken clone is repaired by deleting it, as in
 [10.1](#101-fixing-caelestia-updater-recommended). The check runs again the next
-time the page is opened, or immediately with **Try again**.
+time the page is opened, or immediately with **Check again**.
 
 ### 10.5 Update checking is off
 
 With periodic checking off, the taskbar indicator stays hidden and the page
-answers a manual **Check** only. **Turn on** in the Updates page restores both,
-and the same switch lives under Panels → Taskbar → Update indicator, which opens
-the page for you when checking is off.
+answers a manual **Check again** only. **Turn on** in the Updates page restores
+both, and the same switch lives under Panels → Taskbar → Update indicator, which
+opens the page for you when checking is off. The **Automatic Updates** toggle
+under Details is the same switch.
+
+### 10.6 A release is out but the page says it is offered later
+
+The stable channel waits before offering a new release, so a freshly published
+tag has time to settle. The card names the date it becomes eligible; **Install
+now** installs it immediately. **Wait before offering a release** under Details
+sets the window (0, 2, 7 or 14 days). Security releases skip it.
+
+**Later** on an available update postpones it for a day; the deferral is
+remembered across restarts and only applies to the target it named.
+
+### 10.7 An update failed or was rolled back
+
+Every run records what happened in:
+
+```bash
+ls ~/.local/state/caelestia/
+cat ~/.local/state/caelestia/last-update      # status|label|code|needs_logout
+cat ~/.local/state/caelestia/update-log       # append-only history
+cat ~/.local/state/caelestia/verify           # status|check|timestamp
+```
+
+`caelestia-verify-install` checks the installed revision against
+`build-provenance.json`, the QML module and the plugin library after a build.
+When that check fails the updater restores the previous revision from
+`rollback-point`, records `rolled-back`, and restarts the shell. The card then
+reads **Previous version restored**; **Details** shows the check that failed. If
+the update never starts at all, the card offers **Run in terminal** and
+**Copy command** instead, and the backup under `~/.config/caelestia-update/backups`
+still holds the settings.
+
+### 10.8 Which build am I on
+
+The card below the status names the revision this shell is running: the channel, the
+short commit, what that commit changed, and when it was committed. **Copy hash** puts
+the full revision on the clipboard; **Compare** opens the whole diff on GitHub.
+
+```bash
+# What the shell believes it is running
+cat ~/.config/quickshell/caelestia/.current_commit
+
+# What was actually built into the installed files
+cat ~/.config/quickshell/caelestia/build-provenance.json | head -20
+```
+
+When those two disagree, the updater rolls back and the page says
+`Stopped at verification (provenance)`. **What changed** then lists the commits
+between your build and the newest one, with your build marked in the middle. Open a
+row for **Install this commit** and **View on GitHub**.
+
+If the card says **Newest known**, the last check could not reach GitHub. The revision
+it names is only as fresh as the last successful check beside it.
+
+**What changed** groups the list by day, marks the row where a release was cut, and folds
+each pull request into one row:
+
+```
+Reduce comment churn                      PR #1555 · 5 commits · 2 h ago
+restore dock context font metrics         fe848782cf · 2 h ago · Solanaceae   Fixed
+```
+
+Opening a merged row lists the commits that PR landed, the files it touched
+(`7 files · the bar, the dashboard`) and offers **View PR** and **View merge commit**.
+The line above the list counts what is in it: `62 changes since your build · 3 new,
+20 fixed, 39 other`. **Copy digest** puts that line and the visible rows on the
+clipboard.
+
+The list shows file names, not added and removed counts. The clone is
+`--filter=blob:none`, so counting lines would fetch file contents from GitHub for every
+row. File names come from the trees the clone already has.
 
 ## 11. Diagnostic Commands Reference
 
