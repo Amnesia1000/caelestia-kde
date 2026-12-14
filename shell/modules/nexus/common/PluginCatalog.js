@@ -3,7 +3,20 @@
 // The order the store groups plugins in. A category is a noun the reader picks, not a rank.
 var categories = ["appearance", "widgets", "utilities", "fun"];
 
+// What each category is called on screen: the store's ids are the contract, these are only the
+// words, in the same plain-English vocabulary the capability list uses.
+var categoryNames = {
+    appearance: "Appearance",
+    widgets: "Widgets",
+    utilities: "Utilities",
+    fun: "Fun"
+};
+
 var provenance = ["official", "community"];
+
+function categoryLabel(id) {
+    return categoryNames[id] || id;
+}
 
 function textOf(value) {
     return typeof value === "string" ? value : "";

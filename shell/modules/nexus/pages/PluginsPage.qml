@@ -20,16 +20,21 @@ PageBase {
     property string sort: "official"
     property var activeChips: []
 
-    readonly property var filters: [
-        { key: 0, label: qsTr("Browse") },
-        { key: 1, label: qsTr("Installed") },
-        { key: 2, label: qsTr("Updates") }
-    ]
-
-    readonly property string remoteBase: "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + "/"
     readonly property int updateCount: PluginStore.updatesAvailable.length
     readonly property int installedCount: PluginLoader.plugins.length
     readonly property int availableCount: Math.max(0, PluginStore.storePlugins.length - root.installedCount)
+
+    readonly property var filters: [
+        { key: 0, label: qsTr("Browse"), count: root.availableCount },
+        { key: 1, label: qsTr("Installed"), count: root.installedCount },
+        { key: 2, label: qsTr("Updates"), count: root.updateCount }
+    ]
+
+    readonly property var sortModes: [
+        { value: "official", label: qsTr("Official first"), icon: "verified" },
+        { value: "updated", label: qsTr("Recently updated"), icon: "schedule" },
+        { value: "name", label: qsTr("Name (A–Z)"), icon: "sort_by_alpha" }
+    ]
 
     readonly property var installedIds: PluginLoader.plugins.map(plugin => plugin.id)
 
@@ -56,7 +61,7 @@ PageBase {
             return [];
         const out = [];
         for (const entry of PluginStore.storePlugins) {
-            if (root.installedIds.indexOf(entry.pluginId) !== -1)
+            if (root.installedIds.indexOf(entry.id) !== -1)
                 continue;
             if (!Catalog.matches(entry, root.query))
                 continue;
@@ -72,7 +77,7 @@ PageBase {
         for (const id of facets.provenance)
             out.push({ id: id, label: id === "official" ? qsTr("Official") : qsTr("Community") });
         for (const id of facets.categories)
-            out.push({ id: id, label: root.categoryLabel(id) });
+            out.push({ id: id, label: Catalog.categoryLabel(id) });
         return out;
     }
 
@@ -81,77 +86,58 @@ PageBase {
     // that are already there, so its placeholders cannot be left behind on the page.
     readonly property bool pending: !root.hasRows && (!PluginLoader.loaded || PluginStore.loading)
 
-    readonly property bool emptyError: root.filter === 0 && PluginStore.error
-    readonly property bool emptyFiltered: root.filter === 0 && (root.query !== "" || root.activeChips.length > 0)
-
-    readonly property string emptyIcon: {
-        if (root.emptyError)
-            return "error";
-        if (root.emptyFiltered)
-            return "search_off";
-        if (root.filter === 2)
-            return "task_alt";
-        return "extension_off";
-    }
-
-    readonly property string emptyTitle: {
-        if (root.emptyError)
-            return qsTr("The store could not be reached");
-        if (root.emptyFiltered)
-            return root.query !== "" ? qsTr("Nothing matches %1").arg(root.query) : qsTr("Nothing matches these filters");
-        if (root.filter === 0)
-            return qsTr("Everything in the store is installed");
+    // What the page says when there is nothing to list, and what its one button does: one
+    // block per state, so the icon, the sentence and the action cannot drift apart.
+    readonly property var emptyState: {
+        if (root.filter === 0 && PluginStore.error)
+            return {
+                icon: "error",
+                alert: true,
+                title: qsTr("The store could not be reached"),
+                body: PluginStore.errorMessage,
+                action: qsTr("Try again"),
+                run: () => PluginStore.fetchIndex(PluginStore.branch)
+            };
+        if (root.filter === 0 && (root.query !== "" || root.activeChips.length > 0))
+            return {
+                icon: "search_off",
+                alert: false,
+                title: root.query !== "" ? qsTr("Nothing matches %1").arg(root.query) : qsTr("Nothing matches these filters"),
+                body: qsTr("Try another search, or clear what you are looking for."),
+                action: qsTr("Clear search"),
+                run: () => root.clearSearchAndFilters()
+            };
         if (root.filter === 1)
-            return qsTr("No plugins installed");
-        return qsTr("Everything is up to date");
-    }
-
-    readonly property string emptyBody: {
-        if (root.emptyError)
-            return PluginStore.errorMessage;
-        if (root.emptyFiltered)
-            return qsTr("Try another search, or clear what you are looking for.");
-        if (root.filter === 1)
-            return qsTr("Plugins you install from the store are listed here.");
-        return "";
-    }
-
-    readonly property string emptyAction: {
-        if (root.emptyError)
-            return qsTr("Try again");
-        if (root.emptyFiltered)
-            return qsTr("Clear search");
-        if (root.filter === 1)
-            return qsTr("Browse the store");
-        return "";
+            return {
+                icon: "extension_off",
+                alert: false,
+                title: qsTr("No plugins installed"),
+                body: qsTr("Plugins you install from the store are listed here."),
+                action: qsTr("Browse the store"),
+                run: () => root.filter = 0
+            };
+        return {
+            icon: root.filter === 2 ? "task_alt" : "extension_off",
+            alert: false,
+            title: root.filter === 2 ? qsTr("Everything is up to date") : qsTr("Everything in the store is installed"),
+            body: "",
+            action: "",
+            run: null
+        };
     }
 
     readonly property string sortLabel: {
-        if (root.sort === "updated")
-            return qsTr("Recently updated");
-        if (root.sort === "name")
-            return qsTr("Name (A–Z)");
-        return qsTr("Official first");
+        for (const mode of root.sortModes) {
+            if (mode.value === root.sort)
+                return mode.label;
+        }
+        return root.sortModes[0].label;
     }
 
     readonly property string metaText: {
         const count = root.storeRows.length;
         const noun = count === 1 ? qsTr("1 plugin") : qsTr("%1 plugins").arg(count);
         return noun + " · " + root.sortLabel;
-    }
-
-    function categoryLabel(id): string {
-        switch (id) {
-        case "appearance":
-            return qsTr("Appearance");
-        case "widgets":
-            return qsTr("Widgets");
-        case "utilities":
-            return qsTr("Utilities");
-        case "fun":
-            return qsTr("Fun");
-        }
-        return id;
     }
 
     function toggleChip(id): void {
@@ -170,52 +156,26 @@ PageBase {
         root.activeChips = [];
     }
 
-    function runEmptyAction(): void {
-        if (root.emptyError)
-            PluginStore.fetchIndex(PluginStore.branch);
-        else if (root.emptyFiltered)
-            root.clearSearchAndFilters();
-        else if (root.filter === 1)
-            root.filter = 0;
-    }
-
     function updatedText(value): string {
-        if (!value)
-            return "";
-        const date = new Date(value);
-        if (isNaN(date.getTime()))
-            return "";
-        return qsTr("Updated %1").arg(Qt.formatDate(date, "d MMM"));
+        const ms = Catalog.updatedMs(value);
+        return isNaN(ms) ? "" : qsTr("Updated %1").arg(Qt.formatDate(new Date(ms), "d MMM"));
     }
 
     function cardMeta(entry): string {
         const parts = [];
-        if (entry.category)
-            parts.push(root.categoryLabel(entry.category));
+        if (entry.category !== "")
+            parts.push(Catalog.categoryLabel(entry.category));
         const when = root.updatedText(entry.updated);
         if (when !== "")
             parts.push(when);
         return parts.join(" · ");
     }
 
-    function updateFor(plugin): string {
-        const version = PluginStore.versionInStore(plugin.id);
-        if (version === "" || PluginStore.compareVersions(plugin.version, version) >= 0)
-            return "";
-        return version;
-    }
-
     function setEnabled(plugin, enabled): void {
-        if (!enabled) {
+        if (enabled)
+            consentDialog.enableWithConsent(plugin);
+        else
             PluginLoader.setPluginEnabled(plugin.id, false);
-            return;
-        }
-        if (PluginLoader.needsConsent(plugin)) {
-            consentDialog.plugin = plugin;
-            consentDialog.open();
-            return;
-        }
-        PluginLoader.setPluginEnabled(plugin.id, true);
     }
 
     title: qsTr("Plugins")
@@ -247,11 +207,7 @@ PageBase {
         Variants {
             id: sortVariants
 
-            model: [
-                { value: "official", label: qsTr("Official first"), icon: "verified" },
-                { value: "updated", label: qsTr("Recently updated"), icon: "schedule" },
-                { value: "name", label: qsTr("Name (A–Z)"), icon: "sort_by_alpha" }
-            ]
+            model: root.sortModes
 
             MenuItem {
                 required property var modelData
@@ -324,10 +280,8 @@ PageBase {
                 delegate: ToggleButton {
                     required property var modelData
 
-                    readonly property int count: modelData.key === 0 ? root.availableCount : (modelData.key === 1 ? root.installedCount : root.updateCount)
-
                     Layout.fillWidth: true
-                    label: count > 0 ? qsTr("%1 (%2)").arg(modelData.label).arg(count) : modelData.label
+                    label: modelData.count > 0 ? qsTr("%1 (%2)").arg(modelData.label).arg(modelData.count) : modelData.label
                     icon: ""
                     iconSize: Tokens.font.body.small.pointSize
                     horizontalPadding: Tokens.padding.medium
@@ -431,19 +385,19 @@ PageBase {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     title: modelData.name
-                    version: modelData.version || ""
-                    description: modelData.description || ""
-                    author: modelData.authorName || ""
-                    official: modelData.official === true
+                    version: modelData.version
+                    description: modelData.description
+                    author: modelData.authorName
+                    official: modelData.official
                     iconText: Manifest.iconText(modelData.icon)
-                    iconUrl: Manifest.iconUrl(modelData.icon, "", root.remoteBase + (modelData.path || ""))
-                    capabilities: modelData.capabilities ? modelData.capabilities : []
-                    fullAccess: modelData.capabilities ? modelData.capabilities.length === 0 : false
+                    iconUrl: Manifest.iconUrl(modelData.icon, "", PluginStore.rawBase + modelData.path)
+                    capabilities: modelData.capabilities
+                    fullAccess: modelData.capabilities.length === 0
                     meta: root.cardMeta(modelData)
-                    busy: PluginStore.installing && PluginStore.installingId === modelData.pluginId
-                    blocked: PluginStore.installing && PluginStore.installingId !== modelData.pluginId
-                    onActivated: root.nState.openPluginDetail(modelData.pluginId)
-                    onInstallRequested: PluginStore.installPlugin(modelData.pluginId, modelData.path, PluginStore.branch, modelData.restart)
+                    busy: PluginStore.installing && PluginStore.installingId === modelData.id
+                    blocked: PluginStore.installing && PluginStore.installingId !== modelData.id
+                    onActivated: root.nState.openPluginDetail(modelData.id)
+                    onInstallRequested: PluginStore.installPlugin(modelData.id, modelData.path, PluginStore.branch, modelData.restart)
                 }
             }
         }
@@ -471,7 +425,7 @@ PageBase {
                     fullAccess: modelData.capabilities.length === 0
                     isInstalled: true
                     enabled: modelData.enabled
-                    updateVersion: root.updateFor(modelData)
+                    updateVersion: PluginStore.updateVersionFor(modelData.id, modelData.version)
                     showTransition: root.filter === 2
                     busy: PluginStore.installing && PluginStore.installingId === modelData.id
                     onActivated: root.nState.openPluginDetail(modelData.id)
@@ -497,9 +451,9 @@ PageBase {
 
                 MaterialIcon {
                     Layout.alignment: Qt.AlignTop
-                    text: root.emptyIcon
+                    text: root.emptyState.icon
                     fontStyle: Tokens.font.icon.large
-                    color: root.emptyError ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                    color: root.emptyState.alert ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
                 }
 
                 ColumnLayout {
@@ -508,7 +462,7 @@ PageBase {
 
                     StyledText {
                         Layout.fillWidth: true
-                        text: root.emptyTitle
+                        text: root.emptyState.title
                         font: Tokens.font.title.medium
                         color: Colours.palette.m3onSurface
                         wrapMode: Text.Wrap
@@ -516,8 +470,8 @@ PageBase {
 
                     StyledText {
                         Layout.fillWidth: true
-                        visible: root.emptyBody !== ""
-                        text: root.emptyBody
+                        visible: root.emptyState.body !== ""
+                        text: root.emptyState.body
                         font: NexusStyle.secondaryFont
                         color: Colours.palette.m3onSurfaceVariant
                         wrapMode: Text.Wrap
@@ -525,23 +479,16 @@ PageBase {
                 }
 
                 TextButton {
-                    visible: root.emptyAction !== ""
-                    text: root.emptyAction
+                    visible: root.emptyState.action !== ""
+                    text: root.emptyState.action
                     type: TextButton.Tonal
-                    onClicked: root.runEmptyAction()
+                    onClicked: root.emptyState.run()
                 }
             }
         }
 
         PluginConsentDialog {
             id: consentDialog
-
-            onConfirmed: {
-                if (consentDialog.plugin === null)
-                    return;
-                PluginLoader.consent(consentDialog.plugin);
-                PluginLoader.setPluginEnabled(consentDialog.plugin.id, true);
-            }
         }
 
         PluginSourceDialog {

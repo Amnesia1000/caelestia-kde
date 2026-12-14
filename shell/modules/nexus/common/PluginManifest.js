@@ -16,8 +16,10 @@ function isSafeRelative(path) {
     return true;
 }
 
+// A record with no folder of its own - a row of the store index - links nowhere, so an empty
+// base is what says so.
 function fileUrl(base, relative) {
-    return isSafeRelative(relative) ? "file://" + base + "/" + relative : "";
+    return base !== "" && base !== undefined && isSafeRelative(relative) ? "file://" + base + "/" + relative : "";
 }
 
 function flag(value) {
@@ -178,19 +180,15 @@ function restartAfterInstall(wasEnabled, manifestRestart) {
     return wasEnabled === true || manifestRestart === true;
 }
 
-// One manifest in, one shape out. Every field is always present, so no consumer has to guard
-// for a field this particular plugin happened to leave out.
-function normalize(raw, path, source, disabled) {
+// The facts a plugin record carries whichever document it was read from: a manifest in an
+// installed folder, or a row of the store index. Every field is always present, so a consumer
+// reads one shape and never asks which side it came from.
+function facts(raw, source) {
     if (!raw || typeof raw !== "object")
-        return null;
-    var base = text(path);
-    if (base === "")
         return null;
 
     var id = text(raw.id);
     var name = text(raw.name, id);
-    if (id === "" && name === "")
-        return null;
 
     var caps = Capabilities.split(raw.capabilities);
     var granted = {};
@@ -199,11 +197,9 @@ function normalize(raw, path, source, disabled) {
 
     var author = raw.author && typeof raw.author === "object" ? raw.author : {};
     var settings = normalizeSettings(raw.settings);
-    var source = text(source, "user");
+    var from = text(source, "user");
     var authorName = text(author.name);
     var authorUrl = text(author.url);
-    var handle = Team.handleOf(authorUrl, authorName);
-    var off = disabled || [];
 
     return {
         id: id,
@@ -211,13 +207,11 @@ function normalize(raw, path, source, disabled) {
         version: text(raw.version),
         description: text(raw.description),
         type: text(raw.type, "quickshell"),
-        ui: text(raw.ui, raw.type === "quickshell" || raw.type === undefined ? "main.qml" : ""),
         icon: text(raw.icon, "extension"),
         mediaurl: text(raw.mediaurl),
         screenshots: stringList(raw.screenshots),
-        path: base,
-        source: source,
-        official: Team.isOfficial(source, authorUrl, authorName, raw.official),
+        source: from,
+        official: Team.isOfficial(from, authorUrl, authorName, raw.official),
         restart: flag(raw.restart),
         category: text(raw.category),
         keywords: stringList(raw.keywords),
@@ -227,17 +221,68 @@ function normalize(raw, path, source, disabled) {
         shellCompat: normalizeShellCompat(raw["shell-compat"]),
         authorName: authorName,
         authorUrl: authorUrl,
-        authorHandle: handle,
-        enabled: off.indexOf(id) === -1 && off.indexOf(name) === -1,
+        authorHandle: Team.handleOf(authorUrl, authorName),
         settings: settings,
         settingsCount: settings.length,
         capabilities: caps.granted,
         unknownCapabilities: caps.unknown,
-        granted: granted,
-        barWidgets: normalizeBarWidgets(raw.barWidgets, base),
-        backgroundWidgets: normalizeBackgroundWidgets(raw.backgroundWidgets, base),
-        menuItems: normalizeMenuItems(raw.menuItems, base)
+        granted: granted
     };
+}
+
+// The record a page reads when there is nothing to show, so reading a field needs no guard.
+function blank() {
+    var record = facts({}, "");
+    record.type = "";
+    record.ui = "";
+    record.path = "";
+    record.enabled = false;
+    record.updated = "";
+    record.barWidgets = [];
+    record.backgroundWidgets = [];
+    record.menuItems = [];
+    return record;
+}
+
+function identifies(record) {
+    return record !== null && (record.id !== "" || record.name !== "");
+}
+
+// One manifest in, one shape out, plus the files it points at inside its own folder.
+function normalize(raw, path, source, disabled) {
+    var base = text(path);
+    if (base === "")
+        return null;
+    var record = facts(raw, source);
+    if (!identifies(record))
+        return null;
+    var off = disabled || [];
+
+    record.ui = text(raw.ui, raw.type === "quickshell" || raw.type === undefined ? "main.qml" : "");
+    record.path = base;
+    record.enabled = off.indexOf(record.id) === -1 && off.indexOf(record.name) === -1;
+    record.barWidgets = normalizeBarWidgets(raw.barWidgets, base);
+    record.backgroundWidgets = normalizeBackgroundWidgets(raw.backgroundWidgets, base);
+    record.menuItems = normalizeMenuItems(raw.menuItems, base);
+    return record;
+}
+
+// A row of the store index is the same record as an installed manifest, minus the folder: the
+// plugin is not on disk yet, so nothing in it links anywhere, and the category and the date it
+// was last changed are the store's own facts rather than the manifest's.
+function fromIndex(raw) {
+    var record = facts(raw, "store");
+    if (!identifies(record))
+        return null;
+
+    record.path = text(raw.path, "plugins/" + record.id);
+    record.ui = "";
+    record.enabled = false;
+    record.updated = text(raw.updated);
+    record.barWidgets = normalizeBarWidgets(raw.barWidgets, "");
+    record.backgroundWidgets = normalizeBackgroundWidgets(raw.backgroundWidgets, "");
+    record.menuItems = normalizeMenuItems(raw.menuItems, "");
+    return record;
 }
 
 // Where the plugin's entry component lives, or "" when the manifest names nothing loadable.

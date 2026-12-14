@@ -5,42 +5,47 @@ import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
 import qs.components.controls
-import qs.components.images
 import qs.services
 import qs.modules.nexus.common
 import "../../common/PluginManifest.js" as Manifest
 import "../../common/PluginCapabilities.js" as Capabilities
+import "../../common/PluginCatalog.js" as Catalog
 import "../../common/PluginTeam.js" as Team
 
 PageBase {
     id: root
 
-    readonly property string remoteBase: "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + "/"
     readonly property var plugin: PluginLoader.pluginById(root.nState.selectedPluginId)
     readonly property var storeEntry: PluginStore.entryFor(root.nState.selectedPluginId)
 
     readonly property bool installed: root.plugin !== null
     readonly property bool fromStore: root.storeEntry !== null
 
-    readonly property string name: root.installed ? root.plugin.name : (root.fromStore ? root.storeEntry.name : root.nState.selectedPluginId)
-    readonly property string version: root.installed ? root.plugin.version : (root.fromStore ? (root.storeEntry.version || "") : "")
-    readonly property string description: root.installed ? root.plugin.description : (root.fromStore ? (root.storeEntry.description || "") : "")
-    readonly property string iconText: Manifest.iconText(root.installed ? root.plugin.icon : (root.fromStore ? root.storeEntry.icon : ""))
-    readonly property string iconUrl: root.installed
-        ? Manifest.iconUrl(root.plugin.icon, root.plugin.path, "")
-        : (root.fromStore ? Manifest.iconUrl(root.storeEntry.icon, "", root.remoteBase + (root.storeEntry.path || "")) : "")
-    readonly property string author: root.installed ? root.plugin.authorName : (root.fromStore ? (root.storeEntry.authorName || "") : "")
-    readonly property string preview: root.installed
-        ? Manifest.mediaUrl(root.plugin.mediaurl, root.plugin.path, "")
-        : (root.fromStore ? Manifest.mediaUrl(root.storeEntry.mediaurl, "", root.remoteBase + (root.storeEntry.path || "")) : "")
-    readonly property var capabilities: root.installed ? root.plugin.capabilities : (root.fromStore && root.storeEntry.capabilities ? root.storeEntry.capabilities : [])
-    readonly property var unknownCapabilities: root.installed ? root.plugin.unknownCapabilities : []
-    readonly property bool official: root.installed ? root.plugin.official : (root.fromStore && root.storeEntry.official === true)
+    // The one record the page reads: the installed manifest when there is one, the store's row
+    // otherwise, and an empty record when neither has the plugin. Both sides are normalised to
+    // the same fields, so nothing below has to ask which of them answered.
+    readonly property var facts: root.installed ? root.plugin : (root.fromStore ? root.storeEntry : Manifest.blank())
+
+    // Where the record's files live: the folder it is installed in, or the branch of the store
+    // its row was read from, whose paths are relative to the index.
+    readonly property string localBase: root.installed ? root.facts.path : ""
+    readonly property string remoteBase: root.installed ? "" : PluginStore.rawBase + root.facts.path
+
+    readonly property string name: root.facts.name === "" ? root.nState.selectedPluginId : root.facts.name
+    readonly property string version: root.facts.version
+    readonly property string description: root.facts.description
+    readonly property string iconText: Manifest.iconText(root.facts.icon)
+    readonly property string iconUrl: Manifest.iconUrl(root.facts.icon, root.localBase, root.remoteBase)
+    readonly property string author: root.facts.authorName
+    readonly property string preview: Manifest.mediaUrl(root.facts.mediaurl, root.localBase, root.remoteBase)
+    readonly property var capabilities: root.facts.capabilities
+    readonly property var unknownCapabilities: root.facts.unknownCapabilities
+    readonly property bool official: root.facts.official
     readonly property var provenance: Team.mark(root.official)
-    readonly property string origin: root.installed ? Team.originMark(root.plugin.source) : ""
+    readonly property string origin: Team.originMark(root.facts.source)
 
     readonly property string typeName: {
-        const type = root.installed ? root.plugin.type : (root.fromStore ? (root.storeEntry.type || "") : "");
+        const type = root.facts.type;
         if (type === "kwineffect")
             return qsTr("KWin effect");
         if (type === "theme")
@@ -50,47 +55,33 @@ PageBase {
         return "";
     }
 
-    readonly property string category: {
-        if (root.installed && root.plugin.category !== "")
-            return root.plugin.category;
-        if (root.fromStore)
-            return root.storeEntry.category || "";
-        return "";
-    }
+    // A manifest written before categories existed leaves the store's row to say what it is.
+    readonly property string category: root.facts.category !== "" ? root.facts.category : (root.fromStore ? root.storeEntry.category : "")
 
     readonly property string typeLine: {
         const parts = [];
         if (root.typeName !== "")
             parts.push(root.typeName);
         if (root.category !== "")
-            parts.push(root.categoryLabel(root.category));
+            parts.push(Catalog.categoryLabel(root.category));
         return parts.join(" · ");
     }
 
-    readonly property var barWidgets: root.installed ? root.plugin.barWidgets : (root.fromStore ? (root.storeEntry.barWidgets || []) : [])
-    readonly property var backgroundWidgets: root.installed ? root.plugin.backgroundWidgets : (root.fromStore ? (root.storeEntry.backgroundWidgets || []) : [])
-    readonly property var menuItems: root.installed ? root.plugin.menuItems : (root.fromStore ? (root.storeEntry.menuItems || []) : [])
+    readonly property var barWidgets: root.facts.barWidgets
+    readonly property var backgroundWidgets: root.facts.backgroundWidgets
+    readonly property var menuItems: root.facts.menuItems
     readonly property bool hasAdds: root.barWidgets.length > 0 || root.backgroundWidgets.length > 0 || root.menuItems.length > 0
 
-    readonly property string license: root.installed ? root.plugin.license : (root.fromStore ? (root.storeEntry.license || "") : "")
-    readonly property string homepage: root.installed ? root.plugin.homepage : (root.fromStore ? (root.storeEntry.homepage || "") : "")
-    readonly property string repository: root.installed ? root.plugin.repository : (root.fromStore ? (root.storeEntry.repository || "") : "")
-    readonly property var keywords: root.installed ? root.plugin.keywords : (root.fromStore ? (root.storeEntry.keywords || []) : [])
-    readonly property string updated: root.fromStore ? (root.storeEntry.updated || "") : PluginStore.updatedFor(root.nState.selectedPluginId)
-    readonly property string requiresShell: {
-        if (root.installed)
-            return root.plugin.shellCompat.min;
-        if (root.fromStore && root.storeEntry["shell-compat"])
-            return root.storeEntry["shell-compat"].min || "";
-        return "";
-    }
+    readonly property string license: root.facts.license
+    readonly property string homepage: root.facts.homepage
+    readonly property string repository: root.facts.repository
+    readonly property var keywords: root.facts.keywords
+    // The store's date is the store's, whether or not the plugin is installed.
+    readonly property string updated: PluginStore.updatedFor(root.nState.selectedPluginId)
+    readonly property string requiresShell: root.facts.shellCompat.min
     readonly property string updatedLabel: {
-        if (root.updated === "")
-            return "";
-        const date = new Date(root.updated);
-        if (isNaN(date.getTime()))
-            return "";
-        return Qt.formatDate(date, "d MMM yyyy");
+        const ms = Catalog.updatedMs(root.updated);
+        return isNaN(ms) ? "" : Qt.formatDate(new Date(ms), "d MMM yyyy");
     }
     readonly property bool hasInformation: root.typeName !== "" || root.category !== "" || root.license !== "" || root.requiresShell !== "" || root.updatedLabel !== "" || root.repository !== "" || root.homepage !== "" || root.keywords.length > 0
 
@@ -100,51 +91,19 @@ PageBase {
             if (url !== "" && sources.indexOf(url) === -1)
                 sources.push(url);
         };
-        if (root.installed) {
-            for (const shot of root.plugin.screenshots)
-                add(Manifest.mediaUrl(shot, root.plugin.path, ""));
-        } else if (root.fromStore) {
-            const remote = root.remoteBase + (root.storeEntry.path || "");
-            for (const shot of (root.storeEntry.screenshots || []))
-                add(Manifest.mediaUrl(shot, "", remote));
-        }
+        for (const shot of root.facts.screenshots)
+            add(Manifest.mediaUrl(shot, root.localBase, root.remoteBase));
         add(root.preview);
         return sources;
     }
 
-    readonly property string updateVersion: {
-        if (!root.installed)
-            return "";
-        const version = PluginStore.versionInStore(root.plugin.id);
-        if (version === "" || PluginStore.compareVersions(root.plugin.version, version) >= 0)
-            return "";
-        return version;
-    }
+    readonly property string updateVersion: root.installed ? PluginStore.updateVersionFor(root.facts.id, root.facts.version) : ""
 
-    function categoryLabel(id): string {
-        switch (id) {
-        case "appearance":
-            return qsTr("Appearance");
-        case "widgets":
-            return qsTr("Widgets");
-        case "utilities":
-            return qsTr("Utilities");
-        case "fun":
-            return qsTr("Fun");
-        }
-        return id;
-    }
-
-    function install(): void {
-        if (root.storeEntry !== null)
-            PluginStore.installPlugin(root.storeEntry.pluginId, root.storeEntry.path || "", PluginStore.branch, root.storeEntry.restart === true);
-    }
-
-    function update(): void {
-        if (root.storeEntry !== null)
-            PluginStore.installPlugin(root.storeEntry.pluginId, root.storeEntry.path || "", PluginStore.branch, root.storeEntry.restart === true);
-        else if (root.installed)
-            PluginStore.installPlugin(root.plugin.id, root.plugin.path, PluginStore.branch, root.plugin.restart);
+    // Install and update are the same act here: the store's row names the files to put on disk
+    // and whether replacing them needs a restart. A page that has no row has nothing to run.
+    function installFromStore(): void {
+        if (root.fromStore)
+            PluginStore.installPlugin(root.storeEntry.id, root.storeEntry.path, PluginStore.branch, root.storeEntry.restart);
     }
 
     function remove(): void {
@@ -181,31 +140,13 @@ PageBase {
                     Layout.fillWidth: true
                     spacing: Tokens.spacing.medium
 
-                    StyledClippingRect {
-                        Layout.preferredWidth: 72
-                        Layout.preferredHeight: 72
+                    PluginIcon {
                         Layout.alignment: Qt.AlignTop
+                        size: 72
                         radius: Tokens.rounding.large
-                        color: Colours.palette.m3secondaryContainer
-
-                        AnimatedImage {
-                            id: heroIcon
-
-                            anchors.fill: parent
-                            source: root.iconUrl
-                            visible: root.iconUrl !== ""
-                            fillMode: Image.PreserveAspectCrop
-                            playing: true
-                        }
-
-                        MaterialIcon {
-                            anchors.centerIn: parent
-                            text: root.iconText
-                            color: Colours.palette.m3onSecondaryContainer
-                            fontStyle: Tokens.font.icon.builders.large.weight(Font.Medium).build()
-                            fill: 1
-                            visible: root.iconUrl === "" || heroIcon.status !== Image.Ready
-                        }
+                        iconUrl: root.iconUrl
+                        iconText: root.iconText
+                        glyphStyle: Tokens.font.icon.builders.large.weight(Font.Medium).build()
                     }
 
                     ColumnLayout {
@@ -276,22 +217,13 @@ PageBase {
                             text: root.updateVersion !== "" ? qsTr("Update %1").arg(root.updateVersion) : ""
                             type: TextButton.Tonal
                             enabled: !PluginStore.installing
-                            onClicked: root.update()
+                            onClicked: root.installFromStore()
                         }
 
                         StyledSwitch {
                             visible: root.installed
-                            checked: root.installed && root.plugin.enabled
-                            onToggled: {
-                                if (!checked) {
-                                    PluginLoader.setPluginEnabled(root.plugin.id, false);
-                                } else if (PluginLoader.needsConsent(root.plugin)) {
-                                    consentDialog.plugin = root.plugin;
-                                    consentDialog.open();
-                                } else {
-                                    PluginLoader.setPluginEnabled(root.plugin.id, true);
-                                }
-                            }
+                            checked: root.installed && root.facts.enabled
+                            onToggled: checked ? consentDialog.enableWithConsent(root.plugin) : PluginLoader.setPluginEnabled(root.plugin.id, false)
                         }
 
                         TextButton {
@@ -299,7 +231,7 @@ PageBase {
                             text: PluginStore.installingId === root.nState.selectedPluginId ? qsTr("Installing…") : qsTr("Install")
                             type: TextButton.Filled
                             enabled: !PluginStore.installing && root.fromStore
-                            onClicked: root.install()
+                            onClicked: root.installFromStore()
                         }
                     }
                 }
@@ -323,7 +255,7 @@ PageBase {
 
                 StyledText {
                     Layout.fillWidth: true
-                    visible: root.installed && root.plugin.restart
+                    visible: root.installed && root.facts.restart
                     text: qsTr("Installing this plugin restarts the shell. Switching it on and off does not.")
                     font: Tokens.font.label.small
                     color: Colours.palette.m3outline
@@ -332,7 +264,7 @@ PageBase {
 
                 StyledText {
                     Layout.fillWidth: true
-                    visible: root.installed && root.plugin.type === "kwineffect"
+                    visible: root.installed && root.facts.type === "kwineffect"
                     text: qsTr("This is a KWin effect: the switch loads its settings front-end, not the effect itself.")
                     font: Tokens.font.label.small
                     color: Colours.palette.m3outline
@@ -458,7 +390,7 @@ PageBase {
                 visible: root.category !== ""
                 icon: "label"
                 label: qsTr("Category")
-                readout: root.categoryLabel(root.category)
+                readout: Catalog.categoryLabel(root.category)
             }
 
             SettingsRow {
@@ -543,14 +475,14 @@ PageBase {
 
         SettingsSection {
             Layout.fillWidth: true
-            visible: root.installed && root.plugin.settingsCount > 0
+            visible: root.installed && root.facts.settingsCount > 0
             title: qsTr("Settings")
 
             PluginSettingsForm {
                 id: form
 
                 Layout.fillWidth: true
-                pluginId: root.installed ? root.plugin.id : ""
+                pluginId: root.installed ? root.facts.id : ""
             }
         }
 
@@ -572,8 +504,8 @@ PageBase {
 
             SettingsRow {
                 first: false
-                last: !root.installed || root.plugin.settingsCount === 0
-                visible: root.installed && root.plugin.settingsCount > 0
+                last: !root.installed || root.facts.settingsCount === 0
+                visible: root.installed && root.facts.settingsCount > 0
                 icon: "restore"
                 label: qsTr("Reset settings")
                 subtext: qsTr("Puts every setting back to the value the plugin declares.")
@@ -596,13 +528,6 @@ PageBase {
         }
         PluginConsentDialog {
             id: consentDialog
-
-            onConfirmed: {
-                if (consentDialog.plugin === null)
-                    return;
-                PluginLoader.consent(consentDialog.plugin);
-                PluginLoader.setPluginEnabled(consentDialog.plugin.id, true);
-            }
         }
 
         NexusDialog {

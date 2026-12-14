@@ -5,7 +5,6 @@ import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
 import qs.components.controls
-import qs.components.images
 import qs.services
 import "PluginTeam.js" as Team
 import "PluginCapabilities.js" as Capabilities
@@ -74,31 +73,12 @@ StyledRect {
             Layout.fillWidth: true
             spacing: Tokens.spacing.medium
 
-            StyledClippingRect {
-                Layout.preferredWidth: 48
-                Layout.preferredHeight: 48
+            PluginIcon {
                 Layout.alignment: Qt.AlignTop
+                size: 48
                 radius: Tokens.rounding.large
-                color: Colours.palette.m3secondaryContainer
-
-                AnimatedImage {
-                    id: iconImage
-
-                    anchors.fill: parent
-                    source: root.iconUrl
-                    visible: root.iconUrl !== ""
-                    fillMode: Image.PreserveAspectCrop
-                    playing: true
-                }
-
-                MaterialIcon {
-                    anchors.centerIn: parent
-                    text: root.iconText
-                    color: Colours.palette.m3onSecondaryContainer
-                    fontStyle: Tokens.font.icon.builders.medium.weight(Font.Medium).build()
-                    fill: 1
-                    visible: root.iconUrl === "" || iconImage.status !== Image.Ready
-                }
+                iconUrl: root.iconUrl
+                iconText: root.iconText
             }
 
             ColumnLayout {

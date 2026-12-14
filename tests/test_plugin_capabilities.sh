@@ -114,6 +114,43 @@ assert.deepStrictEqual(plugin.shellCompat, { min: "", max: "" }, "and has an emp
 '
 }
 
+test_a_store_row_is_the_same_record_as_an_installed_manifest() {
+    run_manifest '
+const manifest = {
+    id: "p", name: "P", version: "1.0.0", category: "appearance", keywords: ["snow"],
+    license: "MIT", homepage: "https://example.invalid/p", screenshots: ["one.png"],
+    "shell-compat": { min: "2.6.3" }, capabilities: ["network"],
+    author: { name: "ladybug", url: "https://github.com/ladybug-me" }
+};
+const installed = Manifest.normalize(manifest, "/plugins/p", "user", []);
+const row = Manifest.fromIndex(Object.assign({ path: "plugins/p", updated: "2026-12-14T12:00:00Z" }, manifest));
+
+const shared = ["id", "name", "version", "description", "type", "icon", "mediaurl", "keywords",
+    "screenshots", "category", "license", "homepage", "repository", "authorName", "authorUrl",
+    "authorHandle", "official", "restart", "settings", "capabilities", "unknownCapabilities",
+    "shellCompat", "barWidgets", "backgroundWidgets", "menuItems"];
+for (const field of shared)
+    assert.deepStrictEqual(row[field], installed[field], "a store row answers " + field + " the way an installed manifest does");
+
+assert.strictEqual(row.path, "plugins/p", "its path stays relative to the store");
+assert.strictEqual(row.updated, "2026-12-14T12:00:00Z", "and the date it changed is the store own fact");
+assert.strictEqual(row.enabled, false, "a plugin that is not installed is not switched on");
+assert.strictEqual(row.barWidgets.length, 0, "and nothing in it links to a file that is not on disk yet");
+
+assert.strictEqual(Manifest.fromIndex({ version: "1.0.0" }), null, "a row with no id or name is not a record");
+
+const none = Manifest.blank();
+assert.deepStrictEqual(none.capabilities, [], "the empty record a page reads has the same fields as a real one");
+assert.strictEqual(none.type, "", "but claims no type of its own");
+assert.strictEqual(none.shellCompat.min, "");
+'
+
+    assert_file_contains "$STORE" 'Manifest.fromIndex(' \
+        "the store turns each row of the index into the record the pages read"
+    assert_not_contains "$(cat "$STORE")" 'p.pluginId = p.id;' \
+        "instead of patching the fields onto the row by hand"
+}
+
 test_a_menu_entry_has_to_say_what_it_does() {
     run_manifest '
 const plugin = Manifest.normalize({
@@ -159,13 +196,15 @@ test_an_installed_plugin_lands_switched_off() {
 }
 
 test_turning_one_on_asks_first() {
-    assert_file_contains "$PAGE" 'PluginLoader.needsConsent(plugin)' "the list asks before enabling"
-    assert_file_contains "$DETAIL" 'PluginLoader.needsConsent(root.plugin)' "and so does the plugin page"
     assert_file_contains "$DIALOG" 'NexusDialog {' "the question uses the frame every confirmation uses"
     assert_file_contains "$DIALOG" 'qsTr("Turn on %1?")' "and names what it is turning on"
     assert_file_contains "$DIALOG" 'Capabilities.detail(' "listing what each capability means"
     assert_file_contains "$DIALOG" 'It runs inside the shell' "while saying what the declaration is worth"
-    assert_file_contains "$PAGE" 'PluginLoader.consent(consentDialog.plugin)' "an answer that was given is recorded"
+    assert_file_contains "$DIALOG" 'PluginLoader.needsConsent(target)' \
+        "the one place that switches a plugin on asks before it does"
+    assert_file_contains "$DIALOG" 'PluginLoader.consent(root.plugin)' "and records the answer that was given"
+    assert_file_contains "$PAGE" 'consentDialog.enableWithConsent(plugin)' "both pages turn a plugin on through it"
+    assert_file_contains "$DETAIL" 'consentDialog.enableWithConsent(root.plugin)'
 }
 
 test_the_api_refuses_what_was_not_granted() {

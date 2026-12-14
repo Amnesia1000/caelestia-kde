@@ -54,7 +54,7 @@ test_a_plugin_opens_its_own_settings_page() {
     assert_file_contains "$NEXUS_STATE" 'function openPluginDetail(pluginId: string): void' \
         "which is a sub-page, so the back button comes back to the list"
     assert_file_contains "$DETAIL" 'PluginSettingsForm {' "the settings live on that page"
-    assert_file_contains "$DETAIL" 'visible: root.installed && root.plugin.settingsCount > 0' \
+    assert_file_contains "$DETAIL" 'visible: root.installed && root.facts.settingsCount > 0' \
         "and only when the manifest declares any"
     assert_file_not_contains "$PAGE" 'settingsPopup' \
         "the list keeps no second way of opening them"

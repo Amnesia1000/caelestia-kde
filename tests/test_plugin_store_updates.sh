@@ -74,6 +74,10 @@ test_the_branch_is_the_store_s() {
         "the branch a check runs against belongs to the store"
     assert_not_contains "$page" 'storeBranch' \
         "so the page asks the store instead of keeping a second copy of it"
+    assert_contains "$store" 'function rawBaseFor(branch): string' \
+        "and so does the address its files are served from"
+    assert_not_contains "$page" 'raw.githubusercontent.com' \
+        "which no page spells out again"
 }
 
 test_browse_offers_only_what_is_not_installed() {
@@ -85,7 +89,7 @@ test_browse_offers_only_what_is_not_installed() {
         const rows = [];
         for (const plugin of PluginLoader.plugins)' \
         "the installed list belongs to its own tab"
-    assert_contains "$page" 'if (root.installedIds.indexOf(entry.pluginId) !== -1)' \
+    assert_contains "$page" 'if (root.installedIds.indexOf(entry.id) !== -1)' \
         "and the catalogue leaves out what is already installed"
     assert_contains "$page" 'PluginLoader.plugins.map(plugin => plugin.id)' \
         "asking the loader what is installed, not a copy of it that a failed reload can leave stale"

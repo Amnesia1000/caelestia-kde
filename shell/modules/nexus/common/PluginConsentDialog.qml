@@ -14,9 +14,29 @@ NexusDialog {
 
     property var plugin: null
 
+    /// Switching a plugin on owes the answer its capabilities ask for, so every page that
+    /// offers the switch goes through here. Switching one off asks nothing and the pages do
+    /// that themselves.
+    function enableWithConsent(target): void {
+        if (target === null)
+            return;
+        if (PluginLoader.needsConsent(target)) {
+            root.plugin = target;
+            root.open();
+            return;
+        }
+        PluginLoader.setPluginEnabled(target.id, true);
+    }
+
     title: root.plugin === null ? "" : qsTr("Turn on %1?").arg(root.plugin.name)
     message: qsTr("It runs inside the shell, so it can reach anything this session can. It declares these:")
     confirmText: qsTr("Turn on")
+    onConfirmed: {
+        if (root.plugin === null)
+            return;
+        PluginLoader.consent(root.plugin);
+        PluginLoader.setPluginEnabled(root.plugin.id, true);
+    }
 
     Repeater {
         model: root.plugin === null ? [] : root.plugin.capabilities

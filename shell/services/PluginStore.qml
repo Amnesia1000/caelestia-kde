@@ -7,7 +7,6 @@ import Quickshell
 import Quickshell.Io
 import Caelestia
 import Caelestia.Services
-import "../modules/nexus/common/PluginTeam.js" as Team
 import "../modules/nexus/common/PluginManifest.js" as Manifest
 
 Item {
@@ -26,6 +25,10 @@ Item {
     property var updatesAvailable: []
 
     property string branch: "main"
+
+    /// Where the store serves its files from, one folder per branch, so a page linking a
+    /// plugin's icon or a screenshot prefixes the same base the index was read from.
+    readonly property string rawBase: storeRoot.rawBaseFor(storeRoot.branch)
 
     // An update run installs one plugin at a time, because the install process is shared.
     property bool updatingAll: false
@@ -46,10 +49,14 @@ Item {
 
     function entryFor(id): var {
         for (const entry of storeRoot.storePlugins) {
-            if (entry.pluginId === id || entry.id === id)
+            if (entry.id === id)
                 return entry;
         }
         return null;
+    }
+
+    function rawBaseFor(branch): string {
+        return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + branch + "/";
     }
 
     function versionInStore(id): string {
@@ -60,6 +67,15 @@ Item {
     function updatedFor(id): string {
         const entry = storeRoot.entryFor(id);
         return entry === null ? "" : (entry.updated || "");
+    }
+
+    // The version the store has that the installed one is behind, or "" when there is nothing
+    // to move to. The update check and both pages ask this one question.
+    function updateVersionFor(id, installedVersion): string {
+        const version = storeRoot.versionInStore(id);
+        if (version === "" || storeRoot.compareVersions(installedVersion, version) >= 0)
+            return "";
+        return version;
     }
 
     function compareVersions(a, b) {
@@ -85,9 +101,8 @@ Item {
         }
         const updates = [];
         for (const sp of storeRoot.storePlugins) {
-            const id = sp.pluginId || sp.id;
-            if (id && installed[id] !== undefined && compareVersions(installed[id], sp.version) < 0)
-                updates.push(id);
+            if (sp.id && installed[sp.id] !== undefined && storeRoot.updateVersionFor(sp.id, installed[sp.id]) !== "")
+                updates.push(sp.id);
         }
         const previous = updatesAvailable;
         const fresh = updates.filter(id => previous.indexOf(id) === -1);
@@ -108,16 +123,9 @@ Item {
         const queue = [];
         for (let i = 0; i < updatesAvailable.length; i++) {
             const id = updatesAvailable[i];
-            let path = "";
-            let restart = false;
-            for (const sp of storeRoot.storePlugins) {
-                if ((sp.pluginId || sp.id) === id) {
-                    path = sp.path || "";
-                    restart = sp.restart === true || sp.restart === "true";
-                    break;
-                }
-            }
-            queue.push({ id: id, path: path, restart: restart });
+            const entry = storeRoot.entryFor(id);
+            if (entry !== null)
+                queue.push({ id: id, path: entry.path, restart: entry.restart });
         }
         if (queue.length === 0)
             return;
@@ -152,7 +160,7 @@ Item {
         errorMessage = "";
         fetchProc.quiet = quiet === true;
 
-        fetchProc.command = ["curl", "-sfL", "https://raw.githubusercontent.com/caelestia-kde/plugins/" + fetchBranch + "/index.json"];
+        fetchProc.command = ["curl", "-sfL", storeRoot.rawBaseFor(fetchBranch) + "index.json"];
         fetchProc.running = true;
     }
 
@@ -293,25 +301,12 @@ echo "DONE"`;
             } else {
                 try {
                     storeRoot.indexData = JSON.parse(fetchOut.text);
-                    let plugins = storeRoot.indexData.plugins || [];
+                    const rows = storeRoot.indexData.plugins || [];
                     const next = [];
-                    for (let i = 0; i < plugins.length; i++) {
-                        let p = plugins[i];
-                        p.pluginId = p.id;
-                        p.path = p.path || ("plugins/" + p.id);
-                        p.mediaurl = p.mediaurl || "";
-                        p.authorName = p.author ? (p.author.name || "") : "";
-                        p.authorHandle = Team.handleOf(p.author ? (p.author.url || "") : "", p.authorName);
-                        // The index says who publishes what; an index written before it did
-                        // is answered from the handles the shell already carries.
-                        p.official = p.official === true || (p.official === undefined && Team.isMaintainer(p.authorHandle));
-                        p.icon = p.icon || "extension";
-                        p.restart = (p.restart === "true" || p.restart === true);
-                        p.category = typeof p.category === "string" ? p.category : "";
-                        p.updated = typeof p.updated === "string" ? p.updated : "";
-                        p.keywords = Array.isArray(p.keywords) ? p.keywords : [];
-                        p.screenshots = Array.isArray(p.screenshots) ? p.screenshots : [];
-                        next.push(p);
+                    for (let i = 0; i < rows.length; i++) {
+                        const entry = Manifest.fromIndex(rows[i]);
+                        if (entry !== null)
+                            next.push(entry);
                     }
                     storeRoot.storePlugins = next;
                     storeRoot.indexFetched();
