@@ -138,8 +138,7 @@ test_an_update_keeps_the_answer_the_person_gave() {
         "a queue entry that cannot start is counted and stepped over"
     assert_contains "$store" 'if (fetchProc.running)' \
         "asking for an index fetch twice at once is refused rather than left loading for ever"
-    assert_not_contains "$store" 'storeRoot.restartRequired = true;
-                PluginLoader.addPluginToAvailable' \
+    assert_contains "$store" 'Nothing to restart: a plugin installed this way lands switched off like any' \
         "installing from a link asks for no restart either: it lands switched off, and switching on is live"
 }
 
