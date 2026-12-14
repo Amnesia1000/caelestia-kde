@@ -151,6 +151,20 @@ assert.strictEqual(none.shellCompat.min, "");
         "instead of patching the fields onto the row by hand"
 }
 
+test_a_manifest_may_name_its_author_as_a_string() {
+    run_manifest '
+const named = Manifest.normalize({ id: "p", name: "P", author: "0xSolanaceae" }, "/plugins/p", "user", []);
+assert.strictEqual(named.authorName, "0xSolanaceae", "a bare author string is the name the page shows");
+assert.strictEqual(named.authorHandle, "0xsolanaceae", "and the handle provenance is decided from");
+assert.strictEqual(named.official, true, "so a maintainer who signed with a bare name still counts as one");
+
+const stranger = Manifest.normalize({ id: "p", name: "P", author: "Alejandro Di Paola" }, "/plugins/p", "user", []);
+assert.strictEqual(stranger.authorName, "Alejandro Di Paola");
+assert.strictEqual(stranger.authorHandle, "", "a display name is not a handle");
+assert.strictEqual(stranger.official, false);
+'
+}
+
 test_a_menu_entry_has_to_say_what_it_does() {
     run_manifest '
 const plugin = Manifest.normalize({

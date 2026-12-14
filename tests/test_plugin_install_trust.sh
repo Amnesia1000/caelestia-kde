@@ -82,6 +82,28 @@ test_the_installed_plugin_is_the_one_the_row_named() {
         "and a typed URL is checked before it is cloned"
 }
 
+test_a_failed_link_install_says_so_before_it_stops_installing() {
+    if ! command -v python3 >/dev/null 2>&1; then
+        skip_test "python3 is not installed"
+        return 0
+    fi
+
+    local out
+    out="$(python3 - "$STORE" <<'PY'
+import sys
+
+text = open(sys.argv[1], encoding="utf-8").read()
+block = text[text.index("id: sourceProc"):]
+settled = block.find("storeRoot.installError = ")
+stopped = block.find("storeRoot.installing = false;")
+print("ok" if 0 <= settled < stopped else "the flag moves first")
+PY
+)"
+
+    assert_eq "ok" "$out" \
+        "the dialog closes itself when installing goes false, so the error has to be there already"
+}
+
 test_the_person_installing_is_told_what_a_plugin_is() {
     assert_file_contains "$SOURCE_DIALOG" 'A plugin runs inside the shell with the same access as this session.' \
         "the index is not signed, so the trust has to be visible where the choice is made"

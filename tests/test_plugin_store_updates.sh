@@ -93,6 +93,8 @@ test_browse_offers_only_what_is_not_installed() {
         "and the catalogue leaves out what is already installed"
     assert_contains "$page" 'PluginLoader.plugins.map(plugin => plugin.id)' \
         "asking the loader what is installed, not a copy of it that a failed reload can leave stale"
+    assert_contains "$page" 'PluginStore.storePlugins.filter(entry => root.installedIds.indexOf(entry.id) === -1).length' \
+        "and counting the tab from that same list, not the store's total minus every installed plugin"
     assert_not_contains "$page" 'installedPluginIds' \
         "there is one answer to that question"
     assert_contains "$page" 'return Catalog.sort(Catalog.filter(out, root.activeChips), root.sort);' \

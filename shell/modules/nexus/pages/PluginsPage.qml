@@ -22,7 +22,10 @@ PageBase {
 
     readonly property int updateCount: PluginStore.updatesAvailable.length
     readonly property int installedCount: PluginLoader.plugins.length
-    readonly property int availableCount: Math.max(0, PluginStore.storePlugins.length - root.installedCount)
+    // What Browse lists, which is the store's plugins minus the installed ones - not the store's
+    // count minus every installed plugin, since a plugin from a link is installed and nowhere
+    // in the store.
+    readonly property int availableCount: PluginStore.storePlugins.filter(entry => root.installedIds.indexOf(entry.id) === -1).length
 
     readonly property var filters: [
         { key: 0, label: qsTr("Browse"), count: root.availableCount },
@@ -294,7 +297,9 @@ PageBase {
 
         Flow {
             Layout.fillWidth: true
-            visible: root.filter === 0 && root.facetChips.length > 0
+            // A chip narrows a catalogue, so it stays out of the way when there is nothing to
+            // narrow - but never while something is narrowed, or the way back would be hidden.
+            visible: root.filter === 0 && (root.storeRows.length > 0 || root.query !== "" || root.activeChips.length > 0)
             spacing: Tokens.spacing.small
 
             Repeater {

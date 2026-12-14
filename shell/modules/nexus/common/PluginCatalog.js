@@ -116,11 +116,13 @@ function byProvenance(a, b) {
     return byName(a, b);
 }
 
-function updatedMs(entry) {
-    var value = textOf(entry.updated);
-    if (value === "")
+// The date a plugin last changed, in milliseconds, or NaN when there is none to read. A page
+// showing one record passes the date it already read, which is why the text counts too.
+function updatedMs(value) {
+    var stamp = typeof value === "string" ? value : textOf(value && value.updated);
+    if (stamp === "")
         return NaN;
-    var ms = new Date(value).getTime();
+    var ms = new Date(stamp).getTime();
     return isNaN(ms) ? NaN : ms;
 }
 

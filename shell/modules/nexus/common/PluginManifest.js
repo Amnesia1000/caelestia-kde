@@ -195,7 +195,8 @@ function facts(raw, source) {
     for (var g = 0; g < caps.granted.length; g++)
         granted[caps.granted[g]] = true;
 
-    var author = raw.author && typeof raw.author === "object" ? raw.author : {};
+    // A manifest may name its author as a bare string, which is the name and nothing more.
+    var author = raw.author && typeof raw.author === "object" ? raw.author : { name: text(raw.author) };
     var settings = normalizeSettings(raw.settings);
     var from = text(source, "user");
     var authorName = text(author.name);

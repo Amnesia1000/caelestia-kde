@@ -111,4 +111,17 @@ assert.deepStrictEqual(ids(Catalog.sort([{ id: "x", name: "X" }, { id: "y", name
 '
 }
 
+test_a_date_reads_the_same_from_a_record_or_its_text() {
+    run_catalog '
+const when = "2026-12-14T12:00:00Z";
+const ms = Catalog.updatedMs({ updated: when });
+assert.strictEqual(typeof ms, "number", "a record answers with the time it last changed");
+
+assert.strictEqual(Catalog.updatedMs(when), ms, "and so does the date on its own, which is how a page holding one record reads it");
+assert.ok(isNaN(Catalog.updatedMs("")), "no date is not a date");
+assert.ok(isNaN(Catalog.updatedMs({})), "a record with no date is not one either");
+assert.ok(isNaN(Catalog.updatedMs("not a date")), "nor is something that does not read as one");
+'
+}
+
 run_tests

@@ -352,22 +352,24 @@ echo "INSTALLED:$ID:$2/$ID"`;
         stderr: StdioCollector { id: sourceErr }
 
         onExited: (code) => {
-            storeRoot.installing = false;
             if (code !== 0) {
                 const err = (sourceErr.text || sourceOut.text || "").trim().split("\n");
                 storeRoot.installError = err[err.length - 1] || qsTr("Install failed");
                 console.log("PluginStore: source install error:", sourceErr.text, sourceOut.text);
             } else {
                 const match = /INSTALLED:([^:]+):(.+)/.exec(sourceOut.text || "");
-                if (!match) {
+                if (match) {
+                    console.log("PluginStore: source install success for", match[1]);
+                    // Nothing to restart: a plugin installed this way lands switched off like any
+                    // other, and switching one on is live.
+                    PluginLoader.addPluginToAvailable(match[1]);
+                } else {
                     storeRoot.installError = qsTr("Install failed");
-                    return;
                 }
-                console.log("PluginStore: source install success for", match[1]);
-                // Nothing to restart: a plugin installed this way lands switched off like any
-                // other, and switching one on is live.
-                PluginLoader.addPluginToAvailable(match[1]);
             }
+            // Last, because whoever asked is listening for this to stop: the dialog that started
+            // the install closes on it, and what happened has to be settled before that.
+            storeRoot.installing = false;
         }
     }
 
