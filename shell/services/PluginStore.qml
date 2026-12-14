@@ -358,7 +358,8 @@ echo "INSTALLED:$ID:$2/$ID"`;
                     return;
                 }
                 console.log("PluginStore: source install success for", match[1]);
-                storeRoot.restartRequired = true;
+                // Nothing to restart: a plugin installed this way lands switched off like any
+                // other, and switching one on is live.
                 PluginLoader.addPluginToAvailable(match[1]);
             }
         }
