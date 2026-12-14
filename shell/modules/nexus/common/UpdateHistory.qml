@@ -108,7 +108,7 @@ Item {
             kinds.push(qsTr("%1 new").arg(counts.features));
         if (counts.fixes > 0)
             kinds.push(qsTr("%1 fixed").arg(counts.fixes));
-        const other = counts.other + counts.faster;
+        const other = counts.other;
         if (other > 0)
             kinds.push(qsTr("%1 other").arg(other));
         if (kinds.length > 0)

@@ -1,23 +1,32 @@
 #!/usr/bin/env bash
 # caelestia-check-updates - run by a systemd timer: count pending updates and notify.
+# Also the one entry point the shell uses to ask git what is new, through --records.
 export PATH="$HOME/.local/bin:$PATH"
 
-if ! command -v git &> /dev/null; then
-    exit 0
-fi
-
-# Honor the Nexus "check for updates" setting.
-if command -v jq >/dev/null && [ -f "$HOME/.config/caelestia/shell.json" ]; then
-    # Not "// true": jq's alternative operator also replaces false, so the switch could never be turned off.
-    CHECK_UPDATES=$(jq -r '.general.checkUpdates != false' "$HOME/.config/caelestia/shell.json" 2>/dev/null)
-    if [ "$CHECK_UPDATES" = "false" ]; then
-        exit 0
-    fi
-    CHECK_SYSTEM_UPDATES=$(jq -r '.general.checkSystemUpdates != false' "$HOME/.config/caelestia/shell.json" 2>/dev/null)
-    NOTIFY_POLICY=$(jq -r '.general.updates.notifyPolicy // "all"' "$HOME/.config/caelestia/shell.json" 2>/dev/null)
-fi
-
 STATE_CONFIG="$HOME/.config/quickshell/caelestia"
+export CAELESTIA_CONFIG_DIR="$STATE_CONFIG"
+
+RECORDS=0
+RECORDS_BRANCH=""
+RECORDS_SKIP=0
+RECORDS_LIMIT=10
+RECORDS_PERSIST=0
+RECORDS_FIRST=1
+STATE=0
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --records) RECORDS=1 ;;
+        --branch) RECORDS_BRANCH="${2:-}"; shift ;;
+        --skip) RECORDS_SKIP="${2:-0}"; shift ;;
+        --limit) RECORDS_LIMIT="${2:-10}"; shift ;;
+        --persist) RECORDS_PERSIST=1 ;;
+        --more) RECORDS_FIRST=0 ;;
+        --state) STATE=1 ;;
+    esac
+    shift
+done
+
 STATE_HELPER=""
 for candidate in \
     "${CAELESTIA_LIB_DIR:-}/update-state.sh" \
@@ -32,6 +41,99 @@ if [ -n "$STATE_HELPER" ]; then
     # shellcheck disable=SC1090
     . "$STATE_HELPER"
 fi
+
+HISTORY_LIB=""
+for candidate in \
+    "${CAELESTIA_LIB_DIR:-}/update-history.sh" \
+    "$HOME/.local/lib/caelestia/update-history.sh" \
+    "/usr/share/caelestia/scripts/lib/update-history.sh" \
+    "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")/../scripts/lib/update-history.sh"; do
+    if [ -n "$candidate" ] && [ -r "$candidate" ]; then
+        HISTORY_LIB="$candidate"
+        break
+    fi
+done
+if [ -n "$HISTORY_LIB" ]; then
+    # shellcheck disable=SC1090
+    . "$HISTORY_LIB"
+fi
+
+if [ "$STATE" -eq 1 ]; then
+    STATE_BRANCH="main"
+    if command -v update_state_read_branch >/dev/null 2>&1; then
+        STATE_BRANCH="$(update_state_read_branch "$STATE_CONFIG")"
+    fi
+    STATE_COMMIT=""
+    if [ -n "$HISTORY_LIB" ]; then
+        STATE_COMMIT="$(update_history_read_commit)"
+    else
+        STATE_COMMIT="$(cat "$STATE_CONFIG/.current_commit" 2>/dev/null || true)"
+    fi
+    STATE_PACKAGED=0
+    [ -x /usr/bin/caelestia-update ] && STATE_PACKAGED=1
+    printf '%s|%s|%s|%s\n' "$STATE_COMMIT" "$STATE_BRANCH" "$STATE_PACKAGED" \
+        "$(sed -nE 's/^VERSION[[:space:]]*=[[:space:]]*//p' "$STATE_CONFIG/.current_version" 2>/dev/null | head -n 1)"
+    exit 0
+fi
+
+if ! command -v git &> /dev/null; then
+    exit 0
+fi
+
+if [ -z "$HISTORY_LIB" ]; then
+    [ "$RECORDS" -eq 1 ] && echo "FAIL|The update helper is missing from this install"
+    exit 1
+fi
+
+if [ "$RECORDS" -eq 1 ]; then
+    if [ -z "$RECORDS_BRANCH" ]; then
+        if command -v update_state_read_branch >/dev/null 2>&1; then
+            RECORDS_BRANCH="$(update_state_read_branch "$STATE_CONFIG")"
+        else
+            RECORDS_BRANCH="main"
+        fi
+    fi
+    update_history_records "$RECORDS_BRANCH" "$RECORDS_SKIP" "$RECORDS_LIMIT" "$RECORDS_PERSIST" "$RECORDS_FIRST"
+    exit $?
+fi
+
+# Honor the Nexus "check for updates" setting.
+if command -v jq >/dev/null && [ -f "$HOME/.config/caelestia/shell.json" ]; then
+    # Not "// true": jq's alternative operator also replaces false, so the switch could never be turned off.
+    CHECK_UPDATES=$(jq -r '.general.checkUpdates != false' "$HOME/.config/caelestia/shell.json" 2>/dev/null)
+    if [ "$CHECK_UPDATES" = "false" ]; then
+        exit 0
+    fi
+    CHECK_SYSTEM_UPDATES=$(jq -r '.general.checkSystemUpdates != false' "$HOME/.config/caelestia/shell.json" 2>/dev/null)
+    NOTIFY_POLICY=$(jq -r '.general.updates.notifyPolicy // "all"' "$HOME/.config/caelestia/shell.json" 2>/dev/null)
+fi
+
+# No interactive prompts, and a timeout so a hung network cannot stall the timer.
+export GIT_TERMINAL_PROMPT=0
+
+if command -v update_state_read_branch >/dev/null 2>&1; then
+    BRANCH="$(update_state_read_branch "$STATE_CONFIG")"
+else
+    BRANCH="main"
+fi
+
+# --exit-code makes git report 2 when no ref matches; every other status is the query
+# itself failing (offline, DNS, timeout). Only "the branch is gone" may rewrite the user's
+# stored choice, or a laptop that is briefly offline silently moves itself to main.
+ls_status=0
+update_history_probe_branch "$BRANCH" || ls_status=$?
+if [ "$ls_status" -eq 2 ]; then
+    echo "[WARN] Branch '$BRANCH' does not exist on the remote; falling back to main." >&2
+    BRANCH="main"
+    if command -v update_state_set_branch >/dev/null 2>&1; then
+        update_state_set_branch "$STATE_CONFIG" "$BRANCH" || true
+    fi
+fi
+
+_localCommit="$(update_history_read_commit)"
+CAELESTIA_PENDING=0
+CAELESTIA_NEWEST=""
+CAELESTIA_NEWEST_COMMIT=""
 
 # A merge subject names the branch it came from, which says nothing in a toast.
 newest_title() { # <subject>
@@ -57,69 +159,13 @@ close_notification() { # <id>
     fi
 }
 
-if command -v update_state_read_branch >/dev/null 2>&1; then
-    BRANCH="$(update_state_read_branch "$STATE_CONFIG")"
-else
-    BRANCH="main"
-fi
-
-# No interactive prompts, and a timeout so a hung network cannot stall the timer.
-export GIT_TERMINAL_PROMPT=0
-GIT_TIMEOUT=30
-
-# --exit-code makes git report 2 when no ref matches; every other status is the query
-# itself failing (offline, DNS, timeout). Only "the branch is gone" may rewrite the user's
-# stored choice, or a laptop that is briefly offline silently moves itself to main.
-ls_status=0
-timeout ${GIT_TIMEOUT} git ls-remote --exit-code --heads https://github.com/caelestia-kde/caelestia.git "$BRANCH" >/dev/null 2>&1 || ls_status=$?
-if [ "$ls_status" -eq 2 ]; then
-    echo "[WARN] Branch '$BRANCH' does not exist on the remote; falling back to main." >&2
-    BRANCH="main"
-    if command -v update_state_set_branch >/dev/null 2>&1; then
-        update_state_set_branch "$STATE_CONFIG" "$BRANCH" || true
-    fi
-fi
-
-if command -v update_state_read_commit >/dev/null 2>&1; then
-    _localCommit="$(update_state_read_commit "$STATE_CONFIG")"
-else
-    _localCommit="$(cat "$STATE_CONFIG/.current_commit" 2>/dev/null)"
-fi
-CAELESTIA_PENDING=0
-CAELESTIA_NEWEST=""
-CAELESTIA_NEWEST_COMMIT=""
-
-# The bare clone both counts are taken from. It is a cache of the upstream history, so it
-# lives with the other cached state rather than anywhere the user owns directly.
-REPO="$HOME/.cache/caelestia-kde/upstream.git"
-
-installed_version() {
-    local version=""
-    if [ -f "$STATE_CONFIG/.current_version" ]; then
-        version="$(sed -nE 's/^VERSION[[:space:]]*=[[:space:]]*([A-Za-z0-9._-]+).*/\1/p' "$STATE_CONFIG/.current_version" | head -n 1)"
-    fi
-    if [ -z "$version" ] && [ -n "$_localCommit" ] && [ -d "$REPO" ]; then
-        version="$(git -C "$REPO" describe --tags --abbrev=0 "$_localCommit" 2>/dev/null || true)"
-    fi
-    if [ -z "$version" ]; then
-        local libdir="${CAELESTIA_LIB_DIR:-/usr/lib/caelestia}"
-        if [ -x "$libdir/version" ]; then
-            version="$("$libdir/version" -s 2>/dev/null | awk '{ sub(/,/, "", $2); print $2 }')"
-        fi
-    fi
-    printf '%s' "${version#v}"
-}
-
 if [ "$BRANCH" = "main" ]; then
-    if [ ! -d "$REPO" ]; then
-        timeout ${GIT_TIMEOUT} git clone --bare --filter=blob:none https://github.com/caelestia-kde/caelestia.git "$REPO" >/dev/null 2>&1 || true
-    fi
-    timeout ${GIT_TIMEOUT} git -C "$REPO" fetch --tags --force origin >/dev/null 2>&1 || true
+    update_history_sync main 1 || true
 
-    INSTALLED_VERSION="$(installed_version)"
+    INSTALLED_VERSION="$(update_history_installed_version)"
     TAGS=""
-    if [ -n "$INSTALLED_VERSION" ]; then
-        TAGS="$(git -C "$REPO" for-each-ref --sort=-creatordate --format='%(refname:short)' 'refs/tags/v*' 2>/dev/null | sed 's/^v//' || true)"
+    if [ -n "$INSTALLED_VERSION" ] && [ "$INSTALLED_VERSION" != "unknown" ]; then
+        TAGS="$(git --git-dir="$(update_history_repo)" for-each-ref --sort=-creatordate --format='%(refname:short)' 'refs/tags/v*' 2>/dev/null | sed 's/^v//' || true)"
     fi
     if [ -n "$TAGS" ]; then
         CAELESTIA_NEWEST="$(printf '%s\n' "$TAGS" | sed -n '1p')"
@@ -129,24 +175,15 @@ if [ "$BRANCH" = "main" ]; then
         ')"
     fi
 elif [ -n "$_localCommit" ]; then
-    if [ ! -d "$REPO" ]; then
-        timeout ${GIT_TIMEOUT} git clone --bare --filter=blob:none https://github.com/caelestia-kde/caelestia.git "$REPO" >/dev/null 2>&1 || true
-    else
-        timeout ${GIT_TIMEOUT} git -C "$REPO" fetch --force origin "$BRANCH:$BRANCH" >/dev/null 2>&1 || true
-    fi
+    update_history_sync "$BRANCH" 0 || true
 
-    # Count exactly what the Nexus updates page counts (ancestor-gated
-    # rev-list): a commit-date filter made this timer disagree with the GUI
-    # whenever a commit's date did not match its position in the history
-    # (rebases, carried patches), and a diverged or unknown local commit
-    # must not make every branch commit look new either. Issue #565.
-    if git -C "$REPO" merge-base --is-ancestor "${_localCommit}" "${BRANCH}" 2>/dev/null; then
-        CAELESTIA_PENDING=$(git -C "$REPO" rev-list --count "${_localCommit}..${BRANCH}" 2>/dev/null || echo 0)
-    else
-        CAELESTIA_PENDING=0
-    fi
+    # Counted by the same ancestor-gated rule the Nexus updates page uses: a commit-date
+    # filter made this timer disagree with the GUI whenever a commit's date did not match
+    # its position in the history (rebases, carried patches), and a diverged or unknown
+    # local commit must not make every branch commit look new either. Issue #565.
+    CAELESTIA_PENDING="$(update_history_pending "$_localCommit" "$BRANCH")"
 
-    CAELESTIA_NEWEST_COMMIT="$(newest_title "$(git -C "$REPO" log -1 --format='%s' "${BRANCH}" 2>/dev/null || true)")"
+    CAELESTIA_NEWEST_COMMIT="$(newest_title "$(update_history_newest_subject "$BRANCH")")"
 fi
 
 SYSTEM_PENDING=0
@@ -185,23 +222,14 @@ if [ -f "$CACHE_FILE" ]; then
     read -r OLD_C OLD_S < "$CACHE_FILE"
 fi
 
-has_security_marker() {
-    local body=""
-    if [ "$BRANCH" = "main" ] && [ -n "$CAELESTIA_NEWEST" ]; then
-        body="$(git -C "$REPO" log -1 --format=%B "$CAELESTIA_NEWEST" 2>/dev/null || true)"
-    elif [ -n "${_localCommit:-}" ]; then
-        body="$(git -C "$REPO" log --format=%B "${_localCommit}..${BRANCH}" 2>/dev/null || true)"
-    fi
-    printf '%s' "$body" | grep -qiE 'cve-[0-9]+|security'
-}
-
 NOTIFY_POLICY="${NOTIFY_POLICY:-all}"
 if [ "$NOTIFY_POLICY" = "quiet" ]; then
     mkdir -p "$(dirname "$CACHE_FILE")"
     echo "$CAELESTIA_PENDING $SYSTEM_PENDING" > "$CACHE_FILE"
     exit 0
 fi
-if [ "$NOTIFY_POLICY" = "security" ] && [ "$CAELESTIA_PENDING" -gt 0 ] && [ "$SYSTEM_PENDING" -eq 0 ] && ! has_security_marker; then
+if [ "$NOTIFY_POLICY" = "security" ] && [ "$CAELESTIA_PENDING" -gt 0 ] && [ "$SYSTEM_PENDING" -eq 0 ] \
+    && ! update_history_security_marker "$_localCommit" "$BRANCH" "$CAELESTIA_NEWEST"; then
     mkdir -p "$(dirname "$CACHE_FILE")"
     echo "$CAELESTIA_PENDING $SYSTEM_PENDING" > "$CACHE_FILE"
     exit 0

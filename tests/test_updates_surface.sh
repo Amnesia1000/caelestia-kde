@@ -8,7 +8,9 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 COMMON="$REPO_ROOT/shell/modules/nexus/common"
 MODEL="$COMMON/updateModel.js"
+RECORDS="$COMMON/updateRecords.js"
 CHECKER="$REPO_ROOT/shell/services/UpdateChecker.qml"
+HISTORY_LIB="$REPO_ROOT/scripts/lib/update-history.sh"
 STATUS="$REPO_ROOT/shell/services/UpdateStatus.qml"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/UpdatesPage.qml"
 HISTORY="$COMMON/UpdateHistory.qml"
@@ -321,12 +323,51 @@ for (const entry of [releases[0], commits[0]])
 }
 
 test_a_failed_check_is_not_reported_as_uptodate() {
-    assert_file_contains "$CHECKER" 'FAIL|GitHub is unreachable' \
+    assert_file_contains "$HISTORY_LIB" 'FAIL|None of the update channels exist upstream' \
         "the check has to be able to say it could not reach GitHub"
+    assert_file_contains "$CHECKER" 'root.checkError = state.error' \
+        "and the page has to read that answer"
     assert_file_contains "$CHECKER" 'if (root.checkError === "")' \
         "only a check that answered may advance lastCheckSuccessMs"
     assert_file_contains "$CHECKER" 'root.lastCheckSuccessMs = Date.now()' \
         "the last success is what the failure notice reports"
+}
+
+test_the_check_has_one_owner() {
+    # Two implementations of "what is new" drifted apart once already (#565). The shell
+    # asks git; the QML only parses what it is told.
+    assert_file_not_contains "$CHECKER" 'ls-remote' "the service no longer talks to git itself"
+    assert_file_not_contains "$CHECKER" 'for-each-ref' "nor walks refs"
+    assert_file_not_contains "$CHECKER" 'rev-list' "nor counts commits"
+    assert_file_contains "$CHECKER" 'caelestia-check-updates' "it asks the one script that does"
+    assert_file_contains "$HISTORY_LIB" 'update_history_records()' "which owns the record stream"
+    assert_file_contains "$REPO_ROOT/src/bin/caelestia-check-updates" 'update_history_records' \
+        "and prints it for the shell"
+    assert_file_contains "$HISTORY_LIB" 'upstream.git' "behind one clone shared with the timer"
+}
+
+test_the_paged_history_is_parsed_like_the_first_page() {
+    check_js "a page of commits keeps its files and pull requests" "$RECORDS" "Records" "
+const text = [
+    'BRANCHES|main,dev',
+    'COMMIT\u001faaa\u001faaa\u001ffeat: one\u001fSolanaceae\u001f2025-12-01T10:00:00+00:00\u001fparent',
+    'PATH\tshell/modules/bar/Bar.qml',
+    'COMMIT\u001fbbb\u001fbbb\u001fMerge pull request #7 from x/feat/two\u001fSolanaceae\u001f2025-12-02T10:00:00+00:00\u001fa b',
+    'PRCOUNT\u001fbbb\u001f1',
+    'PRCHILD\u001fbbb\u001fccc\u001ffeat: two\u001fSolanaceae',
+    'MPATH\tbbb\tshell/modules/dock/Dock.qml',
+    'MFILECOUNT\u001fbbb\u001f4',
+    'MORE|1'
+].join('\n');
+const page = Records.parseMore(text);
+assert.strictEqual(page.commitCount, 2);
+assert.strictEqual(page.commits[0].files.length, 1, 'a plain commit keeps the path it touched');
+assert.strictEqual(page.commits[1].isMerge, true);
+assert.strictEqual(page.commits[1].childCount, 1, 'the landed commit is counted');
+assert.strictEqual(page.commits[1].children[0].subject, 'feat: two');
+assert.strictEqual(page.commits[1].fileCount, 4, 'the merge keeps the count of the whole diff');
+assert.strictEqual(page.hasMore, true);
+"
 }
 
 test_a_manual_check_ignores_the_periodic_setting() {
@@ -600,47 +641,27 @@ test_build_shell_does_not_download_wallpapers() {
 check_checker_output() {
     local message="$1" fixture="$2" script="$3" out dir
     dir="$(new_tmpdir)"
-    cat > "$dir/run.js" <<'NODE'
+    cat > "$dir/run.cjs" <<'NODE'
 const fs = require("fs");
-const src = fs.readFileSync(process.env.CHECKER_FILE, "utf8");
-const lines = src.split("\n");
-const start = lines.findIndex(l => l.includes('root.availableBranches = ["main", "dev"];'));
-const catchAt = lines.findIndex((l, i) => i > start && l.includes("} catch(e) {"));
-let tryAt = -1;
-for (let i = start - 1; i >= 0; i--) {
-    if (/^\s*try \{\s*$/.test(lines[i])) {
-        tryAt = i;
-        break;
-    }
-}
-if (start < 0 || catchAt < 0 || tryAt < 0) {
-    console.log("parse block not found in UpdateChecker.qml");
-    process.exit(1);
-}
-const body = lines.slice(tryAt, catchAt + 3).join("\n");
+const assert = require("assert");
+const source = fs.readFileSync(process.env.RECORDS_FILE, "utf8").replace(/^\.pragma library[^\n]*\n/, "");
+const mod = { exports: {} };
+new Function("module", "exports", source + "\nmodule.exports = { parse, parseMore };")(mod, mod.exports);
+
+const state = mod.exports.parse(fs.readFileSync(process.env.FIXTURE, "utf8"));
 const root = {
-    checkError: "",
-    currentBranch: "main",
-    availableBranches: [],
-    availableVersions: [],
-    previousVersion: "unknown",
-    currentVersion: "unknown",
-    commits: [],
-    installedCommitHash: "",
-    devCommitOffset: 0,
-    hasMoreCommits: false,
-    pendingCount: 0,
-    hasUpdate: false,
-    versionSummaryMode: false
+    commits: state.commits,
+    availableVersions: state.versions,
+    hasUpdate: state.hasUpdate,
+    versionSummaryMode: state.versionMode,
+    pendingCount: state.pendingCount,
+    installedCommitHash: state.installedHash,
+    error: state.error
 };
-const qsTr = s => s;
-const Qt = { locale: () => ({}) };
-const Locale = { ShortFormat: 0 };
-const text = fs.readFileSync(process.env.FIXTURE, "utf8");
-new Function("root", "qsTr", "Qt", "Locale", "text", "assert", body + "\n" + process.env.TEST_SCRIPT)(root, qsTr, Qt, Locale, text, require("assert"));
+new Function("root", "assert", process.env.TEST_SCRIPT)(root, assert);
 console.log("ok");
 NODE
-    out="$(CHECKER_FILE="$CHECKER" FIXTURE="$fixture" TEST_SCRIPT="$script" node "$dir/run.js" 2>&1)"
+    out="$(RECORDS_FILE="$RECORDS" FIXTURE="$fixture" TEST_SCRIPT="$script" node "$dir/run.cjs" 2>&1)"
     [[ "$out" == "ok" ]] || fail_with_output "$message" "$out"
     rm -rf "$dir"
 }
@@ -671,7 +692,7 @@ assert.strictEqual(root.hasUpdate, true);
 }
 
 test_the_release_distance_strips_the_tag_prefix() {
-    assert_file_contains "$CHECKER" 'sub(/^v/, "", tag)' \
+    assert_file_contains "$HISTORY_LIB" 'sub(/^v/, "", tag)' \
         "the tag distance has to compare the normalized version with the tag"
 }
 
