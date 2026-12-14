@@ -52,7 +52,7 @@ Item {
     }
 
     function versionInStore(id): string {
-        const entry = root.entryFor(id);
+        const entry = storeRoot.entryFor(id);
         return entry === null ? "" : (entry.version || "");
     }
 

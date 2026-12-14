@@ -180,4 +180,32 @@ test_a_plugin_can_add_a_menu_entry() {
         "the menu editor says which entries came from a plugin"
 }
 
+test_every_qml_file_uses_the_id_it_declares() {
+    # A file that says `root.` while its id is something else compiles, passes every static
+    # check in this repo, and then throws "root is not defined" the moment the shell loads it.
+    if ! command -v python3 >/dev/null 2>&1; then
+        skip_test "python3 is not available"
+        return 0
+    fi
+
+    local out
+    out="$(python3 - "$REPO_ROOT/shell" <<'PY'
+import pathlib
+import re
+import sys
+
+bad = []
+for path in pathlib.Path(sys.argv[1]).rglob("*.qml"):
+    text = path.read_text(encoding="utf-8", errors="replace")
+    for name in ("root", "pluginLoader", "storeRoot"):
+        if re.search(r"\b" + name + r"\.", text) and not re.search(r"(?m)^\s*id:\s*" + name + r"\b", text):
+            bad.append(f"{path}: uses '{name}.' but declares no such id")
+print("\n".join(bad))
+PY
+)"
+    if [[ -n "${out//[$'\n']/}" ]]; then
+        fail "a QML file references an id it never declares: $out"
+    fi
+}
+
 run_tests

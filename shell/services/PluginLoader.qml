@@ -10,7 +10,7 @@ import "../modules/nexus/common/PluginManifest.js" as Manifest
 import "../modules/nexus/common/PluginCapabilities.js" as Capabilities
 
 Item {
-    id: pluginLoader
+    id: root
 
     readonly property bool safeMode: Quickshell.env("CAELESTIA_SAFE_MODE") === "1"
 
@@ -317,7 +317,7 @@ Item {
     }
 
     Repeater {
-        model: pluginLoader.discovered
+        model: root.discovered
 
         delegate: FileView {
             id: manifestFile
@@ -335,15 +335,15 @@ Item {
                 } catch (error) {
                     failure = "" + error;
                 }
-                pluginLoader._report(manifestFile.modelData, parsed, failure);
+                root._report(manifestFile.modelData, parsed, failure);
             }
-            onLoadFailed: pluginLoader._report(manifestFile.modelData, null, "no readable metadata.json")
+            onLoadFailed: root._report(manifestFile.modelData, null, "no readable metadata.json")
         }
     }
 
     IpcHandler {
         function count(): string {
-            return pluginLoader.enabledCount.toString()
+            return root.enabledCount.toString()
         }
 
         target: "plugins"
