@@ -25,7 +25,8 @@ Item {
     readonly property int enabledCount: root.plugins.filter(plugin => plugin.enabled && (plugin.type === "quickshell" || plugin.type === "kwineffect")).length
 
     property var _byPath: ({})
-    property int _reports: 0
+    property var _resolved: ({})
+    property bool _reloadPending: false
 
     property Settings pluginSettings: Settings {
         property var disabledPlugins: []
@@ -76,7 +77,7 @@ Item {
 
     function _reset(): void {
         root._byPath = ({});
-        root._reports = 0;
+        root._resolved = ({});
     }
 
     function _track(records): void {
@@ -86,14 +87,21 @@ Item {
             root.rebuild();
     }
 
+    // Counted by path rather than by a running total: a report can arrive twice (a delegate is
+    // rebuilt while its predecessor is still reading) and a total would either rebuild early or
+    // never, which leaves the page loading for ever.
     function _report(record, parsed, failure): void {
-        root._reports++;
+        if (root._resolved[record.path] === true)
+            return;
+        root._resolved[record.path] = true;
+
         const entry = parsed === null ? null : Manifest.normalize(parsed, record.path, record.source, root.pluginSettings.disabledPlugins || []);
         if (entry !== null)
             root._byPath[record.path] = entry;
         else
             console.log("Plugin manifest rejected:", record.path, failure);
-        if (root._reports >= root.discovered.length)
+
+        if (root.discovered.every(item => root._resolved[item.path] === true))
             root.rebuild();
     }
 
@@ -280,31 +288,27 @@ Item {
         root.pluginsReloaded();
     }
 
-    // The store hands over a folder it has just unpacked. Re-reading the discovered list is
-    // what installs it, so there is no second way of parsing a manifest. It lands switched
-    // off: unpacking a plugin is not the same as agreeing to run it.
-    function addPluginToAvailable(id, path, source): void {
-        let disabled = (root.pluginSettings.disabledPlugins || []).slice();
-        if (disabled.indexOf(id) === -1)
-            disabled.push(id);
-        root.pluginSettings.disabledPlugins = disabled;
-
-        if (root.discovered.some(record => record.path === path)) {
-            root.loadPlugins();
-            return;
-        }
-        root._track(root.discovered.concat([{
-            id: id,
-            path: path,
-            source: source
-        }]));
+    // The store hands over a folder it has just written. Re-reading the discovered list is what
+    // installs it, so there is no second way of parsing a manifest. A first install lands
+    // switched off: unpacking a plugin is not the same as agreeing to run it. An update replaces
+    // the files of a plugin the person already answered for, so their answer is left alone.
+    function addPluginToAvailable(id): void {
+        const known = root.pluginById(id) !== null;
+        root.pluginSettings.disabledPlugins = Manifest.disabledAfterInstall(root.pluginSettings.disabledPlugins || [], id, known);
+        root.loadPlugins();
     }
 
     function loadPlugins(): void {
         if (root.safeMode)
             console.warn("Caelestia safe mode: plugins are not loaded; installed plugins can still be disabled in settings.");
+        // Asking to load while a load is running used to be dropped, and the drop is invisible:
+        // the process that was meant to finish it had already been started, so `loaded` stayed
+        // false and the page kept its placeholders. Remember the request instead.
+        if (listProcess.running) {
+            root._reloadPending = true;
+            return;
+        }
         root.loaded = false;
-        root.plugins = [];
         root._reset();
         listProcess.running = true;
     }
@@ -325,13 +329,17 @@ Item {
             if (code !== 0) {
                 console.log("list-plugins.sh exited with code:", code, listErr.text);
                 root._track([]);
-                return;
+            } else {
+                try {
+                    root._track(JSON.parse(listOut.text));
+                } catch (error) {
+                    console.log("Error parsing plugin list:", error);
+                    root._track([]);
+                }
             }
-            try {
-                root._track(JSON.parse(listOut.text));
-            } catch (error) {
-                console.log("Error parsing plugin list:", error);
-                root._track([]);
+            if (root._reloadPending) {
+                root._reloadPending = false;
+                Qt.callLater(root.loadPlugins);
             }
         }
     }
@@ -339,25 +347,33 @@ Item {
     Repeater {
         model: root.discovered
 
-        delegate: FileView {
-            id: manifestFile
+        delegate: Item {
+            id: manifestSlot
 
             required property var modelData
 
-            path: modelData.path + "/metadata.json"
-            printErrors: false
+            visible: false
+            width: 0
+            height: 0
 
-            onLoaded: {
-                let parsed = null;
-                let failure = "";
-                try {
-                    parsed = JSON.parse(manifestFile.text());
-                } catch (error) {
-                    failure = "" + error;
+            FileView {
+                id: manifestFile
+
+                path: manifestSlot.modelData.path + "/metadata.json"
+                printErrors: false
+
+                onLoaded: {
+                    let parsed = null;
+                    let failure = "";
+                    try {
+                        parsed = JSON.parse(manifestFile.text());
+                    } catch (error) {
+                        failure = "" + error;
+                    }
+                    root._report(manifestSlot.modelData, parsed, failure);
                 }
-                root._report(manifestFile.modelData, parsed, failure);
+                onLoadFailed: root._report(manifestSlot.modelData, null, "no readable metadata.json")
             }
-            onLoadFailed: root._report(manifestFile.modelData, null, "no readable metadata.json")
         }
     }
 

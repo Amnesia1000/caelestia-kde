@@ -37,14 +37,22 @@ PageBase {
 
     readonly property string remoteBase: "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + "/"
     readonly property int updateCount: PluginStore.updatesAvailable.length
-    readonly property bool pending: !PluginLoader.loaded || (PluginStore.loading && PluginStore.storePlugins.count === 0)
+    readonly property int installedCount: PluginLoader.plugins.length
+    readonly property int availableCount: Math.max(0, PluginStore.storePlugins.count - root.installedCount)
 
+    readonly property var installedIds: PluginLoader.plugins.map(plugin => plugin.id)
 
-    readonly property var installedRows: PluginLoader.plugins.filter(plugin => {
-        if (root.filter === 2 && PluginStore.updatesAvailable.indexOf(plugin.id) === -1)
-            return false;
-        return root.pluginMatches(plugin);
-    }).sort(root.byProvenance)
+    // Browse is the catalogue: what can be installed that is not installed already. Installed
+    // plugins belong to the Installed tab, and only the ones with an update to the Updates tab.
+    readonly property var installedRows: {
+        if (root.filter === 0)
+            return [];
+        return PluginLoader.plugins.filter(plugin => {
+            if (root.filter === 2 && PluginStore.updatesAvailable.indexOf(plugin.id) === -1)
+                return false;
+            return root.pluginMatches(plugin);
+        }).sort(root.byProvenance);
+    }
 
     readonly property var storeRows: {
         if (root.filter !== 0)
@@ -52,7 +60,7 @@ PageBase {
         const out = [];
         for (let i = 0; i < PluginStore.storePlugins.count; i++) {
             const entry = PluginStore.storePlugins.get(i);
-            if (PluginStore.installedPluginIds.indexOf(entry.pluginId) !== -1)
+            if (root.installedIds.indexOf(entry.pluginId) !== -1)
                 continue;
             if (!root.storeMatches(entry))
                 continue;
@@ -60,6 +68,11 @@ PageBase {
         }
         return out.sort(root.byProvenance);
     }
+
+    readonly property bool hasRows: root.installedRows.length > 0 || root.storeRows.length > 0
+    // Only when there is nothing to show yet. A reload that follows an update keeps the rows
+    // that are already there, so its placeholders cannot be left behind on the page.
+    readonly property bool pending: !root.hasRows && (!PluginLoader.loaded || PluginStore.loading)
 
     function byProvenance(a, b): int {
         if (!!a.official !== !!b.official)
@@ -152,8 +165,10 @@ PageBase {
                 delegate: ToggleButton {
                     required property var modelData
 
+                    readonly property int count: modelData.key === 0 ? root.availableCount : (modelData.key === 1 ? root.installedCount : root.updateCount)
+
                     Layout.fillWidth: true
-                    label: modelData.key === 2 && root.updateCount > 0 ? qsTr("Updates (%1)").arg(root.updateCount) : modelData.label
+                    label: count > 0 ? qsTr("%1 (%2)").arg(modelData.label).arg(count) : modelData.label
                     icon: modelData.icon
                     toggled: root.filter === modelData.key
                     onClicked: root.filter = modelData.key
@@ -173,7 +188,7 @@ PageBase {
         }
 
         Repeater {
-            model: root.pending ? Math.max(0, 2 + (root.filter === 2 ? 0 : 1)) : 0
+            model: root.pending ? (root.filter === 2 ? 2 : 3) : 0
 
             delegate: StyledRect {
                 Layout.fillWidth: true
@@ -219,7 +234,7 @@ PageBase {
         SettingsSection {
             Layout.fillWidth: true
             visible: root.storeRows.length > 0
-            title: qsTr("From the store")
+            title: qsTr("Available to install")
 
             Repeater {
                 model: root.storeRows
@@ -260,9 +275,9 @@ PageBase {
 
                 MaterialIcon {
                     Layout.alignment: Qt.AlignTop
-                    text: PluginStore.error ? "error" : "extension_off"
+                    text: PluginStore.error && root.filter === 0 ? "error" : "extension_off"
                     fontStyle: Tokens.font.icon.large
-                    color: PluginStore.error ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                    color: PluginStore.error && root.filter === 0 ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
                 }
 
                 ColumnLayout {
@@ -271,7 +286,17 @@ PageBase {
 
                     StyledText {
                         Layout.fillWidth: true
-                        text: PluginStore.error ? qsTr("The store could not be reached") : (root.query !== "" ? qsTr("Nothing matches %1").arg(root.query) : root.filter === 2 ? qsTr("Everything is up to date") : qsTr("No plugins installed"))
+                        text: {
+                            if (root.query !== "")
+                                return qsTr("Nothing matches %1").arg(root.query);
+                            if (PluginStore.error && root.filter === 0)
+                                return qsTr("The store could not be reached");
+                            if (root.filter === 0)
+                                return qsTr("Everything in the store is installed");
+                            if (root.filter === 1)
+                                return qsTr("No plugins installed");
+                            return qsTr("Everything is up to date");
+                        }
                         font: Tokens.font.title.medium
                         color: Colours.palette.m3onSurface
                         wrapMode: Text.Wrap
@@ -279,7 +304,7 @@ PageBase {
 
                     StyledText {
                         Layout.fillWidth: true
-                        visible: PluginStore.error
+                        visible: PluginStore.error && root.filter === 0
                         text: PluginStore.errorMessage
                         font: NexusStyle.secondaryFont
                         color: Colours.palette.m3onSurfaceVariant
@@ -288,7 +313,7 @@ PageBase {
                 }
 
                 TextButton {
-                    visible: PluginStore.error
+                    visible: PluginStore.error && root.filter === 0
                     text: qsTr("Try again")
                     type: TextButton.Tonal
                     onClicked: PluginStore.fetchIndex(PluginStore.branch)
@@ -298,7 +323,7 @@ PageBase {
 
         SettingsSection {
             Layout.fillWidth: true
-            visible: root.filter !== 2
+            visible: root.filter === 0
             title: qsTr("Install from source")
 
             TextFieldRow {

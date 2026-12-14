@@ -118,7 +118,11 @@ test_consent_is_remembered_against_the_capabilities_given() {
 test_an_installed_plugin_lands_switched_off() {
     assert_file_contains "$LOADER" 'unpacking a plugin is not the same as agreeing to run it' \
         "installing is separated from running"
-    assert_file_contains "$LOADER" 'disabled.push(id)' "so a fresh install is recorded as disabled"
+    assert_file_contains "$LOADER" 'Manifest.disabledAfterInstall(root.pluginSettings.disabledPlugins || [], id, known)' \
+        "so a fresh install is recorded as disabled"
+    assert_file_contains "$MANIFEST" 'if (known)
+        return list;' \
+        "while an update leaves the answer the person already gave alone"
 }
 
 test_turning_one_on_asks_first() {
@@ -246,6 +250,23 @@ const plugin = Manifest.normalize({
 }, "/plugins/p", "user", []);
 assert.strictEqual(plugin.official, true, "a manifest carries the answer, so no page has to work it out");
 assert.strictEqual(plugin.authorHandle, "ladybug-me", "and the handle it was decided from");
+'
+}
+
+test_installing_leaves_it_off_but_updating_does_not() {
+    run_manifest '
+const fresh = Manifest.disabledAfterInstall([], "cat", false);
+assert.deepStrictEqual(fresh, ["cat"], "a first install lands switched off");
+
+const updated = Manifest.disabledAfterInstall(["other"], "cat", true);
+assert.deepStrictEqual(updated, ["other"], "an update leaves the answer the person gave alone");
+
+const already = Manifest.disabledAfterInstall(["cat"], "cat", false);
+assert.deepStrictEqual(already, ["cat"], "and a plugin that was already off is not listed twice");
+
+const original = ["a"];
+Manifest.disabledAfterInstall(original, "b", false);
+assert.deepStrictEqual(original, ["a"], "the list it was handed is not written to");
 '
 }
 

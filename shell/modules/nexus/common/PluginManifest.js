@@ -139,6 +139,18 @@ function settingsByGroup(settings) {
     return groups;
 }
 
+// Installing a plugin is not agreeing to run it, so a first install lands switched off. An
+// update replaces the files of a plugin the person already answered for, and turning it off
+// again would answer for them.
+function disabledAfterInstall(disabled, id, known) {
+    var list = (disabled || []).slice();
+    if (known)
+        return list;
+    if (list.indexOf(id) === -1)
+        list.push(id);
+    return list;
+}
+
 // One manifest in, one shape out. Every field is always present, so no consumer has to guard
 // for a field this particular plugin happened to leave out.
 function normalize(raw, path, source, disabled) {

@@ -76,6 +76,67 @@ test_the_branch_is_the_store_s() {
         "so the page asks the store instead of keeping a second copy of it"
 }
 
+test_browse_offers_only_what_is_not_installed() {
+    local page
+    page="$(cat "$PAGE")"
+
+    assert_contains "$page" 'if (root.filter === 0)
+            return [];
+        return PluginLoader.plugins.filter' \
+        "the installed list belongs to its own tab"
+    assert_contains "$page" 'if (root.installedIds.indexOf(entry.pluginId) !== -1)' \
+        "and the catalogue leaves out what is already installed"
+    assert_contains "$page" 'PluginLoader.plugins.map(plugin => plugin.id)' \
+        "asking the loader what is installed, not a copy of it that a failed reload can leave stale"
+    assert_not_contains "$page" 'installedPluginIds' \
+        "there is one answer to that question"
+    assert_contains "$page" 'qsTr("Available to install")' \
+        "which is what the tab is a list of"
+}
+
+test_placeholders_cannot_outlive_the_rows() {
+    local page
+    page="$(cat "$PAGE")"
+
+    assert_contains "$page" 'readonly property bool hasRows' \
+        "the page knows whether it has anything to show"
+    assert_contains "$page" 'readonly property bool pending: !root.hasRows && (!PluginLoader.loaded || PluginStore.loading)' \
+        "and only draws placeholders while it has nothing"
+    assert_contains "$page" 'model: root.pending ? (root.filter === 2 ? 2 : 3) : 0' \
+        "so a reload following an update cannot leave them behind"
+}
+
+test_a_reload_that_arrives_during_a_load_is_remembered() {
+    local loader
+    loader="$(cat "$REPO_ROOT/shell/services/PluginLoader.qml")"
+
+    assert_contains "$loader" 'if (listProcess.running) {' \
+        "a second load request used to be dropped, and the drop looked like a page that never finished loading"
+    assert_contains "$loader" 'root._reloadPending = true;' \
+        "it is remembered instead"
+    assert_contains "$loader" 'Qt.callLater(root.loadPlugins);' \
+        "and run once the load that was already going has finished"
+    assert_contains "$loader" 'root.discovered.every(item => root._resolved[item.path] === true)' \
+        "the read is counted by path, so a duplicate report cannot stall or rush the rebuild"
+}
+
+test_an_update_keeps_the_answer_the_person_gave() {
+    local store
+    store="$(cat "$STORE")"
+
+    assert_contains "$store" 'PluginLoader.addPluginToAvailable(installProc.pendingId);' \
+        "an install hands the id over and lets the loader re-read the folder"
+    assert_not_contains "$store" 'installedPluginIds' \
+        "the store keeps no second record of what is installed"
+    assert_contains "$store" 'if (installing) {' \
+        "and a second install cannot start on top of the one running"
+    assert_contains "$store" 'updateDone++;
+        }' \
+        "a queue entry that cannot start is counted and stepped over"
+    assert_contains "$store" 'if (fetchProc.running)' \
+        "asking for an index fetch twice at once is refused rather than left loading for ever"
+}
+
 test_plugins_are_a_root_category() {
     assert_eq 2 "$(grep -c 'key: "plugins"' "$REGISTRY")" \
         "the plugins page needs a category keyed plugins as well as the page itself"

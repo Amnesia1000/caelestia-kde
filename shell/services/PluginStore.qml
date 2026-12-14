@@ -34,9 +34,6 @@ Item {
 
     property bool restartRequired: false
 
-    property var installedPluginIds: []
-    property bool baselineLoaded: false
-
     property var indexData: null
     property ListModel storePlugins: ListModel {}
 
@@ -126,34 +123,28 @@ Item {
         startNextUpdate();
     }
 
+    // An entry the install step refuses is counted and stepped over. Handing the queue to a
+    // process that never starts is what left the button saying "updating" with nothing running.
     function startNextUpdate() {
-        if (updateQueue.length === 0) {
-            updatingAll = false;
-            return;
+        while (updateQueue.length > 0) {
+            const next = updateQueue[0];
+            updateQueue = updateQueue.slice(1);
+            if (installPlugin(next.id, next.path, storeRoot.branch, next.restart))
+                return;
+            updateDone++;
         }
-        const next = updateQueue[0];
-        updateQueue = updateQueue.slice(1);
-        installPlugin(next.id, next.path, storeRoot.branch, next.restart);
+        updatingAll = false;
     }
 
     function fetchIndex(branch, quiet) {
+        if (fetchProc.running)
+            return;
+
         let fetchBranch = isValidRef(branch) ? branch : storeRoot.branch;
         loading = true;
         error = false;
         errorMessage = "";
         fetchProc.quiet = quiet === true;
-
-        // Seed installed IDs from disk baseline if not done yet
-        // (handles the race condition where fetchIndex resolves before PluginLoader's pluginsReloaded)
-        if (!baselineLoaded && CaelestiaApi.plugins.available.count > 0) {
-            baselineLoaded = true;
-            let ids = [];
-            let av = CaelestiaApi.plugins.available;
-            for (let i = 0; i < av.count; i++)
-                ids.push(av.get(i).id);
-            installedPluginIds = ids;
-            console.log("PluginStore: baseline seeded in fetchIndex:", JSON.stringify(ids));
-        }
 
         fetchProc.command = ["curl", "-sfL", "https://raw.githubusercontent.com/caelestia-kde/plugins/" + fetchBranch + "/index.json"];
         fetchProc.running = true;
@@ -179,10 +170,14 @@ Item {
             || /^git@[A-Za-z0-9._-]+:[A-Za-z0-9._\/-]+$/.test(url);
     }
 
-    function installPlugin(id, repoPath, branch, restart) {
+    function installPlugin(id, repoPath, branch, restart): bool {
         if (!isValidPluginId(id)) {
             console.warn("PluginStore: refusing to install plugin with unsafe id:", id);
-            return;
+            return false;
+        }
+        if (installing) {
+            console.warn("PluginStore: refusing to start a second install while one is running:", id);
+            return false;
         }
 
         let installBranch = isValidRef(branch) ? branch : "main";
@@ -229,6 +224,7 @@ echo "DONE"`;
         installProc.pendingRestart = (restart === "true" || restart === true);
         installProc.command = ["bash", "-c", script, "--", id, actualRepoPath, installBranch, targetDir];
         installProc.running = true;
+        return true;
     }
 
     function removePlugin(id) {
@@ -255,15 +251,6 @@ echo "DONE"`;
         target: PluginLoader
 
         function onPluginsReloaded() {
-            if (!storeRoot.baselineLoaded) {
-                storeRoot.baselineLoaded = true;
-                let ids = [];
-                let av = CaelestiaApi.plugins.available;
-                for (let i = 0; i < av.count; i++)
-                    ids.push(av.get(i).id);
-                storeRoot.installedPluginIds = ids;
-                console.log("PluginStore: baseline loaded, installed:", JSON.stringify(ids));
-            }
             if (storeRoot.indexData)
                 storeRoot.checkForUpdates();
         }
@@ -372,11 +359,7 @@ echo "INSTALLED:$ID:$2/$ID"`;
                 }
                 console.log("PluginStore: source install success for", match[1]);
                 storeRoot.restartRequired = true;
-                let ids = storeRoot.installedPluginIds.slice();
-                if (ids.indexOf(match[1]) === -1)
-                    ids.push(match[1]);
-                storeRoot.installedPluginIds = ids;
-                PluginLoader.addPluginToAvailable(match[1], match[2], "user");
+                PluginLoader.addPluginToAvailable(match[1]);
             }
         }
     }
@@ -400,12 +383,7 @@ echo "INSTALLED:$ID:$2/$ID"`;
                 console.log("PluginStore: install success for", installProc.pendingId);
                 if (installProc.pendingRestart)
                     storeRoot.restartRequired = true;
-                let ids = storeRoot.installedPluginIds.slice();
-                if (ids.indexOf(installProc.pendingId) === -1)
-                    ids.push(installProc.pendingId);
-                storeRoot.installedPluginIds = ids;
-                console.log("PluginStore: installedPluginIds now:", JSON.stringify(ids));
-                PluginLoader.addPluginToAvailable(installProc.pendingId, installProc.pendingTargetDir, "user");
+                PluginLoader.addPluginToAvailable(installProc.pendingId);
             }
             // The install process is shared, so an update run hands it the next plugin only
             // once this one is done, whatever the outcome: one failure must not strand the
@@ -426,11 +404,6 @@ echo "INSTALLED:$ID:$2/$ID"`;
         onExited: (code) => {
             if (removeProc.pendingRestart)
                 storeRoot.restartRequired = true;
-            let ids = storeRoot.installedPluginIds.slice();
-            let idx = ids.indexOf(removeProc.pendingId);
-            if (idx !== -1) ids.splice(idx, 1);
-            storeRoot.installedPluginIds = ids;
-            console.log("PluginStore: removed", removeProc.pendingId, "installedPluginIds now:", JSON.stringify(ids));
             PluginLoader.removePluginFromAvailable(removeProc.pendingId);
         }
     }
