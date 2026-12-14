@@ -2608,12 +2608,6 @@ QtObject {
             subPage: "overview"
         },
         {
-            label: qsTr("Git URL"),
-            section: qsTr("Plugins"),
-            pageIdx: 8,
-            subPage: "plugins"
-        },
-        {
             label: qsTr("Quick Share"),
             section: qsTr("Quick Share"),
             pageIdx: 3,

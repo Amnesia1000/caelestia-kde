@@ -57,6 +57,11 @@ Item {
         return entry === null ? "" : (entry.version || "");
     }
 
+    function updatedFor(id): string {
+        const entry = storeRoot.entryFor(id);
+        return entry === null ? "" : (entry.updated || "");
+    }
+
     function compareVersions(a, b) {
         const pa = String(a || "").split(".");
         const pb = String(b || "").split(".");
@@ -302,6 +307,10 @@ echo "DONE"`;
                         p.official = p.official === true || (p.official === undefined && Team.isMaintainer(p.authorHandle));
                         p.icon = p.icon || "extension";
                         p.restart = (p.restart === "true" || p.restart === true);
+                        p.category = typeof p.category === "string" ? p.category : "";
+                        p.updated = typeof p.updated === "string" ? p.updated : "";
+                        p.keywords = Array.isArray(p.keywords) ? p.keywords : [];
+                        p.screenshots = Array.isArray(p.screenshots) ? p.screenshots : [];
                         next.push(p);
                     }
                     storeRoot.storePlugins = next;

@@ -82,6 +82,38 @@ assert.strictEqual(Manifest.may(plugin, "process"), false, "and an undeclared on
 '
 }
 
+test_a_manifest_keeps_the_facts_the_detail_page_shows() {
+    run_manifest '
+const plugin = Manifest.normalize({
+    id: "p", name: "P",
+    category: "appearance",
+    keywords: ["snow", 7, ""],
+    license: "MIT",
+    homepage: "https://example.invalid/p",
+    repository: "https://github.com/example/p",
+    screenshots: ["one.png", ""],
+    "shell-compat": { min: "2.6.3" }
+}, "/plugins/p", "user", []);
+
+assert.strictEqual(plugin.category, "appearance", "the category the store groups by reaches the page");
+assert.deepStrictEqual(plugin.keywords, ["snow"], "keywords keep the strings and drop the rest");
+assert.strictEqual(plugin.license, "MIT");
+assert.strictEqual(plugin.homepage, "https://example.invalid/p");
+assert.strictEqual(plugin.repository, "https://github.com/example/p");
+assert.deepStrictEqual(plugin.screenshots, ["one.png"], "screenshots are the paths the manifest names, not empty entries");
+assert.strictEqual(plugin.shellCompat.min, "2.6.3");
+assert.strictEqual(plugin.shellCompat.max, "", "a manifest that names no maximum is always compatible");
+'
+
+    run_manifest '
+const plugin = Manifest.normalize({ id: "p", name: "P" }, "/plugins/p", "user", []);
+assert.strictEqual(plugin.category, "", "a manifest written before categories existed still normalises");
+assert.deepStrictEqual(plugin.keywords, []);
+assert.deepStrictEqual(plugin.screenshots, []);
+assert.deepStrictEqual(plugin.shellCompat, { min: "", max: "" }, "and has an empty compatibility answer rather than undefined");
+'
+}
+
 test_a_menu_entry_has_to_say_what_it_does() {
     run_manifest '
 const plugin = Manifest.normalize({

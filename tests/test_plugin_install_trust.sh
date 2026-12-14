@@ -13,6 +13,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STORE="$REPO_ROOT/shell/services/PluginStore.qml"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/PluginsPage.qml"
+SOURCE_DIALOG="$REPO_ROOT/shell/modules/nexus/common/PluginSourceDialog.qml"
 NODE="$(command -v node || true)"
 
 require_node() {
@@ -82,8 +83,10 @@ test_the_installed_plugin_is_the_one_the_row_named() {
 }
 
 test_the_person_installing_is_told_what_a_plugin_is() {
-    assert_file_contains "$PAGE" 'A plugin runs inside the shell with the same access as this session.' \
+    assert_file_contains "$SOURCE_DIALOG" 'A plugin runs inside the shell with the same access as this session.' \
         "the index is not signed, so the trust has to be visible where the choice is made"
+    assert_file_contains "$PAGE" 'PluginSourceDialog {' \
+        "and the link install lives in the dialog that says it"
 }
 
 run_tests

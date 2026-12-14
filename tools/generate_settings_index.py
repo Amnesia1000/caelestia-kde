@@ -58,6 +58,7 @@ SEARCH_EXCLUDED = {
     "FontPickerRow",
     "WindowPickerRow",
     "PluginSettingRow",
+    "PluginGallery",
     "DialogRowButton",
     "SectionAction",
     "StepperRowDelegate",

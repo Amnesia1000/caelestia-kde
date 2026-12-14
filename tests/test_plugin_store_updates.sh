@@ -82,7 +82,8 @@ test_browse_offers_only_what_is_not_installed() {
 
     assert_contains "$page" 'if (root.filter === 0)
             return [];
-        return PluginLoader.plugins.filter' \
+        const rows = [];
+        for (const plugin of PluginLoader.plugins)' \
         "the installed list belongs to its own tab"
     assert_contains "$page" 'if (root.installedIds.indexOf(entry.pluginId) !== -1)' \
         "and the catalogue leaves out what is already installed"
@@ -90,8 +91,22 @@ test_browse_offers_only_what_is_not_installed() {
         "asking the loader what is installed, not a copy of it that a failed reload can leave stale"
     assert_not_contains "$page" 'installedPluginIds' \
         "there is one answer to that question"
-    assert_contains "$page" 'qsTr("Available to install")' \
-        "which is what the tab is a list of"
+    assert_contains "$page" 'return Catalog.sort(Catalog.filter(out, root.activeChips), root.sort);' \
+        "which the chips and the sort then narrow and order"
+}
+
+test_the_catalogue_can_be_searched_narrowed_and_sorted() {
+    local page
+    page="$(cat "$PAGE")"
+
+    assert_contains "$page" 'Catalog.matches(entry, root.query)' \
+        "search runs through the catalogue helper, over name, description, author, keywords and category"
+    assert_contains "$page" 'const facets = Catalog.facets(PluginStore.storePlugins);' \
+        "and the chips offered are the ones the catalogue actually uses"
+    assert_contains "$page" 'onClicked: root.toggleChip(modelData.id)' \
+        "a chip toggles rather than replaces the others"
+    assert_contains "$page" 'root.sort = item.value;' \
+        "and the sort menu sets the ordering the catalogue helper applies"
 }
 
 test_placeholders_cannot_outlive_the_rows() {
@@ -102,8 +117,10 @@ test_placeholders_cannot_outlive_the_rows() {
         "the page knows whether it has anything to show"
     assert_contains "$page" 'readonly property bool pending: !root.hasRows && (!PluginLoader.loaded || PluginStore.loading)' \
         "and only draws placeholders while it has nothing"
-    assert_contains "$page" 'model: root.pending ? (root.filter === 2 ? 2 : 3) : 0' \
+    assert_contains "$page" 'model: root.pending && root.filter !== 0 ? (root.filter === 2 ? 2 : 3) : 0' \
         "so a reload following an update cannot leave them behind"
+    assert_contains "$page" 'visible: root.pending && root.filter === 0' \
+        "and Browse draws card-shaped placeholders in the grid it is about to fill"
 }
 
 test_a_reload_that_arrives_during_a_load_is_remembered() {

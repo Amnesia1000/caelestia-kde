@@ -26,6 +26,7 @@ StyledRect {
     property string updateVersion: ""
     property bool busy: false
     property bool selected: false
+    property bool showTransition: false
 
     readonly property var provenance: Team.mark(root.official)
 
@@ -115,7 +116,7 @@ StyledRect {
 
                 StyledText {
                     visible: root.version !== ""
-                    text: root.version
+                    text: root.showTransition && root.updateVersion !== "" ? qsTr("%1 → %2").arg(root.version).arg(root.updateVersion) : root.version
                     font: Tokens.font.label.small
                     color: Colours.palette.m3onSurfaceVariant
                 }
@@ -160,29 +161,13 @@ StyledRect {
             }
         }
 
-        StyledRect {
+        TextButton {
             visible: root.updateVersion !== ""
             Layout.alignment: Qt.AlignVCenter
-            implicitWidth: updateLabel.implicitWidth + Tokens.padding.small * 2
-            implicitHeight: updateLabel.implicitHeight + Tokens.padding.extraSmall
-            radius: Tokens.rounding.full
-            color: Qt.alpha(Colours.palette.m3primary, 0.18)
-
-            StyledText {
-                id: updateLabel
-
-                anchors.centerIn: parent
-                text: qsTr("Update %1").arg(root.updateVersion)
-                font: Tokens.font.label.small
-                color: Colours.palette.m3primary
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                enabled: !root.busy
-                cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-                onClicked: root.updateRequested()
-            }
+            text: qsTr("Update %1").arg(root.updateVersion)
+            type: TextButton.Tonal
+            enabled: !root.busy
+            onClicked: root.updateRequested()
         }
 
         StyledSwitch {

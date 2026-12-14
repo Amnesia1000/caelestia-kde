@@ -28,6 +28,24 @@ function text(value, fallback) {
     return typeof value === "string" && value !== "" ? value : (fallback === undefined ? "" : fallback);
 }
 
+function stringList(value) {
+    var out = [];
+    var list = value || [];
+    for (var i = 0; i < list.length; i++) {
+        if (typeof list[i] === "string" && list[i] !== "")
+            out.push(list[i]);
+    }
+    return out;
+}
+
+function normalizeShellCompat(value) {
+    var raw = value && typeof value === "object" ? value : {};
+    return {
+        min: text(raw.min),
+        max: text(raw.max)
+    };
+}
+
 function normalizeBarWidgets(specs, base) {
     var out = [];
     var list = specs || [];
@@ -196,10 +214,17 @@ function normalize(raw, path, source, disabled) {
         ui: text(raw.ui, raw.type === "quickshell" || raw.type === undefined ? "main.qml" : ""),
         icon: text(raw.icon, "extension"),
         mediaurl: text(raw.mediaurl),
+        screenshots: stringList(raw.screenshots),
         path: base,
         source: source,
         official: Team.isOfficial(source, authorUrl, authorName, raw.official),
         restart: flag(raw.restart),
+        category: text(raw.category),
+        keywords: stringList(raw.keywords),
+        license: text(raw.license),
+        homepage: text(raw.homepage),
+        repository: text(raw.repository),
+        shellCompat: normalizeShellCompat(raw["shell-compat"]),
         authorName: authorName,
         authorUrl: authorUrl,
         authorHandle: handle,
