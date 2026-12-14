@@ -73,9 +73,9 @@ not verification.
 
 The Plugins page is a store: **Browse** lists the store's plugins that are not installed as a
 two-column grid of cards, and **Installed** and **Updates** stay dense rows. A card carries the
-icon, name, provenance badge, author, a two-line description, and the capability chips — or a
-warning-toned **Full access** chip when the manifest declares nothing. Under them a muted line
-shows the plugin's category and when the store says it was last changed.
+icon, name, provenance badge, author, a two-line description, and the first two capability
+chips plus a `+N` — or a warning-toned **Full access** chip when the manifest declares nothing.
+Under them a muted line shows the plugin's category and when the store says it was last changed.
 
 The toolbar searches name, description, author, keywords and category, and the chips below it
 narrow the catalogue: **Official** and **Community** for provenance, then one chip per category
@@ -84,7 +84,8 @@ the catalogue uses. Chips OR within their group and AND across groups. The sort 
 last) and **Name**. All of that lives in `PluginCatalog.js`.
 
 The detail page leads with the hero — icon, name, version, badge, author, type line and the
-action (`Install`, or the switch and, when there is one, `Update x.y.z`) — then the screenshot
+action (`Install`, or the switch and, when there is one, `Update x.y.z`; the Updates tab shows
+the version it moves to, so the row button there just reads `Update`) — then the screenshot
 gallery (`screenshots[]`, with `mediaurl` when it is not already among them), **What it adds**
 (bar widgets, desktop widgets, menu entries — shown for store entries too), **What it can
 reach**, an **Information** block and the plugin's settings.
