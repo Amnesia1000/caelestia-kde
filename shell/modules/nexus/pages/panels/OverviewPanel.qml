@@ -207,6 +207,17 @@ PageBase {
                 checked: GlobalConfig.overview.enableOverviewBlur
                 onToggled: GlobalConfig.overview.enableOverviewBlur = checked
             }
+            StepperRow {
+                label: qsTr("Overview blur intensity")
+                reset: ({ node: GlobalConfig.overview, setting: "blurMax" })
+                value: GlobalConfig.overview.blurMax
+                from: 8
+                to: 64
+                stepSize: 4
+                enabled: GlobalConfig.appearance.blur && (GlobalConfig.overview.enableOverviewBlur || !GlobalConfig.overview.disableWallpaperBlur)
+                opacity: enabled ? 1 : 0.5
+                onMoved: v => GlobalConfig.overview.blurMax = Math.round(v)
+            }
             ToggleRow {
                 text: qsTr("Ambient color mode")
                 subtext: Colours.light ? qsTr("Ambient glow is unavailable in light mode") : qsTr("Ambient light glow in window info panel")

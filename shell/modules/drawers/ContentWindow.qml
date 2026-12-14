@@ -293,7 +293,7 @@ StyledWindow {
 
         anchors.fill: parent
         visible: active || opacity > 0
-        layer.enabled: visible
+        layer.enabled: visible && GlobalConfig.overview.disableWallpaperBlur
         opacity: (visibilities.overview && wallpaperLoader.item?.status === Image.Ready) ? 1 : 0
 
         Behavior on opacity { NumberAnimation { duration: animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
@@ -374,7 +374,7 @@ StyledWindow {
                 hideSource: true
             }
             blurEnabled: GlobalConfig.appearance.blur && (GlobalConfig.overview.enableOverviewBlur || !GlobalConfig.overview.disableWallpaperBlur)
-            blurMax: 64
+            blurMax: GlobalConfig.overview.blurMax
             blur: 1.0
         }
     }
