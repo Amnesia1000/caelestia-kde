@@ -164,7 +164,9 @@ StyledRect {
         TextButton {
             visible: root.updateVersion !== ""
             Layout.alignment: Qt.AlignVCenter
-            text: qsTr("Update %1").arg(root.updateVersion)
+            // The Updates tab already shows the version it is moving to, so the button does
+            // not repeat it there.
+            text: root.showTransition && root.version !== "" ? qsTr("Update") : qsTr("Update %1").arg(root.updateVersion)
             type: TextButton.Tonal
             enabled: !root.busy
             onClicked: root.updateRequested()
