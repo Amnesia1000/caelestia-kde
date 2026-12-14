@@ -29,7 +29,9 @@ base() {
         resultLogout: false,
         verifyStatus: "",
         security: false,
-        offBranch: false
+        offBranch: false,
+        checkingEnabled: true,
+        versionKnown: true
     }'
 }
 
@@ -56,6 +58,16 @@ assert.strictEqual(flow.urgency, 'normal');
     check_js "a build off the channel says so instead of up to date" "$FLOW" "Flow" "
 const flow = Flow.derive(Object.assign($(base), { hasUpdate: false, offBranch: true }));
 assert.strictEqual(flow.phase, 'local');
+"
+
+    check_js "a check that is switched off is its own state" "$FLOW" "Flow" "
+const flow = Flow.derive(Object.assign($(base), { hasUpdate: false, checkingEnabled: false }));
+assert.strictEqual(flow.phase, 'checkingOff', 'the card offers the switch rather than an answer it does not have');
+"
+
+    check_js "an install that records no version says so" "$FLOW" "Flow" "
+const flow = Flow.derive(Object.assign($(base), { hasUpdate: false, versionKnown: false }));
+assert.strictEqual(flow.phase, 'versionUnknown');
 "
 
     check_js "a check in flight is checking" "$FLOW" "Flow" "

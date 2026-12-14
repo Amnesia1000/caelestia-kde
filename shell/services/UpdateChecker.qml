@@ -116,6 +116,30 @@ Singleton {
         return false;
     }
 
+    /// What the phase model needs to know, gathered where the state lives so a new piece
+    /// of it is added here rather than in every surface that describes an update.
+    readonly property var flowState: ({
+        checking: root.checkingUpdates,
+        checkFailed: root.checkFailed,
+        hasUpdate: root.hasUpdate,
+        versionMode: root.versionSummaryMode,
+        latestDateMs: root.latestReleaseMs,
+        deferredUntilMs: root.deferredUntilMs,
+        deferredTarget: root.deferredTarget,
+        staged: root.stagedLabel !== "",
+        progressIndex: root.progressIndex,
+        progressTotal: root.progressTotal,
+        progressAtMs: root.progressAtMs,
+        handoff: root.handoff === UpdateChecker.Handoff.Running ? "running" : root.handoff === UpdateChecker.Handoff.Pending ? "pending" : "none",
+        resultStatus: root.lastResultStatus,
+        resultLogout: root.lastResultLogout,
+        verifyStatus: root.verifyStatus,
+        security: root.securityUpdate,
+        offBranch: root.localOffBranch,
+        checkingEnabled: root.checkingEnabled,
+        versionKnown: root.currentVersion !== "" && root.currentVersion !== "unknown"
+    })
+
     function clampBranch(branch: string): string {
         return (branch === "dev" || branch === "main") ? branch : "main";
     }

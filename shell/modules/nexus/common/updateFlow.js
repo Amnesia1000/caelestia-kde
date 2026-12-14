@@ -50,8 +50,13 @@ function phaseOf(input) {
         return "checking";
     if (input.checkFailed)
         return "unknown";
-    if (!input.hasUpdate)
-        return input.offBranch ? "local" : "idle";
+    if (!input.hasUpdate) {
+        if (input.offBranch)
+            return "local";
+        if (!input.checkingEnabled)
+            return "checkingOff";
+        return input.versionKnown ? "idle" : "versionUnknown";
+    }
     if (deferralApplies(input))
         return "deferred";
     if (heldUntil(input) > 0)

@@ -385,8 +385,8 @@ test_the_handoff_is_a_state_the_service_owns() {
         "a shell that starts during an update has to ask the lock, not assume none"
     assert_file_contains "$CHECKER" 'handoffProbeIntervalMs: 2000' "the probe interval is named"
     assert_file_contains "$CHECKER" 'handoffGraceMs: 10000' "the grace is named"
+    assert_file_contains "$CHECKER" 'UpdateChecker.Handoff.Running' "the card says an update is running"
     assert_file_contains "$PAGE" 'UpdateChecker.markHandoff(version)' "the page hands off to the service"
-    assert_file_contains "$STATUS" 'UpdateChecker.Handoff.Running' "the card says an update is running"
     assert_file_not_contains "$CHECKER" 'wl-copy' "copying a command is a surface's job"
 }
 
@@ -520,7 +520,7 @@ test_the_card_says_what_the_update_does() {
 
 test_the_outcome_of_a_run_comes_back() {
     assert_file_contains "$PAGE" 'UpdateChecker.clearResult()' "the page can dismiss what the updater recorded"
-    assert_file_contains "$STATUS" 'lastResultStatus' "the card reports it"
+    assert_file_contains "$CHECKER" 'lastResultStatus' "the card reports it"
     assert_file_contains "$CHECKER" 'parseRecord' "from the record caelestia-update writes"
     assert_file_contains "$REPO_ROOT/src/bin/caelestia-update" 'record last-update' \
         "which the updater writes when it finishes"

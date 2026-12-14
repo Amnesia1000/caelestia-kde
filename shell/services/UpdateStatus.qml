@@ -149,28 +149,11 @@ Singleton {
     }
 
     function flowInput(selection, launchFailed): var {
-        return {
+        return Object.assign({}, UpdateChecker.flowState, {
             now: root.now,
-            checking: UpdateChecker.checkingUpdates,
-            checkFailed: UpdateChecker.checkFailed,
-            hasUpdate: UpdateChecker.hasUpdate,
-            versionMode: UpdateChecker.versionSummaryMode,
-            latestDateMs: UpdateChecker.latestReleaseMs,
             holdDays: GlobalConfig.general.updates.holdDays,
-            deferredUntilMs: UpdateChecker.deferredUntilMs,
-            deferredTarget: UpdateChecker.deferredTarget,
-            targetId: selection !== null && selection !== undefined ? selection.id : UpdateChecker.updateTarget,
-            staged: UpdateChecker.stagedLabel !== "",
-            progressIndex: UpdateChecker.progressIndex,
-            progressTotal: UpdateChecker.progressTotal,
-            progressAtMs: UpdateChecker.progressAtMs,
-            handoff: UpdateChecker.handoff === UpdateChecker.Handoff.Running ? "running" : UpdateChecker.handoff === UpdateChecker.Handoff.Pending ? "pending" : "none",
-            resultStatus: UpdateChecker.lastResultStatus,
-            resultLogout: UpdateChecker.lastResultLogout,
-            verifyStatus: UpdateChecker.verifyStatus,
-            security: UpdateChecker.securityUpdate,
-            offBranch: UpdateChecker.localOffBranch
-        };
+            targetId: selection !== null && selection !== undefined ? selection.id : UpdateChecker.updateTarget
+        });
     }
 
     function withFlow(card, flow): var {
@@ -300,7 +283,7 @@ Singleton {
             }), flow);
         }
 
-        if (flow.phase === "available" && UpdateChecker.hasUpdate) {
+        if (flow.phase === "available") {
             const title = UpdateChecker.versionSummaryMode
                 ? (latest !== "" ? qsTr("Caelestia %1 is available").arg(latest) : qsTr("An update is available"))
                 : qsTr("%1 new commits on %2").arg(UpdateChecker.pendingCount).arg(UpdateChecker.currentBranch);
@@ -329,11 +312,11 @@ Singleton {
             return root.withFlow(root.card("build", qsTr("Development build"), detail, root.action("check", qsTr("Check again"), "refresh"), detailsAction, {}), flow);
         }
 
-        if (!UpdateChecker.checkingEnabled) {
+        if (flow.phase === "checkingOff") {
             return root.withFlow(root.card("sync_disabled", qsTr("Update checking is off"), root.baseDetail(), root.action("turnOn", qsTr("Turn on"), "sync"), null), flow);
         }
 
-        if (version === "") {
+        if (flow.phase === "versionUnknown") {
             return root.withFlow(root.card("help", qsTr("Installed version unknown"), root.baseDetail(), root.action("check", qsTr("Check again"), "refresh"), null), flow);
         }
 
