@@ -95,8 +95,10 @@ test_a_checkout_record_is_only_trusted_when_it_is_this_project() {
 }
 
 test_the_update_counter_reads_a_checkout_it_actually_has() {
-    assert_file_contains "$REPO_ROOT/src/bin/caelestia-check-updates" 'REPO="$HOME/.cache/caelestia-kde/upstream.git"' \
+    assert_file_contains "$REPO_ROOT/scripts/lib/update-history.sh" '${CAELESTIA_HISTORY_REPO:-$HOME/.cache/caelestia-kde/upstream.git}' \
         "a count taken against an unset path is always zero"
+    assert_file_contains "$REPO_ROOT/src/bin/caelestia-check-updates" '$(update_history_repo)' \
+        "the counter asks the helper for the checkout rather than naming its own"
 }
 
 test_the_workspace_effect_only_takes_calls_from_the_shell() {

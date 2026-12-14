@@ -57,7 +57,7 @@ update_history_sync() { # <branch> [tags]
     fi
 }
 
-update_history_installed_version() { # <fallback>
+update_history_installed_version() {
     local config repo version=""
     config="$(update_history_config_dir)"
     repo="$(update_history_repo)"
@@ -77,7 +77,7 @@ update_history_installed_version() { # <fallback>
             version="$("$libdir/version" -s 2>/dev/null | awk '{ sub(/,/, "", $2); print $2 }')"
         fi
     fi
-    [ -n "$version" ] || version="${1:-unknown}"
+    [ -n "$version" ] || version="unknown"
     printf '%s\n' "${version#v}"
 }
 
