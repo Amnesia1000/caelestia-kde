@@ -181,8 +181,8 @@ test_a_plugin_can_add_a_menu_entry() {
 }
 
 test_every_qml_file_uses_the_id_it_declares() {
-    # A file that says `root.` while its id is something else compiles, passes every static
-    # check in this repo, and then throws "root is not defined" the moment the shell loads it.
+    # A file that says `root.` (or `createObject(root)`) while its id is something else compiles,
+    # passes every static check in this repo, and throws "root is not defined" once the shell loads.
     if ! command -v python3 >/dev/null 2>&1; then
         skip_test "python3 is not available"
         return 0
@@ -194,12 +194,22 @@ import pathlib
 import re
 import sys
 
+def unquoted(text):
+    text = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+    text = re.sub(r"(?m)//.*$", " ", text)
+    text = re.sub(r"\"(?:\\.|[^\"\\])*\"", "''", text)
+    return re.sub(r"'(?:\\.|[^'\\])*'", "''", text)
+
 bad = []
-for path in pathlib.Path(sys.argv[1]).rglob("*.qml"):
-    text = path.read_text(encoding="utf-8", errors="replace")
-    for name in ("root", "pluginLoader", "storeRoot"):
-        if re.search(r"\b" + name + r"\.", text) and not re.search(r"(?m)^\s*id:\s*" + name + r"\b", text):
-            bad.append(f"{path}: uses '{name}.' but declares no such id")
+for path in sorted(pathlib.Path(sys.argv[1]).rglob("*.qml")):
+    body = unquoted(path.read_text(encoding="utf-8", errors="replace"))
+    declared = set(re.findall(r"\bid:\s*(\w+)", body))
+    declared |= set(re.findall(r"\bproperty\s+(?:alias\s+)?(?:[\w.]+\s+)?(\w+)", body))
+    names = set(re.findall(r"(?<![\w.])[a-z]\w*(?:Root|Loader)\b(?!\s*\()", body))
+    if re.search(r"(?<![\w.])root\b", body):
+        names.add("root")
+    for name in sorted(names - declared):
+        bad.append(f"{path}: references '{name}' without declaring it as an id")
 print("\n".join(bad))
 PY
 )"

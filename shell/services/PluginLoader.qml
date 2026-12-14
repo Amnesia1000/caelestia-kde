@@ -131,7 +131,7 @@ Item {
         const component = Qt.createComponent(url);
         const finish = () => {
             if (component.status === Component.Ready) {
-                const object = component.createObject(pluginLoader);
+                const object = component.createObject(root);
                 if (object !== null) {
                     root.pluginInstances[key] = object;
                     root.pluginInstances = root.pluginInstances;
