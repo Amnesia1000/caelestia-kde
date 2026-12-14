@@ -15,6 +15,11 @@ MENU="$REPO_ROOT/shell/services/MenuRegistry.qml"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/PluginsPage.qml"
 DETAIL="$REPO_ROOT/shell/modules/nexus/pages/plugins/PluginDetailPage.qml"
 DIALOG="$COMMON/PluginConsentDialog.qml"
+DESKTOP_MENU="$REPO_ROOT/shell/modules/background/DesktopContextMenu.qml"
+LAUNCHER="$REPO_ROOT/shell/modules/launcher/AppList.qml"
+LAUNCHER_ROW="$REPO_ROOT/shell/modules/launcher/items/PluginMenuRow.qml"
+EDITOR="$REPO_ROOT/shell/modules/nexus/pages/desktop/ContextMenuPage.qml"
+DOCS="$REPO_ROOT/shell/modules/plugins/README.md"
 
 # Both modules are QML library scripts: the pragma and the QML-only import have to go before
 # node will read them, and the capabilities module has to be handed in by name.
@@ -139,6 +144,29 @@ test_the_menu_registry_mirrors_the_widget_registries() {
     assert_file_contains "$MENU" 'granted: granted' "an entry knows whether the plugin was allowed to add it"
     assert_file_contains "$LOADER" 'MenuRegistry.register(' "enabling a plugin registers its entries"
     assert_file_contains "$LOADER" 'MenuRegistry.unregister(' "and disabling it drops them"
+}
+
+test_a_plugin_can_add_a_menu_entry() {
+    assert_file_contains "$MANIFEST" 'function normalizeMenuItems(specs, base)' \
+        "the manifest field is normalised with the others"
+    assert_file_contains "$DOCS" '"menuItems"' "and documented"
+
+    assert_file_contains "$DESKTOP_MENU" 'MenuRegistry.desktopItems' \
+        "the right-click menu reads the registry"
+    assert_file_contains "$DESKTOP_MENU" 'PluginLoader.invokeMenuItem' \
+        "and runs an entry by asking the plugin for the function it named"
+    assert_file_contains "$DESKTOP_MENU" 'item.enabled = entry.granted !== false' \
+        "an entry the plugin was not granted is dimmed rather than dropped"
+
+    assert_file_contains "$LAUNCHER" 'MenuRegistry.launcherItems' \
+        "the launcher reads the same registry"
+    assert_file_contains "$LAUNCHER" 'if (!item.granted)' \
+        "and leaves out an entry that could not run"
+    assert_file_contains "$LAUNCHER_ROW" 'PluginLoader.invokeMenuItem' \
+        "running it goes through the same call"
+
+    assert_file_contains "$EDITOR" 'qsTr("Plugin items")' \
+        "the menu editor says which entries came from a plugin"
 }
 
 run_tests

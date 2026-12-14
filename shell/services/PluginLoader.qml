@@ -218,8 +218,22 @@ Item {
             PluginStore.restartRequired = true;
     }
 
-    function applySettings(idOrName): void {
-        const plugin = root.pluginById(idOrName);
+    /// A menu entry names a function on the plugin's root item. That is the whole contract:
+    /// the entry cannot call anything the plugin did not itself write and expose.
+    function invokeMenuItem(pluginId, action): bool {
+        const plugin = root.pluginById(pluginId);
+        if (plugin === null)
+            return false;
+        const instance = root.pluginInstances[plugin.id || plugin.name];
+        if (instance === undefined || typeof instance[action] !== "function") {
+            console.log("PluginLoader:", pluginId, "declares menu action", action, "but its root item has no such function");
+            return false;
+        }
+        instance[action]();
+        return true;
+    }
+
+    function applySettings(idOrName): void {        const plugin = root.pluginById(idOrName);
         if (plugin === null)
             return;
         root.unloadPlugin(plugin.id || plugin.name);

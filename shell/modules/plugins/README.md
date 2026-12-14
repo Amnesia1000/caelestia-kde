@@ -5,6 +5,52 @@ Plugins in this directory are installed via cmake to `~/.config/quickshell/caele
 
 User-installed plugins (e.g. ones created manually or downloaded from the store UI) should go into `~/.config/caelestia/plugins/`.
 
+## Capabilities
+
+A manifest should say what its plugin can reach. The shell reads `capabilities` from `metadata.json`:
+
+```json
+{
+  "id": "my-plugin",
+  "name": "My Plugin",
+  "capabilities": ["bar", "notify"]
+}
+```
+
+| Capability | What it allows |
+| --- | --- |
+| `process` | run a command or open an application |
+| `files:read` | read a file outside the plugin's own folder |
+| `files:write` | write outside the plugin's own folder |
+| `network` | make a network request |
+| `session` | lock, log out, suspend, restart |
+| `clipboard` | read the clipboard, or write to it |
+| `notify` | post a notification |
+| `theme` | change colours, the wallpaper, or the scheme |
+| `bar` | add a bar widget |
+| `background` | add a desktop widget |
+| `menu` | add a menu entry |
+
+Rules the shell applies:
+
+- A capability it does not know is **not granted**, and the plugin's page says which one it
+  could not honour. The plugin still loads, so a manifest written for a newer shell is not a
+  broken install.
+- A manifest with no `capabilities` loads with **full access**, which is what every plugin had
+  before this field existed. Its page says so plainly.
+- Turning a plugin on for the first time shows what it declared, and the answer is remembered
+  against that exact set. A version that declares more asks again.
+- Installing a plugin leaves it **off**. Unpacking it is not the same as agreeing to run it.
+
+Reach the shell through `PluginApi` rather than calling services directly. It checks the grant
+at each call and logs what it refused. There is no sandbox: a plugin runs in the shell's own
+process, so a plugin that bypasses the API is outside this contract and the shell cannot stop it.
+That is why the declaration is shown to the person installing rather than assumed.
+
+Write the sentence for each capability as one plain statement of what it does, in sentence case.
+"Reads files outside its own folder." is the shape. Not "needs file access for a better
+experience", and not "Allow file access."
+
 ## Registering bar widgets
 
 A plugin can add widgets to the taskbar (Nexus → Taskbar → Toggle & rearrange)
@@ -97,6 +143,41 @@ Fields per widget:
 | `z` | no | Z-stacking order inside `Background.qml` (defaults to `2.5`, between wallpaper/visualiser and desktop icons). |
 
 A background widget is instantiated as a child inside `Background.qml` per active screen and is handed ambient values for whichever properties its root declares: `screen`, `modelData`, and `background`.
+
+## Registering menu entries
+
+A plugin can add entries to the right-click menu and the launcher by declaring them in its
+`metadata.json` under `menuItems`:
+
+```json
+{
+  "id": "my-plugin",
+  "name": "My Plugin",
+  "capabilities": ["menu"],
+  "menuItems": [
+    { "id": "toggle-focus", "label": "Toggle Focus Mode", "icon": "bolt",
+      "target": "desktop", "action": "toggleFocus" },
+    { "id": "open-dashboard", "label": "Open Dashboard",
+      "target": "launcher", "keywords": ["dash", "overview"], "action": "openDashboard" }
+  ]
+}
+```
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `id` | yes | Unique within the plugin. |
+| `label` | yes | What the entry says. |
+| `action` | yes | The name of a function on the plugin's root item. The shell calls it when the entry is chosen. |
+| `target` | no | `desktop`, `launcher` or `both`. Defaults to `desktop`. |
+| `icon` | no | Material icon name. Defaults to `extension`. |
+| `keywords` | no | Extra words the launcher matches on, besides the label. |
+
+Labels follow the same rules as any menu: a verb phrase in title case, no leading article, and a
+trailing `...` when choosing the entry opens a dialog rather than acting immediately.
+
+An entry declared without the `menu` capability is listed dimmed in the right-click menu, with
+the reason, and left out of launcher results. Disabling the plugin, or removing the capability,
+removes the entries.
 
 ## Plugin settings
 

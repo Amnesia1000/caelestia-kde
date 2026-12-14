@@ -11,6 +11,7 @@ QtObject {
     property bool visible: true
     property var submenu: []
     property var value
+    property bool enabled: true
 
     signal clicked
 }
