@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+# suite: fast
+
+set -uo pipefail
+
+source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+COMMON="$REPO_ROOT/shell/modules/nexus/common"
+CAPS="$COMMON/PluginCapabilities.js"
+MANIFEST="$COMMON/PluginManifest.js"
+LOADER="$REPO_ROOT/shell/services/PluginLoader.qml"
+API="$REPO_ROOT/shell/services/PluginApi.qml"
+MENU="$REPO_ROOT/shell/services/MenuRegistry.qml"
+PAGE="$REPO_ROOT/shell/modules/nexus/pages/PluginsPage.qml"
+DETAIL="$REPO_ROOT/shell/modules/nexus/pages/plugins/PluginDetailPage.qml"
+DIALOG="$COMMON/PluginConsentDialog.qml"
+
+# Both modules are QML library scripts: the pragma and the QML-only import have to go before
+# node will read them, and the capabilities module has to be handed in by name.
+run_manifest() {
+    local script="$1" out dir
+    dir="$(new_tmpdir)"
+    cat > "$dir/run.cjs" <<'NODE'
+const fs = require("fs");
+const assert = require("assert");
+
+const load = (file, extra) => {
+    const source = fs.readFileSync(file, "utf8")
+        .replace(/^\.pragma library[^\n]*\n/, "")
+        .replace(/^import [^\n]*\n/gm, "");
+    const names = [...source.matchAll(/^(?:function|var) (\w+)/gm)].map(match => match[1]);
+    const injected = Object.keys(extra || {});
+    return new Function(...injected, source + "\nreturn {" + names.join(",") + "};")(...injected.map(key => extra[key]));
+};
+
+const Capabilities = load(process.env.CAPS_FILE);
+const Manifest = load(process.env.MANIFEST_FILE, { Capabilities });
+globalThis.Capabilities = Capabilities;
+globalThis.Manifest = Manifest;
+
+new Function("assert", process.env.TEST_SCRIPT)(assert);
+console.log("ok");
+NODE
+    out="$(CAPS_FILE="$CAPS" MANIFEST_FILE="$MANIFEST" TEST_SCRIPT="$script" node "$dir/run.cjs" 2>&1)"
+    [[ "$out" == "ok" ]] || fail_with_output "the plugin manifest harness failed" "$out"
+}
+
+test_a_manifest_grants_only_what_this_shell_knows() {
+    run_manifest '
+const plugin = Manifest.normalize({
+    id: "p", name: "P", path: "/plugins/p",
+    capabilities: ["process", "network", "network", "teleport"]
+}, "/plugins/p", "user", []);
+
+assert.deepStrictEqual(plugin.capabilities, ["process", "network"], "known capabilities are kept once, in order");
+assert.deepStrictEqual(plugin.unknownCapabilities, ["teleport"], "an unknown one is reported rather than silently dropped");
+assert.strictEqual(plugin.granted.network, true);
+assert.strictEqual(plugin.granted.teleport, undefined, "an unknown capability is never granted");
+'
+
+    run_manifest '
+const plugin = Manifest.normalize({ id: "p", name: "P" }, "/plugins/p", "user", []);
+assert.deepStrictEqual(plugin.capabilities, [], "a manifest that declares nothing declares nothing");
+assert.strictEqual(Capabilities.declaresNothing(plugin.capabilities), true);
+assert.strictEqual(Manifest.may(plugin, "files:write"), true, "and it is not pretending to be limited");
+'
+
+    run_manifest '
+const plugin = Manifest.normalize({ id: "p", name: "P", capabilities: ["notify"] }, "/plugins/p", "user", []);
+assert.strictEqual(Manifest.may(plugin, "notify"), true, "a declared capability is granted");
+assert.strictEqual(Manifest.may(plugin, "process"), false, "and an undeclared one is not");
+'
+}
+
+test_a_menu_entry_has_to_say_what_it_does() {
+    run_manifest '
+const plugin = Manifest.normalize({
+    id: "p", name: "P", capabilities: ["menu"],
+    menuItems: [
+        { id: "a", label: "Toggle Focus Mode", action: "focus.toggle", target: "desktop" },
+        { id: "b", label: "Open Dashboard", action: "open.dashboard", target: "launcher" },
+        { id: "c", label: "Both", action: "both.run", target: "both" },
+        { id: "d", label: "No target", action: "x.run" },
+        { id: "e", label: "No action" },
+        { id: "f", label: "Bad target", action: "x.run", target: "everywhere" },
+        { action: "x.run" }
+    ]
+}, "/plugins/p", "user", []);
+
+assert.deepStrictEqual(plugin.menuItems.map(item => item.id), ["a", "b", "c", "d", "f"], "an entry without an action or an id is not an entry");
+assert.strictEqual(plugin.menuItems[0].target, "desktop");
+assert.strictEqual(plugin.menuItems[3].target, "desktop", "an unnamed target means the desktop menu");
+assert.strictEqual(plugin.menuItems[4].target, "desktop", "and an invented one does too");
+assert.deepStrictEqual(Manifest.menuItemsFor(plugin, "launcher").map(item => item.id), ["b", "c"], "both means both");
+'
+}
+
+test_consent_is_remembered_against_the_capabilities_given() {
+    assert_file_contains "$LOADER" 'function consentSignature(plugin): string' \
+        "consent is remembered against a signature, not against the plugin alone"
+    assert_file_contains "$LOADER" 'plugin.capabilities.slice().sort().join(",")' \
+        "which is the set of capabilities it was given for"
+    assert_file_contains "$LOADER" 'property var consented: []' "the answers are stored"
+    assert_file_contains "$LOADER" 'function needsConsent(plugin): bool' "and asked for before turning one on"
+    assert_file_contains "$LOADER" 'plugin.capabilities.length === 0' \
+        "a plugin that declares nothing is not made to promise anything"
+}
+
+test_an_installed_plugin_lands_switched_off() {
+    assert_file_contains "$LOADER" 'unpacking a plugin is not the same as agreeing to run it' \
+        "installing is separated from running"
+    assert_file_contains "$LOADER" 'disabled.push(id)' "so a fresh install is recorded as disabled"
+}
+
+test_turning_one_on_asks_first() {
+    assert_file_contains "$PAGE" 'PluginLoader.needsConsent(plugin)' "the list asks before enabling"
+    assert_file_contains "$DETAIL" 'PluginLoader.needsConsent(root.plugin)' "and so does the plugin page"
+    assert_file_contains "$DIALOG" 'NexusDialog {' "the question uses the frame every confirmation uses"
+    assert_file_contains "$DIALOG" 'qsTr("Turn on %1?")' "and names what it is turning on"
+    assert_file_contains "$DIALOG" 'Capabilities.detail(' "listing what each capability means"
+    assert_file_contains "$DIALOG" 'It runs inside the shell' "while saying what the declaration is worth"
+    assert_file_contains "$PAGE" 'PluginLoader.consent(consentDialog.plugin)' "an answer that was given is recorded"
+}
+
+test_the_api_refuses_what_was_not_granted() {
+    assert_file_contains "$API" 'function may(pluginId, capability): bool' "every call checks the grant"
+    assert_file_contains "$API" 'without the", capability, "capability' "and says which one was missing"
+    assert_file_contains "$API" 'if (!root.may(pluginId, "process"))' "running a command needs process"
+    assert_file_contains "$API" 'if (!root.may(pluginId, "clipboard"))' "copying needs the clipboard"
+    assert_file_contains "$API" 'if (!root.may(pluginId, "notify"))' "and a notification needs notify"
+}
+
+test_the_menu_registry_mirrors_the_widget_registries() {
+    assert_file_contains "$MENU" 'pragma Singleton' "menu entries are a service singleton too"
+    assert_file_contains "$MENU" 'function register(' "plugins register through register()"
+    assert_file_contains "$MENU" 'function unregister(' "and drop out through unregister()"
+    assert_file_contains "$MENU" 'function clear()' "a full reload clears the registry"
+    assert_file_contains "$MENU" 'granted: granted' "an entry knows whether the plugin was allowed to add it"
+    assert_file_contains "$LOADER" 'MenuRegistry.register(' "enabling a plugin registers its entries"
+    assert_file_contains "$LOADER" 'MenuRegistry.unregister(' "and disabling it drops them"
+}
+
+run_tests

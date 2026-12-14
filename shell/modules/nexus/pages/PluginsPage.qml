@@ -88,6 +88,19 @@ PageBase {
         return version;
     }
 
+    function setEnabled(plugin, enabled): void {
+        if (!enabled) {
+            PluginLoader.setPluginEnabled(plugin.id, false);
+            return;
+        }
+        if (PluginLoader.needsConsent(plugin)) {
+            consentDialog.plugin = plugin;
+            consentDialog.open();
+            return;
+        }
+        PluginLoader.setPluginEnabled(plugin.id, true);
+    }
+
     title: qsTr("Plugins")
 
     headerActions: [
@@ -189,7 +202,7 @@ PageBase {
                     updateVersion: root.updateFor(modelData)
                     busy: PluginStore.installing && PluginStore.installingId === modelData.id
                     onActivated: root.nState.openPluginDetail(modelData.id)
-                    onToggleRequested: value => PluginLoader.setPluginEnabled(modelData.id, value)
+                    onToggleRequested: value => root.setEnabled(modelData, value)
                     onUpdateRequested: PluginStore.installPlugin(modelData.id, modelData.path, PluginStore.branch, modelData.restart)
                 }
             }
@@ -301,6 +314,17 @@ PageBase {
                     enabled: !PluginStore.installing && sourceUrlField.field.text !== ""
                     onClicked: PluginStore.installFromUrl(sourceUrlField.field.text)
                 }
+            }
+        }
+
+        PluginConsentDialog {
+            id: consentDialog
+
+            onConfirmed: {
+                if (consentDialog.plugin === null)
+                    return;
+                PluginLoader.consent(consentDialog.plugin);
+                PluginLoader.setPluginEnabled(consentDialog.plugin.id, true);
             }
         }
     }

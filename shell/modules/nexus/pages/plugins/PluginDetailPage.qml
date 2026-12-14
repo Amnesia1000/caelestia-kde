@@ -125,7 +125,16 @@ PageBase {
                     StyledSwitch {
                         visible: root.installed
                         checked: root.installed && root.plugin.enabled
-                        onToggled: PluginLoader.setPluginEnabled(root.plugin.id, checked)
+                        onToggled: {
+                            if (!checked) {
+                                PluginLoader.setPluginEnabled(root.plugin.id, false);
+                            } else if (PluginLoader.needsConsent(root.plugin)) {
+                                consentDialog.plugin = root.plugin;
+                                consentDialog.open();
+                            } else {
+                                PluginLoader.setPluginEnabled(root.plugin.id, true);
+                            }
+                        }
                     }
 
                     TextButton {
@@ -316,6 +325,17 @@ PageBase {
                     PluginStore.removePlugin(root.plugin.id);
                     root.nState.closeSubPage();
                 }
+            }
+        }
+
+        PluginConsentDialog {
+            id: consentDialog
+
+            onConfirmed: {
+                if (consentDialog.plugin === null)
+                    return;
+                PluginLoader.consent(consentDialog.plugin);
+                PluginLoader.setPluginEnabled(consentDialog.plugin.id, true);
             }
         }
     }

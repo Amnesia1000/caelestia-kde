@@ -28,6 +28,7 @@ Item {
 
     property Settings pluginSettings: Settings {
         property var disabledPlugins: []
+        property var consented: []
 
         category: "Plugins"
     }
@@ -50,6 +51,26 @@ Item {
     function capabilitySummaryFor(idOrName): string {
         const plugin = root.pluginById(idOrName);
         return plugin === null ? "" : Capabilities.summary(plugin.capabilities);
+    }
+
+    // Consent is remembered against the capabilities it was given for, so a version that asks
+    // for more asks again rather than inheriting an answer nobody gave it.
+    function consentSignature(plugin): string {
+        return plugin.id + "|" + plugin.capabilities.slice().sort().join(",");
+    }
+
+    function needsConsent(plugin): bool {
+        if (plugin === null || plugin.capabilities.length === 0)
+            return false;
+        return (root.pluginSettings.consented || []).indexOf(root.consentSignature(plugin)) === -1;
+    }
+
+    function consent(plugin): void {
+        const signature = root.consentSignature(plugin);
+        const consented = (root.pluginSettings.consented || []).slice();
+        if (consented.indexOf(signature) === -1)
+            consented.push(signature);
+        root.pluginSettings.consented = consented;
     }
 
     function _reset(): void {
@@ -226,8 +247,14 @@ Item {
     }
 
     // The store hands over a folder it has just unpacked. Re-reading the discovered list is
-    // what installs it, so there is no second way of parsing a manifest.
+    // what installs it, so there is no second way of parsing a manifest. It lands switched
+    // off: unpacking a plugin is not the same as agreeing to run it.
     function addPluginToAvailable(id, path, source): void {
+        let disabled = (root.pluginSettings.disabledPlugins || []).slice();
+        if (disabled.indexOf(id) === -1)
+            disabled.push(id);
+        root.pluginSettings.disabledPlugins = disabled;
+
         if (root.discovered.some(record => record.path === path)) {
             root.loadPlugins();
             return;

@@ -25,6 +25,8 @@ Item {
     /// instance - swallows Escape and outside clicks instead of being dismissed unanswered.
     property bool dismissible: true
 
+    default property alias details: detailSlot.data
+
     signal confirmed
     signal cancelled
 
@@ -93,6 +95,13 @@ Item {
                 color: Colours.palette.m3onSurfaceVariant
                 font: Tokens.font.body.small
                 wrapMode: Text.WordWrap
+            }
+
+            ColumnLayout {
+                id: detailSlot
+
+                Layout.fillWidth: true
+                spacing: Tokens.spacing.small
             }
 
             RowLayout {
