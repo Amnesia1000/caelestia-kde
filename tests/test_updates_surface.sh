@@ -373,14 +373,13 @@ test_one_description_for_every_surface() {
     assert_file_not_contains "$CHECKER" 'statusTitle' "nor does the service"
 }
 
-test_the_history_is_grouped_and_reachable_by_keyboard() {
 test_the_history_is_reachable_by_keyboard_and_expands_in_place() {
     assert_file_contains "$HISTORY" 'qsTr("What changed")' "the section is named for what a reader wants"
     assert_file_contains "$HISTORY" 'Your build · %1' "and marks where their build sits in the list"
-    assert_file_contains "$HISTORY" 'activeFocusOnTab: !row.isDivider' "history rows are in the tab order"
-    assert_file_contains "$HISTORY" 'Accessible.role: Accessible.ListItem' "and announce what they are"
+    assert_file_contains "$HISTORY" 'activeFocusOnTab: row.hasEntry' "history rows are in the tab order"
+    assert_file_contains "$HISTORY" 'Accessible.role: row.hasEntry ? Accessible.ListItem : Accessible.StaticText' "and announce what they are"
     assert_file_contains "$HISTORY" 'Keys.onPressed' "Enter and Space open a row"
-    assert_file_contains "$HISTORY" 'row.isOpen ? 132 : 56' "an opened row grows in place"
+    assert_file_contains "$HISTORY" 'Math.max(56, rowBody.implicitHeight + 16)' "an opened row grows to the content it gained"
     assert_file_contains "$HISTORY" 'Column {' "and the column reflows around it"
     assert_file_not_contains "$HISTORY" 'Flickable' "the list scrolls with the page instead of inside it"
     assert_file_not_contains "$HISTORY" 'qsTr("Available")' "no unexplained group heading"
@@ -408,6 +407,8 @@ test_the_housekeeping_filter_says_what_it_hides() {
     assert_file_contains "$HISTORY" 'qsTr("Show all %1")' "the list control says how much it reveals"
     assert_file_contains "$HISTORY" 'qsTr("Show newest %1")' "and how much it puts back"
 }
+
+test_the_settings_say_what_they_do() {
     assert_file_contains "$PAGE" 'text: qsTr("Backup folder")' "the backup it takes is a row in that group"
     assert_file_contains "$PAGE" 'label: qsTr("Update channel")' "and the channel is a setting"
 }
