@@ -16,6 +16,18 @@ Item {
 
     property bool expanded: false
 
+    readonly property var resultIcons: ({
+        ok: "check_circle",
+        "rolled-back": "history"
+    })
+    readonly property var resultColours: ({
+        ok: Colours.palette.m3primary,
+        "rolled-back": Colours.palette.m3onSurfaceVariant
+    })
+    readonly property var resultLabels: ({
+        ok: qsTr("installed"),
+        "rolled-back": qsTr("rolled back")
+    })
     readonly property var rows: {
         const parsed = [];
         const count = root.expanded ? root.lines.length : Math.min(root.lines.length, root.limit);
@@ -38,27 +50,15 @@ Item {
     }
 
     function iconFor(result): string {
-        if (result === "ok")
-            return "check_circle";
-        if (result === "rolled-back")
-            return "history";
-        return "error";
+        return root.resultIcons[result] || "error";
     }
 
     function colourFor(result): color {
-        if (result === "ok")
-            return Colours.palette.m3primary;
-        if (result === "rolled-back")
-            return Colours.palette.m3onSurfaceVariant;
-        return Colours.palette.m3error;
+        return root.resultColours[result] || Colours.palette.m3error;
     }
 
     function labelFor(result): string {
-        if (result === "ok")
-            return qsTr("installed");
-        if (result === "rolled-back")
-            return qsTr("rolled back");
-        return qsTr("failed");
+        return root.resultLabels[result] || qsTr("failed");
     }
 
     function meta(row): string {

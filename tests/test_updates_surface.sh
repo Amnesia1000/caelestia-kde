@@ -822,9 +822,9 @@ test_the_revamp_keeps_the_hero_to_one_decision() {
 }
 
 test_the_progress_is_three_human_stages() {
-    assert_file_contains "$PROGRESS" 'return qsTr("Download")' "download is a stage"
-    assert_file_contains "$PROGRESS" 'return qsTr("Install")' "install is a stage"
-    assert_file_contains "$PROGRESS" 'return qsTr("Restart")' "restart is a stage"
+    assert_file_contains "$PROGRESS" 'download: qsTr("Download")' "download is a stage"
+    assert_file_contains "$PROGRESS" 'install: qsTr("Install")' "install is a stage"
+    assert_file_contains "$PROGRESS" 'restart: qsTr("Restart")' "restart is a stage"
     assert_file_not_contains "$PROGRESS" 'Verify' "the implementation steps stay off the page"
     assert_file_contains "$NOTES" 'text: root.title' "what changes has a title"
 }

@@ -174,10 +174,13 @@ function withDays(rows) {
 
 function dedupeChildren(rows) {
     var seen = {};
+    var out = [];
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
-        if (row.kind !== "pull" || !row.entry || !row.entry.children || row.entry.children.length === 0)
+        if (row.kind !== "pull" || !row.entry || !row.entry.children || row.entry.children.length === 0) {
+            out.push(row);
             continue;
+        }
         var kept = [];
         for (var c = 0; c < row.entry.children.length; c++) {
             var child = row.entry.children[c];
@@ -186,12 +189,13 @@ function dedupeChildren(rows) {
             seen[child.hash] = true;
             kept.push(child);
         }
-        if (kept.length !== row.entry.children.length)
-            row.entry = Object.assign({}, row.entry, {
+        out.push(kept.length === row.entry.children.length ? row : Object.assign({}, row, {
+            entry: Object.assign({}, row.entry, {
                 children: kept
-            });
+            })
+        }));
     }
-    return rows;
+    return out;
 }
 
 function copyDigest(sentence, rows) {
@@ -221,9 +225,9 @@ function copyDigest(sentence, rows) {
 }
 
 function releaseEntries(versions, currentVersion, commits) {
-    const bodies = {};
-    const dates = {};
-    for (let c = 0; c < commits.length; c++) {
+    var bodies = {};
+    var dates = {};
+    for (var c = 0; c < commits.length; c++) {
         if (commits[c].details)
             bodies[normalizeVersion(commits[c].subject)] = commits[c].details;
         if (commits[c].dateMs)

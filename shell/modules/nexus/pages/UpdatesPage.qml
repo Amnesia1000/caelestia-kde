@@ -93,37 +93,31 @@ PageBase {
 
     readonly property int inset: Tokens.padding.largeIncreased
 
-    function runAction(key): void {
-        if (key === "check") {
-            root.checkNow();
-        } else if (key === "turnOn") {
+    readonly property var actions: ({
+        check: () => root.checkNow(),
+        turnOn: () => {
             GlobalConfig.general.checkUpdates = true;
             root.checkNow();
-        } else if (key === "restore") {
-            confirmDialog.open();
-        } else if (key === "install" || key === "reinstall") {
-            root.launchUpdater();
-        } else if (key === "terminal") {
-            root.runInTerminal();
-        } else if (key === "stage") {
-            root.stageUpdate();
-        } else if (key === "copy") {
-            root.copyCommand();
-        } else if (key === "defer") {
-            root.deferUpdate();
-        } else if (key === "details") {
-            root.scrollToDetails();
-        } else if (key === "logout") {
-            root.logOut();
-        } else if (key === "restart") {
-            root.restartShell();
-        } else if (key === "clear") {
-            root.selectedVersionId = "";
-        } else if (key === "dismissResult") {
-            UpdateChecker.clearResult();
-        }
-    }
+        },
+        restore: () => confirmDialog.open(),
+        install: () => root.launchUpdater(),
+        reinstall: () => root.launchUpdater(),
+        terminal: () => root.runInTerminal(),
+        stage: () => root.stageUpdate(),
+        copy: () => root.copyCommand(),
+        defer: () => root.deferUpdate(),
+        details: () => root.scrollToDetails(),
+        logout: () => root.logOut(),
+        restart: () => root.restartShell(),
+        clear: () => root.selectedVersionId = "",
+        dismissResult: () => UpdateChecker.clearResult()
+    })
 
+    function runAction(key): void {
+        const action = root.actions[key];
+        if (action !== undefined)
+            action();
+    }
     function checkNow(): void {
         root.launchFailed = false;
         UpdateChecker.checkNow();

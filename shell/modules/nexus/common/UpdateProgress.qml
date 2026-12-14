@@ -15,32 +15,33 @@ Item {
     property real fraction: 0
     property string accessibleText: ""
 
+    readonly property var stageLabels: ({
+        download: qsTr("Download"),
+        install: qsTr("Install"),
+        restart: qsTr("Restart")
+    })
+    readonly property var stateIcons: ({
+        done: "check_circle",
+        active: "progress_activity",
+        failed: "error",
+        skipped: "remove"
+    })
+    readonly property var stateColours: ({
+        done: Colours.palette.m3primary,
+        active: Colours.palette.m3primary,
+        failed: Colours.palette.m3error
+    })
+
     function labelFor(key): string {
-        if (key === "download")
-            return qsTr("Download");
-        if (key === "install")
-            return qsTr("Install");
-        return qsTr("Restart");
+        return root.stageLabels[key] || qsTr("Restart");
     }
 
     function iconFor(state): string {
-        if (state === "done")
-            return "check_circle";
-        if (state === "active")
-            return "progress_activity";
-        if (state === "failed")
-            return "error";
-        if (state === "skipped")
-            return "remove";
-        return "radio_button_unchecked";
+        return root.stateIcons[state] || "radio_button_unchecked";
     }
 
     function colourFor(state): color {
-        if (state === "done" || state === "active")
-            return Colours.palette.m3primary;
-        if (state === "failed")
-            return Colours.palette.m3error;
-        return Colours.palette.m3outline;
+        return root.stateColours[state] || Colours.palette.m3outline;
     }
 
     implicitHeight: column.implicitHeight
