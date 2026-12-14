@@ -79,7 +79,9 @@ files on disk changing during an install, not about the plugin being started.
 Editing a plugin's files is the other case. QML compiles a component once per path and keeps the
 compiled copy, so switching the plugin off and on again runs the code from before the edit. Use
 **Restart Shell** on the plugin's page (or `caelestia shell restart`) after editing files, which
-recompiles the shell from disk.
+recompiles the shell from disk. An update that replaces the files of a plugin that is running is
+the same case: the shell asks for a restart on its own, whether or not the manifest sets
+`"restart"`, because the copy it compiled is now stale.
 
 ## Registering bar widgets
 
