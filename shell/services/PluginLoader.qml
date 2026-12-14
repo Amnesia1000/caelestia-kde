@@ -26,10 +26,6 @@ Item {
     property var _byPath: ({})
     property int _reports: 0
 
-    // One counter per plugin, part of the URL every component is loaded from. QML compiles a
-    // URL once and keeps it, so the counter is what makes the next load read the files again.
-    property var revisions: ({})
-
     property Settings pluginSettings: Settings {
         property var disabledPlugins: []
         property var consented: []
@@ -77,17 +73,6 @@ Item {
         root.pluginSettings.consented = consented;
     }
 
-    function revisionFor(key): int {
-        return root.revisions[key] ?? 0;
-    }
-
-    function bumpRevision(key): int {
-        const next = root.revisionFor(key) + 1;
-        root.revisions[key] = next;
-        root.revisions = root.revisions;
-        return next;
-    }
-
     function _reset(): void {
         root._byPath = ({});
         root._reports = 0;
@@ -116,27 +101,19 @@ Item {
         if (key === "")
             return;
         const live = enabled && !root.safeMode;
-        const revision = root.revisionFor(key);
 
         if (live && plugin.barWidgets.length > 0)
-            BarWidgetRegistry.register(key, plugin.barWidgets.map(spec => Object.assign({}, spec, {
-                componentUrl: Manifest.withRevision(spec.componentUrl, revision),
-                popoutUrl: Manifest.withRevision(spec.popoutUrl, revision)
-            })));
+            BarWidgetRegistry.register(key, plugin.barWidgets);
         else
             BarWidgetRegistry.unregister(key);
 
         if (live && plugin.backgroundWidgets.length > 0)
-            BackgroundWidgetRegistry.register(key, plugin.backgroundWidgets.map(spec => Object.assign({}, spec, {
-                componentUrl: Manifest.withRevision(spec.componentUrl, revision)
-            })));
+            BackgroundWidgetRegistry.register(key, plugin.backgroundWidgets);
         else
             BackgroundWidgetRegistry.unregister(key);
 
         if (live && plugin.menuItems.length > 0)
-            MenuRegistry.register(key, plugin.name, plugin.menuItems.map(item => Object.assign({}, item, {
-                componentUrl: Manifest.withRevision(item.componentUrl, revision)
-            })), Manifest.may(plugin, "menu"));
+            MenuRegistry.register(key, plugin.name, plugin.menuItems, Manifest.may(plugin, "menu"));
         else
             MenuRegistry.unregister(key);
     }
@@ -147,7 +124,7 @@ Item {
         const key = plugin.id || plugin.name;
         if (key === "" || root.pluginInstances[key])
             return;
-        const url = Manifest.entryUrl(plugin, root.revisionFor(key));
+        const url = Manifest.entryUrl(plugin);
         if (url === "")
             return;
 
@@ -198,7 +175,6 @@ Item {
         CaelestiaApi.plugins.available.clear();
 
         for (const plugin of root.plugins) {
-            root.bumpRevision(plugin.id || plugin.name);
             CaelestiaApi.plugins.available.append(plugin);
             if (plugin.enabled)
                 root.loadPlugin(plugin);
@@ -232,27 +208,31 @@ Item {
                 CaelestiaApi.plugins.available.setProperty(i, "enabled", enable);
         }
 
-        if (enable) {
-            root.bumpRevision(plugin.id || plugin.name);
+        if (enable)
             root.loadPlugin(plugin);
-        } else {
+        else
             root.unloadPlugin(plugin.id || plugin.name);
-        }
         root._syncSurfaces(plugin, enable);
     }
 
-    /// Unloads and loads one plugin at the state it is already in. This is what an edit on
-    /// disk needs, and what the Reload action calls.
+    /// Unloads and loads one plugin at the state it is already in. This re-runs the component
+    /// the shell already compiled, which is what a settings change needs; a file edited on disk
+    /// needs `reloadShell()` because QML keeps the compiled copy.
     function reloadPlugin(idOrName): bool {
         const plugin = root.pluginById(idOrName);
         if (plugin === null || !plugin.enabled || root.safeMode)
             return false;
-        const key = plugin.id || plugin.name;
-        root.unloadPlugin(key);
-        root.bumpRevision(key);
+        root.unloadPlugin(plugin.id || plugin.name);
         root.loadPlugin(plugin);
         root._syncSurfaces(plugin, true);
         return true;
+    }
+
+    /// Recompiles the shell from disk, plugin files included. A reload is what picks up an
+    /// edit: QML compiles a component once per URL and keeps it, so unloading and loading the
+    /// plugin again would run the code from before the edit.
+    function reloadShell(): void {
+        Quickshell.reload(true);
     }
 
     /// A menu entry names a function on the plugin's root item. That is the whole contract:
@@ -386,6 +366,10 @@ Item {
 
         function reload(id: string): string {
             return root.reloadPlugin(id) ? "ok" : "refused"
+        }
+
+        function reloadShell(): void {
+            root.reloadShell()
         }
 
         target: "plugins"
