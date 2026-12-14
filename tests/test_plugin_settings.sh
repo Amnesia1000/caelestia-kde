@@ -6,6 +6,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOADER="$REPO_ROOT/shell/services/PluginLoader.qml"
+MANIFEST="$REPO_ROOT/shell/modules/nexus/common/PluginManifest.js"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/PluginsPage.qml"
 POPUP="$REPO_ROOT/shell/modules/nexus/pages/PluginSettingsPopup.qml"
 README="$REPO_ROOT/shell/modules/plugins/README.md"
@@ -13,16 +14,22 @@ README="$REPO_ROOT/shell/modules/plugins/README.md"
 # Prints the lookup out of the loader so the test drives the real implementation
 # rather than a copy of it. QML closes its functions with an indented brace, so
 # the helper for shell functions does not apply here.
-extract_settings_schema_for() {
-    python3 - "$LOADER" <<'PYEOF'
+# Prints the lookup out of the loader so the test drives the real implementation
+# rather than a copy of it. QML closes its functions with an indented brace, so
+# the helper for shell functions does not apply here.
+extract_lookup() {
+    python3 - "$LOADER" "$@" <<'PYEOF'
 import re
 import sys
 
 text = open(sys.argv[1]).read()
-match = re.search(r"\n    function settingsSchemaFor\(idOrName\) \{\n(.*?)\n    \}\n", text, re.S)
-if not match:
-    sys.exit(1)
-sys.stdout.write("function settingsSchemaFor(idOrName) {\n" + match.group(1) + "\n}\n")
+out = []
+for name in sys.argv[2:]:
+    match = re.search(r"\n    function %s\((\w+)\)(?:: \w+)? \{\n(.*?)\n    \}\n" % name, text, re.S)
+    if not match:
+        sys.exit(1)
+    out.append("function %s(%s) {\n%s\n}\n" % (name, match.group(1), match.group(2)))
+sys.stdout.write("\n".join(out))
 PYEOF
 }
 
@@ -30,11 +37,11 @@ test_the_loader_keeps_a_count_the_plugin_list_can_carry() {
     local loader
     loader="$(cat "$LOADER")"
 
-    assert_eq "$(grep -cF 'meta.settingsCount = meta.settings.length;' "$LOADER")" "3" \
-        "every place that reads a manifest should record how many settings it declares"
+    assert_eq "$(grep -cF 'settingsCount: settings.length,' "$MANIFEST")" "1" \
+        "one function reads every manifest, so the count is recorded once"
     assert_contains "$loader" 'function settingsSchemaFor(idOrName)' \
         "and the schema, which the model drops, should stay reachable through a lookup"
-    assert_file_contains "$LOADER" 'if ((meta.id || meta.name) === idOrName)' \
+    assert_file_contains "$LOADER" 'plugin.id === idOrName || plugin.name === idOrName' \
         "the lookup should match the same id the settings popup is opened with"
 }
 
@@ -66,20 +73,20 @@ test_the_schema_lookup_finds_a_plugin_by_id_or_name() {
     fi
 
     local body result
-    body="$(extract_settings_schema_for)" || {
+    body="$(extract_lookup pluginById settingsSchemaFor)" || {
         fail "the schema lookup could not be read out of the loader"
         return 0
     }
 
     result="$({
+        printf 'const root = { plugins: [\n'
+        printf '    { id: "alpha", name: "Alpha", settings: [{ id: "a" }, { id: "b" }] },\n'
+        printf '    { name: "Beta", settings: [{ id: "c" }] },\n'
+        printf '    { id: "gamma", name: "Gamma", settings: [] },\n'
+        printf '] };\n'
         printf '%s\n' "$body"
+        printf 'root.pluginById = pluginById;\n'
         cat <<'JSEOF'
-const discovered = [
-    { id: "alpha", name: "Alpha", settings: [{ id: "a" }, { id: "b" }] },
-    { name: "Beta", settings: [{ id: "c" }] },
-    { id: "gamma", name: "Gamma" },
-];
-
 console.log([
     settingsSchemaFor("alpha").length,
     settingsSchemaFor("Beta").length,
@@ -92,7 +99,6 @@ JSEOF
     assert_eq "$result" "2 1 0 0" \
         "a plugin should be found by id or by name, and a manifest without settings should come back empty"
 }
-
 test_the_popup_renders_every_type_a_manifest_can_declare() {
     local popup
     popup="$(cat "$POPUP")"

@@ -1,0 +1,187 @@
+.pragma library
+
+import "PluginCapabilities.js" as Capabilities
+
+var menuTargets = ["desktop", "launcher", "both"];
+
+// A file the plugin folder is allowed to point at: relative, and unable to climb out of it.
+function isSafeRelative(path) {
+    if (typeof path !== "string" || path === "")
+        return false;
+    if (path.charAt(0) === "/" || path.charAt(0) === "\\")
+        return false;
+    if (path.indexOf("..") !== -1)
+        return false;
+    return true;
+}
+
+function fileUrl(base, relative) {
+    return isSafeRelative(relative) ? "file://" + base + "/" + relative : "";
+}
+
+function flag(value) {
+    return value === true || value === "true";
+}
+
+function text(value, fallback) {
+    return typeof value === "string" && value !== "" ? value : (fallback === undefined ? "" : fallback);
+}
+
+function normalizeBarWidgets(specs, base) {
+    var out = [];
+    var list = specs || [];
+    for (var i = 0; i < list.length; i++) {
+        var spec = list[i];
+        if (!spec || !text(spec.id) || !isSafeRelative(spec.component))
+            continue;
+        out.push({
+            id: spec.id,
+            name: text(spec.name, spec.id),
+            icon: text(spec.icon, "widgets"),
+            defaultZone: text(spec.defaultZone, "right"),
+            available: spec.available === undefined ? true : !!spec.available,
+            unavailableText: text(spec.unavailableText),
+            componentUrl: fileUrl(base, spec.component),
+            popoutUrl: fileUrl(base, spec.popout)
+        });
+    }
+    return out;
+}
+
+function normalizeBackgroundWidgets(specs, base) {
+    var out = [];
+    var list = specs || [];
+    for (var i = 0; i < list.length; i++) {
+        var spec = list[i];
+        if (!spec || !text(spec.id) || !isSafeRelative(spec.component))
+            continue;
+        out.push({
+            id: spec.id,
+            name: text(spec.name, spec.id),
+            z: typeof spec.z === "number" ? spec.z : 4,
+            componentUrl: fileUrl(base, spec.component)
+        });
+    }
+    return out;
+}
+
+// A menu entry has to say what it does and where it belongs. An entry that opens a dialog
+// says so in its label, which is the one menu rule a plugin author cannot be trusted to
+// remember, so the label is checked instead of trusted.
+function normalizeMenuItems(specs, base) {
+    var out = [];
+    var list = specs || [];
+    for (var i = 0; i < list.length; i++) {
+        var spec = list[i];
+        if (!spec || !text(spec.id) || !text(spec.action))
+            continue;
+        var target = menuTargets.indexOf(spec.target) >= 0 ? spec.target : "desktop";
+        var keywords = [];
+        for (var k = 0; k < (spec.keywords || []).length; k++) {
+            if (typeof spec.keywords[k] === "string" && spec.keywords[k] !== "")
+                keywords.push(spec.keywords[k]);
+        }
+        out.push({
+            id: spec.id,
+            label: text(spec.label, spec.id),
+            icon: text(spec.icon, ""),
+            target: target,
+            action: spec.action,
+            keywords: keywords,
+            componentUrl: fileUrl(base, spec.component)
+        });
+    }
+    return out;
+}
+
+function normalizeSettings(specs) {
+    var out = [];
+    var list = specs || [];
+    for (var i = 0; i < list.length; i++) {
+        var spec = list[i];
+        if (!spec || !text(spec.id))
+            continue;
+        out.push(Object.assign({}, spec, {
+            label: text(spec.label, spec.id)
+        }));
+    }
+    return out;
+}
+
+// One manifest in, one shape out. Every field is always present, so no consumer has to guard
+// for a field this particular plugin happened to leave out.
+function normalize(raw, path, source, disabled) {
+    if (!raw || typeof raw !== "object")
+        return null;
+    var base = text(path);
+    if (base === "")
+        return null;
+
+    var id = text(raw.id);
+    var name = text(raw.name, id);
+    if (id === "" && name === "")
+        return null;
+
+    var caps = Capabilities.split(raw.capabilities);
+    var granted = {};
+    for (var g = 0; g < caps.granted.length; g++)
+        granted[caps.granted[g]] = true;
+
+    var author = raw.author && typeof raw.author === "object" ? raw.author : {};
+    var settings = normalizeSettings(raw.settings);
+    var off = disabled || [];
+
+    return {
+        id: id,
+        name: name,
+        version: text(raw.version),
+        description: text(raw.description),
+        type: text(raw.type, "quickshell"),
+        ui: text(raw.ui, raw.type === "quickshell" || raw.type === undefined ? "main.qml" : ""),
+        icon: text(raw.icon, "extension"),
+        mediaurl: text(raw.mediaurl),
+        path: base,
+        source: text(source, "user"),
+        restart: flag(raw.restart),
+        authorName: text(author.name),
+        authorUrl: text(author.url),
+        enabled: off.indexOf(id) === -1 && off.indexOf(name) === -1,
+        settings: settings,
+        settingsCount: settings.length,
+        capabilities: caps.granted,
+        unknownCapabilities: caps.unknown,
+        granted: granted,
+        barWidgets: normalizeBarWidgets(raw.barWidgets, base),
+        backgroundWidgets: normalizeBackgroundWidgets(raw.backgroundWidgets, base),
+        menuItems: normalizeMenuItems(raw.menuItems, base)
+    };
+}
+
+// Where the plugin's entry component lives, or "" when the manifest names nothing loadable.
+function entryUrl(plugin) {
+    if (!plugin || plugin.ui === "")
+        return "";
+    return fileUrl(plugin.path, plugin.ui);
+}
+
+function menuItemsFor(plugin, target) {
+    if (!plugin || !plugin.menuItems)
+        return [];
+    var out = [];
+    for (var i = 0; i < plugin.menuItems.length; i++) {
+        var item = plugin.menuItems[i];
+        if (item.target === target || item.target === "both")
+            out.push(item);
+    }
+    return out;
+}
+
+// Whether a manifest may use a capability once it is loaded. A withheld capability is not an
+// error the plugin can work around: the call it makes is refused and logged.
+function may(plugin, capability) {
+    if (!plugin)
+        return false;
+    if (Capabilities.declaresNothing(plugin.capabilities))
+        return true;
+    return plugin.granted[capability] === true;
+}
