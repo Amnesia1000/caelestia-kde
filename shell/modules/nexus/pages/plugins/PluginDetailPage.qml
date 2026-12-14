@@ -592,26 +592,25 @@ PageBase {
                 onClicked: removeDialog.open()
             }
         }
-    }
+        PluginConsentDialog {
+            id: consentDialog
 
-    PluginConsentDialog {
-        id: consentDialog
-
-        onConfirmed: {
-            if (consentDialog.plugin === null)
-                return;
-            PluginLoader.consent(consentDialog.plugin);
-            PluginLoader.setPluginEnabled(consentDialog.plugin.id, true);
+            onConfirmed: {
+                if (consentDialog.plugin === null)
+                    return;
+                PluginLoader.consent(consentDialog.plugin);
+                PluginLoader.setPluginEnabled(consentDialog.plugin.id, true);
+            }
         }
-    }
 
-    NexusDialog {
-        id: removeDialog
+        NexusDialog {
+            id: removeDialog
 
-        destructive: true
-        title: qsTr("Remove %1?").arg(root.name)
-        message: qsTr("This deletes the plugin folder from disk. Its settings are kept, so installing it again brings them back.")
-        confirmText: qsTr("Remove")
-        onConfirmed: root.remove()
+            destructive: true
+            title: qsTr("Remove %1?").arg(root.name)
+            message: qsTr("This deletes the plugin folder from disk. Its settings are kept, so installing it again brings them back.")
+            confirmText: qsTr("Remove")
+            onConfirmed: root.remove()
+        }
     }
 }

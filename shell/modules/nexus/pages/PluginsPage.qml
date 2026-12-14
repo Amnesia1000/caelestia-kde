@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import Caelestia.Config
 import qs.components
 import qs.components.controls
@@ -238,6 +239,42 @@ PageBase {
     Component.onCompleted: {
         if (PluginStore.storePlugins.length === 0)
             PluginStore.fetchIndex(PluginStore.branch);
+    }
+
+    Item {
+        visible: false
+
+        Variants {
+            id: sortVariants
+
+            model: [
+                { value: "official", label: qsTr("Official first"), icon: "verified" },
+                { value: "updated", label: qsTr("Recently updated"), icon: "schedule" },
+                { value: "name", label: qsTr("Name (A–Z)"), icon: "sort_by_alpha" }
+            ]
+
+            MenuItem {
+                required property var modelData
+
+                text: modelData.label
+                icon: modelData.icon
+                trailingIcon: modelData.value === root.sort ? "check" : ""
+                value: modelData.value
+            }
+        }
+
+        Menu {
+            id: sortMenu
+
+            attachTo: sortButton
+            marginY: Tokens.spacing.small
+            items: sortVariants.instances
+
+            onItemSelected: item => {
+                if (item && item.value)
+                    root.sort = item.value;
+            }
+        }
     }
 
     ColumnLayout {
@@ -495,56 +532,20 @@ PageBase {
                 }
             }
         }
-    }
 
-    Item {
-        visible: false
+        PluginConsentDialog {
+            id: consentDialog
 
-        Variants {
-            id: sortVariants
-
-            model: [
-                { value: "official", label: qsTr("Official first"), icon: "verified" },
-                { value: "updated", label: qsTr("Recently updated"), icon: "schedule" },
-                { value: "name", label: qsTr("Name (A–Z)"), icon: "sort_by_alpha" }
-            ]
-
-            MenuItem {
-                required property var modelData
-
-                text: modelData.label
-                icon: modelData.icon
-                trailingIcon: modelData.value === root.sort ? "check" : ""
-                value: modelData.value
+            onConfirmed: {
+                if (consentDialog.plugin === null)
+                    return;
+                PluginLoader.consent(consentDialog.plugin);
+                PluginLoader.setPluginEnabled(consentDialog.plugin.id, true);
             }
         }
 
-        Menu {
-            id: sortMenu
-
-            attachTo: sortButton
-            marginY: Tokens.spacing.small
-            items: sortVariants.instances
-
-            onItemSelected: item => {
-                if (item && item.value)
-                    root.sort = item.value;
-            }
+        PluginSourceDialog {
+            id: sourceDialog
         }
-    }
-
-    PluginConsentDialog {
-        id: consentDialog
-
-        onConfirmed: {
-            if (consentDialog.plugin === null)
-                return;
-            PluginLoader.consent(consentDialog.plugin);
-            PluginLoader.setPluginEnabled(consentDialog.plugin.id, true);
-        }
-    }
-
-    PluginSourceDialog {
-        id: sourceDialog
     }
 }
