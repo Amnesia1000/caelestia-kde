@@ -1,6 +1,6 @@
 .pragma library
 
-import "PluginCapabilities.js" as Capabilities
+.import "PluginCapabilities.js" as Capabilities
 
 var menuTargets = ["desktop", "launcher", "both"];
 

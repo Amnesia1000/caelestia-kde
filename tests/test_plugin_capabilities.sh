@@ -33,7 +33,7 @@ const assert = require("assert");
 const load = (file, extra) => {
     const source = fs.readFileSync(file, "utf8")
         .replace(/^\.pragma library[^\n]*\n/, "")
-        .replace(/^import [^\n]*\n/gm, "");
+        .replace(/^\.?import [^\n]*\n/gm, "");
     const names = [...source.matchAll(/^(?:function|var) (\w+)/gm)].map(match => match[1]);
     const injected = Object.keys(extra || {});
     return new Function(...injected, source + "\nreturn {" + names.join(",") + "};")(...injected.map(key => extra[key]));
