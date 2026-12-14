@@ -11,6 +11,11 @@ Singleton {
 
     property bool hasSystemdCat: false
     property bool hasApp2Unit: false
+    property bool hasConfiguredTerminal: false
+    property bool hasKonsole: false
+
+    readonly property list<string> terminalCommand: root.hasConfiguredTerminal ? GlobalConfig.general.apps.terminal : ["konsole"]
+    readonly property bool terminalAvailable: root.hasConfiguredTerminal || root.hasKonsole
 
     function wrap(command: list<string>): list<string> {
         if (command.length === 0)
@@ -70,6 +75,19 @@ Singleton {
         });
     }
 
+    /// konsole only takes the command after -e; every other terminal takes it directly.
+    function terminalCommandFor(command: list<string>): list<string> {
+        const exe = root.terminalCommand.length > 0 ? root.terminalCommand[0].split("/").pop() : "";
+        return exe === "konsole" ? [...root.terminalCommand, "-e", ...command] : [...root.terminalCommand, ...command];
+    }
+
+    /// Runs a command in a terminal that stays open afterwards, so what it printed can be
+    /// read. The updater needs this: it may ask for a password, and it reports progress.
+    function runHeldInTerminal(command: list<string>): void {
+        const hold = '"$@"; s=$?; printf "\\n[exited with status %s] Press Enter to close..." "$s"; read -r _';
+        root.exec(root.terminalCommandFor(["sh", "-c", hold, "sh", ...command]));
+    }
+
     function launchEntry(entry: DesktopEntry): void {
         if (entry.runInTerminal)
             root.launchInTerminal(entry.command, entry.workingDirectory);
@@ -87,6 +105,17 @@ Singleton {
             onStreamFinished: {
                 root.hasSystemdCat = text.includes("cat");
                 root.hasApp2Unit = text.includes("unit");
+            }
+        }
+    }
+
+    Process {
+        running: true
+        command: ["bash", "-c", 'command -v "$1" >/dev/null 2>&1 && echo configured; command -v konsole >/dev/null 2>&1 && echo konsole', "--", GlobalConfig.general.apps.terminal[0] || ""]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                root.hasConfiguredTerminal = text.includes("configured");
+                root.hasKonsole = text.includes("konsole");
             }
         }
     }

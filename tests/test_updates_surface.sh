@@ -24,6 +24,7 @@ NOTES="$COMMON/UpdateNotes.qml"
 RUNS="$COMMON/UpdateRuns.qml"
 DETAILS="$COMMON/UpdateDetails.qml"
 POPOUT="$REPO_ROOT/shell/modules/bar/popouts/Updates.qml"
+LAUNCH="$REPO_ROOT/shell/utils/Launch.qml"
 INDICATOR="$REPO_ROOT/shell/modules/bar/components/UpdateIndicator.qml"
 REGISTRY="$REPO_ROOT/shell/modules/nexus/PageCompRegistry.qml"
 NEXUS_STATE="$REPO_ROOT/shell/modules/nexus/NexusState.qml"
@@ -501,10 +502,12 @@ test_the_page_hands_the_updater_its_arguments_exactly_once() {
     # The arguments already name the program; the terminal's shell script has to exec them
     # as they are. Naming it again passed "caelestia-update" as the branch, which falls back
     # to main and drops the version that was selected.
-    assert_file_contains "$PAGE" '''const hold = '"'"'"$@"; s=$?''' \
+    assert_file_contains "$LAUNCH" '''const hold = '"'"'"$@"; s=$?''' \
         "the held-open terminal execs the arguments it was given"
-    assert_file_not_contains "$PAGE" 'caelestia-update "$@"' \
+    assert_file_not_contains "$LAUNCH" 'caelestia-update "$@"' \
         "and never prefixes them with the program name a second time"
+    assert_file_contains "$PAGE" 'Launch.runHeldInTerminal(args)' \
+        "the page asks the launcher for that terminal"
 }
 
 test_a_channel_pick_only_checks_when_it_changes_the_channel() {
@@ -736,9 +739,9 @@ test_the_staged_download_is_observed() {
 }
 
 test_the_terminal_fallback_runs_the_command() {
-    assert_file_contains "$PAGE" '"konsole"' "the fallback still names konsole"
-    assert_file_contains "$PAGE" 'exe === "konsole"' "and detects it by name"
-    assert_file_contains "$PAGE" '"-e", ...command' "which needs -e before the command"
+    assert_file_contains "$LAUNCH" '"konsole"' "the fallback still names konsole"
+    assert_file_contains "$LAUNCH" 'exe === "konsole"' "and detects it by name"
+    assert_file_contains "$LAUNCH" '"-e", ...command' "which needs -e before the command"
 }
 
 test_the_backup_folder_matches_the_install_kind() {
@@ -776,7 +779,9 @@ test_a_release_can_be_held_or_deferred() {
     assert_file_contains "$PAGE" 'GlobalConfig.general.updates.holdDays' "the hold is a setting"
     assert_file_contains "$PAGE" 'holdVariants' "with a picker"
     assert_file_contains "$STATUS" 'root.action("defer"' "and the card can postpone the update"
-    assert_file_contains "$PAGE" 'UpdateChecker.defer(' "which the page writes"
+    assert_file_contains "$CHECKER" 'function deferLater' "the window it puts it off for is decided once"
+    assert_file_contains "$PAGE" 'UpdateChecker.deferLater(' "which the page asks for"
+    assert_file_contains "$POPOUT" 'UpdateChecker.deferLater()' "and so does the popout"
 }
 
 test_a_finished_install_is_checked() {

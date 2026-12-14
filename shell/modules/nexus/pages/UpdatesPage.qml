@@ -35,9 +35,6 @@ PageBase {
     property bool historyHousekeeping: false
     property bool detailsExpanded: false
 
-    property bool configuredTerminalAvailable: true
-    property bool konsoleAvailable: false
-
     readonly property bool branchDataLoading: root.pendingBranch !== "" && UpdateChecker.checkingUpdates
 
     readonly property var entries: UpdateModel.deriveEntries({
@@ -64,13 +61,6 @@ PageBase {
     readonly property var preview: UpdateModel.previewEntry(root.entries, root.selectedVersionId)
     readonly property string notesText: root.preview !== null && root.preview.isRelease ? UpdateModel.formatNotes(root.preview.details) : ""
     readonly property string releaseUrl: root.preview !== null && root.preview.isRelease ? root.preview.url : ""
-
-    readonly property string notesTitle: qsTr("What's new")
-
-    readonly property string notesBody: root.notesText
-
-    readonly property list<string> terminalCommand: root.configuredTerminalAvailable ? GlobalConfig.general.apps.terminal : ["konsole"]
-    readonly property bool terminalAvailable: root.configuredTerminalAvailable || root.konsoleAvailable
 
     readonly property string backupDir: UpdateChecker.packagedUpdate ? "~/.cache/caelestia-kde/backups" : "~/.config/caelestia-update/backups"
     property string lastBackup: ""
@@ -179,8 +169,7 @@ PageBase {
     }
 
     function deferUpdate(): void {
-        const target = root.selection !== null ? root.selection.id : UpdateChecker.updateTarget;
-        UpdateChecker.defer(target, Date.now() + 24 * 60 * 60 * 1000, "later");
+        UpdateChecker.deferLater(root.selection !== null ? root.selection.id : undefined);
     }
 
     function copyCommand(): void {
@@ -189,18 +178,12 @@ PageBase {
         Quickshell.execDetached(["sh", "-c", "printf %s \"$1\" | wl-copy", "--", command]);
     }
 
-    function terminalInvocation(command): list<string> {
-        const exe = root.terminalCommand.length > 0 ? root.terminalCommand[0].split("/").pop() : "";
-        return exe === "konsole" ? [...root.terminalCommand, "-e", ...command] : [...root.terminalCommand, ...command];
-    }
-
     function launchInTerminal(args): void {
-        if (!root.terminalAvailable) {
+        if (!Launch.terminalAvailable) {
             root.launchFailed = true;
             return;
         }
-        const hold = '"$@"; s=$?; printf "\\n[update exited with status %s] Press Enter to close..." "$s"; read -r _';
-        Launch.exec(root.terminalInvocation(["sh", "-c", hold, "sh", ...args]));
+        Launch.runHeldInTerminal(args);
     }
 
     function launchUpdater(): void {
@@ -277,10 +260,6 @@ PageBase {
                     root.launchFailed = false;
             }
 
-            target: UpdateChecker
-        }
-
-        Connections {
             function onCheckingUpdatesChanged(): void {
                 if (!UpdateChecker.checkingUpdates)
                     root.pendingBranch = "";
@@ -296,6 +275,15 @@ PageBase {
             }
 
             target: UpdateChecker
+        }
+
+        Connections {
+            function onTerminalAvailableChanged(): void {
+                if (Launch.terminalAvailable)
+                    root.launchFailed = false;
+            }
+
+            target: Launch
         }
 
         Variants {
@@ -323,26 +311,6 @@ PageBase {
                 icon: "schedule"
                 value: modelData
             }
-        }
-
-        Process {
-            id: terminalCheck
-
-            command: ["bash", "-c", "command -v \"$1\" >/dev/null 2>&1", "--", GlobalConfig.general.apps.terminal[0] || ""]
-            running: true
-            onExited: code => {
-                root.configuredTerminalAvailable = code === 0;
-                if (code === 0)
-                    root.launchFailed = false;
-            }
-        }
-
-        Process {
-            id: konsoleCheck
-
-            command: ["bash", "-c", "command -v konsole >/dev/null 2>&1"]
-            running: true
-            onExited: code => root.konsoleAvailable = code === 0
         }
 
         Process {
@@ -412,9 +380,9 @@ PageBase {
 
         UpdateNotes {
             Layout.fillWidth: true
-            visible: UpdateChecker.versionSummaryMode && (root.notesBody !== "" || root.releaseUrl !== "")
-            title: root.notesTitle
-            body: root.notesBody
+            visible: UpdateChecker.versionSummaryMode && (root.notesText !== "" || root.releaseUrl !== "")
+            title: qsTr("What's new")
+            body: root.notesText
             url: root.releaseUrl
         }
 

@@ -161,6 +161,13 @@ Singleton {
             "--", root.stateDir, target || "", String(Math.floor((untilMs || 0) / 1000)), reason || ""]);
     }
 
+    /// Putting an update off is always the same offer, so the window is decided here rather
+    /// than in each surface that shows the button.
+    function deferLater(target): void {
+        const what = target === undefined || target === null || target === "" ? root.updateTarget : target;
+        root.defer(what, Date.now() + 24 * 60 * 60 * 1000, "later");
+    }
+
     function clearResult(): void {
         root.lastResultStatus = "";
         root.lastResultLabel = "";

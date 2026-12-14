@@ -230,7 +230,7 @@ ColumnLayout {
                     anchors.rightMargin: -Tokens.padding.medium * root.scaleOffset
 
                     radius: parent.radius
-                    onClicked: UpdateChecker.defer(UpdateChecker.updateTarget, Date.now() + 24 * 60 * 60 * 1000, "later")
+                    onClicked: UpdateChecker.deferLater()
                 }
 
                 RowLayout {
