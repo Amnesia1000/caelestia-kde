@@ -108,7 +108,7 @@ const { readFileSync } = require("node:fs");
 
 const source = readFileSync(process.env.MANIFEST_FILE, "utf8")
     .replace(/^\.pragma library[^\n]*\n/, "")
-    .replace(/^\.?import .*Capabilities\.js.*$/m, "");
+    .replace(/^\.?import .*\.js.*$/gm, "");
 
 const mod = { exports: {} };
 new Function("module", "exports", source + "\nmodule.exports = { normalizeBarWidgets };")(mod, mod.exports);
