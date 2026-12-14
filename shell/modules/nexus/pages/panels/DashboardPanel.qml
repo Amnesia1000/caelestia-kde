@@ -110,56 +110,31 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
-        SettingsSection {
-            title: qsTr("General")
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.topMargin: Tokens.spacing.medium
+            spacing: Tokens.spacing.medium
 
-            ToggleRow {
-                text: qsTr("Enabled")
-                reset: ({ node: GlobalConfig.dashboard, setting: "enabled" })
-                checked: Config.dashboard.enabled
-                onToggled: GlobalConfig.dashboard.enabled = checked
-            }
+            ToggleCard {
+                icon: "dashboard"
+                title: qsTr("Dashboard")
+                subtitle: qsTr("Top-edge drawer with clock, media, performance, and utilities")
+                active: Config.dashboard.enabled
+                onToggled: GlobalConfig.dashboard.enabled = !Config.dashboard.enabled
 
-            ToggleRow {
-                Layout.fillWidth: true
-                text: qsTr("Show on hover")
-                subtext: qsTr("Reveal when the cursor reaches the screen edge")
-                reset: ({ node: GlobalConfig.dashboard, setting: "showOnHover" })
-                checked: Config.dashboard.showOnHover
-                onToggled: GlobalConfig.dashboard.showOnHover = checked
-            }
+                IconButton {
+                    id: dashboardSettingsBtn
 
-            StepperRow {
-                label: qsTr("Hover trigger depth")
-                subtext: qsTr("Distance in from the screen edge that opens the dashboard")
-                reset: ({ node: GlobalConfig.dashboard, setting: "hoverThickness" })
-                value: Config.dashboard.hoverThickness
-                from: 1
-                to: 100
-                stepSize: 1
-                onMoved: v => GlobalConfig.dashboard.hoverThickness = v
-            }
+                    Layout.alignment: Qt.AlignVCenter
+                    icon: "settings"
+                    type: IconButton.Tonal
+                    onClicked: root.nState.openSubPage("dashboardSettings")
 
-            StepperRow {
-                label: qsTr("Hover trigger width")
-                subtext: qsTr("How much of the top edge opens the dashboard, as a percentage of its width")
-                reset: ({ node: GlobalConfig.dashboard, setting: "hoverWidth" })
-                value: Config.dashboard.hoverWidth
-                from: 10
-                to: 100
-                stepSize: 5
-                onMoved: v => GlobalConfig.dashboard.hoverWidth = v
-            }
-
-            StepperRow {
-                label: qsTr("Drag threshold")
-                subtext: qsTr("Pixels dragged before the dashboard opens")
-                reset: ({ node: GlobalConfig.dashboard, setting: "dragThreshold" })
-                value: Config.dashboard.dragThreshold
-                from: 0
-                to: 200
-                stepSize: 5
-                onMoved: v => GlobalConfig.dashboard.dragThreshold = v
+                    Tooltip {
+                        target: dashboardSettingsBtn
+                        text: qsTr("Dashboard settings")
+                    }
+                }
             }
         }
 
@@ -425,30 +400,6 @@ PageBase {
                         onMoved: v => GlobalConfig.dashboard.resourceUpdateInterval = Math.round(v * 1000)
                     }
                 }
-            }
-
-            ToggleRow {
-                Layout.fillWidth: true
-                text: qsTr("Weather")
-                reset: ({ node: GlobalConfig.dashboard, setting: "showWeather" })
-                checked: Config.dashboard.showWeather
-                onToggled: GlobalConfig.dashboard.showWeather = checked
-            }
-
-            ToggleRow {
-                Layout.fillWidth: true
-                text: qsTr("Notes")
-                reset: ({ node: GlobalConfig.dashboard, setting: "showNotes" })
-                checked: Config.dashboard.showNotes
-                onToggled: GlobalConfig.dashboard.showNotes = checked
-            }
-
-            ToggleRow {
-                Layout.fillWidth: true
-                text: qsTr("Terminal")
-                reset: ({ node: GlobalConfig.dashboard, setting: "showTerminal" })
-                checked: Config.dashboard.showTerminal
-                onToggled: GlobalConfig.dashboard.showTerminal = checked
             }
         }
     }

@@ -214,6 +214,8 @@ QtObject {
                 description: qsTr("Performance monitor, media visualizer, and dashboard clock widgets")
                 keywords: ["dashboard", "performance widgets", "stats", "clock"]
                 component: Component { DashboardPanel {} }
+
+                SubPage { key: "dashboardSettings"; label: qsTr("Dashboard Settings"); keywords: ["hover", "trigger", "drag", "weather", "notes", "terminal"]; Component { DashboardPanelSettings {} } }
             }
 
             Page {

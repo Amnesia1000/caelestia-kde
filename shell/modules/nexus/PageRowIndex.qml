@@ -1080,40 +1080,6 @@ QtObject {
             subPage: "clipboard"
         },
         {
-            label: qsTr("Enabled"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Show on hover"),
-            description: qsTr("Reveal when the cursor reaches the screen edge"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Hover trigger depth"),
-            description: qsTr("Distance in from the screen edge that opens the dashboard"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Hover trigger width"),
-            description: qsTr("How much of the top edge opens the dashboard, as a percentage of its width"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Drag threshold"),
-            description: qsTr("Pixels dragged before the dashboard opens"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
             label: qsTr("Enable Tab"),
             section: qsTr("Dashboard"),
             pageIdx: 2,
@@ -1211,22 +1177,50 @@ QtObject {
             subPage: "dashboard"
         },
         {
-            label: qsTr("Weather"),
-            section: qsTr("Dashboard"),
+            label: qsTr("Show on hover"),
+            description: qsTr("Reveal when the cursor reaches the screen edge"),
+            section: qsTr("Dashboard settings"),
             pageIdx: 2,
-            subPage: "dashboard"
+            subPage: "dashboardSettings"
+        },
+        {
+            label: qsTr("Hover trigger depth"),
+            description: qsTr("Distance in from the screen edge that opens the dashboard"),
+            section: qsTr("Dashboard settings"),
+            pageIdx: 2,
+            subPage: "dashboardSettings"
+        },
+        {
+            label: qsTr("Hover trigger width"),
+            description: qsTr("How much of the top edge opens the dashboard, as a percentage of its width"),
+            section: qsTr("Dashboard settings"),
+            pageIdx: 2,
+            subPage: "dashboardSettings"
+        },
+        {
+            label: qsTr("Drag threshold"),
+            description: qsTr("Pixels dragged before the dashboard opens"),
+            section: qsTr("Dashboard settings"),
+            pageIdx: 2,
+            subPage: "dashboardSettings"
+        },
+        {
+            label: qsTr("Weather"),
+            section: qsTr("Dashboard settings"),
+            pageIdx: 2,
+            subPage: "dashboardSettings"
         },
         {
             label: qsTr("Notes"),
-            section: qsTr("Dashboard"),
+            section: qsTr("Dashboard settings"),
             pageIdx: 2,
-            subPage: "dashboard"
+            subPage: "dashboardSettings"
         },
         {
             label: qsTr("Terminal"),
-            section: qsTr("Dashboard"),
+            section: qsTr("Dashboard settings"),
             pageIdx: 2,
-            subPage: "dashboard"
+            subPage: "dashboardSettings"
         },
         {
             label: qsTr("Invert colors"),
