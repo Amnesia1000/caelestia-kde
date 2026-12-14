@@ -42,8 +42,21 @@ Item {
     signal indexFetched()
     signal installedStateChanged()
 
-    function compareVersions(a, b) {
-        const pa = String(a || "").split(".");
+    function entryFor(id): var {
+        for (let i = 0; i < storePlugins.count; i++) {
+            const entry = storePlugins.get(i);
+            if (entry.pluginId === id || entry.id === id)
+                return entry;
+        }
+        return null;
+    }
+
+    function versionInStore(id): string {
+        const entry = root.entryFor(id);
+        return entry === null ? "" : (entry.version || "");
+    }
+
+    function compareVersions(a, b) {        const pa = String(a || "").split(".");
         const pb = String(b || "").split(".");
         const len = Math.max(pa.length, pb.length);
         for (let i = 0; i < len; i++) {

@@ -16,6 +16,7 @@ import qs.modules.nexus.pages.desktop
 import qs.modules.nexus.pages.display
 import qs.modules.nexus.pages.network
 import qs.modules.nexus.pages.panels
+import qs.modules.nexus.pages.plugins
 import qs.modules.nexus.pages.services
 import qs.modules.nexus.pages.wallandstyle
 import qs.modules.nexus.pages.panels.taskbar
@@ -644,6 +645,16 @@ QtObject {
                 description: qsTr("Caelestia shell plugins and extensions")
                 keywords: ["extensions", "addons", "plugins"]
                 component: Component { PluginsPage {} }
+            }
+
+            Page {
+                key: "pluginDetail"
+                label: qsTr("Plugin")
+                icon: "extension"
+                status: qsTr("What a plugin can reach, what it adds, and its settings")
+                description: qsTr("One plugin in detail")
+                keywords: ["plugin", "extension", "capabilities", "permissions"]
+                component: Component { PluginDetailPage {} }
             }
         }
     ]

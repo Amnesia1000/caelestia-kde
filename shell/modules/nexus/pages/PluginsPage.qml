@@ -1,104 +1,102 @@
 pragma ComponentBehavior: Bound
 
-import qs.services.api
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
-import Quickshell.Io
-import Caelestia
 import Caelestia.Config
 import qs.components
 import qs.components.controls
 import qs.services
 import qs.utils
-import qs.modules.nexus
 import qs.modules.nexus.common
+import "../common/PluginManifest.js" as Manifest
+import "../common/PluginCapabilities.js" as Capabilities
 
 PageBase {
     id: root
 
-    readonly property int bundledCount: {
-        let n = 0;
-        for (let i = 0; i < CaelestiaApi.plugins.available.count; i++) {
-            if (CaelestiaApi.plugins.available.get(i).source === "bundled") n++;
+    property int filter: 0
+    property string query: ""
+
+    readonly property var filters: [
+        {
+            key: 0,
+            label: qsTr("Browse"),
+            icon: "store"
+        },
+        {
+            key: 1,
+            label: qsTr("Installed"),
+            icon: "extension"
+        },
+        {
+            key: 2,
+            label: qsTr("Updates"),
+            icon: "system_update_alt"
         }
-        return n;
-    }
-    readonly property int userCount: {
-        let n = 0;
-        for (let i = 0; i < CaelestiaApi.plugins.available.count; i++) {
-            if (CaelestiaApi.plugins.available.get(i).source === "user") n++;
-        }
-        return n;
-    }
-    property int currentTab: 0
+    ]
 
-    function resolveIconUrl(iconString, basePath, isStorePlugin) {
-        if (!iconString || iconString === "default") return "";
-        let s = iconString.toLowerCase();
-        let isImg = s.endsWith(".png") || s.endsWith(".jpg") || s.endsWith(".jpeg") || s.endsWith(".gif") || s.endsWith(".svg");
-        if (!isImg) return "";
+    readonly property string remoteBase: "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + "/"
+    readonly property int updateCount: PluginStore.updatesAvailable.length
+    readonly property bool pending: !PluginLoader.loaded || (PluginStore.loading && PluginStore.storePlugins.count === 0)
 
-        if (iconString.indexOf("http://") === 0 || iconString.indexOf("https://") === 0 || iconString.indexOf("file://") === 0) return iconString;
-        if (iconString.indexOf("/") === 0) return "file://" + iconString;
 
-        if (isStorePlugin) {
-            return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + "/" + basePath + "/" + iconString;
-        }
-        return "file://" + basePath + "/" + iconString;
-    }
-
-    function resolveIconText(iconString) {
-        if (!iconString || iconString === "default") return "extension";
-        let s = iconString.toLowerCase();
-        let isImg = s.endsWith(".png") || s.endsWith(".jpg") || s.endsWith(".jpeg") || s.endsWith(".gif") || s.endsWith(".svg");
-        if (isImg) return "extension";
-        return iconString;
-    }
-
-    function storeVersionFor(pluginId) {
-        const n = PluginStore.storePlugins.count;
-        for (let i = 0; i < n; i++) {
-            const p = PluginStore.storePlugins.get(i);
-            if (p.pluginId === pluginId)
-                return p.version || "";
-        }
-        return "";
-    }
-
-    function isUpdateAvailableFor(pluginId, installedVersion) {
-        const storeVersion = root.storeVersionFor(pluginId);
-        if (!storeVersion || !installedVersion)
+    readonly property var installedRows: PluginLoader.plugins.filter(plugin => {
+        if (root.filter === 2 && PluginStore.updatesAvailable.indexOf(plugin.id) === -1)
             return false;
-        const a = storeVersion.split(".");
-        const b = installedVersion.split(".");
-        for (let i = 0; i < Math.max(a.length, b.length); i++) {
-            const n1 = parseInt(a[i] || 0, 10);
-            const n2 = parseInt(b[i] || 0, 10);
-            if (n1 > n2) return true;
-            if (n1 < n2) return false;
+        return root.pluginMatches(plugin);
+    })
+
+    readonly property var storeRows: {
+        if (root.filter !== 0)
+            return [];
+        const out = [];
+        for (let i = 0; i < PluginStore.storePlugins.count; i++) {
+            const entry = PluginStore.storePlugins.get(i);
+            if (PluginStore.installedPluginIds.indexOf(entry.pluginId) !== -1)
+                continue;
+            if (!root.storeMatches(entry))
+                continue;
+            out.push(entry);
         }
-        return false;
+        return out;
+    }
+
+    function matches(haystack, needle): bool {
+        if (needle === "")
+            return true;
+        const text = String(haystack || "").toLowerCase();
+        const parts = needle.toLowerCase().split(/\s+/).filter(part => part !== "");
+        for (const part of parts) {
+            if (text.indexOf(part) === -1)
+                return false;
+        }
+        return true;
+    }
+
+    function pluginMatches(plugin): bool {
+        return root.matches(plugin.name + " " + plugin.description, root.query);
+    }
+
+    function storeMatches(entry): bool {
+        return root.matches(entry.name + " " + (entry.description || ""), root.query);
+    }
+
+    function updateFor(plugin): string {
+        const version = PluginStore.versionInStore(plugin.id);
+        if (version === "" || PluginStore.compareVersions(plugin.version, version) >= 0)
+            return "";
+        return version;
     }
 
     title: qsTr("Plugins")
 
     headerActions: [
         TextButton {
-            text: PluginStore.updatingAll ? qsTr("Updating %1 of %2").arg(PluginStore.updateDone + 1).arg(PluginStore.updateTotal) : qsTr("Update all (%1)").arg(PluginStore.updatesAvailable.length)
+            text: PluginStore.updatingAll ? qsTr("Updating %1 of %2").arg(PluginStore.updateDone + 1).arg(PluginStore.updateTotal) : qsTr("Update all (%1)").arg(root.updateCount)
             type: TextButton.Filled
-            visible: PluginStore.updatesAvailable.length > 0 || PluginStore.updatingAll
+            visible: root.updateCount > 0 || PluginStore.updatingAll
             disabled: PluginStore.installing || PluginStore.updatingAll
             onClicked: PluginStore.updateAll()
-        },
-        TextButton {
-            text: qsTr("Refresh")
-            type: TextButton.Tonal
-            visible: root.currentTab === 1
-            disabled: PluginStore.loading
-            onClicked: {
-                PluginStore.fetchIndex(PluginStore.branch);
-            }
         },
         TextButton {
             text: qsTr("Restart Shell")
@@ -109,9 +107,8 @@ PageBase {
     ]
 
     Component.onCompleted: {
-        if (PluginStore.storePlugins.count === 0) {
+        if (PluginStore.storePlugins.count === 0)
             PluginStore.fetchIndex(PluginStore.branch);
-        }
     }
 
     ColumnLayout {
@@ -120,18 +117,28 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
-        Item {
-            id: settingsPopupHost
+        SearchBar {
+            Layout.fillWidth: true
+            placeholderText: qsTr("Search plugins")
+            onTextChanged: root.query = text
+        }
 
-            readonly property var windowContentItem: QsWindow.window ? QsWindow.window.contentItem : null
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: Tokens.spacing.small
 
-            Layout.preferredWidth: 0
-            Layout.preferredHeight: 0
+            Repeater {
+                model: root.filters
 
-            PluginSettingsPopup {
-                id: settingsPopup
+                delegate: ToggleButton {
+                    required property var modelData
 
-                parent: settingsPopupHost.windowContentItem
+                    Layout.fillWidth: true
+                    label: modelData.key === 2 && root.updateCount > 0 ? qsTr("Updates (%1)").arg(root.updateCount) : modelData.label
+                    icon: modelData.icon
+                    toggled: root.filter === modelData.key
+                    onClicked: root.filter = modelData.key
+                }
             }
         }
 
@@ -146,40 +153,83 @@ PageBase {
             wrapSubtext: true
         }
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: Tokens.spacing.medium
+        Repeater {
+            model: root.pending ? Math.max(0, 2 + (root.filter === 2 ? 0 : 1)) : 0
 
-            ToggleButton {
+            delegate: StyledRect {
                 Layout.fillWidth: true
-                explicitWidth: (root.cappedWidth - Tokens.spacing.medium) / 2
-                label: qsTr("Installed")
-                icon: "extension"
-                toggled: root.currentTab === 0
-                onClicked: root.currentTab = 0
-            }
-
-            ToggleButton {
-                Layout.fillWidth: true
-                explicitWidth: (root.cappedWidth - Tokens.spacing.medium) / 2
-                label: qsTr("Store")
-                icon: "store"
-                toggled: root.currentTab === 1
-                onClicked: root.currentTab = 1
+                implicitHeight: 78
+                radius: Tokens.rounding.large
+                color: Colours.layer(Colours.palette.m3surfaceContainerHigh, 1)
+                opacity: 0.4
             }
         }
 
-        Item { Layout.preferredHeight: Tokens.spacing.large }
+        SettingsSection {
+            Layout.fillWidth: true
+            visible: root.installedRows.length > 0
+            title: root.filter === 2 ? qsTr("Updates") : qsTr("Installed")
+
+            Repeater {
+                model: root.installedRows
+
+                delegate: PluginRow {
+                    required property var modelData
+
+                    Layout.fillWidth: true
+                    title: modelData.name
+                    version: modelData.version
+                    description: modelData.description
+                    iconText: Manifest.iconText(modelData.icon)
+                    iconUrl: Manifest.iconUrl(modelData.icon, modelData.path, "")
+                    capabilitySummary: Capabilities.summary(modelData.capabilities)
+                    fullAccess: modelData.capabilities.length === 0
+                    isInstalled: true
+                    enabled: modelData.enabled
+                    updateVersion: root.updateFor(modelData)
+                    busy: PluginStore.installing && PluginStore.installingId === modelData.id
+                    onActivated: root.nState.openPluginDetail(modelData.id)
+                    onToggleRequested: value => PluginLoader.setPluginEnabled(modelData.id, value)
+                    onUpdateRequested: PluginStore.installPlugin(modelData.id, modelData.path, PluginStore.branch, modelData.restart)
+                }
+            }
+        }
+
+        SettingsSection {
+            Layout.fillWidth: true
+            visible: root.storeRows.length > 0
+            title: qsTr("From the store")
+
+            Repeater {
+                model: root.storeRows
+
+                delegate: PluginRow {
+                    required property var modelData
+
+                    Layout.fillWidth: true
+                    title: modelData.name
+                    version: modelData.version
+                    description: modelData.description || ""
+                    iconText: Manifest.iconText(modelData.icon)
+                    iconUrl: Manifest.iconUrl(modelData.icon, "", root.remoteBase + (modelData.path || ""))
+                    capabilitySummary: modelData.capabilities ? Capabilities.summary(modelData.capabilities) : ""
+                    fullAccess: modelData.capabilities ? modelData.capabilities.length === 0 : false
+                    busy: PluginStore.installing && PluginStore.installingId === modelData.pluginId
+                    onActivated: root.nState.openPluginDetail(modelData.pluginId)
+                    onInstallRequested: PluginStore.installPlugin(modelData.pluginId, modelData.path, PluginStore.branch, modelData.restart)
+                }
+            }
+        }
 
         ConnectedRect {
-            visible: PluginStore.restartRequired
             Layout.fillWidth: true
+            visible: !root.pending && root.installedRows.length === 0 && root.storeRows.length === 0
             first: true
             last: true
-            implicitHeight: restartStatus.implicitHeight + Tokens.padding.largeIncreased * 2
+            implicitHeight: emptyState.implicitHeight + Tokens.padding.largeIncreased * 2
 
             RowLayout {
-                id: restartStatus
+                id: emptyState
 
                 anchors.fill: parent
                 anchors.margins: Tokens.padding.largeIncreased
@@ -187,346 +237,69 @@ PageBase {
 
                 MaterialIcon {
                     Layout.alignment: Qt.AlignTop
-                    text: "restart_alt"
+                    text: PluginStore.error ? "error" : "extension_off"
                     fontStyle: Tokens.font.icon.large
+                    color: PluginStore.error ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
                 }
+
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: Tokens.spacing.extraSmall
 
                     StyledText {
                         Layout.fillWidth: true
-                        text: qsTr("A shell restart is required for changes to take effect")
+                        text: PluginStore.error ? qsTr("The store could not be reached") : (root.query !== "" ? qsTr("Nothing matches %1").arg(root.query) : root.filter === 2 ? qsTr("Everything is up to date") : qsTr("No plugins installed"))
                         font: Tokens.font.title.medium
+                        color: Colours.palette.m3onSurface
+                        wrapMode: Text.Wrap
                     }
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        visible: PluginStore.error
+                        text: PluginStore.errorMessage
+                        font: NexusStyle.secondaryFont
+                        color: Colours.palette.m3onSurfaceVariant
+                        wrapMode: Text.Wrap
+                    }
+                }
+
+                TextButton {
+                    visible: PluginStore.error
+                    text: qsTr("Try again")
+                    type: TextButton.Tonal
+                    onClicked: PluginStore.fetchIndex(PluginStore.branch)
                 }
             }
         }
 
-        ColumnLayout {
+        SettingsSection {
             Layout.fillWidth: true
-            visible: root.currentTab === 0
-            spacing: Tokens.spacing.large
+            visible: root.filter !== 2
+            title: qsTr("Install from source")
 
-            SettingsSection {
-                title: qsTr("Shell Plugins")
-                visible: root.bundledCount > 0
+            TextFieldRow {
+                id: sourceUrlField
 
-                Repeater {
-                    id: bundledRepeater
-
-                    model: CaelestiaApi.plugins.available
-                    delegate: ExpandablePluginRow {
-                        id: bundledDelegate
-
-                        required property int index
-                        required property string name
-                        required property string version
-                        required property string description
-                        required property string source
-                        required property string id
-                        required property bool enabled
-                        required property int settingsCount
-                        required property string path
-                        required property string mediaurl
-                        required property string authorName
-                        required property string icon
-                        required property bool restart
-
-                        Layout.fillWidth: true
-                        visible: bundledDelegate.source === "bundled"
-
-                        isUpdateAvailable: root.isUpdateAvailableFor(bundledDelegate.id || bundledDelegate.name, bundledDelegate.version)
-                        updateVersionText: root.storeVersionFor(bundledDelegate.id || bundledDelegate.name)
-                        updateBusy: PluginStore.installing && PluginStore.installingId === (bundledDelegate.id || bundledDelegate.name)
-                        onUpdateRequested: PluginStore.installPlugin(bundledDelegate.id || bundledDelegate.name, bundledDelegate.path, PluginStore.branch, bundledDelegate.restart)
-
-                        titleText: bundledDelegate.name
-                        versionText: bundledDelegate.version
-                        descriptionText: bundledDelegate.description
-                        authorNameText: bundledDelegate.authorName
-                        iconText: root.resolveIconText(bundledDelegate.icon)
-                        iconImageUrl: root.resolveIconUrl(bundledDelegate.icon, bundledDelegate.path, false)
-                        mediaUrl: {
-                            if (!mediaurl) return "";
-                            if (mediaurl.indexOf("http://") === 0 || mediaurl.indexOf("https://") === 0 || mediaurl.indexOf("file://") === 0) return mediaurl;
-                            if (mediaurl.indexOf("/") === 0) return "file://" + mediaurl;
-                            return "file://" + path + "/" + mediaurl;
-                        }
-
-                        actionComponent: Component {
-                            RowLayout {
-                                spacing: Tokens.spacing.medium
-
-                                StyledSwitch {
-                                    checked: bundledDelegate.enabled
-                                    onToggled: {
-                                        PluginLoader.setPluginEnabled(bundledDelegate.id || bundledDelegate.name, !bundledDelegate.enabled);
-                                    }
-                                }
-
-                                IconButton {
-                                    icon: "settings"
-                                    type: IconButton.Tonal
-                                    visible: bundledDelegate.settingsCount > 0
-                                    onClicked: {
-                                        settingsPopup.pluginId = bundledDelegate.id || bundledDelegate.name;
-                                        settingsPopup.pluginName = bundledDelegate.name;
-                                        settingsPopup.openIn(QsWindow.window);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                label: qsTr("Git URL")
+                placeholderText: "https://…"
             }
 
-            SettingsSection {
-                title: qsTr("User Installed")
-                firstGroup: root.bundledCount === 0
-                visible: root.userCount > 0
-
-                Repeater {
-                    id: userRepeater
-
-                    model: CaelestiaApi.plugins.available
-                    delegate: ExpandablePluginRow {
-                        id: userDelegate
-
-                        required property int index
-                        required property string name
-                        required property string version
-                        required property string description
-                        required property string source
-                        required property string id
-                        required property bool enabled
-                        required property int settingsCount
-                        required property string path
-                        required property string mediaurl
-                        required property string authorName
-                        required property string icon
-                        required property bool restart
-
-                        Layout.fillWidth: true
-                        visible: userDelegate.source === "user"
-
-                        isUpdateAvailable: root.isUpdateAvailableFor(userDelegate.id || userDelegate.name, userDelegate.version)
-                        updateVersionText: root.storeVersionFor(userDelegate.id || userDelegate.name)
-                        updateBusy: PluginStore.installing && PluginStore.installingId === (userDelegate.id || userDelegate.name)
-                        onUpdateRequested: PluginStore.installPlugin(userDelegate.id || userDelegate.name, userDelegate.path, PluginStore.branch, userDelegate.restart)
-
-                        titleText: userDelegate.name
-                        versionText: userDelegate.version
-                        descriptionText: userDelegate.description
-                        authorNameText: userDelegate.authorName
-                        iconText: root.resolveIconText(userDelegate.icon)
-                        iconImageUrl: root.resolveIconUrl(userDelegate.icon, userDelegate.path, false)
-                        mediaUrl: {
-                            if (!mediaurl) return "";
-                            if (mediaurl.indexOf("http://") === 0 || mediaurl.indexOf("https://") === 0 || mediaurl.indexOf("file://") === 0) return mediaurl;
-                            if (mediaurl.indexOf("/") === 0) return "file://" + mediaurl;
-                            return "file://" + path + "/" + mediaurl;
-                        }
-
-                        actionComponent: Component {
-                            RowLayout {
-                                spacing: Tokens.spacing.medium
-
-                                StyledSwitch {
-                                    checked: userDelegate.enabled
-                                    onToggled: {
-                                        PluginLoader.setPluginEnabled(userDelegate.id || userDelegate.name, !userDelegate.enabled);
-                                    }
-                                }
-
-                                IconButton {
-                                    icon: "settings"
-                                    type: IconButton.Tonal
-                                    visible: userDelegate.settingsCount > 0
-                                    onClicked: {
-                                        settingsPopup.pluginId = userDelegate.id || userDelegate.name;
-                                        settingsPopup.pluginName = userDelegate.name;
-                                        settingsPopup.openIn(QsWindow.window);
-                                    }
-                                }
-
-                                IconButton {
-                                    icon: "delete"
-                                    type: IconButton.Tonal
-                                    onClicked: {
-                                        PluginStore.removePlugin(userDelegate.id || userDelegate.name);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                ConnectedRect {
-                    visible: CaelestiaApi.plugins.available.count === 0
-                    Layout.fillWidth: true
-                    implicitHeight: statusInst.implicitHeight + Tokens.padding.largeIncreased * 2
-
-                    RowLayout {
-                        id: statusInst
-
-                        anchors.fill: parent
-                        anchors.margins: Tokens.padding.largeIncreased
-                        spacing: Tokens.spacing.medium
-
-                        MaterialIcon {
-                            Layout.alignment: Qt.AlignTop
-                            text: "extension_off"
-                            fontStyle: Tokens.font.icon.large
-                        }
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            spacing: Tokens.spacing.extraSmall
-
-                            StyledText {
-                                Layout.fillWidth: true
-                                text: qsTr("No plugins installed")
-                                font: Tokens.font.title.medium
-                            }
-                        }
-                    }
-                }
-            }
-
-            SettingsSection {
-                title: qsTr("Install from source")
-
-                TextFieldRow {
-                    id: sourceUrlField
-
-                    label: qsTr("Git URL")
-                    placeholderText: "https://…"
-                }
-
-                ConnectedRect {
-                    Layout.fillWidth: true
-                    implicitHeight: sourceStatus.implicitHeight + Tokens.padding.medium * 2
-
-                    RowLayout {
-                        id: sourceStatus
-
-                        anchors.fill: parent
-                        anchors.margins: Tokens.padding.medium
-                        anchors.leftMargin: Tokens.padding.largeIncreased
-                        anchors.rightMargin: Tokens.padding.largeIncreased
-                        spacing: Tokens.spacing.medium
-
-                        StyledText {
-                            Layout.fillWidth: true
-                            // A plugin runs inside the shell process, with everything this
-                            // session can reach. Saying so where the URL is typed is the only
-                            // place the person choosing it sees it.
-                            text: PluginStore.installError !== "" ? PluginStore.installError
-                                : PluginStore.installing ? PluginStore.installProgress
-                                : qsTr("The repository root must contain metadata.json. A plugin runs inside the shell with the same access as this session.")
-                            color: PluginStore.installError !== "" ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
-                            font: NexusStyle.secondaryFont
-                            elide: Text.ElideRight
-                        }
-
-                        TextButton {
-                            text: qsTr("Install")
-                            type: sourceUrlField.field.text !== "" ? TextButton.Filled : TextButton.Tonal
-                            enabled: !PluginStore.installing && sourceUrlField.field.text !== ""
-                            onClicked: PluginStore.installFromUrl(sourceUrlField.field.text)
-                        }
-                    }
-                }
-            }
-        }
-
-        ColumnLayout {
-            Layout.fillWidth: true
-            visible: root.currentTab === 1
-            spacing: Tokens.spacing.extraSmall / 2
-
-            ConnectedRect {
-                visible: PluginStore.loading || PluginStore.installing || PluginStore.error
-                Layout.fillWidth: true
-                first: true
+            SettingsRow {
+                first: false
                 last: true
-                implicitHeight: storeStatusInst.implicitHeight + Tokens.padding.largeIncreased * 2
+                icon: PluginStore.installError !== "" ? "error" : "shield"
+                iconColour: PluginStore.installError !== "" ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                label: PluginStore.installing ? qsTr("Installing…") : qsTr("A plugin runs inside the shell with the same access as this session.")
+                subtext: PluginStore.installError !== "" ? PluginStore.installError : qsTr("The repository root must contain metadata.json.")
+                subtextColour: PluginStore.installError !== "" ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                wrapSubtext: true
 
-                RowLayout {
-                    id: storeStatusInst
-
-                    anchors.fill: parent
-                    anchors.margins: Tokens.padding.largeIncreased
-                    spacing: Tokens.spacing.medium
-
-                    MaterialIcon {
-                        Layout.alignment: Qt.AlignTop
-                        text: PluginStore.error ? "error" : "downloading"
-                        fontStyle: Tokens.font.icon.large
-                    }
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        spacing: Tokens.spacing.extraSmall
-
-                        StyledText {
-                            Layout.fillWidth: true
-                            text: PluginStore.error ? PluginStore.errorMessage : (PluginStore.installing ? PluginStore.installProgress : qsTr("Loading store..."))
-                            font: Tokens.font.title.medium
-                        }
-                    }
-                }
-            }
-
-            SettingsSection {
-                title: qsTr("Available Plugins")
-                visible: storeRepeater.count > 0 && !PluginStore.error
-
-                Repeater {
-                    id: storeRepeater
-
-                    model: PluginStore.storePlugins
-                    delegate: ExpandablePluginRow {
-                        id: storeDelegate
-
-                        required property int index
-                        required property string pluginId
-                        required property string name
-                        required property string version
-                        required property string description
-                        required property string authorName
-                        required property string icon
-                        required property string type
-                        required property bool restart
-                        required property string path
-                        required property string mediaurl
-
-                        readonly property bool isInstalled: PluginStore.installedPluginIds.indexOf(storeDelegate.pluginId) !== -1
-
-                        Layout.fillWidth: true
-
-                        titleText: storeDelegate.name
-                        versionText: storeDelegate.version
-                        descriptionText: storeDelegate.description
-                        authorNameText: storeDelegate.authorName
-                        iconText: root.resolveIconText(storeDelegate.icon)
-                        iconImageUrl: root.resolveIconUrl(storeDelegate.icon, storeDelegate.path, true)
-                        mediaUrl: {
-                            if (!storeDelegate.mediaurl) return "";
-                            if (storeDelegate.mediaurl.indexOf("http://") === 0 || storeDelegate.mediaurl.indexOf("https://") === 0 || storeDelegate.mediaurl.indexOf("file://") === 0) return storeDelegate.mediaurl;
-                            if (storeDelegate.mediaurl.indexOf("/") === 0) return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + storeDelegate.mediaurl;
-                            return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + "/" + storeDelegate.path + "/" + storeDelegate.mediaurl;
-                        }
-
-                        actionComponent: Component {
-                            TextButton {
-                                text: storeDelegate.isInstalled ? qsTr("Installed") : qsTr("Install")
-                                disabled: storeDelegate.isInstalled || PluginStore.installing
-                                onClicked: {
-                                    PluginStore.installPlugin(storeDelegate.pluginId, storeDelegate.path, PluginStore.branch, storeDelegate.restart);
-                                }
-                            }
-                        }
-                    }
+                TextButton {
+                    text: qsTr("Install")
+                    type: sourceUrlField.field.text !== "" ? TextButton.Filled : TextButton.Tonal
+                    enabled: !PluginStore.installing && sourceUrlField.field.text !== ""
+                    onClicked: PluginStore.installFromUrl(sourceUrlField.field.text)
                 }
             }
         }

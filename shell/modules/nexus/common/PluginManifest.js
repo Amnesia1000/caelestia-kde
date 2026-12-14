@@ -164,6 +164,55 @@ function entryUrl(plugin) {
     return fileUrl(plugin.path, plugin.ui);
 }
 
+var imageExtensions = [".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"];
+var videoExtensions = [".mp4", ".webm", ".mkv"];
+
+function endsWithAny(value, extensions) {
+    var lower = (value || "").toLowerCase();
+    for (var i = 0; i < extensions.length; i++) {
+        var suffix = extensions[i];
+        if (lower.length >= suffix.length && lower.lastIndexOf(suffix) === lower.length - suffix.length)
+            return true;
+    }
+    return false;
+}
+
+function isImage(value) {
+    return endsWithAny(value, imageExtensions);
+}
+
+function isVideo(value) {
+    return endsWithAny(value, videoExtensions);
+}
+
+// A manifest names its icon and preview as a path beside itself. A store entry names the same
+// things relative to the index it came from, which is why one of the two bases is always empty.
+function assetUrl(value, localBase, remoteBase) {
+    if (typeof value !== "string" || value === "" || value === "default")
+        return "";
+    if (/^https?:\/\//i.test(value) || /^file:\/\//i.test(value))
+        return value;
+    if (value.charAt(0) === "/")
+        return "file://" + value;
+    if (localBase !== "" && localBase !== undefined)
+        return "file://" + localBase + "/" + value;
+    return (remoteBase || "") + value;
+}
+
+function iconUrl(value, localBase, remoteBase) {
+    return isImage(value) ? assetUrl(value, localBase, remoteBase) : "";
+}
+
+function iconText(value) {
+    if (typeof value !== "string" || value === "" || value === "default" || isImage(value))
+        return "extension";
+    return value;
+}
+
+function mediaUrl(value, localBase, remoteBase) {
+    return assetUrl(value, localBase, remoteBase);
+}
+
 function menuItemsFor(plugin, target) {
     if (!plugin || !plugin.menuItems)
         return [];
