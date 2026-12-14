@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Caelestia.Config
 import qs.components
+import qs.services
 
 // A plugin's icon: the picture the manifest names, or the ligature that stands in for it while
 // there is none, while it loads, or when it cannot be read. Every place a plugin is shown uses
