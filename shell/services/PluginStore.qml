@@ -36,14 +36,16 @@ Item {
     property bool restartRequired: false
 
     property var indexData: null
-    property ListModel storePlugins: ListModel {}
+    // Plain objects, not a ListModel: a ListModel turns an array field of the index (capabilities,
+    // settings, keywords) into a nested model, and a row read back from it has no `.length`, so
+    // the page could not say what a plugin reaches for.
+    property var storePlugins: []
 
     signal indexFetched()
     signal installedStateChanged()
 
     function entryFor(id): var {
-        for (let i = 0; i < storePlugins.count; i++) {
-            const entry = storePlugins.get(i);
+        for (const entry of storeRoot.storePlugins) {
             if (entry.pluginId === id || entry.id === id)
                 return entry;
         }
@@ -77,8 +79,7 @@ Item {
             installed[p.id || p.name] = p.version || "";
         }
         const updates = [];
-        for (let i = 0; i < storePlugins.count; i++) {
-            const sp = storePlugins.get(i);
+        for (const sp of storeRoot.storePlugins) {
             const id = sp.pluginId || sp.id;
             if (id && installed[id] !== undefined && compareVersions(installed[id], sp.version) < 0)
                 updates.push(id);
@@ -104,8 +105,7 @@ Item {
             const id = updatesAvailable[i];
             let path = "";
             let restart = false;
-            for (let j = 0; j < storePlugins.count; j++) {
-                const sp = storePlugins.get(j);
+            for (const sp of storeRoot.storePlugins) {
                 if ((sp.pluginId || sp.id) === id) {
                     path = sp.path || "";
                     restart = sp.restart === true || sp.restart === "true";
@@ -288,8 +288,8 @@ echo "DONE"`;
             } else {
                 try {
                     storeRoot.indexData = JSON.parse(fetchOut.text);
-                    storeRoot.storePlugins.clear();
                     let plugins = storeRoot.indexData.plugins || [];
+                    const next = [];
                     for (let i = 0; i < plugins.length; i++) {
                         let p = plugins[i];
                         p.pluginId = p.id;
@@ -302,8 +302,9 @@ echo "DONE"`;
                         p.official = p.official === true || (p.official === undefined && Team.isMaintainer(p.authorHandle));
                         p.icon = p.icon || "extension";
                         p.restart = (p.restart === "true" || p.restart === true);
-                        storeRoot.storePlugins.append(p);
+                        next.push(p);
                     }
+                    storeRoot.storePlugins = next;
                     storeRoot.indexFetched();
                     storeRoot.checkForUpdates();
                 } catch (e) {

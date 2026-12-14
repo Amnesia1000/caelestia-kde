@@ -38,7 +38,7 @@ PageBase {
     readonly property string remoteBase: "https://raw.githubusercontent.com/caelestia-kde/plugins/" + PluginStore.branch + "/"
     readonly property int updateCount: PluginStore.updatesAvailable.length
     readonly property int installedCount: PluginLoader.plugins.length
-    readonly property int availableCount: Math.max(0, PluginStore.storePlugins.count - root.installedCount)
+    readonly property int availableCount: Math.max(0, PluginStore.storePlugins.length - root.installedCount)
 
     readonly property var installedIds: PluginLoader.plugins.map(plugin => plugin.id)
 
@@ -58,8 +58,7 @@ PageBase {
         if (root.filter !== 0)
             return [];
         const out = [];
-        for (let i = 0; i < PluginStore.storePlugins.count; i++) {
-            const entry = PluginStore.storePlugins.get(i);
+        for (const entry of PluginStore.storePlugins) {
             if (root.installedIds.indexOf(entry.pluginId) !== -1)
                 continue;
             if (!root.storeMatches(entry))
@@ -139,7 +138,7 @@ PageBase {
     ]
 
     Component.onCompleted: {
-        if (PluginStore.storePlugins.count === 0)
+        if (PluginStore.storePlugins.length === 0)
             PluginStore.fetchIndex(PluginStore.branch);
     }
 

@@ -142,6 +142,21 @@ test_an_update_keeps_the_answer_the_person_gave() {
         "installing from a link asks for no restart either: it lands switched off, and switching on is live"
 }
 
+test_the_store_index_is_kept_as_plain_objects() {
+    local store page
+    store="$(cat "$STORE")"
+    page="$(cat "$PAGE")"
+
+    assert_not_contains "$store" 'property ListModel storePlugins' \
+        "a ListModel turns an array field of the index into a nested model, so a row read back has no length"
+    assert_contains "$store" 'property var storePlugins: []' \
+        "the index rows stay plain objects"
+    assert_not_contains "$page" 'storePlugins.count' \
+        "and the page reads them as a list"
+    assert_contains "$page" 'storePlugins.length' \
+        "not as a model"
+}
+
 test_plugins_are_a_root_category() {
     assert_eq 2 "$(grep -c 'key: "plugins"' "$REGISTRY")" \
         "the plugins page needs a category keyed plugins as well as the page itself"
