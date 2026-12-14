@@ -89,6 +89,19 @@ test_overview_blur_max_is_configurable_and_layer_gated() {
         "OverviewPanel must expose a StepperRow for blurMax"
 }
 
+test_large_uniform_lists_enable_reuse_items() {
+    local f
+    for f in \
+        "$SHELL_DIR/modules/clipboard/Content.qml" \
+        "$SHELL_DIR/modules/dashboard/media/LyricList.qml" \
+        "$SHELL_DIR/modules/nexus/navpane/SearchResults.qml" \
+        "$SHELL_DIR/modules/nexus/pages/AppsPage.qml" \
+        "$SHELL_DIR/modules/nexus/common/AppPickerRow.qml"; do
+        assert_contains "$(cat "$f")" 'reuseItems: true' \
+            "$(basename "$f") must enable reuseItems: true for delegate pooling"
+    done
+}
+
 test_background_effects_gate_layer_enabled() {
     local vis_src lyrics_src
     vis_src="$(cat "$SHELL_DIR/modules/background/Visualiser.qml")"
