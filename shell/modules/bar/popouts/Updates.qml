@@ -26,23 +26,17 @@ ColumnLayout {
     readonly property string statusDetail: root.status.detail
 
     readonly property string identityText: {
-        if (UpdateChecker.versionSummaryMode) {
-            if (UpdateChecker.currentVersion === "unknown")
-                return "";
-            const newest = UpdateChecker.latestTag.replace(/^v/i, "");
-            if (UpdateChecker.hasUpdate && newest !== "")
-                return qsTr("%1 → %2").arg(UpdateChecker.currentVersion).arg(newest);
-            return qsTr("%1 installed").arg(UpdateChecker.currentVersion);
-        }
-        const installed = UpdateChecker.installedIdentity;
-        const newest = UpdateChecker.newestIdentity;
-        const from = installed !== null && installed !== undefined ? installed.short : "";
-        const to = newest !== null && newest !== undefined ? newest.short : "";
-        if (from === "")
+        const pair = UpdateStatus.identityPair();
+        if (pair.from === "")
             return "";
-        if (to === "" || to === from)
-            return qsTr("%1 on %2").arg(from).arg(UpdateChecker.currentBranch);
-        return qsTr("%1 → %2 on %3").arg(from).arg(to).arg(UpdateChecker.currentBranch);
+        if (pair.versionMode) {
+            if (pair.to !== "" && UpdateChecker.hasUpdate)
+                return qsTr("%1 → %2").arg(pair.from).arg(pair.to);
+            return qsTr("%1 installed").arg(pair.from);
+        }
+        if (pair.to === "" || pair.to === pair.from)
+            return qsTr("%1 on %2").arg(pair.from).arg(pair.channel);
+        return qsTr("%1 → %2 on %3").arg(pair.from).arg(pair.to).arg(pair.channel);
     }
 
     readonly property string statusIcon: root.status.icon

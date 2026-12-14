@@ -62,12 +62,14 @@ Singleton {
         return version === "unknown" || version === "" ? "" : version;
     }
 
-    function checkTiming(): string {
+    function checkFreshness(): string {
         if (UpdateChecker.checkingUpdates)
-            return qsTr("checking now");
+            return qsTr("Checking now");
         if (!UpdateChecker.everChecked)
-            return qsTr("not checked yet");
-        const parts = [qsTr("checked %1 ago").arg(root.formatDuration(root.now - UpdateChecker.lastCheckSuccessMs))];
+            return UpdateChecker.checkFailed ? qsTr("The check failed") : qsTr("No check has finished yet");
+        if (UpdateChecker.checkFailed)
+            return qsTr("Can't reach GitHub · last good check %1 ago").arg(root.formatDuration(root.now - UpdateChecker.lastCheckSuccessMs));
+        const parts = [qsTr("Checked %1 ago").arg(root.formatDuration(root.now - UpdateChecker.lastCheckSuccessMs))];
         if (UpdateChecker.checkingEnabled && UpdateChecker.handoff === UpdateChecker.Handoff.None)
             parts.push(qsTr("next in %1").arg(root.formatDuration(UpdateChecker.lastCheckSuccessMs + UpdateChecker.checkIntervalMs - root.now)));
         return parts.join(" · ");
@@ -83,7 +85,7 @@ Singleton {
             parts.push(UpdateChecker.checkError);
             return parts.join(" · ");
         }
-        parts.push(root.checkTiming());
+        parts.push(root.checkFreshness());
         return parts.join(" · ");
     }
 
@@ -96,12 +98,45 @@ Singleton {
         const newest = UpdateChecker.newestIdentity;
         if (newest === null || newest === undefined)
             return qsTr("The newest commit isn't readable yet");
-        const parts = [qsTr("Newest %1").arg(newest.short)];
+        const parts = [UpdateChecker.checkFailed ? qsTr("Newest known %1").arg(newest.short) : qsTr("Newest %1").arg(newest.short)];
         if (newest.subject !== "")
             parts.push(newest.subject);
         if (newest.dateMs > 0)
             parts.push(qsTr("committed %1 ago").arg(root.formatDuration(root.now - newest.dateMs)));
         return parts.join(" · ");
+    }
+
+    /// The newest build, named the way its channel talks: a release number or a commit.
+    function newestText(): string {
+        if (!UpdateChecker.versionSummaryMode)
+            return root.newestCommitText();
+        const tag = UpdateChecker.latestTag.replace(/^v/i, "");
+        if (tag === "")
+            return "";
+        const parts = [qsTr("Newest %1").arg(tag)];
+        if (UpdateChecker.latestReleaseMs > 0)
+            parts.push(qsTr("%1 ago").arg(root.formatDuration(root.now - UpdateChecker.latestReleaseMs)));
+        return parts.join(" · ");
+    }
+
+    /// What the reader is running and what is on offer, named the same way on every surface.
+    function identityPair(): var {
+        if (UpdateChecker.versionSummaryMode) {
+            return {
+                versionMode: true,
+                from: root.versionText(),
+                to: UpdateChecker.latestTag.replace(/^v/i, ""),
+                channel: UpdateChecker.currentBranch
+            };
+        }
+        const installed = UpdateChecker.installedIdentity;
+        const newest = UpdateChecker.newestIdentity;
+        return {
+            versionMode: false,
+            from: installed !== null && installed !== undefined ? installed.short : "",
+            to: newest !== null && newest !== undefined ? newest.short : "",
+            channel: UpdateChecker.currentBranch
+        };
     }
 
     function selectionTitle(state, label, subject): string {

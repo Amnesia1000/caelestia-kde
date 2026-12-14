@@ -264,8 +264,14 @@ assert.strictEqual(Model.compareUrl('aaa', ''), '');
     assert_file_contains "$IDENTITY" 'qsTr("You'"'"'re on")' "the card says what the reader is running"
     assert_file_contains "$IDENTITY" 'Tokens.font.mono.small' "and prints the revision like a revision"
     assert_file_contains "$IDENTITY" 'wl-copy' "with a way to copy it"
-    assert_file_contains "$IDENTITY" 'root.ago(root.newestMs)' "the newest build carries when it was made"
-    assert_file_contains "$IDENTITY" 'Newest known %1' "and a failed check says the newest only as last known"
+    assert_file_contains "$IDENTITY" 'UpdateStatus.newestText()' "the newest build is named by the same sentence every surface uses"
+    assert_file_contains "$STATUS" 'qsTr("Newest known %1")' "and a failed check says the newest only as last known"
+    assert_file_contains "$STATUS" 'committed %1 ago' "the newest build carries when it was made"
+    assert_file_contains "$IDENTITY" 'UpdateStatus.checkFreshness()' "how fresh the check is comes from one sentence too"
+    assert_file_contains "$STATUS" 'function checkFreshness' "which the service owns"
+    assert_file_not_contains "$IDENTITY" 'Timer {' "and no surface keeps its own clock"
+    assert_file_not_contains "$HISTORY" 'Timer {' "not even the list"
+    assert_file_contains "$STATUS" 'property double now: Date.now()' "the service keeps the one clock"
     assert_file_contains "$IDENTITY" 'UpdateStatus.formatDuration' "relative times come from one formatter"
 }
 

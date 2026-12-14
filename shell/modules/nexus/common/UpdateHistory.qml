@@ -23,7 +23,6 @@ Item {
     property bool showHousekeeping: false
     property string expandedId: ""
     property bool selectable: true
-    property double now: Date.now()
 
     readonly property var info: UpdateModel.historyRows(root.entries, {
         limit: root.limit,
@@ -145,13 +144,6 @@ Item {
 
     implicitHeight: visible ? card.implicitHeight : 0
     visible: root.entries.length > 0 || root.behindCount > 0
-
-    Timer {
-        interval: 30000
-        repeat: true
-        running: root.visible
-        onTriggered: root.now = Date.now()
-    }
 
     ConnectedRect {
         id: card
@@ -311,7 +303,7 @@ Item {
                         Binding {
                             target: rowLoader.item
                             property: "now"
-                            value: root.now
+                            value: UpdateStatus.now
                             when: rowLoader.isEntry
                         }
                     }

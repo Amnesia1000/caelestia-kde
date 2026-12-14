@@ -14,7 +14,6 @@ Item {
     id: root
 
     property double heldUntilMs: 0
-    property double now: Date.now()
 
     readonly property var identity: UpdateChecker.installedIdentity
     readonly property var newest: UpdateChecker.newestIdentity
@@ -47,16 +46,7 @@ Item {
     }
     readonly property bool distanceQuiet: !UpdateChecker.hasUpdate
 
-    readonly property string newestText: {
-        if (!root.hasNewest)
-            return "";
-        const name = UpdateChecker.checkFailed ? qsTr("Newest known %1").arg(root.newestShort) : qsTr("Newest %1").arg(root.newestShort);
-        if (root.versionMode || root.newestSubject === "") {
-            const tail = root.newestMs > 0 ? root.ago(root.newestMs) : "";
-            return tail === "" ? name : qsTr("%1 · %2").arg(name).arg(tail);
-        }
-        return root.newestMs > 0 ? qsTr("%1 · %2 · %3").arg(name).arg(root.newestSubject).arg(root.ago(root.newestMs)) : qsTr("%1 · %2").arg(name).arg(root.newestSubject);
-    }
+    readonly property string newestText: root.hasNewest ? UpdateStatus.newestText() : ""
 
     readonly property string detailText: {
         const parts = [];
@@ -74,20 +64,12 @@ Item {
         return parts.join(" · ");
     }
 
-    readonly property string freshnessText: {
-        if (UpdateChecker.checkingUpdates)
-            return qsTr("Checking now");
-        if (!UpdateChecker.everChecked)
-            return UpdateChecker.checkFailed ? qsTr("The check failed") : qsTr("No check has finished yet");
-        if (UpdateChecker.checkFailed)
-            return qsTr("Can't reach GitHub · last good check %1").arg(root.ago(UpdateChecker.lastCheckSuccessMs));
-        return qsTr("Checked %1").arg(root.ago(UpdateChecker.lastCheckSuccessMs));
-    }
+    readonly property string freshnessText: UpdateStatus.checkFreshness()
 
     function ago(ms): string {
         if (!ms || ms <= 0)
             return "";
-        return qsTr("%1 ago").arg(UpdateStatus.formatDuration(root.now - ms));
+        return qsTr("%1 ago").arg(UpdateStatus.formatDuration(UpdateStatus.now - ms));
     }
 
     function open(url): void {
@@ -102,13 +84,6 @@ Item {
     }
 
     implicitHeight: card.implicitHeight
-
-    Timer {
-        interval: 30000
-        repeat: true
-        running: true
-        onTriggered: root.now = Date.now()
-    }
 
     ConnectedRect {
         id: card
