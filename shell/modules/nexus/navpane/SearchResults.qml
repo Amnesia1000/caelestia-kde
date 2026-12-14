@@ -46,6 +46,7 @@ VerticalFadeListView {
     bottomMargin: Tokens.padding.large
     spacing: Tokens.spacing.extraSmall
     clip: true
+    reuseItems: true
 
     focus: true
 

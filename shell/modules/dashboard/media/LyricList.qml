@@ -283,6 +283,7 @@ Item {
         preferredHighlightEnd: (height + (currentItem?.implicitHeight ?? 0)) / 2
 
         spacing: Tokens.spacing.small * root.scaleOffset
+        reuseItems: true
         opacity: 0
 
         delegate: StyledText {

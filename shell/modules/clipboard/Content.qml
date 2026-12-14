@@ -186,6 +186,7 @@ Item {
             model: root.filtered
             currentIndex: 0
             boundsBehavior: Flickable.StopAtBounds
+            reuseItems: true
             visible: !root.listEmpty
 
             onCountChanged: {

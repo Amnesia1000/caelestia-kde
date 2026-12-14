@@ -177,6 +177,7 @@ PageBase {
                 implicitHeight: CUtils.clamp(row.popupHeight, Tokens.sizes.nexus.minPopupHeight, Tokens.sizes.nexus.maxPopupHeight)
 
                 model: Apps.list
+                reuseItems: true
                 header: StateLayer {
                     anchors.fill: undefined
                     width: list.width

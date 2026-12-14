@@ -63,6 +63,7 @@ PopupRow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     model: root.matches
+                    reuseItems: true
 
                     delegate: StateLayer {
                         id: appRow
