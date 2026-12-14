@@ -165,16 +165,18 @@ test_mixed_rows_keep_enter_working() {
     local list
     list="$(cat "$APP_LIST")"
 
-    # A blended list holds both DesktopEntry and KRunner match objects, so the
+    # A blended list holds DesktopEntry, KRunner match and plugin entry objects, so the
     # delegate cannot be the app row unconditionally.
-    assert_contains "$list" 'root.delegate: GlobalConfig.launcher.krunnerInSearch ? mixedItem : appItem' \
-        "the apps state must pick the mixed delegate when the setting is on"
+    assert_contains "$list" 'root.delegate: mixedItem' \
+        "the apps state must always use the mixed delegate, because a plugin entry can appear in any query"
     assert_contains "$list" 'readonly property bool isKRunner: modelData?.runner !== undefined' \
         "the mixed row must tell a KRunner match from an app entry"
     assert_contains "$list" 'function activate(): void {' \
         "the mixed row must expose activate() for Enter"
-    assert_contains "$list" '(isKRunner ? krunnerRow : appRow).createObject(mixedRow' \
+    assert_contains "$list" '(isPlugin ? pluginRow : (isKRunner ? krunnerRow : appRow)).createObject(mixedRow' \
         "the mixed row must build each kind with its own item"
+    assert_contains "$list" 'readonly property bool isPlugin: modelData?.pluginId !== undefined' \
+        "and tell a plugin entry from the other two"
     assert_contains "$list" 'onModelDataChanged: rebuild()' \
         "a recycled row must rebuild for the model it now holds"
 }

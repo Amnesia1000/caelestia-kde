@@ -21,9 +21,17 @@ Item {
     property string confirmText: ""
     property string cancelText: qsTr("Cancel")
     property bool destructive: false
+    /// A dialog whose answer has to satisfy a condition first leaves the confirm button
+    /// disabled until the caller's own rule passes.
+    property bool confirmDisabled: false
+    /// A dialog that finishes something on its own schedule stays open after confirm and
+    /// closes itself when there is nothing left to ask.
+    property bool closeOnConfirm: true
     /// A dialog whose answer cannot wait - one that undoes something on a timer, for
     /// instance - swallows Escape and outside clicks instead of being dismissed unanswered.
     property bool dismissible: true
+
+    default property alias details: detailSlot.data
 
     signal confirmed
     signal cancelled
@@ -95,6 +103,13 @@ Item {
                 wrapMode: Text.WordWrap
             }
 
+            ColumnLayout {
+                id: detailSlot
+
+                Layout.fillWidth: true
+                spacing: Tokens.spacing.small
+            }
+
             RowLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: Tokens.spacing.small
@@ -115,6 +130,7 @@ Item {
                 TextButton {
                     type: TextButton.Filled
                     visible: root.confirmText !== ""
+                    disabled: root.confirmDisabled
                     text: root.confirmText
                     activeColour: root.destructive ? Colours.palette.m3error : Colours.palette.m3primary
                     inactiveColour: root.destructive ? Colours.palette.m3error : Colours.palette.m3primary
@@ -122,7 +138,8 @@ Item {
                     inactiveOnColour: root.destructive ? Colours.palette.m3onError : Colours.palette.m3onPrimary
                     onClicked: {
                         root.confirmed();
-                        dialog.close();
+                        if (root.closeOnConfirm)
+                            dialog.close();
                     }
                 }
             }

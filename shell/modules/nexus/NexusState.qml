@@ -28,6 +28,7 @@ QtObject {
     property bool networkDetailsFromSaved
 
     property string pendingNetworkSsid: ""
+    property string selectedPluginId: ""
 
     readonly property string rootPageKey: root.currentPageIdx >= 0 ? PageCompRegistry.defaultPageForCategory(root.currentPageIdx) : ""
     readonly property string activeSubPageKey: root.openPages.length > 0 ? root.openPages[root.openPages.length - 1] : root.rootPageKey
@@ -73,6 +74,11 @@ QtObject {
             return;
         root.openPages = [];
         root.pageSelected(root.currentPageIdx, root.rootPageKey);
+    }
+
+    function openPluginDetail(pluginId: string): void {
+        root.selectedPluginId = pluginId;
+        root.openSubPage("pluginDetail");
     }
 
     function openNetworkDetail(ssid: string, uuid: string, fromSaved: bool): void {

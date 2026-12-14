@@ -7,6 +7,7 @@ import Quickshell
 import Quickshell.Io
 import Caelestia
 import Caelestia.Services
+import "../modules/nexus/common/PluginManifest.js" as Manifest
 
 Item {
     id: storeRoot
@@ -25,6 +26,10 @@ Item {
 
     property string branch: "main"
 
+    /// Where the store serves its files from, one folder per branch, so a page linking a
+    /// plugin's icon or a screenshot prefixes the same base the index was read from.
+    readonly property string rawBase: storeRoot.rawBaseFor(storeRoot.branch)
+
     // An update run installs one plugin at a time, because the install process is shared.
     property bool updatingAll: false
     property var updateQueue: []
@@ -33,14 +38,45 @@ Item {
 
     property bool restartRequired: false
 
-    property var installedPluginIds: []
-    property bool baselineLoaded: false
-
     property var indexData: null
-    property ListModel storePlugins: ListModel {}
+    // Plain objects, not a ListModel: a ListModel turns an array field of the index (capabilities,
+    // settings, keywords) into a nested model, and a row read back from it has no `.length`, so
+    // the page could not say what a plugin reaches for.
+    property var storePlugins: []
 
     signal indexFetched()
     signal installedStateChanged()
+
+    function entryFor(id): var {
+        for (const entry of storeRoot.storePlugins) {
+            if (entry.id === id)
+                return entry;
+        }
+        return null;
+    }
+
+    function rawBaseFor(branch): string {
+        return "https://raw.githubusercontent.com/caelestia-kde/plugins/" + branch + "/";
+    }
+
+    function versionInStore(id): string {
+        const entry = storeRoot.entryFor(id);
+        return entry === null ? "" : (entry.version || "");
+    }
+
+    function updatedFor(id): string {
+        const entry = storeRoot.entryFor(id);
+        return entry === null ? "" : (entry.updated || "");
+    }
+
+    // The version the store has that the installed one is behind, or "" when there is nothing
+    // to move to. The update check and both pages ask this one question.
+    function updateVersionFor(id, installedVersion): string {
+        const version = storeRoot.versionInStore(id);
+        if (version === "" || storeRoot.compareVersions(installedVersion, version) >= 0)
+            return "";
+        return version;
+    }
 
     function compareVersions(a, b) {
         const pa = String(a || "").split(".");
@@ -64,11 +100,9 @@ Item {
             installed[p.id || p.name] = p.version || "";
         }
         const updates = [];
-        for (let i = 0; i < storePlugins.count; i++) {
-            const sp = storePlugins.get(i);
-            const id = sp.pluginId || sp.id;
-            if (id && installed[id] !== undefined && compareVersions(installed[id], sp.version) < 0)
-                updates.push(id);
+        for (const sp of storeRoot.storePlugins) {
+            if (sp.id && installed[sp.id] !== undefined && storeRoot.updateVersionFor(sp.id, installed[sp.id]) !== "")
+                updates.push(sp.id);
         }
         const previous = updatesAvailable;
         const fresh = updates.filter(id => previous.indexOf(id) === -1);
@@ -89,17 +123,9 @@ Item {
         const queue = [];
         for (let i = 0; i < updatesAvailable.length; i++) {
             const id = updatesAvailable[i];
-            let path = "";
-            let restart = false;
-            for (let j = 0; j < storePlugins.count; j++) {
-                const sp = storePlugins.get(j);
-                if ((sp.pluginId || sp.id) === id) {
-                    path = sp.path || "";
-                    restart = sp.restart === true || sp.restart === "true";
-                    break;
-                }
-            }
-            queue.push({ id: id, path: path, restart: restart });
+            const entry = storeRoot.entryFor(id);
+            if (entry !== null)
+                queue.push({ id: id, path: entry.path, restart: entry.restart });
         }
         if (queue.length === 0)
             return;
@@ -111,36 +137,30 @@ Item {
         startNextUpdate();
     }
 
+    // An entry the install step refuses is counted and stepped over. Handing the queue to a
+    // process that never starts is what left the button saying "updating" with nothing running.
     function startNextUpdate() {
-        if (updateQueue.length === 0) {
-            updatingAll = false;
-            return;
+        while (updateQueue.length > 0) {
+            const next = updateQueue[0];
+            updateQueue = updateQueue.slice(1);
+            if (installPlugin(next.id, next.path, storeRoot.branch, next.restart))
+                return;
+            updateDone++;
         }
-        const next = updateQueue[0];
-        updateQueue = updateQueue.slice(1);
-        installPlugin(next.id, next.path, storeRoot.branch, next.restart);
+        updatingAll = false;
     }
 
     function fetchIndex(branch, quiet) {
+        if (fetchProc.running)
+            return;
+
         let fetchBranch = isValidRef(branch) ? branch : storeRoot.branch;
         loading = true;
         error = false;
         errorMessage = "";
         fetchProc.quiet = quiet === true;
 
-        // Seed installed IDs from disk baseline if not done yet
-        // (handles the race condition where fetchIndex resolves before PluginLoader's pluginsReloaded)
-        if (!baselineLoaded && CaelestiaApi.plugins.available.count > 0) {
-            baselineLoaded = true;
-            let ids = [];
-            let av = CaelestiaApi.plugins.available;
-            for (let i = 0; i < av.count; i++)
-                ids.push(av.get(i).id);
-            installedPluginIds = ids;
-            console.log("PluginStore: baseline seeded in fetchIndex:", JSON.stringify(ids));
-        }
-
-        fetchProc.command = ["curl", "-sfL", "https://raw.githubusercontent.com/caelestia-kde/plugins/" + fetchBranch + "/index.json"];
+        fetchProc.command = ["curl", "-sfL", storeRoot.rawBaseFor(fetchBranch) + "index.json"];
         fetchProc.running = true;
     }
 
@@ -164,10 +184,14 @@ Item {
             || /^git@[A-Za-z0-9._-]+:[A-Za-z0-9._\/-]+$/.test(url);
     }
 
-    function installPlugin(id, repoPath, branch, restart) {
+    function installPlugin(id, repoPath, branch, restart): bool {
         if (!isValidPluginId(id)) {
             console.warn("PluginStore: refusing to install plugin with unsafe id:", id);
-            return;
+            return false;
+        }
+        if (installing) {
+            console.warn("PluginStore: refusing to start a second install while one is running:", id);
+            return false;
         }
 
         let installBranch = isValidRef(branch) ? branch : "main";
@@ -214,6 +238,7 @@ echo "DONE"`;
         installProc.pendingRestart = (restart === "true" || restart === true);
         installProc.command = ["bash", "-c", script, "--", id, actualRepoPath, installBranch, targetDir];
         installProc.running = true;
+        return true;
     }
 
     function removePlugin(id) {
@@ -240,15 +265,6 @@ echo "DONE"`;
         target: PluginLoader
 
         function onPluginsReloaded() {
-            if (!storeRoot.baselineLoaded) {
-                storeRoot.baselineLoaded = true;
-                let ids = [];
-                let av = CaelestiaApi.plugins.available;
-                for (let i = 0; i < av.count; i++)
-                    ids.push(av.get(i).id);
-                storeRoot.installedPluginIds = ids;
-                console.log("PluginStore: baseline loaded, installed:", JSON.stringify(ids));
-            }
             if (storeRoot.indexData)
                 storeRoot.checkForUpdates();
         }
@@ -285,19 +301,14 @@ echo "DONE"`;
             } else {
                 try {
                     storeRoot.indexData = JSON.parse(fetchOut.text);
-                    storeRoot.storePlugins.clear();
-                    let plugins = storeRoot.indexData.plugins || [];
-                    for (let i = 0; i < plugins.length; i++) {
-                        let p = plugins[i];
-                        p.pluginId = p.id;
-                        p.path = p.path || ("plugins/" + p.id);
-                        p.mediaurl = p.mediaurl || "";
-                        p.authorName = p.author ? (p.author.name || "") : "";
-                        let aUrl = p.author ? (p.author.url || "") : "";
-                        p.icon = p.icon || "extension";
-                        p.restart = (p.restart === "true" || p.restart === true);
-                        storeRoot.storePlugins.append(p);
+                    const rows = storeRoot.indexData.plugins || [];
+                    const next = [];
+                    for (let i = 0; i < rows.length; i++) {
+                        const entry = Manifest.fromIndex(rows[i]);
+                        if (entry !== null)
+                            next.push(entry);
                     }
+                    storeRoot.storePlugins = next;
                     storeRoot.indexFetched();
                     storeRoot.checkForUpdates();
                 } catch (e) {
@@ -341,25 +352,24 @@ echo "INSTALLED:$ID:$2/$ID"`;
         stderr: StdioCollector { id: sourceErr }
 
         onExited: (code) => {
-            storeRoot.installing = false;
             if (code !== 0) {
                 const err = (sourceErr.text || sourceOut.text || "").trim().split("\n");
                 storeRoot.installError = err[err.length - 1] || qsTr("Install failed");
                 console.log("PluginStore: source install error:", sourceErr.text, sourceOut.text);
             } else {
                 const match = /INSTALLED:([^:]+):(.+)/.exec(sourceOut.text || "");
-                if (!match) {
+                if (match) {
+                    console.log("PluginStore: source install success for", match[1]);
+                    // Nothing to restart: a plugin installed this way lands switched off like any
+                    // other, and switching one on is live.
+                    PluginLoader.addPluginToAvailable(match[1]);
+                } else {
                     storeRoot.installError = qsTr("Install failed");
-                    return;
                 }
-                console.log("PluginStore: source install success for", match[1]);
-                storeRoot.restartRequired = true;
-                let ids = storeRoot.installedPluginIds.slice();
-                if (ids.indexOf(match[1]) === -1)
-                    ids.push(match[1]);
-                storeRoot.installedPluginIds = ids;
-                PluginLoader.addPluginToAvailable(match[1], match[2], "user");
             }
+            // Last, because whoever asked is listening for this to stop: the dialog that started
+            // the install closes on it, and what happened has to be settled before that.
+            storeRoot.installing = false;
         }
     }
 
@@ -380,14 +390,10 @@ echo "INSTALLED:$ID:$2/$ID"`;
                 console.log("PluginStore: install error for", installProc.pendingId, ":", installErr.text, installOut.text);
             } else {
                 console.log("PluginStore: install success for", installProc.pendingId);
-                if (installProc.pendingRestart)
+                const running = PluginLoader.pluginById(installProc.pendingId);
+                if (Manifest.restartAfterInstall(running !== null && running.enabled, installProc.pendingRestart))
                     storeRoot.restartRequired = true;
-                let ids = storeRoot.installedPluginIds.slice();
-                if (ids.indexOf(installProc.pendingId) === -1)
-                    ids.push(installProc.pendingId);
-                storeRoot.installedPluginIds = ids;
-                console.log("PluginStore: installedPluginIds now:", JSON.stringify(ids));
-                PluginLoader.addPluginToAvailable(installProc.pendingId, installProc.pendingTargetDir, "user");
+                PluginLoader.addPluginToAvailable(installProc.pendingId);
             }
             // The install process is shared, so an update run hands it the next plugin only
             // once this one is done, whatever the outcome: one failure must not strand the
@@ -408,11 +414,6 @@ echo "INSTALLED:$ID:$2/$ID"`;
         onExited: (code) => {
             if (removeProc.pendingRestart)
                 storeRoot.restartRequired = true;
-            let ids = storeRoot.installedPluginIds.slice();
-            let idx = ids.indexOf(removeProc.pendingId);
-            if (idx !== -1) ids.splice(idx, 1);
-            storeRoot.installedPluginIds = ids;
-            console.log("PluginStore: removed", removeProc.pendingId, "installedPluginIds now:", JSON.stringify(ids));
             PluginLoader.removePluginFromAvailable(removeProc.pendingId);
         }
     }

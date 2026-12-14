@@ -33,6 +33,8 @@ VerticalFadeListView {
     function executeSelected(): void {
         if (count > 0 && currentIndex >= 0 && currentIndex < count) {
             const entry = model[currentIndex];
+            if (entry.pluginId !== undefined && entry.pluginId !== "")
+                root.nState.selectedPluginId = entry.pluginId;
             root.nState.goToSubPage(entry.pageIdx, entry.subPage);
             root.entrySelected(entry);
             root.nState.searchQuery = "";
@@ -132,6 +134,8 @@ VerticalFadeListView {
             onClicked: {
                 root.currentIndex = item.index;
                 const entry = item.modelData;
+                if (entry.pluginId !== undefined && entry.pluginId !== "")
+                    root.nState.selectedPluginId = entry.pluginId;
                 root.nState.goToSubPage(item.pageIdx, item.subPage);
                 root.entrySelected(entry);
                 root.nState.searchQuery = "";

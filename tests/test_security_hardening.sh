@@ -84,6 +84,33 @@ test_a_plugin_directory_name_cannot_write_the_list() {
     assert_contains "$out" 'a\"b' "the quote is escaped rather than carried through"
 }
 
+test_a_manifest_travels_with_its_plugin_record() {
+    local script="$SHELL_DIR/scripts/list-plugins.sh"
+
+    if ! command -v python3 >/dev/null 2>&1; then
+        skip_test "python3 is not available"
+        return 0
+    fi
+
+    local dir out parsed
+    dir="$(new_tmpdir)"
+    mkdir -p "$dir/bundled/plain" "$dir/bundled/no-manifest"
+    printf '{\n  "id": "plain",\n  "name": "A \\"quoted\\" name"\n}\n' > "$dir/bundled/plain/metadata.json"
+
+    out="$(bash "$script" "$dir/bundled" "$dir/absent")"
+    parsed="$(printf '%s' "$out" | python3 -c '
+import json, sys
+records = json.load(sys.stdin)
+by_id = {record["id"]: record for record in records}
+with open(sys.argv[1]) as handle:
+    expected = handle.read().rstrip("\n")
+print(by_id["plain"]["manifest"] == expected, len(by_id["no-manifest"]["manifest"]))
+' "$dir/bundled/plain/metadata.json" 2>&1)"
+
+    assert_eq "True 0" "$parsed" \
+        "a manifest has to survive the trip through the list unchanged, and a folder without one is listed with nothing rather than dropped"
+}
+
 test_a_checkout_record_is_only_trusted_when_it_is_this_project() {
     local uninstaller="$SHELL_DIR/services/Uninstaller.qml"
     assert_file_contains "$uninstaller" '[ ! -L "$1/uninstall.sh" ]' \

@@ -532,6 +532,7 @@ MouseArea {
             bottomRightRadius: index === lastIndex ? Tokens.rounding.medium : radius
 
             color: "transparent"
+            opacity: (item.modelData?.enabled ?? true) ? 1 : 0.45
 
             Behavior on radius {
                 Anim {}
@@ -544,7 +545,7 @@ MouseArea {
                 bottomRightRadius: parent.bottomRightRadius
 
                 color: Colours.palette.m3onSurface
-                disabled: !(root?.expanded ?? false)
+                disabled: !(root?.expanded ?? false) || !(item.modelData?.enabled ?? true)
                 onContainsMouseChanged: {
                     if (!containsMouse || item.inSubmenu)
                         return;
