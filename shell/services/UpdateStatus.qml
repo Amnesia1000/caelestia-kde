@@ -312,7 +312,7 @@ Singleton {
 
         if (selection !== null && selection !== undefined) {
             const clear = root.action("clear", qsTr("Clear selection"), "close");
-            const subject = selection.subject === undefined ? "" : selection.subject;
+            const subject = selection.isRelease || selection.title === undefined ? "" : selection.title;
             return root.withFlow(root.card(root.selectionIcon(selection.state), root.selectionTitle(selection.state, selection.label, subject), root.selectionDetail(selection.state, subject), root.selectionAction(selection.state, selection.label), clear, {
                 highlight: true
             }), flow);

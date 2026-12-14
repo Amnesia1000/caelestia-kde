@@ -46,15 +46,7 @@ PageBase {
         offBranch: UpdateChecker.localOffBranch
     })
 
-    readonly property var selection: {
-        const entry = UpdateModel.entryById(root.entries, root.selectedVersionId);
-        return entry === null ? null : {
-            id: entry.id,
-            state: entry.state,
-            label: entry.label,
-            subject: entry.isRelease ? "" : entry.title
-        };
-    }
+    readonly property var selection: UpdateModel.entryById(root.entries, root.selectedVersionId)
 
     readonly property var status: UpdateStatus.describe(root.selection, root.launchFailed)
 
