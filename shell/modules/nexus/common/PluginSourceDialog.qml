@@ -18,7 +18,7 @@ NexusDialog {
         root.open();
     }
 
-    title: qsTr("Install from a link")
+    title: qsTr("Install from URL")
     message: qsTr("A plugin runs inside the shell with the same access as this session. The repository root must contain metadata.json.")
     confirmText: PluginStore.installing ? qsTr("Installing…") : qsTr("Install")
     confirmDisabled: PluginStore.installing || root.url === ""
