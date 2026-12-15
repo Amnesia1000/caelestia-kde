@@ -39,7 +39,7 @@ ShellRoot {
             return drawer.visibilities.launcher && drawer.bar.shouldBeVisible && drawer.contentItem.Window.active;
         }
         function crossDock(): bool {
-            const dockItem = root.findItem(drawer.bar, item => item.modelData?.isPinned === true && item.visible);
+            const dockItem = root.findItem(drawer.bar, item => item.tile?.isPinned === true && item.visible);
             if (!dockItem)
                 return false;
             input.mouseMove(drawer.contentItem, drawer.width / 2, drawer.height / 2);
