@@ -83,6 +83,16 @@ Item {
         (content.item as Bar)?.handleWheel(y, angleDelta);
     }
 
+    // A popout that belongs to the bar cannot outlive it: when the bar goes away
+    // (fullscreen over it, overview, excluded screen) a hover preview or context
+    // menu would be left floating with nothing above it. Closing it here also
+    // covers the launcher closing over a fullscreen window, which is how the dock
+    // gets hidden again while a preview was just opened.
+    onShouldBeVisibleChanged: {
+        if (!shouldBeVisible && root.popoutActiveOnBar && !root.popouts.isDetached)
+            root.popouts.hasCurrent = false;
+    }
+
     clip: root.isHorizontal ? root.height < root.contentWidth : root.width < root.contentWidth
     visible: isHorizontal ? height > Config.border.thickness : width > Config.border.thickness
     implicitWidth: isHorizontal ? 0 : (fullscreen ? 0 : Config.border.thickness)

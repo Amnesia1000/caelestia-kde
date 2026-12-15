@@ -180,6 +180,13 @@ Item {
         }
     }
 
+    // See BarWrapper: a dock popout must not be left floating once the dock is
+    // hidden, for instance after the launcher closes over a fullscreen window.
+    onShouldBeVisibleChanged: {
+        if (!shouldBeVisible && root.popouts && root.popouts.hasCurrent && root.popoutActiveOnDock && !root.popouts.isDetached)
+            root.popouts.hasCurrent = false;
+    }
+
     onXChanged: root.schedulePublishMinimizeGeometry()
     onYChanged: root.schedulePublishMinimizeGeometry()
     onPositionChanged: root.schedulePublishMinimizeGeometry()
