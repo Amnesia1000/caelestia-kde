@@ -13,6 +13,7 @@ PageBase {
     id: root
 
     readonly property bool drawerEnabled: Config.utilities.enabled
+    readonly property bool quickTogglesEnabled: root.drawerEnabled && Config.utilities.showQuickToggles
 
     readonly property var connectivityToggles: [
         { id: "wifi", label: qsTr("Wi-Fi") },
@@ -106,6 +107,7 @@ PageBase {
                 label: qsTr("Hover trigger depth")
                 subtext: qsTr("Distance in from the screen edge that opens the quick toggles")
                 enabled: Config.utilities.showOnHover
+                opacity: enabled ? 1 : 0.5
                 reset: ({ node: GlobalConfig.utilities, setting: "hoverThickness" })
                 value: Config.utilities.hoverThickness
                 from: 1
@@ -119,6 +121,7 @@ PageBase {
                 label: qsTr("Hover trigger width")
                 subtext: qsTr("How much of that edge opens the quick toggles, as a percentage of their width")
                 enabled: Config.utilities.showOnHover
+                opacity: enabled ? 1 : 0.5
                 reset: ({ node: GlobalConfig.utilities, setting: "hoverWidth" })
                 value: Config.utilities.hoverWidth
                 from: 10
@@ -183,10 +186,10 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Quick toggle content")
-            visible: root.drawerEnabled
+            visible: root.quickTogglesEnabled
 
             ToggleRow {
-                visible: root.drawerEnabled
+                visible: root.quickTogglesEnabled
                 text: qsTr("Custom order")
                 subtext: qsTr("Rearrange toggles with drag handles")
                 // Custom reset: the row reads a local property, default is off
@@ -204,7 +207,7 @@ PageBase {
             }
 
             StepperRow {
-                visible: root.drawerEnabled
+                visible: root.quickTogglesEnabled
                 label: qsTr("Toggles per page")
                 subtext: qsTr("Entries shown on each page of the drawer")
                 reset: ({ node: GlobalConfig.utilities, setting: "quickTogglesPerPage" })
@@ -224,7 +227,7 @@ PageBase {
                     return root.toggleEnabled(item);
                 }
 
-                visible: root.drawerEnabled && root.customOrder
+                visible: root.quickTogglesEnabled && root.customOrder
                 allowRemove: false
                 values: root.orderedIds
                 onItemMoved: (from, to) => {
@@ -258,12 +261,12 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Connectivity")
-            visible: root.drawerEnabled && !root.customOrder
+            visible: root.quickTogglesEnabled && !root.customOrder
 
             Repeater {
                 id: connectivityRepeater
 
-                model: root.drawerEnabled && !root.customOrder ? root.connectivityToggles : []
+                model: root.quickTogglesEnabled && !root.customOrder ? root.connectivityToggles : []
 
                 delegate: QuickToggleRow {
                     first: index === 0
@@ -274,12 +277,12 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Tools")
-            visible: root.drawerEnabled && !root.customOrder
+            visible: root.quickTogglesEnabled && !root.customOrder
 
             Repeater {
                 id: toolRepeater
 
-                model: root.drawerEnabled && !root.customOrder ? root.toolToggles : []
+                model: root.quickTogglesEnabled && !root.customOrder ? root.toolToggles : []
 
                 delegate: QuickToggleRow {
                     first: index === 0
@@ -290,12 +293,12 @@ PageBase {
 
         SettingsSection {
             title: qsTr("System")
-            visible: root.drawerEnabled && !root.customOrder
+            visible: root.quickTogglesEnabled && !root.customOrder
 
             Repeater {
                 id: systemRepeater
 
-                model: root.drawerEnabled && !root.customOrder ? root.systemToggles : []
+                model: root.quickTogglesEnabled && !root.customOrder ? root.systemToggles : []
 
                 delegate: QuickToggleRow {
                     first: index === 0

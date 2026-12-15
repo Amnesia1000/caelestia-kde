@@ -35,6 +35,8 @@ PageBase {
             StepperRow {
                 label: qsTr("Hover trigger depth")
                 subtext: qsTr("Distance in from the screen edge that opens the dashboard")
+                enabled: Config.dashboard.showOnHover
+                opacity: enabled ? 1 : 0.5
                 reset: ({ node: GlobalConfig.dashboard, setting: "hoverThickness" })
                 value: Config.dashboard.hoverThickness
                 from: 1
@@ -46,6 +48,8 @@ PageBase {
             StepperRow {
                 label: qsTr("Hover trigger width")
                 subtext: qsTr("How much of the top edge opens the dashboard, as a percentage of its width")
+                enabled: Config.dashboard.showOnHover
+                opacity: enabled ? 1 : 0.5
                 reset: ({ node: GlobalConfig.dashboard, setting: "hoverWidth" })
                 value: Config.dashboard.hoverWidth
                 from: 10
