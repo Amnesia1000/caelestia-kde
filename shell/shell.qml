@@ -5,6 +5,11 @@ pragma ComponentBehavior: Bound
 // drawing, including the bare Text items that no component pins a type on.
 //@ pragma NativeTextRendering
 
+// At 4K the default 4096² atlas reserves 64 MiB per window for small images.
+// Use 4 MiB per atlas and respect explicit Qt overrides.
+//@ pragma DefaultEnv QSG_ATLAS_WIDTH=1024
+//@ pragma DefaultEnv QSG_ATLAS_HEIGHT=1024
+
 // Environment variables originally set via //@ pragma directives moved to
 // the launcher scripts (08-build-shell.sh, 10-autostart.sh) for broader
 // quickshell version compatibility.
