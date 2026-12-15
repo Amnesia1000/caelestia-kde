@@ -342,7 +342,7 @@ void AppDb::updateApps() {
                 previous->deleteLater();
             auto* const newEntry = new AppEntry(entry.data(), getFrequency(id), this);
             newEntry->key = makeKey(newEntry);
-            QObject::connect(newEntry, &AppEntry::removed, this, [id, newEntry, this]() {
+            QObject::connect(newEntry, &AppEntry::removed, this, [id, newEntry, this] {
                 if (m_apps.value(id) == newEntry) {
                     m_apps.remove(id);
                     m_rankTree.erase(newEntry->key);
