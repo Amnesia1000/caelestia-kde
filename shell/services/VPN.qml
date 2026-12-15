@@ -40,6 +40,7 @@ Singleton {
     property bool autoConnectPending
     property bool registerSent: false
     property int statusGen: 0
+    property bool statusCheckQueued: false
 
     readonly property var selected: root.providers.find(p => p.id === root.selectedProvider) ?? null
 
@@ -151,6 +152,7 @@ Singleton {
             return;
         }
         if (!connected && !connecting) {
+            statusGen++;
             connectPending = true;
             connectProc.exec(active.connectCmd);
         }
@@ -158,6 +160,7 @@ Singleton {
 
     function disconnect(): void {
         if (connected && !connecting) {
+            statusGen++;
             disconnectPending = true;
             disconnectProc.exec(active.disconnectCmd);
         }
@@ -183,9 +186,14 @@ Singleton {
     }
 
     function checkStatus(): void {
-        if (root.selectedProvider.length > 0) {
-            statusProc.running = true;
+        if (root.selectedProvider.length === 0)
+            return;
+        if (statusProc.running) {
+            statusCheckQueued = true;
+            return;
         }
+        statusCheckQueued = false;
+        statusProc.running = true;
     }
 
     function formatBytes(bytes: var): string {
@@ -461,6 +469,7 @@ Singleton {
     }
 
     onSelectedProviderChanged: {
+        statusGen++;
         status = {
             connected: false,
             state: "disconnected",
@@ -559,8 +568,14 @@ Singleton {
 
         command: root.active.statusCmd
         onRunningChanged: {
-            if (running)
+            if (running) {
                 gen = ++root.statusGen;
+                return;
+            }
+            if (root.statusCheckQueued) {
+                root.statusCheckQueued = false;
+                root.checkStatus();
+            }
         }
         // qmllint disable incompatible-type
         environment: ({
