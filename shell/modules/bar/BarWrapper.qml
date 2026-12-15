@@ -58,7 +58,9 @@ Item {
     readonly property int exclusiveZone: !disabled && !dodgeEnabled && (Config.bar.persistent || visibilities.bar) ? (contentWidth + islandMargin) : (isIsland ? 0 : Config.border.thickness)
     readonly property int visualThickness: !disabled && (Config.bar.persistent || visibilities.bar || shouldBeVisible || root.visible) ? (contentWidth + islandMargin) : (isIsland ? 0 : Config.border.thickness)
     readonly property bool popoutActiveOnBar: popouts.hasCurrent && (popouts.sourcePanel === "bar" || (!popouts.isDockPanelPopout && popouts.sourcePanel !== "dockPanel"))
-    readonly property bool shouldBeVisible: !fullscreen && !disabled && !visibilities.overview && (keptOpen || visibilities.bar || hovered || popoutActiveOnBar || visibilities.launcher)
+    // A popout anchored to the bar keeps it on screen, even over a fullscreen
+    // window: hiding the bar under its own menu or preview would strand it.
+    readonly property bool shouldBeVisible: !disabled && !visibilities.overview && (popoutActiveOnBar || (!fullscreen && (keptOpen || visibilities.bar || hovered || visibilities.launcher)))
     // Written by Interactions from the pointer position: a collapsed bar is
     // invisible and cannot report hover itself, so its reach is computed instead.
     // The timer only covers reports that go stale because no further pointer
@@ -85,8 +87,8 @@ Item {
 
     clip: root.isHorizontal ? root.height < root.contentWidth : root.width < root.contentWidth
     visible: isHorizontal ? height > Config.border.thickness : width > Config.border.thickness
-    implicitWidth: isHorizontal ? 0 : (fullscreen ? 0 : Config.border.thickness)
-    implicitHeight: isHorizontal ? (fullscreen ? 0 : Config.border.thickness) : 0
+    implicitWidth: isHorizontal ? 0 : ((fullscreen && !popoutActiveOnBar) ? 0 : Config.border.thickness)
+    implicitHeight: isHorizontal ? ((fullscreen && !popoutActiveOnBar) ? 0 : Config.border.thickness) : 0
     states: State {
         name: "visible"
         when: root.shouldBeVisible

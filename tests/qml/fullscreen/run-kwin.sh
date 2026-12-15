@@ -131,7 +131,19 @@ step drawer_output 'workspace.sendClientToScreen(game, first); workspace.activeW
 call() { qs ipc --pid "$qs_pid" call test "$@"; }
 call openLauncher
 expect launcherReady true
+[[ $(call rightClickDock) == true ]] || { echo "The pinned dock item is missing" >&2; exit 1; }
+expect dockContextOpen true
+expect launcherReady false
+expect barOpen true
+call clickDesktop
+expect barHidden true
+call openLauncher
+expect launcherReady true
 [[ $(call crossDock) == true ]] || { echo "The pinned dock item is missing" >&2; exit 1; }
+expect dockPreview true
+expect launcherReady false
+expect barOpen true
+call openLauncher
 expect launcherReady true
 [[ $(call clickAudio) == true ]] || { echo "The audio icon is missing" >&2; exit 1; }
 expect audioOpen true

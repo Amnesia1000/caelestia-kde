@@ -38,7 +38,7 @@ StyledWindow {
     readonly property bool actualFullscreen: Kwin.hasFullscreenOn(screen?.name ?? "")
     readonly property var desktopMenus: [desktopContextMenu, desktopIconContextMenu, dropMenu]
     readonly property var desktopPopups: [viewOptions, widgetGallery, widgetSettings]
-    readonly property bool transientOverlayOpen: panels.popouts.isDetached || panels.popouts.isContextPopout || (panels.popouts.staysOpen && panels.popouts.hasCurrent) || (panels.popouts.hasCurrent && !panels.popouts.isDockPopout) || root.desktopMenus.some(menu => menu.expanded) || root.desktopPopups.some(popup => popup.open) || visibilities.overview || (Visibilities.launcherOpen && Config.launcher.enabled) || (Config.dashboard.enabled && visibilities.dashboard) || (Config.session.enabled && visibilities.session) || (Config.utilities.enabled && visibilities.utilities)
+    readonly property bool transientOverlayOpen: panels.popouts.isDetached || panels.popouts.isContextPopout || (panels.popouts.staysOpen && panels.popouts.hasCurrent) || panels.popouts.hasCurrent || root.desktopMenus.some(menu => menu.expanded) || root.desktopPopups.some(popup => popup.open) || visibilities.overview || (Visibilities.launcherOpen && Config.launcher.enabled) || (Config.dashboard.enabled && visibilities.dashboard) || (Config.session.enabled && visibilities.session) || (Config.utilities.enabled && visibilities.utilities)
     readonly property bool hasOpenOverlay: focusGrabState.active || transientOverlayOpen || (Config.sidebar.enabled && visibilities.sidebar)
     readonly property bool shellOwnsInput: Boolean(panels.popouts.hasCurrent && root.active)
     readonly property bool hasFullscreen: actualFullscreen && !hasOpenOverlay && !shellOwnsInput

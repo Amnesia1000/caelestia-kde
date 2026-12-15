@@ -92,10 +92,12 @@ Item {
     // Both the item's own hover state and the state layer's enter report the
     // pointer arriving, so the decision to open the preview lives in one place.
     function openDockHover(): void {
-        if (!root.popouts || root.popouts.hoverSuppressed || !root.previewOnHover)
+        if (!root.popouts || !root.previewOnHover)
             return;
         if (root.popouts.hasCurrent && (root.popouts.currentName === "dockcontext" || root.popouts.currentName === "dockbgcontext" || root.popouts.currentName === "osiconcontext"))
             return;
+        // The launcher does not share the screen with a preview: taking over here
+        // lets the popout close the launcher through the usual transient path.
         root.popouts.sourcePanel = root.sourcePanel;
         root.popouts.currentName = "dockhover";
         root.popouts.currentCenter = root.isHorizontal

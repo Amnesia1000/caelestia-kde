@@ -74,7 +74,8 @@ Item {
     readonly property int visualThickness: !disabled && (Config.dockPanel.persistent || visibilities.dockPanel || shouldBeVisible || root.visible) ? (contentThickness + islandMargin) : (isIsland ? 0 : Config.border.thickness)
     readonly property bool popoutActiveOnDock: Boolean(popouts && (popouts.hasCurrent || popouts.offsetScale < 0.99) && (popouts.sourcePanel === "dockPanel" || (popouts.sourcePanel === "" && popouts.isDockPanelPopout)))
     readonly property int magReach: 0
-    readonly property bool shouldBeVisible: !fullscreen && !disabled && !visibilities.overview && (keptOpen || visibilities.dockPanel || hovered || popoutActiveOnDock || (hasLauncher && visibilities.launcher))
+    // See BarWrapper: an active dock popout keeps the dock shown over fullscreen.
+    readonly property bool shouldBeVisible: !disabled && !visibilities.overview && (popoutActiveOnDock || (!fullscreen && (keptOpen || visibilities.dockPanel || hovered || (hasLauncher && visibilities.launcher))))
     property bool pointerInReach: false
     property bool revealActive: false
     // `hovered` latches the reveal animation for a moment, so it cannot answer "is the
@@ -211,8 +212,8 @@ Item {
     height: clampedHeight
     clip: root.isHorizontal ? root.height < root.contentThickness : root.width < root.contentThickness
     visible: !visibilities.overview && (isHorizontal ? height > Math.max(Config.border.thickness, Config.border.minThickness) : width > Math.max(Config.border.thickness, Config.border.minThickness))
-    implicitWidth: isHorizontal ? 0 : (fullscreen ? 0 : Config.border.thickness)
-    implicitHeight: isHorizontal ? (fullscreen ? 0 : Config.border.thickness) : 0
+    implicitWidth: isHorizontal ? 0 : ((fullscreen && !popoutActiveOnDock) ? 0 : Config.border.thickness)
+    implicitHeight: isHorizontal ? ((fullscreen && !popoutActiveOnDock) ? 0 : Config.border.thickness) : 0
 
     states: State {
         name: "visible"
