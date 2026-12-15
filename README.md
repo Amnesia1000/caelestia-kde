@@ -57,7 +57,7 @@ Lead Developers:
 Caelestia runs on Arch-based systems, Fedora 42 or later, and Debian-based distributions. You need systemd, KDE Plasma 6 on Wayland and Qt 6.9 or newer. X11 sessions are not supported.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh
+curl -fsSL caelestiakde.com/install.sh | sh
 ```
 
 ## Update
