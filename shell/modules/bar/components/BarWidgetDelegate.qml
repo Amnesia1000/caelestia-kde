@@ -277,7 +277,21 @@ DelegateChooser {
     // runtime from the plugin registry.
     DelegateChoice {
         delegate: WrappedLoader {
+            id: pluginWidget
+
+            // The plugin behind this widget can be loaded again - when one of its settings
+            // changes, or by hand. What is on screen was built from the manifest it had before,
+            // so it is built again to read the one it has now.
+            property bool reloading: false
+            readonly property int registryRevision: BarWidgetRegistry.revision
+
+            active: enabled && !pluginWidget.reloading
             source: BarWidgetRegistry.widget(id)?.componentUrl ?? ""
+
+            onRegistryRevisionChanged: {
+                pluginWidget.reloading = true;
+                Qt.callLater(() => pluginWidget.reloading = false);
+            }
 
             onItemChanged: {
                 if (root.bar)

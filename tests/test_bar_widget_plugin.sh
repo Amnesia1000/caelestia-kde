@@ -43,6 +43,19 @@ test_the_bar_falls_back_to_plugin_widgets() {
         "any widget can opt into hover popouts through handleHover"
 }
 
+test_a_reloaded_plugin_rebuilds_its_bar_widget() {
+    assert_file_contains "$REGISTRY" 'property int revision: 0' \
+        "the registry counts the times a plugin's widgets were written"
+    assert_file_contains "$REGISTRY" 'root.revision++' \
+        "so the bar can tell a widget's manifest was written again"
+    assert_file_contains "$REGISTRY" 'if (next.length === root.widgets.length)' \
+        "and a plugin that registered nothing leaves the bar's widgets alone"
+    assert_file_contains "$DELEGATE" 'readonly property int registryRevision: BarWidgetRegistry.revision' \
+        "a plugin widget watches it"
+    assert_file_contains "$DELEGATE" 'active: enabled && !pluginWidget.reloading' \
+        "and is built again when it changes, which is what makes it read the settings it now has"
+}
+
 test_the_bar_forwards_scroll_events_to_widgets() {
     assert_file_contains "$BAR" 'typeof item.handleWheel === "function"' \
         "any widget can opt into scroll handling through handleWheel"

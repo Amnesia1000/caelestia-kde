@@ -17,9 +17,6 @@ README="$REPO_ROOT/shell/modules/plugins/README.md"
 # Prints the lookup out of the loader so the test drives the real implementation
 # rather than a copy of it. QML closes its functions with an indented brace, so
 # the helper for shell functions does not apply here.
-# Prints the lookup out of the loader so the test drives the real implementation
-# rather than a copy of it. QML closes its functions with an indented brace, so
-# the helper for shell functions does not apply here.
 extract_lookup() {
     python3 - "$LOADER" "$@" <<'PYEOF'
 import re
@@ -169,6 +166,16 @@ test_settings_apply_without_a_button() {
         "and before the page goes away"
     assert_contains "$form" 'PluginLoader.applySettings(root.pluginId)' \
         "the plugin is told to read the values back"
+}
+
+test_a_setting_change_loads_the_plugin_again() {
+    local loader
+    loader="$(cat "$LOADER")"
+
+    assert_contains "$loader" 'root.reloadPlugin(plugin.id || plugin.name)' \
+        "the plugin is loaded again under the id the lookups answer to"
+    assert_not_contains "$loader" 'root.reloadPlugin(plugin);' \
+        "not under its record, which no lookup matches - that is how a setting waited for a restart"
 }
 
 test_the_settings_schema_is_documented() {

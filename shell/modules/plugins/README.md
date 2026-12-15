@@ -271,7 +271,9 @@ A plugin can declare the settings the shell should offer next to it in the Plugi
 Rows of an unknown type are not rendered, so a manifest can carry settings a newer shell understands.
 Values are written as the person changes them, once they stop moving a control, and the plugin is
 told to read them back. There is no Apply button and no restart: switching a setting is a live
-change, exactly like switching the plugin on.
+change, exactly like switching the plugin on. Reading them back means the shell loads the plugin
+again, and its bar and desktop widgets with it, so a plugin reads its settings once, the way it
+reads them when it starts, and needs nothing else to follow a change.
 
 Values are stored with Qt's `Settings` under the `Plugin_<plugin id>` category, so a plugin reads the ones it declares back with:
 

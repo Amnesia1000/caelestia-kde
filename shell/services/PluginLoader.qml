@@ -257,8 +257,9 @@ Item {
         if (plugin === null)
             return;
         // A disabled plugin is not running, so there is nothing to re-read - and loading it
-        // here would start code the person switched off.
-        root.reloadPlugin(plugin);
+        // here would start code the person switched off. The reload is named by the id it
+        // answers to: handing it the record finds nothing, and the settings wait for a restart.
+        root.reloadPlugin(plugin.id || plugin.name);
     }
 
     function removePluginFromAvailable(idOrName): void {
