@@ -176,10 +176,18 @@ Item {
         }
     }
 
+    // The drawer already animates Alt+Tab. A second fade can be interrupted
+    // between releasing Alt and reopening the switcher.
     Behavior on state {
-        enabled: root.visibilities.launcher && !root.visibilities.skipLauncherAnim && root.opacity === 1
+        enabled: root.visibilities.launcher && !root.visibilities.skipLauncherAnim
+            && !root.showWindowSwitcher && root.state !== "windowSwitcher" && root.opacity === 1
 
         SequentialAnimation {
+            onRunningChanged: {
+                if (!running)
+                    root.opacity = 1;
+            }
+
             Anim {
                 target: root
                 property: "opacity"
