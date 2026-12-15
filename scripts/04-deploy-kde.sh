@@ -181,7 +181,7 @@ elif command -v xdg-user-dir >/dev/null 2>&1 \
 else
     WALLS_DIR="$HOME/Pictures/Wallpapers"
 fi
-PACK_DEFAULT="$WALLS_DIR/dharmx-digital/a_couple_of_people_standing_on_a_mountain.png"
+PACK_DEFAULT="$WALLS_DIR/caelestia-digital/a_house_in_the_snow.png"
 FALLBACK_PATH="$BUNDLE_DIR/shell/assets/wallpaper.webp"
 
 if [[ -f "$PACK_DEFAULT" ]]; then
