@@ -159,15 +159,6 @@ MouseArea {
         expanded = false;
     }
 
-    // A delegate can disappear before layout settles. Keep the deferred
-    // measurement owned by its menu so it is cancelled on destruction.
-    Timer {
-        id: flipUpdate
-
-        interval: 0
-        onTriggered: root.updateFlipY()
-    }
-
     on_MenuHChanged: flipUpdate.restart()
     onAutoFlipYChanged: flipUpdate.restart()
     onAttachToChanged: flipUpdate.restart()
@@ -242,6 +233,15 @@ MouseArea {
 
         enabled: root.expanded
         target: root.attachTo
+    }
+
+    // A delegate can disappear before layout settles. Keep the deferred
+    // measurement owned by its menu so it is cancelled on destruction.
+    Timer {
+        id: flipUpdate
+
+        interval: 0
+        onTriggered: root.updateFlipY()
     }
 
     Timer {
