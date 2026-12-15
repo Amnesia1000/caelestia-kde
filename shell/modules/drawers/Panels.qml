@@ -89,7 +89,8 @@ Item {
     /// open. The OSD is deliberately absent, because it only ever shows things, and so is
     /// the notification stack. Panels say it here, where they are built, so the next panel
     /// to grow a text field cannot be forgotten in another file.
-    readonly property bool wantsKeyboard: launcher.offsetScale < 1 || session.offsetScale < 1 || dashboard.offsetScale < 1 || sidebar.offsetScale < 1 || overview.visible || utilities.offsetScale < 1 || (popouts.hasCurrent && !popouts.isDockPopout)
+    // KWin needs a fresh keyboard request if the launcher reopens mid-fade.
+    readonly property bool wantsKeyboard: (Config.launcher.enabled && visibilities.launcher) || session.offsetScale < 1 || dashboard.offsetScale < 1 || sidebar.offsetScale < 1 || overview.visible || utilities.offsetScale < 1 || (popouts.hasCurrent && !popouts.isDockPopout)
 
     readonly property bool popoutCoversNotifications: {
         if (!popoutsWrapper.visible || popoutsWrapper.offsetScale >= 1 || popoutsWrapper.content.isDockPopout)
