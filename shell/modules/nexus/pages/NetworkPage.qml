@@ -265,7 +265,7 @@ PageBase {
                 subtext: qsTr("WireGuard, WARP, NetBird, and Tailscale")
                 font: Tokens.font.body.medium
                 horizontalPadding: Tokens.padding.largeIncreased
-                checked: VPN.connected
+                checked: VPN.connected || VPN.autoConnectPending
                 enabled: !VPN.connecting && !VPN.disconnecting && VPN.providers.length > 0
                 onToggled: VPN.toggle()
 

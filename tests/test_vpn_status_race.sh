@@ -142,13 +142,13 @@ function buildVpn(env) {
     const config = {
         utilities: {
             toasts: { vpnChanged: false },
-            vpn: { enabled: env.enabled ?? true, selectedProvider: "ts1", provider: { values: [{ id: "ts1", name: "tailscale" }], at(i) { return this.values[i]; } } }
+            vpn: { enabled: env.enabled ?? true, selectedProvider: "ts1", provider: { values: [{ id: "ts1", name: "tailscale" }, { id: "wg1", name: "wireguard" }], at(i) { return this.values[i]; } } }
         }
     };
     const root = {};
     let _connected = false;
     let _status = { connected: false, state: "disconnected", reason: "", authUrl: "", server: "" };
-    let _connectPending = false, _disconnectPending = false, _pendingSwitch = "", _autoConnectPending = false;
+    let _connectPending = false, _disconnectPending = false, _pendingSwitch = "", _autoConnectPending = false, _pendingDisconnect = false;
     let _statusGen = 0, _registerSent = false;
 
     const tailscaleAdapter = {
@@ -165,6 +165,7 @@ function buildVpn(env) {
     Object.defineProperty(root, "disconnectPending", { get: () => _disconnectPending, set: v => { _disconnectPending = v; } });
     Object.defineProperty(root, "pendingSwitchProvider", { get: () => _pendingSwitch, set: v => { _pendingSwitch = v; } });
     Object.defineProperty(root, "autoConnectPending", { get: () => _autoConnectPending, set: v => { _autoConnectPending = v; } });
+    Object.defineProperty(root, "pendingDisconnect", { get: () => _pendingDisconnect, set: v => { _pendingDisconnect = v; } });
     Object.defineProperty(root, "statusGen", { get: () => _statusGen, set: v => { _statusGen = v; } });
     Object.defineProperty(root, "registerSent", { get: () => _registerSent, set: v => { _registerSent = v; } });
     let _statusCheckQueued = false; Object.defineProperty(root, "statusCheckQueued", { get: () => _statusCheckQueued, set: v => { _statusCheckQueued = v; } });
@@ -173,9 +174,15 @@ function buildVpn(env) {
 
     Object.defineProperty(root, "connecting", { get: () => connectProc.running || _connectPending });
     Object.defineProperty(root, "disconnecting", { get: () => disconnectProc.running || _disconnectPending });
-    root.active = () => ({ name: "tailscale", displayName: "Tailscale", interface: "tailscale0",
-        connectCmd: ["tailscale", "up"], disconnectCmd: ["tailscale", "down"], statusCmd: ["tailscale", "status", "--json"],
-        parse: out => root.parseTailscaleStatus(out), service: "tailscaled", connectHint: () => "" });
+    root.active = () => {
+        if (config.utilities.vpn.selectedProvider === "wg1")
+            return { name: "wireguard", displayName: "WireGuard", interface: "wg0",
+                connectCmd: ["wg-quick", "up", "wg0"], disconnectCmd: ["wg-quick", "down", "wg0"], statusCmd: ["ip", "link", "show"],
+                parse: out => root.parseInterfaceStatus(out, "wg0"), service: "wireguarded", connectHint: () => "" };
+        return { name: "tailscale", displayName: "Tailscale", interface: "tailscale0",
+            connectCmd: ["tailscale", "up"], disconnectCmd: ["tailscale", "down"], statusCmd: ["tailscale", "status", "--json"],
+            parse: out => root.parseTailscaleStatus(out), service: "tailscaled", connectHint: () => "" };
+    };
 
     const ctx = {
         root, config, adapters: [tailscaleAdapter],
@@ -191,6 +198,7 @@ function buildVpn(env) {
         get disconnecting() { return root.disconnecting; },
         get pendingSwitchProvider() { return root.pendingSwitchProvider; }, set pendingSwitchProvider(v) { root.pendingSwitchProvider = v; },
         get autoConnectPending() { return root.autoConnectPending; }, set autoConnectPending(v) { root.autoConnectPending = v; },
+        get pendingDisconnect() { return root.pendingDisconnect; }, set pendingDisconnect(v) { root.pendingDisconnect = v; },
         get statusGen() { return root.statusGen; }, set statusGen(v) { root.statusGen = v; },
         get registerSent() { return root.registerSent; }, set registerSent(v) { root.registerSent = v; },
         get active() { return root.active(); },
@@ -216,10 +224,10 @@ function buildVpn(env) {
     root.extractAuthUrl = compile(qmlFn("extractAuthUrl"));
     root.createAuthStatus = compile(qmlFn("createAuthStatus"));
 
-    for (const n of ["providerIdAt", "applySelectedProvider", "ensureSelection", "reportConnectFailure", "reportDisconnectFailure", "emitStatusToast"]) ctx[n] = root[n] = compile(qmlFn(n));
+    for (const n of ["providerIdAt", "applySelectedProvider", "applyPendingSwitch", "ensureSelection", "reportConnectFailure", "reportDisconnectFailure", "emitStatusToast"]) ctx[n] = root[n] = compile(qmlFn(n));
     for (const n of ["connect", "disconnect", "toggle", "setActiveProvider", "checkStatus", "updateStatus"]) ctx[n] = root[n] = compile(qmlFn(n));
 
-    const statusProc = makeProcess(clock, cmd => env.runStatus(cmd), env.statusDuration ?? 1500);
+    const statusProc = makeProcess(clock, () => env.runStatus(root.active().statusCmd), env.statusDuration ?? 1500);
     statusProc._gen = 0;
     Object.defineProperty(statusProc, "gen", { get: () => statusProc._gen, set: v => { statusProc._gen = v; } });
     const connectProc = makeProcess(clock, cmd => env.runConnect(cmd), 200);
@@ -232,7 +240,7 @@ function buildVpn(env) {
     statusCheckTimer.interval = 500;
     statusCheckTimer.on("triggered", () => root.checkStatus());
     for (const [k, v] of Object.entries({ statusProc, connectProc, disconnectProc, statsProc, pingProc, serverProc, registerProc, statusCheckTimer })) ctx[k] = v;
-    for (const k of ["parseTailscaleStatus", "parseInterfaceStatus", "extractAuthUrl", "createAuthStatus", "providerIdAt", "applySelectedProvider", "ensureSelection", "reportConnectFailure", "reportDisconnectFailure", "emitStatusToast", "connect", "disconnect", "toggle", "setActiveProvider", "checkStatus", "updateStatus"]) ctx[k] = root[k];
+    for (const k of ["parseTailscaleStatus", "parseInterfaceStatus", "extractAuthUrl", "createAuthStatus", "providerIdAt", "applySelectedProvider", "applyPendingSwitch", "ensureSelection", "reportConnectFailure", "reportDisconnectFailure", "emitStatusToast", "connect", "disconnect", "toggle", "setActiveProvider", "checkStatus", "updateStatus"]) ctx[k] = root[k];
 
     // process wiring mirrors VPN.qml
     statusProc.on("runningChanged", running => {
@@ -306,14 +314,25 @@ function buildVpn(env) {
 
 const scenario = process.argv[3];
 const clock = makeClock();
-let ts = "Running";
-const runStatus = cmd => ({ stdout: JSON.stringify({ BackendState: ts, Peer: {} }), stderr: "", exit: 0 });
+let ts = scenario === "first-status-switch-offline" ? "Stopped" : "Running";
+let wg = "down";
+const runStatus = cmd => cmd[0] === "tailscale"
+    ? { stdout: JSON.stringify({ BackendState: ts, Peer: {} }), stderr: "", exit: 0 }
+    : { stdout: wg === "up" ? "4: wg0: <POINTOPOINT,NOARP,UP,LOWER_UP>" : "1: lo: <LOOPBACK,UP>", stderr: "", exit: 0 };
 const v = buildVpn({
     clock, enabled: true,
     statusDuration: scenario === "swallow" ? 4500 : 1500,
     runStatus,
-    runConnect: () => { ts = "Running"; return { stdout: "Success.", stderr: "", exit: 0 }; },
-    runDisconnect: () => { ts = "Stopped"; return { stdout: "", stderr: "", exit: 0 }; },
+    runConnect: cmd => {
+        if (cmd[0] === "tailscale") ts = "Running";
+        else wg = "up";
+        return { stdout: "Success.", stderr: "", exit: 0 };
+    },
+    runDisconnect: cmd => {
+        if (cmd[0] === "tailscale") ts = "Stopped";
+        else wg = "down";
+        return { stdout: "", stderr: "", exit: 0 };
+    },
 });
 const fail = (msg) => { console.error("FAIL:", msg); process.exit(1); };
 const eq = (got, want, msg) => { if (got !== want) fail(`${msg} (expected ${JSON.stringify(want)}, got ${JSON.stringify(got)})`); };
@@ -356,6 +375,45 @@ if (scenario === "disable") {
     clock.advanceTo(16000);
     eq(v.root.connected, false, "the post-disconnect check must run even when a status query was in flight");
     eq(v.config.utilities.vpn.enabled, false, "enabled must follow the real state");
+} else if (scenario === "first-status-off") {
+    // enabled=true (the VPN was left on), tailscale Running, and the singleton was
+    // just created: the first status check is still in flight. The UI shows the
+    // toggle as on because it reflects the persisted intent, and the user clicks it
+    // off before the status comes back. It must end disconnected, not connect.
+    clock.advanceTo(1000);                       // 500ms timer started a query; result not back yet
+    eq(v.root.connected, false, "status still unknown");
+    eq(v.root.autoConnectPending, true, "auto-connect is still pending");
+
+    v.root.toggle();                             // user clicks the switch (it looked on)
+    clock.advanceTo(12000);
+    eq(v.root.connected, false, "disabling during the first status check must leave the VPN off");
+    eq(v.config.utilities.vpn.enabled, false, "enabled must be false after the user turned the VPN off");
+    eq(v.root.connecting, false, "must not be left connecting");
+} else if (scenario === "first-status-switch") {
+    // Same unknown window, but the user clicks another provider row to switch.
+    // The old provider must be disconnected first, then the new one connected.
+    clock.advanceTo(1000);
+    eq(v.root.autoConnectPending, true, "auto-connect is still pending");
+
+    v.root.setActiveProvider(1);                // wireguard
+    clock.advanceTo(20000);
+    eq(v.config.utilities.vpn.selectedProvider, "wg1", "the switch must select the new provider");
+    eq(v.root.connected, true, "the new provider must end up connected");
+    eq(ts, "Stopped", "the old provider must have been disconnected before switching");
+    eq(wg, "up", "the new provider was never brought up");
+} else if (scenario === "first-status-switch-offline") {
+    // enabled=true in config but the VPN is actually down when the singleton is
+    // created. A switch request in that window must still pick the new provider
+    // and connect it.
+    clock.advanceTo(1000);
+    eq(v.root.autoConnectPending, true, "auto-connect is still pending");
+
+    v.root.setActiveProvider(1);                // wireguard
+    clock.advanceTo(20000);
+    eq(v.config.utilities.vpn.selectedProvider, "wg1", "the switch must select the new provider");
+    eq(v.root.pendingSwitchProvider, "", "the switch must not be left pending");
+    eq(wg, "up", "the new provider must be connected");
+    eq(v.root.connected, true, "the new provider must report connected");
 }
 process.exit(0);
 EOF
@@ -375,6 +433,30 @@ test_a_stale_status_must_not_keep_the_vpn_on_after_disable() {
 test_a_post_disconnect_check_must_not_be_dropped_while_a_query_is_in_flight() {
     have_node || { skip_test "node is not installed"; return 0; }
     run_vpn_harness swallow || fail "the post-disconnect status check is dropped when a query is already running"
+}
+
+test_turning_off_before_the_first_status_does_not_reconnect() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    run_vpn_harness first-status-off || fail "a click on the toggle before the first status result connects the VPN instead of disabling it"
+}
+
+test_switching_before_the_first_status_disconnects_the_old_provider() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    run_vpn_harness first-status-switch || fail "a provider switch before the first status result selects the new provider without disconnecting the old one"
+}
+
+test_switching_before_the_first_status_when_the_vpn_is_down_still_connects_the_new_provider() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    run_vpn_harness first-status-switch-offline || fail "a provider switch before the first status result is left pending when the VPN is actually down"
+}
+
+test_vpn_switches_show_the_pending_intent_until_the_first_status() {
+    assert_file_contains "$REPO_ROOT/shell/modules/nexus/pages/NetworkPage.qml" \
+        'checked: VPN.connected || VPN.autoConnectPending' \
+        "the settings toggle must show the VPN as on while the first status check is pending"
+    assert_file_contains "$REPO_ROOT/shell/modules/utilities/cards/Toggles.qml" \
+        'checked: (VPN.connected || VPN.autoConnectPending) &&' \
+        "the quick toggle must show the same pending intent as the settings toggle"
 }
 
 run_tests
