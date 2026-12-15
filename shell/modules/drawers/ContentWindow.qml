@@ -287,32 +287,32 @@ StyledWindow {
     Item {
         id: overviewWallpaperLayer
 
-        property bool active: visibilities.overview
-        property real _maxBorder: Math.max(1, Math.min(root.width, root.height) * 0.15)
-        property real bgScale: 1.0 + (dynamicBorderThickness / _maxBorder) * 0.1
-
         anchors.fill: parent
-        visible: active || opacity > 0
-        layer.enabled: visible && GlobalConfig.overview.disableWallpaperBlur
-        opacity: (visibilities.overview && wallpaperLoader.item?.status === Image.Ready) ? 1 : 0
+        visible: wallpaperLoader.active
+        layer.enabled: visible && GlobalConfig.overview.disableWallpaperBlur && opacity > 0 && opacity < 1
+        opacity: visibilities.overview && wallpaperLoader.item?.ready ? 1 : 0
 
         Behavior on opacity { NumberAnimation { duration: animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
-        Item {
-            id: scaledWallpaperContainer
+
+        // The mask and blur retain screen-sized textures while hidden.
+        // Destroy them with the image once the close animation finishes.
+        Loader {
+            id: wallpaperLoader
 
             anchors.fill: parent
+            asynchronous: true
+            active: visibilities.overview || overviewWallpaperLayer.opacity > 0
+            sourceComponent: Item {
+                readonly property bool ready: wallpaperImage.status === Image.Ready
 
-            Loader {
-                id: wallpaperLoader
+                Item {
+                    id: scaledWallpaperContainer
 
-                asynchronous: true
-                anchors.centerIn: parent
-                width: parent.width
-                height: parent.height
-                scale: overviewWallpaperLayer.bgScale
-                active: overviewWallpaperLayer.active || overviewWallpaperLayer.opacity > 0
-                sourceComponent: Component {
+                    anchors.fill: parent
+
                     Image {
+                        id: wallpaperImage
+
                         readonly property string rawSource: {
                             const cur = (Config.background.perScreenWallpapers && root.screen ? Wallpapers.screenPaths[root.screen.name] : "") || Wallpapers.current;
                             if (Images.isVideo(cur)) {
@@ -322,6 +322,8 @@ StyledWindow {
                             return cur;
                         }
 
+                        anchors.fill: parent
+                        scale: 1.0 + (root.dynamicBorderThickness / Math.max(1, root.overviewBorderThickness)) * 0.1
                         asynchronous: true
                         cache: false
                         fillMode: root.fillMode !== undefined ? root.fillMode : Image.PreserveAspectCrop
@@ -332,50 +334,50 @@ StyledWindow {
                         }
                     }
                 }
-            }
-        }
-        Item {
-            id: maskContainer
+                Item {
+                    id: maskContainer
 
-            anchors.fill: parent
+                    anchors.fill: parent
 
-            BlobGroup {
-                id: overviewBlurMask
+                    BlobGroup {
+                        id: overviewBlurMask
 
-                color: "white"
-            }
-            BlobInvertedRect {
-                anchors.fill: parent
-                anchors.margins: -50
-                group: overviewBlurMask
-                radius: root.borderRounding
-                borderLeft: root.edgeThicknessLeft - anchors.margins - root.sdfBorderOffset
-                borderRight: root.edgeThicknessRight - anchors.margins - root.sdfBorderOffset
-                borderTop: root.edgeThicknessTop - root.overviewVerticalOffset - anchors.margins - root.sdfBorderOffset
-                borderBottom: root.edgeThicknessBottom + root.overviewVerticalOffset - anchors.margins - root.sdfBorderOffset
-                Config.screen: root.screen.name
-            }
-        }
-        ShaderEffectSource {
-            id: overviewWallpaperSource
+                        color: "white"
+                    }
+                    BlobInvertedRect {
+                        anchors.fill: parent
+                        anchors.margins: -50
+                        group: overviewBlurMask
+                        radius: root.borderRounding
+                        borderLeft: root.edgeThicknessLeft - anchors.margins - root.sdfBorderOffset
+                        borderRight: root.edgeThicknessRight - anchors.margins - root.sdfBorderOffset
+                        borderTop: root.edgeThicknessTop - root.overviewVerticalOffset - anchors.margins - root.sdfBorderOffset
+                        borderBottom: root.edgeThicknessBottom + root.overviewVerticalOffset - anchors.margins - root.sdfBorderOffset
+                        Config.screen: root.screen.name
+                    }
+                }
+                ShaderEffectSource {
+                    id: overviewWallpaperSource
 
-            sourceItem: scaledWallpaperContainer
-            anchors.fill: parent
-            hideSource: !GlobalConfig.overview.disableWallpaperBlur
-            visible: false
-        }
-        MultiEffect {
-            anchors.fill: parent
-            source: overviewWallpaperSource
-            autoPaddingEnabled: false
-            maskEnabled: GlobalConfig.overview.disableWallpaperBlur
-            maskSource: ShaderEffectSource {
-                sourceItem: maskContainer
-                hideSource: true
+                    sourceItem: scaledWallpaperContainer
+                    anchors.fill: parent
+                    hideSource: !GlobalConfig.overview.disableWallpaperBlur
+                    visible: false
+                }
+                MultiEffect {
+                    anchors.fill: parent
+                    source: overviewWallpaperSource
+                    autoPaddingEnabled: false
+                    maskEnabled: GlobalConfig.overview.disableWallpaperBlur
+                    maskSource: ShaderEffectSource {
+                        sourceItem: maskContainer
+                        hideSource: true
+                    }
+                    blurEnabled: GlobalConfig.appearance.blur && (GlobalConfig.overview.enableOverviewBlur || !GlobalConfig.overview.disableWallpaperBlur)
+                    blurMax: GlobalConfig.overview.blurMax
+                    blur: 1.0
+                }
             }
-            blurEnabled: GlobalConfig.appearance.blur && (GlobalConfig.overview.enableOverviewBlur || !GlobalConfig.overview.disableWallpaperBlur)
-            blurMax: GlobalConfig.overview.blurMax
-            blur: 1.0
         }
     }
     Item {

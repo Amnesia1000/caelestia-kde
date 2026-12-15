@@ -45,6 +45,12 @@ test_only_background_instantiates_desktop_wallpaper() {
     cw_src="$(cat "$SHELL_DIR/modules/drawers/ContentWindow.qml")"
     assert_contains "$cw_src" 'id: wallpaperLoader' \
         "ContentWindow overview must keep wallpaperLoader"
+    local loader
+    loader="$(sed -n '/id: wallpaperLoader/,/^        }/p' "$SHELL_DIR/modules/drawers/ContentWindow.qml")"
+    assert_contains "$loader" 'active: visibilities.overview || overviewWallpaperLayer.opacity > 0' \
+        "Overview should keep its resources only through the fade"
+    assert_contains "$loader" 'id: overviewBlurMask' "the loader must own the mask"
+    assert_contains "$loader" 'source: overviewWallpaperSource' "the loader must own the blur"
     assert_not_contains "$cw_src" 'Wallpaper {' \
         "ContentWindow overview must use a lightweight Image instead of Wallpaper"
 }
