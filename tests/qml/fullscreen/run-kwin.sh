@@ -165,5 +165,21 @@ done
 [[ $(call loadedAt) != "$loaded" ]] || { echo "The probe did not reload" >&2; exit 1; }
 step outside_minimized 'outside.minimized = true;' none
 step outside_restored 'outside.minimized = false; workspace.activeWindow = outside;' Virtual-1
+
+# Move a real window to the reloaded drawer and interrupt the first close.
+step preview_output 'outside.fullScreen = false; workspace.sendClientToScreen(outside, first); workspace.activeWindow = outside;' none
+scenario=overview
+call setOverview true
+expect hasOverviewPreview true
+call setOverview false
+call setOverview true
+expect hasOverviewPreview true
+call setOverview false
+expect hasOverviewPreview false
+call setOverview true
+expect hasOverviewPreview true
+call setOverview false
+expect hasOverviewPreview false
+
 echo "Fullscreen stacking and drawer tests passed."
 SESSION
