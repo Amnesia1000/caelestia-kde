@@ -340,9 +340,9 @@ Singleton {
 
         if (flow.phase === "local") {
             const identity = UpdateChecker.installedIdentity;
-            const short = identity !== null && identity !== undefined ? identity.short : "";
-            const detail = short !== ""
-                ? qsTr("You're on %1, which isn't on %2").arg(short).arg(UpdateChecker.currentBranch)
+            const shortHash = identity !== null && identity !== undefined ? identity.short : "";
+            const detail = shortHash !== ""
+                ? qsTr("You're on %1, which isn't on %2").arg(shortHash).arg(UpdateChecker.currentBranch)
                 : qsTr("This build isn't on %1, so there's nothing to compare").arg(UpdateChecker.currentBranch);
             return root.withFlow(root.card("build", qsTr("Development build"), detail, root.action("check", qsTr("Check again"), "refresh"), detailsAction, {}), flow);
         }
