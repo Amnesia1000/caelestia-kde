@@ -1,5 +1,7 @@
 import QtQuick
 import QtTest
+import qs.components.images
+import qs.modules.overview as Overview
 import qs.modules.drawers as Drawers
 import Quickshell
 import Quickshell.Io
@@ -35,6 +37,12 @@ ShellRoot {
             return Kwin.windowList.filter(w => w.title.startsWith("Fullscreen test ")).length === 2;
         }
         function openLauncher(): void { drawer.visibilities.launcher = true; }
+        function setOverview(open: bool): void { Visibilities.setOverview(open); }
+        function hasOverviewPreview(): bool {
+            // The workspace strip also uses WindowPreview for its icons.
+            const grid = root.findItem(drawer.contentItem, item => item instanceof Overview.WindowGrid);
+            return grid?.cardItems.some(card => root.findItem(card, item => item instanceof WindowPreview)) ?? false;
+        }
         function launcherReady(): bool {
             return drawer.visibilities.launcher && drawer.bar.shouldBeVisible && drawer.contentItem.Window.active;
         }
