@@ -267,6 +267,7 @@ A plugin can declare the settings the shell should offer next to it in the Plugi
 | `options` | `enum` only | Values the user can choose from. |
 | `min`, `max`, `step` | `number` only | Bounds and increment of the spin box and its slider. Default to `0`, `100` and `1`. |
 | `placeholder` | `text` only | Hint shown while the field is empty. |
+| `enabledWhen` | no | ID of another toggle setting. The row is disabled while that toggle is off, without changing its saved value. An invalid reference disables the row and logs a warning. |
 
 Rows of an unknown type are not rendered, so a manifest can carry settings a newer shell understands.
 Values are written as the person changes them, once they stop moving a control, and the plugin is

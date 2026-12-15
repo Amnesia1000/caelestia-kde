@@ -159,6 +159,17 @@ function settingsByGroup(settings) {
     return groups;
 }
 
+function settingEnabled(field, settings, values) {
+    if (field.enabledWhen === undefined)
+        return true;
+    var parent = (settings || []).find(item => item.id === field.enabledWhen);
+    if (!parent || parent.type !== "toggle" || parent.id === field.id) {
+        console.warn("Plugin setting " + field.id + " has an invalid enabledWhen: " + field.enabledWhen);
+        return false;
+    }
+    return values[parent.id] === true;
+}
+
 // Installing a plugin is not agreeing to run it, so a first install lands switched off. An
 // update replaces the files of a plugin the person already answered for, and turning it off
 // again would answer for them.

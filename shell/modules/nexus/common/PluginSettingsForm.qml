@@ -128,6 +128,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     field: modelData
                     current: root.valueOf(modelData.id, root.defaultFor(modelData))
+                    enabled: Manifest.settingEnabled(modelData, root.schema, root.values)
                     onEdited: value => root.setValue(modelData.id, value)
                 }
             }

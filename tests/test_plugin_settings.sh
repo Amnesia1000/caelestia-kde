@@ -152,6 +152,34 @@ JSEOF
         "groups should follow the first field that named them, and keep declaration order inside"
 }
 
+test_a_dependent_setting_follows_its_toggle() {
+    if ! command -v node >/dev/null 2>&1; then
+        skip_test "node is not available"
+        return 0
+    fi
+
+    local result
+    result="$({
+        printf 'const Team = {};\n'
+        sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$MANIFEST"
+        cat <<'JSEOF'
+const parent = { id: "banks", type: "toggle" };
+const dependent = { id: "play", enabledWhen: "banks" };
+const schema = [parent, dependent];
+console.log([
+    settingEnabled(parent, schema, { banks: false }),
+    settingEnabled(dependent, schema, { banks: false }),
+    settingEnabled(dependent, schema, { banks: true }),
+    settingEnabled({ id: "bad", enabledWhen: "missing" }, schema, {})
+].join(" "));
+JSEOF
+    } | node -)"
+    assert_eq "$result" "true false true false" \
+        "dependent settings follow the parent toggle and invalid references stay disabled"
+    assert_file_contains "$FORM" 'enabled: Manifest.settingEnabled(modelData, root.schema, root.values)' \
+        "the entire setting row and reset control follow the dependency"
+}
+
 test_settings_apply_without_a_button() {
     local form
     form="$(cat "$FORM")"
