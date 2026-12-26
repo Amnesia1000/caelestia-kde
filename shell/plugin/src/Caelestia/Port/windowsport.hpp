@@ -79,6 +79,7 @@ private:
     static int workspaceId(const QVariantMap& win);
     static bool isNumeric(const QVariant& value);
     static QStringList namesList(const QVariant& names);
+    static QStringList windowNames(const QVariantMap& window);
     static QString normaliseAppName(QString name);
     static bool isGameClass(const QString& name);
     static bool containsAtBoundary(const QString& haystack, const QString& needle);

@@ -21,13 +21,13 @@ bool isShellSurface(const PlasmaWindowHandle* window) {
     return window->skipTaskbar() && !window->isFullscreen() && shellAppIds.contains(window->appId());
 }
 
-} // namespace
+KWinActiveWindowBridge* g_instance = nullptr;
 
-static KWinActiveWindowBridge* s_instance = nullptr;
+} // namespace
 
 KWinActiveWindowBridge::KWinActiveWindowBridge(QObject* parent)
     : QObject(parent) {
-    s_instance = this;
+    g_instance = this;
 
     m_updateTimer.setSingleShot(true);
     m_updateTimer.setInterval(50);
@@ -50,9 +50,13 @@ KWinActiveWindowBridge::KWinActiveWindowBridge(QObject* parent)
     m_workspaceState = KWinWorkspaceState::instance();
     if (!m_workspaceState)
         m_workspaceState = new KWinWorkspaceState;
-    for (const auto signal : { &KWinWorkspaceState::activeIdChanged, &KWinWorkspaceState::activeByOutputChanged,
-             &KWinWorkspaceState::workspacesChanged, &KWinWorkspaceState::showingDesktopChanged,
-             &KWinWorkspaceState::currentActivityChanged }) {
+    for (const auto signal : {
+             &KWinWorkspaceState::activeIdChanged,
+             &KWinWorkspaceState::activeByOutputChanged,
+             &KWinWorkspaceState::workspacesChanged,
+             &KWinWorkspaceState::showingDesktopChanged,
+             &KWinWorkspaceState::currentActivityChanged,
+         }) {
         connect(m_workspaceState, signal, this, &KWinActiveWindowBridge::scheduleFullscreenUpdate);
     }
 
@@ -62,17 +66,19 @@ KWinActiveWindowBridge::KWinActiveWindowBridge(QObject* parent)
 
 KWinActiveWindowBridge::~KWinActiveWindowBridge() {
     clearHighlight();
-    if (s_instance == this)
-        s_instance = nullptr;
+    if (g_instance == this)
+        g_instance = nullptr;
 }
 
 KWinActiveWindowBridge* KWinActiveWindowBridge::instance() {
-    if (!s_instance)
+    if (!g_instance)
         new KWinActiveWindowBridge;
-    return s_instance;
+    return g_instance;
 }
 
-KWinActiveWindowBridge* KWinActiveWindowBridge::create(QQmlEngine*, QJSEngine*) {
+KWinActiveWindowBridge* KWinActiveWindowBridge::create(QQmlEngine* engine, QJSEngine* jsEngine) {
+    Q_UNUSED(engine)
+    Q_UNUSED(jsEngine)
     QQmlEngine::setObjectOwnership(instance(), QQmlEngine::CppOwnership);
     return instance();
 }

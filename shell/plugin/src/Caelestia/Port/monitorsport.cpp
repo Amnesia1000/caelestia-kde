@@ -8,11 +8,11 @@ MonitorsPort::MonitorsPort(std::unique_ptr<MonitorsBackend> backend, WorkspacesP
     : QObject(parent)
     , m_backend(std::move(backend))
     , m_workspaces(workspaces) {
-    connect(m_backend.get(), &MonitorsBackend::monitorsChanged, this, [this]() {
+    connect(m_backend.get(), &MonitorsBackend::monitorsChanged, this, [this] {
         Q_EMIT listChanged();
         Q_EMIT focusedChanged();
     });
-    connect(m_backend.get(), &MonitorsBackend::activeOutputNameChanged, this, [this]() {
+    connect(m_backend.get(), &MonitorsBackend::activeOutputNameChanged, this, [this] {
         Q_EMIT activeOutputNameChanged();
         Q_EMIT listChanged();
         Q_EMIT focusedChanged();
@@ -20,15 +20,15 @@ MonitorsPort::MonitorsPort(std::unique_ptr<MonitorsBackend> backend, WorkspacesP
     connect(m_backend.get(), &MonitorsBackend::fullscreenOutputsChanged, this, &MonitorsPort::fullscreenOutputsChanged);
 
     if (m_workspaces) {
-        connect(m_workspaces, &WorkspacesPort::activeIdChanged, this, [this]() {
+        connect(m_workspaces, &WorkspacesPort::activeIdChanged, this, [this] {
             Q_EMIT listChanged();
             Q_EMIT focusedChanged();
         });
-        connect(m_workspaces, &WorkspacesPort::activeByOutputChanged, this, [this]() {
+        connect(m_workspaces, &WorkspacesPort::activeByOutputChanged, this, [this] {
             Q_EMIT listChanged();
             Q_EMIT focusedChanged();
         });
-        connect(m_workspaces, &WorkspacesPort::listChanged, this, [this]() {
+        connect(m_workspaces, &WorkspacesPort::listChanged, this, [this] {
             Q_EMIT listChanged();
             Q_EMIT focusedChanged();
         });
@@ -53,7 +53,7 @@ QVariantList MonitorsPort::list() const {
 }
 
 int MonitorsPort::count() const {
-    return m_backend->monitors().size();
+    return static_cast<int>(m_backend->monitors().size());
 }
 
 QVariantMap MonitorsPort::focused() const {

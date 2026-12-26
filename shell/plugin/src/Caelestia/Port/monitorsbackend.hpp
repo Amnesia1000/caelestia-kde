@@ -63,7 +63,6 @@ private:
     caelestia::services::KWinActiveWindowBridge* bridge();
     void refreshCursorOutputName();
     void watchScreen(QScreen* screen);
-    bool hasScreen(const QString& name) const;
 
     caelestia::services::KWinActiveWindowBridge* m_bridge = nullptr;
     QString m_cursorOutputName;

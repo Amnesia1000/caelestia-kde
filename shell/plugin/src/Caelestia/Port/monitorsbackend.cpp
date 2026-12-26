@@ -1,11 +1,25 @@
 #include "monitorsbackend.hpp"
 
-#include <QGuiApplication>
-#include <QScreen>
+#include <qguiapplication.h>
+#include <qscreen.h>
+
+#include <algorithm>
 
 #include "kwinactivewindowbridge.hpp"
 
 namespace caelestia::port {
+
+namespace {
+
+bool hasScreen(const QString& name) {
+    if (name.isEmpty() || !qGuiApp)
+        return false;
+    return std::ranges::any_of(QGuiApplication::screens(), [name](const QScreen* screen) {
+        return screen->name() == name;
+    });
+}
+
+} // namespace
 
 KwinMonitorsBackend::KwinMonitorsBackend(QObject* parent)
     : MonitorsBackend(parent) {}
@@ -17,12 +31,12 @@ caelestia::services::KWinActiveWindowBridge* KwinMonitorsBackend::bridge() {
         return m_bridge;
 
     m_bridge = caelestia::services::KWinActiveWindowBridge::instance();
-    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::activeOutputNameChanged, this, [this]() {
+    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::activeOutputNameChanged, this, [this] {
         refreshCursorOutputName();
         notifyActiveOutputNameChanged();
         notifyMonitorsChanged();
     });
-    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::fullscreenOutputsChanged, this, [this]() {
+    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::fullscreenOutputsChanged, this, [this] {
         notifyFullscreenOutputsChanged();
     });
 
@@ -50,22 +64,12 @@ caelestia::services::KWinActiveWindowBridge* KwinMonitorsBackend::bridge() {
 void KwinMonitorsBackend::watchScreen(QScreen* screen) {
     if (!screen)
         return;
-    connect(screen, &QScreen::geometryChanged, this, [this]() {
+    connect(screen, &QScreen::geometryChanged, this, [this] {
         notifyMonitorsChanged();
     });
     connect(screen, &QScreen::logicalDotsPerInchChanged, this, [this](qreal) {
         notifyMonitorsChanged();
     });
-}
-
-bool KwinMonitorsBackend::hasScreen(const QString& name) const {
-    if (name.isEmpty() || !qGuiApp)
-        return false;
-    for (QScreen* screen : QGuiApplication::screens()) {
-        if (screen->name() == name)
-            return true;
-    }
-    return false;
 }
 
 void KwinMonitorsBackend::refreshCursorOutputName() {
@@ -79,14 +83,14 @@ void KwinMonitorsBackend::refreshCursorOutputName() {
 }
 
 QString KwinMonitorsBackend::focusedOutputName() {
-    const QString active = bridge()->activeOutputName();
+    QString active = bridge()->activeOutputName();
     if (hasScreen(active))
         return active;
     if (hasScreen(m_cursorOutputName))
         return m_cursorOutputName;
     if (!qGuiApp)
         return {};
-    if (QScreen* primary = QGuiApplication::primaryScreen())
+    if (const QScreen* primary = QGuiApplication::primaryScreen())
         return primary->name();
     const auto screens = QGuiApplication::screens();
     return screens.isEmpty() ? QString() : screens.first()->name();
@@ -100,13 +104,18 @@ QVariantList KwinMonitorsBackend::monitors() {
     QVariantList out;
     const auto screens = QGuiApplication::screens();
     for (int i = 0; i < screens.size(); ++i) {
-        QScreen* screen = screens.at(i);
+        const QScreen* screen = screens.at(i);
         const QRect geometry = screen->geometry();
-        out.append(QVariantMap{ { QStringLiteral("id"), i }, { QStringLiteral("name"), screen->name() },
+        out.append(QVariantMap{
+            { QStringLiteral("id"), i },
+            { QStringLiteral("name"), screen->name() },
             { QStringLiteral("focused"), screen->name() == focused },
-            { QStringLiteral("scale"), screen->devicePixelRatio() }, { QStringLiteral("x"), geometry.x() },
-            { QStringLiteral("y"), geometry.y() }, { QStringLiteral("width"), geometry.width() },
-            { QStringLiteral("height"), geometry.height() } });
+            { QStringLiteral("scale"), screen->devicePixelRatio() },
+            { QStringLiteral("x"), geometry.x() },
+            { QStringLiteral("y"), geometry.y() },
+            { QStringLiteral("width"), geometry.width() },
+            { QStringLiteral("height"), geometry.height() },
+        });
     }
     return out;
 }

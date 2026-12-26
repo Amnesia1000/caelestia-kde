@@ -33,19 +33,19 @@ caelestia::services::KWinActiveWindowBridge* KwinWindowsBackend::bridge() {
         return m_bridge;
 
     m_bridge = caelestia::services::KWinActiveWindowBridge::instance();
-    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::activeWindowChanged, this, [this]() {
+    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::activeWindowChanged, this, [this] {
         notifyActiveWindowChanged();
     });
-    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::lastActiveWindowChanged, this, [this]() {
+    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::lastActiveWindowChanged, this, [this] {
         notifyLastActiveWindowChanged();
     });
-    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::windowListChanged, this, [this]() {
+    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::windowListChanged, this, [this] {
         notifyWindowListChanged();
     });
-    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::pendingFocusAddressChanged, this, [this]() {
+    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::pendingFocusAddressChanged, this, [this] {
         notifyPendingFocusAddressChanged();
     });
-    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::highlightedAddressChanged, this, [this]() {
+    connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::highlightedAddressChanged, this, [this] {
         notifyHighlightedAddressChanged();
     });
     return m_bridge;
