@@ -56,7 +56,7 @@ Item {
         const h = barPos === "right" ? "left" : "right";
         return `${v}-${h}`;
     }
-    readonly property string notifPosition: GlobalConfig.notifs.position !== "auto" ? GlobalConfig.notifs.position : notifAutoPosition
+    readonly property string notifPosition: Config.notifs.position !== "auto" ? Config.notifs.position : notifAutoPosition
     readonly property bool notifAtTop: notifPosition.startsWith("top")
     readonly property bool notifAtBottom: notifPosition.startsWith("bottom")
     readonly property real notifReservedHeight: notifications.implicitHeight > 0 ? notifications.implicitHeight + Tokens.spacing.extraLarge : 0
@@ -509,7 +509,7 @@ Item {
     Toasts.Toasts {
         id: toasts
 
-        readonly property string corner: Corner.resolve(GlobalConfig.utilities.toasts.position, bar.position)
+        readonly property string corner: Corner.resolve(Config.utilities.toasts.position, bar.position)
         readonly property bool sidebarOnRight: sidebar.hAnchor === "right"
         readonly property real sidebarInset: sidebar.visible && Corner.isLeft(toasts.corner) !== toasts.sidebarOnRight ? sidebar.width : 0
         readonly property real drawerInset: utilities.visible && utilities.vAnchor === "bottom" ? utilities.implicitHeight : 0

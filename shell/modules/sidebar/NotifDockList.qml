@@ -72,7 +72,7 @@ LazyListView {
             onExpandRequested: expanded => notifInner.toggleExpand(expanded)
             onCloseRequested: closeAnim.restart()
             onActivateRequested: {
-                if (GlobalConfig.notifs.actionOnClick && !notifInner.expanded && notifInner.activeNotifs[0]?.activate() && !Visibilities.sidebarPinned)
+                if (Config.notifs.actionOnClick && !notifInner.expanded && notifInner.activeNotifs[0]?.activate() && !Visibilities.sidebarPinned)
                     root.visibilities.sidebar = false;
             }
 

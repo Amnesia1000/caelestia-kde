@@ -53,7 +53,7 @@ StyledWindow {
     readonly property bool drawsOverFullscreen: capturesOverlayInput || panels.osdActive
         || (actualFullscreen && fsTransitionProg < 1)
         || (fsTransitionProg > 0 && Config.general.showOverFullscreen)
-        || (panels.notifications.visible && panels.notifications.height > 0 && GlobalConfig.notifs.fullscreen === "on")
+        || (panels.notifications.visible && panels.notifications.height > 0 && Config.notifs.fullscreen === "on")
         || (((monitor?.lastIpcObject?.specialWorkspace?.name?.length ?? 0) > 0) && (monitor?.activeWorkspace?.toplevels?.values?.some(t => (t?.lastIpcObject?.fullscreen ?? 0) > 1) ?? false))
     // Panels fading out still need the surface mapped until their animations finish.
     readonly property bool visibleOverFullscreen: drawsOverFullscreen || wantsKeyboard
