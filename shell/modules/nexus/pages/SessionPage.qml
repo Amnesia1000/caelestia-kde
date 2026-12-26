@@ -51,6 +51,7 @@ PageBase {
             id: monitorTarget
 
             configNode: root.cfg
+            extraNodes: [root.cfgGeneral]
         }
 
         SettingsSection {
