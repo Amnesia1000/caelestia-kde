@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Caelestia
 import Caelestia.Config
+import Caelestia.Port
 import Caelestia.Services
 import qs.services
 import "switcherModel.js" as SwitcherModel
@@ -59,7 +60,7 @@ Singleton {
             address: active?.address ?? "",
             appKey: SwitcherModel.appKey(active?.class),
             output,
-            workspace: Kwin.activeWorkspaceUuidFor(output) || Kwin.activeWsId
+            workspace: DesktopPort.workspaces.activeWorkspaceUuidFor(output) || DesktopPort.workspaces.activeId
         };
     }
 
@@ -79,7 +80,7 @@ Singleton {
     }
 
     function desktopName(client: var): string {
-        const ws = Kwin.workspaces.find(w => w.id === client.workspace?.uuid || w.index === client.workspace?.id);
+        const ws = DesktopPort.workspaces.list.find(w => w.id === client.workspace?.uuid || w.index === client.workspace?.id);
         return ws?.name || "";
     }
 
@@ -405,9 +406,14 @@ Singleton {
         function onWindowListChanged(): void { root.updateItems(); }
         function onActiveWindowChanged(): void { root.updateItems(); }
         function onPendingFocusAddressChanged(): void { root.reconcilePendingSwitch(); }
-        function onWorkspacesChanged(): void { root.updateItems(); }
 
         target: Kwin
+    }
+
+    Connections {
+        function onListChanged(): void { root.updateItems(); }
+
+        target: DesktopPort.workspaces
     }
 
     Connections {

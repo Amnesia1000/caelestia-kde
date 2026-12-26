@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Port
 import qs.components.controls
 import qs.services
 import qs.utils
@@ -44,21 +45,21 @@ PageBase {
 
         SettingsSection {
             Component.onCompleted: {
-                let len = Kwin.workspaces.length;
+                let len = DesktopPort.workspaces.list.length;
                 if (len > 0 && GlobalConfig.bar.workspaces.shown !== len) {
                     GlobalConfig.bar.workspaces.shown = len;
                 }
             }
 
             Connections {
-                function onWorkspacesChanged(): void {
-                    let len = Kwin.workspaces.length;
+                function onListChanged(): void {
+                    let len = DesktopPort.workspaces.list.length;
                     if (len > 0 && GlobalConfig.bar.workspaces.shown !== len) {
                         GlobalConfig.bar.workspaces.shown = len;
                     }
                 }
 
-                target: Kwin
+                target: DesktopPort.workspaces
             }
 
             StepperRow {
@@ -72,14 +73,14 @@ PageBase {
                 onMoved: v => {
                     root.cfg.workspaces.shown = v;
                     if (monitorTarget.targetScreen === "") {
-                        let d = Kwin.workspaces;
+                        let d = DesktopPort.workspaces.list;
                         let count = d.length;
                         while (count < v) {
-                            Kwin.createWorkspace("Desktop " + (count + 1));
+                            DesktopPort.workspaces.createWorkspace("Desktop " + (count + 1));
                             count++;
                         }
                         while (count > v) {
-                            Kwin.removeWorkspace(d[count - 1].id);
+                            DesktopPort.workspaces.removeWorkspace(d[count - 1].id);
                             count--;
                         }
                     }
@@ -133,13 +134,6 @@ PageBase {
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "showUnoccupied" })
                 checked: root.cfg.workspaces.showUnoccupied
                 onToggled: root.cfg.workspaces.showUnoccupied = checked
-            }
-
-            ToggleRow {
-                text: qsTr("Windows on special workspaces")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "showWindowsOnSpecialWorkspaces" })
-                checked: root.cfg.workspaces.showWindowsOnSpecialWorkspaces
-                onToggled: root.cfg.workspaces.showWindowsOnSpecialWorkspaces = checked
             }
 
             StepperRow {

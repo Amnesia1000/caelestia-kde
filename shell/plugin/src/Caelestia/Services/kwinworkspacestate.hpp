@@ -9,6 +9,7 @@
 #include <QVariantMap>
 
 class QLocalServer;
+class QJSEngine;
 
 namespace caelestia::services {
 
@@ -36,6 +37,8 @@ class KWinWorkspaceState : public QObject {
 
 public:
     static KWinWorkspaceState* instance();
+    static KWinWorkspaceState* ensureInstance();
+    static KWinWorkspaceState* create(QQmlEngine*, QJSEngine*);
     Q_INVOKABLE int indexForId(const QString& id) const;
     Q_INVOKABLE QString uuidForIndex(int index) const;
 
