@@ -11,6 +11,7 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).background : GlobalConfig.background
     property string pendingPreset: ""
 
     function requestPreset(id: string): void {
@@ -72,10 +73,14 @@ PageBase {
             }
         }
 
+        MonitorTargetSelector {
+            id: monitorTarget
+        }
+
         SettingsSection {
             title: qsTr("Desktop widgets")
             Layout.fillWidth: true
-            enabled: !Config.background.disableQuickshellDesktop
+            enabled: !root.cfg.disableQuickshellDesktop
             disabledReason: qsTr("Turn off Disable Quickshell desktop to use desktop widgets.")
             spacing: 0
 
@@ -83,9 +88,9 @@ PageBase {
                 Layout.fillWidth: true
                 text: qsTr("Only run widgets when the desktop is visible")
                 subtext: qsTr("Pause desktop widgets and background effects while a maximized or fullscreen window covers the desktop")
-                reset: ({ node: GlobalConfig.background, setting: "onlyRunWidgetsWhenVisible" })
-                checked: Config.background.onlyRunWidgetsWhenVisible
-                onToggled: GlobalConfig.background.onlyRunWidgetsWhenVisible = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "onlyRunWidgetsWhenVisible" })
+                checked: root.cfg.onlyRunWidgetsWhenVisible
+                onToggled: root.cfg.onlyRunWidgetsWhenVisible = checked
             }
         }
 

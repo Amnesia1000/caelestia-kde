@@ -77,7 +77,7 @@ performance ok" "$output" \
 test_the_widget_pause_setting_is_controlled_by_the_presets() {
     assert_file_contains "$PAGE" 'qsTr("Only run widgets when the desktop is visible")' \
         "the performance page should offer the desktop widget pause setting"
-    assert_file_contains "$PAGE" 'GlobalConfig.background.onlyRunWidgetsWhenVisible = checked' \
+    assert_file_contains "$PAGE" 'root.cfg.onlyRunWidgetsWhenVisible = checked' \
         "toggling the setting should write the background option"
     assert_file_contains "$SERVICE" 'id: "onlyRunWidgetsWhenVisible"' \
         "the preset snapshot should include the widget pause setting"
