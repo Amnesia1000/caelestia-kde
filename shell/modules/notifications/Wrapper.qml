@@ -22,7 +22,7 @@ Item {
         return targetOutput !== "" && targetOutput === root.screen?.name;
     }
     readonly property bool isAllowedByFullscreen: {
-        if (GlobalConfig.notifs.fullscreen === "on")
+        if (Config.notifs.fullscreen === "on")
             return true;
         return !Kwin.hasFullscreenOn(root.screen?.name ?? "");
     }

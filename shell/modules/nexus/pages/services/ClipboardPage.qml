@@ -11,6 +11,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfgLauncher: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).launcher : GlobalConfig.launcher
+
     readonly property list<MenuItem> targetItems: [
         MenuItem {
             property string value: "bar"
@@ -33,12 +35,19 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfgLauncher
+        }
+
         SettingsSection {
             title: qsTr("Behavior")
 
             SelectRow {
                 label: qsTr("Default clipboard")
                 subtext: qsTr("Which clipboard panel Meta+V opens")
+                enabled: monitorTarget.targetScreen === ""
                 active: root.targetItems.find(item => item.value === (GlobalConfig.utilities.clipboardTarget ?? "bar")) ?? root.targetItems[0]
                 menuItems: root.targetItems
                 onSelected: item => GlobalConfig.utilities.clipboardTarget = item.value
@@ -47,24 +56,25 @@ PageBase {
             ToggleRow {
                 text: qsTr("Bar status icon")
                 subtext: qsTr("Show the clipboard icon in the bar status pill")
-                checked: BarPlacements.placementOf("statusIcon:clipboard") !== "off"
-                onToggled: BarPlacements.setShown("statusIcon:clipboard", checked)
+                checked: BarPlacements.placementOf("statusIcon:clipboard", monitorTarget.targetScreen) !== "off"
+                onToggled: BarPlacements.setShown("statusIcon:clipboard", checked, monitorTarget.targetScreen)
             }
 
             StepperRow {
                 label: qsTr("Max clipboard entries")
                 subtext: qsTr("Number of copied items kept in history")
-                reset: ({ node: GlobalConfig.launcher, setting: "clipboardMaxEntries" })
-                value: Config.launcher.clipboardMaxEntries
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfgLauncher, setting: "clipboardMaxEntries" })
+                value: root.cfgLauncher.clipboardMaxEntries
                 from: 1
                 to: 2048
                 stepSize: 1
-                onMoved: v => GlobalConfig.launcher.clipboardMaxEntries = v
+                onMoved: v => root.cfgLauncher.clipboardMaxEntries = v
             }
 
             ToggleRow {
                 text: qsTr("Confirm clear")
                 subtext: qsTr("Ask before clearing the clipboard history")
+                enabled: monitorTarget.targetScreen === ""
                 reset: ({ node: GlobalConfig.launcher, setting: "confirmClearClipboard" })
                 checked: GlobalConfig.launcher.confirmClearClipboard
                 onToggled: GlobalConfig.launcher.confirmClearClipboard = checked

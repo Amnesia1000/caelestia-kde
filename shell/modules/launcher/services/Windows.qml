@@ -39,6 +39,18 @@ Singleton {
     // switch together until the requested window becomes active.
     property var pendingSwitch: null
 
+    function _targetScreenName(context: var): string {
+        return context?.target || context?.output || root.currentContext("windows").output || "";
+    }
+
+    function _tabSwitchConfigFor(screenName: string): var {
+        return screenName ? GlobalConfig.forScreen(screenName).tabSwitch : GlobalConfig.tabSwitch;
+    }
+
+    function enabledHere(): bool {
+        return root._tabSwitchConfigFor(root._targetScreenName(null)).enabled;
+    }
+
     function contextFor(scope: string, pending: var): var {
         const active = pending?.active ?? (Kwin.activeWindow?.address ? Kwin.activeWindow : Kwin.lastActiveWindow);
         const output = pending?.active?.output || Kwin.activeOutputName || Kwin.cursorOutputName();
@@ -57,7 +69,7 @@ Singleton {
     }
 
     function project(context: var, queryText: string): var {
-        const config = GlobalConfig.tabSwitch;
+        const config = root._tabSwitchConfigFor(root._targetScreenName(context));
         let addresses = null;
         if (config.currentDesktopOnly && context.workspace) {
             // The helper handles pinned windows and accepts both UUIDs and indices.
@@ -132,13 +144,13 @@ Singleton {
         const title = ((compact || entry.windowCount > 1) ? entry.appName : entry.title) || entry.appName || entry.title || qsTr("Untitled window");
         if (entry.windowCount > 1)
             return compact ? title : qsTr("%1 (%n windows)", "", entry.windowCount).arg(title);
-        const caption = !compact && GlobalConfig.tabSwitch.showAppName && entry.appName && entry.appName !== title
+        const caption = !compact && root._tabSwitchConfigFor(root._targetScreenName(root.session)).showAppName && entry.appName && entry.appName !== title
             ? qsTr("%1 · %2").arg(entry.appName).arg(title) : title;
         return entry.minimized ? `(${caption})` : caption;
     }
 
     function targetOutput(context: var): string {
-        const config = GlobalConfig.tabSwitch;
+        const config = root._tabSwitchConfigFor(root._targetScreenName(context));
         switch (config.placement) {
         case "active":
             return context.output;
@@ -209,7 +221,8 @@ Singleton {
     function start(scope: string, direction: int, shortcut: string, fromLauncher: bool): void {
         if (!GlobalConfig.launcher.enabled)
             return;
-        const resolvedScope = scope === "default" ? (GlobalConfig.tabSwitch.groupByApp ? "applications" : "windows") : scope;
+        const tabSwitchCfg = root._tabSwitchConfigFor(root._targetScreenName(null));
+        const resolvedScope = scope === "default" ? (tabSwitchCfg.groupByApp ? "applications" : "windows") : scope;
         // A late shortcut can still be waiting for its deferred release when
         // the next chord arrives. Finish the tap before starting a new session.
         if (!fromLauncher)
@@ -226,15 +239,16 @@ Singleton {
         if (!initial.length && !fromLauncher)
             return;
         root.cancel(false);
+        const sessionCfg = root._tabSwitchConfigFor(root._targetScreenName(context));
         context.order = new Map(initial.map((row, i) => [row.key, i]));
-        context.hold = !fromLauncher && GlobalConfig.tabSwitch.activateOnRelease
+        context.hold = !fromLauncher && sessionCfg.activateOnRelease
             ? SwitcherModel.holdModifiers(shortcut, modifier => root.modifierPressed(modifier)) : [];
         context.target = root.targetOutput(context);
         context.fromLauncher = fromLauncher;
         root.session = context;
-        root.searching = fromLauncher || (GlobalConfig.tabSwitch.searchEnabled && GlobalConfig.tabSwitch.searchOnOpen);
+        root.searching = fromLauncher || (sessionCfg.searchEnabled && sessionCfg.searchOnOpen);
         const active = initial.findIndex(row => row.active);
-        const index = !fromLauncher && GlobalConfig.tabSwitch.startOnSecond && active >= 0
+        const index = !fromLauncher && sessionCfg.startOnSecond && active >= 0
             ? SwitcherModel.indexAfter(initial, active, direction)
             : (direction < 0 ? initial.length - 1 : 0);
         if (initial.length)
@@ -250,7 +264,7 @@ Singleton {
 
         if (fromLauncher) {
             root.showing = true;
-        } else if (GlobalConfig.tabSwitch.revealDelay > 0) {
+        } else if (sessionCfg.revealDelay > 0) {
             revealTimer.restart();
         } else {
             root.reveal();
@@ -266,7 +280,7 @@ Singleton {
     }
 
     function enableSearch(): void {
-        if (!root.session || !GlobalConfig.tabSwitch.searchEnabled)
+        if (!root.session || !root._tabSwitchConfigFor(root._targetScreenName(root.session)).searchEnabled)
             return;
         root.searching = true;
         // A search can outlive the invocation chord.
@@ -333,7 +347,7 @@ Singleton {
     }
 
     function refreshHighlight(): void {
-        if (root.showing && root.selected && GlobalConfig.tabSwitch.previewOnDesktop)
+        if (root.showing && root.selected && root._tabSwitchConfigFor(root._targetScreenName(root.session)).previewOnDesktop)
             Kwin.highlightWindow(root.selected.address);
         else
             Kwin.clearHighlight();
@@ -384,7 +398,7 @@ Singleton {
     Timer {
         id: revealTimer
 
-        interval: Math.max(0, Math.min(750, GlobalConfig.tabSwitch.revealDelay))
+        interval: Math.max(0, Math.min(750, root._tabSwitchConfigFor(root._targetScreenName(root.session)).revealDelay))
         onTriggered: root.reveal()
     }
 

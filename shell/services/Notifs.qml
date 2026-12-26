@@ -85,7 +85,7 @@ Singleton {
     function getTargetOutput(): string {
         const cursorScreen = root.getCursorOutputName();
         if (GlobalConfig.notifs.monitor === "focused") {
-            if (GlobalConfig.notifs.fullscreen === "off" && Kwin.hasFullscreenOn(cursorScreen)) {
+            if (GlobalConfig.forScreen(cursorScreen).notifs.fullscreen === "off" && Kwin.hasFullscreenOn(cursorScreen)) {
                 const scrList = Screens.screens || [];
                 for (let i = 0; i < scrList.length; i++) {
                     const candidate = scrList[i].name;
@@ -188,19 +188,18 @@ Singleton {
 
         if (root.quiet && !Focus.allows(appName))
             return true;
-        if (GlobalConfig.notifs.fullscreen !== "off")
-            return false;
-
         if (GlobalConfig.notifs.monitor === "focused") {
             const targetName = root.activeTargetOutput || root.getTargetOutput();
-            return targetName === "" || Kwin.hasFullscreenOn(targetName);
+            if (targetName === "")
+                return true;
+            return GlobalConfig.forScreen(targetName).notifs.fullscreen === "off" && Kwin.hasFullscreenOn(targetName);
         }
 
         const scrList = Screens.screens || [];
         if (scrList.length > 0)
-            return scrList.every(s => Kwin.hasFullscreenOn(s.name));
+            return scrList.every(s => GlobalConfig.forScreen(s.name).notifs.fullscreen === "off" && Kwin.hasFullscreenOn(s.name));
 
-        return hasFullscreen();
+        return GlobalConfig.notifs.fullscreen === "off" && hasFullscreen();
     }
 
     function shouldShowPopup(appName: string): bool {

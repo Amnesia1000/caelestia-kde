@@ -269,32 +269,44 @@ Scope {
         // qmllint enable unresolved-type
         name: "windowSwitcher"
         description: qsTr("Open window switcher")
-        enabled: Config.tabSwitch.enabled
-        onPressed: Windows.start("default", 1, KeybindsModel.getKey(name), false)
+        enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
+        onPressed: {
+            if (Windows.enabledHere())
+                Windows.start("default", 1, KeybindsModel.getKey(name), false);
+        }
     }
     // qmllint disable unresolved-type
     CustomShortcut {
         // qmllint enable unresolved-type
         name: "windowSwitcherReverse"
         description: qsTr("Open window switcher (reverse)")
-        enabled: Config.tabSwitch.enabled
-        onPressed: Windows.start("default", -1, KeybindsModel.getKey(name), false)
+        enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
+        onPressed: {
+            if (Windows.enabledHere())
+                Windows.start("default", -1, KeybindsModel.getKey(name), false);
+        }
     }
     // qmllint disable unresolved-type
     CustomShortcut {
         // qmllint enable unresolved-type
         name: "windowSwitcherCurrentApp"
         description: qsTr("Switch windows of the current application")
-        enabled: Config.tabSwitch.enabled
-        onPressed: Windows.start("currentApp", 1, KeybindsModel.getKey(name), false)
+        enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
+        onPressed: {
+            if (Windows.enabledHere())
+                Windows.start("currentApp", 1, KeybindsModel.getKey(name), false);
+        }
     }
     // qmllint disable unresolved-type
     CustomShortcut {
         // qmllint enable unresolved-type
         name: "windowSwitcherApplications"
         description: qsTr("Switch applications")
-        enabled: Config.tabSwitch.enabled
-        onPressed: Windows.start("applications", 1, KeybindsModel.getKey(name), false)
+        enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
+        onPressed: {
+            if (Windows.enabledHere())
+                Windows.start("applications", 1, KeybindsModel.getKey(name), false);
+        }
     }
     // qmllint disable unresolved-type
     CustomShortcut {

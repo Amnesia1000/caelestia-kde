@@ -16,6 +16,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
+
     readonly property list<MenuItem> modeItems: [
         MenuItem { text: qsTr("Time of day"); icon: "schedule" },
         MenuItem { text: qsTr("Slideshow"); icon: "slideshow" }
@@ -34,8 +36,8 @@ PageBase {
     }
 
     function resetToDefaults(): void {
-        const bar = GlobalConfig.bar;
-        const popouts = GlobalConfig.bar.popouts;
+        const bar = root.cfg;
+        const popouts = root.cfg.popouts;
         bar.resetOption("greeter");
         popouts.resetOption("greeter");
         GlobalConfig.save();
@@ -59,59 +61,66 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.greeter, root.cfg.popouts]
+        }
+
         SettingsSection {
             title: qsTr("General Settings")
 
             ToggleRow {
                 text: qsTr("Enable component")
-                checked: BarPlacements.placementOf("greeter") !== "off"
+                checked: BarPlacements.placementOf("greeter", monitorTarget.targetScreen) !== "off"
                 reset: ({
-                    customGet: () => BarPlacements.placementOf("greeter") !== "off",
+                    customGet: () => BarPlacements.placementOf("greeter", monitorTarget.targetScreen) !== "off",
                     customDef: true,
                     customSet: v => {
-                        BarPlacements.setShown("greeter", v);
+                        BarPlacements.setShown("greeter", v, monitorTarget.targetScreen);
                         GlobalConfig.save();
                     }
                 })
                 onToggled: {
-                    BarPlacements.setShown("greeter", checked);
+                    BarPlacements.setShown("greeter", checked, monitorTarget.targetScreen);
                     GlobalConfig.save();
                 }
             }
 
             ToggleRow {
                 text: qsTr("Inverted")
-                enabled: BarPlacements.placementOf("greeter") !== "off"
-                reset: ({ node: GlobalConfig.bar.greeter, setting: "inverted" })
-                checked: Config.bar.greeter?.inverted ?? false
+                enabled: BarPlacements.placementOf("greeter", monitorTarget.targetScreen) !== "off"
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.greeter, setting: "inverted" })
+                checked: root.cfg.greeter?.inverted ?? false
                 onToggled: {
-                    GlobalConfig.bar.greeter.inverted = checked;
+                    root.cfg.greeter.inverted = checked;
                     GlobalConfig.save();
                 }
             }
 
             ToggleRow {
-                last: !(Config.bar.popouts?.greeter ?? true)
+                last: !(root.cfg.popouts?.greeter ?? true)
                 text: qsTr("Enable popout")
-                enabled: BarPlacements.placementOf("greeter") !== "off"
+                enabled: BarPlacements.placementOf("greeter", monitorTarget.targetScreen) !== "off"
                 subtext: qsTr("Show a popout panel for the greeter")
-                reset: ({ node: GlobalConfig.bar.popouts, setting: "greeter" })
-                checked: Config.bar.popouts?.greeter ?? true
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.popouts, setting: "greeter" })
+                checked: root.cfg.popouts?.greeter ?? true
                 onToggled: {
-                    GlobalConfig.bar.popouts.greeter = checked;
+                    root.cfg.popouts.greeter = checked;
                     GlobalConfig.save();
                 }
             }
 
             ToggleRow {
-                enabled: BarPlacements.placementOf("greeter") !== "off" && (Config.bar.popouts?.greeter ?? true)
+                enabled: BarPlacements.placementOf("greeter", monitorTarget.targetScreen) !== "off" && (root.cfg.popouts?.greeter ?? true)
                 opacity: enabled ? 1 : 0.5
                 text: qsTr("Open on hover")
                 subtext: qsTr("Open popout on hover instead of on click")
-                reset: ({ node: GlobalConfig.bar.greeter, setting: "showOnHover" })
-                checked: Config.bar.greeter?.showOnHover ?? true
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.greeter, setting: "showOnHover" })
+                checked: root.cfg.greeter?.showOnHover ?? true
                 onToggled: {
-                    GlobalConfig.bar.greeter.showOnHover = checked;
+                    root.cfg.greeter.showOnHover = checked;
                     GlobalConfig.save();
                 }
             }
@@ -119,16 +128,17 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Animation Mechanism")
-            enabled: BarPlacements.placementOf("greeter") !== "off"
+            enabled: BarPlacements.placementOf("greeter", monitorTarget.targetScreen) !== "off"
             disabledReason: qsTr("Turn on Enable component above to change these.")
 
             SelectRow {
                 label: qsTr("Mode")
                 subtext: qsTr("Switch media according to time of day or cycle through a slideshow")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.greeter, setting: "mode" })
                 menuItems: root.modeItems
-                active: (Config.bar.greeter?.mode === "slideshow") ? root.modeItems[1] : root.modeItems[0]
+                active: (root.cfg.greeter?.mode === "slideshow") ? root.modeItems[1] : root.modeItems[0]
                 onSelected: item => {
-                    GlobalConfig.bar.greeter.mode = (item === root.modeItems[1]) ? "slideshow" : "timeOfDay";
+                    root.cfg.greeter.mode = (item === root.modeItems[1]) ? "slideshow" : "timeOfDay";
                     GlobalConfig.save();
                 }
             }
@@ -136,14 +146,14 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Time of Day Periods & Media")
-            visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
-            enabled: BarPlacements.placementOf("greeter") !== "off"
+            visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
+            enabled: BarPlacements.placementOf("greeter", monitorTarget.targetScreen) !== "off"
 
             NavRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 icon: "wb_twilight"
                 label: qsTr("Morning Media")
-                status: Config.bar.greeter?.morningGif ? Config.bar.greeter.morningGif.split("/").pop() : qsTr("Not set")
+                status: root.cfg.greeter?.morningGif ? root.cfg.greeter.morningGif.split("/").pop() : qsTr("Not set")
                 onClicked: morningDialog.open()
 
                 FileDialog {
@@ -153,43 +163,43 @@ PageBase {
                     filterLabel: qsTr("Multimedia files (Images, GIFs, Videos)")
                     filters: root.mediaFilters
                     onAccepted: path => {
-                        GlobalConfig.bar.greeter.morningGif = path;
+                        root.cfg.greeter.morningGif = path;
                         GlobalConfig.save();
                     }
                 }
             }
 
             StepperRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 label: qsTr("Morning start time")
-                subtext: root.formatHour(Config.bar.greeter?.morningStart ?? 5)
-                reset: ({ node: GlobalConfig.bar.greeter, setting: "morningStart" })
-                value: Config.bar.greeter?.morningStart ?? 5
+                subtext: root.formatHour(root.cfg.greeter?.morningStart ?? 5)
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.greeter, setting: "morningStart" })
+                value: root.cfg.greeter?.morningStart ?? 5
                 from: 0
                 to: 23
                 stepSize: 1
                 onMoved: v => {
-                    GlobalConfig.bar.greeter.morningStart = Math.round(v);
+                    root.cfg.greeter.morningStart = Math.round(v);
                     GlobalConfig.save();
                 }
             }
 
             TextFieldRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 label: qsTr("Morning greeting")
                 placeholderText: qsTr("Good Morning")
-                value: Config.bar.greeter?.morningText || ""
+                value: root.cfg.greeter?.morningText || ""
                 onEditingFinished: text => {
-                    GlobalConfig.bar.greeter.morningText = text;
+                    root.cfg.greeter.morningText = text;
                     GlobalConfig.save();
                 }
             }
 
             NavRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 icon: "light_mode"
                 label: qsTr("Afternoon Media")
-                status: Config.bar.greeter?.afternoonGif ? Config.bar.greeter.afternoonGif.split("/").pop() : qsTr("Not set")
+                status: root.cfg.greeter?.afternoonGif ? root.cfg.greeter.afternoonGif.split("/").pop() : qsTr("Not set")
                 onClicked: afternoonDialog.open()
 
                 FileDialog {
@@ -199,43 +209,43 @@ PageBase {
                     filterLabel: qsTr("Multimedia files (Images, GIFs, Videos)")
                     filters: root.mediaFilters
                     onAccepted: path => {
-                        GlobalConfig.bar.greeter.afternoonGif = path;
+                        root.cfg.greeter.afternoonGif = path;
                         GlobalConfig.save();
                     }
                 }
             }
 
             StepperRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 label: qsTr("Afternoon start time")
-                subtext: root.formatHour(Config.bar.greeter?.afternoonStart ?? 12)
-                reset: ({ node: GlobalConfig.bar.greeter, setting: "afternoonStart" })
-                value: Config.bar.greeter?.afternoonStart ?? 12
+                subtext: root.formatHour(root.cfg.greeter?.afternoonStart ?? 12)
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.greeter, setting: "afternoonStart" })
+                value: root.cfg.greeter?.afternoonStart ?? 12
                 from: 0
                 to: 23
                 stepSize: 1
                 onMoved: v => {
-                    GlobalConfig.bar.greeter.afternoonStart = Math.round(v);
+                    root.cfg.greeter.afternoonStart = Math.round(v);
                     GlobalConfig.save();
                 }
             }
 
             TextFieldRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 label: qsTr("Afternoon greeting")
                 placeholderText: qsTr("Good Afternoon")
-                value: Config.bar.greeter?.afternoonText || ""
+                value: root.cfg.greeter?.afternoonText || ""
                 onEditingFinished: text => {
-                    GlobalConfig.bar.greeter.afternoonText = text;
+                    root.cfg.greeter.afternoonText = text;
                     GlobalConfig.save();
                 }
             }
 
             NavRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 icon: "wb_twilight"
                 label: qsTr("Evening Media")
-                status: Config.bar.greeter?.eveningGif ? Config.bar.greeter.eveningGif.split("/").pop() : qsTr("Not set")
+                status: root.cfg.greeter?.eveningGif ? root.cfg.greeter.eveningGif.split("/").pop() : qsTr("Not set")
                 onClicked: eveningDialog.open()
 
                 FileDialog {
@@ -245,43 +255,43 @@ PageBase {
                     filterLabel: qsTr("Multimedia files (Images, GIFs, Videos)")
                     filters: root.mediaFilters
                     onAccepted: path => {
-                        GlobalConfig.bar.greeter.eveningGif = path;
+                        root.cfg.greeter.eveningGif = path;
                         GlobalConfig.save();
                     }
                 }
             }
 
             StepperRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 label: qsTr("Evening start time")
-                subtext: root.formatHour(Config.bar.greeter?.eveningStart ?? 17)
-                reset: ({ node: GlobalConfig.bar.greeter, setting: "eveningStart" })
-                value: Config.bar.greeter?.eveningStart ?? 17
+                subtext: root.formatHour(root.cfg.greeter?.eveningStart ?? 17)
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.greeter, setting: "eveningStart" })
+                value: root.cfg.greeter?.eveningStart ?? 17
                 from: 0
                 to: 23
                 stepSize: 1
                 onMoved: v => {
-                    GlobalConfig.bar.greeter.eveningStart = Math.round(v);
+                    root.cfg.greeter.eveningStart = Math.round(v);
                     GlobalConfig.save();
                 }
             }
 
             TextFieldRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 label: qsTr("Evening greeting")
                 placeholderText: qsTr("Good Evening")
-                value: Config.bar.greeter?.eveningText || ""
+                value: root.cfg.greeter?.eveningText || ""
                 onEditingFinished: text => {
-                    GlobalConfig.bar.greeter.eveningText = text;
+                    root.cfg.greeter.eveningText = text;
                     GlobalConfig.save();
                 }
             }
 
             NavRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 icon: "bedtime"
                 label: qsTr("Night Media")
-                status: Config.bar.greeter?.nightGif ? Config.bar.greeter.nightGif.split("/").pop() : qsTr("Not set")
+                status: root.cfg.greeter?.nightGif ? root.cfg.greeter.nightGif.split("/").pop() : qsTr("Not set")
                 onClicked: nightDialog.open()
 
                 FileDialog {
@@ -291,34 +301,34 @@ PageBase {
                     filterLabel: qsTr("Multimedia files (Images, GIFs, Videos)")
                     filters: root.mediaFilters
                     onAccepted: path => {
-                        GlobalConfig.bar.greeter.nightGif = path;
+                        root.cfg.greeter.nightGif = path;
                         GlobalConfig.save();
                     }
                 }
             }
 
             StepperRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 label: qsTr("Night start time")
-                subtext: root.formatHour(Config.bar.greeter?.nightStart ?? 20)
-                reset: ({ node: GlobalConfig.bar.greeter, setting: "nightStart" })
-                value: Config.bar.greeter?.nightStart ?? 20
+                subtext: root.formatHour(root.cfg.greeter?.nightStart ?? 20)
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.greeter, setting: "nightStart" })
+                value: root.cfg.greeter?.nightStart ?? 20
                 from: 0
                 to: 23
                 stepSize: 1
                 onMoved: v => {
-                    GlobalConfig.bar.greeter.nightStart = Math.round(v);
+                    root.cfg.greeter.nightStart = Math.round(v);
                     GlobalConfig.save();
                 }
             }
 
             TextFieldRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") !== "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") !== "slideshow"
                 label: qsTr("Night greeting")
                 placeholderText: qsTr("Good Night")
-                value: Config.bar.greeter?.nightText || ""
+                value: root.cfg.greeter?.nightText || ""
                 onEditingFinished: text => {
-                    GlobalConfig.bar.greeter.nightText = text;
+                    root.cfg.greeter.nightText = text;
                     GlobalConfig.save();
                 }
             }
@@ -326,56 +336,56 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Slideshow timing & order")
-            visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
-            enabled: BarPlacements.placementOf("greeter") !== "off"
+            visible: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow"
+            enabled: BarPlacements.placementOf("greeter", monitorTarget.targetScreen) !== "off"
 
             StepperRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow"
                 label: qsTr("Slide interval")
-                subtext: qsTr("%1 seconds").arg(Math.round(Config.bar.greeter?.slideshowInterval ?? 60))
-                reset: ({ node: GlobalConfig.bar.greeter, setting: "slideshowInterval" })
-                value: Config.bar.greeter?.slideshowInterval ?? 60
+                subtext: qsTr("%1 seconds").arg(Math.round(root.cfg.greeter?.slideshowInterval ?? 60))
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.greeter, setting: "slideshowInterval" })
+                value: root.cfg.greeter?.slideshowInterval ?? 60
                 from: 5
                 to: 3600
                 stepSize: 5
                 onMoved: v => {
-                    GlobalConfig.bar.greeter.slideshowInterval = v;
+                    root.cfg.greeter.slideshowInterval = v;
                     GlobalConfig.save();
                 }
             }
 
             ToggleRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow"
                 text: qsTr("Random shuffle")
                 subtext: qsTr("Pick random media instead of cycling sequentially")
-                reset: ({ node: GlobalConfig.bar.greeter, setting: "slideshowRandom" })
-                checked: Config.bar.greeter?.slideshowRandom ?? false
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.greeter, setting: "slideshowRandom" })
+                checked: root.cfg.greeter?.slideshowRandom ?? false
                 onToggled: {
-                    GlobalConfig.bar.greeter.slideshowRandom = checked;
+                    root.cfg.greeter.slideshowRandom = checked;
                     GlobalConfig.save();
                 }
             }
 
             TextFieldRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow"
                 label: qsTr("Slideshow greeting")
                 subtext: qsTr("Custom text in the bar; supports {user}")
                 placeholderText: qsTr("Blank for defaults")
-                value: Config.bar.greeter?.slideshowText || ""
+                value: root.cfg.greeter?.slideshowText || ""
                 onEditingFinished: text => {
-                    GlobalConfig.bar.greeter.slideshowText = text;
+                    root.cfg.greeter.slideshowText = text;
                     GlobalConfig.save();
                 }
             }
 
             TextFieldRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow"
                 label: qsTr("Slideshow greeting icon")
                 subtext: qsTr("Material icon name for the bar widget")
                 placeholderText: qsTr("Blank for defaults")
-                value: Config.bar.greeter?.slideshowIcon || ""
+                value: root.cfg.greeter?.slideshowIcon || ""
                 onEditingFinished: text => {
-                    GlobalConfig.bar.greeter.slideshowIcon = text;
+                    root.cfg.greeter.slideshowIcon = text;
                     GlobalConfig.save();
                 }
             }
@@ -383,12 +393,12 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Slideshow Folders")
-            visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
-            enabled: BarPlacements.placementOf("greeter") !== "off"
+            visible: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow"
+            enabled: BarPlacements.placementOf("greeter", monitorTarget.targetScreen) !== "off"
 
             NavRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
-                last: (Config.bar.greeter?.slideshowFolders || []).length === 0
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow"
+                last: (root.cfg.greeter?.slideshowFolders || []).length === 0
                 icon: "create_new_folder"
                 label: qsTr("Add media folder")
                 status: qsTr("Select a folder containing images, GIFs, or videos")
@@ -400,10 +410,10 @@ PageBase {
                     title: qsTr("Media folder")
                     selectFolder: true
                     onAccepted: path => {
-                        let folders = [...(GlobalConfig.bar.greeter?.slideshowFolders || [])];
+                        let folders = [...(root.cfg.greeter?.slideshowFolders || [])];
                         if (!folders.includes(path)) {
                             folders.push(path);
-                            GlobalConfig.bar.greeter.slideshowFolders = folders;
+                            root.cfg.greeter.slideshowFolders = folders;
                             GlobalConfig.save();
                         }
                     }
@@ -411,7 +421,7 @@ PageBase {
             }
 
             Repeater {
-                model: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow" ? (Config.bar.greeter?.slideshowFolders || []) : []
+                model: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow" ? (root.cfg.greeter?.slideshowFolders || []) : []
 
                 delegate: ConnectedRect {
                     id: folderRow
@@ -419,7 +429,7 @@ PageBase {
                     required property string modelData
                     required property int index
 
-                    last: index === ((Config.bar.greeter?.slideshowFolders?.length ?? 1) - 1)
+                    last: index === ((root.cfg.greeter?.slideshowFolders?.length ?? 1) - 1)
                     implicitHeight: fRow.implicitHeight + Tokens.padding.medium * 2
                     Layout.fillWidth: true
 
@@ -448,9 +458,9 @@ PageBase {
                             type: IconButton.Text
                             icon: "close"
                             onClicked: {
-                                let folders = [...(GlobalConfig.bar.greeter?.slideshowFolders || [])];
+                                let folders = [...(root.cfg.greeter?.slideshowFolders || [])];
                                 folders.splice(folderRow.index, 1);
-                                GlobalConfig.bar.greeter.slideshowFolders = folders;
+                                root.cfg.greeter.slideshowFolders = folders;
                                 GlobalConfig.save();
                             }
                         }
@@ -461,12 +471,12 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Slideshow media")
-            visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
-            enabled: BarPlacements.placementOf("greeter") !== "off"
+            visible: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow"
+            enabled: BarPlacements.placementOf("greeter", monitorTarget.targetScreen) !== "off"
 
             NavRow {
-                visible: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow"
-                last: (Config.bar.greeter?.slideshowGifs || []).length === 0
+                visible: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow"
+                last: (root.cfg.greeter?.slideshowGifs || []).length === 0
                 icon: "add_photo_alternate"
                 label: qsTr("Add media file")
                 status: qsTr("Select specific image, GIF, or video file to include")
@@ -479,10 +489,10 @@ PageBase {
                     filterLabel: qsTr("Multimedia files (Images, GIFs, Videos)")
                     filters: root.mediaFilters
                     onAccepted: path => {
-                        let files = [...(GlobalConfig.bar.greeter?.slideshowGifs || [])];
+                        let files = [...(root.cfg.greeter?.slideshowGifs || [])];
                         if (!files.includes(path)) {
                             files.push(path);
-                            GlobalConfig.bar.greeter.slideshowGifs = files;
+                            root.cfg.greeter.slideshowGifs = files;
                             GlobalConfig.save();
                         }
                     }
@@ -490,7 +500,7 @@ PageBase {
             }
 
             Repeater {
-                model: (Config.bar.greeter?.mode ?? "timeOfDay") === "slideshow" ? (Config.bar.greeter?.slideshowGifs || []) : []
+                model: (root.cfg.greeter?.mode ?? "timeOfDay") === "slideshow" ? (root.cfg.greeter?.slideshowGifs || []) : []
 
                 delegate: ConnectedRect {
                     id: fileRow
@@ -498,7 +508,7 @@ PageBase {
                     required property string modelData
                     required property int index
 
-                    last: index === ((Config.bar.greeter?.slideshowGifs?.length ?? 1) - 1)
+                    last: index === ((root.cfg.greeter?.slideshowGifs?.length ?? 1) - 1)
                     implicitHeight: gRow.implicitHeight + Tokens.padding.medium * 2
                     Layout.fillWidth: true
 
@@ -527,9 +537,9 @@ PageBase {
                             type: IconButton.Text
                             icon: "close"
                             onClicked: {
-                                let files = [...(GlobalConfig.bar.greeter?.slideshowGifs || [])];
+                                let files = [...(root.cfg.greeter?.slideshowGifs || [])];
                                 files.splice(fileRow.index, 1);
-                                GlobalConfig.bar.greeter.slideshowGifs = files;
+                                root.cfg.greeter.slideshowGifs = files;
                                 GlobalConfig.save();
                             }
                         }

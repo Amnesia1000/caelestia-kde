@@ -88,7 +88,7 @@ StyledRect {
 
         anchors.fill: parent
         hoverEnabled: true
-        cursorShape: root.expanded && body.hoveredLink ? Qt.PointingHandCursor : pressed ? Qt.ClosedHandCursor : GlobalConfig.notifs.actionOnClick ? Qt.PointingHandCursor : undefined
+        cursorShape: root.expanded && body.hoveredLink ? Qt.PointingHandCursor : pressed ? Qt.ClosedHandCursor : Config.notifs.actionOnClick ? Qt.PointingHandCursor : undefined
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton
         preventStealing: true
 
@@ -126,7 +126,7 @@ StyledRect {
             }
         }
         onClicked: event => {
-            if (!GlobalConfig.notifs.actionOnClick || event.button !== Qt.LeftButton || swiped || (root.expanded && body.hoveredLink))
+            if (!Config.notifs.actionOnClick || event.button !== Qt.LeftButton || swiped || (root.expanded && body.hoveredLink))
                 return;
 
             if (root.modelData.activate())

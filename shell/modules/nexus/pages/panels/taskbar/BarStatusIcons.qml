@@ -8,6 +8,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
+
     title: qsTr("Status icons")
     isSubPage: true
 
@@ -16,6 +18,13 @@ PageBase {
         anchors.top: parent.top
         width: root.cappedWidth
         spacing: Tokens.spacing.large
+
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.status]
+        }
 
         SettingsSection {
             title: qsTr("Layout")
@@ -35,9 +44,9 @@ PageBase {
                 Layout.fillWidth: true
                 text: qsTr("Wi-Fi")
                 subtext: qsTr("Show the Wi-Fi icon alongside the network icon")
-                reset: ({ node: GlobalConfig.bar.status, setting: "showWifi" })
-                checked: Config.bar.status.showWifi
-                onToggled: GlobalConfig.bar.status.showWifi = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.status, setting: "showWifi" })
+                checked: root.cfg.status.showWifi
+                onToggled: root.cfg.status.showWifi = checked
             }
         }
     }

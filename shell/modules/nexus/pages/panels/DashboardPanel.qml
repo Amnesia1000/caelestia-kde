@@ -101,6 +101,8 @@ PageBase {
         }
     ]
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).dashboard : GlobalConfig.dashboard
+
     title: qsTr("Dashboard")
     isSubPage: true
 
@@ -109,6 +111,13 @@ PageBase {
         anchors.top: parent.top
         width: root.cappedWidth
         spacing: Tokens.spacing.large
+
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.performance]
+        }
 
         ColumnLayout {
             Layout.fillWidth: true
@@ -119,8 +128,8 @@ PageBase {
                 icon: "dashboard"
                 title: qsTr("Dashboard")
                 subtitle: qsTr("Top-edge drawer with clock, media, performance, and utilities")
-                active: Config.dashboard.enabled
-                onToggled: GlobalConfig.dashboard.enabled = !Config.dashboard.enabled
+                active: root.cfg.enabled
+                onToggled: root.cfg.enabled = !root.cfg.enabled
 
                 IconButton {
                     id: dashboardSettingsBtn
@@ -140,7 +149,7 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Tabs")
-            enabled: Config.dashboard.enabled
+            enabled: root.cfg.enabled
             disabledReason: qsTr("Turn on Dashboard above to change these.")
 
             MultiTabRow {
@@ -151,27 +160,27 @@ PageBase {
                 subtext: qsTr("Visibility and options for configurable dashboard tabs")
                 showReset: true
                 tabs: [
-                    { id: "dash", label: qsTr("Dash"), icon: "dashboard", config: Config.dashboard, globalConfig: GlobalConfig.dashboard },
-                    { id: "media", label: qsTr("Media"), icon: "music_note", config: Config.dashboard, globalConfig: GlobalConfig.dashboard },
-                    { id: "performance", label: qsTr("Performance"), icon: "monitoring", config: Config.dashboard, globalConfig: GlobalConfig.dashboard }
+                    { id: "dash", label: qsTr("Dash"), icon: "dashboard", config: root.cfg, globalConfig: root.cfg },
+                    { id: "media", label: qsTr("Media"), icon: "music_note", config: root.cfg, globalConfig: root.cfg },
+                    { id: "performance", label: qsTr("Performance"), icon: "monitoring", config: root.cfg, globalConfig: root.cfg }
                 ]
                 resetProperties: [
                     { dash: "showDashboard", media: "showMedia", performance: "showPerformance" },
-                    { tab: "dash", prop: "profilePicShape" },
+                    { tab: "dash", node: GlobalConfig.dashboard, globalNode: GlobalConfig.dashboard, prop: "profilePicShape" },
                     { tab: "dash", prop: "showClockSeconds" },
                     { tab: "dash", prop: "mediaVisual" },
                     { tab: "dash", prop: "colorizeMediaGif" },
                     { tab: "dash", node: Config.paths, globalNode: GlobalConfig.paths, prop: "mediaGif" },
                     { tab: "media", prop: "ambientColor" },
                     { tab: "media", prop: "ambientOpacity" },
-                    { tab: "media", prop: "mediaUpdateInterval" },
-                    { tab: "performance", node: Config.dashboard.performance, globalNode: GlobalConfig.dashboard.performance, prop: "showBattery" },
-                    { tab: "performance", node: Config.dashboard.performance, globalNode: GlobalConfig.dashboard.performance, prop: "showGpu" },
-                    { tab: "performance", node: Config.dashboard.performance, globalNode: GlobalConfig.dashboard.performance, prop: "showCpu" },
-                    { tab: "performance", node: Config.dashboard.performance, globalNode: GlobalConfig.dashboard.performance, prop: "showMemory" },
-                    { tab: "performance", node: Config.dashboard.performance, globalNode: GlobalConfig.dashboard.performance, prop: "showStorage" },
-                    { tab: "performance", node: Config.dashboard.performance, globalNode: GlobalConfig.dashboard.performance, prop: "showNetwork" },
-                    { tab: "performance", prop: "resourceUpdateInterval" }
+                    { tab: "media", node: GlobalConfig.dashboard, globalNode: GlobalConfig.dashboard, prop: "mediaUpdateInterval" },
+                    { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showBattery" },
+                    { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showGpu" },
+                    { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showCpu" },
+                    { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showMemory" },
+                    { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showStorage" },
+                    { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showNetwork" },
+                    { tab: "performance", node: GlobalConfig.dashboard, globalNode: GlobalConfig.dashboard, prop: "resourceUpdateInterval" }
                 ]
 
                 ColumnLayout {
@@ -182,9 +191,9 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Enable Tab")
-                        reset: ({ node: GlobalConfig.dashboard, setting: "showDashboard" })
-                        checked: Config.dashboard.showDashboard
-                        onToggled: GlobalConfig.dashboard.showDashboard = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showDashboard" })
+                        checked: root.cfg.showDashboard
+                        onToggled: root.cfg.showDashboard = checked
                     }
 
                     SelectRow {
@@ -208,9 +217,9 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Show clock seconds")
-                        reset: ({ node: GlobalConfig.dashboard, setting: "showClockSeconds" })
-                        checked: Config.dashboard.showClockSeconds
-                        onToggled: GlobalConfig.dashboard.showClockSeconds = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showClockSeconds" })
+                        checked: root.cfg.showClockSeconds
+                        onToggled: root.cfg.showClockSeconds = checked
                     }
 
                     SelectRow {
@@ -221,29 +230,29 @@ PageBase {
                         menuItems: root.mediaVisualItems
                         active: {
                             for (let i = 0; i < root.mediaVisualItems.length; i++) {
-                                if (root.mediaVisualItems[i].value === Config.dashboard.mediaVisual)
+                                if (root.mediaVisualItems[i].value === root.cfg.mediaVisual)
                                     return root.mediaVisualItems[i];
                             }
                             return root.mediaVisualItems[1];
                         }
                         onSelected: item => {
-                            GlobalConfig.dashboard.mediaVisual = item.value;
+                            root.cfg.mediaVisual = item.value;
                             GlobalConfig.save();
                         }
                     }
 
                     ToggleRow {
                         Layout.fillWidth: true
-                        visible: Config.dashboard.mediaVisual === DashboardMediaVisual.Media
+                        visible: root.cfg.mediaVisual === DashboardMediaVisual.Media
                         text: qsTr("Recolor custom media")
-                        reset: ({ node: GlobalConfig.dashboard, setting: "colorizeMediaGif" })
-                        checked: Config.dashboard.colorizeMediaGif
-                        onToggled: GlobalConfig.dashboard.colorizeMediaGif = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "colorizeMediaGif" })
+                        checked: root.cfg.colorizeMediaGif
+                        onToggled: root.cfg.colorizeMediaGif = checked
                     }
 
                     NavRow {
                         Layout.fillWidth: true
-                        visible: Config.dashboard.mediaVisual === DashboardMediaVisual.Media
+                        visible: root.cfg.mediaVisual === DashboardMediaVisual.Media
                         icon: "perm_media"
                         label: qsTr("Media file")
                         status: Config.paths.mediaGif ? Config.paths.mediaGif.split("/").pop() : qsTr("Select a media file...")
@@ -266,19 +275,19 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Welcome message")
-                        reset: ({ node: GlobalConfig.dashboard, setting: "showKdeSplash" })
-                        checked: Config.dashboard.showKdeSplash
-                        onToggled: GlobalConfig.dashboard.showKdeSplash = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showKdeSplash" })
+                        checked: root.cfg.showKdeSplash
+                        onToggled: root.cfg.showKdeSplash = checked
                     }
 
                     TextFieldRow {
                         Layout.fillWidth: true
-                        visible: Config.dashboard.showKdeSplash
+                        visible: root.cfg.showKdeSplash
                         label: qsTr("Welcome message text")
                         placeholderText: qsTr("Blank for default")
-                        value: Config.dashboard.welcomeMessage
+                        value: root.cfg.welcomeMessage
                         onEditingFinished: text => {
-                            GlobalConfig.dashboard.welcomeMessage = text;
+                            root.cfg.welcomeMessage = text;
                             GlobalConfig.save();
                         }
                     }
@@ -292,30 +301,30 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Enable Tab")
-                        reset: ({ node: GlobalConfig.dashboard, setting: "showMedia" })
-                        checked: Config.dashboard.showMedia
-                        onToggled: GlobalConfig.dashboard.showMedia = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showMedia" })
+                        checked: root.cfg.showMedia
+                        onToggled: root.cfg.showMedia = checked
                     }
 
                     ToggleRow {
                         Layout.fillWidth: true
                         text: !Colours.light ? qsTr("Ambient color glow") : qsTr("Ambient color glow unavailable in light mode")
-                        reset: ({ node: GlobalConfig.dashboard, setting: "ambientColor" })
-                        checked: Config.dashboard.ambientColor
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "ambientColor" })
+                        checked: root.cfg.ambientColor
                         enabled: !Colours.light
-                        onToggled: GlobalConfig.dashboard.ambientColor = checked
+                        onToggled: root.cfg.ambientColor = checked
                     }
 
                     StepperRow {
                         label: qsTr("Glow opacity")
-                        reset: ({ node: GlobalConfig.dashboard, setting: "ambientOpacity" })
-                        value: Config.dashboard.ambientOpacity
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "ambientOpacity" })
+                        value: root.cfg.ambientOpacity
                         from: 0
                         to: 1
                         stepSize: 0.05
-                        enabled: Config.dashboard.ambientColor && !Colours.light
+                        enabled: root.cfg.ambientColor && !Colours.light
                         opacity: enabled ? 1 : 0.5
-                        onMoved: v => GlobalConfig.dashboard.ambientOpacity = v
+                        onMoved: v => root.cfg.ambientOpacity = v
                     }
 
                     StepperRow {
@@ -338,57 +347,57 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Enable Tab")
-                        reset: ({ node: GlobalConfig.dashboard, setting: "showPerformance" })
-                        checked: Config.dashboard.showPerformance
-                        onToggled: GlobalConfig.dashboard.showPerformance = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showPerformance" })
+                        checked: root.cfg.showPerformance
+                        onToggled: root.cfg.showPerformance = checked
                     }
 
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Battery")
-                        reset: ({ node: GlobalConfig.dashboard.performance, setting: "showBattery" })
-                        checked: Config.dashboard.performance.showBattery
-                        onToggled: GlobalConfig.dashboard.performance.showBattery = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showBattery" })
+                        checked: root.cfg.performance.showBattery
+                        onToggled: root.cfg.performance.showBattery = checked
                     }
 
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("GPU")
-                        reset: ({ node: GlobalConfig.dashboard.performance, setting: "showGpu" })
-                        checked: Config.dashboard.performance.showGpu
-                        onToggled: GlobalConfig.dashboard.performance.showGpu = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showGpu" })
+                        checked: root.cfg.performance.showGpu
+                        onToggled: root.cfg.performance.showGpu = checked
                     }
 
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("CPU")
-                        reset: ({ node: GlobalConfig.dashboard.performance, setting: "showCpu" })
-                        checked: Config.dashboard.performance.showCpu
-                        onToggled: GlobalConfig.dashboard.performance.showCpu = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showCpu" })
+                        checked: root.cfg.performance.showCpu
+                        onToggled: root.cfg.performance.showCpu = checked
                     }
 
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Memory")
-                        reset: ({ node: GlobalConfig.dashboard.performance, setting: "showMemory" })
-                        checked: Config.dashboard.performance.showMemory
-                        onToggled: GlobalConfig.dashboard.performance.showMemory = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showMemory" })
+                        checked: root.cfg.performance.showMemory
+                        onToggled: root.cfg.performance.showMemory = checked
                     }
 
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Storage")
-                        reset: ({ node: GlobalConfig.dashboard.performance, setting: "showStorage" })
-                        checked: Config.dashboard.performance.showStorage
-                        onToggled: GlobalConfig.dashboard.performance.showStorage = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showStorage" })
+                        checked: root.cfg.performance.showStorage
+                        onToggled: root.cfg.performance.showStorage = checked
                     }
 
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Network")
-                        reset: ({ node: GlobalConfig.dashboard.performance, setting: "showNetwork" })
-                        checked: Config.dashboard.performance.showNetwork
-                        onToggled: GlobalConfig.dashboard.performance.showNetwork = checked
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showNetwork" })
+                        checked: root.cfg.performance.showNetwork
+                        onToggled: root.cfg.performance.showNetwork = checked
                     }
 
                     StepperRow {

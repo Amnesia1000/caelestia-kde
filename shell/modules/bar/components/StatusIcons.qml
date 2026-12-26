@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import Caelestia.Config
 import qs.components
 import qs.services
@@ -94,7 +95,7 @@ StyledRect {
             zone: root.zone,
             beforeId: beforeId,
             inStatusPill: true
-        });
+        }, BarPlacements.ownerScreenFor((QsWindow.window as QsWindow)?.screen?.name ?? ""));
     }
 
     visible: widgetItems.count > 0

@@ -18,6 +18,7 @@ Item {
 
     required property bool fromTop
     required property bool fromLeft
+    property bool fullscreen: Notifs.hasFullscreen()
 
     function offsetFor(index: int): real {
         root.flag;
@@ -31,11 +32,11 @@ Item {
     }
 
     function shouldShowToast(toast: Toast): bool {
-        if (!Notifs.hasFullscreen())
+        if (!root.fullscreen)
             return true;
-        if (GlobalConfig.utilities.toasts.fullscreen === "all")
+        if (Config.utilities.toasts.fullscreen === "all")
             return true;
-        if (GlobalConfig.utilities.toasts.fullscreen === "important")
+        if (Config.utilities.toasts.fullscreen === "important")
             return toast.type === Toast.Warning || toast.type === Toast.Error;
         return false;
     }

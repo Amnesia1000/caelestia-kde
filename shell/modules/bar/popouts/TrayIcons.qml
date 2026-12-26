@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import Caelestia.Config
 import qs.components
 import qs.components.controls
@@ -20,7 +21,8 @@ ColumnLayout {
     property real fontScale: 1.0
     property bool _isSidebarOpen: false
 
-    readonly property var rows: BarPlacements.rows
+    readonly property string ownerScreen: BarPlacements.ownerScreenFor((QsWindow.window as QsWindow)?.screen?.name ?? "")
+    readonly property var rows: BarPlacements.rowsFor(root.ownerScreen)
     readonly property var trayItems: {
         const items = {};
         for (const item of TrayRegistry.entries ?? [])
@@ -81,7 +83,7 @@ ColumnLayout {
     }
 
     function setShown(id: string, shown: bool): void {
-        BarPlacements.setShown(id, shown);
+        BarPlacements.setShown(id, shown, root.ownerScreen);
     }
 
     onRowsChanged: root.syncRows()
@@ -190,6 +192,7 @@ ColumnLayout {
 
                         sourceComponent: TrayStateButton {
                             trayKey: rowItem.key
+                            screenName: root.ownerScreen
                             allowForget: false
                             verticalPadding: Tokens.padding.extraSmall * root.scaleOffset
                             horizontalPadding: Tokens.padding.small * root.scaleOffset

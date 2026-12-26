@@ -46,7 +46,7 @@ Item {
     readonly property var zones: [leftZone, middleZone, rightZone]
 
     readonly property var statusEntries: {
-        const entries = { entries: Config.bar.entries };
+        const entries = { entries: Config.bar.entries, statusIcons: Config.bar.statusIcons };
         return {
             left: BarWidgets.statusPillEntries(entries, "left"),
             middle: BarWidgets.statusPillEntries(entries, "middle"),
@@ -121,7 +121,7 @@ Item {
             beforeId: beforeId,
             beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : "",
             inStatusPill: false
-        });
+        }, BarPlacements.ownerScreenFor(root.screen?.name ?? ""));
     }
 
     function resetHover(): void {

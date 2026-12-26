@@ -54,7 +54,7 @@ StyledWindow {
     readonly property bool drawsOverFullscreen: capturesOverlayInput || panels.osdActive
         || (actualFullscreen && fsTransitionProg < 1)
         || (fsTransitionProg > 0 && Config.general.showOverFullscreen)
-        || (panels.notifications.visible && panels.notifications.height > 0 && GlobalConfig.notifs.fullscreen === "on")
+        || (panels.notifications.visible && panels.notifications.height > 0 && Config.notifs.fullscreen === "on")
     // Panels fading out still need the surface mapped until their animations finish.
     readonly property bool visibleOverFullscreen: drawsOverFullscreen || wantsKeyboard
         || panels.notifications.implicitHeight > 0 || panels.toasts.hasToasts
@@ -313,7 +313,7 @@ StyledWindow {
 
         anchors.fill: parent
         visible: wallpaperLoader.active
-        layer.enabled: visible && GlobalConfig.overview.disableWallpaperBlur && opacity > 0 && opacity < 1
+        layer.enabled: visible && Config.overview.disableWallpaperBlur && opacity > 0 && opacity < 1
         opacity: visibilities.overview && wallpaperLoader.item?.ready ? 1 : 0
 
         Behavior on opacity { NumberAnimation { duration: animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
@@ -385,20 +385,20 @@ StyledWindow {
 
                     sourceItem: scaledWallpaperContainer
                     anchors.fill: parent
-                    hideSource: !GlobalConfig.overview.disableWallpaperBlur
+                    hideSource: !Config.overview.disableWallpaperBlur
                     visible: false
                 }
                 MultiEffect {
                     anchors.fill: parent
                     source: overviewWallpaperSource
                     autoPaddingEnabled: false
-                    maskEnabled: GlobalConfig.overview.disableWallpaperBlur
+                    maskEnabled: Config.overview.disableWallpaperBlur
                     maskSource: ShaderEffectSource {
                         sourceItem: maskContainer
                         hideSource: true
                     }
-                    blurEnabled: GlobalConfig.appearance.blur && (GlobalConfig.overview.enableOverviewBlur || !GlobalConfig.overview.disableWallpaperBlur)
-                    blurMax: GlobalConfig.overview.blurMax
+                    blurEnabled: GlobalConfig.appearance.blur && (Config.overview.enableOverviewBlur || !Config.overview.disableWallpaperBlur)
+                    blurMax: Config.overview.blurMax
                     blur: 1.0
                 }
             }
@@ -1162,7 +1162,7 @@ StyledWindow {
             deformMatrix: contextMenuBg.deformMatrix
         }
         BlurMask {
-            target: (visibilities.overview && !GlobalConfig.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
+            target: (visibilities.overview && !Config.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
             contentItem: root.contentItem
             blurOffsetTop: root.blurOffsetTop
             blurOffsetBottom: root.blurOffsetBottom

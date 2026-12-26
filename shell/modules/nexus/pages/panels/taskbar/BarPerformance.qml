@@ -9,6 +9,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
+
     readonly property list<MenuItem> pillItems: [MenuItem {
         text: qsTr("CPU")
     }, MenuItem {
@@ -23,7 +25,7 @@ PageBase {
         text: qsTr("Battery")
     }]
     readonly property list<string> pillValues: ["cpu", "gpu", "memory", "storage", "network", "battery"]
-    readonly property string pill: String(Config.bar.performance?.pill ?? "").trim().toLowerCase()
+    readonly property string pill: String(root.cfg.performance?.pill ?? "").trim().toLowerCase()
     readonly property int pillIndex: Math.max(0, root.pillValues.indexOf(root.pill))
     readonly property list<MenuItem> styleItems: [MenuItem {
         text: qsTr("Pill")
@@ -31,7 +33,7 @@ PageBase {
         text: qsTr("Rectangle")
     }]
     readonly property list<string> styleValues: ["classic", "compact"]
-    readonly property string pillStyle: String(Config.bar.performance?.pillStyle ?? "classic").trim().toLowerCase()
+    readonly property string pillStyle: String(root.cfg.performance?.pillStyle ?? "classic").trim().toLowerCase()
     readonly property int styleIndex: Math.max(0, root.styleValues.indexOf(root.pillStyle))
     readonly property list<MenuItem> widgetStyleItems: [MenuItem {
         text: qsTr("Icon")
@@ -41,7 +43,7 @@ PageBase {
         text: qsTr("Rectangle")
     }]
     readonly property list<string> widgetStyleValues: ["icon", "classic", "compact"]
-    readonly property string widgetStyle: String(Config.bar.performance?.widgetStyle ?? "classic").trim().toLowerCase()
+    readonly property string widgetStyle: String(root.cfg.performance?.widgetStyle ?? "classic").trim().toLowerCase()
     readonly property int widgetStyleIndex: Math.max(0, root.widgetStyleValues.indexOf(root.widgetStyle))
 
     title: qsTr("Performance")
@@ -53,16 +55,24 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.performance]
+        }
+
         SettingsSection {
             title: qsTr("Specific widgets")
 
             SelectRow {
                 label: qsTr("Pill style")
                 subtext: qsTr("Choose the shape of the specific pills")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "pillStyle" })
                 menuItems: root.styleItems
                 active: root.styleItems[root.styleIndex]
                 onSelected: item => {
-                    GlobalConfig.bar.performance.pillStyle = root.styleValues[root.styleItems.indexOf(item)];
+                    root.cfg.performance.pillStyle = root.styleValues[root.styleItems.indexOf(item)];
                     GlobalConfig.save();
                 }
             }
@@ -70,10 +80,10 @@ PageBase {
             ToggleRow {
                 text: qsTr("Show values")
                 subtext: qsTr("Show the value next to the icon in each pill")
-                reset: ({ node: GlobalConfig.bar.performance, setting: "showText" })
-                checked: Config.bar.performance.showText
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showText" })
+                checked: root.cfg.performance.showText
                 onToggled: {
-                    GlobalConfig.bar.performance.showText = checked;
+                    root.cfg.performance.showText = checked;
                     GlobalConfig.save();
                 }
             }
@@ -85,10 +95,11 @@ PageBase {
             SelectRow {
                 label: qsTr("Style")
                 subtext: qsTr("Speed icon or a stat pill in the panel")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "widgetStyle" })
                 menuItems: root.widgetStyleItems
                 active: root.widgetStyleItems[root.widgetStyleIndex]
                 onSelected: item => {
-                    GlobalConfig.bar.performance.widgetStyle = root.widgetStyleValues[root.widgetStyleItems.indexOf(item)];
+                    root.cfg.performance.widgetStyle = root.widgetStyleValues[root.widgetStyleItems.indexOf(item)];
                     GlobalConfig.save();
                 }
             }
@@ -98,10 +109,11 @@ PageBase {
                 subtext: qsTr("Stat shown in the bar, the full data is in the popout")
                 enabled: root.widgetStyle !== "icon"
                 opacity: root.widgetStyle !== "icon" ? 1 : 0.5
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "pill" })
                 menuItems: root.pillItems
                 active: root.pillItems[root.pillIndex]
                 onSelected: item => {
-                    GlobalConfig.bar.performance.pill = root.pillValues[root.pillItems.indexOf(item)];
+                    root.cfg.performance.pill = root.pillValues[root.pillItems.indexOf(item)];
                     GlobalConfig.save();
                 }
             }
@@ -111,10 +123,10 @@ PageBase {
                 subtext: qsTr("Show the value next to the icon in the panel widget")
                 enabled: root.widgetStyle !== "icon"
                 opacity: root.widgetStyle !== "icon" ? 1 : 0.5
-                reset: ({ node: GlobalConfig.bar.performance, setting: "widgetShowText" })
-                checked: Config.bar.performance.widgetShowText
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "widgetShowText" })
+                checked: root.cfg.performance.widgetShowText
                 onToggled: {
-                    GlobalConfig.bar.performance.widgetShowText = checked;
+                    root.cfg.performance.widgetShowText = checked;
                     GlobalConfig.save();
                 }
             }
