@@ -163,7 +163,7 @@ test_the_guard_asks_the_port_for_the_reason() {
     assert_file_contains "$guard" '.arg(detail)' "and it must be interpolated into the sentence"
     assert_file_not_contains "$guard" 'StdioCollector' "the guard must not run the shell script itself"
     assert_file_not_contains "$guard" 'Process {' "the guard must not spawn processes"
-    assert_file_contains "$backend" 'asyncCall(probe, kTrackerCallTimeout)' "the tracker check must not block the GUI thread"
+    assert_file_contains "$backend" 'asyncCall(probe, kTrackerCallTimeoutMs)' "the tracker check must not block the GUI thread"
     assert_file_not_contains "$backend" 'QDBus::Block' "the tracker check must not wait on KWin synchronously"
 }
 

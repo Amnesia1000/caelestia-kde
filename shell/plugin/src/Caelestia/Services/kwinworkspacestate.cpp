@@ -35,13 +35,18 @@ KWinWorkspaceState* KWinWorkspaceState::instance() {
     return s_instance;
 }
 
+KWinWorkspaceState* KWinWorkspaceState::ensureInstance() {
+    if (!s_instance)
+        s_instance = new KWinWorkspaceState;
+    return s_instance;
+}
+
 KWinWorkspaceState* KWinWorkspaceState::create(QQmlEngine* engine, QJSEngine* jsEngine) {
     Q_UNUSED(engine)
     Q_UNUSED(jsEngine)
-    if (!s_instance)
-        s_instance = new KWinWorkspaceState;
-    QQmlEngine::setObjectOwnership(s_instance, QQmlEngine::CppOwnership);
-    return s_instance;
+    KWinWorkspaceState* const state = ensureInstance();
+    QQmlEngine::setObjectOwnership(state, QQmlEngine::CppOwnership);
+    return state;
 }
 
 int KWinWorkspaceState::indexForId(const QString& id) const {

@@ -164,13 +164,6 @@ Item {
             yScale: container.introScale
         }
 
-        Connections {
-            function onListChanged() {
-                Kwin.refreshWindows();
-            }
-
-            target: DesktopPort.workspaces
-        }
         Item {
             anchors.fill: parent
 

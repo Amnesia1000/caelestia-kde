@@ -62,13 +62,6 @@ Item {
         }
     }
 
-    Connections {
-        function onListChanged() {
-            Kwin.refreshWindows();
-        }
-
-        target: DesktopPort.workspaces
-    }
     Timer {
         id: wsSwipeSettleTimer
 

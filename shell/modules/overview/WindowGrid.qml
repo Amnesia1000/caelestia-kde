@@ -26,12 +26,7 @@ Item {
     readonly property real indicatorScale: Math.max(0.5, Math.min(3, height / 768))
     readonly property real indicatorSpace: indicatorContainer.height + (Tokens.padding.large * 2) * indicatorScale
     readonly property real verticalOffset: indicatorSpace - overviewBorderThickness
-    readonly property int activeWsId: {
-        const perOutput = DesktopPort.workspaces.activeByOutput[root.screen.name];
-        if (perOutput > 0)
-            return perOutput;
-        return DesktopPort.workspaces.activeId > 0 ? DesktopPort.workspaces.activeId : 1;
-    }
+    readonly property int activeWsId: DesktopPort.workspaces.activeWorkspaceFor(root.screen.name)
     property bool ignoreNextSwitch: false
     property bool _initialized: false
     property bool isDragging: false
@@ -99,7 +94,7 @@ Item {
         const addr = wins[root.selectedIndex].address;
         if (!addr)
             return;
-                    Kwin.focusWindow(addr);
+        Kwin.focusWindow(addr);
         if (listView.currentIndex >= 0)
             DesktopPort.workspaces.switchTo(DesktopPort.workspaces.list[listView.currentIndex].index, root.screen.name);
         root.requestClose();

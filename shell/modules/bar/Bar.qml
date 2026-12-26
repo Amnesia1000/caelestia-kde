@@ -345,7 +345,7 @@ Item {
             Config.bar.scrollActions.invertSides);
 
         if (ch?.id === "workspaces" && Config.bar.scrollActions.workspaces) {
-            const activeId = DesktopPort.workspaces.activeId;
+            const activeId = DesktopPort.workspaces.activeWorkspaceFor(screen.name);
             if (angleDelta.y > 0) {
                 if (activeId > 1)
                     DesktopPort.workspaces.previousDesktop();

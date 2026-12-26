@@ -1,9 +1,10 @@
-﻿#pragma once
+#pragma once
 
 #include <QObject>
 #include <QString>
 #include <QVariantList>
 #include <QVariantMap>
+#include <functional>
 
 namespace caelestia::services {
 
@@ -12,6 +13,17 @@ class KWinWorkspaceState;
 }
 
 namespace caelestia::port {
+
+/// Operations the workspaces adapter needs from KWin to diagnose the
+/// workspace-tracker effect. Production code talks D-Bus and inspects the
+/// installed plugin; tests inject a fake.
+struct TrackerOps {
+    std::function<bool()> busConnected;
+    std::function<void(QObject* context, std::function<void(bool registered)>)> introspect;
+    std::function<void(QObject* context, std::function<void()>)> loadEffect;
+    std::function<QString()> installedVersion;
+    std::function<QString()> runningVersion;
+};
 
 /// The desktop-facing half of the workspaces noun. QML policy and bindings
 /// stay in WorkspacesPort; an adapter owns the compositor's workspace state.
@@ -45,11 +57,26 @@ public:
     virtual void setShowingDesktop(bool showing) = 0;
 
 signals:
-    void changed();
+    void listChanged();
+    void activeIdChanged();
+    void activeByOutputChanged();
+    void swipeOffsetChanged();
+    void swipeOffsetByOutputChanged();
+    void showingDesktopChanged();
     void trackerChanged();
 
 protected:
-    void notifyChanged() { Q_EMIT changed(); }
+    void notifyListChanged() { Q_EMIT listChanged(); }
+
+    void notifyActiveIdChanged() { Q_EMIT activeIdChanged(); }
+
+    void notifyActiveByOutputChanged() { Q_EMIT activeByOutputChanged(); }
+
+    void notifySwipeOffsetChanged() { Q_EMIT swipeOffsetChanged(); }
+
+    void notifySwipeOffsetByOutputChanged() { Q_EMIT swipeOffsetByOutputChanged(); }
+
+    void notifyShowingDesktopChanged() { Q_EMIT showingDesktopChanged(); }
 
     void notifyTrackerChanged() { Q_EMIT trackerChanged(); }
 };
@@ -58,6 +85,7 @@ protected:
 class KwinWorkspacesBackend final : public WorkspacesBackend {
 public:
     explicit KwinWorkspacesBackend(QObject* parent = nullptr);
+    explicit KwinWorkspacesBackend(TrackerOps trackerOps, QObject* parent = nullptr);
 
     QVariantList workspaces() override;
     int activeId() override;
@@ -85,11 +113,13 @@ private:
     void probeTracker(bool tryLoad);
     void loadTrackerEffect();
     void setTracker(const QString& status, const QString& detail);
+    QString trackerFailureDetail() const;
 
     bool m_attached = false;
     bool m_trackerRefreshing = false;
     QString m_trackerStatus = QStringLiteral("unknown");
     QString m_trackerDetail;
+    TrackerOps m_trackerOps;
 };
 
 } // namespace caelestia::port

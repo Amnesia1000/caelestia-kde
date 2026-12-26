@@ -5,14 +5,13 @@ namespace caelestia::port {
 WorkspacesPort::WorkspacesPort(std::unique_ptr<WorkspacesBackend> backend, QObject* parent)
     : QObject(parent)
     , m_backend(std::move(backend)) {
-    connect(m_backend.get(), &WorkspacesBackend::changed, this, [this] {
-        Q_EMIT listChanged();
-        Q_EMIT activeIdChanged();
-        Q_EMIT activeByOutputChanged();
-        Q_EMIT swipeOffsetChanged();
-        Q_EMIT swipeOffsetByOutputChanged();
-        Q_EMIT showingDesktopChanged();
-    });
+    connect(m_backend.get(), &WorkspacesBackend::listChanged, this, &WorkspacesPort::listChanged);
+    connect(m_backend.get(), &WorkspacesBackend::activeIdChanged, this, &WorkspacesPort::activeIdChanged);
+    connect(m_backend.get(), &WorkspacesBackend::activeByOutputChanged, this, &WorkspacesPort::activeByOutputChanged);
+    connect(m_backend.get(), &WorkspacesBackend::swipeOffsetChanged, this, &WorkspacesPort::swipeOffsetChanged);
+    connect(m_backend.get(), &WorkspacesBackend::swipeOffsetByOutputChanged, this,
+        &WorkspacesPort::swipeOffsetByOutputChanged);
+    connect(m_backend.get(), &WorkspacesBackend::showingDesktopChanged, this, &WorkspacesPort::showingDesktopChanged);
     connect(m_backend.get(), &WorkspacesBackend::trackerChanged, this, &WorkspacesPort::trackerChanged);
 }
 

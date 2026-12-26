@@ -56,7 +56,7 @@ Source: `WindowsApi.qml`
 Provides window and workspace related information.
 
 - `kwin`: `Backend.KWinActiveWindowBridge`
-- `workspaces`: `Backend.KWinWorkspaceState`
+- `workspaces`: `DesktopPort.workspaces`
 - `geometry`: `Backend.MinimizeGeometry`
 - `edges`: `Backend.ScreenEdges`
 
