@@ -61,6 +61,8 @@ PageBase {
     ]
     readonly property list<string> positionValues: ["auto", "top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"]
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).notifs : GlobalConfig.notifs
+
     title: qsTr("Notification Behavior")
     isSubPage: true
 
@@ -69,6 +71,12 @@ PageBase {
         anchors.top: parent.top
         width: root.cappedWidth
         spacing: Tokens.spacing.large
+
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+        }
 
         SettingsSection {
             title: qsTr("Display")
@@ -112,9 +120,9 @@ PageBase {
             ToggleRow {
                 text: qsTr("Open notifications expanded")
                 subtext: qsTr("Show notifications expanded by default")
-                reset: ({ node: GlobalConfig.notifs, setting: "openExpanded" })
-                checked: GlobalConfig.notifs.openExpanded
-                onToggled: GlobalConfig.notifs.openExpanded = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "openExpanded" })
+                checked: root.cfg.openExpanded
+                onToggled: root.cfg.openExpanded = checked
             }
 
             ToggleRow {
@@ -144,12 +152,12 @@ PageBase {
             StepperRow {
                 label: qsTr("Group preview count")
                 subtext: qsTr("Notifications shown before a group collapses")
-                reset: ({ node: GlobalConfig.notifs, setting: "groupPreviewNum" })
-                value: GlobalConfig.notifs.groupPreviewNum
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "groupPreviewNum" })
+                value: root.cfg.groupPreviewNum
                 from: 1
                 to: 10
                 stepSize: 1
-                onMoved: value => GlobalConfig.notifs.groupPreviewNum = Math.round(value)
+                onMoved: value => root.cfg.groupPreviewNum = Math.round(value)
             }
 
             StepperRow {
@@ -189,12 +197,12 @@ PageBase {
             StepperRow {
                 label: qsTr("Expand threshold")
                 subtext: qsTr("Hover pixels before a docked notification expands")
-                reset: ({ node: GlobalConfig.notifs, setting: "expandThreshold" })
-                value: GlobalConfig.notifs.expandThreshold
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "expandThreshold" })
+                value: root.cfg.expandThreshold
                 from: 5
                 to: 100
                 stepSize: 5
-                onMoved: value => GlobalConfig.notifs.expandThreshold = Math.round(value)
+                onMoved: value => root.cfg.expandThreshold = Math.round(value)
             }
 
             StepperRow {
@@ -214,8 +222,8 @@ PageBase {
                 label: qsTr("Clear threshold")
                 subtext: qsTr("Swipe distance before a notification is dismissed")
                 valueLabel: Math.round(value * 100) + "%"
-                value: GlobalConfig.notifs.clearThreshold
-                onMoved: value => GlobalConfig.notifs.clearThreshold = value
+                value: root.cfg.clearThreshold
+                onMoved: value => root.cfg.clearThreshold = value
             }
         }
 

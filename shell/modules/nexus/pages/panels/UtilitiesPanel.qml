@@ -13,8 +13,9 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    readonly property bool drawerEnabled: Config.utilities.enabled
-    readonly property bool quickTogglesEnabled: root.drawerEnabled && Config.utilities.showQuickToggles
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).utilities : GlobalConfig.utilities
+    readonly property bool drawerEnabled: root.cfg.enabled
+    readonly property bool quickTogglesEnabled: root.drawerEnabled && root.cfg.showQuickToggles
 
     title: qsTr("Quick toggle panel")
     isSubPage: true
@@ -25,14 +26,20 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+        }
+
         SettingsSection {
             title: qsTr("Trigger")
 
             ToggleRow {
                 text: qsTr("Enabled")
-                reset: ({ node: GlobalConfig.utilities, setting: "enabled" })
-                checked: Config.utilities.enabled
-                onToggled: GlobalConfig.utilities.enabled = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "enabled" })
+                checked: root.cfg.enabled
+                onToggled: root.cfg.enabled = checked
             }
 
             ToggleRow {
@@ -40,37 +47,37 @@ PageBase {
                 enabled: root.drawerEnabled
                 text: qsTr("Show on hover")
                 subtext: qsTr("Reveal when the cursor reaches the screen edge")
-                reset: ({ node: GlobalConfig.utilities, setting: "showOnHover" })
-                checked: Config.utilities.showOnHover
-                onToggled: GlobalConfig.utilities.showOnHover = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showOnHover" })
+                checked: root.cfg.showOnHover
+                onToggled: root.cfg.showOnHover = checked
             }
 
             StepperRow {
                 Layout.fillWidth: true
                 label: qsTr("Hover trigger depth")
                 subtext: qsTr("Distance in from the screen edge that opens the quick toggles")
-                enabled: root.drawerEnabled && Config.utilities.showOnHover
+                enabled: root.drawerEnabled && root.cfg.showOnHover
                 opacity: enabled ? 1 : 0.5
-                reset: ({ node: GlobalConfig.utilities, setting: "hoverThickness" })
-                value: Config.utilities.hoverThickness
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "hoverThickness" })
+                value: root.cfg.hoverThickness
                 from: 1
                 to: 100
                 stepSize: 1
-                onMoved: v => GlobalConfig.utilities.hoverThickness = v
+                onMoved: v => root.cfg.hoverThickness = v
             }
 
             StepperRow {
                 Layout.fillWidth: true
                 label: qsTr("Hover trigger width")
                 subtext: qsTr("How much of that edge opens the quick toggles, as a percentage of their width")
-                enabled: root.drawerEnabled && Config.utilities.showOnHover
+                enabled: root.drawerEnabled && root.cfg.showOnHover
                 opacity: enabled ? 1 : 0.5
-                reset: ({ node: GlobalConfig.utilities, setting: "hoverWidth" })
-                value: Config.utilities.hoverWidth
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "hoverWidth" })
+                value: root.cfg.hoverWidth
                 from: 10
                 to: 100
                 stepSize: 5
-                onMoved: v => GlobalConfig.utilities.hoverWidth = v
+                onMoved: v => root.cfg.hoverWidth = v
             }
 
             StepperRow {
@@ -79,12 +86,12 @@ PageBase {
                 subtext: qsTr("Pixels dragged before the quick toggle opens")
                 enabled: root.drawerEnabled
                 opacity: enabled ? 1 : 0.5
-                reset: ({ node: GlobalConfig.utilities, setting: "dragThreshold" })
-                value: Config.utilities.dragThreshold
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "dragThreshold" })
+                value: root.cfg.dragThreshold
                 from: 0
                 to: 200
                 stepSize: 5
-                onMoved: v => GlobalConfig.utilities.dragThreshold = v
+                onMoved: v => root.cfg.dragThreshold = v
             }
         }
 
@@ -96,33 +103,33 @@ PageBase {
             ToggleRow {
                 text: qsTr("Screen Capture")
                 subtext: qsTr("Show the screen capture card")
-                reset: ({ node: GlobalConfig.utilities, setting: "showScreenRecorder" })
-                checked: Config.utilities.showScreenRecorder
-                onToggled: GlobalConfig.utilities.showScreenRecorder = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showScreenRecorder" })
+                checked: root.cfg.showScreenRecorder
+                onToggled: root.cfg.showScreenRecorder = checked
             }
 
             ToggleRow {
                 text: qsTr("GIF Recorder")
                 subtext: qsTr("Show the Record GIF option in the recorder menu")
-                reset: ({ node: GlobalConfig.utilities, setting: "showGifRecorder" })
-                checked: Config.utilities.showGifRecorder
-                onToggled: GlobalConfig.utilities.showGifRecorder = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showGifRecorder" })
+                checked: root.cfg.showGifRecorder
+                onToggled: root.cfg.showGifRecorder = checked
             }
 
             ToggleRow {
                 text: qsTr("Quick Share")
                 subtext: qsTr("Show the Quick Share card while it is enabled")
-                reset: ({ node: GlobalConfig.utilities, setting: "showQuickShare" })
-                checked: Config.utilities.showQuickShare
-                onToggled: GlobalConfig.utilities.showQuickShare = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showQuickShare" })
+                checked: root.cfg.showQuickShare
+                onToggled: root.cfg.showQuickShare = checked
             }
 
             ToggleRow {
                 text: qsTr("Quick Toggles")
                 subtext: qsTr("Show the Quick Toggles card")
-                reset: ({ node: GlobalConfig.utilities, setting: "showQuickToggles" })
-                checked: Config.utilities.showQuickToggles
-                onToggled: GlobalConfig.utilities.showQuickToggles = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showQuickToggles" })
+                checked: root.cfg.showQuickToggles
+                onToggled: root.cfg.showQuickToggles = checked
             }
         }
 
@@ -141,12 +148,12 @@ PageBase {
             StepperRow {
                 label: qsTr("Toggles per page")
                 subtext: qsTr("Entries shown on each page of the drawer")
-                reset: ({ node: GlobalConfig.utilities, setting: "quickTogglesPerPage" })
-                value: Config.utilities.quickTogglesPerPage ?? 6
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "quickTogglesPerPage" })
+                value: root.cfg.quickTogglesPerPage ?? 6
                 from: 2
                 to: 12
                 stepSize: 1
-                onMoved: value => GlobalConfig.utilities.quickTogglesPerPage = Math.round(value)
+                onMoved: value => root.cfg.quickTogglesPerPage = Math.round(value)
             }
 
             ListEditor {

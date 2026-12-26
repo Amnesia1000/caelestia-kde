@@ -51,6 +51,8 @@ PageBase {
     /// and the layout cannot disagree about what a corner is called.
     readonly property list<string> cornerValues: Corner.VALUES
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).utilities : GlobalConfig.utilities
+
     title: qsTr("System toasts")
     isSubPage: true
 
@@ -59,6 +61,12 @@ PageBase {
         anchors.top: parent.top
         width: root.cappedWidth
         spacing: Tokens.spacing.large
+
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+        }
 
         SettingsSection {
             title: qsTr("Appearance")
@@ -74,11 +82,11 @@ PageBase {
             StepperRow {
                 label: qsTr("Visible toasts")
                 subtext: qsTr("Maximum number shown at once")
-                value: GlobalConfig.utilities.maxToasts
+                value: root.cfg.maxToasts
                 from: 1
                 to: 10
                 stepSize: 1
-                onMoved: value => GlobalConfig.utilities.maxToasts = Math.round(value)
+                onMoved: value => root.cfg.maxToasts = Math.round(value)
             }
 
             SelectRow {

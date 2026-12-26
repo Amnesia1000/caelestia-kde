@@ -25,10 +25,25 @@ SettingsRow {
         root.toggle();
     }
 
+    function _syncCheckedFromReset(): void {
+        if (root.reset?.perScreen !== undefined && root.reset.node && root.reset.setting)
+            toggle.checked = Qt.binding(() => Boolean(root.reset?.node?.[root.reset.setting]));
+    }
+
     rowClickable: true
     badge: root.beta ? qsTr("Beta") : ""
 
     onClicked: root.toggle()
+    onResetChanged: root._syncCheckedFromReset()
+
+    Connections {
+        function onOverridesChanged(): void {
+            root._syncCheckedFromReset();
+        }
+
+        target: root.reset?.node ?? null
+        ignoreUnknownSignals: true
+    }
 
     StyledSwitch {
         id: toggle
