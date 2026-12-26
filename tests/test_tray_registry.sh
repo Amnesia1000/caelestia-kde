@@ -228,7 +228,7 @@ test_every_icon_is_placed_from_one_list() {
     assert_file_contains "$PLACEMENTS" 'function setShown(id: string, shown: bool, screenName = ""): void' \
         "and one switch turns each of them on and off"
     assert_file_contains "$ICONS_PANEL" "StyledSwitch {" "the list is a switch per icon, not a row of places"
-    assert_file_contains "$ICONS_PANEL" "BarPlacements.setShown(id, shown)" \
+    assert_file_contains "$ICONS_PANEL" "BarPlacements.setShown(id, shown, root.ownerScreen)" \
         "a switch writes whether the icon shows and nothing else"
     assert_file_not_contains "$ICONS_PANEL" 'qsTr("Off")' "there is no per-icon place to choose"
     assert_file_not_contains "$STATUS_PAGE" "lockStatus: qsTr(" \

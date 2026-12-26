@@ -84,7 +84,7 @@ PageBase {
                     ToolTip.text: monitorTarget.targetScreen !== "" ? qsTr("Reset all overrides") : qsTr("Reset all to 0")
                     ToolTip.visible: hovered
                     onClicked: {
-                        const keys = ["greeter", "appmenu", "audio", "battery", "bluetooth", "clock", "dock", "github", "media", "lockStatus", "network", "notifications", "peripheralBattery", "trayMenu", "wirelessPassword"];
+                        const keys = ["greeter", "appmenu", "audio", "battery", "bluetooth", "clock", "dock", "github", "kblayout", "media", "lockStatus", "network", "notifications", "peripheralBattery", "trayMenu", "wirelessPassword"];
                         for (let k of keys) {
                             if (monitorTarget.targetScreen !== "") {
                                 root.cfg.previewScales.resetOption(k);

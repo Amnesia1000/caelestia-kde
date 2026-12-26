@@ -31,6 +31,15 @@ QtObject {
         return screenName ? GlobalConfig.forScreen(screenName).bar : GlobalConfig.bar;
     }
 
+    // Prefer editing an existing per-screen override; otherwise write global so
+    // non-overridden bars do not silently fork into screen-specific configs.
+    function ownerScreenFor(screenName = ""): string {
+        if (!screenName)
+            return "";
+        const overrides = GlobalConfig.forScreen(screenName).bar.overrides ?? [];
+        return overrides.includes("entries") || overrides.includes("statusIcons") ? screenName : "";
+    }
+
     function trayIconsDirtyFor(screenName = ""): bool {
         if (!screenName) {
             const tray = GlobalConfig.bar.tray;

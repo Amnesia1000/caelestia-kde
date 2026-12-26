@@ -120,7 +120,7 @@ Item {
             beforeId: beforeId,
             beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : "",
             inStatusPill: false
-        });
+        }, BarPlacements.ownerScreenFor(root.screen?.name ?? ""));
     }
 
     function resetHover(): void {

@@ -516,6 +516,7 @@ Item {
 
         fromTop: Corner.isTop(toasts.corner)
         fromLeft: Corner.isLeft(toasts.corner)
+        fullscreen: root.bar.fullscreen
         visibilities: root.visibilities
         anchors.top: Corner.isTop(toasts.corner) ? parent.top : undefined
         anchors.bottom: Corner.isTop(toasts.corner) ? undefined : parent.bottom

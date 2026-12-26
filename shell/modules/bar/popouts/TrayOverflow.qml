@@ -142,7 +142,7 @@ Item {
         BarPlacements.setPlacement(id, BarPlacements.trayZone, {
             beforeId: target?.id ?? "",
             beforeKey: target?.key ?? ""
-        });
+        }, BarPlacements.ownerScreenFor((QsWindow.window as QsWindow)?.screen?.name ?? ""));
     }
 
     function setHoveredIcon(icon: var, hovered: bool): void {
