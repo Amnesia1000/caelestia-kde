@@ -110,6 +110,8 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Design & Style")
+            enabled: Config.osd.enabled
+            disabledReason: qsTr("Turn on Enabled below to change these.")
 
             SelectRow {
                 label: qsTr("Design")
@@ -172,6 +174,7 @@ PageBase {
             }
 
             ToggleRow {
+                enabled: Config.osd.enabled
                 text: qsTr("Volume")
                 subtext: qsTr("Show indicator on speaker volume changes")
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "enableVolume" })
@@ -180,6 +183,7 @@ PageBase {
             }
 
             ToggleRow {
+                enabled: Config.osd.enabled
                 text: qsTr("Microphone")
                 subtext: qsTr("Show indicator on microphone volume changes")
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "enableMicrophone" })
@@ -188,6 +192,7 @@ PageBase {
             }
 
             ToggleRow {
+                enabled: Config.osd.enabled
                 text: qsTr("Brightness")
                 subtext: qsTr("Show indicator on display brightness changes")
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "enableBrightness" })
@@ -196,6 +201,7 @@ PageBase {
             }
 
             ToggleRow {
+                enabled: Config.osd.enabled
                 text: qsTr("Show over fullscreen apps")
                 subtext: qsTr("Display indicator over fullscreen applications")
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showInFullscreen" })
@@ -206,6 +212,8 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Timing")
+            enabled: Config.osd.enabled
+            disabledReason: qsTr("Turn on Enabled above to change these.")
 
             StepperRow {
                 label: qsTr("Hide delay")
@@ -236,6 +244,8 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Edge drawer")
+            enabled: Config.osd.enabled
+            disabledReason: qsTr("Turn on Enabled above to change these.")
 
             ToggleRow {
                 text: qsTr("Show on hover")
@@ -253,7 +263,7 @@ PageBase {
                 from: 1
                 to: 100
                 stepSize: 1
-                enabled: Config.osd.showOnHover
+                enabled: Config.osd.enabled && Config.osd.showOnHover
                 opacity: enabled ? 1 : 0.5
                 onMoved: value => root.cfg.hoverThickness = value
             }
@@ -266,7 +276,7 @@ PageBase {
                 from: 10
                 to: 100
                 stepSize: 5
-                enabled: Config.osd.showOnHover
+                enabled: Config.osd.enabled && Config.osd.showOnHover
                 opacity: enabled ? 1 : 0.5
                 onMoved: value => root.cfg.hoverWidth = value
             }

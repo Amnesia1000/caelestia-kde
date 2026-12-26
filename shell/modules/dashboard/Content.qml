@@ -4,7 +4,6 @@ import "../../services"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Widgets
 import Caelestia
 import Caelestia.Config
 import qs.components
@@ -104,7 +103,7 @@ Item {
         tabs: root.dashboardTabs
     }
 
-    ClippingRectangle {
+    ClipRect {
         id: viewWrapper
 
         anchors.top: tabs.bottom
@@ -194,8 +193,12 @@ Item {
                         active: (modelData.keepAlive && keepLoaded) || (root.visibilities.dashboard && (keepLoaded || index === view.currentIndex || preloadNeighbour))
 
                         onActiveChanged: {
-                            if (active)
-                                keepLoaded = true;
+                            if (active && !keepLoaded) {
+                                Qt.callLater(() => {
+                                    if (paneLoader.active)
+                                        paneLoader.keepLoaded = true;
+                                });
+                            }
                         }
                     }
                 }

@@ -60,6 +60,18 @@ test_the_service_searches_the_same_checkout_caelestia_uses() {
         "the CLI and the button should agree on the default checkout"
 }
 
+test_the_probe_script_escapes_template_interpolations() {
+    local probe bad
+    probe="$(extract_probe_command)" || {
+        fail "the probe command could not be read out of the service"
+        return
+    }
+
+    bad="$(printf '%s\n' "$probe" | grep -n -E '(^|[^\\])\$\{' || true)"
+    [[ -z "$bad" ]] || \
+        fail "the probe is a JS template literal, so \${...} must be escaped as \\\${...}: $bad"
+}
+
 test_the_service_offers_a_package_managers_command() {
     local service
     service="$(cat "$SERVICE")"
@@ -78,6 +90,121 @@ test_the_uninstaller_runs_in_a_terminal() {
         "the script should run through the canonical terminal launch helper"
     assert_contains "$(cat "$REPO_ROOT/shell/utils/Launch.qml")" "GlobalConfig.general.apps.terminal" \
         "which is where the configured terminal is picked up"
+    assert_contains "$(cat "$REPO_ROOT/shell/utils/Launch.qml")" "return root.terminalCommandFor" \
+        "the configured terminal falls back to konsole when it is not installed"
+}
+
+test_launch_in_terminal_does_not_shadow_terminal_command_property() {
+    local launch
+    launch="$(cat "$REPO_ROOT/shell/utils/Launch.qml")"
+
+    assert_not_contains "$launch" "function terminalCommand(" \
+        "a terminalCommand method is shadowed by the terminalCommand property in QML"
+    assert_contains "$launch" "function wrappedTerminalCommand(command: list<string>): list<string>" \
+        "the wrapper helper must have a distinct name"
+    assert_contains "$launch" "root.wrappedTerminalCommand(command)" \
+        "launchInTerminal must call the renamed wrapper helper"
+}
+
+test_terminal_availability_is_checked_synchronously() {
+    local launch
+    launch="$(cat "$REPO_ROOT/shell/utils/Launch.qml")"
+
+    assert_contains "$launch" "function commandExists(name: string): bool" \
+        "Launch should check command availability synchronously"
+    assert_contains "$launch" "StandardPaths.findExecutable(name)" \
+        "command lookup must verify executability instead of bare existence"
+    assert_contains "$launch" 'readonly property bool hasSystemdCat: root.commandExists("systemd-cat")' \
+        "systemd-cat availability must be ready on first launch"
+    assert_contains "$launch" 'readonly property bool hasApp2Unit: root.commandExists("app2unit")' \
+        "app2unit availability must be ready on first launch"
+    assert_contains "$launch" 'readonly property bool hasConfiguredTerminal: root.commandExists(' \
+        "configured terminal availability must be ready and reactive on first launch"
+    assert_contains "$launch" 'readonly property bool hasKonsole: root.commandExists("konsole")' \
+        "konsole fallback availability must be ready on first launch"
+    assert_not_contains "$launch" "Process {" \
+        "async Process probes leave availability flags false on the first launch after startup"
+}
+
+test_command_exists_requires_an_executable_file() {
+    if ! command -v qml6 >/dev/null 2>&1; then
+        skip_test "qml6 is not installed"
+        return 0
+    fi
+    if ! command -v python3 >/dev/null 2>&1; then
+        skip_test "python3 is not installed"
+        return 0
+    fi
+
+    local tmp fn_src
+    tmp="$(new_tmpdir)"
+    fn_src="$(python3 - "$REPO_ROOT/shell/utils/Launch.qml" <<'PYEOF'
+import re, sys
+text = open(sys.argv[1], encoding="utf-8").read()
+match = re.search(r'function commandExists\(name: string\): bool \{[^}]*\}', text)
+if not match:
+    sys.exit(1)
+sys.stdout.write(match.group(0))
+PYEOF
+    )" || {
+        fail "could not extract commandExists() from Launch.qml"
+        return 0
+    }
+
+    mkdir -p "$tmp/bin/konsole" "$tmp/target-dir" "$tmp/cwd"
+    printf 'not executable\n' > "$tmp/bin/foot"
+    chmod 0644 "$tmp/bin/foot"
+    ln -s "$tmp/target-dir" "$tmp/bin/app2unit"
+    ln -s "$tmp/does-not-exist" "$tmp/bin/systemd-cat"
+    printf 'plain\n' > "$tmp/plain"
+    chmod 0644 "$tmp/plain"
+    ln -s "$tmp/plain" "$tmp/bin/kitty"
+    printf '#!/bin/sh\n' > "$tmp/bin/alacritty"
+    chmod 0755 "$tmp/bin/alacritty"
+    ln -s "$tmp/bin/alacritty" "$tmp/bin/term-link"
+    printf '#!/bin/sh\n' > "$tmp/cwd/cwd-exec"
+    chmod 0755 "$tmp/cwd/cwd-exec"
+
+    cat > "$tmp/test.qml" <<QMLEOF
+import QtQuick
+import QtCore
+
+QtObject {
+    ${fn_src}
+
+    Component.onCompleted: {
+        const cases = [
+            ["konsole", false],
+            ["foot", false],
+            ["app2unit", false],
+            ["systemd-cat", false],
+            ["kitty", false],
+            ["alacritty", true],
+            ["term-link", true],
+            ["$tmp/bin/konsole", false],
+            ["$tmp/bin/foot", false],
+            ["$tmp/bin/alacritty", true],
+            ["cwd-exec", false],
+            ["", false],
+        ];
+        let failures = 0;
+        for (const [name, expected] of cases) {
+            const actual = commandExists(name);
+            if (actual !== expected) {
+                console.log("FAIL", name, "expected=" + expected, "actual=" + actual);
+                failures++;
+            }
+        }
+        Qt.exit(failures);
+    }
+}
+QMLEOF
+
+    local out status qml6_bin
+    qml6_bin="$(command -v qml6)"
+    out="$(cd "$tmp/cwd" && PATH="$tmp/bin:" QT_QPA_PLATFORM=offscreen "$qml6_bin" "$tmp/test.qml" 2>&1)"
+    status=$?
+    assert_status 0 "$status" "commandExists() must reject dirs, non-executables, and broken links: $out"
 }
 
 test_the_dialog_only_offers_to_run_a_script_that_exists() {
@@ -93,6 +220,8 @@ test_the_dialog_only_offers_to_run_a_script_that_exists() {
         "the frame reports confirmation rather than launching itself"
     assert_contains "$dialog" "confirmText: root.canRun" \
         "the run button should follow what was found"
+    assert_contains "$dialog" "Launch.terminalAvailable" \
+        "and that a terminal exists to run the uninstaller in"
     assert_contains "$frame" 'visible: root.confirmText !== ""' \
         "and the frame hides it when nothing can run"
 }
@@ -160,7 +289,7 @@ test_the_probe_finds_a_checkout_the_install_recorded() {
     assert_contains "$body" "UNKNOWN" "a stale recording must not be reported as a script"
 }
 
-test_the_probe_prefers_the_checkout_that_holds_the_backups() {
+test_the_probe_prefers_the_recorded_checkout_over_the_default_path() {
     local command tmp body
     command="$(extract_probe_command)" || {
         fail "the probe command could not be read out of the service"
@@ -175,8 +304,54 @@ test_the_probe_prefers_the_checkout_that_holds_the_backups() {
     printf '%s\n' "$tmp/cloned" > "$tmp/config/.checkout"
 
     body="$(sh -c "$command" -- "$tmp/home" "" "$tmp/config" pacman dnf apt-get 2>&1)"
+    assert_contains "$body" "SCRIPT $tmp/cloned/uninstall.sh" \
+        "the checkout the running shell came from has the current uninstaller and should win"
+    assert_not_contains "$body" "SCRIPT $tmp/home/caelestia-kde/uninstall.sh" \
+        "a stale ~/caelestia-kde must not shadow the recorded checkout"
+
+    rm -f "$tmp/config/.checkout"
+    body="$(sh -c "$command" -- "$tmp/home" "" "$tmp/config" pacman dnf apt-get 2>&1)"
     assert_contains "$body" "SCRIPT $tmp/home/caelestia-kde/uninstall.sh" \
-        "~/caelestia-kde should win, because the uninstaller restores from its own backups/"
+        "without a record the default checkout is still found"
+}
+
+test_the_probe_refuses_a_default_directory_that_is_not_this_project() {
+    local command tmp body
+    command="$(extract_probe_command)" || {
+        fail "the probe command could not be read out of the service"
+        return 0
+    }
+    require_git || return 0
+
+    tmp="$(new_tmpdir)"
+    mkdir -p "$tmp/home/caelestia-kde/scripts" "$tmp/config"
+    printf '#!/usr/bin/env bash\n' > "$tmp/home/caelestia-kde/uninstall.sh"
+    printf '#!/usr/bin/env bash\n' > "$tmp/home/caelestia-kde/scripts/setup.sh"
+
+    body="$(sh -c "$command" -- "$tmp/home" "" "$tmp/config" pacman dnf apt-get 2>&1)"
+    assert_contains "$body" "UNKNOWN" \
+        "the default caelestia-kde directory without a clone of this project behind it must not be run as root"
+}
+
+test_the_probe_prefers_the_package_manager_over_a_leftover_checkout() {
+    local command tmp body
+    command="$(extract_probe_command)" || {
+        fail "the probe command could not be read out of the service"
+        return 0
+    }
+    require_git || return 0
+
+    tmp="$(new_tmpdir)"
+    mkdir -p "$tmp/home/caelestia-kde" "$tmp/config" "$tmp/bin"
+    make_checkout "$tmp/home/caelestia-kde"
+    printf '%s\n' "$tmp/home/caelestia-kde" > "$tmp/config/.checkout"
+    stub_bin "$tmp/bin" pacman 'printf "caelestia-kde 1.0-1\n"; exit 0'
+
+    body="$(PATH="$tmp/bin:$PATH" sh -c "$command" -- "$tmp/home" "" "$tmp/config" pacman dnf apt-get 2>&1)"
+    assert_contains "$body" "PACKAGE pacman" \
+        "a package-owned install must not be uninstalled through a checkout's script"
+    assert_not_contains "$body" "SCRIPT" \
+        "and no script should be offered for a package-owned install"
 }
 
 test_the_probe_ignores_a_directory_that_is_not_this_project() {

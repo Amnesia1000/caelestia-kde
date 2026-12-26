@@ -159,11 +159,11 @@ MouseArea {
         expanded = false;
     }
 
-    on_MenuHChanged: Qt.callLater(updateFlipY)
-    onAutoFlipYChanged: Qt.callLater(updateFlipY)
-    onAttachToChanged: Qt.callLater(updateFlipY)
-    onParentChanged: Qt.callLater(updateFlipY)
-    Component.onCompleted: Qt.callLater(updateFlipY)
+    on_MenuHChanged: flipUpdate.restart()
+    onAutoFlipYChanged: flipUpdate.restart()
+    onAttachToChanged: flipUpdate.restart()
+    onParentChanged: flipUpdate.restart()
+    Component.onCompleted: flipUpdate.restart()
 
     onExpandedChanged: {
         if (expanded) {
@@ -235,6 +235,15 @@ MouseArea {
         target: root.attachTo
     }
 
+    // A delegate can disappear before layout settles. Keep the deferred
+    // measurement owned by its menu so it is cancelled on destruction.
+    Timer {
+        id: flipUpdate
+
+        interval: 0
+        onTriggered: root.updateFlipY()
+    }
+
     Timer {
         id: closeTimer
 
@@ -267,12 +276,12 @@ MouseArea {
 
         a: root.parent
         b: root.attachTo
-        onTransformChanged: Qt.callLater(root.updateFlipY)
+        onTransformChanged: flipUpdate.restart()
     }
 
     Connections {
         function onHeightChanged() {
-            Qt.callLater(root.updateFlipY);
+            flipUpdate.restart();
         }
 
         target: root.parent
@@ -532,6 +541,7 @@ MouseArea {
             bottomRightRadius: index === lastIndex ? Tokens.rounding.medium : radius
 
             color: "transparent"
+            opacity: (item.modelData?.enabled ?? true) ? 1 : 0.45
 
             Behavior on radius {
                 Anim {}
@@ -544,7 +554,7 @@ MouseArea {
                 bottomRightRadius: parent.bottomRightRadius
 
                 color: Colours.palette.m3onSurface
-                disabled: !(root?.expanded ?? false)
+                disabled: !(root?.expanded ?? false) || !(item.modelData?.enabled ?? true)
                 onContainsMouseChanged: {
                     if (!containsMouse || item.inSubmenu)
                         return;
@@ -572,10 +582,9 @@ MouseArea {
                 anchors.margins: Tokens.padding.medium
                 spacing: Tokens.spacing.small
 
-                MaterialIcon {
-                    Layout.alignment: Qt.AlignVCenter
-                    Layout.preferredWidth: implicitWidth
-                    text: item.modelData?.icon ?? ""
+                MenuLeadingIcon {
+                    preview: item.modelData?.preview ?? ""
+                    icon: item.modelData?.icon ?? ""
                     color: Colours.palette.m3onSurfaceVariant
                 }
 

@@ -121,6 +121,7 @@ PageBase {
             }
             ToggleRow {
                 text: qsTr("Show on hover")
+                enabled: GlobalConfig.overview.enabled
                 subtext: qsTr("Open overview by hovering a corner instead of dragging")
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showOnHover" })
                 checked: root.cfg.showOnHover
@@ -128,32 +129,34 @@ PageBase {
             }
             StepperRow {
                 label: qsTr("Trigger area size")
-                last: root.cfg.showOnHover
                 subtext: qsTr("Size of the corner activation areas in pixels")
+                enabled: root.cfg.enabled && root.cfg.showOnHover
+                opacity: enabled ? 1 : 0.5
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "hoverThickness" })
                 value: root.cfg.hoverThickness
                 from: 1
                 to: 100
                 stepSize: 1
                 onMoved: v => root.cfg.hoverThickness = v
-                visible: root.cfg.showOnHover
             }
             StepperRow {
-                last: !root.cfg.showOnHover
                 label: qsTr("Drag threshold")
                 subtext: qsTr("Distance to drag from corner to open overview")
+                enabled: root.cfg.enabled && !root.cfg.showOnHover
+                opacity: enabled ? 1 : 0.5
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "dragThreshold" })
                 value: root.cfg.dragThreshold
                 from: 10
                 to: 200
                 stepSize: 5
                 onMoved: v => root.cfg.dragThreshold = v
-                visible: !root.cfg.showOnHover
             }
         }
 
         SettingsSection {
             title: qsTr("Corners")
+            enabled: GlobalConfig.overview.enabled
+            disabledReason: qsTr("Turn on Enable overview above to change these.")
 
             ToggleRow {
                 text: qsTr("Top-Left corner")
@@ -183,6 +186,8 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Behavior")
+            enabled: GlobalConfig.overview.enabled
+            disabledReason: qsTr("Turn on Enable overview above to change these.")
 
             SelectRow {
                 label: qsTr("Window layout style")
@@ -214,6 +219,17 @@ PageBase {
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "enableOverviewBlur" })
                 checked: root.cfg.enableOverviewBlur
                 onToggled: root.cfg.enableOverviewBlur = checked
+            }
+            StepperRow {
+                label: qsTr("Overview blur intensity")
+                reset: ({ node: GlobalConfig.overview, setting: "blurMax" })
+                value: GlobalConfig.overview.blurMax
+                from: 8
+                to: 64
+                stepSize: 4
+                enabled: GlobalConfig.appearance.blur && (GlobalConfig.overview.enableOverviewBlur || !GlobalConfig.overview.disableWallpaperBlur)
+                opacity: enabled ? 1 : 0.5
+                onMoved: v => GlobalConfig.overview.blurMax = Math.round(v)
             }
             ToggleRow {
                 text: qsTr("Ambient color mode")

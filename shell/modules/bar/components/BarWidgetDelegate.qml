@@ -85,6 +85,19 @@ DelegateChooser {
                 zone: trayLoader.zone
                 widgetDelegate: trayLoader.systemTray ? root : null
             }
+
+            Binding on width {
+                when: root.bar ? root.bar.isHorizontal : true
+                value: trayLoader.implicitWidth
+            }
+
+            Behavior on width {
+                enabled: trayLoader.barZonePlaced && (root.bar ? root.bar.isHorizontal : true)
+
+                Anim {
+                    type: Anim.DefaultSpatial
+                }
+            }
         }
     }
     DelegateChoice {
@@ -116,6 +129,7 @@ DelegateChooser {
             sourceComponent: TrayItem {
                 modelData: TrayRegistry.itemOf(trayItemLoader.trayKey)
                 popouts: root.popouts
+                showBackground: Config.bar.tray.background
             }
         }
     }
@@ -149,6 +163,14 @@ DelegateChooser {
         delegate: WrappedLoader {
             visible: enabled && GlobalConfig.general.checkUpdates
             sourceComponent: UpdateIndicator {
+                popouts: root.popouts
+            }
+        }
+    }
+    DelegateChoice {
+        roleValue: "shellHealth"
+        delegate: WrappedLoader {
+            sourceComponent: ShellHealthWidget {
                 popouts: root.popouts
             }
         }
@@ -277,7 +299,21 @@ DelegateChooser {
     // runtime from the plugin registry.
     DelegateChoice {
         delegate: WrappedLoader {
+            id: pluginWidget
+
+            // The plugin behind this widget can be loaded again - when one of its settings
+            // changes, or by hand. What is on screen was built from the manifest it had before,
+            // so it is built again to read the one it has now.
+            property bool reloading: false
+            readonly property int registryRevision: BarWidgetRegistry.revision
+
+            active: enabled && !pluginWidget.reloading
             source: BarWidgetRegistry.widget(id)?.componentUrl ?? ""
+
+            onRegistryRevisionChanged: {
+                pluginWidget.reloading = true;
+                Qt.callLater(() => pluginWidget.reloading = false);
+            }
 
             onItemChanged: {
                 if (root.bar)
@@ -322,7 +358,7 @@ DelegateChooser {
         active: enabled
 
         Behavior on x {
-            enabled: wrapper.barZonePlaced
+            enabled: wrapper.barZonePlaced && ((wrapper.kind !== "dock" && wrapper.kind !== "workspaces") || (wrapper.item?.startupComplete ?? false))
 
             Anim {
                 type: Anim.DefaultSpatial
@@ -330,7 +366,7 @@ DelegateChooser {
         }
 
         Behavior on y {
-            enabled: wrapper.barZonePlaced
+            enabled: wrapper.barZonePlaced && ((wrapper.kind !== "dock" && wrapper.kind !== "workspaces") || (wrapper.item?.startupComplete ?? false))
 
             Anim {
                 type: Anim.DefaultSpatial

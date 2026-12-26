@@ -151,6 +151,18 @@ private slots:
         QCOMPARE(lyrics.m_lines.first().text, hindi);
     }
 
+    void timingOffsetIsConsistent() {
+        Lyrics lyrics;
+        network(lyrics);
+        lyrics.setLines({ { 1.0, u"First"_s }, { 10.0, u"Second"_s }, { 20.0, u"Third"_s } }, LyricsBackend::Local);
+        lyrics.setOffset(5.0);
+        QCOMPARE(lyrics.timeForIndex(1), 15.0);
+        QCOMPARE(lyrics.indexForTime(10.0), 1);
+        QCOMPARE(lyrics.indexForTime(15.0), 1);
+        QCOMPARE(lyrics.timeForIndex(1) + lyrics.offset(), 20.0);
+        QCOMPARE(lyrics.indexForTime(lyrics.timeForIndex(1) + lyrics.offset()), 2);
+    }
+
     void matchingPreservesRecordings() {
         using namespace lyricsmatching;
         QVERIFY(

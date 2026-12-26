@@ -58,12 +58,7 @@ class UtilitiesVpn : public settings::ObjectNode {
 class UtilitiesGameMode : public settings::ObjectNode {
     CONFIG_NODE(UtilitiesGameMode, settings::ObjectNode)
 
-    CONFIG_GLOBAL_PROPERTY(bool, disableHyprlandAnimations, true)
-    CONFIG_GLOBAL_PROPERTY(bool, disableHyprlandBlur, true)
-    CONFIG_GLOBAL_PROPERTY(bool, disableHyprlandGaps, true)
-    CONFIG_GLOBAL_PROPERTY(bool, disableHyprlandShadows, true)
     CONFIG_GLOBAL_PROPERTY(bool, disableShellTransparency, true)
-    CONFIG_GLOBAL_PROPERTY(bool, disableWindowTransparency, true)
     CONFIG_GLOBAL_PROPERTY(bool, disableToastTransparency, true)
     CONFIG_GLOBAL_PROPERTY(bool, disableDesktopLyrics, true)
     CONFIG_GLOBAL_PROPERTY(bool, disableVisualizer, true)
@@ -95,6 +90,7 @@ class UtilitiesConfig : public settings::ObjectNode {
             vmap({ { u"id"_s, u"bluetooth"_s }, { u"enabled"_s, true } }),
             vmap({ { u"id"_s, u"mic"_s }, { u"enabled"_s, true } }),
             vmap({ { u"id"_s, u"settings"_s }, { u"enabled"_s, true } }),
+            vmap({ { u"id"_s, u"shellHealth"_s }, { u"enabled"_s, true } }),
             vmap({ { u"id"_s, u"gameMode"_s }, { u"enabled"_s, true } }),
             vmap({ { u"id"_s, u"colorpicker"_s }, { u"enabled"_s, true } }),
             vmap({ { u"id"_s, u"dnd"_s }, { u"enabled"_s, true } }),

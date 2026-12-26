@@ -9,7 +9,6 @@ import qs.utils
 Singleton {
     id: root
 
-
     readonly property var retiredStatusKeys: [
         { id: "lockStatus", key: "showLockStatus" },
         { id: "microphone", key: "showMicrophone" },
@@ -106,6 +105,33 @@ Singleton {
         utilities.quickToggles = next;
     }
 
+    function migrateShellHealthQuickToggle(): void {
+        const utilities = GlobalConfig.utilities;
+        if (!utilities.isOverride("quickToggles"))
+            return;
+
+        const toggles = utilities.quickToggles || [];
+        const existing = toggles.findIndex(toggle => toggle.id === "shellHealth");
+        if (existing >= 0 && toggles[existing].enabled === false)
+            return;
+
+        const perPage = Math.max(2, Math.min(12, utilities.quickTogglesPerPage ?? 6));
+        if (existing >= 0 && existing < perPage)
+            return;
+
+        const enabled = existing >= 0 ? toggles[existing].enabled !== false : true;
+        const next = toggles.filter(toggle => toggle.id !== "shellHealth").map(toggle => ({
+                    id: toggle.id,
+                    enabled: toggle.enabled !== false
+                }));
+        let insertAt = next.findIndex(toggle => toggle.id === "settings");
+        insertAt = insertAt < 0 ? 0 : insertAt + 1;
+        if (insertAt >= perPage)
+            insertAt = 0;
+        next.splice(Math.min(insertAt, next.length), 0, { id: "shellHealth", enabled: enabled });
+        utilities.quickToggles = next;
+    }
+
     function migrateTemperatureUnits(): void {
         const services = GlobalConfig.services;
 
@@ -147,7 +173,6 @@ Singleton {
         }
     }
 
-    // anything it cannot map is left alone, and nothing is written unless a key moves.
     function migrateTrayIcons(aliases: var): void {
         const tray = GlobalConfig.bar.tray;
 
@@ -165,6 +190,32 @@ Singleton {
         for (const sub of tray.iconSubs.values)
             if (aliases[sub.id])
                 sub.id = aliases[sub.id];
+    }
+
+    function migrateBrowserDefault(): void {
+        const apps = GlobalConfig.general.apps;
+        const browser = apps.browser;
+        if (!apps.isOverride("browser") || browser.length !== 2 || browser[0] !== "xdg-open" || browser[1] !== "about:blank")
+            return;
+
+        apps.browser = ["xdg-open"];
+    }
+
+    function migrateLockFaceAuth(): void {
+        const lock = GlobalConfig.lock;
+
+        if (lock.isOverride("enableHowdy")) {
+            lock.enableFaceAuth = lock.enableHowdy;
+            lock.resetOption("enableHowdy");
+        }
+        if (lock.isOverride("maxHowdyTries")) {
+            lock.maxFaceAuthTries = lock.maxHowdyTries;
+            lock.resetOption("maxHowdyTries");
+        }
+        if (lock.isOverride("triggerHowdyOnWake")) {
+            lock.triggerFaceAuthOnWake = lock.triggerHowdyOnWake;
+            lock.resetOption("triggerHowdyOnWake");
+        }
     }
 
     function migrateBarEntries(): void {
@@ -193,6 +244,12 @@ Singleton {
             changed = true;
         }
 
+        if (!entries.some(entry => entry.id === "shellHealth")) {
+            const updateAt = next.findIndex(entry => entry.id === "updateIndicator");
+            next.splice(updateAt >= 0 ? updateAt + 1 : next.length, 0, { id: "shellHealth", enabled: false, zone: "right" });
+            changed = true;
+        }
+
         if (changed)
             bar.entries = next;
     }
@@ -201,10 +258,13 @@ Singleton {
         root.migrateWorkspaceDisplay();
         root.migrateDashboardMediaVisual();
         root.migrateQuickToggles();
+        root.migrateShellHealthQuickToggle();
         root.migrateTemperatureUnits();
         root.migrateClockFormat();
         root.migratePerMonitor();
         root.migrateDockPinned();
+        root.migrateBrowserDefault();
+        root.migrateLockFaceAuth();
         root.migrateBarEntries();
         orderReader.running = true;
     }
@@ -212,7 +272,6 @@ Singleton {
     Process {
         id: orderReader
 
-        // `cat` rather than a declarative read so that the answer arrives either way:
         command: ["cat", root.orderFilePath]
 
         stdout: StdioCollector {

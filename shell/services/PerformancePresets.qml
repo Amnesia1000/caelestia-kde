@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import Caelestia.Port
 import qs.services
 import qs.utils
 
@@ -15,16 +16,13 @@ import qs.utils
 /// each preset onto the last. That capture, and the preset that is active, live
 /// in a small JSON file so a shell restart does not lose the way back.
 ///
-/// The compositor half is separate: KDE keeps the previous blur and animation
-/// values in its own file, exactly as Game Mode does, and Hyprland changes are
-/// runtime keywords that a reload of the user's config discards. Game Mode owns
-/// the same switches, so a preset cannot be applied while it is on.
+/// The compositor half is owned by the desktop port, which keeps the previous
+/// blur and animation values in its own snapshot. Game Mode owns the same
+/// switches, so a preset cannot be applied while it is on.
 Singleton {
     id: root
 
-    readonly property bool onHyprland: !!Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE")
     readonly property string snapshotPath: `${Paths.state}/performance-presets.json`
-    readonly property string kwinStatePath: `${Paths.state}/performance-presets-kwin`
 
     /// True while the compositor effects are controlled by Game Mode, where a
     /// preset would fight it for the same switches.
@@ -33,28 +31,6 @@ Singleton {
     property string activePreset: ""
     property bool hasSnapshot: false
     property var snapshot: ({})
-
-    readonly property string systemScript: `
-p="$1"; mode="$2"; visuals="$3"
-if [ "$mode" = "restore" ]; then
-    blur="$(sed -n 1p "$p" 2>/dev/null)"
-    anim="$(sed -n 2p "$p" 2>/dev/null)"
-    [ -n "$blur" ] || blur=true
-    [ -n "$anim" ] || anim=1
-    rm -f "$p"
-else
-    if [ ! -e "$p" ]; then
-        mkdir -p "$(dirname "$p")"
-        printf "%s\\n%s\\n" \
-            "$(kreadconfig6 --file kwinrc --group Plugins --key blurEnabled --default true)" \
-            "$(kreadconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor --default 1)" > "$p"
-    fi
-    if [ "$visuals" = "1" ]; then blur=true; anim=1; else blur=false; anim=0; fi
-fi
-kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled "$blur"
-kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor --notify "$anim"
-qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
-`
 
     /// The settings a preset owns. Booleans are the switches the rest of the
     /// shell reads; the two qreal values only matter while transparency is on.
@@ -123,6 +99,11 @@ qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
             id: "ambientColor",
             get: () => Config.dashboard.ambientColor,
             set: v => GlobalConfig.dashboard.ambientColor = v
+        },
+        {
+            id: "onlyRunWidgetsWhenVisible",
+            get: () => Config.background.onlyRunWidgetsWhenVisible,
+            set: v => GlobalConfig.background.onlyRunWidgetsWhenVisible = v
         }
     ]
 
@@ -149,6 +130,7 @@ qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
                 dockMagnification: true,
                 panelTransparency: true,
                 ambientColor: true,
+                onlyRunWidgetsWhenVisible: false,
                 system: true
             }
         },
@@ -156,8 +138,8 @@ qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
             id: "performance",
             name: qsTr("Performance"),
             icon: "speed",
-            description: qsTr("Transparency, blur, animations, visualizer and overlay effects off"),
-            warning: qsTr("This turns off transparency, blur, animations, the visualizer and the compositor's effects."),
+            description: qsTr("Transparency, blur, animations, visualizer and overlay effects off, widgets pause when hidden"),
+            warning: qsTr("This turns off transparency, blur, animations, the visualizer and the compositor's effects, and pauses desktop widgets while the desktop is covered."),
             values: {
                 transparency: false,
                 transparencyBase: 1,
@@ -172,6 +154,7 @@ qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
                 dockMagnification: false,
                 panelTransparency: false,
                 ambientColor: false,
+                onlyRunWidgetsWhenVisible: true,
                 system: false
             }
         }
@@ -248,42 +231,14 @@ qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
     }
 
     function applySystem(visuals: bool): void {
-        if (root.onHyprland) {
-            Kwin.extras.applyOptions({
-                "animations:enabled": visuals ? 1 : 0,
-                "decoration:blur:enabled": visuals ? 1 : 0
-            });
-            return;
-        }
-        systemProcess.mode = "apply";
-        systemProcess.visuals = visuals;
-        systemProcess.running = true;
+        DesktopPort.applyEffects("performance", {
+            blur: visuals,
+            animations: visuals
+        });
     }
 
     function restoreSystem(): void {
-        if (root.onHyprland) {
-            Kwin.extras.message("reload");
-            return;
-        }
-        systemProcess.mode = "restore";
-        systemProcess.running = true;
-    }
-
-    /// KWin's settings live in two files, and the previous values are kept in a
-    /// state file so a restore still works after a shell restart. Hyprland's
-    /// keywords are runtime-only, so its restore is a reload of the user's config.
-
-    Process {
-        id: systemProcess
-
-        property string mode: "apply"
-        property bool visuals: true
-        property string statePath: root.kwinStatePath
-
-        command: ["sh", "-c", root.systemScript, "--", statePath, mode, visuals ? "1" : "0"]
-        running: false
-
-        onExited: systemProcess.running = false
+        DesktopPort.restoreEffects("performance");
     }
 
     FileView {

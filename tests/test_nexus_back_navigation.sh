@@ -74,4 +74,37 @@ test_a_shortcut_without_a_key_keeps_its_default() {
         "the key should only be assigned when a caller supplies one"
 }
 
+test_the_plugin_detail_page_is_a_sub_page_so_it_gets_a_back_button() {
+    if ! grep -q 'key: "pluginDetail"' "$NEXUS/PageCompRegistry.qml"; then
+        fail "the plugin detail page should still be registered"
+        return
+    fi
+    assert_file_contains "$NEXUS/PageCompRegistry.qml" 'Page {' \
+        "a Page block must exist"
+    local is_subpage is_root_page
+    is_subpage="$(grep -n -B1 'key: "pluginDetail"' "$NEXUS/PageCompRegistry.qml" | grep -cE '^\s*[0-9]+-\s*SubPage \{')"
+    is_root_page="$(grep -n -B1 'key: "pluginDetail"' "$NEXUS/PageCompRegistry.qml" | grep -cE '^\s*[0-9]+-\s*Page \{')"
+    assert_eq "1" "$is_subpage" "pluginDetail should be a SubPage so PageBase shows a back button"
+    assert_eq "0" "$is_root_page" "pluginDetail must not be a top-level Page of the category"
+    assert_file_contains "$NEXUS/PageCompRegistry.qml" 'key: "plugins"' \
+        "the plugins page is the root it hangs off"
+}
+
+test_back_button_is_pinned_per_page_without_flicker() {
+    local page_base stack_page
+    page_base="$(cat "$NEXUS/common/PageBase.qml")"
+    stack_page="$(cat "$NEXUS/common/StackPage.qml")"
+
+    assert_contains "$page_base" 'property bool showBackButton: false' \
+        "PageBase should keep back button state per page instance"
+    assert_contains "$page_base" 'active: root.isSubPage && root.showBackButton' \
+        "back button should not depend on live global openPages state"
+    assert_not_contains "$page_base" 'asynchronous: true' \
+        "back button loader must be synchronous to avoid pop-in flicker"
+    assert_contains "$page_base" 'root.StackView.status !== StackView.Active' \
+        "back button should ignore extra clicks while exiting"
+    assert_contains "$stack_page" 'showBackButton: !PageCompRegistry.isRootPage(root.pageIdx, target)' \
+        "StackPage should stamp showBackButton when pushing or replacing a page"
+}
+
 run_tests

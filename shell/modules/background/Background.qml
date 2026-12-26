@@ -18,8 +18,10 @@ Variants {
         id: win
 
         required property ShellScreen modelData
-        readonly property var drawerVisibilities: Visibilities.screens.get(Kwin.monitorFor(modelData)) ?? Visibilities.screens.get(modelData.name)
-        readonly property bool isOverviewOpen: drawerVisibilities ? drawerVisibilities.overview : false
+        // The desktop stays mapped while the shell still draws on it above a fullscreen window.
+        readonly property bool drawsOverFullscreen: DesktopVisibility.interactive(modelData.name)
+        readonly property bool widgetsActive: DesktopVisibility.widgetsActive(modelData.name)
+        readonly property bool useBottomLayer: Config.background.disableQuickshellDesktop || (Quickshell.env("XDG_CURRENT_DESKTOP") ?? "").toUpperCase().includes("KDE")
         readonly property bool wallpaperUp: wallpaper.item?.shown ?? false
         property bool wallpaperHasBeenUp: false
         property int widgetUpdateTrigger: 0
@@ -71,6 +73,8 @@ Variants {
 
         screen: modelData
         name: "background"
+        // Keep the desktop model alive while Quickshell releases the covered window.
+        visible: drawsOverFullscreen || !GameMode.releaseGraphicsOn(modelData.name) || !Kwin.hasFullscreenOn(modelData.name)
         isDesktopWidget: true
         color: (Config.background.wallpaperEnabled && wallpaperHasBeenUp && !ContextMenuStore.editMode && !Config.background.disableQuickshellDesktop) ? "black" : "transparent"
         surfaceFormat.opaque: false
@@ -140,7 +144,7 @@ Variants {
         Loader {
             anchors.fill: parent
             z: 2
-            active: !Config.background.disableQuickshellDesktop && !ContextMenuStore.editMode && Config.background.visualiser.enabled && (Config.background.visualiser.engine === "quickshell" || (Config.background.visualiser.engine !== "plasma" && (Config.background.wallpaperEnabled || !PlasmaWidgets.hasVisualizer)))
+            active: !Config.background.disableQuickshellDesktop && !ContextMenuStore.editMode && win.widgetsActive && Config.background.visualiser.enabled && (Config.background.visualiser.engine === "quickshell" || (Config.background.visualiser.engine !== "plasma" && (Config.background.wallpaperEnabled || !PlasmaWidgets.hasVisualizer)))
 
             sourceComponent: Visualiser {
                 screen: win.modelData
@@ -148,18 +152,17 @@ Variants {
         }
         Loader {
             anchors.fill: parent
-            z: 2.5
-            active: !Config.background.disableQuickshellDesktop && !ContextMenuStore.editMode && Config.background.musicSnowfall.enabled
+            z: 9
+            active: !Config.background.disableQuickshellDesktop && !ContextMenuStore.editMode && win.widgetsActive && Config.background.musicSnowfall.enabled
 
-            sourceComponent: MusicSnowfall {
-                screen: win.modelData
-            }
+            sourceComponent: MusicSnowfall {}
         }
         DesktopIcons {
             id: desktopIcons
 
             screenData: win.modelData
             wallpaper: behindClock
+            widgetsActive: win.widgetsActive
             z: 3
         }
         Repeater {
@@ -174,8 +177,11 @@ Variants {
 
                 readonly property int revision: BackgroundWidgetRegistry.revision
 
+                property bool reloading: false
+
                 anchors.fill: parent
                 z: modelData.z ?? 4
+                active: win.widgetsActive && !reloading
                 source: modelData.componentUrl ?? ""
 
                 onItemChanged: {
@@ -183,9 +189,9 @@ Variants {
                     win.widgetUpdateTrigger++;
                 }
                 onRevisionChanged: {
-                    active = false;
+                    reloading = true;
                     Qt.callLater(() => {
-                        active = true;
+                        reloading = false;
                     });
                 }
             }
@@ -196,7 +202,9 @@ Variants {
             z: 4096
         }
         WlrLayershell.exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.layer: WlrLayer.Bottom
-        WlrLayershell.keyboardFocus: (!Config.background.disableQuickshellDesktop && desktopIcons.renameActive) ? WlrKeyboardFocus.Exclusive : (!Config.background.disableQuickshellDesktop && desktopIcons.visible) ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+        // KWin keeps Plasma's desktop window above the Background layer, which hides the
+        // shell's desktop; Bottom stays above Plasma and below normal windows.
+        WlrLayershell.layer: win.useBottomLayer ? WlrLayer.Bottom : WlrLayer.Background
+        WlrLayershell.keyboardFocus: (!Config.background.disableQuickshellDesktop && desktopIcons.renameActive) ? WlrKeyboardFocus.Exclusive : (!Config.background.disableQuickshellDesktop && desktopIcons.needsKeyboard) ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     }
 }

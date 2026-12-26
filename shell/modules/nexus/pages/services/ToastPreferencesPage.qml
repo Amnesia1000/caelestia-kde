@@ -75,8 +75,8 @@ PageBase {
                 label: qsTr("Show toasts in fullscreen")
                 subtext: qsTr("Allow toasts over fullscreen apps")
                 menuItems: root.fullscreenItems
-                active: root.fullscreenItems[Math.max(0, root.fullscreenValues.indexOf(root.cfg.toasts.fullscreen))]
-                onSelected: item => root.cfg.toasts.fullscreen = root.fullscreenValues[root.fullscreenItems.indexOf(item)]
+                active: root.fullscreenItems[Math.max(0, root.fullscreenValues.indexOf(GlobalConfig.utilities.toasts.fullscreen))]
+                onSelected: item => GlobalConfig.utilities.toasts.fullscreen = root.fullscreenValues[root.fullscreenItems.indexOf(item)]
             }
 
             StepperRow {
@@ -93,23 +93,23 @@ PageBase {
                 label: qsTr("Corner")
                 subtext: qsTr("Where the stack grows from. Automatic keeps the current corner")
                 menuItems: root.cornerItems
-                active: root.cornerItems[Corner.index(root.cfg.toasts.position)]
-                onSelected: item => root.cfg.toasts.position = root.cornerValues[root.cornerItems.indexOf(item)]
+                active: root.cornerItems[Corner.index(GlobalConfig.utilities.toasts.position)]
+                onSelected: item => GlobalConfig.utilities.toasts.position = root.cornerValues[root.cornerItems.indexOf(item)]
             }
 
             ToggleRow {
                 text: qsTr("Transparency")
                 subtext: qsTr("Apply transparency and blur")
-                checked: root.cfg.toasts.transparency
-                onToggled: root.cfg.toasts.transparency = checked
+                checked: GlobalConfig.utilities.toasts.transparency
+                onToggled: GlobalConfig.utilities.toasts.transparency = checked
             }
 
             SliderRow {
                 label: qsTr("Base transparency")
                 valueLabel: Math.round(value * 100) + "%"
-                value: root.cfg.toasts.transparencyBase
-                enabled: root.cfg.toasts.transparency
-                onMoved: value => root.cfg.toasts.transparencyBase = value
+                value: GlobalConfig.utilities.toasts.transparencyBase
+                enabled: GlobalConfig.utilities.toasts.transparency
+                onMoved: value => GlobalConfig.utilities.toasts.transparencyBase = value
             }
         }
 

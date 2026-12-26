@@ -116,63 +116,41 @@ PageBase {
             id: monitorTarget
 
             configNode: root.cfg
+            extraNodes: [root.cfg.performance]
         }
 
-        SettingsSection {
-            title: qsTr("General")
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.topMargin: Tokens.spacing.medium
+            spacing: Tokens.spacing.medium
 
-            ToggleRow {
-                text: qsTr("Enabled")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "enabled" })
-                checked: root.cfg.enabled
-                onToggled: root.cfg.enabled = checked
-            }
+            ToggleCard {
+                icon: "dashboard"
+                title: qsTr("Dashboard")
+                subtitle: qsTr("Top-edge drawer with clock, media, performance, and utilities")
+                active: root.cfg.enabled
+                onToggled: root.cfg.enabled = !root.cfg.enabled
 
-            ToggleRow {
-                Layout.fillWidth: true
-                text: qsTr("Show on hover")
-                subtext: qsTr("Reveal when the cursor reaches the screen edge")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showOnHover" })
-                checked: root.cfg.showOnHover
-                onToggled: root.cfg.showOnHover = checked
-            }
+                IconButton {
+                    id: dashboardSettingsBtn
 
-            StepperRow {
-                label: qsTr("Hover trigger depth")
-                subtext: qsTr("Distance in from the screen edge that opens the dashboard")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "hoverThickness" })
-                value: root.cfg.hoverThickness
-                from: 1
-                to: 100
-                stepSize: 1
-                onMoved: v => root.cfg.hoverThickness = v
-            }
+                    Layout.alignment: Qt.AlignVCenter
+                    icon: "settings"
+                    type: IconButton.Tonal
+                    onClicked: root.nState.openSubPage("dashboardSettings")
 
-            StepperRow {
-                label: qsTr("Hover trigger width")
-                subtext: qsTr("How much of the top edge opens the dashboard, as a percentage of its width")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "hoverWidth" })
-                value: root.cfg.hoverWidth
-                from: 10
-                to: 100
-                stepSize: 5
-                onMoved: v => root.cfg.hoverWidth = v
-            }
-
-            StepperRow {
-                label: qsTr("Drag threshold")
-                subtext: qsTr("Pixels dragged before the dashboard opens")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "dragThreshold" })
-                value: root.cfg.dragThreshold
-                from: 0
-                to: 200
-                stepSize: 5
-                onMoved: v => root.cfg.dragThreshold = v
+                    Tooltip {
+                        target: dashboardSettingsBtn
+                        text: qsTr("Dashboard settings")
+                    }
+                }
             }
         }
 
         SettingsSection {
             title: qsTr("Tabs")
+            enabled: root.cfg.enabled
+            disabledReason: qsTr("Turn on Dashboard above to change these.")
 
             MultiTabRow {
                 id: tabsRow
@@ -188,21 +166,21 @@ PageBase {
                 ]
                 resetProperties: [
                     { dash: "showDashboard", media: "showMedia", performance: "showPerformance" },
-                    { tab: "dash", prop: "profilePicShape" },
+                    { tab: "dash", node: GlobalConfig.dashboard, globalNode: GlobalConfig.dashboard, prop: "profilePicShape" },
                     { tab: "dash", prop: "showClockSeconds" },
                     { tab: "dash", prop: "mediaVisual" },
                     { tab: "dash", prop: "colorizeMediaGif" },
                     { tab: "dash", node: Config.paths, globalNode: GlobalConfig.paths, prop: "mediaGif" },
                     { tab: "media", prop: "ambientColor" },
                     { tab: "media", prop: "ambientOpacity" },
-                    { tab: "media", prop: "mediaUpdateInterval" },
+                    { tab: "media", node: GlobalConfig.dashboard, globalNode: GlobalConfig.dashboard, prop: "mediaUpdateInterval" },
                     { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showBattery" },
                     { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showGpu" },
                     { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showCpu" },
                     { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showMemory" },
                     { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showStorage" },
                     { tab: "performance", node: root.cfg.performance, globalNode: root.cfg.performance, prop: "showNetwork" },
-                    { tab: "performance", prop: "resourceUpdateInterval" }
+                    { tab: "performance", node: GlobalConfig.dashboard, globalNode: GlobalConfig.dashboard, prop: "resourceUpdateInterval" }
                 ]
 
                 ColumnLayout {
@@ -225,14 +203,14 @@ PageBase {
                         fallbackText: qsTr("Pill")
                         active: {
                             for (let i = 0; i < dashboardShapeItems.length; i++) {
-                                if (dashboardShapeItems[i].value === root.cfg.profilePicShape)
+                                if (dashboardShapeItems[i].value === GlobalConfig.dashboard.profilePicShape)
                                     return dashboardShapeItems[i];
                             }
                             return dashboardShapeItems[0];
                         }
                         menuItems: dashboardShapeItems
                         onSelected: item => {
-                            root.cfg.profilePicShape = item.value;
+                            GlobalConfig.dashboard.profilePicShape = item.value;
                         }
                     }
 
@@ -352,12 +330,12 @@ PageBase {
                     StepperRow {
                         label: qsTr("Update interval")
                         subtext: qsTr("Milliseconds")
-                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "mediaUpdateInterval" })
-                        value: root.cfg.mediaUpdateInterval
+                        reset: ({ node: GlobalConfig.dashboard, setting: "mediaUpdateInterval" })
+                        value: GlobalConfig.dashboard.mediaUpdateInterval
                         from: 100
                         to: 2000
                         stepSize: 50
-                        onMoved: v => root.cfg.mediaUpdateInterval = v
+                        onMoved: v => GlobalConfig.dashboard.mediaUpdateInterval = v
                     }
                 }
 
@@ -377,7 +355,7 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Battery")
-                        reset: ({ node: root.cfg.performance, setting: "showBattery" })
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showBattery" })
                         checked: root.cfg.performance.showBattery
                         onToggled: root.cfg.performance.showBattery = checked
                     }
@@ -385,7 +363,7 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("GPU")
-                        reset: ({ node: root.cfg.performance, setting: "showGpu" })
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showGpu" })
                         checked: root.cfg.performance.showGpu
                         onToggled: root.cfg.performance.showGpu = checked
                     }
@@ -393,7 +371,7 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("CPU")
-                        reset: ({ node: root.cfg.performance, setting: "showCpu" })
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showCpu" })
                         checked: root.cfg.performance.showCpu
                         onToggled: root.cfg.performance.showCpu = checked
                     }
@@ -401,7 +379,7 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Memory")
-                        reset: ({ node: root.cfg.performance, setting: "showMemory" })
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showMemory" })
                         checked: root.cfg.performance.showMemory
                         onToggled: root.cfg.performance.showMemory = checked
                     }
@@ -409,7 +387,7 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Storage")
-                        reset: ({ node: root.cfg.performance, setting: "showStorage" })
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showStorage" })
                         checked: root.cfg.performance.showStorage
                         onToggled: root.cfg.performance.showStorage = checked
                     }
@@ -417,7 +395,7 @@ PageBase {
                     ToggleRow {
                         Layout.fillWidth: true
                         text: qsTr("Network")
-                        reset: ({ node: root.cfg.performance, setting: "showNetwork" })
+                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.performance, setting: "showNetwork" })
                         checked: root.cfg.performance.showNetwork
                         onToggled: root.cfg.performance.showNetwork = checked
                     }
@@ -425,38 +403,14 @@ PageBase {
                     StepperRow {
                         label: qsTr("Update interval")
                         subtext: qsTr("Seconds")
-                        reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "resourceUpdateInterval" })
-                        value: root.cfg.resourceUpdateInterval / 1000
+                        reset: ({ node: GlobalConfig.dashboard, setting: "resourceUpdateInterval" })
+                        value: GlobalConfig.dashboard.resourceUpdateInterval / 1000
                         from: 0.5
                         to: 10
                         stepSize: 0.5
-                        onMoved: v => root.cfg.resourceUpdateInterval = Math.round(v * 1000)
+                        onMoved: v => GlobalConfig.dashboard.resourceUpdateInterval = Math.round(v * 1000)
                     }
                 }
-            }
-
-            ToggleRow {
-                Layout.fillWidth: true
-                text: qsTr("Weather")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showWeather" })
-                checked: root.cfg.showWeather
-                onToggled: root.cfg.showWeather = checked
-            }
-
-            ToggleRow {
-                Layout.fillWidth: true
-                text: qsTr("Notes")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showNotes" })
-                checked: root.cfg.showNotes
-                onToggled: root.cfg.showNotes = checked
-            }
-
-            ToggleRow {
-                Layout.fillWidth: true
-                text: qsTr("Terminal")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showTerminal" })
-                checked: root.cfg.showTerminal
-                onToggled: root.cfg.showTerminal = checked
             }
         }
     }

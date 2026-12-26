@@ -16,6 +16,7 @@ import qs.modules.nexus.pages.desktop
 import qs.modules.nexus.pages.display
 import qs.modules.nexus.pages.network
 import qs.modules.nexus.pages.panels
+import qs.modules.nexus.pages.plugins
 import qs.modules.nexus.pages.services
 import qs.modules.nexus.pages.wallandstyle
 import qs.modules.nexus.pages.panels.taskbar
@@ -100,7 +101,7 @@ QtObject {
                 key: "typography"
                 label: qsTr("Typography")
                 icon: "font_download"
-                status: qsTr("%1% text, %2% spacing").arg(Math.round(GlobalConfig.appearance.font.scale * 100)).arg(Math.round(GlobalConfig.appearance.spacing.scale * 100))
+                status: qsTr("%1% text, %2% spacing, %3% padding").arg(Math.round(GlobalConfig.appearance.font.scale * 100)).arg(Math.round(GlobalConfig.appearance.spacing.scale * 100)).arg(Math.round(GlobalConfig.appearance.padding.scale * 100))
                 description: qsTr("Fonts, the monospace font, and the shell's text, spacing and padding scales")
                 keywords: ["font", "typeface", "monospace", "text size", "scale", "spacing", "padding"]
                 component: Component { TypographyPage {} }
@@ -114,6 +115,23 @@ QtObject {
                 description: qsTr("Blur, opacity, pitch black bezel mode, and corner radius")
                 keywords: ["theme", "effects", "blur", "opacity", "corner radius", "font", "monospace", "bezel"]
                 component: Component { AppearancePage {} }
+
+                SubPage {
+                    key: "windowCorners"
+                    label: qsTr("Window Corners")
+                    keywords: ["window corners", "rounded corners", "shapecorners", "outline", "maximized", "tiled", "fullscreen", "shadow"]
+                    component: Component { WindowCornersPage {} }
+                }
+            }
+
+            Page {
+                key: "cursor"
+                label: qsTr("Cursor")
+                icon: "mouse"
+                status: qsTr("Light and dark pointer themes")
+                description: qsTr("Choose the cursor theme and size, with a separate theme for light and dark mode")
+                keywords: ["cursor", "pointer", "mouse", "bibata", "material", "size", "light", "dark"]
+                component: Component { CursorPage {} }
             }
 
             Page {
@@ -121,8 +139,8 @@ QtObject {
                 label: qsTr("Performance")
                 icon: "speed"
                 status: PerformancePresets.hasSnapshot ? qsTr("Preset active, restore available") : qsTr("Visual presets")
-                description: qsTr("Quality and performance presets for transparency, blur, animations and the compositor's effects")
-                keywords: ["performance", "preset", "graphics", "quality", "blur", "transparency", "animations", "fps"]
+                description: qsTr("Quality and performance presets for transparency, blur, animations, desktop widgets and the compositor's effects")
+                keywords: ["performance", "preset", "graphics", "quality", "blur", "transparency", "animations", "fps", "widgets", "desktop"]
                 component: Component { PerformancePage {} }
             }
 
@@ -131,8 +149,8 @@ QtObject {
                 label: qsTr("Lock Screen")
                 icon: "lock"
                 status: qsTr("Wallpaper sync and lock screen settings")
-                description: qsTr("Lock screen wallpaper sync and fingerprint unlock")
-                keywords: ["lock", "wallpaper sync", "screen lock", "fingerprint", "biometric"]
+                description: qsTr("Lock screen wallpaper sync, fingerprint and face unlock")
+                keywords: ["lock", "wallpaper sync", "screen lock", "fingerprint", "face", "howdy", "visage", "biometric"]
                 component: Component { LockScreenPage {} }
             }
         },
@@ -214,6 +232,8 @@ QtObject {
                 description: qsTr("Performance monitor, media visualizer, and dashboard clock widgets")
                 keywords: ["dashboard", "performance widgets", "stats", "clock"]
                 component: Component { DashboardPanel {} }
+
+                SubPage { key: "dashboardSettings"; label: qsTr("Dashboard Settings"); keywords: ["hover", "trigger", "drag", "weather", "notes", "terminal"]; Component { DashboardPanelSettings {} } }
             }
 
             Page {
@@ -499,7 +519,7 @@ QtObject {
                 icon: "sports_esports"
                 status: qsTr("Auto-enable rules and performance overrides")
                 description: qsTr("Performance mode, window rule targets, and GPU profile boosts")
-                keywords: ["hyprland overrides", "performance", "games", "game mode"]
+                keywords: ["desktop effects", "performance", "games", "game mode"]
                 component: Component { GameModePage {} }
 
                 SubPage { key: "gameModeTargets"; label: qsTr("Auto-enable rules"); keywords: ["game mode", "rules", "target windows"]; Component { GameModeTargetsPage {} } }
@@ -512,8 +532,18 @@ QtObject {
             key: "system"
             label: qsTr("System")
             icon: "settings_suggest"
-            description: qsTr("Session, language, accessibility, storage")
+            description: qsTr("Session, health, language, accessibility, storage")
             defaultPage: "session"
+
+            Page {
+                key: "shellHealth"
+                label: qsTr("Shell health")
+                icon: "health_and_safety"
+                status: qsTr("Overall health, one-click fixes, recovery, and checks by area")
+                description: qsTr("See the shell's health at a glance, fix issues with one click or open where they belong, and understand restarts, safe mode, and config problems")
+                keywords: ["doctor", "check", "checks", "fix", "diagnose", "crash", "recovery", "safe mode", "diagnostics", "health", "report", "log", "dashboard", "repair", "config"]
+                component: Component { ShellHealthPage {} }
+            }
 
             Page {
                 key: "session"
@@ -564,6 +594,7 @@ QtObject {
                 keywords: ["hardware", "specs", "cpu", "ram", "caelestia", "quickshell", "release", "uninstall"]
                 component: Component { AboutPage {} }
             }
+
         },
 
         Category {
@@ -644,6 +675,13 @@ QtObject {
                 description: qsTr("Caelestia shell plugins and extensions")
                 keywords: ["extensions", "addons", "plugins"]
                 component: Component { PluginsPage {} }
+
+                SubPage {
+                    key: "pluginDetail"
+                    label: qsTr("Plugin")
+                    keywords: ["plugin", "extension", "capabilities", "permissions"]
+                    component: Component { PluginDetailPage {} }
+                }
             }
         }
     ]

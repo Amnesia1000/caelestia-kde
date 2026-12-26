@@ -93,6 +93,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Open at OS logo")
+                enabled: Config.launcher.enabled
                 subtext: qsTr("Open the launcher anchored to the OS logo button position")
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "openAtOsLogo" })
                 checked: root.cfg.openAtOsLogo
@@ -100,6 +101,7 @@ PageBase {
             }
 
             SelectRow {
+                enabled: Config.launcher.enabled
                 label: qsTr("Launcher style")
                 subtext: qsTr("Modern adds an avatar header, sort controls and a power menu at the top")
                 active: root.styleItems.find(item => item.value === Style.launcherStyle) ?? root.styleItems[0]
@@ -110,7 +112,7 @@ PageBase {
             NavRow {
                 icon: "account_circle"
                 label: qsTr("Custom avatar")
-                enabled: Style.launcherStyle === "modern"
+                enabled: Config.launcher.enabled && Style.launcherStyle === "modern"
                 opacity: enabled ? 1 : 0.4
                 status: Style.avatarPath !== "" ? Style.avatarPath : (enabled ? qsTr("Using your profile picture") : qsTr("Only used by the modern launcher style"))
                 onClicked: customAvatarDialog.open()
@@ -129,6 +131,7 @@ PageBase {
 
             NavRow {
                 visible: Style.avatarPath !== ""
+                enabled: Config.launcher.enabled
                 icon: "restart_alt"
                 label: qsTr("Reset custom avatar")
                 status: qsTr("Go back to your profile picture")
@@ -228,6 +231,7 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Show on hover")
+                enabled: Config.launcher.enabled
                 subtext: qsTr("Reveal when the cursor reaches the screen edge")
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showOnHover" })
                 checked: root.cfg.showOnHover
@@ -237,6 +241,8 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Display")
+            enabled: Config.launcher.enabled
+            disabledReason: qsTr("Turn on Enabled above to change these.")
 
             ToggleRow {
                 text: qsTr("Browse apps when search is empty")
@@ -249,9 +255,9 @@ PageBase {
             ToggleRow {
                 text: qsTr("Search the system with KRunner")
                 subtext: qsTr("See system-wide results without typing >search.")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "krunnerInSearch" })
-                checked: root.cfg.krunnerInSearch
-                onToggled: root.cfg.krunnerInSearch = checked
+                reset: ({ node: GlobalConfig.launcher, setting: "krunnerInSearch" })
+                checked: GlobalConfig.launcher.krunnerInSearch
+                onToggled: GlobalConfig.launcher.krunnerInSearch = checked
             }
 
             SelectRow {
@@ -301,6 +307,8 @@ PageBase {
             StepperRow {
                 label: qsTr("Hover trigger depth")
                 subtext: qsTr("Distance in from the screen edge that opens the launcher")
+                enabled: root.cfg.showOnHover
+                opacity: enabled ? 1 : 0.5
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "hoverThickness" })
                 value: root.cfg.hoverThickness
                 from: 1
@@ -312,6 +320,8 @@ PageBase {
             StepperRow {
                 label: qsTr("Hover trigger width")
                 subtext: qsTr("How much of the bottom edge opens the launcher, as a percentage of its width")
+                enabled: root.cfg.showOnHover
+                opacity: enabled ? 1 : 0.5
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "hoverWidth" })
                 value: root.cfg.hoverWidth
                 from: 10
@@ -334,60 +344,64 @@ PageBase {
 
         SettingsSection {
             title: qsTr("Behavior")
+            enabled: Config.launcher.enabled
+            disabledReason: qsTr("Turn on Enabled above to change these.")
 
             ToggleRow {
                 text: qsTr("Vim keybinds")
                 subtext: qsTr("Navigate results with Ctrl+hjkl")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "vimKeybinds" })
-                checked: root.cfg.vimKeybinds
-                onToggled: root.cfg.vimKeybinds = checked
+                reset: ({ node: GlobalConfig.launcher, setting: "vimKeybinds" })
+                checked: GlobalConfig.launcher.vimKeybinds
+                onToggled: GlobalConfig.launcher.vimKeybinds = checked
             }
 
             ToggleRow {
                 text: qsTr("Enable dangerous actions")
                 subtext: qsTr("Allow actions that shut down or log out")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "enableDangerousActions" })
-                checked: root.cfg.enableDangerousActions
-                onToggled: root.cfg.enableDangerousActions = checked
+                reset: ({ node: GlobalConfig.launcher, setting: "enableDangerousActions" })
+                checked: GlobalConfig.launcher.enableDangerousActions
+                onToggled: GlobalConfig.launcher.enableDangerousActions = checked
             }
         }
 
         SettingsSection {
             title: qsTr("Fuzzy search")
+            enabled: Config.launcher.enabled
+            disabledReason: qsTr("Turn on Enabled above to change these.")
 
             ToggleRow {
                 text: qsTr("Apps")
-                reset: ({ node: root.cfg.useFuzzy, setting: "apps" })
-                checked: root.cfg.useFuzzy.apps
-                onToggled: root.cfg.useFuzzy.apps = checked
+                reset: ({ node: GlobalConfig.launcher.useFuzzy, setting: "apps" })
+                checked: GlobalConfig.launcher.useFuzzy.apps
+                onToggled: GlobalConfig.launcher.useFuzzy.apps = checked
             }
 
             ToggleRow {
                 text: qsTr("Actions")
-                reset: ({ node: root.cfg.useFuzzy, setting: "actions" })
-                checked: root.cfg.useFuzzy.actions
-                onToggled: root.cfg.useFuzzy.actions = checked
+                reset: ({ node: GlobalConfig.launcher.useFuzzy, setting: "actions" })
+                checked: GlobalConfig.launcher.useFuzzy.actions
+                onToggled: GlobalConfig.launcher.useFuzzy.actions = checked
             }
 
             ToggleRow {
                 text: qsTr("Schemes")
-                reset: ({ node: root.cfg.useFuzzy, setting: "schemes" })
-                checked: root.cfg.useFuzzy.schemes
-                onToggled: root.cfg.useFuzzy.schemes = checked
+                reset: ({ node: GlobalConfig.launcher.useFuzzy, setting: "schemes" })
+                checked: GlobalConfig.launcher.useFuzzy.schemes
+                onToggled: GlobalConfig.launcher.useFuzzy.schemes = checked
             }
 
             ToggleRow {
                 text: qsTr("Variants")
-                reset: ({ node: root.cfg.useFuzzy, setting: "variants" })
-                checked: root.cfg.useFuzzy.variants
-                onToggled: root.cfg.useFuzzy.variants = checked
+                reset: ({ node: GlobalConfig.launcher.useFuzzy, setting: "variants" })
+                checked: GlobalConfig.launcher.useFuzzy.variants
+                onToggled: GlobalConfig.launcher.useFuzzy.variants = checked
             }
 
             ToggleRow {
                 text: qsTr("Wallpapers")
-                reset: ({ node: root.cfg.useFuzzy, setting: "wallpapers" })
-                checked: root.cfg.useFuzzy.wallpapers
-                onToggled: root.cfg.useFuzzy.wallpapers = checked
+                reset: ({ node: GlobalConfig.launcher.useFuzzy, setting: "wallpapers" })
+                checked: GlobalConfig.launcher.useFuzzy.wallpapers
+                onToggled: GlobalConfig.launcher.useFuzzy.wallpapers = checked
             }
         }
     }

@@ -1,16 +1,33 @@
 pragma Singleton
 
 import QtQuick
+import QtCore
 import Quickshell
-import Quickshell.Io
 import Caelestia.Config
 import Caelestia.Images
 
 Singleton {
     id: root
 
-    property bool hasSystemdCat: false
-    property bool hasApp2Unit: false
+    readonly property bool hasSystemdCat: root.commandExists("systemd-cat")
+    readonly property bool hasApp2Unit: root.commandExists("app2unit")
+    readonly property bool hasConfiguredTerminal: root.commandExists(GlobalConfig.general.apps.terminal.length > 0 ? GlobalConfig.general.apps.terminal[0] : "")
+    readonly property bool hasKonsole: root.commandExists("konsole")
+
+    readonly property list<string> terminalCommand: root.hasConfiguredTerminal ? GlobalConfig.general.apps.terminal : ["konsole"]
+    readonly property bool terminalAvailable: root.hasConfiguredTerminal || root.hasKonsole
+    // app2unit 1.5.2 fails to split its built-in APP2UNIT_SLICES default when the variable
+    // is unset, warning on every launch (fixed in 1.5.3). Supplying the choices ourselves
+    // skips that path; the list is also accepted by older app2unit releases.
+    readonly property string app2unitSlices: root.app2unitSlicesOrDefault(Quickshell.env("APP2UNIT_SLICES") || "")
+
+    function commandExists(name: string): bool {
+        return !!name && StandardPaths.findExecutable(name).toString() !== "";
+    }
+
+    function app2unitSlicesOrDefault(configured: string): string {
+        return configured || "a=app.slice b=background.slice s=session.slice";
+    }
 
     function wrap(command: list<string>): list<string> {
         if (command.length === 0)
@@ -18,9 +35,10 @@ Singleton {
 
         if (root.hasApp2Unit) {
             const appName = command[0].split('/').pop();
+            const runner = ["env", `APP2UNIT_SLICES=${root.app2unitSlices}`, "app2unit", "-a", appName, "--"];
             if (root.hasSystemdCat)
-                return ["app2unit", "-a", appName, "--", "systemd-cat", "--", ...command];
-            return ["app2unit", "-a", appName, "--", ...command];
+                return [...runner, "systemd-cat", "--", ...command];
+            return [...runner, ...command];
         }
 
         if (root.hasSystemdCat)
@@ -59,15 +77,45 @@ Singleton {
         root.exec(["systemsettings", name]);
     }
 
-    function terminalCommand(command: list<string>): list<string> {
-        return [...GlobalConfig.general.apps.terminal, `${Quickshell.shellDir}/assets/wrap_term_launch.sh`, ...command];
+    function isValidKcmName(name: string): bool {
+        return /^[A-Za-z0-9_-]+$/.test(name);
+    }
+
+    function effectKcmAvailable(name: string): bool {
+        if (!root.isValidKcmName(name))
+            return false;
+        const roots = ["/usr/lib/qt6/plugins", "/usr/lib64/qt6/plugins", "/usr/local/lib/qt6/plugins", "/usr/local/lib64/qt6/plugins", "/usr/lib/x86_64-linux-gnu/qt6/plugins", "/usr/lib/aarch64-linux-gnu/qt6/plugins", "/usr/lib/arm-linux-gnueabihf/qt6/plugins"];
+        return roots.some(r => IUtils.fileExists(`${r}/kwin/effects/configs/${name}.so`));
+    }
+
+    function effectKcm(name: string): void {
+        if (!root.isValidKcmName(name))
+            return;
+        root.exec(["kcmshell6", `kwin/effects/configs/${name}`]);
+    }
+
+    function wrappedTerminalCommand(command: list<string>): list<string> {
+        return root.terminalCommandFor([`${Quickshell.shellDir}/assets/wrap_term_launch.sh`, ...command]);
     }
 
     function launchInTerminal(command: list<string>, workingDirectory: string): void {
         Quickshell.execDetached({
-            command: root.wrap(root.terminalCommand(command)),
+            command: root.wrap(root.wrappedTerminalCommand(command)),
             workingDirectory: workingDirectory
         });
+    }
+
+    /// konsole only takes the command after -e; every other terminal takes it directly.
+    function terminalCommandFor(command: list<string>): list<string> {
+        const exe = root.terminalCommand.length > 0 ? root.terminalCommand[0].split("/").pop() : "";
+        return exe === "konsole" ? [...root.terminalCommand, "-e", ...command] : [...root.terminalCommand, ...command];
+    }
+
+    /// Runs a command in a terminal that stays open afterwards, so what it printed can be
+    /// read. The updater needs this: it may ask for a password, and it reports progress.
+    function runHeldInTerminal(command: list<string>): void {
+        const hold = '"$@"; s=$?; printf "\\n[exited with status %s] Press Enter to close..." "$s"; read -r _';
+        root.exec(root.terminalCommandFor(["sh", "-c", hold, "sh", ...command]));
     }
 
     function launchEntry(entry: DesktopEntry): void {
@@ -78,16 +126,5 @@ Singleton {
                 command: root.wrap(entry.command),
                 workingDirectory: entry.workingDirectory
             });
-    }
-
-    Process {
-        running: true
-        command: ["sh", "-c", "command -v systemd-cat >/dev/null 2>&1 && echo cat; command -v app2unit >/dev/null 2>&1 && echo unit"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                root.hasSystemdCat = text.includes("cat");
-                root.hasApp2Unit = text.includes("unit");
-            }
-        }
     }
 }

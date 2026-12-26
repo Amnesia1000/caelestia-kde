@@ -67,6 +67,11 @@ Scope {
         { name: "krohnkiteToggleDock", description: QT_TR_NOOP("Toggle dock support"), action: "KrohnkitetoggleDock", key: "" },
     ]
 
+    function _windowSwitcherEnabledHere(): bool {
+        const screenName = Kwin.cursorOutputName() || Kwin.focusedMonitor?.name || "";
+        return screenName ? GlobalConfig.forScreen(screenName).tabSwitch.enabled : GlobalConfig.tabSwitch.enabled;
+    }
+
     Component.onCompleted: {
         let _ = KeybindsModel;
         Logger.mark("shortcuts-ready");
@@ -254,19 +259,14 @@ Scope {
     }
 
     Connections {
-        function onModifierReleased(): void {
-            if (Windows.isSwitching && Visibilities.launcherMode === "windows") {
-                const switcherKey = (typeof KeybindsModel !== "undefined" && KeybindsModel.getKey("windowSwitcher")) || "Alt+Tab";
-                if (!CUtils.isShortcutModifierPressed(switcherKey)) {
-                    Windows.focusSelectedWindow();
-                    Visibilities.closeLauncher();
-                }
-            }
-        }
+        function onAltPressedChanged(pressed: bool): void { Windows.modifierChanged("alt", pressed); }
+        function onCtrlPressedChanged(pressed: bool): void { Windows.modifierChanged("ctrl", pressed); }
+        function onMetaPressedChanged(pressed: bool): void { Windows.modifierChanged("meta", pressed); }
+        function onShiftPressedChanged(pressed: bool): void { Windows.modifierChanged("shift", pressed); }
+        function onModifierReleased(): void { Windows.release(); }
 
         target: CUtils
     }
-
 
     // qmllint disable unresolved-type
     CustomShortcut {
@@ -275,19 +275,8 @@ Scope {
         description: qsTr("Open window switcher")
         enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
         onPressed: {
-            const screenName = Kwin.cursorOutputName() || Kwin.focusedMonitor?.name || "";
-            const enabledHere = screenName ? GlobalConfig.forScreen(screenName).tabSwitch.enabled : GlobalConfig.tabSwitch.enabled;
-            if (!enabledHere)
-                return;
-            if (Windows.isSwitching && Visibilities.launcherMode === "windows") {
-                Windows.triggerCycleNext();
-            } else {
-                Windows.isSwitching = true;
-                Windows.updateItems();
-                Windows.selectedIndex = (Windows.items.length > 1) ? 1 : 0;
-                Windows.refreshHighlight();
-                Visibilities.openLauncher("windows");
-            }
+            if (root._windowSwitcherEnabledHere())
+                Windows.start("default", 1, KeybindsModel.getKey(name), false);
         }
     }
     // qmllint disable unresolved-type
@@ -297,19 +286,30 @@ Scope {
         description: qsTr("Open window switcher (reverse)")
         enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
         onPressed: {
-            const screenName = Kwin.cursorOutputName() || Kwin.focusedMonitor?.name || "";
-            const enabledHere = screenName ? GlobalConfig.forScreen(screenName).tabSwitch.enabled : GlobalConfig.tabSwitch.enabled;
-            if (!enabledHere)
-                return;
-            if (Windows.isSwitching && Visibilities.launcherMode === "windows") {
-                Windows.triggerCyclePrev();
-            } else {
-                Windows.isSwitching = true;
-                Windows.updateItems();
-                Windows.selectedIndex = (Windows.items.length > 1) ? Windows.items.length - 1 : 0;
-                Windows.refreshHighlight();
-                Visibilities.openLauncher("windows");
-            }
+            if (root._windowSwitcherEnabledHere())
+                Windows.start("default", -1, KeybindsModel.getKey(name), false);
+        }
+    }
+    // qmllint disable unresolved-type
+    CustomShortcut {
+        // qmllint enable unresolved-type
+        name: "windowSwitcherCurrentApp"
+        description: qsTr("Switch windows of the current application")
+        enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
+        onPressed: {
+            if (root._windowSwitcherEnabledHere())
+                Windows.start("currentApp", 1, KeybindsModel.getKey(name), false);
+        }
+    }
+    // qmllint disable unresolved-type
+    CustomShortcut {
+        // qmllint enable unresolved-type
+        name: "windowSwitcherApplications"
+        description: qsTr("Switch applications")
+        enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
+        onPressed: {
+            if (root._windowSwitcherEnabledHere())
+                Windows.start("applications", 1, KeybindsModel.getKey(name), false);
         }
     }
     // qmllint disable unresolved-type
@@ -341,7 +341,7 @@ Scope {
         onPressed: Visibilities.toggleLauncher("keybinds")
     }
     CustomShortcut {
-        name: "foot"
+        name: "terminal"
         description: qsTr("Launch Terminal")
         onPressed: Launch.exec([...GlobalConfig.general.apps.terminal])
     }

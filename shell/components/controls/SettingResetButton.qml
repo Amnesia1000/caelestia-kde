@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.components.controls
+import "settingvalue.js" as SettingValue
 
 IconButton {
     id: root
@@ -29,12 +30,8 @@ IconButton {
             return false;
         if (!root.isCustom && root.options.perScreen)
             return Boolean(root.options.node.overrides && root.options.node.overrides.includes(root.options.setting));
-        if (typeof root.current === "number" && typeof root.fallback === "number")
-            return Math.abs(root.current - root.fallback) > 0.005;
-        return root.current !== root.fallback;
+        return !SettingValue.same(root.current, root.fallback);
     }
-
-    property bool latched: false
 
     function reset(): void {
         if (!root.active)
@@ -44,19 +41,12 @@ IconButton {
         } else {
             root.options.node.resetOption(root.options.setting);
         }
-        root.latched = false;
-    }
-
-    onOptionsChanged: root.latched = root.dirty
-    onDirtyChanged: {
-        if (root.dirty)
-            root.latched = true;
     }
 
     visible: root.active
-    opacity: root.dirty || root.latched ? 1 : 0
-    activeFocusOnTab: root.dirty || root.latched
-    disabled: !(root.dirty || root.latched)
+    opacity: root.dirty ? 1 : 0
+    activeFocusOnTab: root.dirty
+    disabled: !root.dirty
     icon: "restore"
     Accessible.name: qsTr("Reset to default")
     type: IconButton.Text

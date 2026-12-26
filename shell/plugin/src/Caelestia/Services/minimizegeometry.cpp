@@ -1,31 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "minimizegeometry.hpp"
 
-#include <qpa/qplatformnativeinterface.h>
-
-#include <QGuiApplication>
 #include <QQuickWindow>
-#include <QWindow>
 
 #include "plasmawindows.hpp"
+#include "waylandsurface.hpp"
 
 namespace caelestia::services {
-
-namespace {
-
-wl_surface* surfaceFor(QWindow* window) {
-    if (!window || !window->handle()) {
-        return nullptr;
-    }
-
-    auto* native = QGuiApplication::platformNativeInterface();
-    if (!native) {
-        return nullptr;
-    }
-    return static_cast<wl_surface*>(native->nativeResourceForWindow(QByteArrayLiteral("surface"), window));
-}
-
-} // namespace
 
 MinimizeGeometry::MinimizeGeometry(QObject* parent)
     : QObject(parent) {
@@ -56,7 +37,7 @@ void MinimizeGeometry::setGeometry(QQuickItem* anchor, const QString& uuid, int 
         return;
     }
 
-    const quintptr surfaceKey = reinterpret_cast<quintptr>(surface);
+    const auto surfaceKey = reinterpret_cast<quintptr>(surface);
     if (win && !m_watchedWindows.contains(win)) {
         m_watchedWindows.insert(win);
         connect(win, &QWindow::visibleChanged, this, [this, win, surfaceKey](bool visible) {
@@ -66,7 +47,7 @@ void MinimizeGeometry::setGeometry(QQuickItem* anchor, const QString& uuid, int 
                 purgeSurface(surfaceKey);
             }
         });
-        connect(win, &QObject::destroyed, this, [this, win, surfaceKey]() {
+        connect(win, &QObject::destroyed, this, [this, win, surfaceKey] {
             m_watchedWindows.remove(win);
             purgeSurface(surfaceKey);
         });

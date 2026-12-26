@@ -88,7 +88,7 @@ StyledRect {
 
         anchors.fill: parent
         hoverEnabled: true
-        cursorShape: root.expanded && body.hoveredLink ? Qt.PointingHandCursor : pressed ? Qt.ClosedHandCursor : undefined
+        cursorShape: root.expanded && body.hoveredLink ? Qt.PointingHandCursor : pressed ? Qt.ClosedHandCursor : GlobalConfig.notifs.actionOnClick ? Qt.PointingHandCursor : undefined
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton
         preventStealing: true
 
@@ -544,7 +544,7 @@ StyledRect {
                             inactiveColour: "transparent"
                             inactiveOnColour: root.isCritical ? Colours.palette.m3onSecondary : Colours.palette.m3onSurface
                             text: modelData.text
-                            onClicked: modelData.invoke()
+                            onClicked: root.modelData?.invokeAction(modelData)
 
                             label.horizontalAlignment: Text.AlignLeft
                             label.anchors.left: left

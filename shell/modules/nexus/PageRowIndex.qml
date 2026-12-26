@@ -273,13 +273,6 @@ QtObject {
             subPage: "appearance"
         },
         {
-            label: qsTr("Blur corner quality"),
-            description: qsTr("Higher values cost frames"),
-            section: qsTr("Theme & Effects"),
-            pageIdx: 0,
-            subPage: "appearance"
-        },
-        {
             label: qsTr("Animations"),
             description: qsTr("Animate the shell's surfaces as they open, move and close"),
             section: qsTr("Theme & Effects"),
@@ -321,7 +314,13 @@ QtObject {
         },
         {
             label: qsTr("Corner radius scale"),
-            description: qsTr("Multiplies the shell's corner rounding"),
+            description: qsTr("Multiplies the shell and window corner rounding"),
+            section: qsTr("Theme & Effects"),
+            pageIdx: 0,
+            subPage: "appearance"
+        },
+        {
+            label: qsTr("Window Corners"),
             section: qsTr("Theme & Effects"),
             pageIdx: 0,
             subPage: "appearance"
@@ -896,7 +895,15 @@ QtObject {
             subPage: "barTray"
         },
         {
+            label: qsTr("Collapse extra icons into the box"),
+            description: qsTr("Icons marked In box wait in the tray box. When off, every shown icon stays on the bar."),
+            section: qsTr("Tray"),
+            pageIdx: 2,
+            subPage: "barTray"
+        },
+        {
             label: qsTr("Background"),
+            description: qsTr("Draw a pill behind the tray box and its icons"),
             section: qsTr("Tray"),
             pageIdx: 2,
             subPage: "barTray"
@@ -908,14 +915,7 @@ QtObject {
             subPage: "barTray"
         },
         {
-            label: qsTr("Compact"),
-            section: qsTr("Tray"),
-            pageIdx: 2,
-            subPage: "barTray"
-        },
-        {
             label: qsTr("Popout on hover"),
-            description: qsTr("Show the tray menu popout when hovering"),
             section: qsTr("Tray"),
             pageIdx: 2,
             subPage: "barTray"
@@ -1080,38 +1080,11 @@ QtObject {
             subPage: "clipboard"
         },
         {
-            label: qsTr("Enabled"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Show on hover"),
-            description: qsTr("Reveal when the cursor reaches the screen edge"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Hover trigger depth"),
-            description: qsTr("Distance in from the screen edge that opens the dashboard"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Hover trigger width"),
-            description: qsTr("How much of the top edge opens the dashboard, as a percentage of its width"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
-        },
-        {
-            label: qsTr("Drag threshold"),
-            description: qsTr("Pixels dragged before the dashboard opens"),
-            section: qsTr("Dashboard"),
-            pageIdx: 2,
-            subPage: "dashboard"
+            label: qsTr("Size"),
+            description: qsTr("In pixels; a theme uses its nearest available size"),
+            section: qsTr("Cursor"),
+            pageIdx: 0,
+            subPage: "cursor"
         },
         {
             label: qsTr("Enable Tab"),
@@ -1211,22 +1184,50 @@ QtObject {
             subPage: "dashboard"
         },
         {
-            label: qsTr("Weather"),
-            section: qsTr("Dashboard"),
+            label: qsTr("Show on hover"),
+            description: qsTr("Reveal when the cursor reaches the screen edge"),
+            section: qsTr("Dashboard settings"),
             pageIdx: 2,
-            subPage: "dashboard"
+            subPage: "dashboardSettings"
+        },
+        {
+            label: qsTr("Hover trigger depth"),
+            description: qsTr("Distance in from the screen edge that opens the dashboard"),
+            section: qsTr("Dashboard settings"),
+            pageIdx: 2,
+            subPage: "dashboardSettings"
+        },
+        {
+            label: qsTr("Hover trigger width"),
+            description: qsTr("How much of the top edge opens the dashboard, as a percentage of its width"),
+            section: qsTr("Dashboard settings"),
+            pageIdx: 2,
+            subPage: "dashboardSettings"
+        },
+        {
+            label: qsTr("Drag threshold"),
+            description: qsTr("Pixels dragged before the dashboard opens"),
+            section: qsTr("Dashboard settings"),
+            pageIdx: 2,
+            subPage: "dashboardSettings"
+        },
+        {
+            label: qsTr("Weather"),
+            section: qsTr("Dashboard settings"),
+            pageIdx: 2,
+            subPage: "dashboardSettings"
         },
         {
             label: qsTr("Notes"),
-            section: qsTr("Dashboard"),
+            section: qsTr("Dashboard settings"),
             pageIdx: 2,
-            subPage: "dashboard"
+            subPage: "dashboardSettings"
         },
         {
             label: qsTr("Terminal"),
-            section: qsTr("Dashboard"),
+            section: qsTr("Dashboard settings"),
             pageIdx: 2,
-            subPage: "dashboard"
+            subPage: "dashboardSettings"
         },
         {
             label: qsTr("Invert colors"),
@@ -1358,6 +1359,34 @@ QtObject {
             subPage: "desktop"
         },
         {
+            label: qsTr("Projection"),
+            description: qsTr("Extend the desktop, show the same picture on every screen, or use one screen"),
+            section: qsTr("Displays"),
+            pageIdx: 3,
+            subPage: "displays"
+        },
+        {
+            label: qsTr("Lock screen display"),
+            description: qsTr("Show the lock screen on one screen and leave the others frosted"),
+            section: qsTr("Displays"),
+            pageIdx: 3,
+            subPage: "displays"
+        },
+        {
+            label: qsTr("Remember window locations"),
+            description: qsTr("Put windows back where they were when the same screens reconnect"),
+            section: qsTr("Displays"),
+            pageIdx: 3,
+            subPage: "displays"
+        },
+        {
+            label: qsTr("Minimize windows on disconnect"),
+            description: qsTr("Hide windows that were on a screen when that screen goes away"),
+            section: qsTr("Displays"),
+            pageIdx: 3,
+            subPage: "displays"
+        },
+        {
             label: qsTr("Enabled"),
             section: qsTr("Displays"),
             pageIdx: 3,
@@ -1386,6 +1415,41 @@ QtObject {
         {
             label: qsTr("HDR"),
             description: qsTr("High dynamic range, and the wide color gamut that goes with it"),
+            section: qsTr("Displays"),
+            pageIdx: 3,
+            subPage: "displays"
+        },
+        {
+            label: qsTr("Primary display"),
+            description: qsTr("Where new windows and the shell open by default"),
+            section: qsTr("Displays"),
+            pageIdx: 3,
+            subPage: "displays"
+        },
+        {
+            label: qsTr("Mirror"),
+            description: qsTr("Show the same picture as another screen"),
+            section: qsTr("Displays"),
+            pageIdx: 3,
+            subPage: "displays"
+        },
+        {
+            label: qsTr("Variable refresh rate"),
+            description: qsTr("Follow the game's frame rate instead of a fixed refresh"),
+            section: qsTr("Displays"),
+            pageIdx: 3,
+            subPage: "displays"
+        },
+        {
+            label: qsTr("RGB range"),
+            description: qsTr("Automatic, full or limited color levels"),
+            section: qsTr("Displays"),
+            pageIdx: 3,
+            subPage: "displays"
+        },
+        {
+            label: qsTr("Color profile"),
+            description: qsTr("Path to an ICC profile, or empty to use the display default"),
             section: qsTr("Displays"),
             pageIdx: 3,
             subPage: "displays"
@@ -1484,6 +1548,12 @@ QtObject {
         },
         {
             label: qsTr("Show labels"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
+            label: qsTr("Only show label for opened apps"),
             section: qsTr("Dock"),
             pageIdx: 2,
             subPage: "dockPanel"
@@ -1661,36 +1731,6 @@ QtObject {
         {
             label: qsTr("Target windows"),
             description: qsTr("Add or remove auto-enable targets"),
-            section: qsTr("Game Mode"),
-            pageIdx: 4,
-            subPage: "gameMode"
-        },
-        {
-            label: qsTr("Disable animations"),
-            section: qsTr("Game Mode"),
-            pageIdx: 4,
-            subPage: "gameMode"
-        },
-        {
-            label: qsTr("Disable blur"),
-            section: qsTr("Game Mode"),
-            pageIdx: 4,
-            subPage: "gameMode"
-        },
-        {
-            label: qsTr("Disable gaps and rounding"),
-            section: qsTr("Game Mode"),
-            pageIdx: 4,
-            subPage: "gameMode"
-        },
-        {
-            label: qsTr("Disable shadows"),
-            section: qsTr("Game Mode"),
-            pageIdx: 4,
-            subPage: "gameMode"
-        },
-        {
-            label: qsTr("Disable window transparency"),
             section: qsTr("Game Mode"),
             pageIdx: 4,
             subPage: "gameMode"
@@ -2146,6 +2186,33 @@ QtObject {
             subPage: "lockScreen"
         },
         {
+            label: qsTr("Face unlock"),
+            section: qsTr("Lock Screen"),
+            pageIdx: 0,
+            subPage: "lockScreen"
+        },
+        {
+            label: qsTr("Face authentication provider"),
+            description: qsTr("Which face recognition tool to use"),
+            section: qsTr("Lock Screen"),
+            pageIdx: 0,
+            subPage: "lockScreen"
+        },
+        {
+            label: qsTr("Face authentication attempts"),
+            description: qsTr("Tries before falling back to password"),
+            section: qsTr("Lock Screen"),
+            pageIdx: 0,
+            subPage: "lockScreen"
+        },
+        {
+            label: qsTr("Face unlock on wake"),
+            description: qsTr("Start face authentication after resuming from sleep"),
+            section: qsTr("Lock Screen"),
+            pageIdx: 0,
+            subPage: "lockScreen"
+        },
+        {
             label: qsTr("Lock screen transitions"),
             description: qsTr("Animate when locking and unlocking"),
             section: qsTr("Lock Screen"),
@@ -2162,13 +2229,6 @@ QtObject {
         {
             label: qsTr("Rotate profile picture shape"),
             description: qsTr("Continuously rotate the profile picture shape"),
-            section: qsTr("Lock Screen"),
-            pageIdx: 0,
-            subPage: "lockScreen"
-        },
-        {
-            label: qsTr("Lock on startup"),
-            description: qsTr("Lock the session shortly after logging in"),
             section: qsTr("Lock Screen"),
             pageIdx: 0,
             subPage: "lockScreen"
@@ -2561,6 +2621,12 @@ QtObject {
             subPage: "overview"
         },
         {
+            label: qsTr("Overview blur intensity"),
+            section: qsTr("Overview"),
+            pageIdx: 1,
+            subPage: "overview"
+        },
+        {
             label: qsTr("Ambient color mode"),
             section: qsTr("Overview"),
             pageIdx: 1,
@@ -2608,10 +2674,11 @@ QtObject {
             subPage: "overview"
         },
         {
-            label: qsTr("Git URL"),
-            section: qsTr("Plugins"),
-            pageIdx: 8,
-            subPage: "plugins"
+            label: qsTr("Only run widgets when the desktop is visible"),
+            description: qsTr("Pause desktop widgets and background effects while a maximized or fullscreen window covers the desktop"),
+            section: qsTr("Performance"),
+            pageIdx: 0,
+            subPage: "performance"
         },
         {
             label: qsTr("Quick Share"),
@@ -2761,8 +2828,8 @@ QtObject {
             subPage: "session"
         },
         {
-            label: qsTr("Media speed"),
-            description: qsTr("Playback speed multiplier for animated session media"),
+            label: qsTr("Animation speed"),
+            description: qsTr("Playback speed multiplier for the session animation"),
             section: qsTr("Session"),
             pageIdx: 5,
             subPage: "session"
@@ -2902,8 +2969,59 @@ QtObject {
             subPage: "tabSwitcher"
         },
         {
-            label: qsTr("Filter by current desktop"),
-            description: qsTr("Only show windows belonging to the active virtual desktop"),
+            label: qsTr("Current application"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Applications only"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Switch when the shortcut is released"),
+            description: qsTr("Turn off to keep the switcher open until you press Enter or click a window."),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Start on the next window"),
+            description: qsTr("Skip the current window when possible."),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Delay in milliseconds"),
+            description: qsTr("A quick tap can switch windows before the panel opens."),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Selection on hover"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("H, J, K, and L navigation"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Enable window search"),
+            description: qsTr("Type to search, or press Ctrl+F to open search."),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Show search when opening"),
             section: qsTr("Window Switcher"),
             pageIdx: 2,
             subPage: "tabSwitcher"
@@ -2916,8 +3034,28 @@ QtObject {
             subPage: "tabSwitcher"
         },
         {
-            label: qsTr("Layout"),
-            description: qsTr("Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position"),
+            label: qsTr("Window order"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Show one entry per application"),
+            description: qsTr("Each entry switches to the most recently focused matching window."),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Filter by current desktop"),
+            description: qsTr("Only show windows belonging to the active virtual desktop"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Show windows from all screens"),
+            description: qsTr("Include windows from all connected monitors"),
             section: qsTr("Window Switcher"),
             pageIdx: 2,
             subPage: "tabSwitcher"
@@ -2930,8 +3068,77 @@ QtObject {
             subPage: "tabSwitcher"
         },
         {
-            label: qsTr("Show windows from all screens"),
-            description: qsTr("Include windows from all connected monitors"),
+            label: qsTr("Place minimized windows last"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Include fullscreen windows"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Layout"),
+            description: qsTr("Use a scrolling carousel, a grid of previews, or compact application icons."),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Tile size as a percentage"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Grid columns"),
+            description: qsTr("Use 0 to choose the column count automatically."),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Live window previews"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Window titles"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Include application names in titles"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Window controls"),
+            description: qsTr("You can also use Ctrl+Shift+W to close, Ctrl+Shift+M to minimize or restore, and Ctrl+Shift+F to toggle fullscreen."),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Show on"),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Screen connector"),
+            description: qsTr("Use a connector name such as DP-1. If it is unavailable, the switcher follows the pointer."),
+            section: qsTr("Window Switcher"),
+            pageIdx: 2,
+            subPage: "tabSwitcher"
+        },
+        {
+            label: qsTr("Center the carousel"),
             section: qsTr("Window Switcher"),
             pageIdx: 2,
             subPage: "tabSwitcher"
@@ -3070,7 +3277,6 @@ QtObject {
         },
         {
             label: qsTr("Show on hover"),
-            description: qsTr("Reveal the bar when the cursor reaches the screen edge"),
             section: qsTr("Taskbar"),
             pageIdx: 2,
             subPage: "taskbar"
@@ -3338,14 +3544,15 @@ QtObject {
             subPage: "updates"
         },
         {
-            label: qsTr("System packages"),
-            description: qsTr("Also notify about distribution and Flatpak updates. Turn off if your system already does"),
+            label: qsTr("Wait before offering a release"),
+            description: qsTr("A new release is offered once it has settled"),
             section: qsTr("Updates"),
             pageIdx: 7,
             subPage: "updates"
         },
         {
-            label: qsTr("Backup folder"),
+            label: qsTr("System packages"),
+            description: qsTr("Also notify about distribution and Flatpak updates. Turn off if your system already does"),
             section: qsTr("Updates"),
             pageIdx: 7,
             subPage: "updates"
@@ -3408,13 +3615,6 @@ QtObject {
         {
             label: qsTr("Quick Toggles"),
             description: qsTr("Show the Quick Toggles card"),
-            section: qsTr("Quick toggle panel"),
-            pageIdx: 2,
-            subPage: "utilitiesPanel"
-        },
-        {
-            label: qsTr("Custom order"),
-            description: qsTr("Rearrange toggles with drag handles"),
             section: qsTr("Quick toggle panel"),
             pageIdx: 2,
             subPage: "utilitiesPanel"
@@ -3582,6 +3782,18 @@ QtObject {
             section: qsTr("Wallpaper Settings"),
             pageIdx: 0,
             subPage: "wallpaperSettings"
+        },
+        {
+            label: qsTr("Rounded window corners"),
+            section: qsTr("Window Corners"),
+            pageIdx: 0,
+            subPage: "windowCorners"
+        },
+        {
+            label: qsTr("ShapeCorners effect dialog"),
+            section: qsTr("Window Corners"),
+            pageIdx: 0,
+            subPage: "windowCorners"
         },
     ]
 }

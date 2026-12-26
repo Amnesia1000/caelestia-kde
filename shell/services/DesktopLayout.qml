@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import "../modules/background/desktopicons/LayoutEngine.js" as Engine
 import qs.utils
 
 // Persistent state of the desktop icons: where each icon sits, the virtual
@@ -373,9 +374,39 @@ Singleton {
             row: Math.max(0, rows - 2)
         }, scr);
 
+        const extras = [
+            { type: "weather", wanted: { col: 0, row: 2 } },
+            { type: "system", wanted: { col: Math.max(0, cols - 3), row: 2 } }
+        ];
+        const size = { w: 3, h: 2 };
+        const occupied = cols >= size.w && rows >= size.h ? Engine.occupancy(nextPositions, null, spansFor(nextWidgets)) : {};
+        for (const item of extras) {
+            if (cols < size.w || rows < size.h)
+                continue;
+            const cell = Engine.nearestFree(occupied, item.wanted.col, item.wanted.row, cols, rows, size);
+            if (cell.col + size.w > cols || cell.row + size.h > rows)
+                continue;
+            const id = newGroupId();
+            const key = widgetKey(id);
+            nextWidgets[id] = {
+                type: item.type,
+                size,
+                config: {}
+            };
+            nextPositions[key] = Object.assign({ col: cell.col, row: cell.row }, scr);
+            Engine.markRect(occupied, cell, size, key);
+        }
+
         widgets = nextWidgets;
         positions = nextPositions;
         scheduleSave();
+    }
+
+    function spansFor(list: var): var {
+        const out = {};
+        for (const id in list)
+            out[widgetKey(id)] = list[id].size;
+        return out;
     }
 
     function serialise(): string {

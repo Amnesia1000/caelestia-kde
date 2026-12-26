@@ -2,7 +2,7 @@
 
 The C++ plugin behind the shell's KWin integration, and the API it exposes to QML.
 
-![The Caelestia shell](../../assets/screenshots/dashboard.webp)
+![The Caelestia shell](../../assets/screenshots/desktop.webp)
 
 ## Why the plugin exists
 
@@ -16,9 +16,36 @@ The current plugin talks to KWin and Wayland in-process:
 - `KWinWorkspaceState` reads the virtual desktop manager over D-Bus and follows trackpad swipes through a `QLocalSocket` server (`caelestia-workspace-tracker`).
 - `GlobalShortcut` registers system-wide keys with `kglobalaccel` from C++.
 
+## Compiled KWin effects
+
+Two binary effects are installed into KWin's effect plugin directory, both built against
+the running KWin version and rebuilt when it changes:
+
+- `kwin_workspace_tracker`, built from `shell/kwin-effects/workspace-tracker`, exports the
+  per-output desktop state and swipe offset to the shell.
+- `kwin4_effect_shapecorners`, the upstream KDE-Rounded-Corners effect built from the pinned
+  revision in `scripts/kde-rounded-corners-revision`, rounds application windows. The shell
+  owns its configuration: `WindowRoundingBridge` writes `[Plugins]` and `[Round-Corners]` in
+  `kwinrc`, sets the active outline to `m3primary` and the inactive outline to
+  `m3outlineVariant`, follows the appearance rounding scale, keeps maximized and tiled
+  windows rounded, and leaves fullscreen windows square. While the effect is loaded the
+  bridge turns off Darkly's `RoundedCorners`, restoring its previous value when the effect
+  is disabled, fails to load, or is uninstalled. The Nexus toggle is
+  `GlobalConfig.appearance.windowRounding`.
+
 ## QML API
 
 The C++ singletons are exposed to QML as `Caelestia.*`.
+
+### DesktopPort
+
+The shell's desktop-port entry point is the `DesktopPort` singleton in the `Caelestia.Port` module. Its effects noun owns named desktop effects and their snapshot/restore:
+
+- `DesktopPort.applyEffects(token, { blur, animations })` captures the current KWin/KDE values under `token` the first time, writes the requested values, and reconfigures KWin.
+- `DesktopPort.restoreEffects(token)` writes the captured values back and removes the snapshot.
+- `DesktopPort.hasEffectsSnapshot(token)` and `DesktopPort.effects` expose the snapshot presence and current named values.
+
+Game Mode and Performance Presets use this interface, so no QML for those paths calls `kreadconfig6`, `kwriteconfig6`, or `qdbus6` for effects. The port adopts the legacy `$XDG_CACHE_HOME/caelestia/gamemode-state` and `$XDG_STATE_HOME/caelestia/performance-presets-kwin` snapshots into the effects directory on startup and removes them, so an update while either effect was applied still restores the previous KWin values. `KwinEffectsBackend` is the real KDE adapter; `caelestia-port-test` drives the contract tests against an in-memory backend.
 
 ### KWinActiveWindowBridge
 

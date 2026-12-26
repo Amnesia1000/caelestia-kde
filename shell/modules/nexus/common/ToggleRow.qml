@@ -25,19 +25,20 @@ SettingsRow {
         root.toggle();
     }
 
+    function _syncCheckedFromReset(): void {
+        if (root.reset?.perScreen !== undefined && root.reset.node && root.reset.setting)
+            toggle.checked = Qt.binding(() => Boolean(root.reset?.node?.[root.reset.setting]));
+    }
+
     rowClickable: true
     badge: root.beta ? qsTr("Beta") : ""
 
     onClicked: root.toggle()
-    onResetChanged: {
-        if (root.reset && root.reset.node && root.reset.setting)
-            toggle.checked = Boolean(root.reset.node[root.reset.setting]);
-    }
+    onResetChanged: root._syncCheckedFromReset()
 
     Connections {
         function onOverridesChanged(): void {
-            if (root.reset && root.reset.node && root.reset.setting)
-                toggle.checked = Boolean(root.reset.node[root.reset.setting]);
+            root._syncCheckedFromReset();
         }
 
         target: root.reset?.node ?? null

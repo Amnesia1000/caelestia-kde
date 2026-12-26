@@ -460,7 +460,7 @@ class ShellSurfaceTests(unittest.TestCase):
             ROOT / "shell" / "modules" / "nexus" / "common" / "updateModel.js"
         ).read_text(encoding="utf-8")
         timeline = (
-            ROOT / "shell" / "modules" / "nexus" / "common" / "UpdateTimeline.qml"
+            ROOT / "shell" / "modules" / "nexus" / "common" / "UpdateHistory.qml"
         ).read_text(encoding="utf-8")
 
         self.assertIn(
@@ -565,9 +565,9 @@ class ShellSurfaceTests(unittest.TestCase):
             "the wallpaper has to report being shown",
         )
         self.assertIn(
-            "? wallpaperVideo.playing : wallpaperImage.status === Image.Ready",
+            "? wallpaperVideo.ready : wallpaperImage.status === Image.Ready",
             wallpaper,
-            "an image is shown once it has decoded, a video once it plays",
+            "an image is shown once it has decoded, a video once it is ready",
         )
 
     def test_the_visualiser_does_not_spin_without_audio(self) -> None:
@@ -609,7 +609,7 @@ class ShellSurfaceTests(unittest.TestCase):
         frame_at = visualiser.find("FrameAnimation")
         self.assertNotEqual(frame_at, -1, "the visualiser should still drive the bars by frame")
         self.assertIn(
-            "Audio.cava?.values?.length",
+            "bars.values.length > 0",
             visualiser[frame_at:frame_at + 600],
             "the frame loop must not run without values to advance",
         )
@@ -754,16 +754,30 @@ class WhatsNewEntryTests(unittest.TestCase):
             revision = re.search(r'"revision":\s*(\d+)', chunk)
             version = re.search(r'"version":\s*"([^"]*)"', chunk)
             date = re.search(r'"date":\s*"([^"]*)"', chunk)
+            category = re.search(r'"category":\s*"([^"]*)"', chunk)
+            featured = re.search(r'"featured":\s*(true|false)', chunk)
             media = re.search(r'"mediaUrl":\s*"([^"]*)"', chunk)
+            has_media_caption = '"mediaCaption":' in chunk
+            media_caption = bool(re.search(r'"mediaCaption":\s*qsTr\(', chunk))
+            settings_page = re.search(r'"settingsPage":\s*"([^"]*)"', chunk)
+            settings_sub_page = re.search(r'"settingsSubPage":\s*"([^"]*)"', chunk)
+            url = re.search(r'"url":\s*"([^"]*)"', chunk)
             parsed.append(
                 {
                     "id": identifier.group(1) if identifier else "",
                     "revision": int(revision.group(1)) if revision else None,
                     "version": version.group(1) if version else "",
                     "date": date.group(1) if date else "",
+                    "category": category.group(1) if category else "",
+                    "featured": bool(featured and featured.group(1) == "true"),
                     "title": bool(re.search(r'"title":\s*qsTr\(', chunk)),
                     "description": bool(re.search(r'"description":\s*qsTr\(', chunk)),
                     "media": media.group(1) if media else "",
+                    "has_media_caption": has_media_caption,
+                    "media_caption": media_caption,
+                    "settings_page": settings_page.group(1) if settings_page else "",
+                    "settings_sub_page": settings_sub_page.group(1) if settings_sub_page else "",
+                    "url": url.group(1) if url else "",
                 }
             )
         return parsed
@@ -826,6 +840,65 @@ class WhatsNewEntryTests(unittest.TestCase):
             "titles and descriptions must be wrapped in qsTr() so lupdate can extract them: " + ", ".join(bare),
         )
 
+    def test_categories_are_known(self) -> None:
+        allowed = {"new", "improved", "fixed"}
+        bad = [entry["id"] for entry in self.entries() if entry["category"] and entry["category"] not in allowed]
+
+        self.assertEqual(
+            bad,
+            [],
+            "categories must be new, improved or fixed (omit the field for the neutral update group): " + ", ".join(bad),
+        )
+
+    def test_at_most_one_featured_entry_per_version(self) -> None:
+        counts: dict[str, int] = {}
+        for entry in self.entries():
+            if entry["featured"]:
+                counts[entry["version"]] = counts.get(entry["version"], 0) + 1
+
+        duplicates = [f"{version} ({count})" for version, count in counts.items() if count > 1]
+        self.assertEqual(duplicates, [], "only one entry per version can be the hero: " + ", ".join(duplicates))
+
+    def test_media_captions_are_extractable(self) -> None:
+        bare = [entry["id"] for entry in self.entries() if entry["has_media_caption"] and not entry["media_caption"]]
+
+        self.assertEqual(
+            bare,
+            [],
+            "media captions must be wrapped in qsTr() so lupdate can extract them: " + ", ".join(bare),
+        )
+
+    def test_urls_use_https(self) -> None:
+        bad = [f"{entry['id']}: {entry['url']}" for entry in self.entries() if entry["url"] and not entry["url"].startswith("https://")]
+
+        self.assertEqual(bad, [], "entry links must be https URLs: " + ", ".join(bad))
+
+    def test_settings_links_exist(self) -> None:
+        registry = (self.SHELL / "modules" / "nexus" / "PageCompRegistry.qml").read_text(encoding="utf-8")
+        category_pages: dict[str, set[str]] = {}
+        for chunk in re.split(r"(?m)(?=^ {8}Category \{)", registry)[1:]:
+            keys = re.findall(r'key:\s*"([^"]+)"', chunk)
+            if keys:
+                category_pages[keys[0]] = set(keys[1:])
+        missing = []
+        for entry in self.entries():
+            page = entry["settings_page"]
+            sub_page = entry["settings_sub_page"]
+            if not page:
+                if sub_page:
+                    missing.append(f"{entry['id']}: settingsSubPage {sub_page} without settingsPage")
+                continue
+            if page not in category_pages:
+                missing.append(f"{entry['id']}: settingsPage {page} (not a Nexus category key)")
+            elif sub_page and sub_page not in category_pages[page]:
+                missing.append(f"{entry['id']}: settingsSubPage {sub_page} (not in {page})")
+
+        self.assertEqual(
+            missing,
+            [],
+            "settings links must name an existing Nexus category and a page inside it: " + ", ".join(missing),
+        )
+
     def test_media_files_exist(self) -> None:
         missing = []
         for entry in self.entries():
@@ -881,8 +954,8 @@ class MetadataConsistencyTests(unittest.TestCase):
 class VersionConsistencyTests(unittest.TestCase):
     def test_cmake_has_no_hardcoded_version(self) -> None:
         """version.env is the single source of truth - CMakeLists derives from it."""
-        env_text = (ROOT / ".github" / "version.env").read_text(encoding="utf-8").strip()
-        env_match = re.match(r"^VERSION=(v[\d.]+)$", env_text)
+        env_text = (ROOT / ".github" / "version.env").read_text(encoding="utf-8")
+        env_match = re.search(r"^VERSION=(v[\d.]+)$", env_text, re.MULTILINE)
         self.assertIsNotNone(env_match, f"Invalid version.env format: {env_text!r}")
 
         cmake_text = (ROOT / "shell" / "CMakeLists.txt").read_text(encoding="utf-8")
@@ -897,13 +970,26 @@ class VersionConsistencyTests(unittest.TestCase):
         )
 
     def test_version_format_valid(self) -> None:
-        """Version must follow semver-like vX.Y.Z format."""
-        env_text = (ROOT / ".github" / "version.env").read_text(encoding="utf-8").strip()
-        env_match = re.match(r"^VERSION=(v\d+\.\d+\.\d+)$", env_text)
-        self.assertIsNotNone(
-            env_match,
-            f"version.env must contain VERSION=vX.Y.Z, got: {env_text!r}"
-        )
+        """version.env must define VERSION=vX.Y.Z and RECOVERY=vX.Y.Z only."""
+        env_text = (ROOT / ".github" / "version.env").read_text(encoding="utf-8")
+        entries: dict[str, str] = {}
+        for line in env_text.splitlines():
+            stripped = line.strip()
+            if not stripped:
+                continue
+            self.assertIn("=", stripped, f"Invalid version.env line: {line!r}")
+            key, value = stripped.split("=", 1)
+            self.assertIn(key, {"VERSION", "RECOVERY"}, f"Unexpected key in version.env: {key!r}")
+            self.assertNotIn(key, entries, f"Duplicate key in version.env: {key!r}")
+            entries[key] = value
+
+        for key in ("VERSION", "RECOVERY"):
+            self.assertIn(key, entries, f"version.env must define {key}=vX.Y.Z")
+            self.assertRegex(
+                entries[key],
+                r"^v\d+\.\d+\.\d+$",
+                f"version.env {key} must match vX.Y.Z, got: {entries[key]!r}",
+            )
 
     def test_updater_records_the_installed_revision_through_the_shared_helper(self) -> None:
         """Update scripts must record the installed commit for delta checks.

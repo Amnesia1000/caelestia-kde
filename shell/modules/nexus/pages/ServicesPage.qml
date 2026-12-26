@@ -223,6 +223,8 @@ PageBase {
             StepperRow {
                 label: qsTr("Visualizer bars")
                 subtext: qsTr("Number of bars in the audio visualizers")
+                enabled: Config.background.visualiser.enabled
+                opacity: enabled ? 1 : 0.5
                 reset: ({ node: GlobalConfig.services, setting: "visualiserBars" })
                 value: GlobalConfig.services.visualiserBars
                 from: 10
@@ -234,6 +236,8 @@ PageBase {
             SelectRow {
                 label: qsTr("Visualizer input")
                 subtext: qsTr("Audio the visualizers react to")
+                enabled: Config.background.visualiser.enabled
+                opacity: enabled ? 1 : 0.5
                 menuItems: root.visualiserInputItems
                 active: root.visualiserInputItems.find(i => i.value === GlobalConfig.services.visualiserInput)
                 onSelected: item => GlobalConfig.services.visualiserInput = item.value

@@ -85,24 +85,24 @@ PageBase {
                 label: qsTr("Show popups in fullscreen")
                 subtext: qsTr("Allow notifications over fullscreen apps")
                 menuItems: root.fullscreenItems
-                active: root.fullscreenItems[Math.max(0, root.fullscreenValues.indexOf(root.cfg.fullscreen))]
-                onSelected: item => root.cfg.fullscreen = root.fullscreenValues[root.fullscreenItems.indexOf(item)]
+                active: root.fullscreenItems[Math.max(0, root.fullscreenValues.indexOf(GlobalConfig.notifs.fullscreen))]
+                onSelected: item => GlobalConfig.notifs.fullscreen = root.fullscreenValues[root.fullscreenItems.indexOf(item)]
             }
 
             SelectRow {
                 label: qsTr("Display on screen")
                 subtext: qsTr("Which screens show notification popups")
                 menuItems: root.monitorItems
-                active: root.monitorItems[Math.max(0, root.monitorValues.indexOf(root.cfg.monitor))]
-                onSelected: item => root.cfg.monitor = root.monitorValues[root.monitorItems.indexOf(item)]
+                active: root.monitorItems[Math.max(0, root.monitorValues.indexOf(GlobalConfig.notifs.monitor))]
+                onSelected: item => GlobalConfig.notifs.monitor = root.monitorValues[root.monitorItems.indexOf(item)]
             }
 
             SelectRow {
                 label: qsTr("Popup corner")
                 subtext: qsTr("Where notification popups appear")
                 menuItems: root.positionItems
-                active: root.positionItems[Math.max(0, root.positionValues.indexOf(root.cfg.position))]
-                onSelected: item => root.cfg.position = root.positionValues[root.positionItems.indexOf(item)]
+                active: root.positionItems[Math.max(0, root.positionValues.indexOf(GlobalConfig.notifs.position))]
+                onSelected: item => GlobalConfig.notifs.position = root.positionValues[root.positionItems.indexOf(item)]
             }
         }
 
@@ -112,9 +112,9 @@ PageBase {
             ToggleRow {
                 text: qsTr("Expire automatically")
                 subtext: qsTr("Dismiss notifications after their timeout")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "expire" })
-                checked: root.cfg.expire
-                onToggled: root.cfg.expire = checked
+                reset: ({ node: GlobalConfig.notifs, setting: "expire" })
+                checked: GlobalConfig.notifs.expire
+                onToggled: GlobalConfig.notifs.expire = checked
             }
 
             ToggleRow {
@@ -138,13 +138,15 @@ PageBase {
 
             StepperRow {
                 label: qsTr("Default timeout")
+                enabled: GlobalConfig.notifs.expire
+                opacity: enabled ? 1 : 0.5
                 subtext: qsTr("Seconds before a notification dismisses")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "defaultExpireTimeout" })
-                value: root.cfg.defaultExpireTimeout / 1000
+                reset: ({ node: GlobalConfig.notifs, setting: "defaultExpireTimeout" })
+                value: GlobalConfig.notifs.defaultExpireTimeout / 1000
                 from: 1
                 to: 60
                 stepSize: 1
-                onMoved: value => root.cfg.defaultExpireTimeout = Math.round(value * 1000)
+                onMoved: value => GlobalConfig.notifs.defaultExpireTimeout = Math.round(value * 1000)
             }
 
             StepperRow {
@@ -161,23 +163,23 @@ PageBase {
             StepperRow {
                 label: qsTr("Max popup notifications")
                 subtext: qsTr("Only the newest popups are shown; the rest stay in the sidebar")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "maxPopups" })
-                value: root.cfg.maxPopups
+                reset: ({ node: GlobalConfig.notifs, setting: "maxPopups" })
+                value: GlobalConfig.notifs.maxPopups
                 from: 0
                 to: 30
                 stepSize: 1
-                onMoved: value => root.cfg.maxPopups = Math.round(value)
+                onMoved: value => GlobalConfig.notifs.maxPopups = Math.round(value)
             }
 
             StepperRow {
                 label: qsTr("Max stored notifications")
                 subtext: qsTr("Older notifications are dropped when the limit is reached")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "maxNotifs" })
-                value: root.cfg.maxNotifs
+                reset: ({ node: GlobalConfig.notifs, setting: "maxNotifs" })
+                value: GlobalConfig.notifs.maxNotifs
                 from: 20
                 to: 2000
                 stepSize: 50
-                onMoved: value => root.cfg.maxNotifs = Math.round(value)
+                onMoved: value => GlobalConfig.notifs.maxNotifs = Math.round(value)
             }
         }
 
@@ -187,9 +189,9 @@ PageBase {
             ToggleRow {
                 text: qsTr("Click to activate")
                 subtext: qsTr("Run the notification action or open its app on click")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "actionOnClick" })
-                checked: root.cfg.actionOnClick
-                onToggled: root.cfg.actionOnClick = checked
+                reset: ({ node: GlobalConfig.notifs, setting: "actionOnClick" })
+                checked: GlobalConfig.notifs.actionOnClick
+                onToggled: GlobalConfig.notifs.actionOnClick = checked
             }
 
             StepperRow {
@@ -205,13 +207,15 @@ PageBase {
 
             StepperRow {
                 label: qsTr("Fullscreen timeout")
+                enabled: GlobalConfig.notifs.fullscreen !== "off"
+                opacity: enabled ? 1 : 0.5
                 subtext: qsTr("Milliseconds a notification stays over a fullscreen app")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "fullscreenExpireTimeout" })
-                value: root.cfg.fullscreenExpireTimeout / 1000
+                reset: ({ node: GlobalConfig.notifs, setting: "fullscreenExpireTimeout" })
+                value: GlobalConfig.notifs.fullscreenExpireTimeout / 1000
                 from: 1
                 to: 30
                 stepSize: 1
-                onMoved: value => root.cfg.fullscreenExpireTimeout = Math.round(value * 1000)
+                onMoved: value => GlobalConfig.notifs.fullscreenExpireTimeout = Math.round(value * 1000)
             }
 
             SliderRow {

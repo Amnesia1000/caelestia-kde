@@ -17,9 +17,10 @@ PageBase {
 
     property string switcherKeybind: KeybindsModel.getKey("windowSwitcher")
     property string switcherReverseKeybind: KeybindsModel.getKey("windowSwitcherReverse")
+    property string currentAppKeybind: KeybindsModel.getKey("windowSwitcherCurrentApp")
+    property string applicationsKeybind: KeybindsModel.getKey("windowSwitcherApplications")
     readonly property bool isSwitcherOverridden: root.switcherKeybind !== "Alt+Tab"
     readonly property bool isSwitcherReverseOverridden: root.switcherReverseKeybind !== "Alt+Shift+Tab"
-    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).tabSwitch : GlobalConfig.tabSwitch
 
     readonly property list<MenuItem> layoutItems: [
         MenuItem {
@@ -31,8 +32,102 @@ PageBase {
             property int value: TabSwitchLayout.Grid
 
             text: qsTr("Grid")
+        },
+        MenuItem {
+            property int value: TabSwitchLayout.Icons
+
+            text: qsTr("Icons")
         }
     ]
+
+    readonly property list<MenuItem> sortItems: [
+        MenuItem {
+            property string value: "recent"
+
+            text: qsTr("Most recently focused")
+        },
+        MenuItem {
+            property string value: "app"
+
+            text: qsTr("Application name")
+        },
+        MenuItem {
+            property string value: "title"
+
+            text: qsTr("Window title")
+        },
+        MenuItem {
+            property string value: "oldest"
+
+            text: qsTr("Oldest window first")
+        }
+    ]
+
+    readonly property list<MenuItem> placementItems: [
+        MenuItem {
+            property string value: "pointer"
+
+            text: qsTr("Screen under the pointer")
+        },
+        MenuItem {
+            property string value: "active"
+
+            text: qsTr("Focused window screen")
+        },
+        MenuItem {
+            property string value: "named"
+
+            text: qsTr("Named screen")
+        }
+    ]
+
+    readonly property list<MenuItem> titleItems: [
+        MenuItem {
+            property string value: "layout"
+
+            text: qsTr("Follow the layout")
+        },
+        MenuItem {
+            property string value: "always"
+
+            text: qsTr("Always")
+        },
+        MenuItem {
+            property string value: "selected"
+
+            text: qsTr("Selected window")
+        },
+        MenuItem {
+            property string value: "never"
+
+            text: qsTr("Hidden")
+        }
+    ]
+
+    readonly property list<MenuItem> controlItems: [
+        MenuItem {
+            property string value: "hover"
+
+            text: qsTr("On hover")
+        },
+        MenuItem {
+            property string value: "selected"
+
+            text: qsTr("Selected window")
+        },
+        MenuItem {
+            property string value: "always"
+
+            text: qsTr("Always")
+        },
+        MenuItem {
+            property string value: "never"
+
+            text: qsTr("Hidden")
+        }
+    ]
+
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).tabSwitch : GlobalConfig.tabSwitch
 
     function openCaptureDialog(name: string, currentKey: string, targetItem: var): void {
         dialogLoader.active = true;
@@ -51,16 +146,12 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
-        MonitorTargetSelector {
-            id: monitorTarget
-
-            configNode: root.cfg
-        }
-
         Connections {
             function onKeybindsChanged(): void {
                 root.switcherKeybind = KeybindsModel.getKey("windowSwitcher");
                 root.switcherReverseKeybind = KeybindsModel.getKey("windowSwitcherReverse");
+                root.currentAppKeybind = KeybindsModel.getKey("windowSwitcherCurrentApp");
+                root.applicationsKeybind = KeybindsModel.getKey("windowSwitcherApplications");
             }
 
             target: KeybindsModel
@@ -83,11 +174,16 @@ PageBase {
             }
         }
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+        }
+
         SettingsSection {
             title: qsTr("General")
 
             ToggleRow {
-                last: !root.cfg.enabled
                 text: qsTr("Window switcher")
                 subtext: qsTr("Use Caelestia's window switcher for Alt+Tab")
                 reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "enabled" })
@@ -121,24 +217,93 @@ PageBase {
                 onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcherReverse", newKey)
                 onResetClicked: KeybindsModel.resetKey("windowSwitcherReverse")
             }
+
+            ShortcutRow {
+                visible: root.cfg.enabled
+                actionName: "windowSwitcherCurrentApp"
+                label: qsTr("Current application")
+                keybind: root.currentAppKeybind
+                isOverridden: keybind !== ""
+                isShell: true
+                onAddClicked: target => root.openCaptureDialog("windowSwitcherCurrentApp", root.currentAppKeybind, target)
+                onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcherCurrentApp", newKey)
+                onResetClicked: KeybindsModel.resetKey("windowSwitcherCurrentApp")
+            }
+
+            ShortcutRow {
+                visible: root.cfg.enabled
+                actionName: "windowSwitcherApplications"
+                label: qsTr("Applications only")
+                keybind: root.applicationsKeybind
+                isOverridden: keybind !== ""
+                isShell: true
+                onAddClicked: target => root.openCaptureDialog("windowSwitcherApplications", root.applicationsKeybind, target)
+                onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcherApplications", newKey)
+                onResetClicked: KeybindsModel.resetKey("windowSwitcherApplications")
+            }
         }
 
         SettingsSection {
-            title: qsTr("Behavior")
+            title: qsTr("Selection")
+            enabled: root.cfg.enabled
+            disabledReason: qsTr("Turn on Window switcher above to change these.")
 
             ToggleRow {
-                text: qsTr("Filter by current desktop")
-                subtext: qsTr("Only show windows belonging to the active virtual desktop")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "currentDesktopOnly" })
-                checked: root.cfg.currentDesktopOnly
-                onToggled: {
-                    root.cfg.currentDesktopOnly = checked;
-                    GlobalConfig.save();
-                    Quickshell.execDetached(["bash", "-c", `
-                        kwriteconfig6 --file kwinrc --group "TabBox" --key "DesktopMode" "${checked ? "1" : "0"}"
-                        qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
-                    `]);
-                }
+                text: qsTr("Switch when the shortcut is released")
+                subtext: qsTr("Turn off to keep the switcher open until you press Enter or click a window.")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "activateOnRelease" })
+                checked: root.cfg.activateOnRelease
+                onToggled: root.cfg.activateOnRelease = checked
+            }
+
+            ToggleRow {
+                text: qsTr("Start on the next window")
+                subtext: qsTr("Skip the current window when possible.")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "startOnSecond" })
+                checked: root.cfg.startOnSecond
+                onToggled: root.cfg.startOnSecond = checked
+            }
+
+            StepperRow {
+                label: qsTr("Delay in milliseconds")
+                subtext: qsTr("A quick tap can switch windows before the panel opens.")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "revealDelay" })
+                from: 0
+                to: 750
+                stepSize: 25
+                value: root.cfg.revealDelay
+                onMoved: value => root.cfg.revealDelay = Math.round(value)
+            }
+
+            ToggleRow {
+                text: qsTr("Selection on hover")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "hoverSelect" })
+                checked: root.cfg.hoverSelect
+                onToggled: root.cfg.hoverSelect = checked
+            }
+
+            ToggleRow {
+                text: qsTr("H, J, K, and L navigation")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "vimNavigation" })
+                checked: root.cfg.vimNavigation
+                onToggled: root.cfg.vimNavigation = checked
+            }
+
+            ToggleRow {
+                text: qsTr("Enable window search")
+                subtext: qsTr("Type to search, or press Ctrl+F to open search.")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "searchEnabled" })
+                checked: root.cfg.searchEnabled
+                onToggled: root.cfg.searchEnabled = checked
+            }
+
+            ToggleRow {
+                enabled: root.cfg.searchEnabled
+                opacity: enabled ? 1 : 0.5
+                text: qsTr("Show search when opening")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "searchOnOpen" })
+                checked: root.cfg.searchOnOpen
+                onToggled: root.cfg.searchOnOpen = checked
             }
 
             ToggleRow {
@@ -158,26 +323,35 @@ PageBase {
         }
 
         SettingsSection {
-            title: qsTr("Display")
+            title: qsTr("Windows")
+            enabled: root.cfg.enabled
+            disabledReason: qsTr("Turn on Window switcher above to change these.")
 
             SelectRow {
-                label: qsTr("Layout")
-                subtext: qsTr("Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position")
-                active: root.layoutItems.find(item => item.value === root.cfg.layout) ?? root.layoutItems[0]
-                menuItems: root.layoutItems
-                onSelected: item => root.cfg.layout = item.value
+                label: qsTr("Window order")
+                active: root.sortItems.find(item => item.value === root.cfg.order) ?? root.sortItems[0]
+                menuItems: root.sortItems
+                onSelected: item => root.cfg.order = item.value
             }
 
             ToggleRow {
-                text: qsTr("Show minimized windows")
-                subtext: qsTr("Include minimized windows in the window switcher")
-                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showMinimized" })
-                checked: root.cfg.showMinimized
+                text: qsTr("Show one entry per application")
+                subtext: qsTr("Each entry switches to the most recently focused matching window.")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "groupByApp" })
+                checked: root.cfg.groupByApp
+                onToggled: root.cfg.groupByApp = checked
+            }
+
+            ToggleRow {
+                text: qsTr("Filter by current desktop")
+                subtext: qsTr("Only show windows belonging to the active virtual desktop")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "currentDesktopOnly" })
+                checked: root.cfg.currentDesktopOnly
                 onToggled: {
-                    root.cfg.showMinimized = checked;
+                    root.cfg.currentDesktopOnly = checked;
                     GlobalConfig.save();
                     Quickshell.execDetached(["bash", "-c", `
-                        kwriteconfig6 --file kwinrc --group "TabBox" --key "MinMode" "${checked ? "0" : "1"}"
+                        kwriteconfig6 --file kwinrc --group "TabBox" --key "DesktopMode" "${checked ? "1" : "0"}"
                         qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
                     `]);
                 }
@@ -196,6 +370,158 @@ PageBase {
                         qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
                     `]);
                 }
+            }
+
+            ToggleRow {
+                text: qsTr("Show minimized windows")
+                subtext: qsTr("Include minimized windows in the window switcher")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showMinimized" })
+                checked: root.cfg.showMinimized
+                onToggled: {
+                    root.cfg.showMinimized = checked;
+                    GlobalConfig.save();
+                    Quickshell.execDetached(["bash", "-c", `
+                        kwriteconfig6 --file kwinrc --group "TabBox" --key "MinMode" "${checked ? "0" : "1"}"
+                        qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
+                    `]);
+                }
+            }
+
+            ToggleRow {
+                enabled: root.cfg.showMinimized
+                opacity: enabled ? 1 : 0.5
+                text: qsTr("Place minimized windows last")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "minimizedLast" })
+                checked: root.cfg.minimizedLast
+                onToggled: root.cfg.minimizedLast = checked
+            }
+
+            ToggleRow {
+                text: qsTr("Include fullscreen windows")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showFullscreen" })
+                checked: root.cfg.showFullscreen
+                onToggled: root.cfg.showFullscreen = checked
+            }
+
+            AppPickerRow {
+                label: qsTr("Exclude an application")
+                icon: "app_registration"
+                exclude: root.cfg.excludedApps
+                onSelected: name => root.cfg.excludedApps = [...root.cfg.excludedApps, name]
+            }
+
+            Flow {
+                Layout.fillWidth: true
+                visible: root.cfg.excludedApps.length > 0
+                spacing: Tokens.spacing.small
+
+                Repeater {
+                    model: root.cfg.excludedApps
+
+                    delegate: RemovableChip {
+                        required property string modelData
+
+                        label: modelData
+                        onRemoved: root.cfg.excludedApps = root.cfg.excludedApps.filter(name => name !== modelData)
+                    }
+                }
+            }
+        }
+
+        SettingsSection {
+            title: qsTr("Appearance")
+            enabled: root.cfg.enabled
+            disabledReason: qsTr("Turn on Window switcher above to change these.")
+
+            SelectRow {
+                label: qsTr("Layout")
+                subtext: qsTr("Use a scrolling carousel, a grid of previews, or compact application icons.")
+                active: root.layoutItems.find(item => item.value === root.cfg.layout) ?? root.layoutItems[0]
+                menuItems: root.layoutItems
+                onSelected: item => root.cfg.layout = item.value
+            }
+
+            StepperRow {
+                label: qsTr("Tile size as a percentage")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "previewScale" })
+                from: 50
+                to: 150
+                stepSize: 5
+                value: root.cfg.previewScale
+                onMoved: value => root.cfg.previewScale = Math.round(value)
+            }
+
+            StepperRow {
+                visible: root.cfg.layout !== TabSwitchLayout.Caelestia
+                label: qsTr("Grid columns")
+                subtext: qsTr("Use 0 to choose the column count automatically.")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "gridColumns" })
+                from: 0
+                to: 12
+                stepSize: 1
+                value: root.cfg.gridColumns
+                onMoved: value => root.cfg.gridColumns = Math.round(value)
+            }
+
+            ToggleRow {
+                visible: root.cfg.layout !== TabSwitchLayout.Icons
+                text: qsTr("Live window previews")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "livePreviews" })
+                checked: root.cfg.livePreviews
+                onToggled: root.cfg.livePreviews = checked
+            }
+
+            SelectRow {
+                label: qsTr("Window titles")
+                active: root.titleItems.find(item => item.value === root.cfg.titleVisibility) ?? root.titleItems[0]
+                menuItems: root.titleItems
+                onSelected: item => root.cfg.titleVisibility = item.value
+            }
+
+            ToggleRow {
+                visible: root.cfg.layout !== TabSwitchLayout.Icons
+                text: qsTr("Include application names in titles")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showAppName" })
+                checked: root.cfg.showAppName
+                onToggled: root.cfg.showAppName = checked
+            }
+
+            SelectRow {
+                label: qsTr("Window controls")
+                subtext: qsTr("You can also use Ctrl+Shift+W to close, Ctrl+Shift+M to minimize or restore, and Ctrl+Shift+F to toggle fullscreen.")
+                active: root.controlItems.find(item => item.value === root.cfg.controlsVisibility) ?? root.controlItems[0]
+                menuItems: root.controlItems
+                onSelected: item => root.cfg.controlsVisibility = item.value
+            }
+        }
+
+        SettingsSection {
+            title: qsTr("Placement")
+            enabled: root.cfg.enabled
+            disabledReason: qsTr("Turn on Window switcher above to change these.")
+
+            SelectRow {
+                label: qsTr("Show on")
+                active: root.placementItems.find(item => item.value === root.cfg.placement) ?? root.placementItems[0]
+                menuItems: root.placementItems
+                onSelected: item => root.cfg.placement = item.value
+            }
+
+            TextFieldRow {
+                visible: root.cfg.placement === "named"
+                label: qsTr("Screen connector")
+                placeholderText: "DP-1"
+                subtext: qsTr("Use a connector name such as DP-1. If it is unavailable, the switcher follows the pointer.")
+                value: root.cfg.outputName
+                onEditingFinished: value => root.cfg.outputName = value.trim()
+            }
+
+            ToggleRow {
+                visible: root.cfg.layout === TabSwitchLayout.Caelestia
+                text: qsTr("Center the carousel")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "centered" })
+                checked: root.cfg.centered
+                onToggled: root.cfg.centered = checked
             }
         }
     }

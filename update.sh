@@ -3,11 +3,35 @@ export PATH="$HOME/.local/bin:$PATH"
 
 set -uo pipefail
 
+ASSUME_YES=0
+_update_args=()
+for _arg in "$@"; do
+    case "$_arg" in
+        -y|--yes) ASSUME_YES=1 ;;
+        -h|--help)
+            printf 'Usage: update.sh [--yes] [branch]\n\n  -y, --yes    Take the default for every prompt instead of asking\n'
+            exit 0
+            ;;
+        *)
+            if [[ "$_arg" == --* ]]; then
+                printf 'Unknown option: %s\n' "$_arg" >&2
+                exit 2
+            fi
+            _update_args+=("$_arg")
+            ;;
+    esac
+done
+set -- "${_update_args[@]}"
+unset _arg _update_args
+[[ "${CAELESTIA_ASSUME_YES:-0}" == "1" ]] && ASSUME_YES=1
+
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/log.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/privileges.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/install-fs.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/runtime-dir.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/submodules.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/update-state.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib/shell-process.sh"
 
 section() {
     local title="$1"
@@ -24,18 +48,22 @@ cd "$BUNDLE_DIR" || die "Could not enter $BUNDLE_DIR"
 # has to leave the same account behind, or the Updates page cannot say what happened.
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia"
 CONFIG_DIR="$HOME/.config/quickshell/caelestia"
-UPDATE_LABEL="main"
 
-record_result() {
-    mkdir -p "$STATE_DIR" 2>/dev/null || return 0
-    printf '%s|%s|%s|%s\n' "$1" "$2" "${3:-0}" "${4:-0}" > "$STATE_DIR/last-update" 2>/dev/null || true
+# What this run installs, and what it started from. Both are the channel until the run
+# knows which build it landed on.
+TARGET_LABEL="main"
+FROM_LABEL="unknown"
+
+record_result() { # <result> <label> [code] [logout]
+    update_state_write_record "$STATE_DIR" last-update "$1" "$2" "${3:-0}" "${4:-0}" || true
+    update_state_log_run "$STATE_DIR" "$FROM_LABEL" "$2" "${BRANCH:-main}" "$1" "0" || true
 }
 
 # A step that fails is news too. Without a record the page goes back to offering the
 # update it just watched fail, as if nothing had been attempted.
 fail() {
     warn "$1"
-    record_result failed "$UPDATE_LABEL" 1
+    record_result failed "$TARGET_LABEL" 1
     exit 1
 }
 
@@ -49,6 +77,8 @@ fi
 ask_yes_no() {
     local prompt="${1:-}" answer=""
     [[ "${CAELESTIA_ASSUME_NO:-0}" == "1" ]] && return 1
+    # --yes answers the questions with their default; a [y/N] prompt defaults to no.
+    [[ "$ASSUME_YES" == "1" ]] && return 1
     (exec < /dev/tty > /dev/tty) 2>/dev/null || return 1
     printf '%s' "$prompt" > /dev/tty 2>/dev/null || return 1
     read -r answer < /dev/tty 2>/dev/null || return 1
@@ -97,7 +127,7 @@ wait_for_shell_start() {
 }
 
 shell_running() {
-    pgrep -f -- "caelestia/shell.qml" >/dev/null 2>&1
+    shell_process_running_any
 }
 
 caelestia_env_args() {
@@ -142,27 +172,37 @@ if [ -d "$BUNDLE_DIR/.git" ]; then
         fi
         info "Using provided branch: $BRANCH"
     else
-        if [ -t 1 ]; then
-            BRANCHES="main dev"
+        if [ -t 1 ] && [[ "$ASSUME_YES" != "1" ]]; then
             echo
             info "Available remote branches (default: main):"
+            printf '    1) main\n    2) dev\n'
             BRANCH=""
-            select BRANCH in $BRANCHES; do
-                if [ -z "$REPLY" ]; then
-                    BRANCH="main"
-                    info "Defaulted to branch: $BRANCH"
-                    break
-                elif [ -n "$BRANCH" ]; then
-                    info "Selected branch: $BRANCH"
-                    break
-                else
-                    warn "Invalid selection. Please enter a valid number or press Enter for main."
-                fi
+            while [[ -z "$BRANCH" ]]; do
+                # A prompt goes to stdout, not stderr: the installer TUI runs this script
+                # with stderr redirected to its error log, so anything written there is
+                # never shown to the person expected to answer it.
+                printf '  Select a branch [1-2, Enter for main]: '
+                REPLY=""
+                # EOF means nobody can answer, so the default is taken instead of waiting.
+                read -r REPLY || REPLY=""
+                case "$REPLY" in
+                    "")
+                        BRANCH="main"
+                        info "Defaulted to branch: $BRANCH"
+                        ;;
+                    1)
+                        BRANCH="main"
+                        info "Selected branch: $BRANCH"
+                        ;;
+                    2)
+                        BRANCH="dev"
+                        info "Selected branch: $BRANCH"
+                        ;;
+                    *)
+                        warn "Invalid selection. Please enter a valid number or press Enter for main."
+                        ;;
+                esac
             done
-            if [ -z "$BRANCH" ]; then
-                BRANCH="main"
-                info "Defaulted to branch: $BRANCH"
-            fi
         else
             BRANCH=$(git -C "$BUNDLE_DIR" rev-parse --abbrev-ref HEAD)
             if [ -z "$BRANCH" ] || [ "$BRANCH" == "HEAD" ]; then
@@ -189,7 +229,7 @@ if [ -d "$BUNDLE_DIR/.git" ]; then
             die "Could not reach origin to verify branch '$BRANCH'. Nothing was changed; try again once the network is back."
         fi
     fi
-    UPDATE_LABEL="$BRANCH"
+    TARGET_LABEL="$BRANCH"
 
     STASHED=0
     if ! git -C "$BUNDLE_DIR" diff-index --quiet HEAD --; then
@@ -226,6 +266,9 @@ if [ -d "$BUNDLE_DIR/.git" ]; then
         if [ -n "$REVISED" ] && [ -f "$BUNDLE_DIR/update.sh" ]; then
             info "update.sh changed in this update; restarting it with the new copy."
             export CAELESTIA_UPDATE_REEXECED=1
+            if [[ "$ASSUME_YES" == "1" ]]; then
+                exec bash "$BUNDLE_DIR/update.sh" --yes "$BRANCH"
+            fi
             exec bash "$BUNDLE_DIR/update.sh" "$BRANCH"
         fi
     fi
@@ -267,6 +310,9 @@ caelestia_stop_sudo_keepalive
 
 NEW_REV="$(cat "$CONFIG_DIR/.current_commit" 2>/dev/null || true)"
 
+FROM_LABEL="$(update_state_build_label "${BRANCH:-main}" "${PREV_REV:-}" "$FROM_LABEL")"
+TARGET_LABEL="$(update_state_build_label "${BRANCH:-main}" "${NEW_REV:-}" "$TARGET_LABEL")"
+
 if command -v caelestia >/dev/null 2>&1; then
     CAELESTIA_BIN=$(command -v caelestia)
 elif [[ -x "$HOME/.local/bin/caelestia" ]]; then
@@ -296,14 +342,14 @@ if shell_changed "$PREV_REV" "$NEW_REV"; then
     if ask_yes_no "The shell itself was rebuilt. Restarting it is not enough, so log out to load it. Log out now? [y/N] "; then
         info "Logging out..."
         if log_out_now; then
-            record_result ok "$UPDATE_LABEL" 0 0
+            record_result ok "$TARGET_LABEL" 0 0
             exit 0
         fi
         warn "Could not log out automatically; log out manually to load the new shell."
     else
         info "Log out when convenient to load the new shell."
     fi
-    record_result ok "$UPDATE_LABEL" 0 1
+    record_result ok "$TARGET_LABEL" 0 1
     echo
     echo "Check logs by running: $CAELESTIA_BIN shell -l"
     exit 0
@@ -312,7 +358,7 @@ fi
 echo
 if [ "$INTERACTIVE" -ne 0 ] && ! ask_yes_no "Restart the Caelestia shell to load the update? [y/N] "; then
     info "The update will apply the next time the shell starts."
-    record_result ok "$UPDATE_LABEL" 0 0
+    record_result ok "$TARGET_LABEL" 0 0
     exit 0
 fi
 
@@ -323,7 +369,7 @@ if "$CAELESTIA_BIN" shell -k 2>/dev/null; then
 elif [[ -n "$SHELL_IPC" ]] && "$SHELL_IPC" quit 2>/dev/null; then
     :
 else
-    pkill -f "quickshell.*caelestia/shell.qml" 2>/dev/null || true
+    shell_process_stop_all 2>/dev/null || true
 fi
 
 SCHEME_FILE="$STATE_DIR/scheme.json"
@@ -332,21 +378,35 @@ SCHEME_BEFORE="$(stat -c %Y -- "$SCHEME_FILE" 2>/dev/null || echo 0)"
 QUICKSHELL_PATH="$(command -v quickshell 2>/dev/null || command -v qs 2>/dev/null || echo quickshell)"
 RESTART_SCRIPT="$BUNDLE_DIR/shell/scripts/restart_shell.sh"
 
+# The starts below do not go through the autostart wrapper, so they do not get the mode
+# the health record chose. Safe mode is the one mode that must still apply.
+SAFE_MODE_FLAG="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/safe-mode"
+SAFE_MODE=0
+if [[ -e "$SAFE_MODE_FLAG" ]]; then
+    SAFE_MODE=1
+fi
+CRASHREPORT_URL="https://github.com/caelestia-kde/caelestia/issues/new?template=crash.yml"
+
 if [[ -x "$RESTART_SCRIPT" ]] && bash "$RESTART_SCRIPT" 2>/dev/null; then
     :
 elif [[ -n "$SHELL_IPC" ]]; then
     "$SHELL_IPC" start 2>/dev/null &
 elif command -v systemd-run >/dev/null 2>&1; then
     mapfile -t SESSION_ENV < <(caelestia_env_args)
+    SAFE_MODE_SETENV=()
+    if [[ "$SAFE_MODE" == 1 ]]; then
+        SAFE_MODE_SETENV=(--setenv=CAELESTIA_SAFE_MODE=1)
+    fi
     systemd-run --user --quiet --collect --unit=caelestia-shell-update \
         --description="Caelestia Shell" \
         "${SESSION_ENV[@]}" \
         --setenv=QS_NO_RELOAD_POPUP=1 \
         --setenv=QS_DROP_EXPENSIVE_FONTS=1 \
-        --setenv=QS_DISABLE_CRASH_HANDLER=1 \
+        --setenv=QS_CRASHREPORT_URL="$CRASHREPORT_URL" \
         --setenv=QSG_RENDER_LOOP=threaded \
         --setenv=QT_QUICK_FLICKABLE_WHEEL_DECELERATION=10000 \
         --setenv=DISABLE_MANGOHUD=1 \
+        "${SAFE_MODE_SETENV[@]}" \
         -- "$QUICKSHELL_PATH" -n -p "$HOME/.config/quickshell/caelestia/shell.qml" &
 else
     if [[ -f "$HOME/.config/environment.d/caelestia.conf" ]]; then
@@ -359,10 +419,13 @@ else
     export CAELESTIA_LIB_DIR="${CAELESTIA_LIB_DIR:-$HOME/.local/lib/caelestia}"
     export QS_NO_RELOAD_POPUP=1
     export QS_DROP_EXPENSIVE_FONTS=1
-    export QS_DISABLE_CRASH_HANDLER=1
+    export QS_CRASHREPORT_URL="$CRASHREPORT_URL"
     export QSG_RENDER_LOOP=threaded
     export QT_QUICK_FLICKABLE_WHEEL_DECELERATION=10000
     export DISABLE_MANGOHUD=1
+    if [[ "$SAFE_MODE" == 1 ]]; then
+        export CAELESTIA_SAFE_MODE=1
+    fi
     stdbuf -oL -eL "$QUICKSHELL_PATH" -n -p "$HOME/.config/quickshell/caelestia/shell.qml" >/dev/null 2>&1 &
 fi
 
@@ -375,4 +438,4 @@ else
     echo "Check logs by running: $CAELESTIA_BIN shell -l"
 fi
 
-record_result ok "$UPDATE_LABEL" 0 0
+record_result ok "$TARGET_LABEL" 0 0

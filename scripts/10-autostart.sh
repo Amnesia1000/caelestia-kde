@@ -63,8 +63,13 @@ export CAELESTIA_BIN_DIR="$BIN_DIR"
 export CAELESTIA_SHELL_CONFIG="$SHELL_CONFIG"
 export QS_NO_RELOAD_POPUP=1
 export QS_DROP_EXPENSIVE_FONTS=1
-export QS_DISABLE_CRASH_HANDLER=1
+# Quickshell's crash handler stays on: its report dialog and crash folder are what the
+# recovery flow reads, and the URL points the dialog at our crash template rather than
+# Quickshell's own tracker.
+export QS_CRASHREPORT_URL="https://github.com/caelestia-kde/caelestia/issues/new?template=crash.yml"
 export QSG_RENDER_LOOP=threaded
+export QSG_ATLAS_WIDTH="\${QSG_ATLAS_WIDTH:-1024}"
+export QSG_ATLAS_HEIGHT="\${QSG_ATLAS_HEIGHT:-1024}"
 export QT_QUICK_FLICKABLE_WHEEL_DECELERATION=10000
 # Quickshell imports its Hyprland IPC module even on KDE for API compatibility.
 # Its missing-socket warning is expected when this KDE port has no Hyprland instance.
@@ -91,6 +96,16 @@ qml_check="$(dirname -- "$SHELL_CONFIG")/scripts/check-qml-libraries.sh"
 if [[ -f "\$qml_check" ]]; then
     bash "\$qml_check" || true
 fi
+# What the last start did decides this one. shell-health.sh keeps the record and picks the
+# mode: a run of failed starts leaves plugins out before the same combination is tried yet
+# again, and a build that still will not start after that is rolled back.
+health="$(dirname -- "$SHELL_CONFIG")/scripts/shell-health.sh"
+if [[ -f "\$health" ]]; then
+    case "\$(bash "\$health" prepare 2>/dev/null || echo normal)" in
+        safe) export CAELESTIA_SAFE_MODE=1 ;;
+        *) unset CAELESTIA_SAFE_MODE ;;
+    esac
+fi
 # No --daemonize: the unit supervises this process and sends its stdout/stderr to
 # the journal. Detaching would replace that with /dev/null, and every app launched
 # from the shell inherits those descriptors - which is how the shell was handing
@@ -107,22 +122,36 @@ EOF
 
     echo "  Creating the Caelestia Shell unit..."
     mkdir -p "$HOME/.config/systemd/user"
+    SHELL_HEALTH="$(dirname -- "$SHELL_CONFIG")/scripts/shell-health.sh"
     cat > "$HOME/.config/systemd/user/caelestia-shell.service" << EOF
 [Unit]
 Description=Caelestia Shell
 PartOf=graphical-session.target
 After=graphical-session.target
 Before=xdg-desktop-autostart.target
+# Restart a crash, not a crash loop. RestartSec=5s is longer than systemd's default start
+# window (5 starts in 10s), so the default limit can never trip and the unit would retry
+# forever. A dozen starts in five minutes is the budget, and the launcher's ladder - safe
+# mode, then a rollback - spends most of it on its own.
+StartLimitIntervalSec=300
+StartLimitBurst=12
+# Fired once, when the unit gives up; not on each restart the limiter still allows.
+OnFailure=caelestia-shell-failed.service
 
 [Service]
 Type=exec
 Environment=DISABLE_MANGOHUD=1
 ExecStart=%h/.local/bin/caelestia-autostart.sh
-# A shell that cannot start is retried, but not in a tight loop: systemd gives up on
-# a unit that starts five times in ten seconds, and clearing that state falls to an
-# install. Upstream's unit waits the same five seconds between attempts.
+# Every exit runs this, so the health record can say how the last start ended. The helper
+# ignores a clean stop.
+ExecStopPost=/bin/bash $SHELL_HEALTH stop
+# A shell that cannot start is retried, but not in a tight loop: five seconds, then
+# doubling up to forty. RestartSteps/RestartMaxDelaySec need systemd 254; older versions
+# warn about the unknown keys and ignore them, and the start limit above still bounds it.
 Restart=on-failure
 RestartSec=5s
+RestartSteps=3
+RestartMaxDelaySec=40s
 TimeoutStopSec=5s
 Slice=session.slice
 Nice=-5
@@ -133,6 +162,16 @@ MemoryTHP=madvise
 
 [Install]
 WantedBy=graphical-session.target
+EOF
+
+    echo "  Creating the shell failure notice unit..."
+    cat > "$HOME/.config/systemd/user/caelestia-shell-failed.service" << EOF
+[Unit]
+Description=Caelestia Shell start failure notice
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash $SHELL_HEALTH failed
 EOF
 fi
 
@@ -207,6 +246,30 @@ if [[ -f "$BUNDLE_DIR/assets/org.quickshell.desktop" ]]; then
         > "$HOME/.local/share/applications/org.quickshell.desktop" 2>/dev/null || true
     kbuildsycoca6 >/dev/null 2>&1 || true
     echo "  [OK]  Window preview interface requested."
+fi
+
+if [[ -f "$BUNDLE_DIR/assets/caelestia-recovery.desktop" ]]; then
+    mkdir -p "$HOME/.local/share/applications"
+    recovery_desktop="$HOME/.local/share/applications/caelestia-recovery.desktop"
+    if [[ -L "$recovery_desktop" ]]; then
+        warn "Refusing to overwrite symlinked desktop entry: $recovery_desktop"
+    else
+        ESCAPED_RECOVERY_EXEC="$(printf '%s' "$BIN_DIR/caelestia recovery" | sed -e 's/[\\&|]/\\&/g')"
+        tmp_desktop="$(mktemp "$HOME/.local/share/applications/.caelestia-recovery.desktop.XXXXXX" 2>/dev/null || true)"
+        if [[ -n "$tmp_desktop" ]] \
+            && sed "s|^Exec=.*|Exec=$ESCAPED_RECOVERY_EXEC|" "$BUNDLE_DIR/assets/caelestia-recovery.desktop" > "$tmp_desktop" \
+            && chmod 644 "$tmp_desktop" \
+            && mv -f "$tmp_desktop" "$recovery_desktop"; then
+            update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+            if command -v kbuildsycoca6 >/dev/null 2>&1; then
+                kbuildsycoca6 >/dev/null 2>&1 || true
+            fi
+            ok "Caelestia Recovery launcher entry installed."
+        else
+            [[ -n "$tmp_desktop" ]] && rm -f "$tmp_desktop"
+            warn "Failed to install Caelestia Recovery launcher entry."
+        fi
+    fi
 fi
 
 ok "Autostart entries configured."

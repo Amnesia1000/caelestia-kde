@@ -4,6 +4,14 @@ function cellId(col, row) {
     return col + "," + row;
 }
 
+function belongsToScreen(pos, screenName, isPrimary) {
+    if (!pos || !screenName)
+        return false;
+    if (pos.screen)
+        return pos.screen === screenName;
+    return !!isPrimary;
+}
+
 function spanOf(spans, key) {
     const s = spans ? spans[key] : null;
     return s ? { w: Math.max(1, s.w | 0), h: Math.max(1, s.h | 0) } : { w: 1, h: 1 };
@@ -219,20 +227,55 @@ function overflowCount(positions, cols, rows, spans) {
     return n;
 }
 
-function fitIntoGrid(positions, cols, rows, spans) {
-    const kept = keepAndPlace(positions, cols, rows, spans);
+function clampToGrid(pos, cols, rows, span) {
+    const s = span ?? { w: 1, h: 1 };
+    return {
+        col: Math.max(0, Math.min(Math.max(0, cols - s.w), pos.col)),
+        row: Math.max(0, Math.min(Math.max(0, rows - s.h), pos.row))
+    };
+}
+
+function fitIntoGrid(positions, cols, rows, spans, immovable) {
+    const kept = keepAndPlace(positions, cols, rows, spans, immovable);
     const keptOver = overflowCount(kept, cols, rows, spans);
     if (keptOver === 0)
         return kept;
-    const packed = compact(orderedKeys(positions, rows), rows, spans);
+    const savedObstacles = {};
+    const clampedObstacles = {};
+    if (immovable) {
+        for (const key of immovable) {
+            if (!positions[key])
+                continue;
+            savedObstacles[key] = positions[key];
+            clampedObstacles[key] = clampToGrid(positions[key], cols, rows, spanOf(spans, key));
+        }
+    }
+    const movableKeys = orderedKeys(positions, rows).filter(k => !(k in savedObstacles));
+    const packed = Object.assign({}, savedObstacles, compact(movableKeys, rows, spans, clampedObstacles));
     return overflowCount(packed, cols, rows, spans) < keptOver ? packed : kept;
 }
 
-function keepAndPlace(positions, cols, rows, spans) {
+function keepAndPlace(positions, cols, rows, spans, immovable) {
     const out = {};
     const outside = [];
     const occ = {};
-    for (const key of orderedKeys(positions, rows)) {
+    const pinned = {};
+    if (immovable) {
+        for (const key of immovable)
+            pinned[key] = true;
+    }
+    const order = orderedKeys(positions, rows);
+    for (const key of order) {
+        if (!pinned[key])
+            continue;
+        const p = positions[key];
+        const s = spanOf(spans, key);
+        out[key] = Object.assign({}, p, { col: p.col, row: p.row });
+        markRect(occ, clampToGrid(p, cols, rows, s), s, key);
+    }
+    for (const key of order) {
+        if (pinned[key])
+            continue;
         const p = positions[key];
         const s = spanOf(spans, key);
         if (inGrid(p, cols, rows, s) && rectFree(occ, p, s)) {

@@ -28,6 +28,11 @@ Controls.Menu {
 
         root.close();
 
+        if (entry.pluginId !== undefined) {
+            PluginLoader.invokeMenuItem(entry.pluginId, entry.pluginAction);
+            return;
+        }
+
         // In-shell state changes run right away; anything that opens a window
         // or spawns a process waits for the menu to finish closing.
         if (entry.action === "Paste") {
@@ -102,6 +107,37 @@ Controls.Menu {
         return entry.type === "group" && entry.children && entry.children.length > 0;
     }
 
+    // The entries plugins declare, as one group the built-ins do not have to know about. An
+    // entry whose plugin was not granted menu access is still listed, dimmed: the reader can
+    // see that something is there and that it is not available.
+    function pluginGroupEntry(): var {
+        const children = [];
+        const items = MenuRegistry.desktopItems;
+        for (let i = 0; i < items.length; i++) {
+            const item = items[i];
+            children.push({
+                id: "plugin_" + item.pluginId + "_" + item.id,
+                label: item.label,
+                icon: item.icon === "" ? "extension" : item.icon,
+                type: "plugin",
+                enabled: true,
+                granted: item.granted,
+                pluginId: item.pluginId,
+                pluginAction: item.action
+            });
+        }
+        if (children.length === 0)
+            return null;
+        return {
+            id: "__plugin_items",
+            label: qsTr("Plugins"),
+            icon: "extension",
+            type: "group",
+            enabled: true,
+            children: children
+        };
+    }
+
     function submenuEntry(key, entry) {
         let item = root.submenuRows[key];
         if (!item) {
@@ -109,6 +145,8 @@ Controls.Menu {
             item.clicked.connect(() => root.executeEntryByKey(key));
             root.submenuRows[key] = item;
         }
+
+        item.enabled = entry.granted !== false;
 
         if (entry.action === "EditWidgets") {
             item.text = Qt.binding(() => WidgetEditor.active ? qsTr("Done Editing Widgets") : (entry.label || qsTr("Edit Widgets")));
@@ -140,6 +178,9 @@ Controls.Menu {
         const normalized = (!entries || entries.length === 0)
             ? ContextMenuStore.cloneEntries(ContextMenuStore.defaultEntries())
             : ContextMenuStore.cloneEntries(entries);
+        const plugins = root.pluginGroupEntry();
+        if (plugins !== null)
+            normalized.push(plugins);
         const newArr = [];
         const nextEntryByKey = {};
         const nextSubmenuKeys = {};

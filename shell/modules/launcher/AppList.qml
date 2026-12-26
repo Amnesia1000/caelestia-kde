@@ -64,6 +64,23 @@ StyledListView {
         return blendsSystemSearch(text) ? text : "";
     }
 
+    // A menu entry a plugin declared for the launcher. Matched on its label and the keywords
+    // the plugin gave it, and only offered when the plugin was actually granted menu access:
+    // a result that cannot do anything is noise rather than a menu entry to be discovered.
+    function pluginResults(text: string): var {
+        const query = text.trim().toLowerCase();
+        const out = [];
+        for (const item of MenuRegistry.launcherItems) {
+            if (!item.granted)
+                continue;
+            const haystack = [item.label].concat(item.keywords).join(" ").toLowerCase();
+            if (!haystack.includes(query))
+                continue;
+            out.push(item);
+        }
+        return out;
+    }
+
     function resultsForText(text: string): var {
         switch (stateForText(text)) {
         case "search": {
@@ -105,7 +122,7 @@ StyledListView {
         case "windows":
             return Windows.items;
         default: {
-            const apps = Apps.search(text);
+            const apps = Apps.search(text).concat(root.pluginResults(text));
             if (!blendsSystemSearch(text))
                 return apps;
 
@@ -303,7 +320,7 @@ StyledListView {
             name: "apps"
 
             PropertyChanges {
-                root.delegate: GlobalConfig.launcher.krunnerInSearch ? mixedItem : appItem
+                root.delegate: mixedItem
             }
         },
         State {
@@ -382,6 +399,7 @@ StyledListView {
             required property var modelData
 
             readonly property bool isKRunner: modelData?.runner !== undefined
+            readonly property bool isPlugin: modelData?.pluginId !== undefined
             property Item content: null
 
             // The app row and the KRunner row both declare their model as a required
@@ -392,7 +410,7 @@ StyledListView {
                     content.destroy();
                     content = null;
                 }
-                content = (isKRunner ? krunnerRow : appRow).createObject(mixedRow, isKRunner ? {
+                content = (isPlugin ? pluginRow : (isKRunner ? krunnerRow : appRow)).createObject(mixedRow, isPlugin || isKRunner ? {
                     modelData: mixedRow.modelData,
                     list: root
                 } : {
@@ -424,6 +442,15 @@ StyledListView {
             modelData: mixedRow.modelData
             list: root
             visibilities: root.visibilities
+        }
+    }
+
+    Component {
+        id: pluginRow
+
+        PluginMenuRow {
+            modelData: mixedRow.modelData
+            list: root
         }
     }
 

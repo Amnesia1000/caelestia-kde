@@ -38,8 +38,10 @@ Singleton {
     property bool disconnectExited
 
     property bool autoConnectPending
+    property bool pendingDisconnect
     property bool registerSent: false
     property int statusGen: 0
+    property bool statusCheckQueued: false
 
     readonly property var selected: root.providers.find(p => p.id === root.selectedProvider) ?? null
 
@@ -124,7 +126,7 @@ Singleton {
         const id = root.providerIdAt(index);
         if (id.length === 0)
             return;
-        if (root.connected) {
+        if (root.connected || root.autoConnectPending) {
             root.pendingSwitchProvider = id;
             root.disconnect();
         } else {
@@ -134,6 +136,17 @@ Singleton {
 
     function applySelectedProvider(id: string): void {
         GlobalConfig.utilities.vpn.selectedProvider = id;
+    }
+
+    function applyPendingSwitch(): void {
+        if (pendingSwitchProvider.length === 0)
+            return;
+        const id = pendingSwitchProvider;
+        pendingSwitchProvider = "";
+        Qt.callLater(() => {
+            applySelectedProvider(id);
+            root.connect();
+        });
     }
 
     function ensureSelection(): void {
@@ -151,6 +164,7 @@ Singleton {
             return;
         }
         if (!connected && !connecting) {
+            statusGen++;
             connectPending = true;
             connectProc.exec(active.connectCmd);
         }
@@ -158,13 +172,27 @@ Singleton {
 
     function disconnect(): void {
         if (connected && !connecting) {
+            statusGen++;
             disconnectPending = true;
             disconnectProc.exec(active.disconnectCmd);
+            return;
+        }
+        if (autoConnectPending) {
+            // The first status check has not reported yet, so we do not know whether
+            // the VPN is up. Cancel the pending auto-connect and ask for a fresh
+            // status; updateStatus() disconnects if it turns out to be connected.
+            autoConnectPending = false;
+            pendingDisconnect = true;
+            disconnectPending = true;
+            if (pendingSwitchProvider.length === 0)
+                GlobalConfig.utilities.vpn.enabled = false;
+            statusGen++;
+            checkStatus();
         }
     }
 
     function toggle(): void {
-        connected ? disconnect() : connect();
+        connected || autoConnectPending ? disconnect() : connect();
     }
 
     function reportConnectFailure(reason: string): void {
@@ -183,9 +211,14 @@ Singleton {
     }
 
     function checkStatus(): void {
-        if (root.selectedProvider.length > 0) {
-            statusProc.running = true;
+        if (root.selectedProvider.length === 0)
+            return;
+        if (statusProc.running || connectProc.running || disconnectProc.running) {
+            statusCheckQueued = true;
+            return;
         }
+        statusCheckQueued = false;
+        statusProc.running = true;
     }
 
     function formatBytes(bytes: var): string {
@@ -383,7 +416,13 @@ Singleton {
             emitStatusToast(newStatus);
         }
 
-        if (root.autoConnectPending) {
+        if (root.pendingDisconnect) {
+            root.pendingDisconnect = false;
+            if (newStatus.connected)
+                root.disconnect();
+            else
+                root.applyPendingSwitch();
+        } else if (root.autoConnectPending) {
             root.autoConnectPending = false;
             if (!newStatus.connected)
                 root.connect();
@@ -434,17 +473,11 @@ Singleton {
             pingMs = -1;
         }
 
-        if (pendingSwitchProvider.length === 0 && GlobalConfig.utilities.vpn.enabled !== connected)
+        if (pendingSwitchProvider.length === 0 && !pendingDisconnect && GlobalConfig.utilities.vpn.enabled !== connected)
             GlobalConfig.utilities.vpn.enabled = connected;
 
-        if (!connected && pendingSwitchProvider.length > 0) {
-            const id = pendingSwitchProvider;
-            pendingSwitchProvider = "";
-            Qt.callLater(() => {
-                applySelectedProvider(id);
-                root.connect();
-            });
-        }
+        if (!connected)
+            applyPendingSwitch();
     }
 
     onStatusChanged: {
@@ -461,6 +494,7 @@ Singleton {
     }
 
     onSelectedProviderChanged: {
+        statusGen++;
         status = {
             connected: false,
             state: "disconnected",
@@ -559,8 +593,14 @@ Singleton {
 
         command: root.active.statusCmd
         onRunningChanged: {
-            if (running)
+            if (running) {
                 gen = ++root.statusGen;
+                return;
+            }
+            if (root.statusCheckQueued) {
+                root.statusCheckQueued = false;
+                root.checkStatus();
+            }
         }
         // qmllint disable incompatible-type
         environment: ({

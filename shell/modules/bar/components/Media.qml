@@ -126,7 +126,7 @@ StyledRect {
                         height: width
                         source: root.visible ? root.artUrl : ""
 
-                        NumberAnimation on rotation {
+                        RotationAnimator on rotation {
                             running: root.visible && root.isPlaying && root.artUrl !== "" && Tokens.anim.enabled
                             from: 0
                             to: 360

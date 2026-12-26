@@ -594,6 +594,50 @@ PageBase {
                     delegate: root.panelDelegate
                 }
             }
+
+            Text {
+                Layout.topMargin: Tokens.spacing.medium
+                visible: MenuRegistry.desktopItems.length > 0
+                text: qsTr("Plugin items")
+                font: Tokens.font.title.small
+                color: Colours.palette.m3onSurface
+            }
+
+            Text {
+                Layout.fillWidth: true
+                visible: MenuRegistry.desktopItems.length > 0
+                text: qsTr("Added by a plugin. A plugin that was not granted menu access is listed dimmed, and turning the plugin off removes its entries.")
+                font: Tokens.font.body.small
+                color: Colours.palette.m3onSurfaceVariant
+                wrapMode: Text.Wrap
+            }
+
+            Repeater {
+                model: MenuRegistry.desktopItems
+
+                delegate: RowLayout {
+                    id: pluginEntryRow
+
+                    required property var modelData
+
+                    Layout.fillWidth: true
+                    opacity: pluginEntryRow.modelData.granted ? 1 : 0.45
+                    spacing: Tokens.spacing.small
+
+                    MaterialIcon {
+                        fontStyle: Tokens.font.icon.small
+                        text: pluginEntryRow.modelData.icon === "" ? "extension" : pluginEntryRow.modelData.icon
+                        color: Colours.palette.m3onSurfaceVariant
+                    }
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: pluginEntryRow.modelData.label + "  ·  " + pluginEntryRow.modelData.pluginName
+                        color: Colours.palette.m3onSurface
+                        elide: Text.ElideRight
+                    }
+                }
+            }
         }
     }
 }

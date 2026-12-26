@@ -43,7 +43,15 @@ qml_module(caelestia-services
         networkusage.cpp
         networkusage.hpp
         cpu.cpp
+        processreader.cpp
+        processreader.hpp
         gpu.cpp
+        gpuprobe.cpp
+        gpuprobe.hpp
+        gpuprocess.cpp
+        gpuprocess.hpp
+        gpusources.cpp
+        gpusources.hpp
         memory.cpp
         diskinfo.cpp
         storage.cpp
@@ -57,10 +65,6 @@ qml_module(caelestia-services
         sessionmanager.hpp
         discordipc.cpp
         discordipc.hpp
-        hyprdevices.cpp
-        hyprdevices.hpp
-        hyprextras.cpp
-        hyprextras.hpp
         keybindsmodel.cpp
         keybindsmodel.hpp
         emojidb.cpp
@@ -90,6 +94,12 @@ qml_module(caelestia-services
         globalshortcut.hpp
         krohnkiteconfig.cpp
         krohnkiteconfig.hpp
+        cursorthemebridge.cpp
+        cursorthemebridge.hpp
+        windowroundingconfig.cpp
+        windowroundingconfig.hpp
+        windowroundingbridge.cpp
+        windowroundingbridge.hpp
         launcherentry.cpp
         launcherentry.hpp
         windowscreencast.cpp
@@ -99,6 +109,8 @@ qml_module(caelestia-services
         windowicon.hpp
         minimizegeometry.cpp
         minimizegeometry.hpp
+        layersurface.cpp
+        layersurface.hpp
         plasmawindows.cpp
         plasmawindows.hpp
         plasmawindowicon.cpp
@@ -109,6 +121,8 @@ qml_module(caelestia-services
         NmQt.hpp
         HotspotController.cpp
         HotspotController.hpp
+        useravatar.cpp
+        useravatar.hpp
     LIBRARIES
         Qt::Concurrent
         Qt::DBus
@@ -119,6 +133,7 @@ qml_module(caelestia-services
         Qt::WaylandClient
         KF6::GlobalAccel
         KF6::ConfigCore
+        KF6::ConfigGui
         X11::X11
         PkgConfig::Pipewire
         PkgConfig::Aubio
@@ -134,6 +149,11 @@ qml_module(caelestia-services
 if(KF6Runner_FOUND)
     target_link_libraries(caelestia-services PRIVATE KF6::Runner)
     target_compile_definitions(caelestia-services PRIVATE CAELESTIA_HAVE_KRUNNER)
+endif()
+
+if(TARGET X11::Xcursor)
+    target_link_libraries(caelestia-services PRIVATE X11::Xcursor)
+    target_compile_definitions(caelestia-services PRIVATE CAELESTIA_HAVE_XCURSOR)
 endif()
 
 qt6_generate_wayland_protocol_client_sources(caelestia-services FILES
@@ -177,4 +197,28 @@ if(CAELESTIA_BUILD_DINO_TESTS)
     target_link_libraries(caelestia-dinogame-test PRIVATE caelestia-services Qt6::Test Qt6::Qml caelestia-cxx-flags)
     add_test(NAME dinogame-loop COMMAND caelestia-dinogame-test)
     set_tests_properties(dinogame-loop PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
+if(CAELESTIA_BUILD_CURSOR_TESTS)
+    qt_add_executable(caelestia-cursor-test ../../../tests/cursortheme-test.cpp)
+    target_include_directories(caelestia-cursor-test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(caelestia-cursor-test PRIVATE caelestia-services Qt6::Test Qt6::Qml Qt6::Quick caelestia-cxx-flags)
+    add_test(NAME cursor-theme-bridge COMMAND caelestia-cursor-test)
+    set_tests_properties(cursor-theme-bridge PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
+if(CAELESTIA_BUILD_WINDOW_ROUNDING_TESTS)
+    qt_add_executable(caelestia-window-rounding-test ../../../tests/windowrounding-test.cpp)
+    target_include_directories(caelestia-window-rounding-test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(caelestia-window-rounding-test PRIVATE caelestia-services KF6::ConfigCore KF6::ConfigGui Qt6::Gui Qt6::Test Qt6::Qml caelestia-cxx-flags)
+    add_test(NAME window-rounding-bridge COMMAND caelestia-window-rounding-test)
+    set_tests_properties(window-rounding-bridge PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
+if(CAELESTIA_BUILD_USERAVATAR_TESTS)
+    qt_add_executable(caelestia-useravatar-test ../../../tests/useravatar-test.cpp)
+    target_include_directories(caelestia-useravatar-test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(caelestia-useravatar-test PRIVATE caelestia-services Qt6::Gui Qt6::Test Qt6::Qml caelestia-cxx-flags)
+    add_test(NAME user-avatar COMMAND caelestia-useravatar-test)
+    set_tests_properties(user-avatar PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()

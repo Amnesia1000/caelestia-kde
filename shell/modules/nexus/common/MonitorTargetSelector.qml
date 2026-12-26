@@ -13,24 +13,49 @@ StyledRect {
 
     property string targetScreen: ""
     property var configNode: null
+    property var extraNodes: []
 
-    readonly property bool hasOverrides: Boolean(root.targetScreen.length > 0 && root.configNode && root.configNode.overrides && root.configNode.overrides.length > 0)
+    readonly property var _allNodes: {
+        const list = [];
+        if (root.configNode)
+            list.push(root.configNode);
+        for (let i = 0; i < (root.extraNodes?.length ?? 0); i++) {
+            if (root.extraNodes[i])
+                list.push(root.extraNodes[i]);
+        }
+        return list;
+    }
+    readonly property bool hasOverrides: {
+        if (root.targetScreen.length === 0)
+            return false;
+        for (let i = 0; i < root._allNodes.length; i++) {
+            const node = root._allNodes[i];
+            if (node.overrides && node.overrides.length > 0)
+                return true;
+        }
+        return false;
+    }
 
     function resetAllOverrides(): void {
-        if (!root.hasOverrides)
+        if (root.targetScreen.length === 0)
             return;
-        const keys = [...root.configNode.overrides];
-        for (let i = 0; i < keys.length; i++)
-            root.configNode.resetOption(keys[i]);
+        for (let n = 0; n < root._allNodes.length; n++) {
+            const node = root._allNodes[n];
+            if (!node.overrides)
+                continue;
+            const keys = [...node.overrides];
+            for (let i = 0; i < keys.length; i++)
+                node.resetOption(keys[i]);
+        }
     }
 
     Layout.fillWidth: true
     visible: Screens.screens.length > 1 || root.targetScreen.length > 0
-    implicitHeight: 48
+    implicitHeight: layout.implicitHeight + Tokens.padding.small * 2
     radius: Tokens.rounding.large
     color: Colours.tPalette.m3surfaceContainer
 
-    Row {
+    Flow {
         id: layout
 
         anchors.verticalCenter: parent.verticalCenter
@@ -41,21 +66,22 @@ StyledRect {
         spacing: Tokens.spacing.small
 
         MaterialIcon {
-            anchors.verticalCenter: parent.verticalCenter
+            height: 28
+            verticalAlignment: Text.AlignVCenter
             text: "monitor"
             color: Colours.palette.m3onSurfaceVariant
             fontStyle: Tokens.font.icon.medium
         }
 
         StyledText {
-            anchors.verticalCenter: parent.verticalCenter
+            height: 28
+            verticalAlignment: Text.AlignVCenter
             text: qsTr("Target screen")
             font: Tokens.font.label.medium
             color: Colours.palette.m3onSurfaceVariant
         }
 
         StyledRect {
-            anchors.verticalCenter: parent.verticalCenter
             width: globalLabel.implicitWidth + Tokens.padding.medium * 2
             height: 28
             radius: Tokens.rounding.full
@@ -85,7 +111,6 @@ StyledRect {
                 required property ShellScreen modelData
                 readonly property bool selected: root.targetScreen === modelData.name
 
-                anchors.verticalCenter: parent.verticalCenter
                 width: screenLabel.implicitWidth + Tokens.padding.medium * 2
                 height: 28
                 radius: Tokens.rounding.full
@@ -108,7 +133,8 @@ StyledRect {
         }
 
         IconButton {
-            anchors.verticalCenter: parent.verticalCenter
+            width: 28
+            height: 28
             visible: root.hasOverrides
             icon: "restore"
             type: IconButton.Text

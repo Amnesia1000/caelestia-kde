@@ -42,7 +42,12 @@ QtObject {
     }
 
     function unregister(pluginId: string): void {
-        root.widgets = root.widgets.filter(widget => widget.pluginId !== pluginId);
+        const next = root.widgets.filter(widget => widget.pluginId !== pluginId);
+        // A plugin that registered nothing has nothing to take away, and the desktop's widgets
+        // are not built again for a change that did not happen to them.
+        if (next.length === root.widgets.length)
+            return;
+        root.widgets = next;
         root.revision++;
     }
 

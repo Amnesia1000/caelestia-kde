@@ -23,8 +23,6 @@ darkly_decoration_installed() {
 patch_breeze_login_wallpaper() {
     local image="$1"
 
-    # The path comes from a file the user can write, so it is escaped for sed rather
-    # than pasted in: a line break would start another sed command.
     local escaped
     if ! escaped="$(sed_replacement "$image")"; then
         warn "Skipping the login wallpaper: the path contains a line break."
@@ -33,12 +31,16 @@ patch_breeze_login_wallpaper() {
 
     if ! install_is_packaged &&
         [[ -f /usr/share/sddm/themes/breeze/theme.conf ]]; then
-        if [[ ! -s "$BREEZE_THEME_STATE" ]]; then
+        if [[ -L "$BREEZE_THEME_STATE" ]] || [[ ! -s "$BREEZE_THEME_STATE" ]]; then
             mkdir -p "$(dirname -- "$BREEZE_THEME_STATE")"
-            if ! caelestia_sudo cat /usr/share/sddm/themes/breeze/theme.conf > "$BREEZE_THEME_STATE" 2>/dev/null ||
-                [[ ! -s "$BREEZE_THEME_STATE" ]]; then
-                rm -f "$BREEZE_THEME_STATE"
+            local tmp_state
+            tmp_state="$(mktemp "${BREEZE_THEME_STATE}.XXXXXX")"
+            if ! caelestia_sudo cat /usr/share/sddm/themes/breeze/theme.conf > "$tmp_state" 2>/dev/null ||
+                [[ ! -s "$tmp_state" ]]; then
+                rm -f "$tmp_state"
                 warn "Could not save the stock Breeze login screen configuration before changing it."
+            else
+                mv -f -- "$tmp_state" "$BREEZE_THEME_STATE"
             fi
         fi
         caelestia_sudo sed -i "s|^background=.*|background=$escaped|" /usr/share/sddm/themes/breeze/theme.conf 2>/dev/null || true
@@ -150,7 +152,7 @@ fi
 if [[ "${APPLY_FONTS:-true}" == "true" ]]; then
     if command -v lookandfeeltool >/dev/null 2>&1; then
         if [[ "${APPLY_DARKLY:-true}" == "true" ]]; then
-            if lookandfeeltool --list 2>/dev/null | grep -qi "^darkly$"; then
+            if lookandfeeltool --list 2>/dev/null | grep -i "^darkly$" >/dev/null; then
                 info "Applying custom fonts and LNF via lookandfeeltool..."
                 lookandfeeltool --apply "Darkly" 2>/dev/null || true
             fi
@@ -181,7 +183,7 @@ elif command -v xdg-user-dir >/dev/null 2>&1 \
 else
     WALLS_DIR="$HOME/Pictures/Wallpapers"
 fi
-PACK_DEFAULT="$WALLS_DIR/dharmx-digital/a_couple_of_people_standing_on_a_mountain.png"
+PACK_DEFAULT="$WALLS_DIR/caelestia-digital/a_house_in_the_snow.png"
 FALLBACK_PATH="$BUNDLE_DIR/shell/assets/wallpaper.webp"
 
 if [[ -f "$PACK_DEFAULT" ]]; then

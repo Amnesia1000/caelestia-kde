@@ -320,6 +320,22 @@ class AppearanceTransparency : public settings::ObjectNode {
     CONFIG_GLOBAL_PROPERTY(qreal, layers, 0.4)
 };
 
+class AppearanceWindowCorners : public settings::ObjectNode {
+    CONFIG_NODE(AppearanceWindowCorners, settings::ObjectNode)
+
+    CONFIG_GLOBAL_PROPERTY(bool, roundMaximize, true)
+    CONFIG_GLOBAL_PROPERTY(bool, outlineMaximize, false)
+    CONFIG_GLOBAL_PROPERTY(bool, roundTile, true)
+    CONFIG_GLOBAL_PROPERTY(bool, outlineTile, true)
+    CONFIG_GLOBAL_PROPERTY(bool, roundFullScreen, false)
+    CONFIG_GLOBAL_PROPERTY(bool, outlineFullScreen, false)
+    CONFIG_GLOBAL_PROPERTY(bool, nativeShadows, true)
+    CONFIG_GLOBAL_PROPERTY(qreal, outlineThickness, 1.0)
+    CONFIG_GLOBAL_PROPERTY(qreal, inactiveOutlineThickness, 1.0)
+    CONFIG_GLOBAL_PROPERTY(int, activeOutlineAlpha, 255)
+    CONFIG_GLOBAL_PROPERTY(int, inactiveOutlineAlpha, 255)
+};
+
 class AppearanceConfig : public settings::ObjectNode {
     CONFIG_NODE(AppearanceConfig, settings::ObjectNode)
 
@@ -335,6 +351,15 @@ class AppearanceConfig : public settings::ObjectNode {
     CONFIG_GLOBAL_PROPERTY(bool, islands, false)
     CONFIG_GLOBAL_PROPERTY(bool, blur, false)
     CONFIG_GLOBAL_PROPERTY(bool, blurMask, true)
+    CONFIG_GLOBAL_PROPERTY(bool, windowRounding, true)
+    CONFIG_SUBOBJECT(AppearanceWindowCorners, windowCorners)
+
+    // The pointer theme the desktop switches to with the shell's light and dark mode.
+    // Both default to KDE's Breeze cursor themes, falling back to the system pointer
+    // when that theme is not there.
+    CONFIG_GLOBAL_PROPERTY(QString, cursorThemeLight, u"Breeze_Light"_s)
+    CONFIG_GLOBAL_PROPERTY(QString, cursorThemeDark, u"breeze_cursors"_s)
+    CONFIG_GLOBAL_PROPERTY(int, cursorSize, 24)
 };
 
 } // namespace caelestia::config

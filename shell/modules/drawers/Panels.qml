@@ -81,7 +81,7 @@ Item {
     readonly property real sideColumnWidth: Math.max(sidebar.visible ? sidebar.width * (1 - sidebar.offsetScale) : 0, utilities.visible ? utilities.width * (1 - utilities.offsetScale) : 0)
     readonly property bool sideColumnOnLeft: sidebar.hAnchor === "left"
 
-    readonly property bool launcherDetached: visibilities.launcher && Visibilities.launcherMode === "windows" && Config.tabSwitch.layout === TabSwitchLayout.Grid
+    readonly property bool launcherDetached: visibilities.launcher && Visibilities.launcherMode === "windows" && (Config.tabSwitch.layout !== TabSwitchLayout.Caelestia || Config.tabSwitch.centered)
     readonly property bool launcherAtOsLogo: Config.launcher.openAtOsLogo && !root.launcherDetached && root.bar.osIconItem !== null
     property point osLogoPos: Qt.point(0, 0)
 
@@ -89,7 +89,8 @@ Item {
     /// open. The OSD is deliberately absent, because it only ever shows things, and so is
     /// the notification stack. Panels say it here, where they are built, so the next panel
     /// to grow a text field cannot be forgotten in another file.
-    readonly property bool wantsKeyboard: launcher.offsetScale < 1 || session.offsetScale < 1 || dashboard.offsetScale < 1 || sidebar.offsetScale < 1 || overview.visible || utilities.offsetScale < 1 || (popouts.hasCurrent && !popouts.isDockPopout)
+    // KWin needs a fresh keyboard request if the launcher reopens mid-fade.
+    readonly property bool wantsKeyboard: (Config.launcher.enabled && visibilities.launcher) || session.offsetScale < 1 || dashboard.offsetScale < 1 || sidebar.offsetScale < 1 || overview.visible || utilities.offsetScale < 1 || (popouts.hasCurrent && !popouts.isDockPopout)
 
     readonly property bool popoutCoversNotifications: {
         if (!popoutsWrapper.visible || popoutsWrapper.offsetScale >= 1 || popoutsWrapper.content.isDockPopout)
@@ -157,6 +158,31 @@ Item {
     readonly property real barBottomOffset: bar.position === "bottom" ? (bar.visible ? bar.implicitHeight + (bar.isIsland ? bar.islandMargin : 0) : defaultBorder) : defaultBorder
     readonly property real dockBottomOffset: (dockPanel && dockPanel.position === "bottom" && !dockPanel.disabled && (dockPanel.visible || dockPanel.shouldBeVisible)) ? dockPanel.visualThickness : 0
 
+    function windowCentredX(itemWidth: real): real {
+        const centred = (root.width - itemWidth + root.rightMargin - root.leftMargin) / 2;
+        return Math.max(0, Math.min(root.width - itemWidth, centred));
+    }
+
+    function clearSideColumnX(baseX: real, itemWidth: real): real {
+        const column = root.sideColumnWidth;
+        if (column <= 0)
+            return baseX;
+        const gap = Tokens.spacing.extraLarge;
+        return root.sideColumnOnLeft ? Math.max(baseX, column + gap) : Math.min(baseX, root.width - column - itemWidth - gap);
+    }
+
+    function settledLauncherY(itemHeight: real): real {
+        if (!root.launcherAtOsLogo) {
+            const bottomMargin = root.launcherDetached ? Math.max(0, (root.height - itemHeight) / 2) : 0;
+            return root.height - itemHeight - bottomMargin;
+        }
+        if (bar.position === "top")
+            return 0;
+        if (bar.position === "bottom")
+            return root.height - itemHeight;
+        return Math.max(0, Math.min(root.height - itemHeight, root.osLogoPos.y - itemHeight / 2));
+    }
+
     function updateOsLogoPos(): void {
         const item = root.bar?.osIconItem;
         if (!item)
@@ -164,11 +190,27 @@ Item {
         root.osLogoPos = item.mapToItem(root, item.implicitWidth / 2, item.implicitHeight / 2);
     }
 
+    function launcherHorizontalAnchor(panelX: real, panelWidth: real, areaWidth: real, barPos: string, atOsLogo: bool): string {
+        if (!atOsLogo)
+            return "center";
+        if (barPos === "left" || barPos === "right")
+            return barPos;
+        const atLeft = panelX <= 0.5;
+        const atRight = panelX + panelWidth >= areaWidth - 0.5;
+        if (atLeft && atRight)
+            return "both";
+        if (atLeft)
+            return "left";
+        if (atRight)
+            return "right";
+        return "none";
+    }
+
     anchors.fill: parent
-    anchors.leftMargin: barLeftOffset + dockLeftOffset
-    anchors.rightMargin: barRightOffset + dockRightOffset
-    anchors.topMargin: barTopOffset + dockTopOffset
-    anchors.bottomMargin: barBottomOffset + dockBottomOffset
+    anchors.leftMargin: dockLeftOffset > 0 ? (bar.position === "left" ? barLeftOffset + dockLeftOffset : dockLeftOffset) : barLeftOffset
+    anchors.rightMargin: dockRightOffset > 0 ? (bar.position === "right" ? barRightOffset + dockRightOffset : dockRightOffset) : barRightOffset
+    anchors.topMargin: dockTopOffset > 0 ? (bar.position === "top" ? barTopOffset + dockTopOffset : dockTopOffset) : barTopOffset
+    anchors.bottomMargin: dockBottomOffset > 0 ? (bar.position === "bottom" ? barBottomOffset + dockBottomOffset : dockBottomOffset) : barBottomOffset
 
     states: [
         State {
@@ -252,6 +294,22 @@ Item {
         target: root.bar
     }
 
+    Behavior on anchors.leftMargin {
+        Anim {}
+    }
+
+    Behavior on anchors.rightMargin {
+        Anim {}
+    }
+
+    Behavior on anchors.topMargin {
+        Anim {}
+    }
+
+    Behavior on anchors.bottomMargin {
+        Anim {}
+    }
+
     Item {
         id: osdWrapper
 
@@ -311,10 +369,17 @@ Item {
                 return (bar.position === "top" || bar.position === "bottom") ? bar.position : "none";
             return "bottom";
         }
-        property string hAnchor: {
-            if (root.launcherAtOsLogo)
-                return (bar.position === "left" || bar.position === "right") ? bar.position : "none";
-            return "center";
+        property string hAnchor: root.launcherHorizontalAnchor(launcher.x, launcher.width, root.width, bar.position, root.launcherAtOsLogo)
+        readonly property bool avatarAtBottom: {
+            if (launcher.vAnchor === "top")
+                return true;
+            if (launcher.vAnchor === "bottom" || launcher.avatarSize <= 0)
+                return false;
+            const halfAvatar = launcher.avatarSize / 2;
+            const settledH = launcher.implicitHeight;
+            const roomAbove = root.settledLauncherY(settledH);
+            const roomBelow = root.height - (roomAbove + settledH);
+            return roomAbove < halfAvatar && roomBelow > roomAbove;
         }
 
         screen: root.screen
@@ -324,12 +389,12 @@ Item {
         anchoredToOsLogo: root.launcherAtOsLogo
         x: {
             if (!root.launcherAtOsLogo)
-                return (parent.width - width) / 2 + (launcher.isLampActive ? (launcher.edgePanelCenterX - launcher.screenCenterX) * launcher.offsetScale : 0);
+                return root.clearSideColumnX(root.windowCentredX(width), width) + (!root.launcherDetached && launcher.isLampActive ? (launcher.edgePanelCenterX - launcher.screenCenterX) * launcher.offsetScale : 0);
             if (bar.position === "left")
                 return -width * offsetScale;
             if (bar.position === "right")
                 return parent.width - width * (1 - offsetScale);
-            return Math.max(0, Math.min(parent.width - width, root.osLogoPos.x - width / 2));
+            return root.clearSideColumnX(Math.max(0, Math.min(parent.width - width, root.osLogoPos.x - width / 2)), width);
         }
         y: {
             if (!root.launcherAtOsLogo) {
@@ -341,8 +406,8 @@ Item {
             if (bar.position === "top")
                 return -height * offsetScale;
             if (bar.position === "bottom")
-                return parent.height - height * (1 - offsetScale);
-            return Math.max(0, Math.min(parent.height - height, root.osLogoPos.y - height / 2));
+                return launcher.collapsesToBottom ? (parent.height - height) : (parent.height - height * (1 - offsetScale));
+            return root.settledLauncherY(height);
         }
     }
     // Geometry for the circle the launcher's profile picture sits in. The
@@ -357,7 +422,7 @@ Item {
         width: launcher.avatarSize
         height: width
         x: launcher.x + (launcher.width - width) / 2
-        y: launcher.vAnchor === "top"
+        y: launcher.avatarAtBottom
             ? (launcher.y + launcher.height - 4 + (4 - height / 2) * launcher.avatarOpenScale)
             : (launcher.y + 4 - (height / 2 + 4) * launcher.avatarOpenScale)
     }
@@ -376,7 +441,7 @@ Item {
         // centred across them has its right edge under their cards. The anchor is written
         // out because the centre moves with that column while it slides in.
         x: {
-            const centred = Math.max(0, Math.min(parent.width - width, (parent.width - width + root.barRightOffset + root.dockRightOffset - root.barLeftOffset - root.dockLeftOffset) / 2));
+            const centred = root.windowCentredX(width);
             const column = root.sideColumnWidth;
             if (column <= 0)
                 return centred;
@@ -444,7 +509,7 @@ Item {
     Toasts.Toasts {
         id: toasts
 
-        readonly property string corner: Corner.resolve(Config.utilities.toasts.position, bar.position)
+        readonly property string corner: Corner.resolve(GlobalConfig.utilities.toasts.position, bar.position)
         readonly property bool sidebarOnRight: sidebar.hAnchor === "right"
         readonly property real sidebarInset: sidebar.visible && Corner.isLeft(toasts.corner) !== toasts.sidebarOnRight ? sidebar.width : 0
         readonly property real drawerInset: utilities.visible && utilities.vAnchor === "bottom" ? utilities.implicitHeight : 0

@@ -8,15 +8,14 @@ import Quickshell.Wayland
 import Caelestia
 import Caelestia.Config
 import Caelestia.Services
-import qs.components.misc
 import qs.services
 
 Singleton {
     id: root
 
-    readonly property var activeWindow: KWinActiveWindowBridge.activeWindow
-    readonly property var lastActiveWindow: KWinActiveWindowBridge.lastActiveWindow
-    readonly property var windowList: KWinActiveWindowBridge.windowList || []
+    readonly property var activeWindow: root.isXwaylandVideoBridge(KWinActiveWindowBridge.activeWindow) ? null : KWinActiveWindowBridge.activeWindow
+    readonly property var lastActiveWindow: root.isXwaylandVideoBridge(KWinActiveWindowBridge.lastActiveWindow) ? null : KWinActiveWindowBridge.lastActiveWindow
+    readonly property var windowList: (KWinActiveWindowBridge.windowList || []).filter(w => !root.isXwaylandVideoBridge(w))
     readonly property string activeOutputName: KWinActiveWindowBridge.activeOutputName
     readonly property string pendingFocusAddress: KWinActiveWindowBridge.pendingFocusAddress
     readonly property string highlightedAddress: KWinActiveWindowBridge.highlightedAddress
@@ -35,59 +34,84 @@ Singleton {
     readonly property string kbLayoutFull: KbLayout.activeLabel
     readonly property string kbLayout: KbLayout.activeShortLabel
     readonly property bool usingLua: false
-    readonly property alias extras: extras
-    readonly property alias options: extras.options
-    readonly property alias devices: extras.devices
     property var monitorState: []
     property var _monitorCache: ({})
+    property string _cursorOutputName: ""
+    readonly property string screenNames: Quickshell.screens.map(s => s.name).join(",")
     property bool hadKeyboard: false
     property string lastSpecialWorkspace: ""
     readonly property var monitors: {
         const screens = [...Quickshell.screens];
-        const screenNames = screens.map(s => s.name);
+        const names = screens.map(s => s.name);
         const cachedNames = Object.keys(root._monitorCache);
-        const topologyChanged = cachedNames.length !== screenNames.length
-            || cachedNames.some(name => !screenNames.includes(name));
+        const topologyChanged = cachedNames.length !== names.length
+            || cachedNames.some(name => !names.includes(name));
 
         if (topologyChanged) {
             for (const name of cachedNames) {
-                if (!screenNames.includes(name))
+                if (!names.includes(name))
                     delete root._monitorCache[name];
             }
             for (let i = 0; i < screens.length; i++) {
                 if (!root._monitorCache[screens[i].name])
                     root._monitorCache[screens[i].name] = root.createMonitorMock(screens[i].name, i);
             }
+            if (!names.includes(root._cursorOutputName))
+                root._cursorOutputName = "";
         }
 
+        const focusedName = root.focusedOutputName();
         for (let i = 0; i < screens.length; i++) {
-            root._monitorCache[screens[i].name].id = i;
-            root._monitorCache[screens[i].name].focused = i === 0;
+            const m = root._monitorCache[screens[i].name];
+            m.id = i;
+            m.focused = screens[i].name === focusedName;
+            root.syncMonitorWorkspaces(m, screens[i].name);
         }
 
         return Object.values(root._monitorCache);
     }
     readonly property var focusedMonitor: {
         let _ = root.monitors;
-        const targetName = root.activeOutputName;
-
-        if (targetName) {
-            for (const key in root._monitorCache) {
-                if (root._monitorCache[key].name === targetName)
-                    return root._monitorCache[key];
-            }
-        }
-
-        for (const key in root._monitorCache) {
-            if (root._monitorCache[key].focused)
-                return root._monitorCache[key];
-        }
-
-        const keys = Object.keys(root._monitorCache);
-        return keys.length > 0 ? root._monitorCache[keys[0]] : null;
+        return root.monitorFor(root.screenForName(root.focusedOutputName()));
     }
 
     signal configReloaded
+
+    function focusedOutputName(): string {
+        if (root.hasScreen(root.activeOutputName))
+            return root.activeOutputName;
+        if (root.hasScreen(root._cursorOutputName))
+            return root._cursorOutputName;
+        return root.fallbackOutputName();
+    }
+
+    function hasScreen(name: string): bool {
+        return !!name && Quickshell.screens.some(s => s.name === name);
+    }
+
+    function screenForName(name: string): ShellScreen {
+        if (!name)
+            return null;
+        return Quickshell.screens.find(s => s.name === name) ?? null;
+    }
+
+    function fallbackOutputName(): string {
+        const sorted = Screens.screens;
+        return sorted.length > 0 ? sorted[0].name : (Quickshell.screens.length > 0 ? Quickshell.screens[0].name : "");
+    }
+
+    function refreshCursorOutputName(): void {
+        const name = root.cursorOutputName();
+        if (name && root.hasScreen(name))
+            root._cursorOutputName = name;
+    }
+
+    function syncMonitorWorkspaces(monitor: var, screenName: string): void {
+        const wsId = root.activeWorkspaceFor(screenName);
+        const ws = root.workspaces[wsId - 1] ?? null;
+        if (ws)
+            monitor.activeWorkspace = ws;
+    }
 
     function focusWindow(address: string): void {
         KWinActiveWindowBridge.focusWindow(address);
@@ -138,7 +162,7 @@ Singleton {
     }
 
     function windowsForWorkspace(workspace: var, includeAll: bool): var {
-        return KWinActiveWindowBridge.windowsForWorkspace(workspace, includeAll ?? true);
+        return (KWinActiveWindowBridge.windowsForWorkspace(workspace, includeAll ?? true) || []).filter(w => !root.isXwaylandVideoBridge(w));
     }
 
     function openedApp(screenName: string): var {
@@ -189,6 +213,16 @@ Singleton {
         return (root.workspaces && wsId > 0 && wsId <= root.workspaces.length)
             ? (root.workspaces[wsId - 1].id ?? "")
             : "";
+    }
+
+    function workspaceOnOtherScreen(wsId: int, screenName: string): bool {
+        if (!screenName || wsId <= 0 || !root.activeByOutput)
+            return false;
+        for (const name in root.activeByOutput) {
+            if (name !== screenName && root.activeByOutput[name] === wsId)
+                return true;
+        }
+        return false;
     }
 
     function isWindowOnWorkspace(win: var, wsTarget: var, includeAll: bool): bool {
@@ -367,8 +401,14 @@ Singleton {
         return m;
     }
 
+    function isXwaylandVideoBridge(win: var): bool {
+        return String(win?.["class"] ?? "").toLowerCase().includes("xwaylandvideobridge");
+    }
+
     function isIgnoredWindow(win: var): bool {
         if (!win)
+            return true;
+        if (root.isXwaylandVideoBridge(win))
             return true;
         const cls = String(win["class"] ?? "");
         if (cls === "quickshell" || cls === "plasmashell")
@@ -521,10 +561,6 @@ Singleton {
         return cached;
     }
 
-    function refreshDevices(): void {
-        extras.refreshDevices();
-    }
-
     function listSpecialWorkspaces(): string {
         return root.workspaces.filter(w => (w.name ?? "").startsWith("special:") && (w.windows ?? 0) > 0).map(w => w.name).join("\n");
     }
@@ -566,12 +602,11 @@ Singleton {
         hadKeyboard = kbLayoutFull.length > 0;
     }
     onWorkspacesChanged: root.refreshWindows()
+    onActiveOutputNameChanged: root.refreshCursorOutputName()
+    onScreenNamesChanged: root.refreshCursorOutputName()
+    Component.onCompleted: root.refreshCursorOutputName()
 
     IpcHandler {
-        function refreshDevices(): void {
-            root.refreshDevices();
-        }
-
         function cycleSpecialWorkspace(direction: string): void {
             root.cycleSpecialWorkspace(direction);
         }
@@ -589,44 +624,5 @@ Singleton {
         }
 
         target: "kwin"
-    }
-
-    IpcHandler {
-        function refreshDevices(): void {
-            root.refreshDevices();
-        }
-
-        function cycleSpecialWorkspace(direction: string): void {
-            root.cycleSpecialWorkspace(direction);
-        }
-
-        function listSpecialWorkspaces(): string {
-            return root.listSpecialWorkspaces();
-        }
-
-        function getFocusedMonitor(): string {
-            return root.getFocusedMonitor();
-        }
-
-        function listMonitors(): string {
-            return root.listMonitors();
-        }
-
-        target: "hypr"
-    }
-
-    // qmllint disable unresolved-type
-    CustomShortcut {
-        // qmllint enable unresolved-type
-        name: "refreshDevices"
-        description: qsTr("Reload devices")
-        onPressed: extras.refreshDevices()
-        onReleased: extras.refreshDevices()
-    }
-
-    HyprExtras {
-        id: extras
-
-        usingLua: false
     }
 }

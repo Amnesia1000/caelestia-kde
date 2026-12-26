@@ -149,9 +149,9 @@ test_system_search_is_opt_in() {
 
     assert_contains "$config" 'CONFIG_GLOBAL_PROPERTY(bool, krunnerInSearch, false)' \
         "blending the system search into the normal launcher must be off by default"
-    assert_contains "$panel" 'root.cfg.krunnerInSearch = checked' \
+    assert_contains "$panel" 'GlobalConfig.launcher.krunnerInSearch = checked' \
         "the launcher settings page must expose the switch"
-    assert_contains "$panel" 'reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "krunnerInSearch" })' \
+    assert_contains "$panel" 'reset: ({ node: GlobalConfig.launcher, setting: "krunnerInSearch" })' \
         "the switch must take part in the per-setting reset"
     assert_contains "$list" 'function blendsSystemSearch(text: string): bool {' \
         "the normal mode must own the decision to ask the system"
@@ -165,16 +165,18 @@ test_mixed_rows_keep_enter_working() {
     local list
     list="$(cat "$APP_LIST")"
 
-    # A blended list holds both DesktopEntry and KRunner match objects, so the
+    # A blended list holds DesktopEntry, KRunner match and plugin entry objects, so the
     # delegate cannot be the app row unconditionally.
-    assert_contains "$list" 'root.delegate: GlobalConfig.launcher.krunnerInSearch ? mixedItem : appItem' \
-        "the apps state must pick the mixed delegate when the setting is on"
+    assert_contains "$list" 'root.delegate: mixedItem' \
+        "the apps state must always use the mixed delegate, because a plugin entry can appear in any query"
     assert_contains "$list" 'readonly property bool isKRunner: modelData?.runner !== undefined' \
         "the mixed row must tell a KRunner match from an app entry"
     assert_contains "$list" 'function activate(): void {' \
         "the mixed row must expose activate() for Enter"
-    assert_contains "$list" '(isKRunner ? krunnerRow : appRow).createObject(mixedRow' \
+    assert_contains "$list" '(isPlugin ? pluginRow : (isKRunner ? krunnerRow : appRow)).createObject(mixedRow' \
         "the mixed row must build each kind with its own item"
+    assert_contains "$list" 'readonly property bool isPlugin: modelData?.pluginId !== undefined' \
+        "and tell a plugin entry from the other two"
     assert_contains "$list" 'onModelDataChanged: rebuild()' \
         "a recycled row must rebuild for the model it now holds"
 }

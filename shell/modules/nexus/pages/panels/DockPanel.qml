@@ -37,7 +37,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.medium
             spacing: Tokens.spacing.medium
 
-            DockToggleCard {
+            ToggleCard {
                 icon: "dock_to_bottom"
                 title: qsTr("Dock Panel")
                 subtitle: qsTr("Independent floating dock panel")
@@ -59,7 +59,7 @@ PageBase {
                 }
             }
 
-            DockToggleCard {
+            ToggleCard {
                 icon: "toolbar"
                 title: qsTr("Bar Dock")
                 subtitle: qsTr("Embedded dock inside the taskbar")
@@ -296,13 +296,14 @@ PageBase {
                 tabs: root.dockTabs
                 showReset: true
                 resetTooltip: labelsRow.paired ? qsTr("Reset Panel and Bar settings") : qsTr("Reset %1 settings").arg(labelsRow.activeTabLabel)
-                resetProperties: ["labelMode", "labelSize", "fixedLabelWidth", "labelWidth", "maxLabelWidth"]
+                resetProperties: ["labelMode", "labelOpenedOnly", "labelSize", "fixedLabelWidth", "labelWidth", "maxLabelWidth"]
                 headerActions: DockPairButton {
                     row: labelsRow
                     onSyncRequested: fromTab => {
                         const src = fromTab === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
                         const dst = fromTab === "bar" ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
                         dst.labelMode = src.labelMode;
+                        dst.labelOpenedOnly = src.labelOpenedOnly;
                         dst.labelSize = src.labelSize;
                         dst.fixedLabelWidth = src.fixedLabelWidth;
                         dst.labelWidth = src.labelWidth;
@@ -323,6 +324,16 @@ PageBase {
                     }
                     fallbackIcon: "label"
                     onSelected: item => labelsRow.setSetting("labelMode", item.value)
+                }
+
+                ToggleRow {
+                    Layout.fillWidth: true
+                    enabled: labelsRow.activeConfig.labelMode !== "none"
+                    opacity: enabled ? 1.0 : 0.5
+                    text: qsTr("Only show label for opened apps")
+                    reset: labelsRow.resetFor("labelOpenedOnly")
+                    checked: labelsRow.activeConfig.labelOpenedOnly
+                    onToggled: labelsRow.setSetting("labelOpenedOnly", checked)
                 }
 
                 StepperRow {
@@ -404,84 +415,6 @@ PageBase {
         Tooltip {
             target: pairBtn
             text: pairBtn.row.paired ? qsTr("Unlink Panel and Bar settings") : qsTr("Link Panel and Bar settings")
-        }
-    }
-
-    component DockToggleCard: StyledRect {
-        id: card
-
-        required property string icon
-        required property string title
-        required property string subtitle
-        required property bool active
-
-        default property alias trailing: cardRow.data
-
-        signal toggled
-
-        Layout.fillWidth: true
-        implicitHeight: cardRow.implicitHeight + Tokens.padding.large * 2
-        radius: Tokens.rounding.large
-        color: card.active ? Colours.palette.m3secondaryContainer : Colours.tPalette.m3surfaceContainer
-        border.width: card.active ? 2 : 1
-        border.color: card.active ? Colours.palette.m3secondary : Colours.palette.m3surfaceVariant
-
-        StateLayer {
-            radius: card.radius
-            onClicked: card.toggled()
-        }
-
-        RowLayout {
-            id: cardRow
-
-            anchors.fill: parent
-            anchors.margins: Tokens.padding.large
-            spacing: Tokens.spacing.large
-
-            StyledRect {
-                Layout.preferredWidth: Tokens.sizes.launcher.itemHeight
-                Layout.preferredHeight: Tokens.sizes.launcher.itemHeight
-                radius: Tokens.rounding.full
-                color: card.active ? Colours.palette.m3secondary : Colours.palette.m3surfaceContainerHigh
-
-                MaterialIcon {
-                    anchors.centerIn: parent
-                    text: card.icon
-                    fontStyle: Tokens.font.icon.large
-                    color: card.active ? Colours.palette.m3onSecondary : Colours.palette.m3onSurfaceVariant
-                }
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: Tokens.spacing.extraSmall
-
-                StyledText {
-                    Layout.fillWidth: true
-                    text: card.title
-                    font: Tokens.font.title.small
-                    color: card.active ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
-                }
-
-                StyledText {
-                    Layout.fillWidth: true
-                    text: card.subtitle
-                    font: Tokens.font.body.medium
-                    color: card.active ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
-                }
-            }
-
-            MaterialIcon {
-                Layout.alignment: Qt.AlignVCenter
-                visible: card.active
-                text: "check"
-                color: Colours.palette.m3onSecondaryContainer
-                fontStyle: Tokens.font.icon.large
-            }
-        }
-
-        Behavior on color {
-            CAnim {}
         }
     }
 }
