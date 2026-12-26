@@ -313,7 +313,7 @@ StyledWindow {
 
         anchors.fill: parent
         visible: wallpaperLoader.active
-        layer.enabled: visible && GlobalConfig.overview.disableWallpaperBlur && opacity > 0 && opacity < 1
+        layer.enabled: visible && Config.overview.disableWallpaperBlur && opacity > 0 && opacity < 1
         opacity: visibilities.overview && wallpaperLoader.item?.ready ? 1 : 0
 
         Behavior on opacity { NumberAnimation { duration: animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
@@ -1162,7 +1162,7 @@ StyledWindow {
             deformMatrix: contextMenuBg.deformMatrix
         }
         BlurMask {
-            target: (visibilities.overview && !GlobalConfig.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
+            target: (visibilities.overview && !Config.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
             contentItem: root.contentItem
             blurOffsetTop: root.blurOffsetTop
             blurOffsetBottom: root.blurOffsetBottom
