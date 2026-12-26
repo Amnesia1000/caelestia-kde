@@ -51,14 +51,4 @@ IconButton {
     Accessible.name: qsTr("Reset to default")
     type: IconButton.Text
     onClicked: root.reset()
-
-    Connections {
-        function onOverridesChanged(): void {
-            if (!root.dirty)
-                root.latched = false;
-        }
-
-        target: (!root.isCustom && root.options?.node) ? root.options.node : null
-        ignoreUnknownSignals: true
-    }
 }
