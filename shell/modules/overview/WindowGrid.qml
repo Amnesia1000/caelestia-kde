@@ -50,6 +50,7 @@ Item {
         // The trigger and the filter are read here, not inside gridWindows(): a
         // property read inside a function does not register as a dependency.
         const _winTrigger = DesktopPort.windows.windowList;
+        const _monitorTrigger = DesktopPort.monitors.count;
         const _appFilter = Visibilities.overviewAppFilter;
         if (listView.currentIndex < 0 || listView.currentIndex >= DesktopPort.workspaces.list.length)
             return [];
@@ -63,7 +64,7 @@ Item {
     /// opened from a dock entry — one application. The grid and the selection both ask
     /// this, so they cannot disagree about what is on a page.
     function gridWindows(wsId: int): var {
-        const wins = DesktopPort.windows.filterWindows(DesktopPort.windows.windowsForWorkspace(wsId, false), null, root.screen.name);
+        const wins = DesktopPort.windows.filterWindows(DesktopPort.windows.windowsForWorkspace(wsId, false), null, root.screen.name, true);
         const filter = Visibilities.overviewAppFilter;
         return filter.length === 0 ? wins : wins.filter(w => DesktopPort.windows.windowMatchesApp(w, filter));
     }
@@ -235,6 +236,8 @@ Item {
             readonly property string wsName: DesktopPort.workspaces.list?.[index]?.name ?? wsId.toString()
             property var wsWindows: []
             readonly property var _winTrigger: DesktopPort.windows.windowList
+            readonly property int _monitorTrigger: DesktopPort.monitors.count
+            readonly property var _workspaceTrigger: DesktopPort.workspaces.list
             readonly property var _appFilter: Visibilities.overviewAppFilter
 
             readonly property bool _shown: root.opacity > 0
@@ -260,6 +263,8 @@ Item {
             }
 
             on_WinTriggerChanged: if (_shown) _updateWsWindows()
+            on_MonitorTriggerChanged: if (_shown) _updateWsWindows()
+            on_WorkspaceTriggerChanged: if (_shown) _updateWsWindows()
             on_AppFilterChanged: _updateWsWindows()
             onWsIdChanged: _updateWsWindows()
             on_ShownChanged: if (_shown) _updateWsWindows()

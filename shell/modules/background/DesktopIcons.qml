@@ -66,6 +66,7 @@ Item {
     readonly property string desktopDir: Paths.home + "/Desktop"
 
     readonly property real monitorScale: {
+        void DesktopPort.monitors.list;
         const mon = DesktopPort.monitors.forScreen(screenData.name);
         if (mon && mon.scale && mon.scale > 0)
             return mon.scale;

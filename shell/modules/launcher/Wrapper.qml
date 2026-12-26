@@ -81,8 +81,11 @@ Item {
 
         // Show the first frame over fullscreen at full opacity. Always hide
         // before the shared content switches back to the apps list on release.
-        enabled: !visibilities.skipLauncherAnim
-            && (!Windows.showing || (slide.targetValue !== 1 && !DesktopPort.monitors.hasFullscreenOn(root.screen.name)))
+        enabled: {
+            void DesktopPort.monitors.fullscreenOutputs;
+            return !visibilities.skipLauncherAnim
+                && (!Windows.showing || (slide.targetValue !== 1 && !DesktopPort.monitors.hasFullscreenOn(root.screen.name)));
+        }
 
         Anim {}
     }

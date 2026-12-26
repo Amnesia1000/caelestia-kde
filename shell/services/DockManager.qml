@@ -638,7 +638,7 @@ Singleton {
             root.scheduleRebuild();
         }
 
-        target: Kwin
+        target: DesktopPort.windows
     }
 
     Connections {

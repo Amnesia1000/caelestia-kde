@@ -23,6 +23,7 @@ Item {
         return targetOutput !== "" && targetOutput === root.screen?.name;
     }
     readonly property bool isAllowedByFullscreen: {
+        void DesktopPort.monitors.fullscreenOutputs;
         if (Config.notifs.fullscreen === "on")
             return true;
         return !DesktopPort.monitors.hasFullscreenOn(root.screen?.name ?? "");

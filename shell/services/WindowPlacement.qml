@@ -155,7 +155,7 @@ ${lines.join("\n")}
             saveDebounce.restart();
         }
 
-        target: Kwin
+        target: DesktopPort.windows
     }
 
     Timer {

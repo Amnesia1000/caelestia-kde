@@ -416,6 +416,8 @@ GridLayout {
             Repeater {
                 model: ScriptModel {
                     values: {
+                        void DesktopPort.workspaces.list;
+                        void DesktopPort.monitors.count;
                         const wins = DesktopPort.windows.filterWindows(DesktopPort.windows.windowList, root.ws, root.screenName, false);
                         let windows = wins.filter(w => !DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags));
 
@@ -469,6 +471,8 @@ GridLayout {
             Repeater {
                 model: ScriptModel {
                     values: {
+                        void DesktopPort.workspaces.list;
+                        void DesktopPort.monitors.count;
                         const wins = DesktopPort.windows.filterWindows(DesktopPort.windows.windowList, root.ws, root.screenName, false);
                         let windows = wins.filter(w => !DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags));
 

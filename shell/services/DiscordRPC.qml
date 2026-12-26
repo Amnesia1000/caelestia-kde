@@ -96,9 +96,8 @@ Item {
     }
 
     Connections {
-        target: Kwin
+        target: DesktopPort.windows
         enabled: root.active
-        ignoreUnknownSignals: true
 
         function onWindowListChanged() { root.updatePresence(); }
 

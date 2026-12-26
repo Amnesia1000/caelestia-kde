@@ -230,6 +230,8 @@ StyledRect {
                 values: {
                     const wsId = root.ws;
                     const _ = root.kwinWindowList;
+                    void DesktopPort.monitors.count;
+                    void DesktopPort.workspaces.list;
                     let windows = [];
                     const wins = DesktopPort.windows.windowsForWorkspace(wsId, false);
                     for (let i = 0; i < wins.length; ++i) {

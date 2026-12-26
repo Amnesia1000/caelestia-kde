@@ -198,7 +198,13 @@ function setup({ enabled = true, covered = true, overlay = false } = {}) {
     globalThis.GlobalConfig = { forScreen: () => ({ background: { onlyRunWidgetsWhenVisible: enabled } }) };
     globalThis.DesktopPort = {
         windows: {
+            windowList: [],
             windowHidesDesktopWidgets: () => covered,
+        },
+        workspaces: {
+            list: [],
+            activeId: 1,
+            activeByOutput: {},
         },
     };
     globalThis.root = { interactive: () => overlay };

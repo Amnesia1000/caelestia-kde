@@ -7,7 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BRIDGE_SRC="$REPO_ROOT/shell/plugin/src/Caelestia/Services/kwinactivewindowbridge.cpp"
-KWIN_QML="$REPO_ROOT/shell/services/Kwin.qml"
+WINDOWS_PORT="$REPO_ROOT/shell/plugin/src/Caelestia/Port/windowsport.cpp"
 
 test_physical_geometry_is_not_reintroduced_in_kwin_bridge() {
     assert_file_not_contains "$BRIDGE_SRC" "physicalGeometry" \
@@ -100,8 +100,8 @@ test_commit_668d0a97_desktop_resolution_intent_is_preserved() {
         "indexForId must be used for desktop resolution (from 668d0a97)"
     assert_file_contains "$BRIDGE_SRC" "plasmaWindows->refresh()" \
         "plasmaWindows->refresh() must be called in refreshWindows (from 668d0a97)"
-    assert_file_contains "$KWIN_QML" "onWorkspacesChanged: root.refreshWindows()" \
-        "Kwin.qml must refresh windows on workspacesChanged (from 668d0a97)"
+    assert_file_contains "$WINDOWS_PORT" "connect(m_workspaces, &WorkspacesPort::listChanged" \
+        "WindowsPort must refresh windows when the workspace list changes (from 668d0a97)"
 }
 
 run_tests

@@ -58,7 +58,7 @@ QtObject {
     readonly property bool hasInlineReply: notif.notification?.hasInlineReply ?? false
     readonly property string inlineReplyPlaceholder: notif.notification?.inlineReplyPlaceholder || qsTr("Reply…")
 
-    readonly property bool hasFullscreen: DesktopPort.monitors.hasFullscreen()
+    readonly property bool hasFullscreen: DesktopPort.monitors.hasFullscreen
 
     readonly property Timer timer: Timer {
         running: true

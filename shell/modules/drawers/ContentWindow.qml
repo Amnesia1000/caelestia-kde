@@ -35,8 +35,14 @@ StyledWindow {
     readonly property alias interactionWrapper: interactions
     readonly property alias visibilities: visibilities
     readonly property ScreenState screenState: ShellState.forScreen(screen)
-    readonly property var monitor: DesktopPort.monitors.forScreen(screen?.name ?? "")
-    readonly property bool actualFullscreen: DesktopPort.monitors.hasFullscreenOn(screen?.name ?? "")
+    readonly property var monitor: {
+        void DesktopPort.monitors.list;
+        return DesktopPort.monitors.forScreen(screen?.name ?? "");
+    }
+    readonly property bool actualFullscreen: {
+        void DesktopPort.monitors.fullscreenOutputs;
+        return DesktopPort.monitors.hasFullscreenOn(screen?.name ?? "");
+    }
     readonly property var desktopMenus: [desktopContextMenu, desktopIconContextMenu, dropMenu]
     readonly property var desktopPopups: [viewOptions, widgetGallery, widgetSettings]
     readonly property bool transientOverlayOpen: panels.popouts.isDetached || panels.popouts.isContextPopout || (panels.popouts.staysOpen && panels.popouts.hasCurrent) || (panels.popouts.hasCurrent && !panels.popouts.isDockPopout) || root.desktopMenus.some(menu => menu.expanded) || root.desktopPopups.some(popup => popup.open) || visibilities.overview || (Visibilities.launcherOpen && Config.launcher.enabled) || (Config.dashboard.enabled && visibilities.dashboard) || (Config.session.enabled && visibilities.session) || (Config.utilities.enabled && visibilities.utilities)
@@ -85,6 +91,9 @@ StyledWindow {
         if (!monitor || !monitor.name)
             return 0;
 
+        void DesktopPort.workspaces.activeId;
+        void DesktopPort.workspaces.activeByOutput;
+        void DesktopPort.monitors.count;
         const wsId = DesktopPort.workspaces.activeWorkspaceFor(monitor.name);
         if (DesktopPort.windows.filterWindows(DesktopPort.windows.windowList, wsId, monitor.name, false).length > 0)
             return 0;
@@ -167,7 +176,7 @@ StyledWindow {
             }
         }
 
-        target: Kwin
+        target: DesktopPort.windows
     }
     FocusReturn {
         active: root.wantsKeyboard

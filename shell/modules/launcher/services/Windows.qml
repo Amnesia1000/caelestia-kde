@@ -407,7 +407,7 @@ Singleton {
         function onActiveWindowChanged(): void { root.updateItems(); }
         function onPendingFocusAddressChanged(): void { root.reconcilePendingSwitch(); }
 
-        target: Kwin
+        target: DesktopPort.windows
     }
 
     Connections {

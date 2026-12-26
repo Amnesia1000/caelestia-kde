@@ -84,6 +84,7 @@ Singleton {
     }
 
     function getTargetOutput(): string {
+        void DesktopPort.monitors.fullscreenOutputs;
         const cursorScreen = root.getCursorOutputName();
         if (GlobalConfig.notifs.monitor === "focused") {
             if (GlobalConfig.forScreen(cursorScreen).notifs.fullscreen === "off" && DesktopPort.monitors.hasFullscreenOn(cursorScreen)) {
@@ -101,7 +102,7 @@ Singleton {
     }
 
     function hasFullscreen(): bool {
-        return DesktopPort.monitors.hasFullscreen();
+        return DesktopPort.monitors.hasFullscreen;
     }
 
     // Called only when an actual list of items is needed (serialisation, clear).

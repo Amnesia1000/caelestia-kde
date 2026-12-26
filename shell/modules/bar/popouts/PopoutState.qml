@@ -29,7 +29,7 @@ QtObject {
                 root.hasCurrent = false;
         }
 
-        target: Kwin
+        target: DesktopPort.windows
     }
 
     signal detachRequested(mode: string)

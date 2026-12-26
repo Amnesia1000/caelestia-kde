@@ -80,10 +80,10 @@ Singleton {
     }
 
     function unload(visibilities: DrawerVisibilities): void {
-        for (const monitor of screens.keys()) {
-            if (screens.get(monitor) !== visibilities)
+        for (const screenName of screens.keys()) {
+            if (screens.get(screenName) !== visibilities)
                 continue;
-            screens.delete(monitor);
+            screens.delete(screenName);
             screens = new Map(screens);
             break;
         }

@@ -25,6 +25,7 @@ class MonitorsPort : public QObject {
     Q_PROPERTY(QString focusedName READ focusedName NOTIFY focusedChanged)
     Q_PROPERTY(QString activeOutputName READ activeOutputName WRITE setActiveOutputName NOTIFY activeOutputNameChanged)
     Q_PROPERTY(QStringList fullscreenOutputs READ fullscreenOutputs NOTIFY fullscreenOutputsChanged)
+    Q_PROPERTY(bool hasFullscreen READ hasFullscreen NOTIFY fullscreenOutputsChanged)
     QML_ANONYMOUS
 
 public:
@@ -44,7 +45,7 @@ public:
     Q_INVOKABLE bool hasScreen(const QString& screenName) const;
     Q_INVOKABLE QString cursorOutputName() const;
     Q_INVOKABLE QString focusedOutputName() const;
-    Q_INVOKABLE bool hasFullscreen() const;
+    bool hasFullscreen() const;
     Q_INVOKABLE bool hasFullscreenOn(const QString& screenName) const;
 
 signals:

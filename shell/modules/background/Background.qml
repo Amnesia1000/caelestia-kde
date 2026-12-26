@@ -75,7 +75,10 @@ Variants {
         screen: modelData
         name: "background"
         // Keep the desktop model alive while Quickshell releases the covered window.
-        visible: drawsOverFullscreen || !GameMode.releaseGraphicsOn(modelData.name) || !DesktopPort.monitors.hasFullscreenOn(modelData.name)
+        visible: {
+            void DesktopPort.monitors.fullscreenOutputs;
+            return drawsOverFullscreen || !GameMode.releaseGraphicsOn(modelData.name) || !DesktopPort.monitors.hasFullscreenOn(modelData.name);
+        }
         isDesktopWidget: true
         color: (Config.background.wallpaperEnabled && wallpaperHasBeenUp && !ContextMenuStore.editMode && !Config.background.disableQuickshellDesktop) ? "black" : "transparent"
         surfaceFormat.opaque: false

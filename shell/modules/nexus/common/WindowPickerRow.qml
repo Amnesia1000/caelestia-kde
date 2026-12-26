@@ -122,7 +122,7 @@ PopupRow {
                             list.updateModel();
                         }
 
-                        target: Kwin
+                        target: DesktopPort.windows
                     }
                 }
             }

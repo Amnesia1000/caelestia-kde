@@ -34,7 +34,6 @@ caelestia::services::KWinActiveWindowBridge* KwinMonitorsBackend::bridge() {
     connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::activeOutputNameChanged, this, [this] {
         refreshCursorOutputName();
         notifyActiveOutputNameChanged();
-        notifyMonitorsChanged();
     });
     connect(m_bridge, &caelestia::services::KWinActiveWindowBridge::fullscreenOutputsChanged, this, [this] {
         notifyFullscreenOutputsChanged();

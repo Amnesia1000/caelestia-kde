@@ -41,10 +41,13 @@ Singleton {
     signal configReloaded
 
     function focusedOutputName(): string {
+        void root.activeOutputName;
+        void root.monitors;
         return DesktopPort.monitors.focusedOutputName();
     }
 
     function hasScreen(name: string): bool {
+        void DesktopPort.monitors.list;
         return DesktopPort.monitors.hasScreen(name ?? "");
     }
 
@@ -107,10 +110,19 @@ Singleton {
     }
 
     function windowsForWorkspace(workspace: var, includeAll: bool): var {
+        void root.windowList;
+        void root.workspaces;
         return DesktopPort.windows.windowsForWorkspace(workspace, includeAll ?? true);
     }
 
     function openedApp(screenName: string): var {
+        void root.activeWindow;
+        void root.lastActiveWindow;
+        void root.windowList;
+        void root.workspaces;
+        void root.activeWsId;
+        void root.activeByOutput;
+        void root.showingDesktop;
         return DesktopPort.windows.openedApp(screenName ?? "");
     }
 
@@ -131,6 +143,9 @@ Singleton {
     }
 
     function filterWindows(list: var, wsTarget: var, screenName: string, includeAllWorkspaces: bool): var {
+        void root.windowList;
+        void root.monitors;
+        void root.workspaces;
         return DesktopPort.windows.filterWindows(list, wsTarget, screenName ?? "", includeAllWorkspaces ?? true);
     }
 
@@ -199,18 +214,30 @@ Singleton {
     }
 
     function hasFullscreen(): bool {
-        return DesktopPort.monitors.hasFullscreen();
+        return DesktopPort.monitors.hasFullscreen;
     }
 
     function hasFullscreenOn(screenName: string): bool {
-        return DesktopPort.monitors.hasFullscreenOn(screenName ?? "");
+        const outputs = DesktopPort.monitors.fullscreenOutputs;
+        if (!screenName)
+            return outputs.length > 0;
+        return outputs.includes(screenName);
     }
 
     function hasWindowOverlapping(screenName: string, x: real, y: real, width: real, height: real, focusedOnly: bool): bool {
+        void root.windowList;
+        void root.activeWindow;
+        void root.workspaces;
+        void root.activeWsId;
+        void root.activeByOutput;
         return DesktopPort.windows.hasWindowOverlapping(screenName ?? "", x, y, width, height, focusedOnly);
     }
 
     function windowHidesDesktopWidgets(screenName: string, hideOnAll: bool): bool {
+        void root.windowList;
+        void root.workspaces;
+        void root.activeWsId;
+        void root.activeByOutput;
         return DesktopPort.windows.windowHidesDesktopWidgets(screenName ?? "", hideOnAll);
     }
 
@@ -219,6 +246,7 @@ Singleton {
     }
 
     function monitorFor(screen: ShellScreen): var {
+        void root.monitors;
         return DesktopPort.monitors.forScreen(screen?.name ?? "");
     }
 
@@ -258,7 +286,6 @@ Singleton {
             Toaster.toast(qsTr("Keyboard layout changed"), qsTr("Layout changed to: %1").arg(kbLayoutFull), "keyboard");
         hadKeyboard = kbLayoutFull.length > 0;
     }
-    onWorkspacesChanged: root.refreshWindows()
 
     IpcHandler {
         function getFocusedMonitor(): string {

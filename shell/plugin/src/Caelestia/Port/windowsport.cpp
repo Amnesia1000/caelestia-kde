@@ -21,6 +21,11 @@ WindowsPort::WindowsPort(
     connect(
         m_backend.get(), &WindowsBackend::pendingFocusAddressChanged, this, &WindowsPort::pendingFocusAddressChanged);
     connect(m_backend.get(), &WindowsBackend::highlightedAddressChanged, this, &WindowsPort::highlightedAddressChanged);
+    if (m_workspaces) {
+        connect(m_workspaces, &WorkspacesPort::listChanged, this, [this] {
+            m_backend->refreshWindows();
+        });
+    }
 }
 
 WindowsPort::~WindowsPort() = default;
@@ -225,17 +230,11 @@ QStringList WindowsPort::windowNames(const QVariantMap& window) {
     if (!cls.isEmpty())
         names.append(cls);
     QVariant tags = window.value(QStringLiteral("tags"));
-    const QVariantMap lastIpc = window.value(QStringLiteral("lastIpcObject")).toMap();
-    if (lastIpc.contains(QStringLiteral("tags")))
-        tags = lastIpc.value(QStringLiteral("tags"));
-    if (tags.isValid() && !tags.isNull()) {
-        if (tags.typeId() == QMetaType::QVariantList) {
-            for (const QVariant& value : tags.toList())
-                names.append(value.toString());
-        } else {
-            names.append(tags.toString());
-        }
-    }
+    const QVariant ipcTags = window.value(QStringLiteral("lastIpcObject")).toMap().value(QStringLiteral("tags"));
+    if (ipcTags.isValid() && !ipcTags.isNull())
+        tags = ipcTags;
+    if (tags.isValid() && !tags.isNull())
+        names.append(namesList(tags));
     return names;
 }
 

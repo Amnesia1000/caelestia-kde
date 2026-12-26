@@ -33,7 +33,16 @@ StyledRect {
     readonly property int padding: Tokens.padding.small
 
     readonly property string screenName: root.bar?.screen?.name ?? ""
-    readonly property var activeWindow: DesktopPort.windows.openedApp(root.screenName)
+    readonly property var activeWindow: {
+        void DesktopPort.windows.activeWindow;
+        void DesktopPort.windows.lastActiveWindow;
+        void DesktopPort.windows.windowList;
+        void DesktopPort.workspaces.list;
+        void DesktopPort.workspaces.activeId;
+        void DesktopPort.workspaces.activeByOutput;
+        void DesktopPort.workspaces.showingDesktop;
+        return DesktopPort.windows.openedApp(root.screenName);
+    }
     readonly property bool hasActiveWindow: Boolean(activeWindow && activeWindow.address)
     readonly property string appClass: activeWindow?.class || ""
     readonly property string windowTitle: activeWindow?.title || ""

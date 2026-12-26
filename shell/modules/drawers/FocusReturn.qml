@@ -30,7 +30,7 @@ QtObject {
                 root.cancel();
         }
 
-        target: Kwin
+        target: DesktopPort.windows
     }
 
     function cancel(): void {

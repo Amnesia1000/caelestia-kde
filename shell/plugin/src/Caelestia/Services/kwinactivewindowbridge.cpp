@@ -27,8 +27,6 @@ KWinActiveWindowBridge* g_instance = nullptr;
 
 KWinActiveWindowBridge::KWinActiveWindowBridge(QObject* parent)
     : QObject(parent) {
-    g_instance = this;
-
     m_updateTimer.setSingleShot(true);
     m_updateTimer.setInterval(50);
     connect(&m_updateTimer, &QTimer::timeout, this, &KWinActiveWindowBridge::buildWindowList);
@@ -47,9 +45,7 @@ KWinActiveWindowBridge::KWinActiveWindowBridge(QObject* parent)
     for (const QString& uuid : plasmaWindows->windowUuids())
         onWindowAdded(uuid);
 
-    m_workspaceState = KWinWorkspaceState::instance();
-    if (!m_workspaceState)
-        m_workspaceState = new KWinWorkspaceState;
+    m_workspaceState = KWinWorkspaceState::ensureInstance();
     for (const auto signal : {
              &KWinWorkspaceState::activeIdChanged,
              &KWinWorkspaceState::activeByOutputChanged,
@@ -72,7 +68,7 @@ KWinActiveWindowBridge::~KWinActiveWindowBridge() {
 
 KWinActiveWindowBridge* KWinActiveWindowBridge::instance() {
     if (!g_instance)
-        new KWinActiveWindowBridge;
+        g_instance = new KWinActiveWindowBridge;
     return g_instance;
 }
 

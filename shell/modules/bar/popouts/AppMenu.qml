@@ -30,6 +30,13 @@ ColumnLayout {
 
     readonly property string targetAddress: root.popouts?.selectedClientAddress ?? ""
     readonly property var activeWindow: {
+        void DesktopPort.windows.activeWindow;
+        void DesktopPort.windows.lastActiveWindow;
+        void DesktopPort.windows.windowList;
+        void DesktopPort.workspaces.list;
+        void DesktopPort.workspaces.activeId;
+        void DesktopPort.workspaces.activeByOutput;
+        void DesktopPort.workspaces.showingDesktop;
         if (root.targetAddress) {
             const found = (DesktopPort.windows.windowList || []).find(w => w.address === root.targetAddress);
             if (found && !found.minimized)
