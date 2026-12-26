@@ -58,7 +58,7 @@ test_xwaylandvideobridge_is_filtered_from_kwin_and_workspaces() {
         "windowList filters out xwaylandvideobridge"
     assert_contains "$backend" 'return excludeXwaylandVideoBridge(bridge()->windowsForWorkspace(workspace, includeAll));' \
         "windowsForWorkspace filters out xwaylandvideobridge"
-    assert_contains "$port" 'if (isXwaylandVideoBridge(window))' \
+    assert_contains "$port" 'if (window.isEmpty() || isXwaylandVideoBridge(window))' \
         "isIgnoredWindow treats xwaylandvideobridge as ignored"
     assert_contains "$workspaces" 'if (DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags))' \
         "Workspaces.qml skips ignored windows when marking workspaces occupied"
