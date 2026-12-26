@@ -113,7 +113,7 @@ assert.strictEqual(moved[1], rows[1], "the widget between them stays in its slot
 assert.strictEqual(moved[3], rows[3], "a boxed row keeps its own place");
 assert.strictEqual(Placement.arrangeTrayRows(rows, "tray:", ["a", "b", "c"]), rows, "an order that is already right writes nothing");
 '
-    assert_file_contains "$PLACEMENTS" 'function orderTrayRows(): void' \
+    assert_file_contains "$PLACEMENTS" 'function orderTrayRows(screenName = ""): void' \
         "both ways of stepping a tray icon put their rows back in the same order"
     assert_file_contains "$PLACEMENTS" 'Placement.arrangeTrayRows(entries, TrayRegistry.rowPrefix' \
         "the bar reads the tray order through the same placement model"
@@ -125,13 +125,13 @@ test_tray_placement_has_one_vocabulary_and_one_writer() {
     assert_file_contains "$REGISTRY" 'label: qsTr("Hidden")' "and hidden stays hidden"
     assert_file_contains "$REGISTRY" 'function moveBy(key: string, delta: int): void' \
         "the registry can step an icon for keyboard reordering"
-    assert_file_contains "$PLACEMENTS" 'function setTrayState(key: string, state: string): void' \
+    assert_file_contains "$PLACEMENTS" 'function setTrayState(key: string, state: string, screenName = ""): void' \
         "the settings page and the picker share one tray-state writer"
-    assert_file_contains "$PLACEMENTS" 'row.zone ?? "") === Placement.TRAY_ZONE ? { zone: BarWidgets.trayCellZone() }' \
+    assert_file_contains "$PLACEMENTS" 'row.zone ?? "") === Placement.TRAY_ZONE ? { zone: BarWidgets.trayCellZone(bar) }' \
         "choosing On bar for an icon waiting in the box moves its row onto the bar"
-    assert_file_contains "$PLACEMENTS" 'function resetTrayIcons(): void' \
+    assert_file_contains "$PLACEMENTS" 'function resetTrayIcons(screenName = ""): void' \
         "tray placement has its own reset"
-    assert_file_contains "$PLACEMENTS" 'function forgetTrayIcon(key: string): void' \
+    assert_file_contains "$PLACEMENTS" 'function forgetTrayIcon(key: string, screenName = ""): void' \
         "forgetting an icon cleans up its bar row too"
     assert_file_contains "$ICONS_PANEL" 'TrayStateButton {' \
         "the picker uses the same tri-state control as settings"
@@ -223,9 +223,9 @@ test_every_icon_is_placed_from_one_list() {
     assert_file_contains "$CONTENT" 'source: "TrayIcons.qml"' "drawn by the panel that holds the switch"
     assert_file_contains "$TRAY" 'root.popouts.currentName = "trayicons"' \
         "and the tray's own gesture opens it, rather than a page of settings"
-    assert_file_contains "$PLACEMENTS" "readonly property var rows: {" \
+    assert_file_contains "$PLACEMENTS" 'readonly property var rows: root.rowsFor("")' \
         "one list names every icon with the place it is in"
-    assert_file_contains "$PLACEMENTS" "function setShown(id: string, shown: bool): void" \
+    assert_file_contains "$PLACEMENTS" 'function setShown(id: string, shown: bool, screenName = ""): void' \
         "and one switch turns each of them on and off"
     assert_file_contains "$ICONS_PANEL" "StyledSwitch {" "the list is a switch per icon, not a row of places"
     assert_file_contains "$ICONS_PANEL" "BarPlacements.setShown(id, shown)" \
@@ -238,9 +238,9 @@ test_every_icon_is_placed_from_one_list() {
 test_status_icons_share_the_placement_list() {
     assert_file_contains "$PLACEMENTS" "readonly property var iconRows" \
         "the placement page lists every bar icon beside the tray applications"
-    assert_file_contains "$PLACEMENTS" "return (root.rows ?? []).map(row => {" \
+    assert_file_contains "$PLACEMENTS" 'return (root.rowsFor(screenName) ?? []).map(row => {' \
         "and that list is derived from the same rows the bar picker uses"
-    assert_file_contains "$PLACEMENTS" "function setIconState(id: string, state: string): void" \
+    assert_file_contains "$PLACEMENTS" 'function setIconState(id: string, state: string, screenName = ""): void' \
         "a status icon and a bar icon take the same on bar, in box and hidden states as a tray application"
     assert_file_contains "$PAGE" "values: root.statusRows" \
         "the tray settings page shows the status icons in its icon placement section"
@@ -253,7 +253,7 @@ test_status_icons_share_the_placement_list() {
 }
 
 test_every_icon_switch_uses_the_placement_writer() {
-    assert_file_contains "$PLACEMENTS" 'root.setIconState(id, shown ? "visible" : "hidden")' \
+    assert_file_contains "$PLACEMENTS" 'root.setIconState(id, shown ? "visible" : "hidden", screenName)' \
         "the bar picker's switch uses the same placement writer as the settings control"
     assert_file_contains "$PLACEMENTS" '(row.zone ?? "") !== Placement.TRAY_ZONE ? row.zone : root.declaredZone(id)' \
         "showing an icon keeps a zone it was already given on the bar"
