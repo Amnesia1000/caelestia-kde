@@ -298,6 +298,11 @@ for path in sorted(pathlib.Path(sys.argv[1]).rglob("*.qml")):
     body = unquoted(path.read_text(encoding="utf-8", errors="replace"))
     declared = set(re.findall(r"\bid:\s*(\w+)", body))
     declared |= set(re.findall(r"\bproperty\s+(?:alias\s+)?(?:[\w.]+\s+)?(\w+)", body))
+    for params in re.findall(r"\bfunction\s+\w*\s*\(([^)]*)\)", body):
+        for param in params.split(","):
+            name = param.split(":", 1)[0].strip()
+            if name.isidentifier():
+                declared.add(name)
     names = set(re.findall(r"(?<![\w.])[a-z]\w*(?:Root|Loader)\b(?!\s*\()", body))
     if re.search(r"(?<![\w.])root\b", body):
         names.add("root")
