@@ -39,11 +39,15 @@ Singleton {
     property var pendingSwitch: null
 
     function _targetScreenName(context: var): string {
-        return context?.target || Kwin.cursorOutputName() || context?.output || Kwin.focusedMonitor?.name || "";
+        return context?.target || context?.output || root.currentContext("windows").output || "";
     }
 
     function _tabSwitchConfigFor(screenName: string): var {
         return screenName ? GlobalConfig.forScreen(screenName).tabSwitch : GlobalConfig.tabSwitch;
+    }
+
+    function enabledHere(): bool {
+        return root._tabSwitchConfigFor(root._targetScreenName(null)).enabled;
     }
 
     function contextFor(scope: string, pending: var): var {

@@ -67,11 +67,6 @@ Scope {
         { name: "krohnkiteToggleDock", description: QT_TR_NOOP("Toggle dock support"), action: "KrohnkitetoggleDock", key: "" },
     ]
 
-    function _windowSwitcherEnabledHere(): bool {
-        const screenName = Kwin.cursorOutputName() || Kwin.focusedMonitor?.name || "";
-        return screenName ? GlobalConfig.forScreen(screenName).tabSwitch.enabled : GlobalConfig.tabSwitch.enabled;
-    }
-
     Component.onCompleted: {
         let _ = KeybindsModel;
         Logger.mark("shortcuts-ready");
@@ -275,7 +270,7 @@ Scope {
         description: qsTr("Open window switcher")
         enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
         onPressed: {
-            if (root._windowSwitcherEnabledHere())
+            if (Windows.enabledHere())
                 Windows.start("default", 1, KeybindsModel.getKey(name), false);
         }
     }
@@ -286,7 +281,7 @@ Scope {
         description: qsTr("Open window switcher (reverse)")
         enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
         onPressed: {
-            if (root._windowSwitcherEnabledHere())
+            if (Windows.enabledHere())
                 Windows.start("default", -1, KeybindsModel.getKey(name), false);
         }
     }
@@ -297,7 +292,7 @@ Scope {
         description: qsTr("Switch windows of the current application")
         enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
         onPressed: {
-            if (root._windowSwitcherEnabledHere())
+            if (Windows.enabledHere())
                 Windows.start("currentApp", 1, KeybindsModel.getKey(name), false);
         }
     }
@@ -308,7 +303,7 @@ Scope {
         description: qsTr("Switch applications")
         enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
         onPressed: {
-            if (root._windowSwitcherEnabledHere())
+            if (Windows.enabledHere())
                 Windows.start("applications", 1, KeybindsModel.getKey(name), false);
         }
     }

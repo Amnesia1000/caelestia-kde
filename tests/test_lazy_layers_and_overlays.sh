@@ -91,8 +91,8 @@ test_overview_blur_max_is_configurable_and_layer_gated() {
 
     assert_contains "$cfg_src" 'CONFIG_PROPERTY(int, blurMax, 32)' \
         "OverviewConfig must define blurMax with default 32"
-    assert_contains "$cw_src" 'blurMax: GlobalConfig.overview.blurMax' \
-        "ContentWindow overview MultiEffect must bind blurMax to GlobalConfig.overview.blurMax"
+    assert_contains "$cw_src" 'blurMax: Config.overview.blurMax' \
+        "ContentWindow overview MultiEffect must bind blurMax to Config.overview.blurMax"
     assert_contains "$cw_src" 'layer.enabled: visible && GlobalConfig.overview.disableWallpaperBlur' \
         "overviewWallpaperLayer must skip redundant group layer when full blur is active"
     assert_contains "$panel_src" 'setting: "blurMax"' \
