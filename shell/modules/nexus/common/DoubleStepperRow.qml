@@ -16,6 +16,9 @@ ConnectedRect {
     property string subtext
     // Key in GlobalConfig.bar.previewScales/previewFontScales; empty disables the reset buttons
     property string resetKey: ""
+    property var scaleNode: GlobalConfig.bar.previewScales
+    property var fontNode: GlobalConfig.bar.previewFontScales
+    property bool perScreen: false
 
     property real scaleValue
     property real scaleFrom: 0
@@ -90,11 +93,9 @@ ConnectedRect {
 
             Layout.alignment: Qt.AlignVCenter
             options: root.resetKey !== "" ? ({
-                customGet: () => GlobalConfig.bar.previewScales[root.resetKey],
-                customDef: 0.0,
-                customSet: v => {
-                    GlobalConfig.bar.previewScales[root.resetKey] = v;
-                }
+                node: root.scaleNode,
+                setting: root.resetKey,
+                perScreen: root.perScreen
             }) : null
         }
 
@@ -115,11 +116,9 @@ ConnectedRect {
         SettingResetButton {
             Layout.alignment: Qt.AlignVCenter
             options: root.resetKey !== "" ? ({
-                customGet: () => GlobalConfig.bar.previewFontScales[root.resetKey],
-                customDef: 0.0,
-                customSet: v => {
-                    GlobalConfig.bar.previewFontScales[root.resetKey] = v;
-                }
+                node: root.fontNode,
+                setting: root.resetKey,
+                perScreen: root.perScreen
             }) : null
         }
     }

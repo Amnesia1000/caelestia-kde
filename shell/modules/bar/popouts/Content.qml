@@ -232,12 +232,12 @@ Item {
         property bool fillsSidebar: false
         readonly property bool shouldBeActive: root.popouts.currentName === name
 
-        readonly property real masterScale: !isNaN(GlobalConfig.bar.previewScale) ? GlobalConfig.bar.previewScale : 1.0
-        readonly property real elementOffset: GlobalConfig.bar.perElementPreviewScale ? (!isNaN(GlobalConfig.bar.previewScales[previewKey]) ? GlobalConfig.bar.previewScales[previewKey] : 0.0) : 0.0
-        readonly property real barScaleOffset: GlobalConfig.bar.previewScaleWithBar ? (!isNaN(GlobalConfig.bar.scale) ? GlobalConfig.bar.scale : 1.0) : 1.0
+        readonly property real masterScale: !isNaN(Config.bar.previewScale) ? Config.bar.previewScale : 1.0
+        readonly property real elementOffset: Config.bar.perElementPreviewScale ? (!isNaN(Config.bar.previewScales[previewKey]) ? Config.bar.previewScales[previewKey] : 0.0) : 0.0
+        readonly property real barScaleOffset: Config.bar.previewScaleWithBar ? (!isNaN(Config.bar.scale) ? Config.bar.scale : 1.0) : 1.0
         readonly property real scaleOffset: Math.max(minScale, (masterScale + elementOffset) * barScaleOffset)
-        readonly property real elementFontOffset: GlobalConfig.bar.perElementFontScale ? (!isNaN(GlobalConfig.bar.previewFontScales[previewKey]) ? GlobalConfig.bar.previewFontScales[previewKey] : 0.0) : 0.0
-        readonly property real fontScale: Math.max(0.1, scaleOffset + (!isNaN(GlobalConfig.bar.fontScaleOffset) ? GlobalConfig.bar.fontScaleOffset : 0.0) + elementFontOffset)
+        readonly property real elementFontOffset: Config.bar.perElementFontScale ? (!isNaN(Config.bar.previewFontScales[previewKey]) ? Config.bar.previewFontScales[previewKey] : 0.0) : 0.0
+        readonly property real fontScale: Math.max(0.1, scaleOffset + (!isNaN(Config.bar.fontScaleOffset) ? Config.bar.fontScaleOffset : 0.0) + elementFontOffset)
         readonly property bool sidebarOpen: root.popouts.sidebarOpen && root.popouts.isHorizontal
 
         property url popoutSource

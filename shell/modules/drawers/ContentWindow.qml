@@ -53,7 +53,7 @@ StyledWindow {
     readonly property bool drawsOverFullscreen: capturesOverlayInput || panels.osdActive
         || (actualFullscreen && fsTransitionProg < 1)
         || (fsTransitionProg > 0 && Config.general.showOverFullscreen)
-        || (panels.notifications.visible && panels.notifications.height > 0 && GlobalConfig.notifs.fullscreen === "on")
+        || (panels.notifications.visible && panels.notifications.height > 0 && Config.notifs.fullscreen === "on")
         || (((monitor?.lastIpcObject?.specialWorkspace?.name?.length ?? 0) > 0) && (monitor?.activeWorkspace?.toplevels?.values?.some(t => (t?.lastIpcObject?.fullscreen ?? 0) > 1) ?? false))
     // Panels fading out still need the surface mapped until their animations finish.
     readonly property bool visibleOverFullscreen: drawsOverFullscreen || wantsKeyboard
@@ -313,7 +313,7 @@ StyledWindow {
 
         anchors.fill: parent
         visible: wallpaperLoader.active
-        layer.enabled: visible && GlobalConfig.overview.disableWallpaperBlur && opacity > 0 && opacity < 1
+        layer.enabled: visible && Config.overview.disableWallpaperBlur && opacity > 0 && opacity < 1
         opacity: visibilities.overview && wallpaperLoader.item?.ready ? 1 : 0
 
         Behavior on opacity { NumberAnimation { duration: animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
@@ -1162,7 +1162,7 @@ StyledWindow {
             deformMatrix: contextMenuBg.deformMatrix
         }
         BlurMask {
-            target: (visibilities.overview && !GlobalConfig.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
+            target: (visibilities.overview && !Config.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
             contentItem: root.contentItem
             blurOffsetTop: root.blurOffsetTop
             blurOffsetBottom: root.blurOffsetBottom

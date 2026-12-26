@@ -47,7 +47,7 @@ Item {
                 });
             }
         }
-        for (const widget of BarWidgets.overflowWidgets(GlobalConfig.bar)) {
+        for (const widget of BarWidgets.overflowWidgets(Config.bar)) {
             if (!seen[widget.id])
                 extra.push(widget);
         }
@@ -58,7 +58,7 @@ Item {
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
     readonly property int barThickness: BarWidgets.barThickness
 
-    readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(GlobalConfig.bar).length > 0
+    readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(Config.bar).length > 0
     readonly property bool overflowOpen: Boolean(root.popouts && root.popouts.hasCurrent && root.popouts.currentName === "trayOverflow")
     readonly property bool showArrow: Config.bar.tray.compact && root.hasOverflow
 
@@ -244,11 +244,12 @@ Item {
         const target = root.dropTarget(source.kind === "icon" ? source.key : source.widgetId, x, y);
         const id = source.kind === "icon" ? TrayRegistry.rowOf(source.key) : source.widgetId;
         const beforeId = target?.id ?? "";
+        const ownerScreen = BarPlacements.ownerScreenFor((QsWindow.window as QsWindow)?.screen?.name ?? "");
         if (root.inlineMode) {
             BarPlacements.setPlacement(id, BarPlacements.trayZone, {
                 beforeId: beforeId,
                 beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : ""
-            });
+            }, ownerScreen);
             root.expanded = true;
             return;
         }
@@ -259,7 +260,7 @@ Item {
                 beforeId: beforeId,
                 beforeKey: TrayRegistry.keyOfRow(beforeId),
                 inStatusPill: false
-            });
+            }, ownerScreen);
             return;
         }
         BarPlacements.setPlacement(id, "bar", {
@@ -267,7 +268,7 @@ Item {
             beforeId: beforeId,
             beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : "",
             inStatusPill: false
-        });
+        }, ownerScreen);
     }
 
     visible: implicitWidth > 0 && implicitHeight > 0

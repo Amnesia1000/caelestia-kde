@@ -16,6 +16,7 @@ ConnectedRect {
     property var tabs: []
     property string activeTab: tabs.length > 0 ? tabs[0].id : ""
     property bool paired: false
+    property bool perScreen: false
     property bool showReset: false
     property bool showTabs: true
     property var resetProperties: []
@@ -94,6 +95,8 @@ ConnectedRect {
     function _propDirty(node: var, prop: string): bool {
         if (!node || !prop)
             return false;
+        if (root.perScreen)
+            return Boolean(node.overrides && node.overrides.includes(prop));
         const cur = node[prop];
         const def = node.descriptorFor(prop).defaultValue;
         if (typeof cur === "number" && typeof def === "number")
@@ -122,6 +125,7 @@ ConnectedRect {
             };
         }
         return {
+            perScreen: root.perScreen,
             node: root.activeGlobalConfig,
             setting: root._propName(propOrMap, root.activeTab)
         };

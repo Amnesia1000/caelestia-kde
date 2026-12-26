@@ -30,7 +30,7 @@ test_click_activation_is_on_by_default() {
     local schema
     schema="$(cat "$NOTIFS_SCHEMA")"
 
-    assert_contains "$schema" 'CONFIG_GLOBAL_PROPERTY(bool, actionOnClick, true)' \
+    assert_contains "$schema" 'CONFIG_PROPERTY(bool, actionOnClick, true)' \
         "clicking a notification must activate it by default"
 }
 

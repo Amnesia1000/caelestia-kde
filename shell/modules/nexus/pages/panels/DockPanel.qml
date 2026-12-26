@@ -18,9 +18,12 @@ PageBase {
 
     readonly property list<MenuItem> windowGroupingItems: DockSharedSettings.windowGroupingItems
 
+    readonly property var cfgPanel: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).dockPanel : GlobalConfig.dockPanel
+    readonly property var cfgBarDock: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar.dock : GlobalConfig.bar.dock
+
     readonly property var dockTabs: [
-        { id: "panel", label: qsTr("Panel"), icon: "dock_to_bottom", config: Config.dockPanel, globalConfig: GlobalConfig.dockPanel },
-        { id: "bar", label: qsTr("Bar"), icon: "toolbar", config: Config.bar.dock, globalConfig: GlobalConfig.bar.dock }
+        { id: "panel", label: qsTr("Panel"), icon: "dock_to_bottom", config: root.cfgPanel, globalConfig: root.cfgPanel },
+        { id: "bar", label: qsTr("Bar"), icon: "toolbar", config: root.cfgBarDock, globalConfig: root.cfgBarDock }
     ]
 
     title: qsTr("Dock")
@@ -32,6 +35,13 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfgPanel
+            extraNodes: [root.cfgBarDock]
+        }
+
         ColumnLayout {
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spacing.medium
@@ -41,8 +51,8 @@ PageBase {
                 icon: "dock_to_bottom"
                 title: qsTr("Dock Panel")
                 subtitle: qsTr("Independent floating dock panel")
-                active: Config.dockPanel.enabled
-                onToggled: GlobalConfig.dockPanel.enabled = !Config.dockPanel.enabled
+                active: root.cfgPanel.enabled
+                onToggled: root.cfgPanel.enabled = !root.cfgPanel.enabled
 
                 IconButton {
                     id: panelSettingsBtn
@@ -63,8 +73,8 @@ PageBase {
                 icon: "toolbar"
                 title: qsTr("Bar Dock")
                 subtitle: qsTr("Embedded dock inside the taskbar")
-                active: BarPlacements.placementOf("dock") !== "off"
-                onToggled: BarPlacements.setShown("dock", BarPlacements.placementOf("dock") === "off")
+                active: BarPlacements.placementOf("dock", monitorTarget.targetScreen) !== "off"
+                onToggled: BarPlacements.setShown("dock", BarPlacements.placementOf("dock", monitorTarget.targetScreen) === "off", monitorTarget.targetScreen)
 
                 IconButton {
                     id: barBgBtn
@@ -73,8 +83,8 @@ PageBase {
                     icon: "format_color_fill"
                     type: IconButton.Tonal
                     isToggle: true
-                    checked: Config.bar.dock.background
-                    onClicked: GlobalConfig.bar.dock.background = !Config.bar.dock.background
+                    checked: root.cfgBarDock.background
+                    onClicked: root.cfgBarDock.background = !root.cfgBarDock.background
 
                     Tooltip {
                         target: barBgBtn
@@ -94,14 +104,15 @@ PageBase {
                 label: qsTr("Window Management")
                 subtext: qsTr("Grouping, workspace filtering, and hover previews")
                 tabs: root.dockTabs
+                perScreen: monitorTarget.targetScreen !== ""
                 showReset: true
                 resetTooltip: windowMgmtRow.paired ? qsTr("Reset Panel and Bar settings") : qsTr("Reset %1 settings").arg(windowMgmtRow.activeTabLabel)
                 resetProperties: ["windowGrouping", "currentDesktopOnly", "allMonitors", "previewOnHover", "previewOnDesktop"]
                 headerActions: DockPairButton {
                     row: windowMgmtRow
                     onSyncRequested: fromTab => {
-                        const src = fromTab === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
-                        const dst = fromTab === "bar" ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
+                        const src = fromTab === "bar" ? root.cfgBarDock : root.cfgPanel;
+                        const dst = fromTab === "bar" ? root.cfgPanel : root.cfgBarDock;
                         dst.windowGrouping = src.windowGrouping;
                         dst.currentDesktopOnly = src.currentDesktopOnly;
                         dst.allMonitors = src.allMonitors;
@@ -159,14 +170,15 @@ PageBase {
                 label: qsTr("Icons & Launcher")
                 subtext: qsTr("Icon sizing and launcher button")
                 tabs: root.dockTabs
+                perScreen: monitorTarget.targetScreen !== ""
                 showReset: true
                 resetTooltip: iconsRow.paired ? qsTr("Reset Panel and Bar settings") : qsTr("Reset %1 settings").arg(iconsRow.activeTabLabel)
                 resetProperties: ["iconSize", { panel: "showLauncherIcon", bar: "showLauncher" }]
                 headerActions: DockPairButton {
                     row: iconsRow
                     onSyncRequested: fromTab => {
-                        const src = fromTab === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
-                        const dst = fromTab === "bar" ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
+                        const src = fromTab === "bar" ? root.cfgBarDock : root.cfgPanel;
+                        const dst = fromTab === "bar" ? root.cfgPanel : root.cfgBarDock;
                         dst.iconSize = src.iconSize;
                         if (fromTab === "bar")
                             dst.showLauncherIcon = src.showLauncher;
@@ -202,14 +214,15 @@ PageBase {
                 label: qsTr("Appearance & Magnification")
                 subtext: qsTr("Magnification, indicators, badges, and theme coloring")
                 tabs: root.dockTabs
+                perScreen: monitorTarget.targetScreen !== ""
                 showReset: true
                 resetTooltip: appearanceRow.paired ? qsTr("Reset Panel and Bar settings") : qsTr("Reset %1 settings").arg(appearanceRow.activeTabLabel)
                 resetProperties: ["magnification", "maxMagnification", "launchingStyle", "indicatorStyle", "showBadges", "recolourIcons"]
                 headerActions: DockPairButton {
                     row: appearanceRow
                     onSyncRequested: fromTab => {
-                        const src = fromTab === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
-                        const dst = fromTab === "bar" ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
+                        const src = fromTab === "bar" ? root.cfgBarDock : root.cfgPanel;
+                        const dst = fromTab === "bar" ? root.cfgPanel : root.cfgBarDock;
                         dst.magnification = src.magnification;
                         dst.maxMagnification = src.maxMagnification;
                         dst.launchingStyle = src.launchingStyle;
@@ -294,14 +307,15 @@ PageBase {
                 label: qsTr("Labels")
                 subtext: qsTr("Display text label next to each dock application icon")
                 tabs: root.dockTabs
+                perScreen: monitorTarget.targetScreen !== ""
                 showReset: true
                 resetTooltip: labelsRow.paired ? qsTr("Reset Panel and Bar settings") : qsTr("Reset %1 settings").arg(labelsRow.activeTabLabel)
                 resetProperties: ["labelMode", "labelOpenedOnly", "labelSize", "fixedLabelWidth", "labelWidth", "maxLabelWidth"]
                 headerActions: DockPairButton {
                     row: labelsRow
                     onSyncRequested: fromTab => {
-                        const src = fromTab === "bar" ? GlobalConfig.bar.dock : GlobalConfig.dockPanel;
-                        const dst = fromTab === "bar" ? GlobalConfig.dockPanel : GlobalConfig.bar.dock;
+                        const src = fromTab === "bar" ? root.cfgBarDock : root.cfgPanel;
+                        const dst = fromTab === "bar" ? root.cfgPanel : root.cfgBarDock;
                         dst.labelMode = src.labelMode;
                         dst.labelOpenedOnly = src.labelOpenedOnly;
                         dst.labelSize = src.labelSize;
@@ -386,9 +400,9 @@ PageBase {
             ToggleRow {
                 text: qsTr("Sync pinned apps")
                 subtext: qsTr("Share the same pinned applications list between Dock Panel and Bar Dock")
-                reset: ({ node: GlobalConfig.dockPanel, setting: "syncPinnedApps" })
-                checked: Config.dockPanel.syncPinnedApps
-                onToggled: GlobalConfig.dockPanel.syncPinnedApps = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfgPanel, setting: "syncPinnedApps" })
+                checked: root.cfgPanel.syncPinnedApps
+                onToggled: root.cfgPanel.syncPinnedApps = checked
             }
         }
     }

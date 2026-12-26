@@ -35,20 +35,12 @@ PageBase {
         }
     ]
 
-    readonly property list<MenuItem> useGlobalItems: [
-        MenuItem {
-            text: qsTr("Global position")
-            activeText: root.itemForPosition(GlobalConfig.bar.position).activeText
-        }
-    ]
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
 
     readonly property list<ShellScreen> perMonitorRows: {
         if (Screens.screens.length > 1)
             return Screens.screens;
-        return Screens.screens.filter(s => {
-            const bar = GlobalConfig.forScreen(s.name).bar;
-            return bar.overrides.includes("position") || bar.overrides.includes("excludedScreens");
-        });
+        return Screens.screens.filter(s => GlobalConfig.forScreen(s.name).bar.overrides.includes("excludedScreens"));
     }
 
     function itemForPosition(pos: string): MenuItem {
@@ -106,82 +98,91 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.scrollActions]
+        }
+
         SettingsSection {
             title: qsTr("Behavior")
 
             ToggleRow {
                 text: qsTr("Persistent")
                 subtext: qsTr("Keep the bar visible at all times")
-                reset: ({ node: GlobalConfig.bar, setting: "persistent" })
-                checked: GlobalConfig.bar.persistent
-                onToggled: GlobalConfig.bar.persistent = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "persistent" })
+                checked: root.cfg.persistent
+                onToggled: root.cfg.persistent = checked
             }
 
             ToggleRow {
                 text: qsTr("Island mode")
                 subtext: qsTr("Detach the bar from screen edges into a floating island pill")
-                reset: ({ node: GlobalConfig.bar, setting: "islands" })
-                checked: GlobalConfig.bar.islands
-                onToggled: GlobalConfig.bar.islands = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "islands" })
+                checked: root.cfg.islands
+                onToggled: root.cfg.islands = checked
             }
 
             SliderRow {
                 label: qsTr("Widget background opacity")
                 valueLabel: Math.round(value * 100) + "%"
-                value: GlobalConfig.bar.widgetBackgroundOpacity
-                onMoved: value => GlobalConfig.bar.widgetBackgroundOpacity = value
+                value: root.cfg.widgetBackgroundOpacity
+                onMoved: value => root.cfg.widgetBackgroundOpacity = value
             }
 
             ToggleRow {
                 text: qsTr("Rounded rectangle widgets")
                 subtext: qsTr("Use rounded rectangles instead of pill shapes for bar widget containers")
-                reset: ({ node: GlobalConfig.bar, setting: "roundedWidgets" })
-                checked: GlobalConfig.bar.roundedWidgets
-                onToggled: GlobalConfig.bar.roundedWidgets = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "roundedWidgets" })
+                checked: root.cfg.roundedWidgets
+                onToggled: root.cfg.roundedWidgets = checked
             }
 
             ToggleRow {
                 text: qsTr("Dodge windows")
                 subtext: qsTr("Retract the bar while a window covers it, and let windows sit underneath")
-                enabled: GlobalConfig.bar.persistent
-                reset: ({ node: GlobalConfig.bar, setting: "dodgeWindows" })
-                checked: GlobalConfig.bar.dodgeWindows
-                onToggled: GlobalConfig.bar.dodgeWindows = checked
+                enabled: root.cfg.persistent
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "dodgeWindows" })
+                checked: root.cfg.dodgeWindows
+                onToggled: root.cfg.dodgeWindows = checked
             }
 
             ToggleRow {
                 text: qsTr("Dodge focused window only")
                 subtext: qsTr("Ignore background windows over the bar, and dodge only what you are using")
-                enabled: GlobalConfig.bar.persistent && GlobalConfig.bar.dodgeWindows
-                reset: ({ node: GlobalConfig.bar, setting: "dodgeFocusedOnly" })
-                checked: GlobalConfig.bar.dodgeFocusedOnly
-                onToggled: GlobalConfig.bar.dodgeFocusedOnly = checked
+                enabled: root.cfg.persistent && root.cfg.dodgeWindows
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "dodgeFocusedOnly" })
+                checked: root.cfg.dodgeFocusedOnly
+                onToggled: root.cfg.dodgeFocusedOnly = checked
             }
 
             SelectRow {
                 Layout.fillWidth: true
                 label: qsTr("Screen edge")
                 subtext: qsTr("Screen edge to place the bar on")
-                active: root.itemForPosition(GlobalConfig.bar.position)
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "position" })
+                active: root.itemForPosition(root.cfg.position)
                 menuItems: root.positionItems
                 onSelected: item => {
-                    GlobalConfig.bar.position = item.value;
-                    root.resetScreenPositionOverrides();
+                    root.cfg.position = item.value;
+                    if (monitorTarget.targetScreen === "")
+                        root.resetScreenPositionOverrides();
                 }
             }
 
             ToggleRow {
                 text: qsTr("Show on hover")
                 subtext: enabled ? qsTr("Reveal the bar when the cursor reaches the screen edge") : qsTr("Not used while the bar is persistent")
-                enabled: !GlobalConfig.bar.persistent
-                reset: ({ node: GlobalConfig.bar, setting: "showOnHover" })
-                checked: GlobalConfig.bar.showOnHover
-                onToggled: GlobalConfig.bar.showOnHover = checked
+                enabled: !root.cfg.persistent
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "showOnHover" })
+                checked: root.cfg.showOnHover
+                onToggled: root.cfg.showOnHover = checked
             }
         }
 
         SettingsSection {
-            title: qsTr("Per-monitor position")
+            title: qsTr("Per-monitor visibility")
             visible: root.perMonitorRows.length > 0
 
             Repeater {
@@ -189,31 +190,17 @@ PageBase {
 
                 model: root.perMonitorRows
 
-                SelectRow {
+                ToggleRow {
                     required property var modelData
                     required property int index
-
-                    readonly property var screenConfig: GlobalConfig.forScreen(modelData.name)
-                    readonly property bool hasOverride: screenConfig.bar.overrides.includes("position")
-                    readonly property bool barShown: !Strings.testRegexList(screenConfig.bar.excludedScreens, modelData.name)
 
                     first: index === 0
                     last: index === perMonitorRepeater.count - 1
                     Layout.fillWidth: true
-                    label: modelData.name
-                    subtext: hasOverride ? qsTr("Overridden for this monitor") : qsTr("Using global position")
-                    active: root.itemForPosition(screenConfig.bar.position)
-                    menuItems: hasOverride ? root.positionItems.concat(root.useGlobalItems) : root.positionItems
-                    switchVisible: true
-                    switchChecked: barShown
-                    switchAccessibleName: qsTr("Taskbar")
-                    onSwitchToggled: checked => root.setBarShownOn(modelData.name, checked)
-                    onSelected: item => {
-                        if (item === root.useGlobalItems[0])
-                            screenConfig.bar.resetOption("position");
-                        else
-                            screenConfig.bar.position = item.value;
-                    }
+                    text: modelData.name
+                    subtext: checked ? qsTr("Taskbar shown on this monitor") : qsTr("Taskbar hidden on this monitor")
+                    checked: root.barShownOn(modelData.name)
+                    onToggled: root.setBarShownOn(modelData.name, checked)
                 }
             }
         }
@@ -224,48 +211,48 @@ PageBase {
             StepperRow {
                 label: qsTr("Bar scale")
                 subtext: qsTr("Scales taskbar thickness and component sizing")
-                reset: ({ node: GlobalConfig.bar, setting: "scale" })
-                value: GlobalConfig.bar.scale
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "scale" })
+                value: root.cfg.scale
                 from: 0.6
                 to: 1.6
                 stepSize: 0.05
-                onMoved: v => GlobalConfig.bar.scale = v
+                onMoved: v => root.cfg.scale = v
             }
 
             StepperRow {
                 label: qsTr("Preview scale")
                 subtext: qsTr("Scales taskbar hover previews")
-                reset: ({ node: GlobalConfig.bar, setting: "previewScale" })
-                value: GlobalConfig.bar.previewScale
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "previewScale" })
+                value: root.cfg.previewScale
                 from: 0.5
                 to: 1.6
                 stepSize: 0.05
-                onMoved: v => GlobalConfig.bar.previewScale = v
+                onMoved: v => root.cfg.previewScale = v
             }
 
             ToggleRow {
                 text: qsTr("Live window previews")
                 subtext: qsTr("Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes")
-                reset: ({ node: GlobalConfig.bar, setting: "livePreviews" })
-                checked: GlobalConfig.bar.livePreviews
-                onToggled: GlobalConfig.bar.livePreviews = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "livePreviews" })
+                checked: root.cfg.livePreviews
+                onToggled: root.cfg.livePreviews = checked
             }
 
             ToggleRow {
                 text: qsTr("Scale with bar size")
                 subtext: qsTr("Multiply the preview scale with the bar scale")
-                reset: ({ node: GlobalConfig.bar, setting: "previewScaleWithBar" })
-                checked: GlobalConfig.bar.previewScaleWithBar
-                onToggled: GlobalConfig.bar.previewScaleWithBar = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "previewScaleWithBar" })
+                checked: root.cfg.previewScaleWithBar
+                onToggled: root.cfg.previewScaleWithBar = checked
             }
 
             StepperRow {
                 label: qsTr("Font scaling offset")
                 subtext: qsTr("Scales the text size across taskbar popouts")
-                reset: ({ node: GlobalConfig.bar, setting: "fontScaleOffset" })
-                value: GlobalConfig.bar.fontScaleOffset
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "fontScaleOffset" })
+                value: root.cfg.fontScaleOffset
                 from: -1.0; to: 1.0; stepSize: 0.05
-                onMoved: v => GlobalConfig.bar.fontScaleOffset = v
+                onMoved: v => root.cfg.fontScaleOffset = v
             }
 
             NavRow {
@@ -300,33 +287,33 @@ PageBase {
             ToggleRow {
                 text: qsTr("Workspaces")
                 subtext: qsTr("Scroll over the workspace indicator to switch workspaces")
-                reset: ({ node: GlobalConfig.bar.scrollActions, setting: "workspaces" })
-                checked: GlobalConfig.bar.scrollActions.workspaces
-                onToggled: GlobalConfig.bar.scrollActions.workspaces = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.scrollActions, setting: "workspaces" })
+                checked: root.cfg.scrollActions.workspaces
+                onToggled: root.cfg.scrollActions.workspaces = checked
             }
 
             ToggleRow {
                 text: qsTr("Volume")
                 subtext: qsTr("Scroll on the half of the bar that adjusts volume")
-                reset: ({ node: GlobalConfig.bar.scrollActions, setting: "volume" })
-                checked: GlobalConfig.bar.scrollActions.volume
-                onToggled: GlobalConfig.bar.scrollActions.volume = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.scrollActions, setting: "volume" })
+                checked: root.cfg.scrollActions.volume
+                onToggled: root.cfg.scrollActions.volume = checked
             }
 
             ToggleRow {
                 text: qsTr("Brightness")
                 subtext: qsTr("Scroll on the half of the bar that adjusts brightness")
-                reset: ({ node: GlobalConfig.bar.scrollActions, setting: "brightness" })
-                checked: GlobalConfig.bar.scrollActions.brightness
-                onToggled: GlobalConfig.bar.scrollActions.brightness = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.scrollActions, setting: "brightness" })
+                checked: root.cfg.scrollActions.brightness
+                onToggled: root.cfg.scrollActions.brightness = checked
             }
 
             ToggleRow {
                 text: qsTr("Swap volume and brightness sides")
                 subtext: qsTr("Put brightness where volume normally scrolls, and volume on the other half")
-                reset: ({ node: GlobalConfig.bar.scrollActions, setting: "invertSides" })
-                checked: GlobalConfig.bar.scrollActions.invertSides
-                onToggled: GlobalConfig.bar.scrollActions.invertSides = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.scrollActions, setting: "invertSides" })
+                checked: root.cfg.scrollActions.invertSides
+                onToggled: root.cfg.scrollActions.invertSides = checked
             }
         }
     }

@@ -13,7 +13,7 @@ Item {
     required property string zone
 
     readonly property bool isHorizontal: root.bar.isHorizontal
-    readonly property var entries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, root.zone)
+    readonly property var entries: BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries, compact: Config.bar.tray.compact, statusIcons: Config.bar.statusIcons }, root.zone)
 
     property bool syncing: false
     property bool waiting: false

@@ -158,7 +158,7 @@ test_the_rest_of_the_icons_wait_in_the_arrow_s_box() {
 }
 
 test_resetting_the_layout_asks_the_schema_for_its_defaults() {
-    assert_file_contains "$EDITOR" 'BarPlacements.resetToDefaults()' \
+    assert_file_contains "$EDITOR" 'BarPlacements.resetToDefaults(monitorTarget.targetScreen)' \
         "the reset button has to go back to the schema's own defaults"
     assert_file_not_contains "$EDITOR" '{ id: "dock", enabled: true, zone: "middle" }' \
         "and must not grow another copy of the default layout - that copy is how resetting lost media"
@@ -194,7 +194,7 @@ test_nothing_else_writes_the_entry_list_by_hand() {
 }
 
 test_the_right_zone_is_one_system_tray_plus_the_clock() {
-    assert_file_contains "$BAR_ZONE" 'BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries }, root.zone)' \
+    assert_file_contains "$BAR_ZONE" 'BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries, compact: Config.bar.tray.compact, statusIcons: Config.bar.statusIcons }, root.zone)' \
         "each zone asks the registry for its own layout"
     assert_file_contains "$BAR_ZONE" 'required property string zone' \
         "a zone names itself rather than being switched on, so the bar holds no list of zones"
@@ -271,7 +271,7 @@ assert.strictEqual(getBluetoothStatusIcon(true, true), "bluetooth_connected");'
 }
 
 test_the_tray_arrow_opens_a_hidden_icons_panel() {
-    assert_file_contains "$TRAY" 'readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(GlobalConfig.bar).length > 0' \
+    assert_file_contains "$TRAY" 'readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(Config.bar).length > 0' \
         "the tray checks both overflow icons and overflow bar widgets"
     assert_file_contains "$TRAY" 'readonly property bool showArrow: Config.bar.tray.compact && root.hasOverflow' \
         "the chevron stays hidden when the overflow box is empty"
@@ -325,7 +325,7 @@ test_the_tray_arrow_opens_a_hidden_icons_panel() {
         "the wrapper stays out of the way of an icon that lifts itself"
     assert_file_not_contains "$UPDATE_INDICATOR" 'TrayDrag' \
         "the update indicator drags through its own icon, not on its own again"
-    assert_file_contains "$PLACEMENT" 'root.setIconState(id, shown ? "visible" : "hidden")' \
+    assert_file_contains "$PLACEMENT" 'root.setIconState(id, shown ? "visible" : "hidden", screenName)' \
         "a switch turns an icon on or off through the same placement writer, keeping any bar zone it already holds"
     local writers
     writers="$(grep -rlE '\.entries = ' "$REPO_ROOT/shell" --include='*.qml' 2>/dev/null \
@@ -884,7 +884,7 @@ test_a_move_lands_without_redrawing_the_row() {
         "and the box's cells are not scaled in either"
     assert_file_contains "$TRAY" 'zone: root.zone,' \
         "a tray icon dropped on the tray is put in the bar's zone"
-    assert_file_contains "$PLACEMENT" "function setPlacement(id: string, place: string, options: var): void" \
+    assert_file_contains "$PLACEMENT" 'function setPlacement(id: string, place: string, options: var, screenName = ""): void' \
         "because placing and moving are one statement"
 }
 
@@ -1112,7 +1112,7 @@ assert.deepEqual(Rows.ordered([{ id: "b" }, { id: "a" }], ["a", "b"], byId).map(
 '
 
     assert_file_contains "$REPO_ROOT/shell/modules/bar/popouts/TrayOverflow.qml" \
-        'return Rows.ordered(list, (GlobalConfig.bar.entries ?? []).map(entry => entry.id), cell => cell.id);' \
+        'return Rows.ordered(list, (Config.bar.entries ?? []).map(entry => entry.id), cell => cell.id);' \
         "the box orders its cells with the same rule the bar places its rows with"
 }
 
@@ -1130,7 +1130,7 @@ test_tray_hover_popout_needs_the_modern_style_and_its_preview_scale_is_wired() {
         "the arrow asks that guard before opening"
     assert_file_contains "$TRAY" 'p.hoverSuppressed || p.isContextPopout || p.sidebarOpen || (p.staysOpen && p.hasCurrent)' \
         "hovering never replaces a context menu, sidebar, or a box the user pinned open"
-    assert_file_contains "$REPO_ROOT/shell/modules/nexus/pages/panels/taskbar/BarTray.qml" 'enabled: Config.bar.tray.compact && Config.bar.tray.style === "box"' \
+    assert_file_contains "$REPO_ROOT/shell/modules/nexus/pages/panels/taskbar/BarTray.qml" 'enabled: root.cfg.tray.compact && root.cfg.tray.style === "box"' \
         "the setting is greyed out when the tray expands inline instead"
     assert_file_contains "$POPOUTS" 'previewKey: "wirelessPassword"' \
         "the wireless password popout reads its own preview scale instead of the network one"

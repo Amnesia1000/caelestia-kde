@@ -13,6 +13,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
+
     title: qsTr("Per-element scaling offset")
     isSubPage: true
 
@@ -22,24 +24,31 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.previewScales, root.cfg.previewFontScales]
+        }
+
         SettingsSection {
             firstGroup: true
 
             ToggleRow {
                 text: qsTr("Enable per-element offsets")
                 subtext: qsTr("Customize preview scale and font for each popout type")
-                checked: GlobalConfig.bar.perElementPreviewScale || GlobalConfig.bar.perElementFontScale
+                checked: root.cfg.perElementPreviewScale || root.cfg.perElementFontScale
                 reset: ({
-                    customGet: () => GlobalConfig.bar.perElementPreviewScale || GlobalConfig.bar.perElementFontScale,
+                    customGet: () => root.cfg.perElementPreviewScale || root.cfg.perElementFontScale,
                     customDef: false,
                     customSet: v => {
-                        GlobalConfig.bar.perElementPreviewScale = v;
-                        GlobalConfig.bar.perElementFontScale = v;
+                        root.cfg.perElementPreviewScale = v;
+                        root.cfg.perElementFontScale = v;
                     }
                 })
                 onToggled: {
-                    GlobalConfig.bar.perElementPreviewScale = checked;
-                    GlobalConfig.bar.perElementFontScale = checked;
+                    root.cfg.perElementPreviewScale = checked;
+                    root.cfg.perElementFontScale = checked;
                 }
             }
         }
@@ -48,7 +57,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.leftMargin: Tokens.padding.largeIncreased
             Layout.rightMargin: Tokens.padding.largeIncreased
-            visible: !GlobalConfig.bar.perElementPreviewScale && !GlobalConfig.bar.perElementFontScale
+            visible: !root.cfg.perElementPreviewScale && !root.cfg.perElementFontScale
             text: qsTr("Turn this on to set a preview scale and a font scale for each popout type.")
             color: Colours.palette.m3onSurfaceVariant
             font: NexusStyle.secondaryFont
@@ -59,7 +68,7 @@ PageBase {
             id: scalesCol
 
             Layout.fillWidth: true
-            visible: GlobalConfig.bar.perElementPreviewScale || GlobalConfig.bar.perElementFontScale
+            visible: root.cfg.perElementPreviewScale || root.cfg.perElementFontScale
             spacing: Tokens.spacing.extraSmall / 2
 
             RowLayout {
@@ -72,13 +81,18 @@ PageBase {
                 TextButton {
                     text: qsTr("RESET ALL")
                     type: TextButton.Filled
-                    ToolTip.text: qsTr("Reset all to 0")
+                    ToolTip.text: monitorTarget.targetScreen !== "" ? qsTr("Reset all overrides") : qsTr("Reset all to 0")
                     ToolTip.visible: hovered
                     onClicked: {
-                        const keys = ["greeter", "appmenu", "audio", "battery", "bluetooth", "clock", "dock", "github", "media", "lockStatus", "network", "notifications", "peripheralBattery", "trayMenu", "wirelessPassword"];
+                        const keys = ["greeter", "appmenu", "audio", "battery", "bluetooth", "clock", "dock", "github", "kblayout", "media", "lockStatus", "network", "notifications", "peripheralBattery", "trayMenu", "wirelessPassword"];
                         for (let k of keys) {
-                            GlobalConfig.bar.previewScales[k] = 0.0;
-                            GlobalConfig.bar.previewFontScales[k] = 0.0;
+                            if (monitorTarget.targetScreen !== "") {
+                                root.cfg.previewScales.resetOption(k);
+                                root.cfg.previewFontScales.resetOption(k);
+                            } else {
+                                root.cfg.previewScales[k] = 0.0;
+                                root.cfg.previewFontScales[k] = 0.0;
+                            }
                         }
                     }
                 }
@@ -149,210 +163,255 @@ PageBase {
                 last: false
                 label: qsTr("Greeter")
                 resetKey: "greeter"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.greeter
+                scaleValue: root.cfg.previewScales.greeter
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.greeter = v
+                onScaleMoved: v => root.cfg.previewScales.greeter = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.greeter
+                fontValue: root.cfg.previewFontScales.greeter
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.greeter = v
+                onFontMoved: v => root.cfg.previewFontScales.greeter = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("App menu")
                 resetKey: "appmenu"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.appmenu
+                scaleValue: root.cfg.previewScales.appmenu
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.appmenu = v
+                onScaleMoved: v => root.cfg.previewScales.appmenu = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.appmenu
+                fontValue: root.cfg.previewFontScales.appmenu
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.appmenu = v
+                onFontMoved: v => root.cfg.previewFontScales.appmenu = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Audio")
                 resetKey: "audio"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.audio
+                scaleValue: root.cfg.previewScales.audio
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.audio = v
+                onScaleMoved: v => root.cfg.previewScales.audio = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.audio
+                fontValue: root.cfg.previewFontScales.audio
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.audio = v
+                onFontMoved: v => root.cfg.previewFontScales.audio = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Battery")
                 resetKey: "battery"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.battery
+                scaleValue: root.cfg.previewScales.battery
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.battery = v
+                onScaleMoved: v => root.cfg.previewScales.battery = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.battery
+                fontValue: root.cfg.previewFontScales.battery
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.battery = v
+                onFontMoved: v => root.cfg.previewFontScales.battery = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Bluetooth")
                 resetKey: "bluetooth"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.bluetooth
+                scaleValue: root.cfg.previewScales.bluetooth
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.bluetooth = v
+                onScaleMoved: v => root.cfg.previewScales.bluetooth = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.bluetooth
+                fontValue: root.cfg.previewFontScales.bluetooth
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.bluetooth = v
+                onFontMoved: v => root.cfg.previewFontScales.bluetooth = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Clock")
                 resetKey: "clock"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.clock
+                scaleValue: root.cfg.previewScales.clock
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.clock = v
+                onScaleMoved: v => root.cfg.previewScales.clock = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.clock
+                fontValue: root.cfg.previewFontScales.clock
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.clock = v
+                onFontMoved: v => root.cfg.previewFontScales.clock = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Dock")
                 resetKey: "dock"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.dock
+                scaleValue: root.cfg.previewScales.dock
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.dock = v
+                onScaleMoved: v => root.cfg.previewScales.dock = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.dock
+                fontValue: root.cfg.previewFontScales.dock
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.dock = v
+                onFontMoved: v => root.cfg.previewFontScales.dock = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("GitHub")
                 resetKey: "github"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.github
+                scaleValue: root.cfg.previewScales.github
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.github = v
+                onScaleMoved: v => root.cfg.previewScales.github = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.github
+                fontValue: root.cfg.previewFontScales.github
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.github = v
+                onFontMoved: v => root.cfg.previewFontScales.github = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Lock status")
                 resetKey: "lockStatus"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.lockStatus
+                scaleValue: root.cfg.previewScales.lockStatus
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.lockStatus = v
+                onScaleMoved: v => root.cfg.previewScales.lockStatus = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.lockStatus
+                fontValue: root.cfg.previewFontScales.lockStatus
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.lockStatus = v
+                onFontMoved: v => root.cfg.previewFontScales.lockStatus = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Network")
                 resetKey: "network"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.network
+                scaleValue: root.cfg.previewScales.network
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.network = v
+                onScaleMoved: v => root.cfg.previewScales.network = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.network
+                fontValue: root.cfg.previewFontScales.network
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.network = v
+                onFontMoved: v => root.cfg.previewFontScales.network = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Notifications")
                 resetKey: "notifications"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.notifications
+                scaleValue: root.cfg.previewScales.notifications
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.notifications = v
+                onScaleMoved: v => root.cfg.previewScales.notifications = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.notifications
+                fontValue: root.cfg.previewFontScales.notifications
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.notifications = v
+                onFontMoved: v => root.cfg.previewFontScales.notifications = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Peripheral battery")
                 resetKey: "peripheralBattery"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.peripheralBattery
+                scaleValue: root.cfg.previewScales.peripheralBattery
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.peripheralBattery = v
+                onScaleMoved: v => root.cfg.previewScales.peripheralBattery = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.peripheralBattery
+                fontValue: root.cfg.previewFontScales.peripheralBattery
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.peripheralBattery = v
+                onFontMoved: v => root.cfg.previewFontScales.peripheralBattery = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Tray menu")
                 resetKey: "trayMenu"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.trayMenu
+                scaleValue: root.cfg.previewScales.trayMenu
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.trayMenu = v
+                onScaleMoved: v => root.cfg.previewScales.trayMenu = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.trayMenu
+                fontValue: root.cfg.previewFontScales.trayMenu
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.trayMenu = v
+                onFontMoved: v => root.cfg.previewFontScales.trayMenu = v
             }
             DoubleStepperRow {
                 first: false
                 last: false
                 label: qsTr("Wireless password")
                 resetKey: "wirelessPassword"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.wirelessPassword
+                scaleValue: root.cfg.previewScales.wirelessPassword
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.wirelessPassword = v
+                onScaleMoved: v => root.cfg.previewScales.wirelessPassword = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.wirelessPassword
+                fontValue: root.cfg.previewFontScales.wirelessPassword
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.wirelessPassword = v
+                onFontMoved: v => root.cfg.previewFontScales.wirelessPassword = v
             }
             DoubleStepperRow {
                 first: false
                 last: true
                 label: qsTr("Now playing")
                 resetKey: "media"
+                scaleNode: root.cfg.previewScales
+                fontNode: root.cfg.previewFontScales
+                perScreen: monitorTarget.targetScreen !== ""
 
-                scaleValue: GlobalConfig.bar.previewScales.media
+                scaleValue: root.cfg.previewScales.media
                 scaleFrom: -1.0; scaleTo: 1.0; scaleStepSize: 0.05
-                onScaleMoved: v => GlobalConfig.bar.previewScales.media = v
+                onScaleMoved: v => root.cfg.previewScales.media = v
 
-                fontValue: GlobalConfig.bar.previewFontScales.media
+                fontValue: root.cfg.previewFontScales.media
                 fontFrom: -1.0; fontTo: 1.0; fontStepSize: 0.05
-                onFontMoved: v => GlobalConfig.bar.previewFontScales.media = v
+                onFontMoved: v => root.cfg.previewFontScales.media = v
             }
         }
     }

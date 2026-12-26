@@ -21,9 +21,11 @@ PageBase {
     readonly property bool isSkwdOverridden: root.skwdKeybind !== "Meta+X"
     readonly property bool isCaelestiaOverridden: root.caelestiaKeybind !== "Meta+Ctrl+T"
 
-    readonly property bool isQuickshell: Config.background.wallpaperEngine === "quickshell" || (Config.background.wallpaperEngine === "auto" && !Wallpapers.hasSkwd)
-    readonly property bool isSkwd: Wallpapers.hasSkwd && Config.background.wallpaperEngine !== "quickshell"
-    readonly property bool isPlasma: !Wallpapers.hasSkwd && (Config.background.wallpaperEngine === "skwd/plasma" || Config.background.wallpaperEngine === "plasma")
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).background : GlobalConfig.background
+
+    readonly property bool isQuickshell: root.cfg.wallpaperEngine === "quickshell" || (root.cfg.wallpaperEngine === "auto" && !Wallpapers.hasSkwd)
+    readonly property bool isSkwd: Wallpapers.hasSkwd && root.cfg.wallpaperEngine !== "quickshell"
+    readonly property bool isPlasma: !Wallpapers.hasSkwd && (root.cfg.wallpaperEngine === "skwd/plasma" || root.cfg.wallpaperEngine === "plasma")
 
     readonly property list<MenuItem> engineItems: [
         MenuItem { text: qsTr("Auto") },
@@ -56,23 +58,14 @@ PageBase {
     property string pendingScreen: ""
 
     function setFallbackOption(setting: string, value: var, saveNow = true): void {
-        GlobalConfig.background[setting] = value;
-        clearScreenOverrides(setting);
+        root.cfg[setting] = value;
         if (saveNow)
             GlobalConfig.save();
     }
 
-    function clearScreenOverrides(setting: string): void {
-        for (const screen of Quickshell.screens) {
-            const screenConfig = GlobalConfig.forScreen(screen.name);
-            if (screenConfig)
-                screenConfig.background.resetOption(setting);
-        }
-    }
-
     function screenFillModeFor(screenName: string): int {
         const mode = Wallpapers.fillModeFor(screenName);
-        return mode >= 0 ? mode : Config.background.wallpaperFillMode;
+        return mode >= 0 ? mode : root.cfg.wallpaperFillMode;
     }
 
     function chooseScreenWallpaper(screenName: string): void {
@@ -81,11 +74,8 @@ PageBase {
     }
 
     function resetFallbackSettings(): void {
-        const background = GlobalConfig.background;
-        for (const setting of root.fallbackSettings) {
-            background.resetOption(setting);
-            clearScreenOverrides(setting);
-        }
+        for (const setting of root.fallbackSettings)
+            root.cfg.resetOption(setting);
         GlobalConfig.save();
     }
 
@@ -185,13 +175,20 @@ PageBase {
             }
         }
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+        }
+
         SettingsSection {
             SelectRow {
                 label: qsTr("Wallpaper engine")
                 subtext: qsTr("Select which engine renders the desktop wallpaper")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "wallpaperEngine" })
                 menuItems: root.engineItems
                 active: {
-                    const idx = root.engineValues.indexOf(Config.background.wallpaperEngine);
+                    const idx = root.engineValues.indexOf(root.cfg.wallpaperEngine);
                     return root.engineItems[Math.max(0, idx)];
                 }
                 onSelected: item => root.setFallbackOption("wallpaperEngine", root.engineValues[root.engineItems.indexOf(item)])
@@ -252,22 +249,23 @@ PageBase {
             }
 
             SelectRow {
-                enabled: !Config.background.perScreenWallpapers
+                enabled: !root.cfg.perScreenWallpapers
                 opacity: enabled ? 1 : 0.5
                 label: qsTr("Wallpaper scaling")
                 subtext: qsTr("How the wallpaper image fits the screen")
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "wallpaperFillMode" })
                 menuItems: root.scalingItems
-                active: root.scalingItems[Math.max(0, root.scalingValues.indexOf(Config.background.wallpaperFillMode))]
+                active: root.scalingItems[Math.max(0, root.scalingValues.indexOf(root.cfg.wallpaperFillMode))]
                 onSelected: item => root.setFallbackOption("wallpaperFillMode", root.scalingValues[root.scalingItems.indexOf(item)])
             }
 
             ToggleRow {
-                enabled: !Config.background.perScreenWallpapers
+                enabled: !root.cfg.perScreenWallpapers
                 opacity: enabled ? 1 : 0.5
                 text: qsTr("Span across screens")
                 subtext: qsTr("Draw one picture over the whole desktop instead of the same crop on every screen")
-                reset: ({ node: GlobalConfig.background, setting: "spanScreens" })
-                checked: Config.background.spanScreens
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "spanScreens" })
+                checked: root.cfg.spanScreens
                 onToggled: {
                     root.setFallbackOption("spanScreens", checked, false);
                     if (checked)
@@ -284,8 +282,8 @@ PageBase {
             ToggleRow {
                 text: qsTr("Enable per-screen wallpapers")
                 subtext: qsTr("Give any monitor its own picture and scaling; the others keep the shared wallpaper")
-                reset: ({ node: GlobalConfig.background, setting: "perScreenWallpapers" })
-                checked: Config.background.perScreenWallpapers
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "perScreenWallpapers" })
+                checked: root.cfg.perScreenWallpapers
                 onToggled: {
                     root.setFallbackOption("perScreenWallpapers", checked, false);
                     if (checked)
@@ -295,7 +293,7 @@ PageBase {
             }
 
             Repeater {
-                model: Config.background.perScreenWallpapers ? Quickshell.screens : []
+                model: root.cfg.perScreenWallpapers ? Quickshell.screens.filter(s => monitorTarget.targetScreen === "" || s.name === monitorTarget.targetScreen) : []
 
                 SettingsSection {
                     required property var modelData
@@ -321,7 +319,7 @@ PageBase {
             }
 
             NavRow {
-                visible: Config.background.perScreenWallpapers && root.hasScreenWallpapers
+                visible: root.cfg.perScreenWallpapers && root.hasScreenWallpapers && monitorTarget.targetScreen === ""
                 icon: "restart_alt"
                 label: qsTr("Reset per-screen wallpapers")
                 status: qsTr("Use the shared wallpaper on every monitor again")
@@ -335,8 +333,8 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Recolor wallpaper")
-                reset: ({ node: GlobalConfig.background, setting: "wallpaperRecolor" })
-                checked: Config.background.wallpaperRecolor
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "wallpaperRecolor" })
+                checked: root.cfg.wallpaperRecolor
                 onToggled: root.setFallbackOption("wallpaperRecolor", checked)
             }
 
@@ -344,9 +342,9 @@ PageBase {
                 icon: ""
                 label: qsTr("Recolor strength")
                 valueLabel: Math.round(value * 100) + "%"
-                reset: ({ node: GlobalConfig.background, setting: "wallpaperRecolorStrength" })
-                value: Config.background.wallpaperRecolorStrength
-                enabled: Config.background.wallpaperRecolor
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "wallpaperRecolorStrength" })
+                value: root.cfg.wallpaperRecolorStrength
+                enabled: root.cfg.wallpaperRecolor
                 onMoved: v => root.setFallbackOption("wallpaperRecolorStrength", v, false)
                 onReleased: () => GlobalConfig.save()
             }
@@ -358,38 +356,38 @@ PageBase {
 
             ToggleRow {
                 text: qsTr("Pause video wallpapers")
-                reset: ({ node: GlobalConfig.background, setting: "videoWallpaperPaused" })
-                checked: Config.background.videoWallpaperPaused
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "videoWallpaperPaused" })
+                checked: root.cfg.videoWallpaperPaused
                 onToggled: root.setFallbackOption("videoWallpaperPaused", checked)
             }
             ToggleRow {
                 text: qsTr("Enable video audio")
-                reset: ({ node: GlobalConfig.background, setting: "videoWallpaperSoundEnabled" })
-                checked: Config.background.videoWallpaperSoundEnabled
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "videoWallpaperSoundEnabled" })
+                checked: root.cfg.videoWallpaperSoundEnabled
                 onToggled: root.setFallbackOption("videoWallpaperSoundEnabled", checked)
             }
             ToggleRow {
                 text: qsTr("Pause video on fullscreen")
-                reset: ({ node: GlobalConfig.background, setting: "videoWallpaperPauseOnFullscreen" })
-                checked: Config.background.videoWallpaperPauseOnFullscreen
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "videoWallpaperPauseOnFullscreen" })
+                checked: root.cfg.videoWallpaperPauseOnFullscreen
                 onToggled: root.setFallbackOption("videoWallpaperPauseOnFullscreen", checked)
             }
             ToggleRow {
                 text: qsTr("Pause video on tiled windows")
-                reset: ({ node: GlobalConfig.background, setting: "videoWallpaperPauseOnTiled" })
-                checked: Config.background.videoWallpaperPauseOnTiled
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "videoWallpaperPauseOnTiled" })
+                checked: root.cfg.videoWallpaperPauseOnTiled
                 onToggled: root.setFallbackOption("videoWallpaperPauseOnTiled", checked)
             }
             ToggleRow {
                 text: qsTr("Pause video on all displays")
-                reset: ({ node: GlobalConfig.background, setting: "videoWallpaperPauseOnAllDisplays" })
-                checked: Config.background.videoWallpaperPauseOnAllDisplays
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "videoWallpaperPauseOnAllDisplays" })
+                checked: root.cfg.videoWallpaperPauseOnAllDisplays
                 onToggled: root.setFallbackOption("videoWallpaperPauseOnAllDisplays", checked)
             }
             ToggleRow {
                 text: qsTr("Mute video when media plays")
-                reset: ({ node: GlobalConfig.background, setting: "videoWallpaperMuteOnMedia" })
-                checked: Config.background.videoWallpaperMuteOnMedia
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "videoWallpaperMuteOnMedia" })
+                checked: root.cfg.videoWallpaperMuteOnMedia
                 onToggled: root.setFallbackOption("videoWallpaperMuteOnMedia", checked)
             }
         }
@@ -417,8 +415,8 @@ PageBase {
             ToggleRow {
                 visible: root.isQuickshell
                 text: qsTr("Wallpaper slideshow")
-                reset: ({ node: GlobalConfig.background, setting: "slideshowEnabled" })
-                checked: Config.background.slideshowEnabled
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "slideshowEnabled" })
+                checked: root.cfg.slideshowEnabled
                 onToggled: root.setFallbackOption("slideshowEnabled", checked)
             }
 
@@ -427,20 +425,20 @@ PageBase {
                 icon: ""
                 label: qsTr("Slideshow interval")
                 valueLabel: qsTr("%1 min").arg(Math.max(1, Math.round(value * 60)))
-                reset: ({ node: GlobalConfig.background, setting: "slideshowInterval" })
-                value: Config.background.slideshowInterval
-                enabled: Config.background.slideshowEnabled
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "slideshowInterval" })
+                value: root.cfg.slideshowInterval
+                enabled: root.cfg.slideshowEnabled
                 onMoved: v => root.setFallbackOption("slideshowInterval", v, false)
                 onReleased: () => GlobalConfig.save()
             }
 
             ToggleRow {
                 visible: root.isQuickshell
-                enabled: Config.background.slideshowEnabled
+                enabled: root.cfg.slideshowEnabled
                 opacity: enabled ? 1 : 0.5
                 text: qsTr("Random order")
-                reset: ({ node: GlobalConfig.background, setting: "slideshowRandom" })
-                checked: Config.background.slideshowRandom
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "slideshowRandom" })
+                checked: root.cfg.slideshowRandom
                 onToggled: root.setFallbackOption("slideshowRandom", checked)
             }
         }

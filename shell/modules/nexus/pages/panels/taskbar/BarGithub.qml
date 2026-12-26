@@ -14,6 +14,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
+
     title: qsTr("GitHub")
     isSubPage: true
 
@@ -82,6 +84,13 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.github]
+        }
+
         SettingsSection {
             title: qsTr("Configuration")
 
@@ -96,9 +105,9 @@ PageBase {
                 Layout.fillWidth: true
                 text: qsTr("Component background")
                 subtext: qsTr("Render a solid background behind the GitHub activity widget")
-                reset: ({ node: GlobalConfig.bar.github, setting: "background" })
-                checked: Config.bar.github.background
-                onToggled: GlobalConfig.bar.github.background = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.github, setting: "background" })
+                checked: root.cfg.github.background
+                onToggled: root.cfg.github.background = checked
             }
 
             SettingsRow {

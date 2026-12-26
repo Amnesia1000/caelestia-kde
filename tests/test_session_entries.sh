@@ -65,11 +65,11 @@ test_the_dinosaur_session_entry_has_no_caption() {
 }
 
 test_nexus_session_page_supports_rearrange_media_and_add_remove() {
-    assert_file_contains "$SESSION_PAGE" "GlobalConfig.session.entries.move(from, to)" \
+    assert_file_contains "$SESSION_PAGE" "root.cfg.entries.move(from, to)" \
         "SessionPage supports rearranging entries"
-    assert_file_contains "$SESSION_PAGE" "GlobalConfig.session.entries.remove(index)" \
+    assert_file_contains "$SESSION_PAGE" "root.cfg.entries.remove(index)" \
         "SessionPage supports removing entries"
-    assert_file_contains "$SESSION_PAGE" "GlobalConfig.session.entries.insert" \
+    assert_file_contains "$SESSION_PAGE" "root.cfg.entries.insert" \
         "SessionPage supports adding predefined, custom, and media entries"
     assert_file_contains "$ENTRY_LIST" "visible: !editorHost.isPredefined" \
         "predefined entry commands stay locked while custom entry commands are editable"
