@@ -75,6 +75,8 @@ PageBase {
 
         MonitorTargetSelector {
             id: monitorTarget
+
+            configNode: root.cfg
         }
 
         SettingsSection {

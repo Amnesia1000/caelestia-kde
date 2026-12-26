@@ -22,7 +22,7 @@ public:
     explicit Node(Node* fallback, QObject* parent = nullptr, bool globalOnly = false);
 
     [[nodiscard]] QString key() const;
-    [[nodiscard]] QString path() const;
+    [[nodiscard]] Q_INVOKABLE QString path() const;
     [[nodiscard]] virtual QString pathFor(const QString& key) const;
     [[nodiscard]] Node* parentNode() const;
     [[nodiscard]] Node* rootNode() const;
