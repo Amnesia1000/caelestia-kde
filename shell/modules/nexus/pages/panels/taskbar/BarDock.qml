@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick.Layouts
+import Caelestia.Config
 import qs.components.controls
 import qs.utils
 import qs.modules.bar
@@ -8,6 +9,8 @@ import qs.modules.nexus.common
 
 PageBase {
     id: root
+
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
 
     title: qsTr("Dock")
     isSubPage: true
@@ -18,17 +21,23 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+        }
+
         SettingsSection {
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Enable component")
-                checked: BarPlacements.placementOf("dock") !== "off"
+                checked: BarPlacements.placementOf("dock", monitorTarget.targetScreen) !== "off"
                 reset: ({
-                    customGet: () => BarPlacements.placementOf("dock") !== "off",
+                    customGet: () => BarPlacements.placementOf("dock", monitorTarget.targetScreen) !== "off",
                     customDef: true,
-                    customSet: v => BarPlacements.setShown("dock", v)
+                    customSet: v => BarPlacements.setShown("dock", v, monitorTarget.targetScreen)
                 })
-                onToggled: BarPlacements.setShown("dock", checked)
+                onToggled: BarPlacements.setShown("dock", checked, monitorTarget.targetScreen)
             }
 
             RelatedRow {

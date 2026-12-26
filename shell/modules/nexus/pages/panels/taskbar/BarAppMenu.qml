@@ -9,6 +9,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
+
     title: qsTr("App menu")
     isSubPage: true
 
@@ -18,95 +20,102 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.appmenu, root.cfg.popouts]
+        }
+
         SettingsSection {
             title: qsTr("General Settings")
 
             ToggleRow {
                 text: qsTr("Enable component")
                 subtext: qsTr("Display the focused application's menu in the bar")
-                checked: BarPlacements.placementOf("appmenu") !== "off"
+                checked: BarPlacements.placementOf("appmenu", monitorTarget.targetScreen) !== "off"
                 reset: ({
-                    customGet: () => BarPlacements.placementOf("appmenu") !== "off",
+                    customGet: () => BarPlacements.placementOf("appmenu", monitorTarget.targetScreen) !== "off",
                     customDef: false,
                     customSet: v => {
-                        BarPlacements.setShown("appmenu", v);
+                        BarPlacements.setShown("appmenu", v, monitorTarget.targetScreen);
                         GlobalConfig.save();
                     }
                 })
                 onToggled: {
-                    BarPlacements.setShown("appmenu", checked);
+                    BarPlacements.setShown("appmenu", checked, monitorTarget.targetScreen);
                     GlobalConfig.save();
                 }
             }
 
             ToggleRow {
                 text: qsTr("Show application icon")
-                enabled: BarPlacements.placementOf("appmenu") !== "off"
+                enabled: BarPlacements.placementOf("appmenu", monitorTarget.targetScreen) !== "off"
                 subtext: qsTr("Display the active app's icon in the bar component")
-                reset: ({ node: GlobalConfig.bar.appmenu, setting: "showIcon" })
-                checked: Config.bar.appmenu.showIcon
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.appmenu, setting: "showIcon" })
+                checked: root.cfg.appmenu.showIcon
                 onToggled: {
-                    GlobalConfig.bar.appmenu.showIcon = checked;
+                    root.cfg.appmenu.showIcon = checked;
                     GlobalConfig.save();
                 }
             }
 
             ToggleRow {
                 text: qsTr("Show application name")
-                enabled: BarPlacements.placementOf("appmenu") !== "off" && !Config.bar.appmenu.compact
+                enabled: BarPlacements.placementOf("appmenu", monitorTarget.targetScreen) !== "off" && !root.cfg.appmenu.compact
                 subtext: qsTr("Display the name of the currently focused application")
-                reset: ({ node: GlobalConfig.bar.appmenu, setting: "showTitle" })
-                checked: Config.bar.appmenu.showTitle
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.appmenu, setting: "showTitle" })
+                checked: root.cfg.appmenu.showTitle
                 onToggled: {
-                    GlobalConfig.bar.appmenu.showTitle = checked;
+                    root.cfg.appmenu.showTitle = checked;
                     GlobalConfig.save();
                 }
             }
 
             ToggleRow {
                 text: qsTr("Show dropdown indicator")
-                enabled: BarPlacements.placementOf("appmenu") !== "off" && !Config.bar.appmenu.compact
+                enabled: BarPlacements.placementOf("appmenu", monitorTarget.targetScreen) !== "off" && !root.cfg.appmenu.compact
                 subtext: qsTr("Show an arrow chevron indicating a menu dropdown")
-                reset: ({ node: GlobalConfig.bar.appmenu, setting: "showChevron" })
-                checked: Config.bar.appmenu.showChevron
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.appmenu, setting: "showChevron" })
+                checked: root.cfg.appmenu.showChevron
                 onToggled: {
-                    GlobalConfig.bar.appmenu.showChevron = checked;
+                    root.cfg.appmenu.showChevron = checked;
                     GlobalConfig.save();
                 }
             }
 
             ToggleRow {
                 text: qsTr("Compact mode")
-                enabled: BarPlacements.placementOf("appmenu") !== "off"
+                enabled: BarPlacements.placementOf("appmenu", monitorTarget.targetScreen) !== "off"
                 subtext: qsTr("Show only the app icon for a minimal footprint")
-                reset: ({ node: GlobalConfig.bar.appmenu, setting: "compact" })
-                checked: Config.bar.appmenu.compact
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.appmenu, setting: "compact" })
+                checked: root.cfg.appmenu.compact
                 onToggled: {
-                    GlobalConfig.bar.appmenu.compact = checked;
+                    root.cfg.appmenu.compact = checked;
                     GlobalConfig.save();
                 }
             }
 
             ToggleRow {
                 text: qsTr("Auto-hide")
-                enabled: BarPlacements.placementOf("appmenu") !== "off"
+                enabled: BarPlacements.placementOf("appmenu", monitorTarget.targetScreen) !== "off"
                 subtext: qsTr("Hide the widget when no application window is active")
-                reset: ({ node: GlobalConfig.bar.appmenu, setting: "autoHide" })
-                checked: Config.bar.appmenu.autoHide
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.appmenu, setting: "autoHide" })
+                checked: root.cfg.appmenu.autoHide
                 onToggled: {
-                    GlobalConfig.bar.appmenu.autoHide = checked;
+                    root.cfg.appmenu.autoHide = checked;
                     GlobalConfig.save();
                 }
             }
 
             ToggleRow {
                 text: qsTr("Enable popout")
-                enabled: BarPlacements.placementOf("appmenu") !== "off"
+                enabled: BarPlacements.placementOf("appmenu", monitorTarget.targetScreen) !== "off"
                 subtext: qsTr("Show the application menu panel on click")
-                reset: ({ node: GlobalConfig.bar.popouts, setting: "appmenu" })
-                checked: Config.bar.popouts.appmenu
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.popouts, setting: "appmenu" })
+                checked: root.cfg.popouts.appmenu
                 onToggled: {
-                    GlobalConfig.bar.popouts.appmenu = checked;
+                    root.cfg.popouts.appmenu = checked;
                     GlobalConfig.save();
                 }
             }
@@ -117,16 +126,16 @@ PageBase {
 
             StepperRow {
                 label: qsTr("Max title length")
-                enabled: BarPlacements.placementOf("appmenu") !== "off" && !Config.bar.appmenu.compact
+                enabled: BarPlacements.placementOf("appmenu", monitorTarget.targetScreen) !== "off" && !root.cfg.appmenu.compact
                 opacity: enabled ? 1 : 0.5
                 subtext: qsTr("Maximum characters to display for the application name")
-                reset: ({ node: GlobalConfig.bar.appmenu, setting: "maxTitleLength" })
-                value: Config.bar.appmenu.maxTitleLength
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.appmenu, setting: "maxTitleLength" })
+                value: root.cfg.appmenu.maxTitleLength
                 from: 10
                 to: 60
                 stepSize: 1
                 onMoved: v => {
-                    GlobalConfig.bar.appmenu.maxTitleLength = Math.round(v);
+                    root.cfg.appmenu.maxTitleLength = Math.round(v);
                     GlobalConfig.save();
                 }
             }

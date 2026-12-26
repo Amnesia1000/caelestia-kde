@@ -122,7 +122,7 @@ QtObject {
             return [];
 
         const entries = [];
-        for (const icon of Config.bar.statusIcons.values ?? []) {
+        for (const icon of node?.statusIcons?.values ?? Config.bar.statusIcons.values ?? []) {
             if (!icon.enabled || !root.statusIconActive(icon.id))
                 continue;
             if (placed && placed[icon.id])
@@ -167,7 +167,7 @@ QtObject {
 
     function viewEntries(node: var): var {
         const raw = root.entriesOf(node);
-        const icons = Config.bar.statusIcons.values ?? [];
+        const icons = node?.statusIcons?.values ?? Config.bar.statusIcons.values ?? [];
         const ownRows = {};
         for (const entry of raw) {
             const iconId = root.statusIconId(entry.id);

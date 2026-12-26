@@ -8,6 +8,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
+
     title: qsTr("Clock")
     isSubPage: true
 
@@ -17,43 +19,50 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.clock, root.cfg.popouts]
+        }
+
         SettingsSection {
             ToggleRow {
                 text: qsTr("Background")
-                reset: ({ node: GlobalConfig.bar.clock, setting: "background" })
-                checked: Config.bar.clock.background
-                onToggled: GlobalConfig.bar.clock.background = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.clock, setting: "background" })
+                checked: root.cfg.clock.background
+                onToggled: root.cfg.clock.background = checked
             }
 
             ToggleRow {
                 text: qsTr("Show date")
-                reset: ({ node: GlobalConfig.bar.clock, setting: "showDate" })
-                checked: Config.bar.clock.showDate
-                onToggled: GlobalConfig.bar.clock.showDate = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.clock, setting: "showDate" })
+                checked: root.cfg.clock.showDate
+                onToggled: root.cfg.clock.showDate = checked
             }
 
             ToggleRow {
                 text: qsTr("Show icon")
-                reset: ({ node: GlobalConfig.bar.clock, setting: "showIcon" })
-                checked: Config.bar.clock.showIcon
-                onToggled: GlobalConfig.bar.clock.showIcon = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.clock, setting: "showIcon" })
+                checked: root.cfg.clock.showIcon
+                onToggled: root.cfg.clock.showIcon = checked
             }
 
             ToggleRow {
                 text: qsTr("Show seconds")
                 subtext: qsTr("Add a seconds line to the clock")
-                reset: ({ node: GlobalConfig.bar.clock, setting: "showSeconds" })
-                checked: Config.bar.clock.showSeconds
-                onToggled: GlobalConfig.bar.clock.showSeconds = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.clock, setting: "showSeconds" })
+                checked: root.cfg.clock.showSeconds
+                onToggled: root.cfg.clock.showSeconds = checked
             }
 
             ToggleRow {
                 text: qsTr("Calendar popout")
                 subtext: qsTr("Show a mini calendar when hovering the clock")
-                reset: ({ node: GlobalConfig.bar.popouts, setting: "clock" })
-                checked: Config.bar.popouts.clock
-                onToggled: GlobalConfig.bar.popouts.clock = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.popouts, setting: "clock" })
+                checked: root.cfg.popouts.clock
+                onToggled: root.cfg.popouts.clock = checked
             }
-            }
+        }
     }
 }

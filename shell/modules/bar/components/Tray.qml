@@ -47,7 +47,7 @@ Item {
                 });
             }
         }
-        for (const widget of BarWidgets.overflowWidgets(GlobalConfig.bar)) {
+        for (const widget of BarWidgets.overflowWidgets(Config.bar)) {
             if (!seen[widget.id])
                 extra.push(widget);
         }
@@ -58,7 +58,7 @@ Item {
     readonly property bool isHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
     readonly property int barThickness: BarWidgets.barThickness
 
-    readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(GlobalConfig.bar).length > 0
+    readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(Config.bar).length > 0
     readonly property bool overflowOpen: Boolean(root.popouts && root.popouts.hasCurrent && root.popouts.currentName === "trayOverflow")
     readonly property bool showArrow: Config.bar.tray.compact && root.hasOverflow
 

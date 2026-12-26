@@ -10,10 +10,11 @@ SplitButton {
 
     required property string trayKey
     property string entryId: ""
+    property string screenName: ""
     property bool allowForget: true
 
     readonly property bool isTray: root.entryId.length === 0
-    readonly property string stateValue: root.isTray ? TrayRegistry.stateOf(root.trayKey) : BarPlacements.iconStateOf(root.entryId)
+    readonly property string stateValue: root.isTray ? TrayRegistry.stateOf(root.trayKey) : BarPlacements.iconStateOf(root.entryId, root.screenName)
 
     type: SplitButton.Tonal
     active: menuItems.find(entry => entry.value === root.stateValue) ?? null
@@ -47,10 +48,10 @@ SplitButton {
 
     menu.onItemSelected: item => {
         if (item.value === "forget")
-            BarPlacements.forgetTrayIcon(root.trayKey);
+            BarPlacements.forgetTrayIcon(root.trayKey, root.screenName);
         else if (root.isTray)
-            BarPlacements.setTrayState(root.trayKey, item.value);
+            BarPlacements.setTrayState(root.trayKey, item.value, root.screenName);
         else
-            BarPlacements.setIconState(root.entryId, item.value);
+            BarPlacements.setIconState(root.entryId, item.value, root.screenName);
     }
 }

@@ -158,7 +158,7 @@ test_the_rest_of_the_icons_wait_in_the_arrow_s_box() {
 }
 
 test_resetting_the_layout_asks_the_schema_for_its_defaults() {
-    assert_file_contains "$EDITOR" 'BarPlacements.resetToDefaults()' \
+    assert_file_contains "$EDITOR" 'BarPlacements.resetToDefaults(monitorTarget.targetScreen)' \
         "the reset button has to go back to the schema's own defaults"
     assert_file_not_contains "$EDITOR" '{ id: "dock", enabled: true, zone: "middle" }' \
         "and must not grow another copy of the default layout - that copy is how resetting lost media"
@@ -194,7 +194,7 @@ test_nothing_else_writes_the_entry_list_by_hand() {
 }
 
 test_the_right_zone_is_one_system_tray_plus_the_clock() {
-    assert_file_contains "$BAR_ZONE" 'BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries, compact: Config.bar.tray.compact }, root.zone)' \
+    assert_file_contains "$BAR_ZONE" 'BarWidgets.normalizedZoneEntries({ entries: Config.bar.entries, compact: Config.bar.tray.compact, statusIcons: Config.bar.statusIcons }, root.zone)' \
         "each zone asks the registry for its own layout"
     assert_file_contains "$BAR_ZONE" 'required property string zone' \
         "a zone names itself rather than being switched on, so the bar holds no list of zones"
@@ -271,7 +271,7 @@ assert.strictEqual(getBluetoothStatusIcon(true, true), "bluetooth_connected");'
 }
 
 test_the_tray_arrow_opens_a_hidden_icons_panel() {
-    assert_file_contains "$TRAY" 'readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(GlobalConfig.bar).length > 0' \
+    assert_file_contains "$TRAY" 'readonly property bool hasOverflow: (root.showTrayIcons && TrayRegistry.overflowCount > 0) || BarWidgets.overflowWidgets(Config.bar).length > 0' \
         "the tray checks both overflow icons and overflow bar widgets"
     assert_file_contains "$TRAY" 'readonly property bool showArrow: Config.bar.tray.compact && root.hasOverflow' \
         "the chevron stays hidden when the overflow box is empty"
@@ -1130,7 +1130,7 @@ test_tray_hover_popout_needs_the_modern_style_and_its_preview_scale_is_wired() {
         "the arrow asks that guard before opening"
     assert_file_contains "$TRAY" 'p.hoverSuppressed || p.isContextPopout || p.sidebarOpen || (p.staysOpen && p.hasCurrent)' \
         "hovering never replaces a context menu, sidebar, or a box the user pinned open"
-    assert_file_contains "$REPO_ROOT/shell/modules/nexus/pages/panels/taskbar/BarTray.qml" 'enabled: Config.bar.tray.compact && Config.bar.tray.style === "box"' \
+    assert_file_contains "$REPO_ROOT/shell/modules/nexus/pages/panels/taskbar/BarTray.qml" 'enabled: root.cfg.tray.compact && root.cfg.tray.style === "box"' \
         "the setting is greyed out when the tray expands inline instead"
     assert_file_contains "$POPOUTS" 'previewKey: "wirelessPassword"' \
         "the wireless password popout reads its own preview scale instead of the network one"

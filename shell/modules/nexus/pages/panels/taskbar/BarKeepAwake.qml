@@ -8,6 +8,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
+
     title: qsTr("Keep Awake")
     isSubPage: true
 
@@ -17,16 +19,23 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.keepawake]
+        }
+
         SettingsSection {
             title: qsTr("Widget")
 
             ToggleRow {
                 text: qsTr("Auto-hide when inactive")
                 subtext: qsTr("Hide the widget when Keep Awake is off")
-                reset: ({ node: GlobalConfig.bar.keepawake, setting: "autoHide" })
-                checked: Config.bar.keepawake.autoHide
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.keepawake, setting: "autoHide" })
+                checked: root.cfg.keepawake.autoHide
                 onToggled: {
-                    GlobalConfig.bar.keepawake.autoHide = checked;
+                    root.cfg.keepawake.autoHide = checked;
                     GlobalConfig.save();
                 }
             }

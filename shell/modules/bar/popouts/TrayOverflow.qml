@@ -24,7 +24,7 @@ Item {
     readonly property var items: TrayRegistry.overflowItems
     property Item hoveredItem: null
     property string hoveredLabel: ""
-    readonly property var widgets: BarWidgets.overflowWidgets(GlobalConfig.bar)
+    readonly property var widgets: BarWidgets.overflowWidgets(Config.bar)
 
     readonly property var cells: {
         const list = [];
@@ -44,7 +44,7 @@ Item {
                 key: "",
                 id: widget.id
             });
-        return Rows.ordered(list, (GlobalConfig.bar.entries ?? []).map(entry => entry.id), cell => cell.id);
+        return Rows.ordered(list, (Config.bar.entries ?? []).map(entry => entry.id), cell => cell.id);
     }
 
     readonly property int maxRows: 4

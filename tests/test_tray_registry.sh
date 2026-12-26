@@ -137,11 +137,11 @@ test_tray_placement_has_one_vocabulary_and_one_writer() {
         "the picker uses the same tri-state control as settings"
     assert_file_contains "$PAGE" 'TrayStateButton {' \
         "and settings uses it too"
-    assert_file_contains "$PAGE" 'BarPlacements.resetTrayIcons()' \
+    assert_file_contains "$PAGE" 'BarPlacements.resetTrayIcons(monitorTarget.targetScreen)' \
         "the page resets only tray placement"
-    assert_file_contains "$PAGE" 'BarPlacements.moveTrayIcon(stateRow.modelData.key, -1)' \
+    assert_file_contains "$PAGE" 'BarPlacements.moveTrayIcon(stateRow.modelData.key, -1, monitorTarget.targetScreen)' \
         "the page offers a keyboard-reachable move action"
-    assert_file_contains "$PAGE" 'reset: ({ node: GlobalConfig.bar.tray, setting: "style" })' \
+    assert_file_contains "$PAGE" 'reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.tray, setting: "style" })' \
         "tray style can be reset like every other appearance option"
 }
 
