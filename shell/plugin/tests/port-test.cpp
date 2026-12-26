@@ -1076,6 +1076,7 @@ private slots:
         QVERIFY(!windows->isWindowOnWorkspace(first, 2, true));
         QVERIFY(windows->isWindowOnWorkspace(first, QStringLiteral("ws-1"), true));
         QVERIFY(windows->filterWindows(fake->windowListValue, 1, QStringLiteral("DP-1"), false).size() == 1);
+        QCOMPARE(windows->filterWindows(QVariant(), QVariant(), QString(), true).size(), 2);
         QCOMPARE(windows->openedApp(QStringLiteral("DP-1")).toMap().value(QStringLiteral("address")).toString(),
             QStringLiteral("a1"));
 
@@ -1089,6 +1090,11 @@ private slots:
         QVERIFY(windows->isIgnoredWindow(QVariantMap{ { QStringLiteral("class"), QStringLiteral("foo") },
                                              { QStringLiteral("tags"), QStringLiteral("hide_in_bar*") } },
             QStringList{ QStringLiteral("hide_in_bar") }));
+        QVERIFY(windows->isIgnoredWindow(
+            QVariantMap{ { QStringLiteral("class"), QStringLiteral("foo") },
+                { QStringLiteral("tags"), QStringList{ QStringLiteral("fallback") } },
+                { QStringLiteral("lastIpcObject"), QVariantMap{ { QStringLiteral("tags"), QVariant() } } } },
+            QStringList{ QStringLiteral("fallback") }));
 
         windows->focusWindow(QStringLiteral("a1"));
         windows->closeWindow(QStringLiteral("a2"));
@@ -1123,6 +1129,9 @@ private slots:
         QCOMPARE(fake->lastMenuY, 20);
         QCOMPARE(fake->lastMenuAction, 3);
         QCOMPARE(fake->refreshCalls, 1);
+
+        workspaces->createWorkspace(QStringLiteral("3"));
+        QCOMPARE(fake->refreshCalls, 2);
     }
 };
 

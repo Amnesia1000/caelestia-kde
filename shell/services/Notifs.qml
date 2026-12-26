@@ -185,6 +185,7 @@ Singleton {
     }
 
     function isSilenced(appName: string): bool {
+        void DesktopPort.monitors.fullscreenOutputs;
         if (root.isMuted(appName))
             return true;
 

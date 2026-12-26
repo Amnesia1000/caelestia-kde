@@ -218,10 +218,8 @@ Singleton {
     }
 
     function hasFullscreenOn(screenName: string): bool {
-        const outputs = DesktopPort.monitors.fullscreenOutputs;
-        if (!screenName)
-            return outputs.length > 0;
-        return outputs.includes(screenName);
+        void DesktopPort.monitors.fullscreenOutputs;
+        return DesktopPort.monitors.hasFullscreenOn(screenName ?? "");
     }
 
     function hasWindowOverlapping(screenName: string, x: real, y: real, width: real, height: real, focusedOnly: bool): bool {
@@ -247,7 +245,10 @@ Singleton {
 
     function monitorFor(screen: ShellScreen): var {
         void root.monitors;
-        return DesktopPort.monitors.forScreen(screen?.name ?? "");
+        if (!screen)
+            return null;
+        const monitor = DesktopPort.monitors.forScreen(screen.name);
+        return monitor && monitor.name ? monitor : null;
     }
 
     function getFocusedMonitor(): string {

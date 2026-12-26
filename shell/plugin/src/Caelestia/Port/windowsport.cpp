@@ -128,7 +128,7 @@ bool WindowsPort::isWindowOnWorkspace(const QVariant& win, const QVariant& wsTar
 
 QVariantList WindowsPort::filterWindows(
     const QVariant& list, const QVariant& wsTarget, const QString& screenName, bool includeAllWorkspaces) const {
-    const QVariantList source = list.isValid() ? list.toList() : windowList();
+    const QVariantList source = (!list.isValid() || list.isNull()) ? windowList() : list.toList();
     const bool hasTarget = wsTarget.isValid() && !wsTarget.isNull() &&
                            (wsTarget.typeId() != QMetaType::QString || !wsTarget.toString().isEmpty());
     const int monitorCount = m_monitors ? m_monitors->count() : 0;
@@ -278,10 +278,11 @@ QVariant WindowsPort::openedApp(const QString& screenName) const {
         return active;
     }
 
+    const QVariantList wins = windowList();
     const QVariantMap last = lastActiveWindow();
     const QString lastAddress = last.value(QStringLiteral("address")).toString();
     if (!lastAddress.isEmpty()) {
-        for (const QVariant& value : windowList()) {
+        for (const QVariant& value : wins) {
             QVariantMap win = value.toMap();
             if (win.value(QStringLiteral("address")).toString() == lastAddress &&
                 !win.value(QStringLiteral("minimized")).toBool() && onScreen(win) &&
@@ -291,7 +292,7 @@ QVariant WindowsPort::openedApp(const QString& screenName) const {
         }
     }
 
-    for (const QVariant& value : windowList()) {
+    for (const QVariant& value : wins) {
         QVariantMap win = value.toMap();
         if (win.value(QStringLiteral("minimized")).toBool())
             continue;
