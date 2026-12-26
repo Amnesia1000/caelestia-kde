@@ -1112,7 +1112,7 @@ assert.deepEqual(Rows.ordered([{ id: "b" }, { id: "a" }], ["a", "b"], byId).map(
 '
 
     assert_file_contains "$REPO_ROOT/shell/modules/bar/popouts/TrayOverflow.qml" \
-        'return Rows.ordered(list, (GlobalConfig.bar.entries ?? []).map(entry => entry.id), cell => cell.id);' \
+        'return Rows.ordered(list, (Config.bar.entries ?? []).map(entry => entry.id), cell => cell.id);' \
         "the box orders its cells with the same rule the bar places its rows with"
 }
 
