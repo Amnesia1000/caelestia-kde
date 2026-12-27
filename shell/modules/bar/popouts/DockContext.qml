@@ -72,8 +72,9 @@ ColumnLayout {
     readonly property var appNames: [model?.id, model?.appClass, model?.entry?.id].filter(name => typeof name === "string" && name.length > 0)
 
     readonly property bool hasWindows: {
-        const wins = Kwin.filterWindows(Kwin.windowList || [], DesktopPort.workspaces.activeId, "");
-        return wins.some(w => Kwin.windowMatchesApp(w, root.appNames));
+        void DesktopPort.workspaces.list;
+        const wins = DesktopPort.windows.filterWindows(DesktopPort.windows.windowList || [], DesktopPort.workspaces.activeId, "", true);
+        return wins.some(w => DesktopPort.windows.windowMatchesApp(w, root.appNames));
     }
 
     function loadRecents(): void {
@@ -231,7 +232,7 @@ ColumnLayout {
                 if (toplevel.pid) {
                     Quickshell.execDetached(["kill", "-15", String(toplevel.pid)]);
                 } else {
-                    Kwin.closeWindow(String(toplevel.address));
+                    DesktopPort.windows.closeWindow(String(toplevel.address));
                 }
             }
             root.popouts.hasCurrent = false;

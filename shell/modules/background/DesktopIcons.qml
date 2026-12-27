@@ -8,6 +8,7 @@ import Qt.labs.folderlistmodel
 import Quickshell
 import Quickshell.Io
 import Caelestia
+import Caelestia.Port
 import Caelestia.Config
 import qs.components
 import qs.services
@@ -65,7 +66,8 @@ Item {
     readonly property string desktopDir: Paths.home + "/Desktop"
 
     readonly property real monitorScale: {
-        const mon = Kwin.monitorFor(screenData);
+        void DesktopPort.monitors.list;
+        const mon = DesktopPort.monitors.forScreen(screenData.name);
         if (mon && mon.scale && mon.scale > 0)
             return mon.scale;
         if (screenData && screenData.devicePixelRatio > 0)
@@ -600,7 +602,7 @@ Item {
 
     function grabKeyboard(): void {
         root.forceActiveFocus();
-        Kwin.setActiveOutputName(screenData.name);
+        DesktopPort.monitors.setActiveOutputName(screenData.name);
     }
 
     function tilePressed(key: string, mouse: var): void {

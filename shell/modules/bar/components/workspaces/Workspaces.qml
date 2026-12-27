@@ -96,10 +96,14 @@ Item {
         id: container
 
         readonly property bool isHorizontal: root.bar.isHorizontal
-        property var kwinWindowList: Kwin.windowList
+        property var kwinWindowList: DesktopPort.windows.windowList
 
         readonly property int desktopCount: Math.max(1, DesktopPort.workspaces.list.length)
-        readonly property int activeWsId: DesktopPort.workspaces.activeWorkspaceFor(root.screen.name)
+        readonly property int activeWsId: {
+            void DesktopPort.workspaces.activeId;
+            void DesktopPort.workspaces.activeByOutput;
+            return DesktopPort.workspaces.activeWorkspaceFor(root.screen.name);
+        }
         readonly property int shown: Math.max(1, Config.bar.workspaces.shown)
         readonly property var occupied: {
             const occ = {};
@@ -110,7 +114,7 @@ Item {
             if (kwinList) {
                 for (let i = 0; i < kwinList.length; ++i) {
                     const w = kwinList[i];
-                    if (Kwin.isIgnoredWindow(w))
+                    if (DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags))
                         continue;
                     if (Config.bar.workspaces.perMonitor && w.output !== root.screen.name)
                         continue;

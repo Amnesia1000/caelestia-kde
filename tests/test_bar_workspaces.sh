@@ -32,7 +32,9 @@ test_a_workspace_on_another_screen_is_marked_and_dimmed() {
     kwin="$(cat "$REPO_ROOT/shell/services/Kwin.qml")"
     port="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Port/workspacesport.cpp")"
 
-    assert_contains "$qml" 'readonly property bool onOtherMonitor: !Config.bar.workspaces.perMonitor && DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName)' \
+    assert_contains "$qml" 'void DesktopPort.workspaces.activeByOutput;' \
+        "the other-screen marker must track the per-screen workspace map"
+    assert_contains "$qml" 'DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName)' \
         "the shared workspace strip marks a workspace whose active desktop is on another screen"
     assert_contains "$qml" 'root.onOtherMonitor ? root.offMonitorColour' \
         "and dims its indicator"
@@ -45,23 +47,22 @@ test_a_workspace_on_another_screen_is_marked_and_dimmed() {
 }
 
 test_xwaylandvideobridge_is_filtered_from_kwin_and_workspaces() {
-    local kwin workspaces
-    kwin="$(cat "$REPO_ROOT/shell/services/Kwin.qml")"
+    local backend port workspaces
+    backend="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Port/windowsbackend.cpp")"
+    port="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Port/windowsport.cpp")"
     workspaces="$(cat "$REPO_ROOT/shell/modules/bar/components/workspaces/Workspaces.qml")"
 
-    assert_contains "$kwin" 'function isXwaylandVideoBridge(win: var): bool' \
-        "Kwin.qml defines the xwaylandvideobridge helper"
-    assert_contains "$kwin" 'readonly property var activeWindow: root.isXwaylandVideoBridge(KWinActiveWindowBridge.activeWindow) ? null : KWinActiveWindowBridge.activeWindow' \
+    assert_contains "$backend" 'bool isXwaylandVideoBridge(const QVariantMap& window)' \
+        "the KDE window adapter owns the xwaylandvideobridge helper"
+    assert_contains "$backend" 'return isXwaylandVideoBridge(window) ? QVariantMap{} : window;' \
         "activeWindow filters out xwaylandvideobridge"
-    assert_contains "$kwin" 'readonly property var lastActiveWindow: root.isXwaylandVideoBridge(KWinActiveWindowBridge.lastActiveWindow) ? null : KWinActiveWindowBridge.lastActiveWindow' \
-        "lastActiveWindow filters out xwaylandvideobridge"
-    assert_contains "$kwin" 'readonly property var windowList: (KWinActiveWindowBridge.windowList || []).filter(w => !root.isXwaylandVideoBridge(w))' \
+    assert_contains "$backend" 'return excludeXwaylandVideoBridge(bridge()->windowList());' \
         "windowList filters out xwaylandvideobridge"
-    assert_contains "$kwin" 'return (KWinActiveWindowBridge.windowsForWorkspace(workspace, includeAll ?? true) || []).filter(w => !root.isXwaylandVideoBridge(w));' \
+    assert_contains "$backend" 'return excludeXwaylandVideoBridge(bridge()->windowsForWorkspace(workspace, includeAll));' \
         "windowsForWorkspace filters out xwaylandvideobridge"
-    assert_contains "$kwin" 'if (root.isXwaylandVideoBridge(win))' \
+    assert_contains "$port" 'if (window.isEmpty() || isXwaylandVideoBridge(window))' \
         "isIgnoredWindow treats xwaylandvideobridge as ignored"
-    assert_contains "$workspaces" 'if (Kwin.isIgnoredWindow(w))' \
+    assert_contains "$workspaces" 'if (DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags))' \
         "Workspaces.qml skips ignored windows when marking workspaces occupied"
 }
 
@@ -78,6 +79,8 @@ test_workspaces_are_asked_through_the_desktop_port() {
         "workspace state must come from the port"
     assert_contains "$kwin" 'DesktopPort.workspaces.activeWorkspaceFor(screenName ?? "")' \
         "per-screen desktop lookups must go through the port"
+    assert_contains "$workspaces" 'void DesktopPort.workspaces.activeId;' \
+        "the active desktop binding must track the port state it reads through an invokable"
     assert_contains "$workspaces" 'DesktopPort.workspaces.activeWorkspaceFor(root.screen.name)' \
         "the bar strip must ask the port for its active desktop"
     assert_contains "$workspace" 'DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName)' \

@@ -25,7 +25,10 @@ GridLayout {
     readonly property int barThickness: Math.round(Tokens.sizes.bar.innerWidth * scaleFactor)
 
     readonly property bool isActive: activeWsId === ws
-    readonly property bool onOtherMonitor: !Config.bar.workspaces.perMonitor && DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName)
+    readonly property bool onOtherMonitor: {
+        void DesktopPort.workspaces.activeByOutput;
+        return !Config.bar.workspaces.perMonitor && DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName);
+    }
     readonly property color offMonitorColour: Colours.palette.m3outlineVariant
     // An inactive, empty workspace keeps its pill only when the user wants the
     // full strip; otherwise it collapses to nothing.
@@ -38,7 +41,7 @@ GridLayout {
     readonly property int maxIcons: Config.bar.workspaces.maxWindowIcons
     readonly property bool isOccupied: occupied[ws] ?? false
     readonly property bool hasWindows: isOccupied && Config.bar.workspaces.showWindows && (Config.bar.workspaces.maxWindowIcons > 0)
-    property var kwinWindowList: Kwin.windowList
+    property var kwinWindowList: DesktopPort.windows.windowList
 
     property var _cache: ({ colKeys: "", colIcons: [], rowKeys: "", rowIcons: [] })
     readonly property bool animEnabled: Tokens.anim.durations.expressiveDefaultSpatial > 0
@@ -416,8 +419,10 @@ GridLayout {
             Repeater {
                 model: ScriptModel {
                     values: {
-                        const wins = Kwin.filterWindows(Kwin.windowList, root.ws, root.screenName, false);
-                        let windows = wins.filter(w => !Kwin.isIgnoredWindow(w));
+                        void DesktopPort.workspaces.list;
+                        void DesktopPort.monitors.count;
+                        const wins = DesktopPort.windows.filterWindows(DesktopPort.windows.windowList, root.ws, root.screenName, false);
+                        let windows = wins.filter(w => !DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags));
 
                         const maxIcons = root.Config.bar.workspaces.maxWindowIcons;
                         windows = maxIcons > 0 ? windows.slice(0, maxIcons) : windows;
@@ -469,8 +474,10 @@ GridLayout {
             Repeater {
                 model: ScriptModel {
                     values: {
-                        const wins = Kwin.filterWindows(Kwin.windowList, root.ws, root.screenName, false);
-                        let windows = wins.filter(w => !Kwin.isIgnoredWindow(w));
+                        void DesktopPort.workspaces.list;
+                        void DesktopPort.monitors.count;
+                        const wins = DesktopPort.windows.filterWindows(DesktopPort.windows.windowList, root.ws, root.screenName, false);
+                        let windows = wins.filter(w => !DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags));
 
                         const maxIcons = root.Config.bar.workspaces.maxWindowIcons;
                         windows = maxIcons > 0 ? windows.slice(0, maxIcons) : windows;

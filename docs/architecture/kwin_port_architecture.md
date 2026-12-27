@@ -53,9 +53,21 @@ The workspaces noun is `DesktopPort.workspaces`, a `WorkspacesPort` backed by a 
 
 `KwinWorkspacesBackend` wraps `KWinWorkspaceState`; `FakeWorkspacesBackend` drives the contract tests in `caelestia-port-test`. Workspace QML asks `DesktopPort.workspaces` instead of `Kwin`. Hyprland special workspaces (`special:`) are not part of this interface.
 
+### MonitorsPort
+
+The monitors noun is `DesktopPort.monitors`, a `MonitorsPort` backed by a `MonitorsBackend` adapter. It exposes the monitor list (`list`, with id, name, focused state, scale, geometry, and active workspace), the screen count (`count`, answered by `MonitorsBackend::monitorCount()` without building the list), the focused monitor (`focused`, `focusedName`), the active and cursor outputs (`activeOutputName`, `setActiveOutputName`, `cursorOutputName`, `focusedOutputName`), and fullscreen output state (`fullscreenOutputs`, the reactive `hasFullscreen` property, and `hasFullscreenOn(name)`). `forScreen(name)` and `hasScreen(name)` look up an output by connector name. Bindings that call the `hasFullscreenOn` or `forScreen` query methods must also read the reactive state they depend on (`fullscreenOutputs` or `list`) so QML invalidates them.
+
+`KwinMonitorsBackend` combines `QGuiApplication` screens with `KWinActiveWindowBridge` output and fullscreen state; `FakeMonitorsBackend` drives the contract tests. QML asks the monitors noun instead of reading monitor state from `Kwin`.
+
+### WindowsPort
+
+The windows noun is `DesktopPort.windows`, a `WindowsPort` backed by a `WindowsBackend` adapter. It exposes active, last-active and window-list state, pending/highlighted addresses, workspace-scoped queries (`windowsForWorkspace`, `isWindowOnWorkspace`, `filterWindows`), app matching (`classNamesApp`, `windowMatchesApp`, `isIgnoredWindow`), screen policy (`openedApp`, `hasWindowOverlapping`, `windowHidesDesktopWidgets`), and window actions (`focusWindow`, `closeWindow`, `minimizeWindow`, `maximizeWindow`, `raiseWindow`, `setWindowDesktop`, `sendToOutput`, `setFullscreen`, `setMaximized`, `setWindowProperty`, `highlightWindow`, `clearHighlight`, `showAppMenu`, `refreshWindows`).
+
+`KwinWindowsBackend` wraps `KWinActiveWindowBridge` and hides the XWayland video bridge helper; `FakeWindowsBackend` drives the contract tests. Window and monitor QML asks `DesktopPort.windows` and `DesktopPort.monitors` instead of `Kwin`. QML bindings that call stateful query methods such as `openedApp`, `filterWindows`, or `windowHidesDesktopWidgets` must also read the reactive state they depend on (`windowList`, `activeWindow`, `workspaces.list`, `workspaces.activeId`, `workspaces.activeByOutput`, and `monitors.count` for `filterWindows`) so the binding re-evaluates; pure matchers such as `classNamesApp` and `windowMatchesApp` need no trigger.
+
 ### KWinActiveWindowBridge
 
-Real-time window, monitor and window-list state from Plasma Window Management.
+Real-time window, monitor and window-list state from Plasma Window Management, now behind `WindowsPort` and `MonitorsPort`.
 
 Properties:
 
