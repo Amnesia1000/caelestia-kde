@@ -33,7 +33,8 @@ Item {
     property bool launcherVisible: false
     property bool launcherInGrid: true
     property Component launcherComponent: null
-    property real externalLauncherAdvance: 0
+    readonly property real launcherAdvance: root.launcherVisible ? root.itemSize + root.spacing : 0
+    readonly property real externalLauncherAdvance: root.launcherInGrid ? 0 : root.launcherAdvance
     property var popouts: null
     property Item pointerArea: null
     property bool pointerActive: false
@@ -93,7 +94,7 @@ Item {
             return;
 
         const origin = root.mapToItem(null, 0, 0);
-        const advance = root.launcherInGrid && root.launcherVisible ? root.itemSize + root.spacing : 0;
+        const advance = root.launcherInGrid ? root.launcherAdvance : 0;
         DockManager.publishMinimizeGeometry(root.screenName, root.source, {
             sourceItem: root,
             isHorizontal: root.isHorizontal,
@@ -137,7 +138,7 @@ Item {
     onItemSizeChanged: root.schedulePublishMinimizeGeometry()
     onSpacingChanged: root.schedulePublishMinimizeGeometry()
     onLauncherVisibleChanged: root.schedulePublishMinimizeGeometry()
-    onExternalLauncherAdvanceChanged: root.schedulePublishMinimizeGeometry()
+    onLauncherInGridChanged: root.schedulePublishMinimizeGeometry()
     onIsHorizontalChanged: scrollAnim.stop()
     Component.onCompleted: root.schedulePublishMinimizeGeometry()
 

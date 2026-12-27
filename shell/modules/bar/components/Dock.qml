@@ -261,7 +261,7 @@ Item {
                 readonly property bool hovered: {
                     if (!dockHover.hovered)
                         return false;
-                    const p = root.mapToItem(container, dockHover.point.position.x, dockHover.point.position.y);
+                    const p = hoverArea.mapToItem(container, dockHover.point.position.x, dockHover.point.position.y);
                     const crossPos = root.bar.isHorizontal ? p.y : p.x;
                     const crossMax = root.bar.isHorizontal ? container.height : container.width;
                     if (crossPos < 0 || crossPos > crossMax)

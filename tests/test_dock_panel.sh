@@ -798,6 +798,8 @@ test_dock_surface_mechanics_live_in_shared_layer() {
         "bar dock must pass its preview setting to the shared list"
     assert_contains "$wrapper" 'previewOnHover: Config.dockPanel.previewOnHover' \
         "dock panel must pass its preview setting to the shared list"
+    assert_contains "$bar_dock" 'hoverArea.mapToItem(container, dockHover.point.position.x' \
+        "bar launcher hover must map from the hover area, not the dock root"
 }
 
 run_tests

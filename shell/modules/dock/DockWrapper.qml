@@ -359,7 +359,6 @@ Item {
                         labelSize: Config.dockPanel.labelSize
                         launcherVisible: root.hasLauncher
                         launcherInGrid: false
-                        externalLauncherAdvance: root.hasLauncher ? root.itemSize + root.spacing : 0
                         popouts: root.popouts
                         pointerArea: hoverArea
                         pointerActive: dockHoverTracker.hovered
