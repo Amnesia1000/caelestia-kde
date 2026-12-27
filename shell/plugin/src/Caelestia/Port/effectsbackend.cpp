@@ -7,19 +7,9 @@
 #include <KConfigGroup>
 #include <KSharedConfig>
 
+#include "kconfigsync.hpp"
+
 namespace caelestia::port {
-
-namespace {
-
-bool syncConfig(const KSharedConfig::Ptr& config) {
-#if KCONFIG_VERSION_MAJOR > 6 || (KCONFIG_VERSION_MAJOR == 6 && KCONFIG_VERSION_MINOR >= 33)
-    return config->syncNow();
-#else
-    return config->sync();
-#endif
-}
-
-} // namespace
 
 bool KwinEffectsBackend::read(EffectsState& state) const {
     auto kwin = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);

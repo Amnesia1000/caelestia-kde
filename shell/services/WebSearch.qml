@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Caelestia.Port
 import qs.services
 
 /// The engines the launcher can hand a query to, and the one KDE is configured to
@@ -15,11 +16,8 @@ Singleton {
     readonly property string defaultId: "duckduckgo"
 
     property list<var> providers: []
-    property string configuredId: ""
 
-    /// Set once an engine is picked here, so the read that starts with the shell
-    /// cannot land afterwards and undo the choice.
-    property bool _userPicked: false
+    readonly property string configuredId: DesktopPort.settings.webSearchProvider
 
     readonly property string currentId: root.configuredId || root.defaultId
     readonly property var currentProvider: root.providerFor(root.currentId)
@@ -45,19 +43,14 @@ Singleton {
         if (!id || id === root.currentId)
             return;
 
-        Quickshell.execDetached(["kwriteconfig6", "--file", "kuriikwsfilterrc", "--group", "General", "--key", "DefaultWebShortcut", id]);
-        root._userPicked = true;
-        root.configuredId = id;
+        DesktopPort.settings.setWebSearchProvider(id);
 
-        // Reload first: it can rebuild the runners, and the signal below is what tells
-        // them, and the other KIO clients, to re-read the provider list.
+        // KRunner and the other KIO clients cache the provider list in memory.
         Search.reloadConfiguration();
-        Quickshell.execDetached(["dbus-send", "--session", "--type=signal", "/", "org.kde.KUriFilterPlugin.configure"]);
     }
 
     function reload(): void {
         listProcess.running = true;
-        readProcess.running = true;
     }
 
     /// One grep over both provider directories; grouping happens here rather than in
@@ -118,19 +111,6 @@ Singleton {
 
         stdout: StdioCollector {
             onStreamFinished: root.providers = root.parseProviders(text)
-        }
-    }
-
-    Process {
-        id: readProcess
-
-        command: ["kreadconfig6", "--file", "kuriikwsfilterrc", "--group", "General", "--key", "DefaultWebShortcut"]
-
-        stdout: StdioCollector {
-            onStreamFinished: {
-                if (!root._userPicked)
-                    root.configuredId = text.trim();
-            }
         }
     }
 }

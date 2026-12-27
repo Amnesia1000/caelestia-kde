@@ -12,6 +12,8 @@
 
 #include "globalshortcut.hpp"
 
+class QJSEngine;
+
 namespace caelestia::services {
 
 class KeybindsModel : public QAbstractListModel {
@@ -30,7 +32,12 @@ public:
     Q_PROPERTY(QVariantList keybinds READ keybinds NOTIFY keybindsChanged)
     Q_PROPERTY(bool initialized READ initialized NOTIFY initializedChanged)
 
+    static KeybindsModel* instance();
+    static KeybindsModel* ensureInstance();
+    static KeybindsModel* create(QQmlEngine* engine, QJSEngine* jsEngine);
+
     explicit KeybindsModel(QObject* parent = nullptr);
+    ~KeybindsModel() override;
 
     [[nodiscard]] QVariantList keybinds() const;
     [[nodiscard]] bool initialized() const;

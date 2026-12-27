@@ -65,6 +65,28 @@ The windows noun is `DesktopPort.windows`, a `WindowsPort` backed by a `WindowsB
 
 `KwinWindowsBackend` wraps `KWinActiveWindowBridge` and hides the XWayland video bridge helper; `FakeWindowsBackend` drives the contract tests. Window and monitor QML asks `DesktopPort.windows` and `DesktopPort.monitors` instead of `Kwin`. QML bindings that call stateful query methods such as `openedApp`, `filterWindows`, or `windowHidesDesktopWidgets` must also read the reactive state they depend on (`windowList`, `activeWindow`, `workspaces.list`, `workspaces.activeId`, `workspaces.activeByOutput`, and `monitors.count` for `filterWindows`) so the binding re-evaluates; pure matchers such as `classNamesApp` and `windowMatchesApp` need no trigger.
 
+### ShortcutsPort
+
+The shortcuts noun is `DesktopPort.shortcuts`, a `ShortcutsPort` backed by a `ShortcutsBackend` adapter. It exposes the keybinds model (`keybinds`, `initialized`, `load`, `query`, `getKey`, `setKey`, `resetKey`, `getKeyCollision`, `getKeyCollisionForPart`, `collisionForKey`), shortcut registration by id (`registerShortcut`, `updateShortcut`, `unregisterShortcut`), `activate(action)` for KWin shortcuts, and `blockGlobalShortcuts(blocked)`. Signals mirror the old model (`keybindsChanged`, `initializedChanged`, `loaded`) plus `shortcutActivated(id)` and `globalShortcutsBlockedChanged(blocked)`.
+
+`KwinShortcutsBackend` wraps `KeybindsModel`, `GlobalShortcut`, and `kglobalaccel`; `FakeShortcutsBackend` drives the contract tests. `CustomShortcut`, the shortcut settings pages, `KeyCaptureDialog`, and `Shortcuts.qml` ask the port instead of importing Hyprland, reading `HYPRLAND_INSTANCE_SIGNATURE`, invoking `qdbus6`, or naming `GlobalShortcut`/`KeybindsModel`.
+
+### KeyboardPort
+
+The keyboard noun is `DesktopPort.keyboard`, a `KeyboardPort` backed by a `KeyboardBackend` adapter. It exposes `layouts`, `activeIndex`, `activeLabel`, `activeShortLabel`, `capsLock`, `numLock`, `started`, and `start`, `refresh`, `switchTo`, `shortLabel`. `KwinKeyboardBackend` reads `org.kde.keyboard` over QtDBus and lock state through `KModifierKeyInfo`; `FakeKeyboardBackend` drives the contract tests. The bar lock icons, layout indicator, lock-status popout, `KbLayout` facade, and layout model ask the port instead of shelling out to `qdbus6` or reading `Kwin` keyboard properties.
+
+### CompositorPort
+
+The compositor noun is `DesktopPort.compositor`, a `CompositorPort` backed by a `CompositorBackend` adapter. It exposes the compositor capability (`desktopName`, `isKde`), KWin effects (`loadedEffects`, `refreshEffects`, `setEffectLoaded`, `reconfigure`), semantic KWin settings (`betterBlurDxEnabled`, `setMagicLampEnabled`, `setTabBoxHighlightWindows`, `setTabBoxCurrentDesktopOnly`, `setTabBoxAllScreens`, `setTabBoxShowMinimized`), and `runScript(path, body)` with a `scriptFinished(ok)` signal.
+
+`KwinCompositorBackend` reads and writes `kwinrc` with `KSharedConfig`, calls KWin's effects and scripting D-Bus interfaces, and falls back through `XDG_CURRENT_DESKTOP` / `XDG_SESSION_DESKTOP` for the capability query; `FakeCompositorBackend` drives the contract tests. Accessibility, the desktop background layer, system info, Krohnkite's magic lamp, the tab switcher settings, and window placement ask this noun instead of naming KWin, reading `XDG_CURRENT_DESKTOP`, or shelling out to `qdbus6`/`kreadconfig6`/`kwriteconfig6`.
+
+### DesktopSettingsPort
+
+The desktop-settings noun is `DesktopPort.settings`, a `DesktopSettingsPort` backed by a `DesktopSettingsBackend` adapter. It exposes the lock-screen display (`lockScreenDisplay`, `setLockScreenDisplay`), lock-screen wallpaper (`lockScreenWallpaper`, `setLockScreenWallpaper`), face-authenticator toggle (`setFaceAuthEnabled`), web shortcut provider (`webSearchProvider`, `setWebSearchProvider`), and Plasma wallpaper bridge (`setPlasmaWallpaper`).
+
+`KwinDesktopSettingsBackend` reads and writes `kscreenlockerrc` and `kuriikwsfilterrc` with `KSharedConfig`, calls Plasma's `evaluateScript` D-Bus interface for the desktop wallpaper, and emits KUriFilter's reconfigure signal; `FakeDesktopSettingsBackend` drives the contract tests. The lock-screen and display pages, face-auth setup, wallpaper service, and web-search service ask this noun instead of spawning `kreadconfig6`/`kwriteconfig6` or `qdbus6`. Session actions such as logout continue to use the existing `SessionManager` service in `Caelestia.Services`.
+
 ### KWinActiveWindowBridge
 
 Real-time window, monitor and window-list state from Plasma Window Management, now behind `WindowsPort` and `MonitorsPort`.
@@ -123,9 +145,6 @@ Full detail on stealing, conflicts, crash recovery, the diff-based update and th
 
 ## How shortcuts load
 
-`Shortcuts.qml` under `shell/modules/` declares every built-in shortcut through the `CustomShortcut` wrapper in `shell/components/misc/`. The wrapper checks the environment at startup:
-
-- Hyprland loads `Quickshell.Hyprland.GlobalShortcut`, with bindings from `hyprland.conf`.
-- KWin loads `Caelestia.GlobalShortcut`, which registers with KDE's global shortcut daemon.
+`Shortcuts.qml` under `shell/modules/` declares every built-in shortcut through the `CustomShortcut` wrapper in `shell/components/misc/`. The wrapper registers the binding through `DesktopPort.shortcuts`, which delegates to `KwinShortcutsBackend` and KDE's global shortcut daemon.
 
 See [`shortcut_architecture.md`](shortcut_architecture.md) for the loading pipeline and the override file.

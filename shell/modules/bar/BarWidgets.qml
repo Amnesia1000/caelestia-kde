@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Port
 import qs.services
 import "../../services/trayplacement.js" as Placement
 
@@ -84,11 +85,11 @@ QtObject {
     function statusIconActive(id: string): bool {
         switch (id) {
         case "lockStatus":
-            return Kwin.capsLock || Kwin.numLock;
+            return DesktopPort.keyboard.capsLock || DesktopPort.keyboard.numLock;
         case "privacy":
             return Privacy.inUse;
         case "kbLayout":
-            return (Kwin.kbLayout || "").length > 0;
+            return (DesktopPort.keyboard.activeShortLabel || "").length > 0;
         case "network":
             return !Nmcli.activeEthernet || Config.bar.status.showWifi;
         case "ethernet":

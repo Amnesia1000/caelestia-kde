@@ -425,6 +425,297 @@ public:
     void refreshWindows() override { ++refreshCalls; }
 };
 
+class FakeKeyboardBackend final : public KeyboardBackend {
+public:
+    QVariantList layoutList;
+    int activeIndexValue = -1;
+    bool capsValue = false;
+    bool numValue = false;
+    bool startedValue = false;
+    int startCalls = 0;
+    int refreshCalls = 0;
+    int switchCalls = 0;
+    int lastSwitch = -1;
+
+    QVariantList layouts() override { return layoutList; }
+
+    int activeIndex() override { return activeIndexValue; }
+
+    bool capsLock() override { return capsValue; }
+
+    bool numLock() override { return numValue; }
+
+    bool started() override { return startedValue; }
+
+    void start() override {
+        ++startCalls;
+        if (startedValue)
+            return;
+        startedValue = true;
+        notifyStartedChanged();
+    }
+
+    void refresh() override { ++refreshCalls; }
+
+    void switchTo(int index) override {
+        ++switchCalls;
+        lastSwitch = index;
+    }
+
+    void setLayouts(const QVariantList& items, int active) {
+        layoutList = items;
+        notifyLayoutsChanged();
+        if (activeIndexValue != active) {
+            activeIndexValue = active;
+            notifyActiveIndexChanged();
+        }
+    }
+
+    void setCaps(bool value) {
+        if (capsValue == value)
+            return;
+        capsValue = value;
+        notifyCapsLockChanged();
+    }
+
+    void setNum(bool value) {
+        if (numValue == value)
+            return;
+        numValue = value;
+        notifyNumLockChanged();
+    }
+};
+
+class FakeShortcutsBackend final : public ShortcutsBackend {
+public:
+    QVariantList keybindsValue;
+    bool initializedValue = true;
+    QVariantList queryValue;
+    QString getKeyValue;
+    QString collisionValue;
+    QString partCollisionValue;
+    QHash<int, QVariantMap> registered;
+    int nextId = 1;
+    int loadCalls = 0;
+    int setKeyCalls = 0;
+    int resetCalls = 0;
+    int registerCalls = 0;
+    int updateCalls = 0;
+    int unregisterCalls = 0;
+    int activateCalls = 0;
+    bool blockCalls = false;
+    bool lastBlocked = false;
+    QString lastSetName;
+    QString lastSetKey;
+    QString lastAction;
+
+    QVariantList keybinds() override { return keybindsValue; }
+
+    bool initialized() override { return initializedValue; }
+
+    void load() override { ++loadCalls; }
+
+    void setKey(const QString& name, const QString& key) override {
+        ++setKeyCalls;
+        lastSetName = name;
+        lastSetKey = key;
+    }
+
+    void resetKey(const QString&) override { ++resetCalls; }
+
+    QString getKey(const QString&) override { return getKeyValue; }
+
+    QVariantList query(const QString&, bool) override { return queryValue; }
+
+    QString getKeyCollision(const QString&) override { return collisionValue; }
+
+    QString getKeyCollisionForPart(const QString&, const QString&) override { return partCollisionValue; }
+
+    QString collisionForKey(const QString&) override { return collisionValue; }
+
+    int registerShortcut(const QString& name, const QString& description, const QString& key) override {
+        ++registerCalls;
+        const int id = nextId++;
+        registered.insert(id, QVariantMap{ { QStringLiteral("name"), name },
+                                  { QStringLiteral("description"), description }, { QStringLiteral("key"), key } });
+        return id;
+    }
+
+    void updateShortcut(int id, const QString& name, const QString& description, const QString& key) override {
+        ++updateCalls;
+        registered.insert(id, QVariantMap{ { QStringLiteral("name"), name },
+                                  { QStringLiteral("description"), description }, { QStringLiteral("key"), key } });
+    }
+
+    void unregisterShortcut(int id) override {
+        ++unregisterCalls;
+        registered.remove(id);
+    }
+
+    void activate(const QString& action) override {
+        ++activateCalls;
+        lastAction = action;
+    }
+
+    void blockGlobalShortcuts(bool blocked) override {
+        blockCalls = true;
+        lastBlocked = blocked;
+        notifyGlobalShortcutsBlockedChanged(blocked);
+    }
+
+    void fireActivated(int id) { notifyShortcutActivated(id); }
+
+    void fireKeybindsChanged() { notifyKeybindsChanged(); }
+
+    void fireLoaded() { notifyLoaded(); }
+
+    void fireInitializedChanged() { notifyInitializedChanged(); }
+};
+
+class FakeCompositorBackend final : public CompositorBackend {
+public:
+    QString desktopNameValue = QStringLiteral("KDE");
+    bool isKdeValue = true;
+    QStringList effectsValue;
+    QStringList refreshedEffects;
+    bool betterBlurValue = false;
+    int refreshCalls = 0;
+    int setEffectCalls = 0;
+    QString lastEffectName;
+    bool lastEffectLoaded = false;
+    int reconfigureCalls = 0;
+    int magicLampCalls = 0;
+    bool lastMagicLamp = false;
+    int highlightCalls = 0;
+    bool lastHighlight = false;
+    int desktopOnlyCalls = 0;
+    bool lastDesktopOnly = false;
+    int allScreensCalls = 0;
+    bool lastAllScreens = false;
+    int showMinimizedCalls = 0;
+    bool lastShowMinimized = false;
+    int runScriptCalls = 0;
+    QString lastScriptPath;
+    QString lastScriptBody;
+
+    QString desktopName() const override { return desktopNameValue; }
+
+    bool isKde() const override { return isKdeValue; }
+
+    QStringList loadedEffects() const override { return effectsValue; }
+
+    void refreshEffects() override {
+        ++refreshCalls;
+        if (effectsValue != refreshedEffects) {
+            effectsValue = refreshedEffects;
+            notifyLoadedEffectsChanged();
+        }
+    }
+
+    bool setEffectLoaded(const QString& name, bool loaded) override {
+        ++setEffectCalls;
+        lastEffectName = name;
+        lastEffectLoaded = loaded;
+        return true;
+    }
+
+    bool reconfigure() override {
+        ++reconfigureCalls;
+        return true;
+    }
+
+    bool betterBlurDxEnabled() const override { return betterBlurValue; }
+
+    bool setMagicLampEnabled(bool enabled) override {
+        ++magicLampCalls;
+        lastMagicLamp = enabled;
+        return true;
+    }
+
+    bool setTabBoxHighlightWindows(bool enabled) override {
+        ++highlightCalls;
+        lastHighlight = enabled;
+        return true;
+    }
+
+    bool setTabBoxCurrentDesktopOnly(bool enabled) override {
+        ++desktopOnlyCalls;
+        lastDesktopOnly = enabled;
+        return true;
+    }
+
+    bool setTabBoxAllScreens(bool enabled) override {
+        ++allScreensCalls;
+        lastAllScreens = enabled;
+        return true;
+    }
+
+    bool setTabBoxShowMinimized(bool enabled) override {
+        ++showMinimizedCalls;
+        lastShowMinimized = enabled;
+        return true;
+    }
+
+    bool runScript(const QString& path, const QString& body) override {
+        ++runScriptCalls;
+        lastScriptPath = path;
+        lastScriptBody = body;
+        return true;
+    }
+
+    void fireScriptFinished(bool ok) { notifyScriptFinished(ok); }
+};
+
+class FakeDesktopSettingsBackend final : public DesktopSettingsBackend {
+public:
+    QString displayValue;
+    QString wallpaperValue;
+    QString providerValue;
+    bool faceAuthValue = false;
+    int displayWrites = 0;
+    int wallpaperWrites = 0;
+    int faceAuthWrites = 0;
+    int providerWrites = 0;
+    int plasmaWrites = 0;
+    QString lastPlasmaWallpaper;
+
+    QString lockScreenDisplay() const override { return displayValue; }
+
+    bool setLockScreenDisplay(const QString& value) override {
+        ++displayWrites;
+        displayValue = value;
+        return true;
+    }
+
+    QString lockScreenWallpaper() const override { return wallpaperValue; }
+
+    bool setLockScreenWallpaper(const QString& path) override {
+        ++wallpaperWrites;
+        wallpaperValue = path;
+        return true;
+    }
+
+    bool setFaceAuthEnabled(bool enabled) override {
+        ++faceAuthWrites;
+        faceAuthValue = enabled;
+        return true;
+    }
+
+    QString webSearchProvider() const override { return providerValue; }
+
+    bool setWebSearchProvider(const QString& id) override {
+        ++providerWrites;
+        providerValue = id;
+        return true;
+    }
+
+    bool setPlasmaWallpaper(const QString& imagePath) override {
+        ++plasmaWrites;
+        lastPlasmaWallpaper = imagePath;
+        return true;
+    }
+};
+
 class PortTest : public QObject {
     Q_OBJECT
 
@@ -1137,6 +1428,267 @@ private slots:
 
         workspaces->createWorkspace(QStringLiteral("3"));
         QCOMPARE(fake->refreshCalls, 2);
+    }
+
+    void keyboardPortExposesLockStateAndLayouts() {
+        QTemporaryDir stateDir;
+        QVERIFY(stateDir.isValid());
+
+        auto keyboardBackend = std::make_unique<FakeKeyboardBackend>();
+        auto* fake = keyboardBackend.get();
+        fake->layoutList = {
+            QVariantMap{ { QStringLiteral("name"), QStringLiteral("us") },
+                { QStringLiteral("label"), QStringLiteral("English (US)") },
+                { QStringLiteral("token"), QStringLiteral("us") } },
+            QVariantMap{ { QStringLiteral("name"), QStringLiteral("de") },
+                { QStringLiteral("label"), QStringLiteral("German") },
+                { QStringLiteral("token"), QStringLiteral("de") } },
+        };
+        fake->activeIndexValue = 0;
+        fake->capsValue = true;
+
+        DesktopPort port(std::make_unique<FakeEffectsBackend>(), std::make_unique<FakeWorkspacesBackend>(),
+            std::make_unique<FakeMonitorsBackend>(), std::make_unique<FakeWindowsBackend>(),
+            std::make_unique<FakeShortcutsBackend>(), std::move(keyboardBackend), stateDir.path());
+        auto* keyboard = port.keyboard();
+        QVERIFY(keyboard);
+
+        QCOMPARE(keyboard->layouts().size(), 2);
+        QCOMPARE(keyboard->activeIndex(), 0);
+        QCOMPARE(keyboard->activeLabel(), QStringLiteral("English (US)"));
+        QCOMPARE(keyboard->activeShortLabel(), QStringLiteral("us"));
+        QVERIFY(keyboard->capsLock());
+        QVERIFY(!keyboard->numLock());
+        QVERIFY(!keyboard->started());
+
+        QSignalSpy startedSpy(keyboard, &KeyboardPort::startedChanged);
+        QSignalSpy layoutsSpy(keyboard, &KeyboardPort::layoutsChanged);
+        QSignalSpy activeSpy(keyboard, &KeyboardPort::activeIndexChanged);
+        QSignalSpy activeLayoutSpy(keyboard, &KeyboardPort::activeLayoutChanged);
+        QSignalSpy capsSpy(keyboard, &KeyboardPort::capsLockChanged);
+        QSignalSpy numSpy(keyboard, &KeyboardPort::numLockChanged);
+
+        keyboard->start();
+        QCOMPARE(fake->startCalls, 1);
+        QVERIFY(keyboard->started());
+        QCOMPARE(startedSpy.count(), 1);
+
+        keyboard->refresh();
+        QCOMPARE(fake->refreshCalls, 1);
+
+        fake->setLayouts(
+            {
+                QVariantMap{ { QStringLiteral("name"), QStringLiteral("fr") },
+                    { QStringLiteral("label"), QStringLiteral("French") },
+                    { QStringLiteral("token"), QStringLiteral("fr") } },
+            },
+            0);
+        QCOMPARE(layoutsSpy.count(), 1);
+        QCOMPARE(activeSpy.count(), 0);
+        QCOMPARE(activeLayoutSpy.count(), 1);
+        QCOMPARE(keyboard->activeLabel(), QStringLiteral("French"));
+        QCOMPARE(keyboard->activeShortLabel(), QStringLiteral("fr"));
+
+        keyboard->switchTo(0);
+        QCOMPARE(fake->switchCalls, 1);
+        QCOMPARE(fake->lastSwitch, 0);
+
+        fake->setCaps(false);
+        fake->setNum(true);
+        QCOMPARE(capsSpy.count(), 1);
+        QCOMPARE(numSpy.count(), 1);
+        QCOMPARE(keyboard->shortLabel(QStringLiteral("Deutschland"), QStringLiteral("de-DE")), QStringLiteral("deu"));
+        QCOMPARE(keyboard->shortLabel(QStringLiteral("English (US)"), QStringLiteral("us")), QStringLiteral("us"));
+    }
+
+    void shortcutsPortExposesBindingsAndRegistrations() {
+        QTemporaryDir stateDir;
+        QVERIFY(stateDir.isValid());
+
+        auto shortcutsBackend = std::make_unique<FakeShortcutsBackend>();
+        auto* fake = shortcutsBackend.get();
+        fake->keybindsValue = { QVariantMap{ { QStringLiteral("name"), QStringLiteral("launcher") },
+            { QStringLiteral("bind"), QStringLiteral("Meta+Space") } } };
+        fake->queryValue = fake->keybindsValue;
+        fake->getKeyValue = QStringLiteral("Meta+Space");
+        fake->collisionValue = QStringLiteral("KWin - Existing");
+        fake->partCollisionValue = QStringLiteral("Existing");
+        fake->initializedValue = true;
+
+        DesktopPort port(std::make_unique<FakeEffectsBackend>(), std::make_unique<FakeWorkspacesBackend>(),
+            std::make_unique<FakeMonitorsBackend>(), std::make_unique<FakeWindowsBackend>(),
+            std::move(shortcutsBackend), std::make_unique<FakeKeyboardBackend>(), stateDir.path());
+        auto* shortcuts = port.shortcuts();
+        QVERIFY(shortcuts);
+
+        QCOMPARE(shortcuts->keybinds().size(), 1);
+        QVERIFY(shortcuts->initialized());
+        QCOMPARE(shortcuts->getKey(QStringLiteral("launcher")), QStringLiteral("Meta+Space"));
+        QCOMPARE(shortcuts->query(QString(), true).size(), 1);
+        QCOMPARE(shortcuts->getKeyCollision(QStringLiteral("launcher")), QStringLiteral("KWin - Existing"));
+        QCOMPARE(shortcuts->getKeyCollisionForPart(QStringLiteral("launcher"), QStringLiteral("Meta")),
+            QStringLiteral("Existing"));
+        QCOMPARE(shortcuts->collisionForKey(QStringLiteral("Meta+Space")), QStringLiteral("KWin - Existing"));
+
+        QSignalSpy keybindsSpy(shortcuts, &ShortcutsPort::keybindsChanged);
+        QSignalSpy initializedSpy(shortcuts, &ShortcutsPort::initializedChanged);
+        QSignalSpy loadedSpy(shortcuts, &ShortcutsPort::loaded);
+        QSignalSpy activatedSpy(shortcuts, &ShortcutsPort::shortcutActivated);
+        QSignalSpy blockedSpy(shortcuts, &ShortcutsPort::globalShortcutsBlockedChanged);
+
+        shortcuts->load();
+        QCOMPARE(fake->loadCalls, 1);
+        fake->fireLoaded();
+        fake->fireKeybindsChanged();
+        fake->fireInitializedChanged();
+        QCOMPARE(loadedSpy.count(), 1);
+        QCOMPARE(keybindsSpy.count(), 1);
+        QCOMPARE(initializedSpy.count(), 1);
+
+        shortcuts->setKey(QStringLiteral("launcher"), QStringLiteral("Meta+K"));
+        QCOMPARE(fake->lastSetName, QStringLiteral("launcher"));
+        QCOMPARE(fake->lastSetKey, QStringLiteral("Meta+K"));
+        shortcuts->resetKey(QStringLiteral("launcher"));
+        QCOMPARE(fake->resetCalls, 1);
+
+        const int id = shortcuts->registerShortcut(
+            QStringLiteral("demo"), QStringLiteral("Demo shortcut"), QStringLiteral("Meta+D"));
+        QCOMPARE(fake->registerCalls, 1);
+        QVERIFY(fake->registered.contains(id));
+        QCOMPARE(fake->registered.value(id).value(QStringLiteral("key")).toString(), QStringLiteral("Meta+D"));
+        shortcuts->updateShortcut(id, QStringLiteral("demo2"), QStringLiteral("Demo 2"), QStringLiteral("Meta+E"));
+        QCOMPARE(fake->updateCalls, 1);
+        QCOMPARE(fake->registered.value(id).value(QStringLiteral("name")).toString(), QStringLiteral("demo2"));
+        fake->fireActivated(id);
+        QCOMPARE(activatedSpy.count(), 1);
+        QCOMPARE(activatedSpy.takeFirst().at(0).toInt(), id);
+        shortcuts->unregisterShortcut(id);
+        QCOMPARE(fake->unregisterCalls, 1);
+        QVERIFY(!fake->registered.contains(id));
+
+        shortcuts->activate(QStringLiteral("KrohnkiteFocusUp"));
+        QCOMPARE(fake->activateCalls, 1);
+        QCOMPARE(fake->lastAction, QStringLiteral("KrohnkiteFocusUp"));
+
+        shortcuts->blockGlobalShortcuts(true);
+        QVERIFY(fake->blockCalls);
+        QVERIFY(fake->lastBlocked);
+        QCOMPARE(blockedSpy.count(), 1);
+        QCOMPARE(blockedSpy.takeFirst().at(0).toBool(), true);
+    }
+
+    void compositorPortExposesCapabilitiesEffectsAndSettings() {
+        QTemporaryDir stateDir;
+        QVERIFY(stateDir.isValid());
+
+        auto compositorBackend = std::make_unique<FakeCompositorBackend>();
+        auto* fake = compositorBackend.get();
+        fake->betterBlurValue = true;
+        auto settingsBackend = std::make_unique<FakeDesktopSettingsBackend>();
+
+        DesktopPort port(std::make_unique<FakeEffectsBackend>(), std::make_unique<FakeWorkspacesBackend>(),
+            std::make_unique<FakeMonitorsBackend>(), std::make_unique<FakeWindowsBackend>(),
+            std::make_unique<FakeShortcutsBackend>(), std::make_unique<FakeKeyboardBackend>(),
+            std::move(compositorBackend), std::move(settingsBackend), stateDir.path());
+        auto* compositor = port.compositor();
+        QVERIFY(compositor);
+
+        QCOMPARE(compositor->desktopName(), QStringLiteral("KDE"));
+        QVERIFY(compositor->isKde());
+        QVERIFY(compositor->betterBlurDxEnabled());
+
+        QSignalSpy effectsSpy(compositor, &CompositorPort::loadedEffectsChanged);
+        QSignalSpy settingsSpy(compositor, &CompositorPort::settingsChanged);
+        QSignalSpy scriptSpy(compositor, &CompositorPort::scriptFinished);
+
+        fake->refreshedEffects = { QStringLiteral("zoom"), QStringLiteral("invert") };
+        compositor->refreshEffects();
+        QCOMPARE(fake->refreshCalls, 1);
+        QCOMPARE(compositor->loadedEffects().size(), 2);
+        QCOMPARE(compositor->loadedEffects().at(0).toString(), QStringLiteral("zoom"));
+        QCOMPARE(effectsSpy.count(), 1);
+
+        compositor->setEffectLoaded(QStringLiteral("zoom"), true);
+        QCOMPARE(fake->setEffectCalls, 1);
+        QCOMPARE(fake->lastEffectName, QStringLiteral("zoom"));
+        QVERIFY(fake->lastEffectLoaded);
+
+        compositor->reconfigure();
+        QCOMPARE(fake->reconfigureCalls, 1);
+
+        compositor->setMagicLampEnabled(true);
+        QCOMPARE(fake->magicLampCalls, 1);
+        QVERIFY(fake->lastMagicLamp);
+        compositor->setTabBoxHighlightWindows(true);
+        compositor->setTabBoxCurrentDesktopOnly(true);
+        compositor->setTabBoxAllScreens(true);
+        compositor->setTabBoxShowMinimized(true);
+        QCOMPARE(fake->highlightCalls, 1);
+        QVERIFY(fake->lastHighlight);
+        QCOMPARE(fake->desktopOnlyCalls, 1);
+        QVERIFY(fake->lastDesktopOnly);
+        QCOMPARE(fake->allScreensCalls, 1);
+        QVERIFY(fake->lastAllScreens);
+        QCOMPARE(fake->showMinimizedCalls, 1);
+        QVERIFY(fake->lastShowMinimized);
+        QCOMPARE(settingsSpy.count(), 5);
+
+        QVERIFY(compositor->runScript(QStringLiteral("/tmp/window-placement.js"), QStringLiteral("script body")));
+        QCOMPARE(fake->runScriptCalls, 1);
+        QCOMPARE(fake->lastScriptPath, QStringLiteral("/tmp/window-placement.js"));
+        QCOMPARE(fake->lastScriptBody, QStringLiteral("script body"));
+        fake->fireScriptFinished(true);
+        QCOMPARE(scriptSpy.count(), 1);
+        QCOMPARE(scriptSpy.takeFirst().at(0).toBool(), true);
+    }
+
+    void settingsPortReadsAndWritesDesktopChoices() {
+        QTemporaryDir stateDir;
+        QVERIFY(stateDir.isValid());
+
+        auto settingsBackend = std::make_unique<FakeDesktopSettingsBackend>();
+        auto* fake = settingsBackend.get();
+        fake->displayValue = QStringLiteral("primary");
+        fake->wallpaperValue = QStringLiteral("/tmp/lock.png");
+        fake->providerValue = QStringLiteral("google");
+
+        DesktopPort port(std::make_unique<FakeEffectsBackend>(), std::make_unique<FakeWorkspacesBackend>(),
+            std::make_unique<FakeMonitorsBackend>(), std::make_unique<FakeWindowsBackend>(),
+            std::make_unique<FakeShortcutsBackend>(), std::make_unique<FakeKeyboardBackend>(),
+            std::make_unique<FakeCompositorBackend>(), std::move(settingsBackend), stateDir.path());
+        auto* settings = port.settings();
+        QVERIFY(settings);
+
+        QCOMPARE(settings->lockScreenDisplay(), QStringLiteral("primary"));
+        QCOMPARE(settings->lockScreenWallpaper(), QStringLiteral("/tmp/lock.png"));
+        QCOMPARE(settings->webSearchProvider(), QStringLiteral("google"));
+
+        QSignalSpy displaySpy(settings, &DesktopSettingsPort::lockScreenDisplayChanged);
+        QSignalSpy wallpaperSpy(settings, &DesktopSettingsPort::lockScreenWallpaperChanged);
+        QSignalSpy providerSpy(settings, &DesktopSettingsPort::webSearchProviderChanged);
+
+        QVERIFY(settings->setLockScreenDisplay(QStringLiteral("DP-1")));
+        QCOMPARE(fake->displayWrites, 1);
+        QCOMPARE(settings->lockScreenDisplay(), QStringLiteral("DP-1"));
+        QCOMPARE(displaySpy.count(), 1);
+
+        QVERIFY(settings->setLockScreenWallpaper(QStringLiteral("/tmp/new.png")));
+        QCOMPARE(fake->wallpaperWrites, 1);
+        QCOMPARE(settings->lockScreenWallpaper(), QStringLiteral("/tmp/new.png"));
+        QCOMPARE(wallpaperSpy.count(), 1);
+
+        QVERIFY(settings->setWebSearchProvider(QStringLiteral("duckduckgo")));
+        QCOMPARE(fake->providerWrites, 1);
+        QCOMPARE(settings->webSearchProvider(), QStringLiteral("duckduckgo"));
+        QCOMPARE(providerSpy.count(), 1);
+
+        QVERIFY(settings->setFaceAuthEnabled(true));
+        QCOMPARE(fake->faceAuthWrites, 1);
+        QVERIFY(fake->faceAuthValue);
+
+        QVERIFY(settings->setPlasmaWallpaper(QStringLiteral("/tmp/desktop.png")));
+        QCOMPARE(fake->plasmaWrites, 1);
+        QCOMPARE(fake->lastPlasmaWallpaper, QStringLiteral("/tmp/desktop.png"));
     }
 };
 

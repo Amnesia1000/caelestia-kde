@@ -10,6 +10,7 @@ import Caelestia.Config
 import Caelestia.Port
 import Caelestia.Services
 import qs.components
+import qs.components.misc
 import qs.services
 import qs.utils
 
@@ -378,10 +379,10 @@ root.snapshotWorkspaceUuid = DesktopPort.workspaces.list[snapIdx]
         visible: root.phase === RegionSelection.Phase.Select && !root.showWindowOutlines
     }
 
-    GlobalShortcut {
+    CustomShortcut {
         name: "caelestia_screenshot_escape"
         key: root.visible ? "Escape" : ""
-        onActivated: root.dismiss()
+        onPressed: root.dismiss()
     }
 
     MouseArea {

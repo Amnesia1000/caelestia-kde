@@ -6,6 +6,7 @@ import Quickshell
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.Services
+import Caelestia.Port
 import qs.components
 import qs.components.controls
 import qs.components.filedialog
@@ -16,8 +17,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    property string skwdKeybind: KeybindsModel.getKey("skwd-wall")
-    property string caelestiaKeybind: KeybindsModel.getKey("wallpaper")
+    property string skwdKeybind: DesktopPort.shortcuts.getKey("skwd-wall")
+    property string caelestiaKeybind: DesktopPort.shortcuts.getKey("wallpaper")
     readonly property bool isSkwdOverridden: root.skwdKeybind !== "Meta+X"
     readonly property bool isCaelestiaOverridden: root.caelestiaKeybind !== "Meta+Ctrl+T"
 
@@ -151,11 +152,11 @@ PageBase {
 
         Connections {
             function onKeybindsChanged(): void {
-                root.skwdKeybind = KeybindsModel.getKey("skwd-wall");
-                root.caelestiaKeybind = KeybindsModel.getKey("wallpaper");
+                root.skwdKeybind = DesktopPort.shortcuts.getKey("skwd-wall");
+                root.caelestiaKeybind = DesktopPort.shortcuts.getKey("wallpaper");
             }
 
-            target: KeybindsModel
+            target: DesktopPort.shortcuts
         }
 
         Loader {
@@ -164,10 +165,10 @@ PageBase {
             active: false
             sourceComponent: KeyCaptureDialog {
                 onConfirm: (name, newKey) => {
-                    KeybindsModel.setKey(name, newKey);
+                    DesktopPort.shortcuts.setKey(name, newKey);
                 }
                 onClear: (name) => {
-                    KeybindsModel.setKey(name, "");
+                    DesktopPort.shortcuts.setKey(name, "");
                 }
                 onUnblocked: {
                     dialogLoader.active = false;
@@ -456,8 +457,8 @@ PageBase {
                 enabled: Wallpapers.hasSkwd
                 opacity: enabled ? 1 : 0.5
                 onAddClicked: target => root.openCaptureDialog("skwd-wall", root.skwdKeybind, target)
-                onKeybindEdited: newKey => KeybindsModel.setKey("skwd-wall", newKey)
-                onResetClicked: KeybindsModel.resetKey("skwd-wall")
+                onKeybindEdited: newKey => DesktopPort.shortcuts.setKey("skwd-wall", newKey)
+                onResetClicked: DesktopPort.shortcuts.resetKey("skwd-wall")
             }
 
             ShortcutRow {
@@ -468,8 +469,8 @@ PageBase {
                 isOverridden: root.isCaelestiaOverridden
                 isShell: true
                 onAddClicked: target => root.openCaptureDialog("wallpaper", root.caelestiaKeybind, target)
-                onKeybindEdited: newKey => KeybindsModel.setKey("wallpaper", newKey)
-                onResetClicked: KeybindsModel.resetKey("wallpaper")
+                onKeybindEdited: newKey => DesktopPort.shortcuts.setKey("wallpaper", newKey)
+                onResetClicked: DesktopPort.shortcuts.resetKey("wallpaper")
             }
         }
     }

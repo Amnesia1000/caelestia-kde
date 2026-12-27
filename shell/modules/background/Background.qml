@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import "../drawers/blur" as Blur
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Wayland
 import Caelestia.Blobs
 import Caelestia.Config
@@ -22,7 +21,7 @@ Variants {
         // The desktop stays mapped while the shell still draws on it above a fullscreen window.
         readonly property bool drawsOverFullscreen: DesktopVisibility.interactive(modelData.name)
         readonly property bool widgetsActive: DesktopVisibility.widgetsActive(modelData.name)
-        readonly property bool useBottomLayer: Config.background.disableQuickshellDesktop || (Quickshell.env("XDG_CURRENT_DESKTOP") ?? "").toUpperCase().includes("KDE")
+        readonly property bool useBottomLayer: Config.background.disableQuickshellDesktop || DesktopPort.compositor.isKde
         readonly property bool wallpaperUp: wallpaper.item?.shown ?? false
         property bool wallpaperHasBeenUp: false
         property int widgetUpdateTrigger: 0

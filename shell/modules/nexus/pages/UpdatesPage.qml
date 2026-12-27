@@ -7,6 +7,7 @@ import QtCore
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import Caelestia.Services
 import qs.components
 import qs.components.controls
 import qs.services
@@ -199,7 +200,7 @@ PageBase {
     }
 
     function logOut(): void {
-        Launch.exec(["sh", "-c", "if command -v qdbus6 >/dev/null 2>&1; then exec qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logout; elif command -v qdbus >/dev/null 2>&1; then exec qdbus org.kde.Shutdown /Shutdown org.kde.Shutdown.logout; fi"]);
+        SessionManager.logout();
     }
 
     function restartShell(): void {

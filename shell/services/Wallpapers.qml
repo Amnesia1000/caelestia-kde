@@ -7,6 +7,7 @@ import Quickshell.Io
 import Caelestia
 import Caelestia.Config
 import Caelestia.Models
+import Caelestia.Port
 import qs.services
 import qs.utils
 import "skwdrenderer.js" as SkwdRenderer
@@ -206,16 +207,9 @@ Searcher {
     function syncPlasmaWallpaper(imagePath: string): void {
         if (!imagePath)
             return;
-        const script = 'var allDesktops = desktops();' +
-            'for (var i = 0; i < allDesktops.length; i++) {' +
-            '    var d = allDesktops[i];' +
-            '    d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];' +
-            '    d.writeConfig("Image", "file://" + ' + JSON.stringify(imagePath) + ');' +
-            '}';
-        Quickshell.execDetached(["qdbus6", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell.evaluateScript", script]);
-
+        DesktopPort.settings.setPlasmaWallpaper(imagePath);
         if (GlobalConfig.lock.syncWallpaper)
-            Quickshell.execDetached(["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--group", "Wallpaper", "--group", "org.kde.image", "--group", "General", "--key", "Image", "file://" + imagePath]);
+            DesktopPort.settings.setLockScreenWallpaper(imagePath);
     }
 
     function preview(path: string): void {

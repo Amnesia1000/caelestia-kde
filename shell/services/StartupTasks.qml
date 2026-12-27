@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Caelestia.Port
 import qs.utils
 
 Item {
@@ -11,8 +12,12 @@ Item {
     readonly property string tasksDir: Quickshell.shellPath("services/startuptasks")
     readonly property string scriptsDir: Quickshell.shellPath("scripts")
 
-    Component.onCompleted: {
-        Quickshell.execDetached(["bash", "-c", `
+    Component.onCompleted: runProc.running = true
+
+    Process {
+        id: runProc
+
+        command: ["bash", "-c", `
             STATE_FILE="$HOME/.local/share/caelestia/state/startup_tasks.txt"
             mkdir -p "$(dirname "$STATE_FILE")"
             touch "$STATE_FILE"
@@ -51,8 +56,14 @@ Item {
             done
 
             if [[ "$MODIFIED" == "true" ]]; then
-                qdbus6 org.kde.KWin /KWin reconfigure 2>/dev/null || true
+                exit 1
             fi
-        `, "caelestia-startuptasks", root.tasksDir, root.scriptsDir]);
+            exit 0
+        `, "caelestia-startuptasks", root.tasksDir, root.scriptsDir]
+
+        onExited: code => {
+            if (code === 1)
+                DesktopPort.compositor.reconfigure();
+        }
     }
 }
