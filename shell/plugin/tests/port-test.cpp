@@ -572,6 +572,150 @@ public:
     void fireInitializedChanged() { notifyInitializedChanged(); }
 };
 
+class FakeCompositorBackend final : public CompositorBackend {
+public:
+    QString desktopNameValue = QStringLiteral("KDE");
+    bool isKdeValue = true;
+    QStringList effectsValue;
+    QStringList refreshedEffects;
+    bool betterBlurValue = false;
+    int refreshCalls = 0;
+    int setEffectCalls = 0;
+    QString lastEffectName;
+    bool lastEffectLoaded = false;
+    int reconfigureCalls = 0;
+    int magicLampCalls = 0;
+    bool lastMagicLamp = false;
+    int highlightCalls = 0;
+    bool lastHighlight = false;
+    int desktopOnlyCalls = 0;
+    bool lastDesktopOnly = false;
+    int allScreensCalls = 0;
+    bool lastAllScreens = false;
+    int showMinimizedCalls = 0;
+    bool lastShowMinimized = false;
+    int runScriptCalls = 0;
+    QString lastScriptPath;
+    QString lastScriptBody;
+
+    QString desktopName() const override { return desktopNameValue; }
+
+    bool isKde() const override { return isKdeValue; }
+
+    QStringList loadedEffects() const override { return effectsValue; }
+
+    void refreshEffects() override {
+        ++refreshCalls;
+        if (effectsValue != refreshedEffects) {
+            effectsValue = refreshedEffects;
+            notifyLoadedEffectsChanged();
+        }
+    }
+
+    bool setEffectLoaded(const QString& name, bool loaded) override {
+        ++setEffectCalls;
+        lastEffectName = name;
+        lastEffectLoaded = loaded;
+        return true;
+    }
+
+    bool reconfigure() override {
+        ++reconfigureCalls;
+        return true;
+    }
+
+    bool betterBlurDxEnabled() const override { return betterBlurValue; }
+
+    bool setMagicLampEnabled(bool enabled) override {
+        ++magicLampCalls;
+        lastMagicLamp = enabled;
+        return true;
+    }
+
+    bool setTabBoxHighlightWindows(bool enabled) override {
+        ++highlightCalls;
+        lastHighlight = enabled;
+        return true;
+    }
+
+    bool setTabBoxCurrentDesktopOnly(bool enabled) override {
+        ++desktopOnlyCalls;
+        lastDesktopOnly = enabled;
+        return true;
+    }
+
+    bool setTabBoxAllScreens(bool enabled) override {
+        ++allScreensCalls;
+        lastAllScreens = enabled;
+        return true;
+    }
+
+    bool setTabBoxShowMinimized(bool enabled) override {
+        ++showMinimizedCalls;
+        lastShowMinimized = enabled;
+        return true;
+    }
+
+    bool runScript(const QString& path, const QString& body) override {
+        ++runScriptCalls;
+        lastScriptPath = path;
+        lastScriptBody = body;
+        return true;
+    }
+
+    void fireScriptFinished(bool ok) { notifyScriptFinished(ok); }
+};
+
+class FakeDesktopSettingsBackend final : public DesktopSettingsBackend {
+public:
+    QString displayValue;
+    QString wallpaperValue;
+    QString providerValue;
+    bool faceAuthValue = false;
+    int displayWrites = 0;
+    int wallpaperWrites = 0;
+    int faceAuthWrites = 0;
+    int providerWrites = 0;
+    int plasmaWrites = 0;
+    QString lastPlasmaWallpaper;
+
+    QString lockScreenDisplay() const override { return displayValue; }
+
+    bool setLockScreenDisplay(const QString& value) override {
+        ++displayWrites;
+        displayValue = value;
+        return true;
+    }
+
+    QString lockScreenWallpaper() const override { return wallpaperValue; }
+
+    bool setLockScreenWallpaper(const QString& path) override {
+        ++wallpaperWrites;
+        wallpaperValue = path;
+        return true;
+    }
+
+    bool setFaceAuthEnabled(bool enabled) override {
+        ++faceAuthWrites;
+        faceAuthValue = enabled;
+        return true;
+    }
+
+    QString webSearchProvider() const override { return providerValue; }
+
+    bool setWebSearchProvider(const QString& id) override {
+        ++providerWrites;
+        providerValue = id;
+        return true;
+    }
+
+    bool setPlasmaWallpaper(const QString& imagePath) override {
+        ++plasmaWrites;
+        lastPlasmaWallpaper = imagePath;
+        return true;
+    }
+};
+
 class PortTest : public QObject {
     Q_OBJECT
 
@@ -1431,6 +1575,120 @@ private slots:
         QVERIFY(fake->lastBlocked);
         QCOMPARE(blockedSpy.count(), 1);
         QCOMPARE(blockedSpy.takeFirst().at(0).toBool(), true);
+    }
+
+    void compositorPortExposesCapabilitiesEffectsAndSettings() {
+        QTemporaryDir stateDir;
+        QVERIFY(stateDir.isValid());
+
+        auto compositorBackend = std::make_unique<FakeCompositorBackend>();
+        auto* fake = compositorBackend.get();
+        fake->betterBlurValue = true;
+        auto settingsBackend = std::make_unique<FakeDesktopSettingsBackend>();
+
+        DesktopPort port(std::make_unique<FakeEffectsBackend>(), std::make_unique<FakeWorkspacesBackend>(),
+            std::make_unique<FakeMonitorsBackend>(), std::make_unique<FakeWindowsBackend>(),
+            std::make_unique<FakeShortcutsBackend>(), std::make_unique<FakeKeyboardBackend>(),
+            std::move(compositorBackend), std::move(settingsBackend), stateDir.path());
+        auto* compositor = port.compositor();
+        QVERIFY(compositor);
+
+        QCOMPARE(compositor->desktopName(), QStringLiteral("KDE"));
+        QVERIFY(compositor->isKde());
+        QVERIFY(compositor->betterBlurDxEnabled());
+
+        QSignalSpy effectsSpy(compositor, &CompositorPort::loadedEffectsChanged);
+        QSignalSpy settingsSpy(compositor, &CompositorPort::settingsChanged);
+        QSignalSpy scriptSpy(compositor, &CompositorPort::scriptFinished);
+
+        fake->refreshedEffects = { QStringLiteral("zoom"), QStringLiteral("invert") };
+        compositor->refreshEffects();
+        QCOMPARE(fake->refreshCalls, 1);
+        QCOMPARE(compositor->loadedEffects().size(), 2);
+        QCOMPARE(compositor->loadedEffects().at(0).toString(), QStringLiteral("zoom"));
+        QCOMPARE(effectsSpy.count(), 1);
+
+        compositor->setEffectLoaded(QStringLiteral("zoom"), true);
+        QCOMPARE(fake->setEffectCalls, 1);
+        QCOMPARE(fake->lastEffectName, QStringLiteral("zoom"));
+        QVERIFY(fake->lastEffectLoaded);
+
+        compositor->reconfigure();
+        QCOMPARE(fake->reconfigureCalls, 1);
+
+        compositor->setMagicLampEnabled(true);
+        QCOMPARE(fake->magicLampCalls, 1);
+        QVERIFY(fake->lastMagicLamp);
+        compositor->setTabBoxHighlightWindows(true);
+        compositor->setTabBoxCurrentDesktopOnly(true);
+        compositor->setTabBoxAllScreens(true);
+        compositor->setTabBoxShowMinimized(true);
+        QCOMPARE(fake->highlightCalls, 1);
+        QVERIFY(fake->lastHighlight);
+        QCOMPARE(fake->desktopOnlyCalls, 1);
+        QVERIFY(fake->lastDesktopOnly);
+        QCOMPARE(fake->allScreensCalls, 1);
+        QVERIFY(fake->lastAllScreens);
+        QCOMPARE(fake->showMinimizedCalls, 1);
+        QVERIFY(fake->lastShowMinimized);
+        QCOMPARE(settingsSpy.count(), 5);
+
+        QVERIFY(compositor->runScript(QStringLiteral("/tmp/window-placement.js"), QStringLiteral("script body")));
+        QCOMPARE(fake->runScriptCalls, 1);
+        QCOMPARE(fake->lastScriptPath, QStringLiteral("/tmp/window-placement.js"));
+        QCOMPARE(fake->lastScriptBody, QStringLiteral("script body"));
+        fake->fireScriptFinished(true);
+        QCOMPARE(scriptSpy.count(), 1);
+        QCOMPARE(scriptSpy.takeFirst().at(0).toBool(), true);
+    }
+
+    void settingsPortReadsAndWritesDesktopChoices() {
+        QTemporaryDir stateDir;
+        QVERIFY(stateDir.isValid());
+
+        auto settingsBackend = std::make_unique<FakeDesktopSettingsBackend>();
+        auto* fake = settingsBackend.get();
+        fake->displayValue = QStringLiteral("primary");
+        fake->wallpaperValue = QStringLiteral("/tmp/lock.png");
+        fake->providerValue = QStringLiteral("google");
+
+        DesktopPort port(std::make_unique<FakeEffectsBackend>(), std::make_unique<FakeWorkspacesBackend>(),
+            std::make_unique<FakeMonitorsBackend>(), std::make_unique<FakeWindowsBackend>(),
+            std::make_unique<FakeShortcutsBackend>(), std::make_unique<FakeKeyboardBackend>(),
+            std::make_unique<FakeCompositorBackend>(), std::move(settingsBackend), stateDir.path());
+        auto* settings = port.settings();
+        QVERIFY(settings);
+
+        QCOMPARE(settings->lockScreenDisplay(), QStringLiteral("primary"));
+        QCOMPARE(settings->lockScreenWallpaper(), QStringLiteral("/tmp/lock.png"));
+        QCOMPARE(settings->webSearchProvider(), QStringLiteral("google"));
+
+        QSignalSpy displaySpy(settings, &DesktopSettingsPort::lockScreenDisplayChanged);
+        QSignalSpy wallpaperSpy(settings, &DesktopSettingsPort::lockScreenWallpaperChanged);
+        QSignalSpy providerSpy(settings, &DesktopSettingsPort::webSearchProviderChanged);
+
+        QVERIFY(settings->setLockScreenDisplay(QStringLiteral("DP-1")));
+        QCOMPARE(fake->displayWrites, 1);
+        QCOMPARE(settings->lockScreenDisplay(), QStringLiteral("DP-1"));
+        QCOMPARE(displaySpy.count(), 1);
+
+        QVERIFY(settings->setLockScreenWallpaper(QStringLiteral("/tmp/new.png")));
+        QCOMPARE(fake->wallpaperWrites, 1);
+        QCOMPARE(settings->lockScreenWallpaper(), QStringLiteral("/tmp/new.png"));
+        QCOMPARE(wallpaperSpy.count(), 1);
+
+        QVERIFY(settings->setWebSearchProvider(QStringLiteral("duckduckgo")));
+        QCOMPARE(fake->providerWrites, 1);
+        QCOMPARE(settings->webSearchProvider(), QStringLiteral("duckduckgo"));
+        QCOMPARE(providerSpy.count(), 1);
+
+        QVERIFY(settings->setFaceAuthEnabled(true));
+        QCOMPARE(fake->faceAuthWrites, 1);
+        QVERIFY(fake->faceAuthValue);
+
+        QVERIFY(settings->setPlasmaWallpaper(QStringLiteral("/tmp/desktop.png")));
+        QCOMPARE(fake->plasmaWrites, 1);
+        QCOMPARE(fake->lastPlasmaWallpaper, QStringLiteral("/tmp/desktop.png"));
     }
 };
 

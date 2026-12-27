@@ -2,10 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
-import Quickshell.Io
 import M3Shapes
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.components.controls
 import qs.components.filedialog
@@ -16,7 +15,7 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    property string customWallpaperPath: ""
+    readonly property string customWallpaperPath: DesktopPort.settings.lockScreenWallpaper
 
     readonly property bool faceAuthAvailable: FaceAuthSetup.state === FaceAuthSetup.State.Unknown || FaceAuthSetup.providerAvailable
 
@@ -131,10 +130,7 @@ PageBase {
 
     function syncFaceAuth(enabled: bool): void {
         if (!enabled) {
-            Quickshell.execDetached([
-                "kwriteconfig6", "--file", "kscreenlockerrc",
-                "--group", "Authenticators", "--key", "Face", "false"
-            ]);
+            DesktopPort.settings.setFaceAuthEnabled(false);
             return;
         }
         FaceAuthSetup.sync(GlobalConfig.lock.faceAuthProvider === FaceAuthProvider.Visage ? "visage" : "howdy");
@@ -160,21 +156,6 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
-        Process {
-            id: readWallpaperProc
-
-            running: true
-            command: ["kreadconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--group", "Wallpaper", "--group", "org.kde.image", "--group", "General", "--key", "Image"]
-            stdout: SplitParser {
-                onRead: data => {
-                    var p = data.trim();
-                    if (p.startsWith("file://"))
-                        p = p.slice(7);
-                    root.customWallpaperPath = p;
-                }
-            }
-        }
-
         SettingsSection {
             title: qsTr("Wallpaper")
 
@@ -189,8 +170,6 @@ PageBase {
                     GlobalConfig.save();
                     if (checked && Wallpapers.current && !Images.isVideo(Wallpapers.current))
                         Wallpapers.syncPlasmaWallpaper(Wallpapers.current);
-                    else if (!checked)
-                        readWallpaperProc.running = true;
                 }
             }
 
@@ -209,8 +188,7 @@ PageBase {
                     filterLabel: qsTr("Image files")
                     filters: Images.validImageExtensions
                     onAccepted: path => {
-                        root.customWallpaperPath = path;
-                        Quickshell.execDetached(["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--group", "Wallpaper", "--group", "org.kde.image", "--group", "General", "--key", "Image", "file://" + path]);
+                        DesktopPort.settings.setLockScreenWallpaper(path);
                     }
                 }
             }

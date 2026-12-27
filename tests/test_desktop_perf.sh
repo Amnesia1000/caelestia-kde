@@ -127,8 +127,10 @@ test_liquid_glass_fallback_is_lazy_static_and_quarter_res() {
 test_the_desktop_layer_stays_above_plasmas_desktop_window() {
     assert_contains "$BG_SRC" 'WlrLayershell.layer: win.useBottomLayer ? WlrLayer.Bottom : WlrLayer.Background' \
         "the desktop uses Bottom on KWin and keeps the existing layer elsewhere"
-    assert_contains "$BG_SRC" 'XDG_CURRENT_DESKTOP' \
-        "the layer choice is scoped to the compositor that needs it"
+    assert_contains "$BG_SRC" 'DesktopPort.compositor.isKde' \
+        "the layer choice comes from the compositor capability exposed by the port"
+    assert_not_contains "$BG_SRC" 'XDG_CURRENT_DESKTOP' \
+        "the layer choice must not read compositor environment variables in QML"
 }
 
 test_hidden_desktop_widgets_can_be_paused() {

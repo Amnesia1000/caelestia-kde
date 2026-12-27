@@ -7,6 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SERVICE="$REPO_ROOT/shell/services/Accessibility.qml"
+COMPOSITOR_BACKEND="$REPO_ROOT/shell/plugin/src/Caelestia/Port/compositorbackend.cpp"
 CONFIG="$REPO_ROOT/shell/plugin/src/Caelestia/Config/appearanceconfig.hpp"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/services/AccessibilityPage.qml"
 REGISTRY="$REPO_ROOT/shell/modules/nexus/PageCompRegistry.qml"
@@ -33,18 +34,26 @@ test_shell_text_follows_kdes_font_size() {
 }
 
 test_visual_helpers_drive_kwin_effects() {
-    local service page
+    local service page backend
     service="$(cat "$SERVICE")"
     page="$(cat "$PAGE")"
+    backend="$(cat "$COMPOSITOR_BACKEND")"
 
     # KWin reports the whole list in one call; asking per effect meant matching a
     # positional reply, which is the kind of contract that silently breaks.
-    assert_contains "$service" '["qdbus6", "org.kde.KWin", "/Effects", "org.kde.kwin.Effects.loadedEffects"]' \
-        "the loaded effects must be read in one query"
-    assert_not_contains "$service" 'Effects.isEffectLoaded' "and not one process per effect"
+    assert_contains "$service" 'readonly property var loadedEffects: DesktopPort.compositor.loadedEffects' \
+        "the loaded effects come from the desktop port"
+    assert_not_contains "$service" 'qdbus6' "the service must not spawn D-Bus tools"
     assert_contains "$service" 'root.loadedEffects.indexOf(name) >= 0' "membership decides the switch"
-    assert_contains "$service" 'org.kde.kwin.Effects.${method}' "toggling must go through KWin's interface"
+    assert_contains "$service" 'DesktopPort.compositor.setEffectLoaded(name, on)' \
+        "toggling must go through the compositor port"
     assert_contains "$service" 'effectsReload.restart()' "and the list is re-read after the call"
+    assert_contains "$service" 'DesktopPort.compositor.refreshEffects()' \
+        "the refresh asks the compositor port for the loaded effect list"
+    assert_contains "$backend" 'QStringLiteral("loadedEffects")' \
+        "the compositor adapter reads KWin's whole loaded-effect list in one query"
+    assert_contains "$backend" 'loadEffect' "and drives KWin's effect loading interface"
+    assert_contains "$backend" 'unloadEffect' "including unloading"
 
     assert_contains "$page" 'readonly property var effectRows' "the effects belong in one list"
     assert_contains "$page" 'checked: Accessibility.isEffectLoaded(modelData.id)' \

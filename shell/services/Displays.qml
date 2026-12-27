@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Caelestia.Port
 
 Singleton {
     id: root
@@ -210,13 +211,13 @@ Singleton {
 
     function setLockScreenDisplay(value: string): void {
         root.lockScreenDisplay = value;
-        lockScreenDisplayWriter.command = ["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--key", "LockScreenDisplay", value];
-        lockScreenDisplayWriter.running = true;
+        if (!DesktopPort.settings.setLockScreenDisplay(value))
+            root.readLockScreenDisplay();
     }
 
     function readLockScreenDisplay(): void {
-        lockScreenDisplayReader.running = false;
-        lockScreenDisplayReader.running = true;
+        const value = DesktopPort.settings.lockScreenDisplay;
+        root.lockScreenDisplay = value.length > 0 ? value : "primary";
     }
 
     function lockScreenDisplayLabel(value: string): string {
@@ -345,29 +346,6 @@ Singleton {
                     panels[report.output] = report;
                 root.panels = panels;
             }
-        }
-    }
-
-    Process {
-        id: lockScreenDisplayReader
-
-        command: ["kreadconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--key", "LockScreenDisplay"]
-
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const name = text.trim();
-                if (name.length > 0)
-                    root.lockScreenDisplay = name;
-            }
-        }
-    }
-
-    Process {
-        id: lockScreenDisplayWriter
-
-        onExited: code => {
-            if (code !== 0)
-                root.readLockScreenDisplay();
         }
     }
 

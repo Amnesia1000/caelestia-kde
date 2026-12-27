@@ -75,6 +75,18 @@ The shortcuts noun is `DesktopPort.shortcuts`, a `ShortcutsPort` backed by a `Sh
 
 The keyboard noun is `DesktopPort.keyboard`, a `KeyboardPort` backed by a `KeyboardBackend` adapter. It exposes `layouts`, `activeIndex`, `activeLabel`, `activeShortLabel`, `capsLock`, `numLock`, `started`, and `start`, `refresh`, `switchTo`, `shortLabel`. `KwinKeyboardBackend` reads `org.kde.keyboard` over QtDBus and lock state through `KModifierKeyInfo`; `FakeKeyboardBackend` drives the contract tests. The bar lock icons, layout indicator, lock-status popout, `KbLayout` facade, and layout model ask the port instead of shelling out to `qdbus6` or reading `Kwin` keyboard properties.
 
+### CompositorPort
+
+The compositor noun is `DesktopPort.compositor`, a `CompositorPort` backed by a `CompositorBackend` adapter. It exposes the compositor capability (`desktopName`, `isKde`), KWin effects (`loadedEffects`, `refreshEffects`, `setEffectLoaded`, `reconfigure`), semantic KWin settings (`betterBlurDxEnabled`, `setMagicLampEnabled`, `setTabBoxHighlightWindows`, `setTabBoxCurrentDesktopOnly`, `setTabBoxAllScreens`, `setTabBoxShowMinimized`), and `runScript(path, body)` with a `scriptFinished(ok)` signal.
+
+`KwinCompositorBackend` reads and writes `kwinrc` with `KSharedConfig`, calls KWin's effects and scripting D-Bus interfaces, and falls back through `XDG_CURRENT_DESKTOP` / `XDG_SESSION_DESKTOP` for the capability query; `FakeCompositorBackend` drives the contract tests. Accessibility, the desktop background layer, system info, Krohnkite's magic lamp, the tab switcher settings, and window placement ask this noun instead of naming KWin, reading `XDG_CURRENT_DESKTOP`, or shelling out to `qdbus6`/`kreadconfig6`/`kwriteconfig6`.
+
+### DesktopSettingsPort
+
+The desktop-settings noun is `DesktopPort.settings`, a `DesktopSettingsPort` backed by a `DesktopSettingsBackend` adapter. It exposes the lock-screen display (`lockScreenDisplay`, `setLockScreenDisplay`), lock-screen wallpaper (`lockScreenWallpaper`, `setLockScreenWallpaper`), face-authenticator toggle (`setFaceAuthEnabled`), web shortcut provider (`webSearchProvider`, `setWebSearchProvider`), and Plasma wallpaper bridge (`setPlasmaWallpaper`).
+
+`KwinDesktopSettingsBackend` reads and writes `kscreenlockerrc` and `kuriikwsfilterrc` with `KSharedConfig`, calls Plasma's `evaluateScript` D-Bus interface for the desktop wallpaper, and emits KUriFilter's reconfigure signal; `FakeDesktopSettingsBackend` drives the contract tests. The lock-screen and display pages, face-auth setup, wallpaper service, and web-search service ask this noun instead of spawning `kreadconfig6`/`kwriteconfig6` or `qdbus6`. Session actions such as logout continue to use the existing `SessionManager` service in `Caelestia.Services`.
+
 ### KWinActiveWindowBridge
 
 Real-time window, monitor and window-list state from Plasma Window Management, now behind `WindowsPort` and `MonitorsPort`.

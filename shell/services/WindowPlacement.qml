@@ -128,9 +128,9 @@ ${lines.join("\n")}
     }
 
     function runKwinScript(body: string): void {
-        runScript.command = ["sh", "-c", "printf '%s' \"$1\" > \"$2\" && qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript \"$2\" && qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.start", "sh", body, root.scriptPath];
-        runScript.running = false;
-        runScript.running = true;
+        root._restoring = true;
+        if (!DesktopPort.compositor.runScript(root.scriptPath, body))
+            root._restoring = false;
     }
 
     onSignatureChanged: {
@@ -156,6 +156,14 @@ ${lines.join("\n")}
         }
 
         target: DesktopPort.windows
+    }
+
+    Connections {
+        function onScriptFinished(ok: bool): void {
+            root._restoring = false;
+        }
+
+        target: DesktopPort.compositor
     }
 
     Timer {
@@ -187,11 +195,5 @@ ${lines.join("\n")}
             }
         }
         onLoadFailed: root.placements = {}
-    }
-
-    Process {
-        id: runScript
-
-        onExited: root._restoring = false
     }
 }

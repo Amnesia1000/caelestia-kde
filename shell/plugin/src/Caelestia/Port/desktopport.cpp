@@ -110,7 +110,8 @@ void migrateLegacySnapshot(const QString& path, const QString& legacyPath) {
 DesktopPort::DesktopPort(QObject* parent)
     : DesktopPort(std::make_unique<KwinEffectsBackend>(), std::make_unique<KwinWorkspacesBackend>(),
           std::make_unique<KwinMonitorsBackend>(), std::make_unique<KwinWindowsBackend>(),
-          std::make_unique<KwinShortcutsBackend>(), std::make_unique<KwinKeyboardBackend>(), defaultStateDir(),
+          std::make_unique<KwinShortcutsBackend>(), std::make_unique<KwinKeyboardBackend>(),
+          std::make_unique<KwinCompositorBackend>(), std::make_unique<KwinDesktopSettingsBackend>(), defaultStateDir(),
           parent) {
     migrateLegacySnapshot(
         snapshotPath(QStringLiteral("gamemode")), defaultCacheDir() + QStringLiteral("/gamemode-state"));
@@ -121,26 +122,39 @@ DesktopPort::DesktopPort(QObject* parent)
 DesktopPort::DesktopPort(std::unique_ptr<EffectsBackend> effectsBackend, QString stateDir, QObject* parent)
     : DesktopPort(std::move(effectsBackend), std::make_unique<KwinWorkspacesBackend>(),
           std::make_unique<KwinMonitorsBackend>(), std::make_unique<KwinWindowsBackend>(),
-          std::make_unique<KwinShortcutsBackend>(), std::make_unique<KwinKeyboardBackend>(), std::move(stateDir),
-          parent) {}
+          std::make_unique<KwinShortcutsBackend>(), std::make_unique<KwinKeyboardBackend>(),
+          std::make_unique<KwinCompositorBackend>(), std::make_unique<KwinDesktopSettingsBackend>(),
+          std::move(stateDir), parent) {}
 
 DesktopPort::DesktopPort(std::unique_ptr<EffectsBackend> effectsBackend,
     std::unique_ptr<WorkspacesBackend> workspacesBackend, QString stateDir, QObject* parent)
     : DesktopPort(std::move(effectsBackend), std::move(workspacesBackend), std::make_unique<KwinMonitorsBackend>(),
           std::make_unique<KwinWindowsBackend>(), std::make_unique<KwinShortcutsBackend>(),
-          std::make_unique<KwinKeyboardBackend>(), std::move(stateDir), parent) {}
+          std::make_unique<KwinKeyboardBackend>(), std::make_unique<KwinCompositorBackend>(),
+          std::make_unique<KwinDesktopSettingsBackend>(), std::move(stateDir), parent) {}
 
 DesktopPort::DesktopPort(std::unique_ptr<EffectsBackend> effectsBackend,
     std::unique_ptr<WorkspacesBackend> workspacesBackend, std::unique_ptr<MonitorsBackend> monitorsBackend,
     std::unique_ptr<WindowsBackend> windowsBackend, QString stateDir, QObject* parent)
     : DesktopPort(std::move(effectsBackend), std::move(workspacesBackend), std::move(monitorsBackend),
           std::move(windowsBackend), std::make_unique<KwinShortcutsBackend>(), std::make_unique<KwinKeyboardBackend>(),
+          std::make_unique<KwinCompositorBackend>(), std::make_unique<KwinDesktopSettingsBackend>(),
           std::move(stateDir), parent) {}
 
 DesktopPort::DesktopPort(std::unique_ptr<EffectsBackend> effectsBackend,
     std::unique_ptr<WorkspacesBackend> workspacesBackend, std::unique_ptr<MonitorsBackend> monitorsBackend,
     std::unique_ptr<WindowsBackend> windowsBackend, std::unique_ptr<ShortcutsBackend> shortcutsBackend,
     std::unique_ptr<KeyboardBackend> keyboardBackend, QString stateDir, QObject* parent)
+    : DesktopPort(std::move(effectsBackend), std::move(workspacesBackend), std::move(monitorsBackend),
+          std::move(windowsBackend), std::move(shortcutsBackend), std::move(keyboardBackend),
+          std::make_unique<KwinCompositorBackend>(), std::make_unique<KwinDesktopSettingsBackend>(),
+          std::move(stateDir), parent) {}
+
+DesktopPort::DesktopPort(std::unique_ptr<EffectsBackend> effectsBackend,
+    std::unique_ptr<WorkspacesBackend> workspacesBackend, std::unique_ptr<MonitorsBackend> monitorsBackend,
+    std::unique_ptr<WindowsBackend> windowsBackend, std::unique_ptr<ShortcutsBackend> shortcutsBackend,
+    std::unique_ptr<KeyboardBackend> keyboardBackend, std::unique_ptr<CompositorBackend> compositorBackend,
+    std::unique_ptr<DesktopSettingsBackend> settingsBackend, QString stateDir, QObject* parent)
     : QObject(parent)
     , m_backend(std::move(effectsBackend))
     , m_stateDir(std::move(stateDir))
@@ -148,7 +162,9 @@ DesktopPort::DesktopPort(std::unique_ptr<EffectsBackend> effectsBackend,
     , m_monitors(new MonitorsPort(std::move(monitorsBackend), m_workspaces, this))
     , m_windows(new WindowsPort(std::move(windowsBackend), m_workspaces, m_monitors, this))
     , m_shortcuts(new ShortcutsPort(std::move(shortcutsBackend), this))
-    , m_keyboard(new KeyboardPort(std::move(keyboardBackend), this)) {}
+    , m_keyboard(new KeyboardPort(std::move(keyboardBackend), this))
+    , m_compositor(new CompositorPort(std::move(compositorBackend), this))
+    , m_settings(new DesktopSettingsPort(std::move(settingsBackend), this)) {}
 
 DesktopPort::~DesktopPort() = default;
 

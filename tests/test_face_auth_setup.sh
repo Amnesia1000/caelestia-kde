@@ -8,6 +8,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SETUP_SCRIPT="$REPO_ROOT/shell/scripts/face_auth_setup.sh"
 STATUS_SCRIPT="$REPO_ROOT/src/kde/shells/caelestia.desktop/contents/lockscreen/scripts/face-auth-status.sh"
 FACE_SETUP_SERVICE="$REPO_ROOT/shell/services/FaceAuthSetup.qml"
+SETTINGS_BACKEND="$REPO_ROOT/shell/plugin/src/Caelestia/Port/desktopsettingsbackend.cpp"
 
 if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
     skip_test "face auth setup tests must run as a non-root user; root ignores the path overrides"
@@ -200,15 +201,21 @@ EOF
 }
 
 test_face_setup_service_checks_and_enables_kscreenlocker() {
-    local qml
+    local qml backend
     qml="$(cat "$FACE_SETUP_SERVICE")"
+    backend="$(cat "$SETTINGS_BACKEND")"
 
     assert_contains "$qml" 'else if (key === "FACE")' \
         "FaceAuthSetup should read the kscreenlocker face setting"
     assert_contains "$qml" 'else if (matches && root.kscreenlockerEnabled)' \
         "face auth should only report ready when kscreenlocker has Face enabled"
-    assert_contains "$qml" 'command: ["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Authenticators", "--key", "Face", "true"]' \
-        "face auth setup should enable kscreenlocker's Face authenticator"
+    assert_contains "$qml" 'DesktopPort.settings.setFaceAuthEnabled(true)' \
+        "face auth setup should enable kscreenlocker's Face authenticator through the desktop settings port"
+    assert_not_contains "$qml" 'kwriteconfig6' \
+        "the face auth service must not spawn config writers"
+    assert_contains "$backend" 'QStringLiteral("Authenticators")' \
+        "the settings adapter writes the kscreenlocker authenticator group"
+    assert_contains "$backend" 'QStringLiteral("Face")' "and its Face key"
 }
 
 run_tests

@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import Caelestia.Port
 import qs.utils
 
 /// The accessibility switches the shell can drive, and the one thing it cannot: the
@@ -16,7 +17,7 @@ Singleton {
     readonly property real maxScale: 2
 
     property int systemPointSize: 0
-    property var loadedEffects: []
+    readonly property var loadedEffects: DesktopPort.compositor.loadedEffects
     property bool screenReaderInstalled: false
 
     readonly property bool followSystem: GlobalConfig.appearance.font.followSystemScale
@@ -48,8 +49,7 @@ Singleton {
     }
 
     function setEffect(name: string, on: bool): void {
-        const method = on ? "loadEffect" : "unloadEffect";
-        Quickshell.execDetached(["qdbus6", "org.kde.KWin", "/Effects", `org.kde.kwin.Effects.${method}`, name]);
+        DesktopPort.compositor.setEffectLoaded(name, on);
         effectsReload.restart();
     }
 
@@ -59,7 +59,7 @@ Singleton {
     }
 
     function refresh(): void {
-        effectsProcess.running = true;
+        DesktopPort.compositor.refreshEffects();
         orcaCheck.running = true;
     }
 
@@ -67,23 +67,11 @@ Singleton {
 
     onFollowSystemChanged: root.applySystemScale()
 
-    /// One query for the whole list. Asking per effect would mean matching a positional
-    /// reply, which breaks the moment KWin answers in a different shape.
-    Process {
-        id: effectsProcess
-
-        command: ["qdbus6", "org.kde.KWin", "/Effects", "org.kde.kwin.Effects.loadedEffects"]
-
-        stdout: StdioCollector {
-            onStreamFinished: root.loadedEffects = text.trim().split(",").filter(name => name.length > 0)
-        }
-    }
-
     Timer {
         id: effectsReload
 
         interval: 300
-        onTriggered: effectsProcess.running = true
+        onTriggered: DesktopPort.compositor.refreshEffects()
     }
 
     Process {

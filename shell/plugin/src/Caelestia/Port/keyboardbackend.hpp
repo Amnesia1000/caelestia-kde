@@ -50,6 +50,8 @@ protected:
 
 /// The KDE adapter, backed by org.kde.keyboard and KModifierKeyInfo.
 class KwinKeyboardBackend final : public KeyboardBackend {
+    Q_OBJECT
+
 public:
     explicit KwinKeyboardBackend(QObject* parent = nullptr);
     ~KwinKeyboardBackend() override;

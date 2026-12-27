@@ -3,10 +3,19 @@ find_package(KF6Config REQUIRED)
 qml_module(caelestia-port
     URI Caelestia.Port
     SOURCES
+        compositorbackend.cpp
+        compositorbackend.hpp
+        compositorport.cpp
+        compositorport.hpp
         desktopport.cpp
         desktopport.hpp
+        desktopsettingsbackend.cpp
+        desktopsettingsbackend.hpp
+        desktopsettingsport.cpp
+        desktopsettingsport.hpp
         effectsbackend.cpp
         effectsbackend.hpp
+        kconfigsync.hpp
         keyboardbackend.cpp
         keyboardbackend.hpp
         keyboardport.cpp
