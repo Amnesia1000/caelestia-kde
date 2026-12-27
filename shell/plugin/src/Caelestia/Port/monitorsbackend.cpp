@@ -119,6 +119,10 @@ QVariantList KwinMonitorsBackend::monitors() {
     return out;
 }
 
+int KwinMonitorsBackend::monitorCount() {
+    return qGuiApp ? static_cast<int>(QGuiApplication::screens().size()) : 0;
+}
+
 QString KwinMonitorsBackend::activeOutputName() {
     return bridge()->activeOutputName();
 }

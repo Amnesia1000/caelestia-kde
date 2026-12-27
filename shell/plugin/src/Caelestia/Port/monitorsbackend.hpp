@@ -27,6 +27,9 @@ public:
     ~MonitorsBackend() override = default;
 
     virtual QVariantList monitors() = 0;
+
+    virtual int monitorCount() { return static_cast<int>(monitors().size()); }
+
     virtual QString activeOutputName() = 0;
     virtual void setActiveOutputName(const QString& outputName) = 0;
     virtual QString cursorOutputName() = 0;
@@ -53,6 +56,7 @@ public:
     ~KwinMonitorsBackend() override;
 
     QVariantList monitors() override;
+    int monitorCount() override;
     QString activeOutputName() override;
     void setActiveOutputName(const QString& outputName) override;
     QString cursorOutputName() override;

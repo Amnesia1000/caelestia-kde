@@ -53,7 +53,7 @@ QVariantList MonitorsPort::list() const {
 }
 
 int MonitorsPort::count() const {
-    return static_cast<int>(m_backend->monitors().size());
+    return m_backend->monitorCount();
 }
 
 QVariantMap MonitorsPort::focused() const {

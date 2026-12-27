@@ -338,6 +338,7 @@ public:
     QString lastClose;
     QString lastMinimize;
     QString lastRaise;
+    QString lastPropertyAddress;
     QString lastProperty;
     bool lastPropertyEnable = false;
     QString lastDesktopAddress;
@@ -384,7 +385,7 @@ public:
     void raiseWindow(const QString& address) override { lastRaise = address; }
 
     void setWindowProperty(const QString& address, const QString& property, bool enable) override {
-        lastFocus = address;
+        lastPropertyAddress = address;
         lastProperty = property;
         lastPropertyEnable = enable;
     }
@@ -1101,6 +1102,7 @@ private slots:
         windows->minimizeWindow(QStringLiteral("a1"));
         windows->maximizeWindow(QStringLiteral("a1"), true, false);
         windows->raiseWindow(QStringLiteral("a2"));
+        windows->setWindowProperty(QStringLiteral("a2"), QStringLiteral("skipTaskbar"), true);
         windows->setWindowDesktop(QStringLiteral("a1"), 2);
         windows->sendToOutput(QStringLiteral("a2"), QStringLiteral("DP-1"));
         windows->setFullscreen(QStringLiteral("a1"), true);
@@ -1114,6 +1116,9 @@ private slots:
         QCOMPARE(fake->lastClose, QStringLiteral("a2"));
         QCOMPARE(fake->lastMinimize, QStringLiteral("a1"));
         QCOMPARE(fake->lastRaise, QStringLiteral("a2"));
+        QCOMPARE(fake->lastPropertyAddress, QStringLiteral("a2"));
+        QCOMPARE(fake->lastProperty, QStringLiteral("skipTaskbar"));
+        QCOMPARE(fake->lastPropertyEnable, true);
         QCOMPARE(fake->lastDesktopAddress, QStringLiteral("a1"));
         QCOMPARE(fake->lastDesktopId, 2);
         QCOMPARE(fake->lastOutputAddress, QStringLiteral("a2"));
