@@ -91,6 +91,7 @@ StyledWindow {
         if (!monitor || !monitor.name)
             return 0;
 
+        void DesktopPort.workspaces.list;
         void DesktopPort.workspaces.activeId;
         void DesktopPort.workspaces.activeByOutput;
         void DesktopPort.monitors.count;

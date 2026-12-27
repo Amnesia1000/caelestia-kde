@@ -127,14 +127,20 @@ Singleton {
     }
 
     function activeWorkspaceFor(screenName: string): int {
+        void root.activeWsId;
+        void root.activeByOutput;
         return DesktopPort.workspaces.activeWorkspaceFor(screenName ?? "");
     }
 
     function activeWorkspaceUuidFor(screenName: string): string {
+        void root.activeWsId;
+        void root.activeByOutput;
+        void root.workspaces;
         return DesktopPort.workspaces.activeWorkspaceUuidFor(screenName ?? "");
     }
 
     function workspaceOnOtherScreen(wsId: int, screenName: string): bool {
+        void root.activeByOutput;
         return DesktopPort.workspaces.workspaceOnOtherScreen(wsId, screenName ?? "");
     }
 
@@ -182,10 +188,12 @@ Singleton {
     }
 
     function indexForId(id: string): int {
+        void root.workspaces;
         return DesktopPort.workspaces.indexForId(id ?? "");
     }
 
     function uuidForIndex(index: int): string {
+        void root.workspaces;
         return DesktopPort.workspaces.uuidForIndex(index);
     }
 

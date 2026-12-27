@@ -11,17 +11,21 @@ StyledRect {
 
     property string clientAddress: ""
     property var client: {
-        if (DesktopPort.windows.windowList.length > 0) {
+        const wins = DesktopPort.windows.windowList;
+        if (wins.length > 0) {
             if (clientAddress !== "") {
-                for (let i = 0; i < DesktopPort.windows.windowList.length; ++i) {
-                    if (DesktopPort.windows.windowList[i].address === clientAddress) {
-                        return DesktopPort.windows.windowList[i];
+                for (let i = 0; i < wins.length; ++i) {
+                    if (wins[i].address === clientAddress) {
+                        return wins[i];
                     }
                 }
             } else {
-                for (let i = 0; i < DesktopPort.windows.windowList.length; ++i) {
-                    if (DesktopPort.windows.activeWindow && DesktopPort.windows.windowList[i].address === DesktopPort.windows.activeWindow.address) {
-                        return DesktopPort.windows.windowList[i];
+                const active = DesktopPort.windows.activeWindow;
+                if (active?.address) {
+                    for (let i = 0; i < wins.length; ++i) {
+                        if (wins[i].address === active.address) {
+                            return wins[i];
+                        }
                     }
                 }
             }

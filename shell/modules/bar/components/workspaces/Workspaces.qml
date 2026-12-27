@@ -99,7 +99,11 @@ Item {
         property var kwinWindowList: DesktopPort.windows.windowList
 
         readonly property int desktopCount: Math.max(1, DesktopPort.workspaces.list.length)
-        readonly property int activeWsId: DesktopPort.workspaces.activeWorkspaceFor(root.screen.name)
+        readonly property int activeWsId: {
+            void DesktopPort.workspaces.activeId;
+            void DesktopPort.workspaces.activeByOutput;
+            return DesktopPort.workspaces.activeWorkspaceFor(root.screen.name);
+        }
         readonly property int shown: Math.max(1, Config.bar.workspaces.shown)
         readonly property var occupied: {
             const occ = {};

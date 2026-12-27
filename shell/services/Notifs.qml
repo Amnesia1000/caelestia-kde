@@ -79,8 +79,9 @@ Singleton {
     }
 
     function getCursorOutputName(): string {
-        const monitor = DesktopPort.monitors.list.find(m => m.name === DesktopPort.monitors.cursorOutputName()) || DesktopPort.monitors.focused;
-        return monitor?.name || DesktopPort.monitors.cursorOutputName() || "";
+        const cursor = DesktopPort.monitors.cursorOutputName();
+        const monitor = DesktopPort.monitors.list.find(m => m.name === cursor) || DesktopPort.monitors.focused;
+        return monitor?.name || cursor || "";
     }
 
     function getTargetOutput(): string {

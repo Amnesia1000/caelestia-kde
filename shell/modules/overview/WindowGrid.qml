@@ -26,7 +26,11 @@ Item {
     readonly property real indicatorScale: Math.max(0.5, Math.min(3, height / 768))
     readonly property real indicatorSpace: indicatorContainer.height + (Tokens.padding.large * 2) * indicatorScale
     readonly property real verticalOffset: indicatorSpace - overviewBorderThickness
-    readonly property int activeWsId: DesktopPort.workspaces.activeWorkspaceFor(root.screen.name)
+    readonly property int activeWsId: {
+        void DesktopPort.workspaces.activeId;
+        void DesktopPort.workspaces.activeByOutput;
+        return DesktopPort.workspaces.activeWorkspaceFor(root.screen.name);
+    }
     property bool ignoreNextSwitch: false
     property bool _initialized: false
     property bool isDragging: false

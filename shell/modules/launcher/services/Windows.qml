@@ -52,6 +52,10 @@ Singleton {
     }
 
     function contextFor(scope: string, pending: var): var {
+        // Callers bind the item list to this, so track the workspace state the
+        // invokables below read without registering QML dependencies.
+        void DesktopPort.workspaces.activeByOutput;
+        void DesktopPort.workspaces.list;
         const active = pending?.active ?? (DesktopPort.windows.activeWindow?.address ? DesktopPort.windows.activeWindow : DesktopPort.windows.lastActiveWindow);
         const output = pending?.active?.output || DesktopPort.monitors.activeOutputName || DesktopPort.monitors.cursorOutputName();
         return {

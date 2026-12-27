@@ -32,7 +32,9 @@ test_a_workspace_on_another_screen_is_marked_and_dimmed() {
     kwin="$(cat "$REPO_ROOT/shell/services/Kwin.qml")"
     port="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Port/workspacesport.cpp")"
 
-    assert_contains "$qml" 'readonly property bool onOtherMonitor: !Config.bar.workspaces.perMonitor && DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName)' \
+    assert_contains "$qml" 'void DesktopPort.workspaces.activeByOutput;' \
+        "the other-screen marker must track the per-screen workspace map"
+    assert_contains "$qml" 'DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName)' \
         "the shared workspace strip marks a workspace whose active desktop is on another screen"
     assert_contains "$qml" 'root.onOtherMonitor ? root.offMonitorColour' \
         "and dims its indicator"
@@ -77,6 +79,8 @@ test_workspaces_are_asked_through_the_desktop_port() {
         "workspace state must come from the port"
     assert_contains "$kwin" 'DesktopPort.workspaces.activeWorkspaceFor(screenName ?? "")' \
         "per-screen desktop lookups must go through the port"
+    assert_contains "$workspaces" 'void DesktopPort.workspaces.activeId;' \
+        "the active desktop binding must track the port state it reads through an invokable"
     assert_contains "$workspaces" 'DesktopPort.workspaces.activeWorkspaceFor(root.screen.name)' \
         "the bar strip must ask the port for its active desktop"
     assert_contains "$workspace" 'DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName)' \
