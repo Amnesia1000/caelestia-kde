@@ -12,6 +12,7 @@ import qs.components.effects
 import qs.components.images
 import qs.services
 import qs.utils
+import "../../services/DockHover.js" as DockHover
 
 Item {
     id: root
@@ -23,6 +24,7 @@ Item {
 
     property real itemSize: 48
     property real iconSize: 32
+    property real spacing: 0
     property bool recolourIcons: false
     property bool showBadges: true
     property bool activeIndicators: true
@@ -34,9 +36,28 @@ Item {
     readonly property int iconCacheExtent: Math.round(root.iconMaxSize * root.dpr)
     property string position: "bottom"
     property bool isHorizontal: root.position === "top" || root.position === "bottom"
-    property real magnificationScale: 1.0
     property real maxMagnification: 1.0
-    property bool isHovered: false
+    property bool pointerActive: false
+    property point pointerScene: Qt.point(0, 0)
+    property bool pointerCrossInside: false
+    readonly property bool pointerHovered: {
+        if (!root.pointerActive || !root.pointerCrossInside)
+            return false;
+        const p = root.mapFromItem(null, root.pointerScene.x, root.pointerScene.y);
+        const cursor = root.isHorizontal ? p.x : p.y;
+        const span = root.isHorizontal ? root.width : root.height;
+        return DockHover.hitTest(cursor, span, root.spacing);
+    }
+    readonly property real pointerMagnification: {
+        if (!root.pointerActive || !root.pointerCrossInside || root.maxMag <= 1)
+            return 1.0;
+        const p = root.mapFromItem(null, root.pointerScene.x, root.pointerScene.y);
+        const cursor = root.isHorizontal ? p.x : p.y;
+        const span = root.isHorizontal ? root.width : root.height;
+        return DockHover.magnification(cursor, span, root.itemSize, root.spacing, root.maxMag);
+    }
+    property real magnificationScale: root.pointerMagnification
+    property bool isHovered: root.pointerHovered
     property string sourcePanel: "dockPanel"
     property var popouts: null
     property var listView: null
