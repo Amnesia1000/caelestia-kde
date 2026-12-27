@@ -25,6 +25,7 @@ Item {
     property string launchingStyle: "circle"
     property string labelMode: "none"
     property bool labelOpenedOnly: true
+    property bool previewOnHover: false
     property bool fixedLabelWidth: false
     property int labelWidth: 0
     property int maxLabelWidth: 0
@@ -62,20 +63,20 @@ Item {
         const p = root.pointerArea.mapToItem(null, root.pointerPosition.x, root.pointerPosition.y);
         return Qt.point(p.x, p.y);
     }
-    readonly property rect pointerAreaScene: {
+    readonly property point pointerAreaOrigin: {
         if (!root.pointerArea)
-            return Qt.rect(0, 0, 0, 0);
+            return Qt.point(0, 0);
         const p = root.pointerArea.mapToItem(null, 0, 0);
-        return Qt.rect(p.x, p.y, root.pointerArea.width, root.pointerArea.height);
+        return Qt.point(p.x, p.y);
     }
     readonly property bool pointerCrossInside: {
         if (!root.pointerArea)
             return false;
         const p = root.pointerScene;
-        const a = root.pointerAreaScene;
+        const o = root.pointerAreaOrigin;
         return root.isHorizontal
-            ? p.y >= a.y && p.y <= a.y + a.height
-            : p.x >= a.x && p.x <= a.x + a.width;
+            ? p.y >= o.y && p.y <= o.y + root.pointerArea.height
+            : p.x >= o.x && p.x <= o.x + root.pointerArea.width;
     }
 
     function schedulePublishMinimizeGeometry(): void {
@@ -271,6 +272,7 @@ Item {
             listView: root.flickable
             labelMode: root.labelMode
             labelOpenedOnly: root.labelOpenedOnly
+            previewOnHover: root.previewOnHover
             fixedLabelWidth: root.fixedLabelWidth
             labelWidth: root.labelWidth
             maxLabelWidth: root.maxLabelWidth

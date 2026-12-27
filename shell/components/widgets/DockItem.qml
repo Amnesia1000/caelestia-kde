@@ -40,21 +40,25 @@ Item {
     property bool pointerActive: false
     property point pointerScene: Qt.point(0, 0)
     property bool pointerCrossInside: false
+    readonly property bool pointerInItem: root.pointerActive && root.pointerCrossInside
+    readonly property point pointerLocal: {
+        if (!root.pointerInItem)
+            return Qt.point(0, 0);
+        return root.mapFromItem(null, root.pointerScene.x, root.pointerScene.y);
+    }
+    readonly property real pointerCursor: root.isHorizontal ? root.pointerLocal.x : root.pointerLocal.y
     readonly property bool pointerHovered: {
-        if (!root.pointerActive || !root.pointerCrossInside)
+        if (!root.pointerInItem)
             return false;
-        const p = root.mapFromItem(null, root.pointerScene.x, root.pointerScene.y);
-        const cursor = root.isHorizontal ? p.x : p.y;
         const span = root.isHorizontal ? root.width : root.height;
-        return DockHover.hitTest(cursor, span, root.spacing);
+        return DockHover.hitTest(root.pointerCursor, span, root.spacing);
     }
     readonly property real pointerMagnification: {
-        if (!root.pointerActive || !root.pointerCrossInside || root.maxMag <= 1)
+        if (!root.pointerInItem || root.maxMag <= 1)
             return 1.0;
-        const p = root.mapFromItem(null, root.pointerScene.x, root.pointerScene.y);
-        const cursor = root.isHorizontal ? p.x : p.y;
-        const span = root.isHorizontal ? root.width : root.height;
-        return DockHover.magnification(cursor, span, root.itemSize, root.spacing, root.maxMag);
+        // The scaled width depends on the magnification, so the falloff must use the slot span.
+        const span = root.isHorizontal ? root.baseWidth : root.baseHeight;
+        return DockHover.magnification(root.pointerCursor, span, root.itemSize, root.spacing, root.maxMag);
     }
     property real magnificationScale: root.pointerMagnification
     property bool isHovered: root.pointerHovered
@@ -62,16 +66,16 @@ Item {
     property var popouts: null
     property var listView: null
 
-    property string launchingStyle: Config.dockPanel.launchingStyle ?? "circle"
+    property string launchingStyle: "circle"
     readonly property bool isLaunching: root.tile?.isLaunching ?? false
 
-    property string labelMode: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelMode : Config.bar.dock.labelMode
-    property bool labelOpenedOnly: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelOpenedOnly : Config.bar.dock.labelOpenedOnly
-    readonly property bool previewOnHover: root.sourcePanel === "dockPanel" ? Config.dockPanel.previewOnHover : Config.bar.dock.previewOnHover
-    property bool fixedLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.fixedLabelWidth : Config.bar.dock.fixedLabelWidth
-    property int labelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelWidth : Config.bar.dock.labelWidth
-    property int maxLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.maxLabelWidth : Config.bar.dock.maxLabelWidth
-    property int labelSize: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelSize : Config.bar.dock.labelSize
+    property string labelMode: "none"
+    property bool labelOpenedOnly: true
+    property bool previewOnHover: false
+    property bool fixedLabelWidth: false
+    property int labelWidth: 0
+    property int maxLabelWidth: 0
+    property int labelSize: 12
     readonly property bool startupAnimEnabled: Tokens.anim.durations.expressiveDefaultSpatial > 0
     readonly property int startupStagger: Math.round(Tokens.anim.durations.expressiveFastEffects * 0.27)
     property bool animateOnLoad: false

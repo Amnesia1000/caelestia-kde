@@ -656,10 +656,53 @@ assert.strictEqual(DockHover.magnification(0, 48, 48, 8, 1), 1);
         "DockItem must hit-test hover through the shared policy"
     assert_contains "$item" 'DockHover.magnification(' \
         "DockItem must calculate magnification through the shared policy"
+    assert_contains "$item" 'const span = root.isHorizontal ? root.baseWidth : root.baseHeight;' \
+        "magnification must use the unscaled slot span so it cannot feed back into width"
     assert_not_contains "$bar_dock" 'magnificationScale: {' \
         "bar dock must not carry its own magnification binding"
     assert_not_contains "$wrapper" 'magnificationScale: {' \
         "dock panel must not carry its own magnification binding"
+}
+
+test_reorder_sessions_clear_on_mismatched_end_and_cancel() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_qml_function "a mismatched end closes the session without saving another dock's order" \
+        "$DOCK_MANAGER" endReorder '
+const saved = [];
+globalThis.DockState = { reorderOwnedBy: () => false };
+globalThis.root = {
+    _reorderSession: {},
+    dockId: s => s,
+    _saveOrder: (screen, source) => saved.push([screen, source])
+};
+endReorder("DP-1", "bar");
+assert.strictEqual(root._reorderSession, null);
+assert.deepStrictEqual(saved, []);
+'
+    check_qml_function "a mismatched cancel closes the session without restoring another dock's tiles" \
+        "$DOCK_MANAGER" cancelReorder '
+globalThis.DockState = { reorderRestore: () => null };
+globalThis.root = { _reorderSession: {}, dockId: s => s };
+cancelReorder("DP-1", "bar");
+assert.strictEqual(root._reorderSession, null);
+'
+    check_qml_function "a new reorder replaces a stale session" \
+        "$DOCK_MANAGER" beginReorder '
+globalThis.DockState = { reorderSession: (screen, source, tiles) => ({ screen, source, tiles }) };
+globalThis.root = {
+    _reorderSession: { stale: true },
+    dockId: s => s,
+    _key: (screen, source) => source + "|" + screen
+};
+globalThis._screens = { "bar|DP-1": { tiles: [{ id: "a" }] } };
+beginReorder("DP-1", "bar");
+assert.deepStrictEqual(root._reorderSession, {
+    screen: "DP-1",
+    source: "bar",
+    tiles: [{ id: "a" }]
+});
+'
 }
 
 test_dock_reorder_sessions_are_keyed_and_owned() {
@@ -745,6 +788,16 @@ test_dock_surface_mechanics_live_in_shared_layer() {
         "bar dock must not import geometry policy directly"
     assert_not_contains "$wrapper" 'DockGeometry.js' \
         "dock panel must not import geometry policy directly"
+    local item
+    item="$(cat "$DOCK_ITEM")"
+    assert_not_contains "$item" 'Config.dockPanel.' \
+        "the tile renderer must not read dock-panel config directly"
+    assert_not_contains "$item" 'Config.bar.dock.' \
+        "the tile renderer must not read bar-dock config directly"
+    assert_contains "$bar_dock" 'previewOnHover: Config.bar.dock.previewOnHover' \
+        "bar dock must pass its preview setting to the shared list"
+    assert_contains "$wrapper" 'previewOnHover: Config.dockPanel.previewOnHover' \
+        "dock panel must pass its preview setting to the shared list"
 }
 
 run_tests

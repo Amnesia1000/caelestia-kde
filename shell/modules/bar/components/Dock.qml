@@ -233,6 +233,7 @@ Item {
                     launchingStyle: Config.bar.dock.launchingStyle ?? "circle"
                     labelMode: Config.bar.dock.labelMode
                     labelOpenedOnly: Config.bar.dock.labelOpenedOnly
+                    previewOnHover: Config.bar.dock.previewOnHover
                     fixedLabelWidth: Config.bar.dock.fixedLabelWidth
                     labelWidth: Config.bar.dock.labelWidth
                     maxLabelWidth: Config.bar.dock.maxLabelWidth

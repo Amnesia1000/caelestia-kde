@@ -497,27 +497,30 @@ Singleton {
     }
 
     function beginReorder(screen: string, source: string): void {
-        if (root._reorderSession)
-            return;
-
         const rec = _screens[root._key(screen, source)];
         root._reorderSession = DockState.reorderSession(screen, root.dockId(source), rec ? rec.tiles : []);
     }
 
     function endReorder(screen: string, source: string): void {
-        if (!DockState.reorderOwnedBy(root._reorderSession, screen, root.dockId(source)))
+        if (!root._reorderSession)
             return;
 
+        const owned = DockState.reorderOwnedBy(root._reorderSession, screen, root.dockId(source));
         root._reorderSession = null;
-        root._saveOrder(screen, source);
+        if (owned)
+            root._saveOrder(screen, source);
     }
 
     function cancelReorder(screen: string, source: string): void {
-        const tiles = DockState.reorderRestore(root._reorderSession, screen, root.dockId(source));
+        const session = root._reorderSession;
+        if (!session)
+            return;
+
+        const tiles = DockState.reorderRestore(session, screen, root.dockId(source));
+        root._reorderSession = null;
         if (!tiles)
             return;
 
-        root._reorderSession = null;
         const key = root._key(screen, source);
         const rec = _screens[key];
         if (rec) {
@@ -538,7 +541,8 @@ Singleton {
         if (DockState.orderChanged(current, pinned))
             root._pinnedNodeFor(source).pinnedApps = pinned;
 
-        root._replaceRecord(key, Object.assign({}, rec, { signature: "" }));
+        if (rec.signature !== "")
+            root._replaceRecord(key, Object.assign({}, rec, { signature: "" }));
     }
 
     function desktopEntry(appClass: string): var {
@@ -575,8 +579,8 @@ Singleton {
         if (!rec)
             return;
 
-        const winWidth = layout.winWidth ?? (layout.window ? layout.window.width : 0);
-        const winHeight = layout.winHeight ?? (layout.window ? layout.window.height : 0);
+        const winWidth = layout.winWidth || 0;
+        const winHeight = layout.winHeight || 0;
         if (!winWidth || !winHeight)
             return;
 

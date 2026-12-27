@@ -352,6 +352,7 @@ Item {
                         launchingStyle: Config.dockPanel.launchingStyle ?? "circle"
                         labelMode: Config.dockPanel.labelMode
                         labelOpenedOnly: Config.dockPanel.labelOpenedOnly
+                        previewOnHover: Config.dockPanel.previewOnHover
                         fixedLabelWidth: Config.dockPanel.fixedLabelWidth
                         labelWidth: Config.dockPanel.labelWidth
                         maxLabelWidth: Config.dockPanel.maxLabelWidth
