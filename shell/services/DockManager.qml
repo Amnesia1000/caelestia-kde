@@ -572,35 +572,18 @@ Singleton {
     }
 
     function publishMinimizeGeometry(screen: string, source: string, layout: var): void {
-        if (!layout || !layout.sourceItem || layout.span <= 0 || layout.itemSize <= 0)
+        if (!layout || !layout.sourceItem || layout.span <= 0 || layout.itemSize <= 0 || !layout.winWidth || !layout.winHeight)
             return;
 
         const rec = _screens[root._key(screen, source)];
         if (!rec)
             return;
 
-        const winWidth = layout.winWidth || 0;
-        const winHeight = layout.winHeight || 0;
-        if (!winWidth || !winHeight)
-            return;
-
         const src = root.dockId(source);
         const rawAnchor = root._minimizeAnchors[`${screen || ""}|${src}`] ?? null;
         const edgeAnchor = rawAnchor && rawAnchor.visible ? rawAnchor : null;
         const targetItem = edgeAnchor || layout.sourceItem;
-        const geometryLayout = {
-            itemSize: layout.itemSize,
-            spacing: layout.spacing,
-            scrolled: layout.scrolled,
-            span: layout.span,
-            isHorizontal: layout.isHorizontal,
-            originX: layout.originX,
-            originY: layout.originY,
-            position: layout.position,
-            edgeAnchor: Boolean(edgeAnchor),
-            winWidth: winWidth,
-            winHeight: winHeight
-        };
+        const geometryLayout = Object.assign({}, layout, { edgeAnchor: Boolean(edgeAnchor) });
 
         for (let i = 0; i < rec.tiles.length; i++) {
             const tops = rec.tiles[i].toplevels || [];

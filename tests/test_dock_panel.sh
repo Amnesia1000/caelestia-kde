@@ -612,10 +612,12 @@ test_label_opened_only_wiring_and_relayout() {
         "bar.dock.labelOpenedOnly defaults on"
     assert_contains "$dock_cfg" 'CONFIG_PROPERTY(bool, labelOpenedOnly, true)' \
         "dockPanel.labelOpenedOnly defaults on"
-    assert_contains "$bar_dock" 'labelOpenedOnly: Config.bar.dock.labelOpenedOnly' \
-        "bar dock must pass labelOpenedOnly to the shared list"
-    assert_contains "$dock_wrapper" 'labelOpenedOnly: Config.dockPanel.labelOpenedOnly' \
-        "dock panel must pass labelOpenedOnly to the shared list"
+    assert_contains "$bar_dock" 'configNode: Config.bar.dock' \
+        "bar dock must pass its config node to the shared list"
+    assert_contains "$dock_wrapper" 'configNode: Config.dockPanel' \
+        "dock panel must pass its config node to the shared list"
+    assert_contains "$item" 'root.configNode?.labelOpenedOnly' \
+        "the tile renderer must resolve labelOpenedOnly from its config node"
     assert_contains "$item" 'if (root.labelOpenedOnly && tops.length === 0)' \
         "DockItem must hide labels on closed apps when labelOpenedOnly is enabled"
     assert_contains "$dock_list" 'Flickable {' \
@@ -794,10 +796,8 @@ test_dock_surface_mechanics_live_in_shared_layer() {
         "the tile renderer must not read dock-panel config directly"
     assert_not_contains "$item" 'Config.bar.dock.' \
         "the tile renderer must not read bar-dock config directly"
-    assert_contains "$bar_dock" 'previewOnHover: Config.bar.dock.previewOnHover' \
-        "bar dock must pass its preview setting to the shared list"
-    assert_contains "$wrapper" 'previewOnHover: Config.dockPanel.previewOnHover' \
-        "dock panel must pass its preview setting to the shared list"
+    assert_contains "$item" 'root.configNode?.previewOnHover' \
+        "the tile renderer must resolve previewOnHover from its config node"
     assert_contains "$bar_dock" 'hoverArea.mapToItem(container, dockHover.point.position.x' \
         "bar launcher hover must map from the hover area, not the dock root"
 }

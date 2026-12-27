@@ -340,23 +340,11 @@ Item {
 
                         screenName: root.screen.name
                         source: "dockPanel"
-                        isHorizontal: root.isHorizontal
+                        configNode: Config.dockPanel
                         itemSize: root.itemSize
                         iconSize: root.iconSize
                         spacing: root.spacing
                         position: root.position
-                        maxMagnification: Config.dockPanel.magnification ? (Config.dockPanel.maxMagnification ?? 1.0) : 1.0
-                        recolourIcons: Config.dockPanel.recolourIcons
-                        showBadges: Config.dockPanel.showBadges
-                        indicatorStyle: Config.dockPanel.indicatorStyle
-                        launchingStyle: Config.dockPanel.launchingStyle ?? "circle"
-                        labelMode: Config.dockPanel.labelMode
-                        labelOpenedOnly: Config.dockPanel.labelOpenedOnly
-                        previewOnHover: Config.dockPanel.previewOnHover
-                        fixedLabelWidth: Config.dockPanel.fixedLabelWidth
-                        labelWidth: Config.dockPanel.labelWidth
-                        maxLabelWidth: Config.dockPanel.maxLabelWidth
-                        labelSize: Config.dockPanel.labelSize
                         launcherVisible: root.hasLauncher
                         launcherInGrid: false
                         popouts: root.popouts

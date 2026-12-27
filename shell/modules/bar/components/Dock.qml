@@ -221,23 +221,11 @@ Item {
 
                     screenName: root.screenName
                     source: "bar"
-                    isHorizontal: bar.isHorizontal
+                    configNode: Config.bar.dock
                     itemSize: container.itemSize
                     iconSize: root.iconSize
                     spacing: root.spacing
                     position: Config.bar.position
-                    maxMagnification: Config.bar.dock.magnification ? (Config.bar.dock.maxMagnification ?? 1.0) : 1.0
-                    recolourIcons: Config.bar.dock.recolourIcons
-                    showBadges: Config.bar.dock.showBadges
-                    indicatorStyle: Config.bar.dock.indicatorStyle
-                    launchingStyle: Config.bar.dock.launchingStyle ?? "circle"
-                    labelMode: Config.bar.dock.labelMode
-                    labelOpenedOnly: Config.bar.dock.labelOpenedOnly
-                    previewOnHover: Config.bar.dock.previewOnHover
-                    fixedLabelWidth: Config.bar.dock.fixedLabelWidth
-                    labelWidth: Config.bar.dock.labelWidth
-                    maxLabelWidth: Config.bar.dock.maxLabelWidth
-                    labelSize: Config.bar.dock.labelSize
                     launcherVisible: root.launcherShown
                     launcherInGrid: true
                     launcherComponent: launcherTile

@@ -25,18 +25,27 @@ Item {
     property real itemSize: 48
     property real iconSize: 32
     property real spacing: 0
-    property bool recolourIcons: false
-    property bool showBadges: true
-    property bool activeIndicators: true
-    property string indicatorStyle: "pill"
+    property string position: "bottom"
+    readonly property bool isHorizontal: root.position === "top" || root.position === "bottom"
+    property var configNode: null
+    readonly property bool recolourIcons: root.configNode?.recolourIcons ?? false
+    readonly property bool showBadges: root.configNode?.showBadges ?? true
+    readonly property bool activeIndicators: root.configNode?.activeIndicators ?? true
+    readonly property string indicatorStyle: root.configNode?.indicatorStyle ?? "pill"
+    readonly property string launchingStyle: root.configNode?.launchingStyle ?? "circle"
+    readonly property string labelMode: root.configNode?.labelMode ?? "none"
+    readonly property bool labelOpenedOnly: root.configNode?.labelOpenedOnly ?? true
+    readonly property bool previewOnHover: root.configNode?.previewOnHover ?? false
+    readonly property bool fixedLabelWidth: root.configNode?.fixedLabelWidth ?? false
+    readonly property int labelWidth: root.configNode?.labelWidth ?? 0
+    readonly property int maxLabelWidth: root.configNode?.maxLabelWidth ?? 0
+    readonly property int labelSize: root.configNode?.labelSize ?? 12
+    readonly property real maxMagnification: root.configNode?.magnification ? (root.configNode?.maxMagnification ?? 1.0) : 1.0
     readonly property real indicatorThickness: Math.max(2, Math.round(root.iconSize * 0.08 * root.currentScale))
     readonly property real dpr: (QsWindow.window as QsWindow)?.devicePixelRatio ?? 1
     readonly property real maxMag: Math.max(1, root.maxMagnification)
     readonly property int iconMaxSize: Math.round(root.iconSize * root.maxMag)
     readonly property int iconCacheExtent: Math.round(root.iconMaxSize * root.dpr)
-    property string position: "bottom"
-    property bool isHorizontal: root.position === "top" || root.position === "bottom"
-    property real maxMagnification: 1.0
     property bool pointerActive: false
     property point pointerScene: Qt.point(0, 0)
     property bool pointerCrossInside: false
@@ -66,16 +75,8 @@ Item {
     property var popouts: null
     property var listView: null
 
-    property string launchingStyle: "circle"
     readonly property bool isLaunching: root.tile?.isLaunching ?? false
 
-    property string labelMode: "none"
-    property bool labelOpenedOnly: true
-    property bool previewOnHover: false
-    property bool fixedLabelWidth: false
-    property int labelWidth: 0
-    property int maxLabelWidth: 0
-    property int labelSize: 12
     readonly property bool startupAnimEnabled: Tokens.anim.durations.expressiveDefaultSpatial > 0
     readonly property int startupStagger: Math.round(Tokens.anim.durations.expressiveFastEffects * 0.27)
     property bool animateOnLoad: false

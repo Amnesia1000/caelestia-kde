@@ -12,24 +12,12 @@ Item {
 
     property string screenName: ""
     property string source: "dockPanel"
-    property bool isHorizontal: true
+    property var configNode: null
     property real itemSize: 48
     property real iconSize: 32
     property real spacing: 8
     property string position: "bottom"
-    property real maxMagnification: 1.0
-    property bool recolourIcons: false
-    property bool showBadges: true
-    property bool activeIndicators: true
-    property string indicatorStyle: "pill"
-    property string launchingStyle: "circle"
-    property string labelMode: "none"
-    property bool labelOpenedOnly: true
-    property bool previewOnHover: false
-    property bool fixedLabelWidth: false
-    property int labelWidth: 0
-    property int maxLabelWidth: 0
-    property int labelSize: 12
+    readonly property bool isHorizontal: root.position === "top" || root.position === "bottom"
     property bool launcherVisible: false
     property bool launcherInGrid: true
     property Component launcherComponent: null
@@ -260,24 +248,11 @@ Item {
 
             itemSize: root.itemSize
             iconSize: root.iconSize
-            maxMagnification: root.maxMagnification
-            recolourIcons: root.recolourIcons
-            showBadges: root.showBadges
-            activeIndicators: root.activeIndicators
-            indicatorStyle: root.indicatorStyle
-            launchingStyle: root.launchingStyle
+            configNode: root.configNode
             position: root.position
-            isHorizontal: root.isHorizontal
             sourcePanel: root.source
             popouts: root.popouts
             listView: root.flickable
-            labelMode: root.labelMode
-            labelOpenedOnly: root.labelOpenedOnly
-            previewOnHover: root.previewOnHover
-            fixedLabelWidth: root.fixedLabelWidth
-            labelWidth: root.labelWidth
-            maxLabelWidth: root.maxLabelWidth
-            labelSize: root.labelSize
             animateOnLoad: root.startupAnimating
             spacing: root.spacing
             pointerActive: root.pointerActive
