@@ -46,7 +46,7 @@ QString KwinDesktopSettingsBackend::lockScreenWallpaper() const {
     KConfigGroup greeter = config->group(QStringLiteral("Greeter"));
     KConfigGroup wallpaper(&greeter, QStringLiteral("Wallpaper"));
     KConfigGroup image(&wallpaper, QStringLiteral("org.kde.image"));
-    KConfigGroup general(&image, QStringLiteral("General"));
+    const KConfigGroup general(&image, QStringLiteral("General"));
     QString path = general.readEntry(QStringLiteral("Image"), QString()).trimmed();
     if (path.startsWith(QStringLiteral("file://")))
         path = path.mid(7);
@@ -60,9 +60,9 @@ bool KwinDesktopSettingsBackend::setLockScreenWallpaper(const QString& path) {
     KConfigGroup wallpaper(&greeter, QStringLiteral("Wallpaper"));
     KConfigGroup image(&wallpaper, QStringLiteral("org.kde.image"));
     KConfigGroup general(&image, QStringLiteral("General"));
-    const QString url = path.isEmpty()
-                            ? QString()
-                            : (path.startsWith(QStringLiteral("file://")) ? path : QStringLiteral("file://") + path);
+    QString url = path;
+    if (!path.isEmpty() && !path.startsWith(QStringLiteral("file://")))
+        url = QStringLiteral("file://") + path;
     general.writeEntry(QStringLiteral("Image"), url, KConfigBase::Notify);
     return syncConfig(config);
 }

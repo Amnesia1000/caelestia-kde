@@ -93,7 +93,7 @@ int KwinShortcutsBackend::registerShortcut(const QString& name, const QString& d
     connect(shortcut, &GlobalShortcut::activated, this, [this, id] {
         notifyShortcutActivated(id);
     });
-    m_shortcuts.insert(id, RegisteredShortcut{ name, shortcut });
+    m_shortcuts.insert(id, RegisteredShortcut{ .name = name, .shortcut = shortcut });
     return id;
 }
 
