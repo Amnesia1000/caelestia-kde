@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Services.UPower
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.components.controls
 import qs.services
@@ -114,16 +115,16 @@ BarIcon {
             rowSpacing: 0
 
             Item {
-                implicitWidth: root.isHorizontal ? (Kwin.capsLock ? capslockIcon.implicitWidth : 0) : capslockIcon.implicitWidth
-                implicitHeight: root.isHorizontal ? capslockIcon.implicitHeight : (Kwin.capsLock ? capslockIcon.implicitHeight : 0)
+                implicitWidth: root.isHorizontal ? (DesktopPort.keyboard.capsLock ? capslockIcon.implicitWidth : 0) : capslockIcon.implicitWidth
+                implicitHeight: root.isHorizontal ? capslockIcon.implicitHeight : (DesktopPort.keyboard.capsLock ? capslockIcon.implicitHeight : 0)
 
                 MaterialIcon {
                     id: capslockIcon
 
                     anchors.centerIn: parent
 
-                    scale: Kwin.capsLock ? 1 : 0.5
-                    opacity: Kwin.capsLock ? 1 : 0
+                    scale: DesktopPort.keyboard.capsLock ? 1 : 0.5
+                    opacity: DesktopPort.keyboard.capsLock ? 1 : 0
 
                     text: "keyboard_capslock_badge"
                     fontScale: root.iconScale
@@ -154,19 +155,19 @@ BarIcon {
             }
 
             Item {
-                Layout.topMargin: !root.isHorizontal && Kwin.capsLock && Kwin.numLock ? Tokens.spacing.medium / 2 : 0
-                Layout.leftMargin: root.isHorizontal && Kwin.capsLock && Kwin.numLock ? Tokens.spacing.medium / 2 : 0
+                Layout.topMargin: !root.isHorizontal && DesktopPort.keyboard.capsLock && DesktopPort.keyboard.numLock ? Tokens.spacing.medium / 2 : 0
+                Layout.leftMargin: root.isHorizontal && DesktopPort.keyboard.capsLock && DesktopPort.keyboard.numLock ? Tokens.spacing.medium / 2 : 0
 
-                implicitWidth: root.isHorizontal ? (Kwin.numLock ? numlockIcon.implicitWidth : 0) : numlockIcon.implicitWidth
-                implicitHeight: root.isHorizontal ? numlockIcon.implicitHeight : (Kwin.numLock ? numlockIcon.implicitHeight : 0)
+                implicitWidth: root.isHorizontal ? (DesktopPort.keyboard.numLock ? numlockIcon.implicitWidth : 0) : numlockIcon.implicitWidth
+                implicitHeight: root.isHorizontal ? numlockIcon.implicitHeight : (DesktopPort.keyboard.numLock ? numlockIcon.implicitHeight : 0)
 
                 MaterialIcon {
                     id: numlockIcon
 
                     anchors.centerIn: parent
 
-                    scale: Kwin.numLock ? 1 : 0.5
-                    opacity: Kwin.numLock ? 1 : 0
+                    scale: DesktopPort.keyboard.numLock ? 1 : 0.5
+                    opacity: DesktopPort.keyboard.numLock ? 1 : 0
 
                     text: "looks_one"
                     fontScale: root.iconScale
@@ -234,7 +235,7 @@ BarIcon {
 
         StyledText {
             animate: true
-            text: Kwin.kbLayout
+            text: DesktopPort.keyboard.activeShortLabel
             color: root.colour
             font: Tokens.font.mono.builders.medium.scale(root.iconScale).build()
         }

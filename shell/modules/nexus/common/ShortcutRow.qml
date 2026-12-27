@@ -7,6 +7,7 @@ import QtQuick.Effects
 import Caelestia
 import Caelestia.Config
 import Caelestia.Services
+import Caelestia.Port
 import qs.components
 import qs.components.controls
 import qs.services
@@ -210,7 +211,7 @@ ConnectedRect {
                         }
 
                         Rectangle {
-                            property string partCollisionName: KeybindsModel.getKeyCollisionForPart(root.actionName, pillDelegate.modelData)
+                            property string partCollisionName: DesktopPort.shortcuts.getKeyCollisionForPart(root.actionName, pillDelegate.modelData)
 
                             visible: partCollisionName !== ""
                             Layout.preferredWidth: 8

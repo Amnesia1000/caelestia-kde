@@ -82,8 +82,27 @@ bool loadKeybindsOverrides(const QString& path, bool krohnkiteEnabled, QHash<QSt
 
 } // namespace
 
+static KeybindsModel* s_instance = nullptr;
+
+KeybindsModel* KeybindsModel::instance() {
+    return s_instance;
+}
+
+KeybindsModel* KeybindsModel::ensureInstance() {
+    if (!s_instance)
+        s_instance = new KeybindsModel;
+    return s_instance;
+}
+
+KeybindsModel* KeybindsModel::create(QQmlEngine*, QJSEngine*) {
+    KeybindsModel* const model = ensureInstance();
+    QQmlEngine::setObjectOwnership(model, QQmlEngine::CppOwnership);
+    return model;
+}
+
 KeybindsModel::KeybindsModel(QObject* parent)
     : QAbstractListModel(parent) {
+    s_instance = this;
 
     const QJsonObject defaults = caelestia::config::defaultKeybinds();
     m_defaults = defaults;
@@ -131,6 +150,11 @@ KeybindsModel::KeybindsModel(QObject* parent)
     if (shouldSave) {
         saveKeybinds();
     }
+}
+
+KeybindsModel::~KeybindsModel() {
+    if (s_instance == this)
+        s_instance = nullptr;
 }
 
 QVariantList KeybindsModel::keybinds() const {

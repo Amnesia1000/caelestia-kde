@@ -69,7 +69,7 @@ Scope {
     ]
 
     Component.onCompleted: {
-        let _ = KeybindsModel;
+        let _ = DesktopPort.shortcuts.keybinds;
         Logger.mark("shortcuts-ready");
     }
 
@@ -272,7 +272,7 @@ Scope {
         enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
         onPressed: {
             if (Windows.enabledHere())
-                Windows.start("default", 1, KeybindsModel.getKey(name), false);
+                Windows.start("default", 1, DesktopPort.shortcuts.getKey(name), false);
         }
     }
     // qmllint disable unresolved-type
@@ -283,7 +283,7 @@ Scope {
         enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
         onPressed: {
             if (Windows.enabledHere())
-                Windows.start("default", -1, KeybindsModel.getKey(name), false);
+                Windows.start("default", -1, DesktopPort.shortcuts.getKey(name), false);
         }
     }
     // qmllint disable unresolved-type
@@ -294,7 +294,7 @@ Scope {
         enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
         onPressed: {
             if (Windows.enabledHere())
-                Windows.start("currentApp", 1, KeybindsModel.getKey(name), false);
+                Windows.start("currentApp", 1, DesktopPort.shortcuts.getKey(name), false);
         }
     }
     // qmllint disable unresolved-type
@@ -305,7 +305,7 @@ Scope {
         enabled: GlobalConfig.tabSwitch.enabled || Screens.screens.some(s => GlobalConfig.forScreen(s.name).tabSwitch.enabled)
         onPressed: {
             if (Windows.enabledHere())
-                Windows.start("applications", 1, KeybindsModel.getKey(name), false);
+                Windows.start("applications", 1, DesktopPort.shortcuts.getKey(name), false);
         }
     }
     // qmllint disable unresolved-type
@@ -525,7 +525,7 @@ Scope {
             key: Config.general.krohnkiteEnabled ? modelData.key : ""
             onPressed: {
                 if (Config.general.krohnkiteEnabled)
-                    Quickshell.execDetached(["qdbus6", "org.kde.kglobalaccel", "/component/kwin", "org.kde.kglobalaccel.Component.invokeShortcut", modelData.action]);
+                    DesktopPort.shortcuts.activate(modelData.action);
             }
         }
     }

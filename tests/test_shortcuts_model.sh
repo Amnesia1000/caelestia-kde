@@ -9,8 +9,8 @@ QML="$REPO_ROOT/shell/modules/Shortcuts.qml"
 DEFAULTS="$REPO_ROOT/shell/plugin/src/Caelestia/Config/keybindsdefaults.hpp"
 
 # Repeater cannot be used here: Scope is not an Item, so the delegate objects
-# (Loaders registering Caelestia.GlobalShortcut) must be parented by an
-# Instantiator to stay alive. The two ids whose casing looks like a typo stay
+# (CustomShortcut instances registering through DesktopPort.shortcuts) must be
+# parented by an Instantiator to stay alive. The two ids whose casing looks like a typo stay
 # exactly as the krohnkite kwinscript registers them — krohnkite 0.9.9.2's
 # contents/ui/shortcuts.qml registers "KrohnkitegrowWidth" and "KrohnkitetoggleDock"
 # verbatim, so re-casing them to the repo catalogue's style would silently no-op.
@@ -38,8 +38,8 @@ test_the_table_drives_one_instantiator_delegate() {
 
     assert_eq "1" "$(printf '%s\n' "$qml" | grep -c 'delegate: CustomShortcut {')" \
         "exactly one CustomShortcut delegate should exist for the whole table"
-    assert_eq "1" "$(printf '%s\n' "$qml" | grep -c 'invokeShortcut')" \
-        "the qdbus invokeShortcut call should be built in exactly one place"
+    assert_eq "1" "$(printf '%s\n' "$qml" | grep -c 'DesktopPort.shortcuts.activate(modelData.action)')" \
+        "the shortcut activation should go through the desktop port in exactly one place"
     assert_eq "36" "$(printf '%s\n' "$qml" | grep -c 'name: "krohnkite')" \
         "krohnkite shortcut names should exist only as the 36 table entries"
 
@@ -111,6 +111,16 @@ test_the_table_stays_out_of_the_translation_system() {
         "every description should be marked for extraction instead"
     assert_file_contains "$QML" 'description: qsTr(modelData.description)' \
         "the delegate should translate the extracted source text"
+}
+
+test_shortcuts_go_through_the_desktop_port() {
+    local custom="$REPO_ROOT/shell/components/misc/CustomShortcut.qml"
+    assert_file_contains "$custom" 'DesktopPort.shortcuts.registerShortcut' \
+        "CustomShortcut should register through the shortcuts port"
+    assert_file_not_contains "$custom" 'Quickshell.Hyprland' \
+        "the KDE port must not keep the Hyprland shortcut branch"
+    assert_file_not_contains "$custom" 'HYPRLAND_INSTANCE_SIGNATURE' \
+        "or the Hyprland environment branch"
 }
 
 run_tests

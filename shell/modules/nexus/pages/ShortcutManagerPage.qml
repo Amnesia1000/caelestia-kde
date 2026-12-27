@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.Services
+import Caelestia.Port
 import qs.components
 import qs.components.controls
 import qs.services
@@ -35,7 +36,7 @@ PageBase {
     }
 
     function updateLists(): void {
-        let all = KeybindsModel.query("")
+        let all = DesktopPort.shortcuts.query("")
         let shell = []
         let apps = []
         let workspaces = []
@@ -95,7 +96,7 @@ PageBase {
                 updateLists()
             }
 
-            target: KeybindsModel
+            target: DesktopPort.shortcuts
         }
 
         Loader {
@@ -104,10 +105,10 @@ PageBase {
             active: false
             sourceComponent: KeyCaptureDialog {
                 onConfirm: (name, newKey) => {
-                    KeybindsModel.setKey(name, newKey)
+                    DesktopPort.shortcuts.setKey(name, newKey)
                 }
                 onClear: (name) => {
-                    KeybindsModel.setKey(name, "")
+                    DesktopPort.shortcuts.setKey(name, "")
                 }
                 onUnblocked: {
                     dialogLoader.active = false
@@ -172,8 +173,8 @@ PageBase {
                     isShell: true
 
                     onAddClicked: (target) => root.openCaptureDialog(modelData.name, modelData.bind, target)
-                    onKeybindEdited: (newKey) => KeybindsModel.setKey(modelData.name, newKey)
-                    onResetClicked: KeybindsModel.resetKey(modelData.name)
+                    onKeybindEdited: (newKey) => DesktopPort.shortcuts.setKey(modelData.name, newKey)
+                    onResetClicked: DesktopPort.shortcuts.resetKey(modelData.name)
                 }
             }
         }
@@ -197,8 +198,8 @@ PageBase {
                     isOverridden: modelData.isOverridden
 
                     onAddClicked: (target) => root.openCaptureDialog(modelData.name, modelData.bind, target)
-                    onKeybindEdited: (newKey) => KeybindsModel.setKey(modelData.name, newKey)
-                    onResetClicked: KeybindsModel.resetKey(modelData.name)
+                    onKeybindEdited: (newKey) => DesktopPort.shortcuts.setKey(modelData.name, newKey)
+                    onResetClicked: DesktopPort.shortcuts.resetKey(modelData.name)
                 }
             }
         }
@@ -222,8 +223,8 @@ PageBase {
                     isOverridden: modelData.isOverridden
 
                     onAddClicked: (target) => root.openCaptureDialog(modelData.name, modelData.bind, target)
-                    onKeybindEdited: (newKey) => KeybindsModel.setKey(modelData.name, newKey)
-                    onResetClicked: KeybindsModel.resetKey(modelData.name)
+                    onKeybindEdited: (newKey) => DesktopPort.shortcuts.setKey(modelData.name, newKey)
+                    onResetClicked: DesktopPort.shortcuts.resetKey(modelData.name)
                 }
             }
         }
@@ -247,8 +248,8 @@ PageBase {
                     isOverridden: modelData.isOverridden
 
                     onAddClicked: (target) => root.openCaptureDialog(modelData.name, modelData.bind, target)
-                    onKeybindEdited: (newKey) => KeybindsModel.setKey(modelData.name, newKey)
-                    onResetClicked: KeybindsModel.resetKey(modelData.name)
+                    onKeybindEdited: (newKey) => DesktopPort.shortcuts.setKey(modelData.name, newKey)
+                    onResetClicked: DesktopPort.shortcuts.resetKey(modelData.name)
                 }
             }
 

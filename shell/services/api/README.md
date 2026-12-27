@@ -111,8 +111,8 @@ Provides UI-level helpers for notifications, clipboard, emoji lookup, and keyboa
 - `toast`: `Backend.Toast`
 - `clipboard`: `Backend.ClipboardManager`
 - `emojis`: `Backend.EmojiDb`
-- `shortcuts`: `Backend.GlobalShortcutDispatcher`
-- `keyboard`: `Services.KbLayout`
+- `shortcuts`: `DesktopPort.shortcuts`
+- `keyboard`: `DesktopPort.keyboard`
 - `topBarLeft`: `ListModel`
 - `topBarMiddle`: `ListModel`
 - `topBarRight`: `ListModel`

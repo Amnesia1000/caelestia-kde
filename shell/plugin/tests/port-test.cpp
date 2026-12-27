@@ -425,6 +425,153 @@ public:
     void refreshWindows() override { ++refreshCalls; }
 };
 
+class FakeKeyboardBackend final : public KeyboardBackend {
+public:
+    QVariantList layoutList;
+    int activeIndexValue = -1;
+    bool capsValue = false;
+    bool numValue = false;
+    bool startedValue = false;
+    int startCalls = 0;
+    int refreshCalls = 0;
+    int switchCalls = 0;
+    int lastSwitch = -1;
+
+    QVariantList layouts() override { return layoutList; }
+
+    int activeIndex() override { return activeIndexValue; }
+
+    bool capsLock() override { return capsValue; }
+
+    bool numLock() override { return numValue; }
+
+    bool started() override { return startedValue; }
+
+    void start() override {
+        ++startCalls;
+        if (startedValue)
+            return;
+        startedValue = true;
+        notifyStartedChanged();
+    }
+
+    void refresh() override { ++refreshCalls; }
+
+    void switchTo(int index) override {
+        ++switchCalls;
+        lastSwitch = index;
+    }
+
+    void setLayouts(const QVariantList& items, int active) {
+        layoutList = items;
+        notifyLayoutsChanged();
+        if (activeIndexValue != active) {
+            activeIndexValue = active;
+            notifyActiveIndexChanged();
+        }
+    }
+
+    void setCaps(bool value) {
+        if (capsValue == value)
+            return;
+        capsValue = value;
+        notifyCapsLockChanged();
+    }
+
+    void setNum(bool value) {
+        if (numValue == value)
+            return;
+        numValue = value;
+        notifyNumLockChanged();
+    }
+};
+
+class FakeShortcutsBackend final : public ShortcutsBackend {
+public:
+    QVariantList keybindsValue;
+    bool initializedValue = true;
+    QVariantList queryValue;
+    QString getKeyValue;
+    QString collisionValue;
+    QString partCollisionValue;
+    QHash<int, QVariantMap> registered;
+    int nextId = 1;
+    int loadCalls = 0;
+    int setKeyCalls = 0;
+    int resetCalls = 0;
+    int registerCalls = 0;
+    int updateCalls = 0;
+    int unregisterCalls = 0;
+    int activateCalls = 0;
+    bool blockCalls = false;
+    bool lastBlocked = false;
+    QString lastSetName;
+    QString lastSetKey;
+    QString lastAction;
+
+    QVariantList keybinds() override { return keybindsValue; }
+
+    bool initialized() override { return initializedValue; }
+
+    void load() override { ++loadCalls; }
+
+    void setKey(const QString& name, const QString& key) override {
+        ++setKeyCalls;
+        lastSetName = name;
+        lastSetKey = key;
+    }
+
+    void resetKey(const QString&) override { ++resetCalls; }
+
+    QString getKey(const QString&) override { return getKeyValue; }
+
+    QVariantList query(const QString&, bool) override { return queryValue; }
+
+    QString getKeyCollision(const QString&) override { return collisionValue; }
+
+    QString getKeyCollisionForPart(const QString&, const QString&) override { return partCollisionValue; }
+
+    QString collisionForKey(const QString&) override { return collisionValue; }
+
+    int registerShortcut(const QString& name, const QString& description, const QString& key) override {
+        ++registerCalls;
+        const int id = nextId++;
+        registered.insert(id, QVariantMap{ { QStringLiteral("name"), name },
+                                  { QStringLiteral("description"), description }, { QStringLiteral("key"), key } });
+        return id;
+    }
+
+    void updateShortcut(int id, const QString& name, const QString& description, const QString& key) override {
+        ++updateCalls;
+        registered.insert(id, QVariantMap{ { QStringLiteral("name"), name },
+                                  { QStringLiteral("description"), description }, { QStringLiteral("key"), key } });
+    }
+
+    void unregisterShortcut(int id) override {
+        ++unregisterCalls;
+        registered.remove(id);
+    }
+
+    void activate(const QString& action) override {
+        ++activateCalls;
+        lastAction = action;
+    }
+
+    void blockGlobalShortcuts(bool blocked) override {
+        blockCalls = true;
+        lastBlocked = blocked;
+        notifyGlobalShortcutsBlockedChanged(blocked);
+    }
+
+    void fireActivated(int id) { notifyShortcutActivated(id); }
+
+    void fireKeybindsChanged() { notifyKeybindsChanged(); }
+
+    void fireLoaded() { notifyLoaded(); }
+
+    void fireInitializedChanged() { notifyInitializedChanged(); }
+};
+
 class PortTest : public QObject {
     Q_OBJECT
 
@@ -1137,6 +1284,153 @@ private slots:
 
         workspaces->createWorkspace(QStringLiteral("3"));
         QCOMPARE(fake->refreshCalls, 2);
+    }
+
+    void keyboardPortExposesLockStateAndLayouts() {
+        QTemporaryDir stateDir;
+        QVERIFY(stateDir.isValid());
+
+        auto keyboardBackend = std::make_unique<FakeKeyboardBackend>();
+        auto* fake = keyboardBackend.get();
+        fake->layoutList = {
+            QVariantMap{ { QStringLiteral("name"), QStringLiteral("us") },
+                { QStringLiteral("label"), QStringLiteral("English (US)") },
+                { QStringLiteral("token"), QStringLiteral("us") } },
+            QVariantMap{ { QStringLiteral("name"), QStringLiteral("de") },
+                { QStringLiteral("label"), QStringLiteral("German") },
+                { QStringLiteral("token"), QStringLiteral("de") } },
+        };
+        fake->activeIndexValue = 0;
+        fake->capsValue = true;
+
+        DesktopPort port(std::make_unique<FakeEffectsBackend>(), std::make_unique<FakeWorkspacesBackend>(),
+            std::make_unique<FakeMonitorsBackend>(), std::make_unique<FakeWindowsBackend>(),
+            std::make_unique<FakeShortcutsBackend>(), std::move(keyboardBackend), stateDir.path());
+        auto* keyboard = port.keyboard();
+        QVERIFY(keyboard);
+
+        QCOMPARE(keyboard->layouts().size(), 2);
+        QCOMPARE(keyboard->activeIndex(), 0);
+        QCOMPARE(keyboard->activeLabel(), QStringLiteral("English (US)"));
+        QCOMPARE(keyboard->activeShortLabel(), QStringLiteral("us"));
+        QVERIFY(keyboard->capsLock());
+        QVERIFY(!keyboard->numLock());
+        QVERIFY(!keyboard->started());
+
+        QSignalSpy startedSpy(keyboard, &KeyboardPort::startedChanged);
+        QSignalSpy layoutsSpy(keyboard, &KeyboardPort::layoutsChanged);
+        QSignalSpy activeSpy(keyboard, &KeyboardPort::activeIndexChanged);
+        QSignalSpy activeLayoutSpy(keyboard, &KeyboardPort::activeLayoutChanged);
+        QSignalSpy capsSpy(keyboard, &KeyboardPort::capsLockChanged);
+        QSignalSpy numSpy(keyboard, &KeyboardPort::numLockChanged);
+
+        keyboard->start();
+        QCOMPARE(fake->startCalls, 1);
+        QVERIFY(keyboard->started());
+        QCOMPARE(startedSpy.count(), 1);
+
+        keyboard->refresh();
+        QCOMPARE(fake->refreshCalls, 1);
+
+        fake->setLayouts(
+            {
+                QVariantMap{ { QStringLiteral("name"), QStringLiteral("fr") },
+                    { QStringLiteral("label"), QStringLiteral("French") },
+                    { QStringLiteral("token"), QStringLiteral("fr") } },
+            },
+            0);
+        QCOMPARE(layoutsSpy.count(), 1);
+        QCOMPARE(activeSpy.count(), 0);
+        QCOMPARE(activeLayoutSpy.count(), 1);
+        QCOMPARE(keyboard->activeLabel(), QStringLiteral("French"));
+        QCOMPARE(keyboard->activeShortLabel(), QStringLiteral("fr"));
+
+        keyboard->switchTo(0);
+        QCOMPARE(fake->switchCalls, 1);
+        QCOMPARE(fake->lastSwitch, 0);
+
+        fake->setCaps(false);
+        fake->setNum(true);
+        QCOMPARE(capsSpy.count(), 1);
+        QCOMPARE(numSpy.count(), 1);
+        QCOMPARE(keyboard->shortLabel(QStringLiteral("Deutschland"), QStringLiteral("de-DE")), QStringLiteral("deu"));
+        QCOMPARE(keyboard->shortLabel(QStringLiteral("English (US)"), QStringLiteral("us")), QStringLiteral("us"));
+    }
+
+    void shortcutsPortExposesBindingsAndRegistrations() {
+        QTemporaryDir stateDir;
+        QVERIFY(stateDir.isValid());
+
+        auto shortcutsBackend = std::make_unique<FakeShortcutsBackend>();
+        auto* fake = shortcutsBackend.get();
+        fake->keybindsValue = { QVariantMap{ { QStringLiteral("name"), QStringLiteral("launcher") },
+            { QStringLiteral("bind"), QStringLiteral("Meta+Space") } } };
+        fake->queryValue = fake->keybindsValue;
+        fake->getKeyValue = QStringLiteral("Meta+Space");
+        fake->collisionValue = QStringLiteral("KWin - Existing");
+        fake->partCollisionValue = QStringLiteral("Existing");
+        fake->initializedValue = true;
+
+        DesktopPort port(std::make_unique<FakeEffectsBackend>(), std::make_unique<FakeWorkspacesBackend>(),
+            std::make_unique<FakeMonitorsBackend>(), std::make_unique<FakeWindowsBackend>(),
+            std::move(shortcutsBackend), std::make_unique<FakeKeyboardBackend>(), stateDir.path());
+        auto* shortcuts = port.shortcuts();
+        QVERIFY(shortcuts);
+
+        QCOMPARE(shortcuts->keybinds().size(), 1);
+        QVERIFY(shortcuts->initialized());
+        QCOMPARE(shortcuts->getKey(QStringLiteral("launcher")), QStringLiteral("Meta+Space"));
+        QCOMPARE(shortcuts->query(QString(), true).size(), 1);
+        QCOMPARE(shortcuts->getKeyCollision(QStringLiteral("launcher")), QStringLiteral("KWin - Existing"));
+        QCOMPARE(shortcuts->getKeyCollisionForPart(QStringLiteral("launcher"), QStringLiteral("Meta")),
+            QStringLiteral("Existing"));
+        QCOMPARE(shortcuts->collisionForKey(QStringLiteral("Meta+Space")), QStringLiteral("KWin - Existing"));
+
+        QSignalSpy keybindsSpy(shortcuts, &ShortcutsPort::keybindsChanged);
+        QSignalSpy initializedSpy(shortcuts, &ShortcutsPort::initializedChanged);
+        QSignalSpy loadedSpy(shortcuts, &ShortcutsPort::loaded);
+        QSignalSpy activatedSpy(shortcuts, &ShortcutsPort::shortcutActivated);
+        QSignalSpy blockedSpy(shortcuts, &ShortcutsPort::globalShortcutsBlockedChanged);
+
+        shortcuts->load();
+        QCOMPARE(fake->loadCalls, 1);
+        fake->fireLoaded();
+        fake->fireKeybindsChanged();
+        fake->fireInitializedChanged();
+        QCOMPARE(loadedSpy.count(), 1);
+        QCOMPARE(keybindsSpy.count(), 1);
+        QCOMPARE(initializedSpy.count(), 1);
+
+        shortcuts->setKey(QStringLiteral("launcher"), QStringLiteral("Meta+K"));
+        QCOMPARE(fake->lastSetName, QStringLiteral("launcher"));
+        QCOMPARE(fake->lastSetKey, QStringLiteral("Meta+K"));
+        shortcuts->resetKey(QStringLiteral("launcher"));
+        QCOMPARE(fake->resetCalls, 1);
+
+        const int id = shortcuts->registerShortcut(
+            QStringLiteral("demo"), QStringLiteral("Demo shortcut"), QStringLiteral("Meta+D"));
+        QCOMPARE(fake->registerCalls, 1);
+        QVERIFY(fake->registered.contains(id));
+        QCOMPARE(fake->registered.value(id).value(QStringLiteral("key")).toString(), QStringLiteral("Meta+D"));
+        shortcuts->updateShortcut(id, QStringLiteral("demo2"), QStringLiteral("Demo 2"), QStringLiteral("Meta+E"));
+        QCOMPARE(fake->updateCalls, 1);
+        QCOMPARE(fake->registered.value(id).value(QStringLiteral("name")).toString(), QStringLiteral("demo2"));
+        fake->fireActivated(id);
+        QCOMPARE(activatedSpy.count(), 1);
+        QCOMPARE(activatedSpy.takeFirst().at(0).toInt(), id);
+        shortcuts->unregisterShortcut(id);
+        QCOMPARE(fake->unregisterCalls, 1);
+        QVERIFY(!fake->registered.contains(id));
+
+        shortcuts->activate(QStringLiteral("KrohnkiteFocusUp"));
+        QCOMPARE(fake->activateCalls, 1);
+        QCOMPARE(fake->lastAction, QStringLiteral("KrohnkiteFocusUp"));
+
+        shortcuts->blockGlobalShortcuts(true);
+        QVERIFY(fake->blockCalls);
+        QVERIFY(fake->lastBlocked);
+        QCOMPARE(blockedSpy.count(), 1);
+        QCOMPARE(blockedSpy.takeFirst().at(0).toBool(), true);
     }
 };
 

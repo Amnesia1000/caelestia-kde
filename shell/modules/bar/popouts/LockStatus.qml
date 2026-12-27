@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.services
 
@@ -43,14 +44,14 @@ ColumnLayout {
             StyledText {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
-                text: Kwin.capsLock ? qsTr("Caps Lock enabled") : qsTr("Caps Lock disabled")
+                text: DesktopPort.keyboard.capsLock ? qsTr("Caps Lock enabled") : qsTr("Caps Lock disabled")
                 font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
             }
 
             StyledText {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
-                text: Kwin.numLock ? qsTr("Num Lock enabled") : qsTr("Num Lock disabled")
+                text: DesktopPort.keyboard.numLock ? qsTr("Num Lock enabled") : qsTr("Num Lock disabled")
                 font.pointSize: Tokens.font.body.medium.pointSize * root.fontScale
             }
         }

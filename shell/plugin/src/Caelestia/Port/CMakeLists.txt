@@ -7,10 +7,18 @@ qml_module(caelestia-port
         desktopport.hpp
         effectsbackend.cpp
         effectsbackend.hpp
+        keyboardbackend.cpp
+        keyboardbackend.hpp
+        keyboardport.cpp
+        keyboardport.hpp
         monitorsbackend.cpp
         monitorsbackend.hpp
         monitorsport.cpp
         monitorsport.hpp
+        shortcutsbackend.cpp
+        shortcutsbackend.hpp
+        shortcutsport.cpp
+        shortcutsport.hpp
         windowsbackend.cpp
         windowsbackend.hpp
         windowsport.cpp
@@ -23,6 +31,7 @@ qml_module(caelestia-port
         Qt::DBus
         Qt::Gui
         KF6::ConfigCore
+        KF6::GuiAddons
         caelestia-services
 )
 

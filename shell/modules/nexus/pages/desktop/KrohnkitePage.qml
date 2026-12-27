@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Caelestia
 import Caelestia.Config
+import Caelestia.Port
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -156,7 +157,7 @@ PageBase {
                 let layoutName = root.layoutValues[root.layoutItems.indexOf(item)];
                 GlobalConfig.general.krohnkiteLastLayout = layoutName;
                 GlobalConfig.save();
-                Quickshell.execDetached(["qdbus6", "org.kde.kglobalaccel", "/component/kwin", "org.kde.kglobalaccel.Component.invokeShortcut", "Krohnkite" + layoutName + "Layout"]);
+                DesktopPort.shortcuts.activate("Krohnkite" + layoutName + "Layout");
             }
         }
 

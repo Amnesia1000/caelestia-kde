@@ -15,6 +15,8 @@ How a key sequence reaches a Caelestia action, and what happens when KDE already
   (tracks stolen keys)             (loads user settings)
 ```
 
+- `DesktopPort.shortcuts` is the QML-facing shortcuts noun; QML never imports Hyprland or shells out to `qdbus6` for shortcut registration, activation, or keybind access.
+- `KwinShortcutsBackend` adapts `GlobalShortcut`, `GlobalShortcutDispatcher`, `KeybindsModel`, and `kglobalaccel`.
 - `GlobalShortcut` registers one shortcut.
 - `GlobalShortcutDispatcher` owns the collision index.
 - `KeybindsModel` loads defaults, applies user overrides, and feeds the Nexus list.

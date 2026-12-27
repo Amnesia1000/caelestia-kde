@@ -28,11 +28,11 @@ Singleton {
     readonly property var toplevels: ({ values: root.windowList })
     readonly property var activeToplevel: root.activeWindow
     readonly property var focusedWorkspace: ({ id: root.activeWsId, name: root.activeWsId.toString() })
-    readonly property bool capsLock: CUtils.capsLock
-    readonly property bool numLock: CUtils.numLock
+    readonly property bool capsLock: DesktopPort.keyboard.capsLock
+    readonly property bool numLock: DesktopPort.keyboard.numLock
     readonly property string defaultKbLayout: ""
-    readonly property string kbLayoutFull: KbLayout.activeLabel
-    readonly property string kbLayout: KbLayout.activeShortLabel
+    readonly property string kbLayoutFull: DesktopPort.keyboard.activeLabel
+    readonly property string kbLayout: DesktopPort.keyboard.activeShortLabel
     readonly property string screenNames: Quickshell.screens.map(s => s.name).join(",")
     property bool hadKeyboard: false
     readonly property var monitors: DesktopPort.monitors.list

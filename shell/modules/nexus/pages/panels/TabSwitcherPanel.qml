@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Caelestia.Config
 import Caelestia.Services
+import Caelestia.Port
 import qs.components
 import qs.components.controls
 import qs.services
@@ -15,10 +16,10 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    property string switcherKeybind: KeybindsModel.getKey("windowSwitcher")
-    property string switcherReverseKeybind: KeybindsModel.getKey("windowSwitcherReverse")
-    property string currentAppKeybind: KeybindsModel.getKey("windowSwitcherCurrentApp")
-    property string applicationsKeybind: KeybindsModel.getKey("windowSwitcherApplications")
+    property string switcherKeybind: DesktopPort.shortcuts.getKey("windowSwitcher")
+    property string switcherReverseKeybind: DesktopPort.shortcuts.getKey("windowSwitcherReverse")
+    property string currentAppKeybind: DesktopPort.shortcuts.getKey("windowSwitcherCurrentApp")
+    property string applicationsKeybind: DesktopPort.shortcuts.getKey("windowSwitcherApplications")
     readonly property bool isSwitcherOverridden: root.switcherKeybind !== "Alt+Tab"
     readonly property bool isSwitcherReverseOverridden: root.switcherReverseKeybind !== "Alt+Shift+Tab"
 
@@ -148,13 +149,13 @@ PageBase {
 
         Connections {
             function onKeybindsChanged(): void {
-                root.switcherKeybind = KeybindsModel.getKey("windowSwitcher");
-                root.switcherReverseKeybind = KeybindsModel.getKey("windowSwitcherReverse");
-                root.currentAppKeybind = KeybindsModel.getKey("windowSwitcherCurrentApp");
-                root.applicationsKeybind = KeybindsModel.getKey("windowSwitcherApplications");
+                root.switcherKeybind = DesktopPort.shortcuts.getKey("windowSwitcher");
+                root.switcherReverseKeybind = DesktopPort.shortcuts.getKey("windowSwitcherReverse");
+                root.currentAppKeybind = DesktopPort.shortcuts.getKey("windowSwitcherCurrentApp");
+                root.applicationsKeybind = DesktopPort.shortcuts.getKey("windowSwitcherApplications");
             }
 
-            target: KeybindsModel
+            target: DesktopPort.shortcuts
         }
 
         Loader {
@@ -163,10 +164,10 @@ PageBase {
             active: false
             sourceComponent: KeyCaptureDialog {
                 onConfirm: (name, newKey) => {
-                    KeybindsModel.setKey(name, newKey);
+                    DesktopPort.shortcuts.setKey(name, newKey);
                 }
                 onClear: (name) => {
-                    KeybindsModel.setKey(name, "");
+                    DesktopPort.shortcuts.setKey(name, "");
                 }
                 onUnblocked: {
                     dialogLoader.active = false;
@@ -202,8 +203,8 @@ PageBase {
                 isOverridden: root.isSwitcherOverridden
                 isShell: true
                 onAddClicked: target => root.openCaptureDialog("windowSwitcher", root.switcherKeybind, target)
-                onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcher", newKey)
-                onResetClicked: KeybindsModel.resetKey("windowSwitcher")
+                onKeybindEdited: newKey => DesktopPort.shortcuts.setKey("windowSwitcher", newKey)
+                onResetClicked: DesktopPort.shortcuts.resetKey("windowSwitcher")
             }
 
             ShortcutRow {
@@ -214,8 +215,8 @@ PageBase {
                 isOverridden: root.isSwitcherReverseOverridden
                 isShell: true
                 onAddClicked: target => root.openCaptureDialog("windowSwitcherReverse", root.switcherReverseKeybind, target)
-                onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcherReverse", newKey)
-                onResetClicked: KeybindsModel.resetKey("windowSwitcherReverse")
+                onKeybindEdited: newKey => DesktopPort.shortcuts.setKey("windowSwitcherReverse", newKey)
+                onResetClicked: DesktopPort.shortcuts.resetKey("windowSwitcherReverse")
             }
 
             ShortcutRow {
@@ -226,8 +227,8 @@ PageBase {
                 isOverridden: keybind !== ""
                 isShell: true
                 onAddClicked: target => root.openCaptureDialog("windowSwitcherCurrentApp", root.currentAppKeybind, target)
-                onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcherCurrentApp", newKey)
-                onResetClicked: KeybindsModel.resetKey("windowSwitcherCurrentApp")
+                onKeybindEdited: newKey => DesktopPort.shortcuts.setKey("windowSwitcherCurrentApp", newKey)
+                onResetClicked: DesktopPort.shortcuts.resetKey("windowSwitcherCurrentApp")
             }
 
             ShortcutRow {
@@ -238,8 +239,8 @@ PageBase {
                 isOverridden: keybind !== ""
                 isShell: true
                 onAddClicked: target => root.openCaptureDialog("windowSwitcherApplications", root.applicationsKeybind, target)
-                onKeybindEdited: newKey => KeybindsModel.setKey("windowSwitcherApplications", newKey)
-                onResetClicked: KeybindsModel.resetKey("windowSwitcherApplications")
+                onKeybindEdited: newKey => DesktopPort.shortcuts.setKey("windowSwitcherApplications", newKey)
+                onResetClicked: DesktopPort.shortcuts.resetKey("windowSwitcherApplications")
             }
         }
 
