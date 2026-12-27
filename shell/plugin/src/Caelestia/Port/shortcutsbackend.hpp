@@ -5,9 +5,10 @@
 #include <QString>
 #include <QVariantList>
 
+class GlobalShortcut;
+
 namespace caelestia::services {
 
-class GlobalShortcut;
 class KeybindsModel;
 
 } // namespace caelestia::services
@@ -87,7 +88,7 @@ public:
 private:
     struct RegisteredShortcut {
         QString name;
-        caelestia::services::GlobalShortcut* shortcut = nullptr;
+        GlobalShortcut* shortcut = nullptr;
     };
 
     caelestia::services::KeybindsModel* keybindsModel();

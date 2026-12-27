@@ -1,15 +1,16 @@
 #include "compositorbackend.hpp"
 
+#include <qdbusconnection.h>
+#include <qdbusmessage.h>
+#include <qdbuspendingcall.h>
+#include <qdir.h>
+#include <qfileinfo.h>
+#include <qsavefile.h>
+#include <qvariant.h>
+
 #include <KConfig>
 #include <KConfigGroup>
 #include <KSharedConfig>
-#include <QDBusConnection>
-#include <QDBusMessage>
-#include <QDBusPendingCallWatcher>
-#include <QDir>
-#include <QFileInfo>
-#include <QSaveFile>
-#include <QVariant>
 
 #include "kconfigsync.hpp"
 
@@ -108,7 +109,8 @@ void KwinCompositorBackend::refreshEffects() {
 
     const QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
         QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"), QStringLiteral("loadedEffects"));
-    auto* watcher = new QDBusPendingCallWatcher(bus.asyncCall(message, kDBusTimeoutMs), this);
+    // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
+    const auto* const watcher = new QDBusPendingCallWatcher(bus.asyncCall(message, kDBusTimeoutMs), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* call) {
         call->deleteLater();
         const QDBusMessage reply = call->reply();
@@ -135,13 +137,13 @@ bool KwinCompositorBackend::reconfigure() {
 }
 
 bool KwinCompositorBackend::betterBlurDxEnabled() const {
-    auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
     return config->group(QStringLiteral("Plugins")).readEntry(QStringLiteral("better_blur_dxEnabled"), false);
 }
 
 bool KwinCompositorBackend::setMagicLampEnabled(bool enabled) {
-    auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
     KConfigGroup plugins = config->group(QStringLiteral("Plugins"));
     plugins.writeEntry(QStringLiteral("magiclampEnabled"), enabled, KConfigBase::Notify);
@@ -160,7 +162,7 @@ bool KwinCompositorBackend::setMagicLampEnabled(bool enabled) {
 }
 
 bool KwinCompositorBackend::setTabBoxHighlightWindows(bool enabled) {
-    auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
     KConfigGroup tabBox = config->group(QStringLiteral("TabBox"));
     tabBox.writeEntry(QStringLiteral("HighlightWindows"), enabled, KConfigBase::Notify);
@@ -170,7 +172,7 @@ bool KwinCompositorBackend::setTabBoxHighlightWindows(bool enabled) {
 }
 
 bool KwinCompositorBackend::setTabBoxCurrentDesktopOnly(bool enabled) {
-    auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
     KConfigGroup tabBox = config->group(QStringLiteral("TabBox"));
     tabBox.writeEntry(QStringLiteral("DesktopMode"), enabled ? 1 : 0, KConfigBase::Notify);
@@ -180,7 +182,7 @@ bool KwinCompositorBackend::setTabBoxCurrentDesktopOnly(bool enabled) {
 }
 
 bool KwinCompositorBackend::setTabBoxAllScreens(bool enabled) {
-    auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
     KConfigGroup tabBox = config->group(QStringLiteral("TabBox"));
     tabBox.writeEntry(QStringLiteral("MultiScreenMode"), enabled ? 0 : 1, KConfigBase::Notify);
@@ -190,7 +192,7 @@ bool KwinCompositorBackend::setTabBoxAllScreens(bool enabled) {
 }
 
 bool KwinCompositorBackend::setTabBoxShowMinimized(bool enabled) {
-    auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
     KConfigGroup tabBox = config->group(QStringLiteral("TabBox"));
     tabBox.writeEntry(QStringLiteral("MinMode"), enabled ? 0 : 1, KConfigBase::Notify);
@@ -214,7 +216,8 @@ bool KwinCompositorBackend::runScript(const QString& path, const QString& body) 
     QDBusMessage load = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Scripting"),
         QStringLiteral("org.kde.kwin.Scripting"), QStringLiteral("loadScript"));
     load << path;
-    auto* watcher = new QDBusPendingCallWatcher(bus.asyncCall(load, kDBusTimeoutMs), this);
+    // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
+    const auto* const watcher = new QDBusPendingCallWatcher(bus.asyncCall(load, kDBusTimeoutMs), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* call) {
         call->deleteLater();
         if (call->reply().type() != QDBusMessage::ReplyMessage) {
@@ -224,8 +227,9 @@ bool KwinCompositorBackend::runScript(const QString& path, const QString& body) 
 
         const QDBusMessage start = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
             QStringLiteral("/Scripting"), QStringLiteral("org.kde.kwin.Scripting"), QStringLiteral("start"));
-        auto* startWatcher =
-            new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(start, kDBusTimeoutMs), this);
+        const QDBusPendingCall startCall = QDBusConnection::sessionBus().asyncCall(start, kDBusTimeoutMs);
+        // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
+        const auto* const startWatcher = new QDBusPendingCallWatcher(startCall, this);
         connect(startWatcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* call) {
             call->deleteLater();
             notifyScriptFinished(call->reply().type() == QDBusMessage::ReplyMessage);

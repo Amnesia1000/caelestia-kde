@@ -1,17 +1,17 @@
 #include "keyboardport.hpp"
 
-#include <QRegularExpression>
+#include <qregularexpression.h>
 
 namespace caelestia::port {
 
 KeyboardPort::KeyboardPort(std::unique_ptr<KeyboardBackend> backend, QObject* parent)
     : QObject(parent)
     , m_backend(std::move(backend)) {
-    connect(m_backend.get(), &KeyboardBackend::layoutsChanged, this, [this]() {
+    connect(m_backend.get(), &KeyboardBackend::layoutsChanged, this, [this] {
         Q_EMIT layoutsChanged();
         Q_EMIT activeLayoutChanged();
     });
-    connect(m_backend.get(), &KeyboardBackend::activeIndexChanged, this, [this]() {
+    connect(m_backend.get(), &KeyboardBackend::activeIndexChanged, this, [this] {
         Q_EMIT activeIndexChanged();
         Q_EMIT activeLayoutChanged();
     });
@@ -71,11 +71,12 @@ void KeyboardPort::switchTo(int index) {
     m_backend->switchTo(index);
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static): QML invokable on the port instance
 QString KeyboardPort::shortLabel(const QString& label, const QString& token) const {
-    static const QRegularExpression alphaToken(
+    static const QRegularExpression s_alphaToken(
         QStringLiteral("^[a-z]{2,3}$"), QRegularExpression::CaseInsensitiveOption);
     const QString normalizedToken = token.trimmed();
-    if (alphaToken.match(normalizedToken).hasMatch())
+    if (s_alphaToken.match(normalizedToken).hasMatch())
         return normalizedToken.toLower();
 
     QString source = label.isEmpty() ? normalizedToken : label;

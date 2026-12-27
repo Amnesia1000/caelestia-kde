@@ -1,8 +1,8 @@
 #include "shortcutsbackend.hpp"
 
-#include <QDBusConnection>
-#include <QDBusMessage>
-#include <QDBusPendingCallWatcher>
+#include <qdbusconnection.h>
+#include <qdbusmessage.h>
+#include <qdbuspendingcall.h>
 
 #include "globalshortcut.hpp"
 #include "keybindsmodel.hpp"
@@ -18,13 +18,13 @@ caelestia::services::KeybindsModel* KwinShortcutsBackend::keybindsModel() {
     auto* model = caelestia::services::KeybindsModel::ensureInstance();
     if (!m_modelConnected) {
         m_modelConnected = true;
-        connect(model, &caelestia::services::KeybindsModel::keybindsChanged, this, [this]() {
+        connect(model, &caelestia::services::KeybindsModel::keybindsChanged, this, [this] {
             notifyKeybindsChanged();
         });
-        connect(model, &caelestia::services::KeybindsModel::initializedChanged, this, [this]() {
+        connect(model, &caelestia::services::KeybindsModel::initializedChanged, this, [this] {
             notifyInitializedChanged();
         });
-        connect(model, &caelestia::services::KeybindsModel::loaded, this, [this]() {
+        connect(model, &caelestia::services::KeybindsModel::loaded, this, [this] {
             notifyLoaded();
         });
     }
@@ -68,7 +68,7 @@ QString KwinShortcutsBackend::getKeyCollisionForPart(const QString& actionName, 
 }
 
 QString KwinShortcutsBackend::collisionForKey(const QString& portableKeyString) {
-    return caelestia::services::GlobalShortcutDispatcher::instance()->collisionForKey(portableKeyString);
+    return GlobalShortcutDispatcher::instance()->collisionForKey(portableKeyString);
 }
 
 void KwinShortcutsBackend::removeShortcutByName(const QString& name) {
@@ -77,7 +77,7 @@ void KwinShortcutsBackend::removeShortcutByName(const QString& name) {
             ++it;
             continue;
         }
-        auto* shortcut = it.value().shortcut;
+        const auto* const shortcut = it.value().shortcut;
         it = m_shortcuts.erase(it);
         delete shortcut;
     }
@@ -86,11 +86,11 @@ void KwinShortcutsBackend::removeShortcutByName(const QString& name) {
 int KwinShortcutsBackend::registerShortcut(const QString& name, const QString& description, const QString& key) {
     removeShortcutByName(name);
     const int id = m_nextShortcutId++;
-    auto* shortcut = new caelestia::services::GlobalShortcut(this);
+    auto* shortcut = new GlobalShortcut(this);
     shortcut->setName(name);
     shortcut->setDescription(description);
     shortcut->setKey(key);
-    connect(shortcut, &caelestia::services::GlobalShortcut::activated, this, [this, id]() {
+    connect(shortcut, &GlobalShortcut::activated, this, [this, id] {
         notifyShortcutActivated(id);
     });
     m_shortcuts.insert(id, RegisteredShortcut{ name, shortcut });
@@ -120,7 +120,7 @@ void KwinShortcutsBackend::unregisterShortcut(int id) {
     const auto it = m_shortcuts.find(id);
     if (it == m_shortcuts.end())
         return;
-    auto* shortcut = it.value().shortcut;
+    const auto* const shortcut = it.value().shortcut;
     m_shortcuts.erase(it);
     delete shortcut;
 }
@@ -144,7 +144,8 @@ void KwinShortcutsBackend::blockGlobalShortcuts(bool blocked) {
         QDBusMessage::createMethodCall(QStringLiteral("org.kde.kglobalaccel"), QStringLiteral("/kglobalaccel"),
             QStringLiteral("org.kde.KGlobalAccel"), QStringLiteral("blockGlobalShortcuts"));
     message << blocked;
-    auto* watcher = new QDBusPendingCallWatcher(bus.asyncCall(message, 3000), this);
+    // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
+    const auto* const watcher = new QDBusPendingCallWatcher(bus.asyncCall(message, 3000), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, blocked](QDBusPendingCallWatcher* call) {
         call->deleteLater();
         notifyGlobalShortcutsBlockedChanged(blocked);

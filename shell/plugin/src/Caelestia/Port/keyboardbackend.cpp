@@ -1,11 +1,13 @@
 #include "keyboardbackend.hpp"
 
+#include <qdbusargument.h>
+#include <qdbusconnection.h>
+#include <qdbusmessage.h>
+#include <qdbuspendingcall.h>
+#include <qvariant.h>
+#include <qvariantmap.h>
+
 #include <KModifierKeyInfo>
-#include <QDBusArgument>
-#include <QDBusConnection>
-#include <QDBusMessage>
-#include <QDBusPendingCallWatcher>
-#include <QVariantMap>
 
 namespace caelestia::port {
 
@@ -18,7 +20,7 @@ QVariantList parseLayouts(const QVariant& value) {
     if (!value.canConvert<QDBusArgument>())
         return result;
 
-    QDBusArgument argument = value.value<QDBusArgument>();
+    auto argument = value.value<QDBusArgument>();
     argument.beginArray();
     while (!argument.atEnd()) {
         QString name;
@@ -27,9 +29,11 @@ QVariantList parseLayouts(const QVariant& value) {
         argument.beginStructure();
         argument >> name >> label >> token;
         argument.endStructure();
-        result.append(
-            QVariantMap{ { QStringLiteral("name"), name }, { QStringLiteral("label"), label.isEmpty() ? name : label },
-                { QStringLiteral("token"), token.isEmpty() ? name : token } });
+        result.append(QVariantMap{
+            { QStringLiteral("name"), name },
+            { QStringLiteral("label"), label.isEmpty() ? name : label },
+            { QStringLiteral("token"), token.isEmpty() ? name : token },
+        });
     }
     argument.endArray();
     return result;
@@ -39,7 +43,7 @@ QVariantList parseLayouts(const QVariant& value) {
 
 KwinKeyboardBackend::KwinKeyboardBackend(QObject* parent)
     : KeyboardBackend(parent) {
-    const QDBusConnection bus = QDBusConnection::sessionBus();
+    QDBusConnection bus = QDBusConnection::sessionBus();
     if (!bus.isConnected())
         return;
     bus.connect(QStringLiteral("org.kde.keyboard"), QStringLiteral("/Layouts"),
@@ -113,7 +117,8 @@ void KwinKeyboardBackend::switchTo(int index) {
     QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.keyboard"),
         QStringLiteral("/Layouts"), QStringLiteral("org.kde.KeyboardLayouts"), QStringLiteral("setLayout"));
     message << static_cast<uint>(index);
-    auto* watcher = new QDBusPendingCallWatcher(bus.asyncCall(message, kKeyboardCallTimeout), this);
+    // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
+    const auto* const watcher = new QDBusPendingCallWatcher(bus.asyncCall(message, kKeyboardCallTimeout), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* call) {
         call->deleteLater();
         requestActiveLayout();
@@ -134,9 +139,10 @@ void KwinKeyboardBackend::requestLayouts() {
     if (!bus.isConnected())
         return;
 
-    QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.keyboard"),
+    const QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.keyboard"),
         QStringLiteral("/Layouts"), QStringLiteral("org.kde.KeyboardLayouts"), QStringLiteral("getLayoutsList"));
-    auto* watcher = new QDBusPendingCallWatcher(bus.asyncCall(message, kKeyboardCallTimeout), this);
+    // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
+    const auto* const watcher = new QDBusPendingCallWatcher(bus.asyncCall(message, kKeyboardCallTimeout), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* call) {
         call->deleteLater();
         const QDBusMessage reply = call->reply();
@@ -156,9 +162,10 @@ void KwinKeyboardBackend::requestActiveLayout() {
     if (!bus.isConnected())
         return;
 
-    QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.keyboard"),
+    const QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.keyboard"),
         QStringLiteral("/Layouts"), QStringLiteral("org.kde.KeyboardLayouts"), QStringLiteral("getLayout"));
-    auto* watcher = new QDBusPendingCallWatcher(bus.asyncCall(message, kKeyboardCallTimeout), this);
+    // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
+    const auto* const watcher = new QDBusPendingCallWatcher(bus.asyncCall(message, kKeyboardCallTimeout), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* call) {
         call->deleteLater();
         const QDBusMessage reply = call->reply();

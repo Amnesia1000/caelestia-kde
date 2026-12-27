@@ -1,12 +1,13 @@
 #include "desktopsettingsbackend.hpp"
 
+#include <qdbusconnection.h>
+#include <qdbusmessage.h>
+#include <qjsonarray.h>
+#include <qjsondocument.h>
+
 #include <KConfig>
 #include <KConfigGroup>
 #include <KSharedConfig>
-#include <QDBusConnection>
-#include <QDBusMessage>
-#include <QJsonArray>
-#include <QJsonDocument>
 
 #include "kconfigsync.hpp"
 
@@ -15,7 +16,7 @@ namespace caelestia::port {
 namespace {
 
 KSharedConfig::Ptr openConfig(const QString& file) {
-    auto config = KSharedConfig::openConfig(file, KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(file, KConfig::NoGlobals);
     config->reparseConfiguration();
     return config;
 }
@@ -28,12 +29,12 @@ KwinDesktopSettingsBackend::KwinDesktopSettingsBackend(QObject* parent)
 KwinDesktopSettingsBackend::~KwinDesktopSettingsBackend() = default;
 
 QString KwinDesktopSettingsBackend::lockScreenDisplay() const {
-    auto config = openConfig(QStringLiteral("kscreenlockerrc"));
+    const auto config = openConfig(QStringLiteral("kscreenlockerrc"));
     return config->group(QStringLiteral("Greeter")).readEntry(QStringLiteral("LockScreenDisplay"), QString()).trimmed();
 }
 
 bool KwinDesktopSettingsBackend::setLockScreenDisplay(const QString& value) {
-    auto config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"), KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
     KConfigGroup greeter = config->group(QStringLiteral("Greeter"));
     greeter.writeEntry(QStringLiteral("LockScreenDisplay"), value, KConfigBase::Notify);
@@ -41,7 +42,7 @@ bool KwinDesktopSettingsBackend::setLockScreenDisplay(const QString& value) {
 }
 
 QString KwinDesktopSettingsBackend::lockScreenWallpaper() const {
-    auto config = openConfig(QStringLiteral("kscreenlockerrc"));
+    const auto config = openConfig(QStringLiteral("kscreenlockerrc"));
     KConfigGroup greeter = config->group(QStringLiteral("Greeter"));
     KConfigGroup wallpaper(&greeter, QStringLiteral("Wallpaper"));
     KConfigGroup image(&wallpaper, QStringLiteral("org.kde.image"));
@@ -53,7 +54,7 @@ QString KwinDesktopSettingsBackend::lockScreenWallpaper() const {
 }
 
 bool KwinDesktopSettingsBackend::setLockScreenWallpaper(const QString& path) {
-    auto config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"), KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
     KConfigGroup greeter = config->group(QStringLiteral("Greeter"));
     KConfigGroup wallpaper(&greeter, QStringLiteral("Wallpaper"));
@@ -67,7 +68,7 @@ bool KwinDesktopSettingsBackend::setLockScreenWallpaper(const QString& path) {
 }
 
 bool KwinDesktopSettingsBackend::setFaceAuthEnabled(bool enabled) {
-    auto config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"), KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
     KConfigGroup authenticators = config->group(QStringLiteral("Authenticators"));
     authenticators.writeEntry(QStringLiteral("Face"), enabled, KConfigBase::Notify);
@@ -75,16 +76,17 @@ bool KwinDesktopSettingsBackend::setFaceAuthEnabled(bool enabled) {
 }
 
 QString KwinDesktopSettingsBackend::webSearchProvider() const {
-    auto config = openConfig(QStringLiteral("kuriikwsfilterrc"));
+    const auto config = openConfig(QStringLiteral("kuriikwsfilterrc"));
     return config->group(QStringLiteral("General"))
         .readEntry(QStringLiteral("DefaultWebShortcut"), QString())
         .trimmed();
 }
 
 bool KwinDesktopSettingsBackend::setWebSearchProvider(const QString& id) {
-    auto config = KSharedConfig::openConfig(QStringLiteral("kuriikwsfilterrc"), KConfig::NoGlobals);
+    const auto config = KSharedConfig::openConfig(QStringLiteral("kuriikwsfilterrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
-    config->group(QStringLiteral("General")).writeEntry(QStringLiteral("DefaultWebShortcut"), id, KConfigBase::Notify);
+    KConfigGroup general = config->group(QStringLiteral("General"));
+    general.writeEntry(QStringLiteral("DefaultWebShortcut"), id, KConfigBase::Notify);
     const bool synced = syncConfig(config);
 
     const QDBusConnection bus = QDBusConnection::sessionBus();
