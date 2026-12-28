@@ -95,7 +95,8 @@ StyledWindow {
         void DesktopPort.workspaces.activeByOutput;
         void DesktopPort.monitors.count;
         const wsId = DesktopPort.workspaces.activeWorkspaceFor(monitor.name);
-        if (DesktopPort.windows.filterWindows(DesktopPort.windows.windowList, wsId, monitor.name, false).length > 0)
+        // Windows on every desktop have no workspace id. They still occupy this desktop.
+        if (DesktopPort.windows.filterWindows(DesktopPort.windows.windowList, wsId, monitor.name, true).length > 0)
             return 0;
 
         const thresholds = [];
