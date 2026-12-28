@@ -1,3 +1,5 @@
+import contextlib
+import io
 import sys
 import unittest
 from unittest import mock
@@ -27,6 +29,20 @@ class SourceSelectionTests(unittest.TestCase):
             ),
         ):
             self.assertEqual(0, check_cpp_tidy.main())
+
+    def test_source_missing_from_the_database_fails(self) -> None:
+        with (
+            mock.patch.object(sys, "argv", ["check_cpp_tidy.py"]),
+            mock.patch.object(check_cpp_tidy, "clang_tidy", return_value="clang-tidy"),
+            mock.patch.object(check_cpp_tidy, "compilation_database", return_value={"/x"}),
+            mock.patch.object(
+                check_cpp_tidy,
+                "changed_files",
+                return_value=["shell/plugin/src/Caelestia/Port/desktopport.cpp"],
+            ),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(1, check_cpp_tidy.main())
 
 
 if __name__ == "__main__":
