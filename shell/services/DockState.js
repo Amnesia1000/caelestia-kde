@@ -27,6 +27,26 @@ function reorderMove(tiles, from, to) {
     return next;
 }
 
+function reorderSession(screen, source, tiles) {
+    return {
+        screen: screen || "",
+        source: source || "",
+        tiles: (tiles || []).slice()
+    };
+}
+
+function reorderOwnedBy(session, screen, source) {
+    if (!session)
+        return false;
+    return session.screen === (screen || "") && session.source === (source || "");
+}
+
+function reorderRestore(session, screen, source) {
+    if (!reorderOwnedBy(session, screen, source))
+        return null;
+    return session.tiles.slice();
+}
+
 function pinnedIds(tiles) {
     return (tiles || []).filter(t => t.isPinned).map(t => t.id);
 }

@@ -12,6 +12,7 @@ import qs.components.effects
 import qs.components.images
 import qs.services
 import qs.utils
+import "../../services/DockHover.js" as DockHover
 
 Item {
     id: root
@@ -23,34 +24,59 @@ Item {
 
     property real itemSize: 48
     property real iconSize: 32
-    property bool recolourIcons: false
-    property bool showBadges: true
-    property bool activeIndicators: true
-    property string indicatorStyle: "pill"
+    property real spacing: 0
+    property string position: "bottom"
+    readonly property bool isHorizontal: root.position === "top" || root.position === "bottom"
+    property var configNode: null
+    readonly property bool recolourIcons: root.configNode?.recolourIcons ?? false
+    readonly property bool showBadges: root.configNode?.showBadges ?? true
+    readonly property bool activeIndicators: root.configNode?.activeIndicators ?? true
+    readonly property string indicatorStyle: root.configNode?.indicatorStyle ?? "pill"
+    readonly property string launchingStyle: root.configNode?.launchingStyle ?? "circle"
+    readonly property string labelMode: root.configNode?.labelMode ?? "none"
+    readonly property bool labelOpenedOnly: root.configNode?.labelOpenedOnly ?? true
+    readonly property bool previewOnHover: root.configNode?.previewOnHover ?? false
+    readonly property bool fixedLabelWidth: root.configNode?.fixedLabelWidth ?? false
+    readonly property int labelWidth: root.configNode?.labelWidth ?? 0
+    readonly property int maxLabelWidth: root.configNode?.maxLabelWidth ?? 0
+    readonly property int labelSize: root.configNode?.labelSize ?? 12
+    readonly property real maxMagnification: root.configNode?.magnification ? (root.configNode?.maxMagnification ?? 1.0) : 1.0
     readonly property real indicatorThickness: Math.max(2, Math.round(root.iconSize * 0.08 * root.currentScale))
     readonly property real dpr: (QsWindow.window as QsWindow)?.devicePixelRatio ?? 1
     readonly property real maxMag: Math.max(1, root.maxMagnification)
     readonly property int iconMaxSize: Math.round(root.iconSize * root.maxMag)
     readonly property int iconCacheExtent: Math.round(root.iconMaxSize * root.dpr)
-    property string position: "bottom"
-    property bool isHorizontal: root.position === "top" || root.position === "bottom"
-    property real magnificationScale: 1.0
-    property real maxMagnification: 1.0
-    property bool isHovered: false
+    property bool pointerActive: false
+    property point pointerScene: Qt.point(0, 0)
+    property bool pointerCrossInside: false
+    readonly property bool pointerInItem: root.pointerActive && root.pointerCrossInside
+    readonly property point pointerLocal: {
+        if (!root.pointerInItem)
+            return Qt.point(0, 0);
+        return root.mapFromItem(null, root.pointerScene.x, root.pointerScene.y);
+    }
+    readonly property real pointerCursor: root.isHorizontal ? root.pointerLocal.x : root.pointerLocal.y
+    readonly property bool pointerHovered: {
+        if (!root.pointerInItem)
+            return false;
+        const span = root.isHorizontal ? root.width : root.height;
+        return DockHover.hitTest(root.pointerCursor, span, root.spacing);
+    }
+    readonly property real pointerMagnification: {
+        if (!root.pointerInItem || root.maxMag <= 1)
+            return 1.0;
+        // The scaled width depends on the magnification, so the falloff must use the slot span.
+        const span = root.isHorizontal ? root.baseWidth : root.baseHeight;
+        return DockHover.magnification(root.pointerCursor, span, root.itemSize, root.spacing, root.maxMag);
+    }
+    property real magnificationScale: root.pointerMagnification
+    property bool isHovered: root.pointerHovered
     property string sourcePanel: "dockPanel"
     property var popouts: null
     property var listView: null
 
-    property string launchingStyle: Config.dockPanel.launchingStyle ?? "circle"
     readonly property bool isLaunching: root.tile?.isLaunching ?? false
 
-    property string labelMode: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelMode : Config.bar.dock.labelMode
-    property bool labelOpenedOnly: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelOpenedOnly : Config.bar.dock.labelOpenedOnly
-    readonly property bool previewOnHover: root.sourcePanel === "dockPanel" ? Config.dockPanel.previewOnHover : Config.bar.dock.previewOnHover
-    property bool fixedLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.fixedLabelWidth : Config.bar.dock.fixedLabelWidth
-    property int labelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelWidth : Config.bar.dock.labelWidth
-    property int maxLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.maxLabelWidth : Config.bar.dock.maxLabelWidth
-    property int labelSize: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelSize : Config.bar.dock.labelSize
     readonly property bool startupAnimEnabled: Tokens.anim.durations.expressiveDefaultSpatial > 0
     readonly property int startupStagger: Math.round(Tokens.anim.durations.expressiveFastEffects * 0.27)
     property bool animateOnLoad: false

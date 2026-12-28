@@ -45,10 +45,12 @@ test_dock_icons_pin_their_source_size() {
         "the dock must request one maximum icon size"
     assert_file_contains "$DOCK_ITEM" 'cacheSourceSize: Qt.size(root.iconCacheExtent, root.iconCacheExtent)' \
         "dock icons must not request a size per frame"
-    assert_file_contains "$DOCK_WRAPPER" 'maxMagnification: Config.dockPanel.magnification' \
-        "the dock must pass its maximum magnification"
-    assert_file_contains "$BAR_DOCK" 'maxMagnification: Config.bar.dock.magnification' \
-        "the bar dock must pass its maximum magnification"
+    assert_file_contains "$DOCK_WRAPPER" 'configNode: Config.dockPanel' \
+        "the dock must pass its config node to the shared list"
+    assert_file_contains "$BAR_DOCK" 'configNode: Config.bar.dock' \
+        "the bar dock must pass its config node to the shared list"
+    assert_file_contains "$DOCK_ITEM" 'root.configNode?.magnification' \
+        "the tile renderer must resolve maximum magnification from the dock config"
 }
 
 run_tests

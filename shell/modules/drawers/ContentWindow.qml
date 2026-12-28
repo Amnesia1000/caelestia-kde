@@ -1211,14 +1211,14 @@ StyledWindow {
         screen: root.screen
         source: "bar"
         position: Config.bar.position
-        active: bar.visible && DockManager._shown("bar")
+        active: bar.visible && DockManager.isShown("bar")
     }
 
     DockEdgeAnchor {
         screen: root.screen
         source: "dockPanel"
         position: Config.dockPanel.position
-        active: DockManager._shown("dockPanel")
+        active: DockManager.isShown("dockPanel")
     }
 
     component DockEdgeAnchor: PanelWindow {
