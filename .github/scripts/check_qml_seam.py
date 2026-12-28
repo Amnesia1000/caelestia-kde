@@ -23,6 +23,9 @@ RULES: dict[str, re.Pattern[str]] = {
     "desktop-ipc": re.compile(r"\b(?:qdbus6|kreadconfig6|kwriteconfig6)\b"),
     "hyprland-import": re.compile(r"^\s*import\s+Quickshell\.Hyprland\b", re.MULTILINE),
     "compositor-env": re.compile(r"\b(?:HYPRLAND_INSTANCE_SIGNATURE|XDG_CURRENT_DESKTOP)\b"),
+    # The plugin still exposes these bridges to QML; they are the implementation
+    # behind the desktop port, so QML asks the port instead of binding them.
+    "bridge-singleton": re.compile(r"\b(?:KWinActiveWindowBridge|KWinWorkspaceState|KeybindsModel|GlobalShortcut)\b"),
 }
 
 TOKEN_RE = re.compile(
@@ -39,6 +42,7 @@ REASONS = {
     "desktop-ipc": "retire: pre-existing compositor IPC in QML; move behind the port adapter",
     "hyprland-import": "retire: pre-existing Hyprland import; drop with the KDE port",
     "compositor-env": "retire: pre-existing compositor environment branch; replace with a port capability",
+    "bridge-singleton": "retire: pre-existing plugin bridge use; ask the desktop port instead",
 }
 
 

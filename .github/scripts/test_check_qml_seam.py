@@ -71,6 +71,19 @@ class QmlSeamTests(unittest.TestCase):
         self.assertIn("shell/foo.qml:1", failures[0])
         self.assertIn("[compositor-singleton]", failures[0])
 
+    def test_bridge_singleton_use_fails_with_file_and_rule(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_qml(root, "shell/foo.qml", "Item { property var w: KWinWorkspaceState.activeWsId }\n")
+            baseline = root / "baseline.txt"
+            baseline.write_text("", encoding="utf-8")
+
+            failures = check_qml_seam.check(root / "shell", baseline)
+
+        self.assertEqual(1, len(failures))
+        self.assertIn("shell/foo.qml:1", failures[0])
+        self.assertIn("[bridge-singleton]", failures[0])
+
     def test_retired_budget_may_not_grow(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
