@@ -1,5 +1,6 @@
 #include "windowsport.hpp"
 
+#include <qjsvalue.h>
 #include <qmetatype.h>
 
 #include <algorithm>
@@ -181,14 +182,27 @@ bool WindowsPort::containsAtBoundary(const QString& haystack, const QString& nee
 }
 
 QStringList WindowsPort::namesList(const QVariant& names) {
+    // A JS array passed from QML to a QVariant parameter arrives wrapped in a QJSValue.
+    QVariant unwrapped = names;
+    if (unwrapped.metaType() == QMetaType::fromType<QJSValue>()) {
+        unwrapped = unwrapped.value<QJSValue>().toVariant();
+        if (unwrapped.metaType() == QMetaType::fromType<QJSValue>())
+            return {};
+    }
+
     QStringList out;
-    if (names.typeId() == QMetaType::QStringList) {
-        out = names.toStringList();
-    } else if (names.typeId() == QMetaType::QVariantList) {
-        for (const QVariant& value : names.toList())
-            out.append(value.toString());
-    } else if (names.isValid() && !names.isNull()) {
-        out.append(names.toString());
+    if (unwrapped.typeId() == QMetaType::QStringList) {
+        out = unwrapped.toStringList();
+    } else if (unwrapped.typeId() == QMetaType::QVariantList) {
+        for (const QVariant& value : unwrapped.toList()) {
+            const QString text = value.toString();
+            if (!text.isEmpty())
+                out.append(text);
+        }
+    } else if (unwrapped.isValid() && !unwrapped.isNull()) {
+        const QString text = unwrapped.toString();
+        if (!text.isEmpty())
+            out.append(text);
     }
     return out;
 }
