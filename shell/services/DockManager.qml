@@ -228,12 +228,17 @@ Singleton {
         return "combined";
     }
 
+    function _modelAppId(model: var, index: int): string {
+        const row = model.get(index);
+        return row && row.appId !== undefined && row.appId !== null ? String(row.appId) : "";
+    }
+
     function _syncModel(model: var, tiles: var): var {
         let changed = tiles.length !== model.count;
 
         if (!changed) {
             for (let i = 0; i < tiles.length; i++) {
-                if (tiles[i].id !== model.get(i).appId) {
+                if (tiles[i].id !== root._modelAppId(model, i)) {
                     changed = true;
                     break;
                 }
@@ -244,14 +249,15 @@ Singleton {
             return tiles;
 
         for (let i = model.count - 1; i >= 0; i--) {
-            if (!tiles.some(t => t.id === model.get(i).appId))
+            const appId = root._modelAppId(model, i);
+            if (!appId || !tiles.some(t => t.id === appId))
                 model.remove(i);
         }
 
         for (const tile of tiles) {
             let exists = false;
             for (let i = 0; i < model.count; i++) {
-                if (model.get(i).appId === tile.id) {
+                if (root._modelAppId(model, i) === tile.id) {
                     exists = true;
                     break;
                 }
@@ -261,10 +267,12 @@ Singleton {
         }
 
         for (let i = 0; i < tiles.length; i++) {
-            if (model.get(i).appId === tiles[i].id)
+            if (i >= model.count)
+                break;
+            if (root._modelAppId(model, i) === tiles[i].id)
                 continue;
             for (let j = i + 1; j < model.count; j++) {
-                if (model.get(j).appId === tiles[i].id) {
+                if (root._modelAppId(model, j) === tiles[i].id) {
                     model.move(j, i, 1);
                     break;
                 }

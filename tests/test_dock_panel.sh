@@ -117,6 +117,21 @@ test_dock_item_magnification_uses_fast_spatial_motion_token() {
         "dock item magnification must never use literal durations"
 }
 
+test_dock_model_sync_skips_missing_rows() {
+    local manager item
+    manager="$(cat "$DOCK_MANAGER")"
+    item="$(cat "$DOCK_ITEM")"
+
+    assert_contains "$manager" 'function _modelAppId(model: var, index: int): string' \
+        "dock model sync must read app ids through a missing-row guard"
+    assert_contains "$manager" 'if (i >= model.count)' \
+        "dock reorder must stop when the model is shorter than the tile list"
+    assert_contains "$item" 'duration: Math.max(0, Math.min(root.index, 20) * root.startupStagger)' \
+        "dock startup stagger must not pass a negative pause duration"
+    assert_contains "$item" 'if (!root)' \
+        "dock indicators must tolerate a delegate whose item is already gone"
+}
+
 test_dock_item_badges_query_by_app_class_with_id_fallback() {
     local item
     item="$(cat "$DOCK_ITEM")"
