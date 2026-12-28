@@ -8,6 +8,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ICONS="$REPO_ROOT/shell/modules/background/DesktopIcons.qml"
 ICONS_SRC="$(cat "$ICONS")"
+SESSION="$REPO_ROOT/shell/modules/background/desktopicons/DesktopSession.qml"
+SESSION_SRC="$(cat "$SESSION")"
 DRAG="$REPO_ROOT/shell/services/DesktopDrag.qml"
 DRAG_SRC="$(cat "$DRAG")"
 ENGINE="$REPO_ROOT/shell/modules/background/desktopicons/LayoutEngine.js"
@@ -44,8 +46,8 @@ test_the_drag_session_is_shared_between_screens() {
     assert_contains "$DRAG_SRC" 'function finish(): void' "the session must be cleared when the drag ends"
 
     local start end
-    start="$(function_body "$ICONS" startDrag)"
-    end="$(function_body "$ICONS" endDrag)"
+    start="$(function_body "$SESSION" startDrag)"
+    end="$(function_body "$SESSION" endDrag)"
     assert_contains "$start" 'DesktopDrag.start(keys, fromGroup, anchor, hotSpot, screenData.name);' \
         "a desktop drag must publish its items and its screen"
     assert_contains "$start" 'DesktopDrag.start(' "the drag must be published before it becomes active"
@@ -55,9 +57,9 @@ test_the_drag_session_is_shared_between_screens() {
 
 test_a_foreign_drag_is_adopted_not_treated_as_a_file_drop() {
     local adopt reset internal
-    adopt="$(function_body "$ICONS" adoptForeignDrag)"
-    reset="$(function_body "$ICONS" resetForeignDrag)"
-    internal="$(function_body "$ICONS" isInternal)"
+    adopt="$(function_body "$SESSION" adoptForeignDrag)"
+    reset="$(function_body "$SESSION" resetForeignDrag)"
+    internal="$(function_body "$SESSION" isInternal)"
 
     assert_contains "$adopt" 'if (drag.source === dragSource || !DesktopDrag.active || DesktopDrag.screen === screenData.name)' \
         "only a live drag that started on another screen must be adopted"
@@ -68,15 +70,15 @@ test_a_foreign_drag_is_adopted_not_treated_as_a_file_drop() {
         "a drag started on another monitor is still a desktop drag even if the adopted keys were cleared"
 
     assert_contains "$ICONS_SRC" 'onEntered: drag => {' "the drop area must adopt the drag when entered"
-    assert_contains "$ICONS_SRC" 'root.adoptForeignDrag(drag);' "enter and move handlers must adopt a foreign drag"
-    assert_contains "$ICONS_SRC" 'root.resetForeignDrag();' "leaving and dropping must clear the borrowed session"
+    assert_contains "$ICONS_SRC" 'session.adoptForeignDrag(drag);' "enter and move handlers must adopt a foreign drag"
+    assert_contains "$ICONS_SRC" 'session.resetForeignDrag();' "leaving and dropping must clear the borrowed session"
 }
 
 test_a_cross_screen_drop_only_plans_against_the_target_screen() {
     local dropbase commit preview
-    dropbase="$(function_body "$ICONS" dropBase)"
-    commit="$(function_body "$ICONS" commitDrop)"
-    preview="$(function_body "$ICONS" updateDropPreview)"
+    dropbase="$(function_body "$SESSION" dropBase)"
+    commit="$(function_body "$SESSION" commitDrop)"
+    preview="$(function_body "$SESSION" updateDropPreview)"
 
     assert_contains "$dropbase" 'if (!foreignDrag)' "a local drag keeps planning against this screen"
     assert_contains "$dropbase" 'belongsToThisScreen(DesktopLayout.positions[key])' \
@@ -87,7 +89,7 @@ test_a_cross_screen_drop_only_plans_against_the_target_screen() {
         "the commit must not depend on the drop area having adopted earlier"
     assert_contains "$commit" 'const current = dropBase(keys);' \
         "the commit must plan on the base dropBase decides"
-    assert_contains "$commit" 'Engine.planMove(current, keys,' \
+    assert_contains "$commit" 'base: current,' \
         "a manual move must move the dragged items inside that base"
     assert_contains "$preview" 'const base = dropBase(moving);' \
         "the preview must show the same plan the commit will use"
@@ -142,15 +144,15 @@ test_the_models_resync_when_an_item_changes_screen() {
     assert_contains "$set_positions" 'screenAssignmentsChanged();' \
         "the signal must be emitted when the assignments change"
 
-    assert_contains "$ICONS_SRC" 'function onScreenAssignmentsChanged(): void {' \
+    assert_contains "$SESSION_SRC" 'function onScreenAssignmentsChanged(): void {' \
         "each screen must listen for items arriving or leaving"
-    assert_contains "$ICONS_SRC" 'Qt.callLater(root.syncEntries);' \
+    assert_contains "$SESSION_SRC" 'Qt.callLater(root.syncEntries);' \
         "a screen that gains or loses an item must rebuild its models"
 }
 
 test_disconnected_screen_items_stay_off_primary() {
     local belongs
-    belongs="$(function_body "$ICONS" belongsToThisScreen)"
+    belongs="$(function_body "$SESSION" belongsToThisScreen)"
 
     assert_contains "$belongs" 'return Engine.belongsToScreen(pos, screenData.name, isPrimaryScreen);' \
         "belongsToThisScreen must delegate to Engine.belongsToScreen"

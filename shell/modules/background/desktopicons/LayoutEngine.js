@@ -90,6 +90,23 @@ function nearestFree(occ, col, row, cols, rows, span) {
     return best ?? firstFree(occ, cols, rows, s);
 }
 
+// The place a dropped item actually lands: unchanged when it is free of the
+// occupied keys, otherwise the nearest free cell that clears their footprints.
+function snapOutOf(place, movingSpan, occupiedKeys, positionMap, spans, cols, rows) {
+    if (!occupiedKeys || occupiedKeys.length === 0)
+        return place;
+    const occ = {};
+    for (const key of occupiedKeys) {
+        const p = positionMap[key];
+        if (p)
+            markRect(occ, p, spanOf(spans, key), key);
+    }
+    const s = movingSpan ?? { w: 1, h: 1 };
+    if (rectFree(occ, place, s))
+        return place;
+    return nearestFree(occ, place.col, place.row, cols, rows, s);
+}
+
 // Items that may take part in a drop on `owned`'s grid: the keys being
 // dragged and the ones the target screen owns. Positions are stored for every
 // screen together, so the items left behind on the source screen would

@@ -556,7 +556,7 @@ Item {
         }
 
         onPressed: mouse => {
-            pressPoint = mapToItem(root.controller, mouse.x, mouse.y);
+            pressPoint = mapToItem(root.controller.viewItem, mouse.x, mouse.y);
             startSpan = root.span;
             startPos = root.controller.displayPositions[root.key] ?? { col: 0, row: 0 };
             const p = mapToItem(root, mouse.x, mouse.y);
@@ -570,7 +570,7 @@ Item {
         onPositionChanged: mouse => {
             if (!pressed)
                 return;
-            const s = resized(mapToItem(root.controller, mouse.x, mouse.y));
+            const s = resized(mapToItem(root.controller.viewItem, mouse.x, mouse.y));
             root.controller.previewResize(root.key, s.w, s.h, {
                 col: s.col,
                 row: s.row

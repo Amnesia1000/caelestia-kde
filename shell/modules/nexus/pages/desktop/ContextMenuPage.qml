@@ -291,6 +291,12 @@ PageBase {
         return newEntries;
     }
 
+    function rememberComponentMeta(id: string, icon: string, name: string): void {
+        const next = Object.assign({}, root.componentMeta);
+        next[id] = { icon: icon, name: name };
+        root.componentMeta = next;
+    }
+
     function applyEntries(entries) {
         let json = (!entries || entries.length === 0) ? ContextMenuStore.cloneEntries(ContextMenuStore.defaultEntries()) : ContextMenuStore.cloneEntries(entries);
         const defaults = ContextMenuStore.defaultEntries();
@@ -305,9 +311,8 @@ PageBase {
 
         for (let i = 0; i < json.length; i++) {
             let entry = json[i];
-            if (entry.type === "custom") {
-                root.componentMeta[entry.id] = { icon: entry.icon || "widgets", name: entry.label };
-            }
+            if (entry.type === "custom")
+                root.rememberComponentMeta(entry.id, entry.icon || "widgets", entry.label);
             if (entry.enabled) {
                 activeModel.append({ "compId": entry.id, "isPlaceholder": false, "raw": entry });
             } else {
@@ -321,7 +326,6 @@ PageBase {
         const saveStartedAt = root.perfSaveStartedAt > 0 ? root.perfSaveStartedAt : Date.now();
         const payload = root.pendingSaveEntries.length > 0 ? root.pendingSaveEntries : collectEntries();
         ContextMenuStore.save(payload);
-        root.componentMeta = root.componentMeta;
 
         const saveMs = Date.now() - saveStartedAt;
         console.log("[perf][ContextMenuPage] save queued ms=" + saveMs + " entries=" + payload.length);
@@ -386,12 +390,12 @@ PageBase {
 
             onSaved: (label, cmd, icon) => {
                 let id = "custom_" + Date.now();
+                root.rememberComponentMeta(id, icon, label);
                 libraryModel.append({
                     compId: id,
                     isPlaceholder: false,
                     raw: { id: id, type: "custom", label: label, command: cmd, icon: icon, enabled: false }
                 });
-                root.componentMeta[id] = { name: label, icon: icon };
                 root.save();
             }
         }

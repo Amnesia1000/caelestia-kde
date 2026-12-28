@@ -168,7 +168,7 @@ Item {
                     if (dragSent || !slotItem.modelData)
                         return;
                     if (mouse.button === Qt.RightButton) {
-                        const p = mapToItem(root.controller, mouse.x, mouse.y);
+                        const p = mapToItem(root.controller.viewItem, mouse.x, mouse.y);
                         root.controller.memberContextMenu(root.groupId, slotItem.name, p.x, p.y);
                     } else {
                         slotItem.modelData.launch();

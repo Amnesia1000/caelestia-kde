@@ -28,7 +28,7 @@ tests/test_desktop_cross_screen_drag.sh	31
 tests/test_desktop_fixes.sh	14
 tests/test_desktop_icon_tint.sh	7
 tests/test_desktop_perf.sh	61
-tests/test_desktop_widget_arrangement.sh	43
+tests/test_desktop_widget_arrangement.sh	24
 tests/test_desktop_widget_edit_mode.sh	29
 tests/test_desktop_widget_resize.sh	18
 tests/test_desktop_widget_settings.sh	156

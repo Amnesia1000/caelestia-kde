@@ -7,6 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DESKTOP="$REPO_ROOT/shell/modules/background"
 ICONS="$DESKTOP/DesktopIcons.qml"
+SESSION="$DESKTOP/desktopicons/DesktopSession.qml"
 BIG="$DESKTOP/desktopicons/BigItem.qml"
 ENGINE="$DESKTOP/desktopicons/LayoutEngine.js"
 MENU="$DESKTOP/DesktopContextMenu.qml"
@@ -50,18 +51,18 @@ test_the_card_has_one_drag_surface() {
 
 test_the_key_handler_dispatches_the_mode_once() {
     local handle
-    handle="$(function_body "$ICONS" handleKey)"
+    handle="$(function_body "$SESSION" handleKey)"
     assert_not_contains "$handle" "widgetEditMode" "the key handler must not grow a mode check per shortcut"
     assert_contains "$handle" "editModeKey(event, ctrl)" "the mode's keys must be dispatched in one place"
-    assert_contains "$(function_body "$ICONS" editModeKey)" "WidgetEditor.close();" "Escape must leave the mode"
+    assert_contains "$(function_body "$SESSION" editModeKey)" "WidgetEditor.close();" "Escape must leave the mode"
 }
 
 test_adding_and_pasting_share_one_placement() {
-    assert_contains "$(function_body "$ICONS" addWidget)" "placeWidgets(" "adding must use the shared placement"
-    assert_contains "$(function_body "$ICONS" pasteWidgets)" "placeWidgets(" "pasting must use the shared placement"
-    assert_contains "$(function_body "$ICONS" placeWidgets)" "Engine.placeSpecs(" "placement must be the engine's, so it is testable"
-    assert_contains "$(function_body "$ICONS" placeWidgets)" "DesktopLayout.autoArrange" "adding and pasting must both honour auto-arrange"
-    assert_contains "$(function_body "$ICONS" copyWidgets)" "WidgetEditor.clipboard" "a copy belongs to the editor"
+    assert_contains "$(function_body "$SESSION" addWidget)" "placeWidgets(" "adding must use the shared placement"
+    assert_contains "$(function_body "$SESSION" pasteWidgets)" "placeWidgets(" "pasting must use the shared placement"
+    assert_contains "$(function_body "$SESSION" placeWidgets)" "Engine.placeSpecs(" "placement must be the engine's, so it is testable"
+    assert_contains "$(function_body "$SESSION" placeWidgets)" "DesktopLayout.autoArrange" "adding and pasting must both honour auto-arrange"
+    assert_contains "$(function_body "$SESSION" copyWidgets)" "WidgetEditor.clipboard" "a copy belongs to the editor"
 }
 
 test_placement_is_pure_and_never_overlaps() {
@@ -99,11 +100,11 @@ test_the_pill_carries_both_modes() {
 }
 
 test_editing_never_launches_anything() {
-    assert_contains "$(function_body "$ICONS" openKeys)" "if (widgetEditMode)" "opening files while editing must be impossible"
+    assert_contains "$(function_body "$SESSION" openKeys)" "if (widgetEditMode)" "opening files while editing must be impossible"
 }
 
 test_the_grid_and_identity_show_while_editing() {
-    assert_file_contains "$ICONS" 'active: root.widgetEditMode' "the cell guides must be built only while editing"
+    assert_file_contains "$ICONS" 'active: session.widgetEditMode' "the cell guides must be built only while editing"
     assert_file_contains "$BIG" 'visible: root.widgetEditMode && !root.isGroup' "the badge must only appear while editing"
     assert_file_contains "$BIG" 'root.hovered || root.selected || root.widgetEditMode || pressed' "the borders must show without hovering"
     assert_file_contains "$BIG" 'DesktopLayout.widgetOutlines || widgetEditMode' "an empty widget must still be locatable"

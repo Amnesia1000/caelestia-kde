@@ -34,7 +34,6 @@ PanelWindow {
     }
 
     // Modes
-    // TODO: Ask: sidebar AI
     enum SelectionMode { RectCorners, Circle }
 
     enum Phase { Select, Post }

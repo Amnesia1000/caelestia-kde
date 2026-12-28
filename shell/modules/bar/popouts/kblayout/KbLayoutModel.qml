@@ -6,8 +6,6 @@ import Caelestia.Config
 import Caelestia.Port
 import qs.services
 
-// TODO: handle this better later
-
 Item {
     id: model
 
