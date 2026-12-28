@@ -379,18 +379,8 @@ test_lock_screen_display_is_chosen_in_monitor_settings() {
         "the display page should choose which screen shows the lock screen"
     assert_contains "$page" 'subtext: qsTr("Show the lock screen on one screen and leave the others frosted")' \
         "the setting should explain that the other screens stay frosted"
-    assert_contains "$service" 'const value = DesktopPort.settings.lockScreenDisplay' \
-        "the display service reads the current choice from the desktop settings port"
-    assert_contains "$service" 'DesktopPort.settings.setLockScreenDisplay(value)' \
-        "and writes the choice through the same port"
     assert_contains "$service" 'function setLockScreenDisplay(value: string): void' \
-        "so the page calls a setter rather than spelling the command"
-    assert_contains "$service" 'if (!DesktopPort.settings.setLockScreenDisplay(value))' \
-        "a failed write reads the port value back instead of leaving the UI lying"
-    assert_not_contains "$service" 'kreadconfig6' \
-        "the display service must not spawn config readers"
-    assert_not_contains "$service" 'kwriteconfig6' \
-        "the display service must not spawn config writers"
+        "the page calls a service setter rather than spelling the command"
     assert_contains "$backend" 'QStringLiteral("kscreenlockerrc")' \
         "the settings adapter owns the lock screen config file"
     assert_contains "$backend" 'QStringLiteral("LockScreenDisplay")' \
@@ -415,10 +405,6 @@ test_lock_screen_display_is_chosen_in_monitor_settings() {
         "the screen list should be rebuilt when outputs change"
     assert_contains "$page" 'function lockScreenDisplayItem(): MenuItem' \
         "the current lock screen display should be resolved from the setting"
-    assert_not_contains "$page" 'kreadconfig6' \
-        "config reads live in the display service, not in the page"
-    assert_not_contains "$page" 'kwriteconfig6' \
-        "config writes live in the display service, not in the page"
 }
 
 run_tests

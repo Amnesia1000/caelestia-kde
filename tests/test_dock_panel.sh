@@ -431,6 +431,33 @@ const ungrouped = DockTiles.build(Object.assign({}, base, { toplevels: wins, gro
 assert.deepStrictEqual(ungrouped.tiles.map(t => t.id), ["a.desktop", "a#w1", "a#w2"]);'
 }
 
+test_grouping_obeys_the_injected_matcher() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_tiles "windows join a tile only when the injected matcher says so" '
+const pinned = [{ id: "firefox.desktop" }];
+const base = {
+    pinned: pinned,
+    toplevels: [
+        { class: "firefox", address: "w1", pid: 1 },
+        { class: "firefox-esr", address: "w2", pid: 2 }
+    ],
+    grouping: "combined",
+    previous: [],
+    launching: {},
+    resolve: c => ({ entry: null, iconName: c })
+};
+const joined = DockTiles.build(Object.assign({}, base, {
+    matches: (cls, tile) => cls === "firefox" || (cls === "firefox-esr" && tile.id === "firefox.desktop")
+}));
+assert.strictEqual(joined.tiles.length, 1);
+assert.strictEqual(joined.tiles[0].toplevels.length, 2);
+const apart = DockTiles.build(Object.assign({}, base, {
+    matches: (cls, tile) => cls === tile.id.replace(".desktop", "")
+}));
+assert.deepStrictEqual(apart.tiles.map(t => t.id), ["firefox.desktop", "firefox-esr"]);'
+}
+
 test_launching_and_focus_are_snapshotted_on_the_tile() {
     have_node || { skip_test "node is not installed"; return 0; }
 

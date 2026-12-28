@@ -1,3 +1,4 @@
 # QML seam baseline
 # rule | file | count | disposition | reason
 # disposition: retire (budget may only shrink) or adapter (exempt)
+bridge-singleton | shell/services/api/WindowsApi.qml | 1 | retire | retire: pre-existing plugin bridge use; ask the desktop port instead

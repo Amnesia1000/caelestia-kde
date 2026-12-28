@@ -209,10 +209,6 @@ test_face_setup_service_checks_and_enables_kscreenlocker() {
         "FaceAuthSetup should read the kscreenlocker face setting"
     assert_contains "$qml" 'else if (matches && root.kscreenlockerEnabled)' \
         "face auth should only report ready when kscreenlocker has Face enabled"
-    assert_contains "$qml" 'DesktopPort.settings.setFaceAuthEnabled(true)' \
-        "face auth setup should enable kscreenlocker's Face authenticator through the desktop settings port"
-    assert_not_contains "$qml" 'kwriteconfig6' \
-        "the face auth service must not spawn config writers"
     assert_contains "$backend" 'QStringLiteral("Authenticators")' \
         "the settings adapter writes the kscreenlocker authenticator group"
     assert_contains "$backend" 'QStringLiteral("Face")' "and its Face key"

@@ -21,8 +21,6 @@ test_engine_is_stored_the_way_kio_reads_it() {
 
     # kuriikwsfilter resolves DefaultWebShortcut with findByDesktopName, so the value
     # has to be the provider's file name — not one of the aliases users can type.
-    assert_contains "$service" 'DesktopPort.settings.setWebSearchProvider(id)' \
-        "the choice must go through the desktop settings port"
     assert_contains "$backend" 'QStringLiteral("kuriikwsfilterrc")' \
         "the choice must land in the file KIO reads"
     assert_contains "$backend" 'QStringLiteral("DefaultWebShortcut")' "the key is KDE's own"
@@ -57,8 +55,8 @@ test_startup_read_does_not_undo_a_choice() {
     local service
     service="$(cat "$WEB_SEARCH")"
 
-    assert_contains "$service" 'readonly property string configuredId: DesktopPort.settings.webSearchProvider' \
-        "the configured engine comes synchronously from the desktop settings port"
+    # The desktop settings port owns the value synchronously; caelestia-port-test
+    # drives its contract, so only the absence of an async startup read is pinned.
     assert_not_contains "$service" 'readProcess' \
         "no asynchronous startup read can race the user's choice"
     assert_not_contains "$service" '_userPicked' \

@@ -1000,6 +1000,10 @@ private slots:
         QCOMPARE(workspaces->activeId(), 2);
         QCOMPARE(workspaces->activeWorkspaceFor(QStringLiteral("HDMI-1")), 2);
         QVERIFY(workspaces->workspaceOnOtherScreen(2, QStringLiteral("DP-1")));
+        QVERIFY(!workspaces->workspaceOnOtherScreen(2, QStringLiteral("HDMI-1")));
+        QVERIFY(!workspaces->workspaceOnOtherScreen(2, QString()));
+        QVERIFY(!workspaces->workspaceOnOtherScreen(0, QStringLiteral("DP-1")));
+        QVERIFY(!workspaces->workspaceOnOtherScreen(3, QStringLiteral("DP-1")));
         QCOMPARE(activeSpy.count(), 1);
         QCOMPARE(listSpy.count(), 1);
         QCOMPARE(activeByOutputSpy.count(), 1);
@@ -1377,6 +1381,15 @@ private slots:
         QVERIFY(windows->classNamesApp(QStringLiteral("firefox"), QStringList{ QStringLiteral("firefox.desktop") }));
         QVERIFY(!windows->classNamesApp(QStringLiteral("steam_app_1"), QStringList{ QStringLiteral("steam_app_2") }));
         QVERIFY(windows->windowMatchesApp(first, QStringList{ QStringLiteral("firefox") }));
+        // A name may only be part of another at a separator, or unityhub would claim unity.
+        QVERIFY(!windows->classNamesApp(QStringLiteral("unity"), QStringList{ QStringLiteral("unityhub") }));
+        QVERIFY(!windows->classNamesApp(QStringLiteral("unityhub"), QStringList{ QStringLiteral("unity") }));
+        QVERIFY(
+            windows->classNamesApp(QStringLiteral("org.gnome.nautilus"), QStringList{ QStringLiteral("nautilus") }));
+        // Steam's per-game and proton classes only ever match themselves.
+        QVERIFY(!windows->classNamesApp(QStringLiteral("steam_proton"), QStringList{ QStringLiteral("steam") }));
+        QVERIFY(!windows->classNamesApp(QStringLiteral("steam"), QStringList{ QStringLiteral("steam_proton") }));
+        QVERIFY(windows->classNamesApp(QStringLiteral("steam_proton"), QStringList{ QStringLiteral("steam_proton") }));
 
         // QML hands a JS array over as a QJSValue, not as a list.
         QJSEngine engine;
@@ -1394,6 +1407,8 @@ private slots:
             QVariant::fromValue(engine.evaluate(QStringLiteral("[null, undefined, {}]")))));
         QVERIFY(windows->isXwaylandVideoBridge(
             QVariantMap{ { QStringLiteral("class"), QStringLiteral("org.kde.xwaylandvideobridge") } }));
+        QVERIFY(windows->isIgnoredWindow(
+            QVariantMap{ { QStringLiteral("class"), QStringLiteral("org.kde.xwaylandvideobridge") } }, QVariant()));
         QVERIFY(windows->isIgnoredWindow(
             QVariantMap{ { QStringLiteral("class"), QStringLiteral("quickshell") } }, QVariant()));
         QVERIFY(windows->isIgnoredWindow(QVariantMap{ { QStringLiteral("class"), QStringLiteral("foo") },

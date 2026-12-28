@@ -6,6 +6,11 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WORKSPACE_QML="$REPO_ROOT/shell/modules/bar/components/workspaces/Workspace.qml"
+WORKSPACES_JS="$REPO_ROOT/shell/services/Workspaces.js"
+
+have_node() {
+    command -v node >/dev/null 2>&1
+}
 
 test_the_bite_shaped_material_shapes_are_not_drawn() {
     local qml
@@ -27,10 +32,8 @@ test_the_focused_shape_comes_from_one_pool() {
 }
 
 test_a_workspace_on_another_screen_is_marked_and_dimmed() {
-    local qml kwin port
+    local qml
     qml="$(cat "$WORKSPACE_QML")"
-    kwin="$(cat "$REPO_ROOT/shell/services/Kwin.qml")"
-    port="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Port/workspacesport.cpp")"
 
     assert_contains "$qml" 'void DesktopPort.workspaces.activeByOutput;' \
         "the other-screen marker must track the per-screen workspace map"
@@ -38,20 +41,14 @@ test_a_workspace_on_another_screen_is_marked_and_dimmed() {
         "the shared workspace strip marks a workspace whose active desktop is on another screen"
     assert_contains "$qml" 'root.onOtherMonitor ? root.offMonitorColour' \
         "and dims its indicator"
-    assert_contains "$kwin" 'function workspaceOnOtherScreen(wsId: int, screenName: string): bool' \
-        "the ownership check remains available through the Kwin facade during the transition"
-    assert_contains "$kwin" 'return DesktopPort.workspaces.workspaceOnOtherScreen(wsId, screenName ?? "");' \
-        "and delegates to the desktop port"
-    assert_contains "$port" 'if (it.key() != screenName && it.value().toInt() == wsId)' \
-        "a workspace is on another screen when it is the active one there, not here"
 }
 
-test_xwaylandvideobridge_is_filtered_from_kwin_and_workspaces() {
-    local backend port workspaces
+test_xwaylandvideobridge_is_filtered_from_kwin_windows() {
+    local backend
     backend="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Port/windowsbackend.cpp")"
-    port="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Port/windowsport.cpp")"
-    workspaces="$(cat "$REPO_ROOT/shell/modules/bar/components/workspaces/Workspaces.qml")"
 
+    # The adapter is the only place the KWin bridge's window list is shaped; the
+    # port's ignore rule for the same helper is contract-tested in caelestia-port-test.
     assert_contains "$backend" 'bool isXwaylandVideoBridge(const QVariantMap& window)' \
         "the KDE window adapter owns the xwaylandvideobridge helper"
     assert_contains "$backend" 'return isXwaylandVideoBridge(window) ? QVariantMap{} : window;' \
@@ -60,37 +57,40 @@ test_xwaylandvideobridge_is_filtered_from_kwin_and_workspaces() {
         "windowList filters out xwaylandvideobridge"
     assert_contains "$backend" 'return excludeXwaylandVideoBridge(bridge()->windowsForWorkspace(workspace, includeAll));' \
         "windowsForWorkspace filters out xwaylandvideobridge"
-    assert_contains "$port" 'if (window.isEmpty() || isXwaylandVideoBridge(window))' \
-        "isIgnoredWindow treats xwaylandvideobridge as ignored"
-    assert_contains "$workspaces" 'if (DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags))' \
-        "Workspaces.qml skips ignored windows when marking workspaces occupied"
 }
 
-test_workspaces_are_asked_through_the_desktop_port() {
-    local kwin workspaces workspace indicator
-    kwin="$(cat "$REPO_ROOT/shell/services/Kwin.qml")"
-    workspaces="$(cat "$REPO_ROOT/shell/modules/bar/components/workspaces/Workspaces.qml")"
-    workspace="$(cat "$WORKSPACE_QML")"
-    indicator="$(cat "$REPO_ROOT/shell/modules/bar/components/workspaces/ActiveIndicator.qml")"
+test_the_strip_counts_windows_by_monitor_and_skips_ignored_ones() {
+    have_node || { skip_test "node is not installed"; return 0; }
 
-    assert_not_contains "$kwin" 'KWinWorkspaceState.' \
-        "Kwin.qml must not reach past the desktop port to the KWin workspace bridge"
-    assert_contains "$kwin" 'DesktopPort.workspaces.list' \
-        "workspace state must come from the port"
-    assert_contains "$kwin" 'DesktopPort.workspaces.activeWorkspaceFor(screenName ?? "")' \
-        "per-screen desktop lookups must go through the port"
-    assert_contains "$workspaces" 'void DesktopPort.workspaces.activeId;' \
-        "the active desktop binding must track the port state it reads through an invokable"
-    assert_contains "$workspaces" 'DesktopPort.workspaces.activeWorkspaceFor(root.screen.name)' \
-        "the bar strip must ask the port for its active desktop"
-    assert_contains "$workspace" 'DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName)' \
-        "the per-workspace ownership check must ask the port"
-    assert_contains "$indicator" 'DesktopPort.workspaces.swipeOffsetByOutput' \
-        "swipe offsets must come from the port"
-    assert_not_contains "$workspaces" 'Kwin.dispatch' \
-        "workspace actions must not be sent through a compositor dispatch string"
-    assert_not_contains "$workspaces" 'onSpecial' \
-        "the removed Hyprland special-workspace state must not linger in bindings"
+    check_js "occupied workspaces follow the monitor and ignored-window rules" "$WORKSPACES_JS" WorkspaceStrip '
+const windows = [
+    { output: "DP-1", workspace: { id: 2 } },
+    { output: "HDMI-1", workspace: { id: 3 } },
+    { output: "DP-1", workspace: { id: 4 }, ignored: true },
+    { output: "DP-1", workspace: "named" }
+];
+const spec = { perMonitor: true, screenName: "DP-1", isIgnored: w => w.ignored === true };
+assert.deepStrictEqual(WorkspaceStrip.occupied(5, windows, spec),
+    { 1: false, 2: true, 3: false, 4: false, 5: false });
+assert.strictEqual(WorkspaceStrip.occupied(5, windows, Object.assign({}, spec, { perMonitor: false }))[3], true);
+assert.strictEqual(WorkspaceStrip.occupied(5, windows, Object.assign({}, spec, { isIgnored: () => false }))[4], true);
+assert.deepStrictEqual(WorkspaceStrip.occupied(2, null, spec), { 1: false, 2: false });
+'
+}
+
+test_the_strip_window_keeps_the_active_desktop_in_view() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_js "the visible workspace window follows the filled and empty modes" "$WORKSPACES_JS" WorkspaceStrip '
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 4, {}, { showUnoccupied: true, shown: 3 }), [4, 5]);
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 2, {}, { showUnoccupied: true, shown: 3 }), [1, 2, 3]);
+const occ = { 1: false, 2: true, 3: false, 4: true, 5: false };
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 1, occ, { showUnoccupied: false, shown: 2 }), [1, 2]);
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 4, occ, { showUnoccupied: false, shown: 2 }), [2, 4]);
+const full = { 1: true, 2: true, 3: true, 4: true, 5: true };
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 3, full, { showUnoccupied: false, shown: 2 }), [2, 3]);
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 9, occ, { showUnoccupied: false, shown: 2 }), []);
+'
 }
 
 run_tests
