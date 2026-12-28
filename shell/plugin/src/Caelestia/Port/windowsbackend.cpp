@@ -165,7 +165,7 @@ void KwinWindowsBackend::purgeSurface(quintptr surfaceKey) {
     }
 }
 
-void KwinWindowsBackend::setMinimizeGeometry(
+void KwinWindowsBackend::setGeometry(
     QObject* anchorObject, const QString& address, int x, int y, int width, int height) {
     auto* anchor = qobject_cast<QQuickItem*>(anchorObject);
     if (!anchor || address.isEmpty() || width <= 0 || height <= 0)
@@ -211,7 +211,7 @@ void KwinWindowsBackend::setMinimizeGeometry(
     m_published[key].insert(surfaceKey, rect);
 }
 
-void KwinWindowsBackend::clearMinimizeGeometry(QObject* anchorObject, const QString& address) {
+void KwinWindowsBackend::clearGeometry(QObject* anchorObject, const QString& address) {
     if (address.isEmpty())
         return;
 

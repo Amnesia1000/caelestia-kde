@@ -366,11 +366,11 @@ public:
     int lastGeometryY = 0;
     int lastGeometryWidth = 0;
     int lastGeometryHeight = 0;
-    int setMinimizeGeometryCalls = 0;
+    int setGeometryCalls = 0;
 
     QObject* lastClearGeometryAnchor = nullptr;
     QString lastClearGeometryAddress;
-    int clearMinimizeGeometryCalls = 0;
+    int clearGeometryCalls = 0;
 
     QVariantMap activeWindow() override { return activeWindowValue; }
 
@@ -438,8 +438,8 @@ public:
 
     void refreshWindows() override { ++refreshCalls; }
 
-    void setMinimizeGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height) override {
-        ++setMinimizeGeometryCalls;
+    void setGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height) override {
+        ++setGeometryCalls;
         lastGeometryAnchor = anchor;
         lastGeometryAddress = address;
         lastGeometryX = x;
@@ -448,8 +448,8 @@ public:
         lastGeometryHeight = height;
     }
 
-    void clearMinimizeGeometry(QObject* anchor, const QString& address) override {
-        ++clearMinimizeGeometryCalls;
+    void clearGeometry(QObject* anchor, const QString& address) override {
+        ++clearGeometryCalls;
         lastClearGeometryAnchor = anchor;
         lastClearGeometryAddress = address;
     }
@@ -1499,8 +1499,8 @@ private slots:
         QCOMPARE(fake->refreshCalls, 1);
 
         QObject geometryAnchor;
-        windows->setMinimizeGeometry(&geometryAnchor, QStringLiteral("a1"), 12, 34, 56, 78);
-        QCOMPARE(fake->setMinimizeGeometryCalls, 1);
+        windows->setGeometry(&geometryAnchor, QStringLiteral("a1"), 12, 34, 56, 78);
+        QCOMPARE(fake->setGeometryCalls, 1);
         QVERIFY(fake->lastGeometryAnchor == &geometryAnchor);
         QCOMPARE(fake->lastGeometryAddress, QStringLiteral("a1"));
         QCOMPARE(fake->lastGeometryX, 12);
@@ -1508,8 +1508,8 @@ private slots:
         QCOMPARE(fake->lastGeometryWidth, 56);
         QCOMPARE(fake->lastGeometryHeight, 78);
 
-        windows->clearMinimizeGeometry(&geometryAnchor, QStringLiteral("a1"));
-        QCOMPARE(fake->clearMinimizeGeometryCalls, 1);
+        windows->clearGeometry(&geometryAnchor, QStringLiteral("a1"));
+        QCOMPARE(fake->clearGeometryCalls, 1);
         QVERIFY(fake->lastClearGeometryAnchor == &geometryAnchor);
         QCOMPARE(fake->lastClearGeometryAddress, QStringLiteral("a1"));
 

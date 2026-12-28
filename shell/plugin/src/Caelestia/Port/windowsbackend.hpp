@@ -52,8 +52,8 @@ public:
     virtual void clearHighlight() = 0;
     virtual void showAppMenu(const QString& service, const QString& objectPath, int x, int y, int actionId) = 0;
     virtual void refreshWindows() = 0;
-    virtual void setMinimizeGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height) = 0;
-    virtual void clearMinimizeGeometry(QObject* anchor, const QString& address) = 0;
+    virtual void setGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height) = 0;
+    virtual void clearGeometry(QObject* anchor, const QString& address) = 0;
 
 signals:
     void activeWindowChanged();
@@ -101,8 +101,8 @@ public:
     void clearHighlight() override;
     void showAppMenu(const QString& service, const QString& objectPath, int x, int y, int actionId) override;
     void refreshWindows() override;
-    void setMinimizeGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height) override;
-    void clearMinimizeGeometry(QObject* anchor, const QString& address) override;
+    void setGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height) override;
+    void clearGeometry(QObject* anchor, const QString& address) override;
 
 private:
     caelestia::services::KWinActiveWindowBridge* bridge();
