@@ -205,3 +205,36 @@ function reconcile(input) {
         bigKeys: desired.filter(k => input.isBigKey(k))
     };
 }
+
+// Where a drop lands. Icons keep their packed order under auto arrange, while
+// widgets are placed by hand, so a widget move never re-packs icons and an
+// icon move never displaces a locked widget.
+// input: {
+//   base, keys, anchor, spanKey, place, autoArrange, cols, rows, spans,
+//   locked, lockedPositions, isWidgetKey
+// }
+function land(input) {
+    const spans = input.spans;
+    const spanOf = key => spans[key] ?? { w: 1, h: 1 };
+    const isWidget = input.isWidgetKey;
+    const widgetMove = input.keys.some(key => isWidget(key));
+    let safePlace;
+    let immovable;
+    if (widgetMove && input.autoArrange) {
+        const iconKeys = Object.keys(input.base).filter(key => !isWidget(key));
+        const avoidKeys = input.locked.filter(key => input.keys.indexOf(key) === -1).concat(iconKeys);
+        safePlace = Engine.snapOutOf(input.place, spanOf(input.spanKey), avoidKeys, input.base, spans, input.cols, input.rows);
+        immovable = input.locked.concat(iconKeys);
+    } else {
+        safePlace = Engine.snapOutOf(input.place, spanOf(input.spanKey), input.locked, input.lockedPositions, spans, input.cols, input.rows);
+        immovable = input.locked;
+    }
+    if (input.autoArrange && !widgetMove) {
+        const iconObstacles = {};
+        for (const key of Object.keys(input.base))
+            if (isWidget(key))
+                iconObstacles[key] = input.base[key];
+        return Engine.planInsert(input.base, input.keys, safePlace, input.rows, spans, iconObstacles);
+    }
+    return Engine.planMove(input.base, input.keys, input.anchor, safePlace, input.cols, input.rows, spans, immovable);
+}

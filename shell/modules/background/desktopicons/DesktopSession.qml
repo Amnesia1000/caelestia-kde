@@ -667,25 +667,6 @@ Scope {
         return out;
     }
 
-    function snapOutOf(place: var, movingSpan: var, occupiedKeys: var, positionMap: var): var {
-        if (!occupiedKeys || occupiedKeys.length === 0)
-            return place;
-        const occ = {};
-        for (const key of occupiedKeys) {
-            const p = positionMap[key];
-            if (p)
-                Engine.markRect(occ, p, spanOf(key), key);
-        }
-        const s = movingSpan ?? { w: 1, h: 1 };
-        if (Engine.rectFree(occ, place, s))
-            return place;
-        return Engine.nearestFree(occ, place.col, place.row, cols, rows, s);
-    }
-
-    function snapOutOfLocked(place: var, movingSpan: var): var {
-        return snapOutOf(place, movingSpan, lockedKeys(), contextPositionsTopLevel());
-    }
-
     function previewResize(key: string, w: int, h: int, origin: var): void {
         if (isKeyLocked(key))
             return;
@@ -1256,37 +1237,20 @@ Scope {
         const base = dropBase(moving);
         if (dragGroup !== "")
             moving.forEach((k, i) => base[k] = { col: plan.cell.col, row: plan.cell.row + i });
-        // Widgets are placed by hand: auto arrangement must not re-pack them into
-        // the first free cells next to the icons.
-        const widgetMove = moving.some(k => isWidgetKey(k));
-        let safePlace;
-        let immovable;
-        if (widgetMove && DesktopLayout.autoArrange) {
-            const locked = lockedKeys();
-            const iconKeys = Object.keys(base).filter(k => !isWidgetKey(k));
-            // Avoid both locked widgets AND icon cells; exclude self from avoid list.
-            const avoidKeys = locked.filter(k => !moving.includes(k)).concat(iconKeys);
-            safePlace = snapOutOf(plan.place, spanOf(dragAnchor), avoidKeys, base);
-            immovable = locked.concat(iconKeys);
-        } else if (widgetMove) {
-            // No autoArrange but still must not land on a locked widget.
-            safePlace = snapOutOfLocked(plan.place, spanOf(dragAnchor));
-            immovable = lockedKeys();
-        } else {
-            safePlace = snapOutOfLocked(plan.place, spanOf(dragAnchor));
-            immovable = lockedKeys();
-        }
-        let next;
-        if (DesktopLayout.autoArrange && !widgetMove) {
-            const iconObstacles = {};
-            for (const k of Object.keys(base)) {
-                if (isWidgetKey(k))
-                    iconObstacles[k] = base[k];
-            }
-            next = Engine.planInsert(base, moving, safePlace, rows, spans, iconObstacles);
-        } else {
-            next = Engine.planMove(base, moving, anchor, safePlace, cols, rows, spans, immovable);
-        }
+        const next = Model.land({
+            base: base,
+            keys: moving,
+            anchor: anchor,
+            spanKey: dragAnchor,
+            place: plan.place,
+            autoArrange: DesktopLayout.autoArrange,
+            cols: cols,
+            rows: rows,
+            spans: spans,
+            locked: lockedKeys(),
+            lockedPositions: contextPositionsTopLevel(),
+            isWidgetKey: isWidgetKey
+        });
         dropCells = moving.map(k => Object.assign({}, next[k], spanOf(k)));
         const shown = Object.assign({}, DesktopLayout.positions, next);
         for (const k of moving)
@@ -1337,36 +1301,20 @@ Scope {
             removeFromGroup(fromGroup, keys.filter(k => !isGroupKey(k)).map(nameOf), plan.cell);
             return;
         }
-        const widgetMove = keys.some(k => isWidgetKey(k));
-        // Non-widget drags must not land inside a locked widget's footprint.
-        // Widget drags must not land on a locked widget; with autoArrange they
-        // also must not displace auto-arranged icons.
-        let safePlace;
-        let immovable;
-        if (widgetMove && DesktopLayout.autoArrange) {
-            const locked = lockedKeys();
-            const iconKeys = Object.keys(current).filter(k => !isWidgetKey(k));
-            const avoidKeys = locked.filter(k => !keys.includes(k)).concat(iconKeys);
-            safePlace = snapOutOf(plan.place, spanOf(dragAnchor || keys[0]), avoidKeys, current);
-            immovable = locked.concat(iconKeys);
-        } else if (widgetMove) {
-            safePlace = snapOutOfLocked(plan.place, spanOf(dragAnchor || keys[0]));
-            immovable = lockedKeys();
-        } else {
-            safePlace = snapOutOfLocked(plan.place, spanOf(dragAnchor || keys[0]));
-            immovable = lockedKeys();
-        }
-        let landed;
-        if (DesktopLayout.autoArrange && !widgetMove) {
-            const iconObstacles = {};
-            for (const k of Object.keys(current)) {
-                if (isWidgetKey(k))
-                    iconObstacles[k] = current[k];
-            }
-            landed = Engine.planInsert(current, keys, safePlace, rows, spans, iconObstacles);
-        } else {
-            landed = Engine.planMove(current, keys, dragAnchor || keys[0], safePlace, cols, rows, spans, immovable);
-        }
+        const landed = Model.land({
+            base: current,
+            keys: keys,
+            anchor: dragAnchor || keys[0],
+            spanKey: dragAnchor || keys[0],
+            place: plan.place,
+            autoArrange: DesktopLayout.autoArrange,
+            cols: cols,
+            rows: rows,
+            spans: spans,
+            locked: lockedKeys(),
+            lockedPositions: contextPositionsTopLevel(),
+            isWidgetKey: isWidgetKey
+        });
         for (const k of keys) {
             if (landed[k])
                 landed[k] = Object.assign({}, landed[k], { screen: screenData.name });

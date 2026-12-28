@@ -89,7 +89,7 @@ test_a_cross_screen_drop_only_plans_against_the_target_screen() {
         "the commit must not depend on the drop area having adopted earlier"
     assert_contains "$commit" 'const current = dropBase(keys);' \
         "the commit must plan on the base dropBase decides"
-    assert_contains "$commit" 'Engine.planMove(current, keys,' \
+    assert_contains "$commit" 'base: current,' \
         "a manual move must move the dragged items inside that base"
     assert_contains "$preview" 'const base = dropBase(moving);' \
         "the preview must show the same plan the commit will use"

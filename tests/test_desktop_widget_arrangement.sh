@@ -25,7 +25,7 @@ check_model_js() {
         sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$ENGINE"
         sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$MODEL"
         printf '%s\n' 'const assert = require("assert");' \
-            'const Engine = { belongsToScreen, occupancy, markRect, orderedKeys, firstFree, nearestFree, compact, sortItems };'
+            'const Engine = { belongsToScreen, occupancy, markRect, orderedKeys, firstFree, nearestFree, compact, sortItems, snapOutOf, planInsert, planMove, inGrid };'
         printf '%s\n' "$script"
     } | node - 2>&1)" || fail_with_output "$message" "$out"
 }
@@ -128,31 +128,16 @@ assert.strictEqual(Object.keys(occ).length, 0, "markRect must do nothing on fals
 test_snap_out_of_avoids_occupied_cells_and_handles_spans() {
     have_node || { skip_test "node is not installed"; return 0; }
     check_engine_js "snapOutOf must snap to nearest free cell outside occupied footprints" '
-function snapOutOf(place, movingSpan, occupiedKeys, positionMap, spans, cols, rows) {
-    if (!occupiedKeys || occupiedKeys.length === 0)
-        return place;
-    const occ = {};
-    for (const key of occupiedKeys) {
-        const p = positionMap[key];
-        if (p)
-            Engine.markRect(occ, p, spans[key] || { w: 1, h: 1 }, key);
-    }
-    const s = movingSpan || { w: 1, h: 1 };
-    if (Engine.rectFree(occ, place, s))
-        return place;
-    return Engine.nearestFree(occ, place.col, place.row, cols, rows, s);
-}
-
 const pos = { "w/locked": { col: 2, row: 2 } };
 const spans = { "w/locked": { w: 2, h: 2 } };
-const snapped = snapOutOf({ col: 2, row: 2 }, { w: 1, h: 1 }, ["w/locked"], pos, spans, 10, 6);
+const snapped = Engine.snapOutOf({ col: 2, row: 2 }, { w: 1, h: 1 }, ["w/locked"], pos, spans, 10, 6);
 assert.ok(!(snapped.col >= 2 && snapped.col <= 3 && snapped.row >= 2 && snapped.row <= 3), "snapped cell must be outside locked widget");
 assert.ok(Engine.inGrid(snapped, 10, 6, { w: 1, h: 1 }), "snapped cell must be inside grid");
 
-const free = snapOutOf({ col: 0, row: 0 }, { w: 1, h: 1 }, ["w/locked"], pos, spans, 10, 6);
+const free = Engine.snapOutOf({ col: 0, row: 0 }, { w: 1, h: 1 }, ["w/locked"], pos, spans, 10, 6);
 assert.deepStrictEqual(free, { col: 0, row: 0 }, "unoccupied target must remain unchanged");
 
-const empty = snapOutOf({ col: 2, row: 2 }, { w: 1, h: 1 }, [], pos, spans, 10, 6);
+const empty = Engine.snapOutOf({ col: 2, row: 2 }, { w: 1, h: 1 }, [], pos, spans, 10, 6);
 assert.deepStrictEqual(empty, { col: 2, row: 2 }, "empty occupiedKeys must return place unchanged");'
 }
 
@@ -172,53 +157,103 @@ test_locked_keys_helper_only_gathers_locked_widgets() {
         "isKeyLocked must only consider widgets and check DesktopLayout"
 }
 
-test_snap_out_of_and_snap_out_of_locked_helpers_present() {
-    assert_contains "$SESSION_SRC" 'function snapOutOf(place: var, movingSpan: var, occupiedKeys: var, positionMap: var): var' \
-        "snapOutOf helper must be defined with required parameters"
-    assert_contains "$SESSION_SRC" 'function snapOutOfLocked(place: var, movingSpan: var): var' \
-        "snapOutOfLocked convenience helper must be defined"
-    local snap_locked_body
-    snap_locked_body="$(function_body "$SESSION" snapOutOfLocked)"
-    assert_contains "$snap_locked_body" 'snapOutOf(place, movingSpan, lockedKeys(), contextPositionsTopLevel())' \
-        "snapOutOfLocked must wire lockedKeys and contextPositionsTopLevel"
+test_land_keeps_a_widget_move_off_the_icons_under_auto_arrange() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "under auto arrange a dragged widget may not land on an icon, and a locked widget stays" '
+const out = land({
+    base: {
+        "w/a": { col: 0, row: 0, screen: "DP-1" },
+        "f/x": { col: 1, row: 0, screen: "DP-1" },
+        "w/b": { col: 3, row: 2, screen: "DP-1" }
+    },
+    keys: ["w/a"],
+    anchor: "w/a",
+    spanKey: "w/a",
+    place: { col: 1, row: 0 },
+    autoArrange: true,
+    cols: 5,
+    rows: 4,
+    spans: { "w/a": { w: 2, h: 2 }, "w/b": { w: 1, h: 1 } },
+    locked: ["w/b"],
+    lockedPositions: {
+        "w/a": { col: 0, row: 0 },
+        "f/x": { col: 1, row: 0 },
+        "w/b": { col: 3, row: 2 }
+    },
+    isWidgetKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out["w/a"], { col: 1, row: 1, screen: "DP-1" }, "the widget steps off the icon cell");
+assert.deepStrictEqual(out["w/b"], { col: 3, row: 2, screen: "DP-1" }, "the locked widget stays put");
+assert.deepStrictEqual(out["f/x"], { col: 1, row: 0, screen: "DP-1" }, "the icon is not displaced");
+assert.ok(Engine.inGrid(out["w/a"], 5, 4, { w: 2, h: 2 }), "the widget stays on the grid");'
 }
 
-test_update_drop_preview_handles_safe_place_and_immovable() {
-    local preview_body
+test_land_packs_icons_around_widgets_under_auto_arrange() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "under auto arrange an icon is packed into the free cells around a widget" '
+const out = land({
+    base: {
+        "w/clock": { col: 1, row: 0, screen: "DP-1" },
+        "f/a": { col: 0, row: 0, screen: "DP-1" },
+        "f/b": { col: 0, row: 1, screen: "DP-1" }
+    },
+    keys: ["f/b"],
+    anchor: "f/b",
+    spanKey: "f/b",
+    place: { col: 1, row: 0 },
+    autoArrange: true,
+    cols: 4,
+    rows: 3,
+    spans: { "w/clock": { w: 2, h: 2 } },
+    locked: [],
+    lockedPositions: {},
+    isWidgetKey: k => k.startsWith("w/")
+});
+assert.ok(Engine.inGrid(out["f/b"], 4, 3, { w: 1, h: 1 }), "the icon stays on the grid");
+assert.ok(!(out["f/b"].col >= 1 && out["f/b"].col <= 2 && out["f/b"].row >= 0 && out["f/b"].row <= 1),
+    "the icon must not land on the widget");
+assert.strictEqual(out["f/a"].col, 0, "the other icon is packed beside it");
+assert.strictEqual(out["f/a"].row, 0);'
+}
+
+test_land_never_lands_an_icon_on_a_locked_widget() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a manual move keeps the locked widget and lands the icon outside its footprint" '
+const out = land({
+    base: {
+        "w/clock": { col: 1, row: 0, screen: "DP-1" },
+        "f/a": { col: 0, row: 0, screen: "DP-1" }
+    },
+    keys: ["f/a"],
+    anchor: "f/a",
+    spanKey: "f/a",
+    place: { col: 1, row: 0 },
+    autoArrange: false,
+    cols: 4,
+    rows: 3,
+    spans: { "w/clock": { w: 2, h: 2 } },
+    locked: ["w/clock"],
+    lockedPositions: {
+        "w/clock": { col: 1, row: 0 },
+        "f/a": { col: 0, row: 0 }
+    },
+    isWidgetKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out["w/clock"], { col: 1, row: 0, screen: "DP-1" }, "the locked widget does not move");
+const moved = out["f/a"];
+assert.ok(!(moved.col >= 1 && moved.col <= 2 && moved.row >= 0 && moved.row <= 1),
+    "the icon must not land inside the locked widget");
+assert.ok(Engine.inGrid(moved, 4, 3, { w: 1, h: 1 }), "the icon stays on the grid");'
+}
+
+test_the_preview_and_the_commit_share_one_landing_plan() {
+    local preview_body commit_body
     preview_body="$(function_body "$SESSION" updateDropPreview)"
-    assert_contains "$preview_body" 'const widgetMove = moving.some(k => isWidgetKey(k));' \
-        "preview must detect widget moves"
-    assert_contains "$preview_body" 'if (widgetMove && DesktopLayout.autoArrange)' \
-        "preview must branch on widget drag under autoArrange"
-    assert_contains "$preview_body" 'avoidKeys = locked.filter(k => !moving.includes(k)).concat(iconKeys);' \
-        "preview must avoid locked widgets and icons, excluding moving widgets"
-    assert_contains "$preview_body" 'immovable = locked.concat(iconKeys);' \
-        "preview must mark both locked widgets and icons as immovable"
-    assert_contains "$preview_body" 'safePlace = snapOutOfLocked(plan.place, spanOf(dragAnchor));' \
-        "preview must snap drop target away from locked widgets"
-    assert_contains "$preview_body" 'Engine.planInsert(base, moving, safePlace, rows, spans, iconObstacles)' \
-        "preview under autoArrange for icons must pass iconObstacles to planInsert"
-    assert_contains "$preview_body" 'Engine.planMove(base, moving, anchor, safePlace, cols, rows, spans, immovable)' \
-        "preview for manual moves must pass immovable to planMove"
-}
-
-test_commit_drop_handles_safe_place_and_immovable() {
-    local commit_body
     commit_body="$(function_body "$SESSION" commitDrop)"
-    assert_contains "$commit_body" 'const widgetMove = keys.some(k => isWidgetKey(k));' \
-        "commit must detect widget moves"
-    assert_contains "$commit_body" 'if (widgetMove && DesktopLayout.autoArrange)' \
-        "commit must branch on widget drag under autoArrange"
-    assert_contains "$commit_body" 'avoidKeys = locked.filter(k => !keys.includes(k)).concat(iconKeys);' \
-        "commit must avoid locked widgets and icons, excluding moving widgets"
-    assert_contains "$commit_body" 'immovable = locked.concat(iconKeys);' \
-        "commit must mark both locked widgets and icons as immovable"
-    assert_contains "$commit_body" 'safePlace = snapOutOfLocked(plan.place, spanOf(dragAnchor || keys[0]));' \
-        "commit must snap drop target away from locked widgets"
-    assert_contains "$commit_body" 'landed = Engine.planInsert(current, keys, safePlace, rows, spans, iconObstacles);' \
-        "commit under autoArrange for icons must pass iconObstacles to planInsert"
-    assert_contains "$commit_body" 'landed = Engine.planMove(current, keys, dragAnchor || keys[0], safePlace, cols, rows, spans, immovable);' \
-        "commit for manual moves must pass immovable to planMove"
+    assert_contains "$preview_body" 'Model.land({' \
+        "the drag preview must ask the shared landing plan where the drop goes"
+    assert_contains "$commit_body" 'Model.land({' \
+        "the drop commit must ask the same landing plan, so the preview cannot drift from it"
 }
 
 test_arranged_keeps_widgets_and_packs_icons_around_them() {
