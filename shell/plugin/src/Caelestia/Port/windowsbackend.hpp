@@ -1,16 +1,23 @@
 #pragma once
 
+#include <QHash>
 #include <QObject>
+#include <QRect>
+#include <QSet>
 #include <QString>
 #include <QVariant>
 #include <QVariantList>
 #include <QVariantMap>
+#include <memory>
+
+class QWindow;
 
 namespace caelestia::services {
 
 class KWinActiveWindowBridge;
+class MinimizeGeometrySurface;
 
-}
+} // namespace caelestia::services
 
 namespace caelestia::port {
 
@@ -46,6 +53,8 @@ public:
     virtual void clearHighlight() = 0;
     virtual void showAppMenu(const QString& service, const QString& objectPath, int x, int y, int actionId) = 0;
     virtual void refreshWindows() = 0;
+    virtual void setMinimizeGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height) = 0;
+    virtual void clearMinimizeGeometry(QObject* anchor, const QString& address) = 0;
 
 signals:
     void activeWindowChanged();
@@ -93,11 +102,18 @@ public:
     void clearHighlight() override;
     void showAppMenu(const QString& service, const QString& objectPath, int x, int y, int actionId) override;
     void refreshWindows() override;
+    void setMinimizeGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height) override;
+    void clearMinimizeGeometry(QObject* anchor, const QString& address) override;
 
 private:
     caelestia::services::KWinActiveWindowBridge* bridge();
+    caelestia::services::MinimizeGeometrySurface* minimizeSurface();
+    void purgeSurface(quintptr surfaceKey);
 
     caelestia::services::KWinActiveWindowBridge* m_bridge = nullptr;
+    std::unique_ptr<caelestia::services::MinimizeGeometrySurface> m_minimizeSurface;
+    QHash<QString, QHash<quintptr, QRect>> m_published;
+    QSet<QWindow*> m_watchedWindows;
 };
 
 } // namespace caelestia::port

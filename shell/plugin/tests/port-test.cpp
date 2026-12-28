@@ -10,6 +10,7 @@
 
 #include "desktopport.hpp"
 #include "effectsbackend.hpp"
+#include "minimizegeometrysurface.hpp"
 
 namespace caelestia::port {
 
@@ -360,6 +361,18 @@ public:
     int lastMenuAction = 0;
     int refreshCalls = 0;
 
+    QObject* lastGeometryAnchor = nullptr;
+    QString lastGeometryAddress;
+    int lastGeometryX = 0;
+    int lastGeometryY = 0;
+    int lastGeometryWidth = 0;
+    int lastGeometryHeight = 0;
+    int setMinimizeGeometryCalls = 0;
+
+    QObject* lastClearGeometryAnchor = nullptr;
+    QString lastClearGeometryAddress;
+    int clearMinimizeGeometryCalls = 0;
+
     QVariantMap activeWindow() override { return activeWindowValue; }
 
     QVariantMap lastActiveWindow() override { return lastActiveWindowValue; }
@@ -425,6 +438,22 @@ public:
     }
 
     void refreshWindows() override { ++refreshCalls; }
+
+    void setMinimizeGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height) override {
+        ++setMinimizeGeometryCalls;
+        lastGeometryAnchor = anchor;
+        lastGeometryAddress = address;
+        lastGeometryX = x;
+        lastGeometryY = y;
+        lastGeometryWidth = width;
+        lastGeometryHeight = height;
+    }
+
+    void clearMinimizeGeometry(QObject* anchor, const QString& address) override {
+        ++clearMinimizeGeometryCalls;
+        lastClearGeometryAnchor = anchor;
+        lastClearGeometryAddress = address;
+    }
 };
 
 class FakeKeyboardBackend final : public KeyboardBackend {
@@ -1470,8 +1499,34 @@ private slots:
         QCOMPARE(fake->lastMenuAction, 3);
         QCOMPARE(fake->refreshCalls, 1);
 
+        QObject geometryAnchor;
+        windows->setMinimizeGeometry(&geometryAnchor, QStringLiteral("a1"), 12, 34, 56, 78);
+        QCOMPARE(fake->setMinimizeGeometryCalls, 1);
+        QVERIFY(fake->lastGeometryAnchor == &geometryAnchor);
+        QCOMPARE(fake->lastGeometryAddress, QStringLiteral("a1"));
+        QCOMPARE(fake->lastGeometryX, 12);
+        QCOMPARE(fake->lastGeometryY, 34);
+        QCOMPARE(fake->lastGeometryWidth, 56);
+        QCOMPARE(fake->lastGeometryHeight, 78);
+
+        windows->clearMinimizeGeometry(&geometryAnchor, QStringLiteral("a1"));
+        QCOMPARE(fake->clearMinimizeGeometryCalls, 1);
+        QVERIFY(fake->lastClearGeometryAnchor == &geometryAnchor);
+        QCOMPARE(fake->lastClearGeometryAddress, QStringLiteral("a1"));
+
         workspaces->createWorkspace(QStringLiteral("3"));
         QCOMPARE(fake->refreshCalls, 2);
+    }
+
+    void minimizeGeometrySurfaceRejectsNonItemAnchors() {
+        QObject anchor;
+        QVERIFY(caelestia::services::MinimizeGeometrySurface::windowFor(nullptr) == nullptr);
+        QVERIFY(caelestia::services::MinimizeGeometrySurface::windowFor(&anchor) == nullptr);
+        QVERIFY(caelestia::services::MinimizeGeometrySurface::surfaceKey(nullptr) == 0);
+
+        caelestia::services::MinimizeGeometrySurface surface;
+        QVERIFY(!surface.set(nullptr, QStringLiteral("a1"), 0, 0, 10, 10));
+        QVERIFY(!surface.clear(nullptr, QStringLiteral("a1")));
     }
 
     void keyboardPortExposesLockStateAndLayouts() {

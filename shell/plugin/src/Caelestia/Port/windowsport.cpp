@@ -31,6 +31,14 @@ WindowsPort::WindowsPort(
 
 WindowsPort::~WindowsPort() = default;
 
+void WindowsPort::setMinimizeGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height) {
+    m_backend->setMinimizeGeometry(anchor, address, x, y, width, height);
+}
+
+void WindowsPort::clearMinimizeGeometry(QObject* anchor, const QString& address) {
+    m_backend->clearMinimizeGeometry(anchor, address);
+}
+
 QVariantMap WindowsPort::activeWindow() const {
     return m_backend->activeWindow();
 }

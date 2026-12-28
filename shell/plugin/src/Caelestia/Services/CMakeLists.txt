@@ -107,8 +107,8 @@ qml_module(caelestia-services
         windowstream.cpp
         windowstream.hpp
         windowicon.hpp
-        minimizegeometry.cpp
-        minimizegeometry.hpp
+        minimizegeometrysurface.cpp
+        minimizegeometrysurface.hpp
         layersurface.cpp
         layersurface.hpp
         plasmawindows.cpp
