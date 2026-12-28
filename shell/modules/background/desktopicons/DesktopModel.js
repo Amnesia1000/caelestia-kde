@@ -82,7 +82,7 @@ function reconcile(input) {
     const groups = {};
     let groupsChanged = false;
     const inherited = {};
-    for (const id in input.groups) {
+    for (const id of Object.keys(input.groups)) {
         const g = input.groups[id];
         const members = [];
         for (const m of g.members) {
@@ -105,7 +105,7 @@ function reconcile(input) {
     }
 
     const grouped = {};
-    for (const id in groups)
+    for (const id of Object.keys(groups))
         for (const m of groups[id].members)
             grouped[m] = true;
 
@@ -118,16 +118,16 @@ function reconcile(input) {
     };
     const desired = [];
     if (input.iconsEnabled) {
-        for (const name in files) {
+        for (const name of Object.keys(files)) {
             if (!grouped[name] && lists(fileKey(name)))
                 desired.push(fileKey(name));
         }
-        for (const id in groups) {
+        for (const id of Object.keys(groups)) {
             if (lists(groupKey(id)))
                 desired.push(groupKey(id));
         }
     }
-    for (const id in input.widgets) {
+    for (const id of Object.keys(input.widgets)) {
         if (lists(widgetKey(id)))
             desired.push(widgetKey(id));
     }
@@ -140,7 +140,7 @@ function reconcile(input) {
         } else if (inherited[key] && old[inherited[key]]) {
             positions[key] = old[inherited[key]];
         } else if (key.startsWith("f/")) {
-            for (const from in renames) {
+            for (const from of Object.keys(renames)) {
                 if (renames[from] === nameOf(key) && old[fileKey(from)]) {
                     positions[key] = old[fileKey(from)];
                     break;
@@ -149,11 +149,11 @@ function reconcile(input) {
         }
     }
     if (!folderReady)
-        for (const key in old)
+        for (const key of Object.keys(old))
             if (!(key in positions))
                 positions[key] = old[key];
 
-    for (const from in renames) {
+    for (const from of Object.keys(renames)) {
         if (files[renames[from]] || (folderReady && !files[from])) {
             delete renames[from];
             renamesChanged = true;

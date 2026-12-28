@@ -39,7 +39,7 @@ function merge(ctx) {
             names.push(nameOf(key));
         }
     }
-    for (const gid in groups) {
+    for (const gid of Object.keys(groups)) {
         if (gid === id)
             continue;
         const left = groups[gid].members.filter(m => names.indexOf(m) === -1);

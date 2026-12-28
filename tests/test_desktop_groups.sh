@@ -142,6 +142,35 @@ assert.deepStrictEqual(split.positions, {
 '
 }
 
+test_merge_ignores_inherited_group_keys() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_groups_js "inherited groups must not be edited by a merge" '
+Object.defineProperty(Object.prototype, "ghost", {
+    value: { name: "Ghost", members: ["a.txt", "b.txt"] },
+    enumerable: true,
+    configurable: true
+});
+let out;
+try {
+    out = merge({
+        groups: { g1: { name: "One", members: ["a.txt", "b.txt", "c.txt"] } },
+        positions: { "g/g1": { col: 0, row: 0, screen: "DP-1" } },
+        keys: ["f/a.txt"],
+        cell: null,
+        intoGroup: "",
+        screenName: "DP-1",
+        newId: () => "new1",
+        defaultName: () => "Group"
+    });
+} finally {
+    delete Object.prototype.ghost;
+}
+assert.ok(!Object.prototype.hasOwnProperty.call(out.groups, "ghost"),
+    "the inherited group must not be captured into the result");
+assert.deepStrictEqual(out.groups.g1.members, ["b.txt", "c.txt"], "the own group still loses the merged member");
+'
+}
+
 test_group_names_and_order() {
     have_node || { skip_test "node is not installed"; return 0; }
     check_groups_js "renaming trims, ignores no-ops and reordering moves the named members" '

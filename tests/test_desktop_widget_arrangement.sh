@@ -285,6 +285,28 @@ assert.deepStrictEqual(Object.keys(next).sort(), ["f/a", "f/b", "f/c", "w/clock"
 '
 }
 
+test_reconcile_walks_only_own_keys_of_the_layout_maps() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "reconcile must ignore keys inherited by the layout maps" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const files = Object.create({ "ghost.txt": { kind: "file" } });
+files["a.txt"] = { kind: "file" };
+const positions = Object.create({ "f/ghost.txt": { col: 2, row: 2, screen: "DP-1" } });
+positions["f/a.txt"] = { col: 1, row: 1, screen: "DP-1" };
+const groups = Object.create({ ghost: { name: "Ghost", members: ["a.txt", "b.txt"] } });
+const out = reconcile({
+    files: files, folderReady: false, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: groups, widgets: {}, positions: positions, renames: {}, placements: {},
+    autoArrange: false, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(Object.keys(out.positions).sort(), ["f/a.txt"], "inherited positions must not be copied");
+assert.deepStrictEqual(out.entriesKeys, ["f/a.txt"], "inherited files must not be listed");
+assert.deepStrictEqual(out.groups, {}, "inherited groups must not be kept");
+'
+}
+
 test_reconcile_lands_new_items_where_asked() {
     have_node || { skip_test "node is not installed"; return 0; }
     check_model_js "a wanted placement wins over the first free cell and is consumed" '
