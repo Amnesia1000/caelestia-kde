@@ -24,21 +24,29 @@ jobs:
     permissions:
       issues: write
       pull-requests: write
-      models: read
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: github/ai-moderator@81159c370785e295c97461ade67d7c33576e9319 # v1
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          spam-label: 'spam'
-          ai-label: 'ai-generated'
-          minimize-detected-comments: true
-          enable-spam-detection: true
-          enable-link-spam-detection: true
-          enable-ai-detection: true
+
+      - name: Classify the issue or comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODELS_TOKEN: ${{ secrets.MODELS_TOKEN }}
+          MODELS_ENDPOINT: ${{ vars.MODELS_ENDPOINT }}
+          MODELS_MODEL: ${{ vars.MODELS_MODEL }}
+          REPO: ${{ github.repository }}
+          EVENT_PATH: ${{ github.event_path }}
+        run: |
+          set -euo pipefail
+
+          event_path="${EVENT_PATH:-${GITHUB_EVENT_PATH:-}}"
+          if [[ -z "$event_path" || ! -f "$event_path" ]]; then
+            echo "::error::no event payload available to read the issue or comment from"
+            exit 1
+          fi
+          python3 .github/scripts/pr_ai_detection.py --event "$event_path" --repo "$REPO"
 
   pull-request-ai-detection:
     if: github.event_name == 'pull_request_target'
@@ -46,7 +54,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      models: read
       pull-requests: write
     steps:
       - name: Checkout base branch
@@ -55,9 +62,12 @@ jobs:
           persist-credentials: false
           ref: ${{ github.event.pull_request.base.sha }}
 
-      - name: Classify the pull request with GitHub Models
+      - name: Classify the pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODELS_TOKEN: ${{ secrets.MODELS_TOKEN }}
+          MODELS_ENDPOINT: ${{ vars.MODELS_ENDPOINT }}
+          MODELS_MODEL: ${{ vars.MODELS_MODEL }}
           REPO: ${{ github.repository }}
           EVENT_PATH: ${{ github.event_path }}
         run: |
