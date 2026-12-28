@@ -87,6 +87,16 @@ The desktop-settings noun is `DesktopPort.settings`, a `DesktopSettingsPort` bac
 
 `KwinDesktopSettingsBackend` reads and writes `kscreenlockerrc` and `kuriikwsfilterrc` with `KSharedConfig`, calls Plasma's `evaluateScript` D-Bus interface for the desktop wallpaper, and emits KUriFilter's reconfigure signal; `FakeDesktopSettingsBackend` drives the contract tests. The lock-screen and display pages, face-auth setup, wallpaper service, and web-search service ask this noun instead of spawning `kreadconfig6`/`kwriteconfig6` or `qdbus6`. Session actions such as logout continue to use the existing `SessionManager` service in `Caelestia.Services`.
 
+### Testing the seam
+
+UI behaviour is assured where the adapters meet, so the shell's QML stays free to change:
+
+- `caelestia-port-test` (`shell/plugin/tests/port-test.cpp`) drives every port noun through fake backends: state reads, signals, actions, failure injection, and the matching rules (`classNamesApp`, `windowMatchesApp`, `isIgnoredWindow`, `workspaceOnOtherScreen`). It runs in CI's sanitizer job with `-DCAELESTIA_BUILD_PORT_TESTS=ON`.
+- Pure policy modules are run under Node from the shell tests (`check_js` in `tests/helpers.sh`): `DockTiles.js`, `DockState.js`, `DockHover.js`, `DockGeometry.js`, `Workspaces.js`, `screenorder.js`, and similar state helpers hold the logic that QML binds to.
+- `.github/scripts/check_qml_seam.py` enforces the boundary: QML may not name `Kwin`/`Hypr`, spawn compositor tools, read the Hyprland environment, or reach the plugin's bridge singletons (`KWinActiveWindowBridge`, `KWinWorkspaceState`, `KeybindsModel`, `GlobalShortcut`). Its `.github/ci-baselines/qml-seam.txt` budget may only shrink.
+- `.github/scripts/check_source_grep.py` keeps the test suite's static source-assertion budget in `.github/ci-baselines/source-grep.txt` shrinking. Assertions that grep QML expressions, function names or C++ implementation lines are replaced by seam contract tests or pure-module tests rather than added.
+- Runtime proof stays with the installed runtime smoke on the self-hosted VM; the fast test suite does not need a compositor.
+
 ### KWinActiveWindowBridge
 
 Real-time window, monitor and window-list state from Plasma Window Management, now behind `WindowsPort` and `MonitorsPort`.
