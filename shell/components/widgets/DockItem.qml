@@ -621,10 +621,10 @@ Item {
                 delegate: Rectangle {
                     required property int index
 
-                    readonly property real barLength: Math.max(4, Math.round(root.iconSize * 0.7 * root.currentScale))
-                    readonly property real dotSize: Math.max(2, Math.round(root.iconSize * 0.1 * root.currentScale))
-                    readonly property real pillActive: Math.max(4, Math.round(root.iconSize * 0.32 * root.currentScale))
-                    readonly property real pillInactive: Math.max(2, Math.round(root.iconSize * 0.12 * root.currentScale))
+                    readonly property real barLength: root ? Math.max(4, Math.round(root.iconSize * 0.7 * root.currentScale)) : 0
+                    readonly property real dotSize: root ? Math.max(2, Math.round(root.iconSize * 0.1 * root.currentScale)) : 0
+                    readonly property real pillActive: root ? Math.max(4, Math.round(root.iconSize * 0.32 * root.currentScale)) : 0
+                    readonly property real pillInactive: root ? Math.max(2, Math.round(root.iconSize * 0.12 * root.currentScale)) : 0
 
                     width: {
                         if (!root)
