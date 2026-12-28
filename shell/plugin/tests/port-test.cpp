@@ -1375,6 +1375,18 @@ private slots:
         QVERIFY(windows->isWindowOnWorkspace(first, QStringLiteral("ws-1"), true));
         QVERIFY(windows->filterWindows(fake->windowListValue, 1, QStringLiteral("DP-1"), false).size() == 1);
         QCOMPARE(windows->filterWindows(QVariant(), QVariant(), QString(), true).size(), 2);
+
+        const QVariantMap onAllDesktops = { { QStringLiteral("address"), QStringLiteral("a3") },
+            { QStringLiteral("class"), QStringLiteral("org.kde.konsole") },
+            { QStringLiteral("output"), QStringLiteral("DP-1") },
+            { QStringLiteral("workspace"),
+                QVariantMap{ { QStringLiteral("id"), -1 }, { QStringLiteral("uuid"), QString() } } } };
+        QVERIFY(!windows->isWindowOnWorkspace(onAllDesktops, 1, false));
+        QVERIFY(windows->isWindowOnWorkspace(onAllDesktops, 1, true));
+        QCOMPARE(
+            windows->filterWindows(QVariantList{ first, onAllDesktops }, 1, QStringLiteral("DP-1"), false).size(), 1);
+        QCOMPARE(
+            windows->filterWindows(QVariantList{ first, onAllDesktops }, 1, QStringLiteral("DP-1"), true).size(), 2);
         QCOMPARE(windows->openedApp(QStringLiteral("DP-1")).toMap().value(QStringLiteral("address")).toString(),
             QStringLiteral("a1"));
 
