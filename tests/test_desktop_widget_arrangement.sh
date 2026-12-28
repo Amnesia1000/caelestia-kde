@@ -7,8 +7,10 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DESKTOP="$REPO_ROOT/shell/modules/background"
 ICONS="$DESKTOP/DesktopIcons.qml"
+SESSION="$DESKTOP/desktopicons/DesktopSession.qml"
 ENGINE="$DESKTOP/desktopicons/LayoutEngine.js"
 ICONS_SRC="$(cat "$ICONS")"
+SESSION_SRC="$(cat "$SESSION")"
 ENGINE_SRC="$(cat "$ENGINE")"
 
 check_engine_js() { check_js "$1" "$ENGINE" Engine "$2"; }
@@ -145,30 +147,30 @@ test_layout_engine_safely_iterates_own_properties() {
 }
 
 test_locked_keys_helper_only_gathers_locked_widgets() {
-    assert_contains "$ICONS_SRC" 'function lockedKeys(): var' "lockedKeys helper must be defined"
+    assert_contains "$SESSION_SRC" 'function lockedKeys(): var' "lockedKeys helper must be defined"
     local locked_body
-    locked_body="$(function_body "$ICONS" lockedKeys)"
+    locked_body="$(function_body "$SESSION" lockedKeys)"
     assert_contains "$locked_body" 'isKeyLocked(key)' "lockedKeys must filter with isKeyLocked"
     local is_locked_body
-    is_locked_body="$(function_body "$ICONS" isKeyLocked)"
+    is_locked_body="$(function_body "$SESSION" isKeyLocked)"
     assert_contains "$is_locked_body" 'isWidgetKey(key) && DesktopLayout.isWidgetLocked(nameOf(key))' \
         "isKeyLocked must only consider widgets and check DesktopLayout"
 }
 
 test_snap_out_of_and_snap_out_of_locked_helpers_present() {
-    assert_contains "$ICONS_SRC" 'function snapOutOf(place: var, movingSpan: var, occupiedKeys: var, positionMap: var): var' \
+    assert_contains "$SESSION_SRC" 'function snapOutOf(place: var, movingSpan: var, occupiedKeys: var, positionMap: var): var' \
         "snapOutOf helper must be defined with required parameters"
-    assert_contains "$ICONS_SRC" 'function snapOutOfLocked(place: var, movingSpan: var): var' \
+    assert_contains "$SESSION_SRC" 'function snapOutOfLocked(place: var, movingSpan: var): var' \
         "snapOutOfLocked convenience helper must be defined"
     local snap_locked_body
-    snap_locked_body="$(function_body "$ICONS" snapOutOfLocked)"
+    snap_locked_body="$(function_body "$SESSION" snapOutOfLocked)"
     assert_contains "$snap_locked_body" 'snapOutOf(place, movingSpan, lockedKeys(), contextPositionsTopLevel())' \
         "snapOutOfLocked must wire lockedKeys and contextPositionsTopLevel"
 }
 
 test_update_drop_preview_handles_safe_place_and_immovable() {
     local preview_body
-    preview_body="$(function_body "$ICONS" updateDropPreview)"
+    preview_body="$(function_body "$SESSION" updateDropPreview)"
     assert_contains "$preview_body" 'const widgetMove = moving.some(k => isWidgetKey(k));' \
         "preview must detect widget moves"
     assert_contains "$preview_body" 'if (widgetMove && DesktopLayout.autoArrange)' \
@@ -187,7 +189,7 @@ test_update_drop_preview_handles_safe_place_and_immovable() {
 
 test_commit_drop_handles_safe_place_and_immovable() {
     local commit_body
-    commit_body="$(function_body "$ICONS" commitDrop)"
+    commit_body="$(function_body "$SESSION" commitDrop)"
     assert_contains "$commit_body" 'const widgetMove = keys.some(k => isWidgetKey(k));' \
         "commit must detect widget moves"
     assert_contains "$commit_body" 'if (widgetMove && DesktopLayout.autoArrange)' \
@@ -206,7 +208,7 @@ test_commit_drop_handles_safe_place_and_immovable() {
 
 test_arranged_preserves_widget_obstacles_in_return_value() {
     local arranged_body
-    arranged_body="$(function_body "$ICONS" arranged)"
+    arranged_body="$(function_body "$SESSION" arranged)"
     assert_contains "$arranged_body" 'const movable = key => describe(key).kind !== "widget";' \
         "arranged must identify widgets as immovable obstacles"
     assert_contains "$arranged_body" 'if (!movable(key))' \
@@ -219,7 +221,7 @@ test_arranged_preserves_widget_obstacles_in_return_value() {
 
 test_resize_plan_passes_locked_keys_as_immovable() {
     local resize_body
-    resize_body="$(function_body "$ICONS" resizePlan)"
+    resize_body="$(function_body "$SESSION" resizePlan)"
     assert_contains "$resize_body" 'Engine.planMove(current, [key], key, origin ?? current[key], cols, rows, s, lockedKeys());' \
         "resizePlan must pass lockedKeys() as immovable to planMove"
 }
@@ -273,18 +275,18 @@ for (const [w, h, s] of [[1695, 1130, 64], [2560, 1440, 64], [3440, 1440, 64], [
 }
 test_refit_keeps_saved_positions_and_preserves_locked_widgets() {
     local refit_body
-    refit_body="$(function_body "$ICONS" refit)"
+    refit_body="$(function_body "$SESSION" refit)"
     assert_not_contains "$refit_body" 'DesktopLayout.setPositions' \
         "refit must not destructively overwrite saved DesktopLayout.positions on resolution change"
     assert_contains "$refit_body" 'Engine.fitIntoGrid(current, cols, rows, spans, lockedKeys())' \
         "refit must pass lockedKeys() so locked widgets are preserved"
     assert_contains "$refit_body" 'fittedPositions = samePositions(next, current) ? null : next;' \
         "refit must store temporary fits separately and clear them when returning to the original grid"
-    assert_contains "$ICONS_SRC" 'readonly property var displayPositions: previewPositions ?? fittedPositions ?? DesktopLayout.positions' \
+    assert_contains "$SESSION_SRC" 'readonly property var displayPositions: previewPositions ?? fittedPositions ?? DesktopLayout.positions' \
         "displayPositions must fall back from previewPositions to fittedPositions to canonical DesktopLayout.positions"
-    assert_contains "$ICONS_SRC" 'Engine.occupantAt(visiblePositionsTopLevel()' \
+    assert_contains "$SESSION_SRC" 'Engine.occupantAt(visiblePositionsTopLevel()' \
         "cellOccupant must hit-test fitted visual positions when active"
-    assert_contains "$ICONS_SRC" 'Engine.keysInRect(root.visiblePositionsTopLevel()' \
+    assert_contains "$ICONS_SRC" 'Engine.keysInRect(session.visiblePositionsTopLevel()' \
         "marquee selection must hit-test fitted visual positions when active"
     assert_contains "$ENGINE_SRC" 'markRect(occ, clampToGrid(p, cols, rows, s), s, key);' \
         "out-of-bounds locked widgets must reserve their clamped visible cells in keepAndPlace"

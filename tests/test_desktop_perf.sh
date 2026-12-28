@@ -9,6 +9,7 @@ DESKTOP="$REPO_ROOT/shell/modules/background"
 BG_SRC="$(cat "$DESKTOP/Background.qml")"
 BG_CONFIG="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Config/backgroundconfig.hpp")"
 ICONS_SRC="$(cat "$DESKTOP/DesktopIcons.qml")"
+SESSION_SRC="$(cat "$DESKTOP/desktopicons/DesktopSession.qml")"
 BIG_SRC="$(cat "$DESKTOP/desktopicons/BigItem.qml")"
 SYSTEM_SRC="$(cat "$DESKTOP/desktopicons/widgets/SystemWidget.qml")"
 SHADER_SRC="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Components/shaders/liquidglass.frag")"
@@ -25,10 +26,10 @@ test_the_system_widget_has_no_endless_animation() {
 }
 
 test_drag_previews_are_rebuilt_only_when_the_plan_changes() {
-    assert_contains "$ICONS_SRC" 'property string previewPlanKey' "the last drop plan is remembered"
-    assert_contains "$ICONS_SRC" 'if (planKey === previewPlanKey)' "an unchanged drop plan must not rebuild the preview"
-    assert_contains "$ICONS_SRC" 'previewPlanKey = "";' "clearing the preview must forget the plan"
-    assert_contains "$ICONS_SRC" 'if (span && span.w === w && span.h === h)' "an unchanged resize span must not rebuild the preview"
+    assert_contains "$SESSION_SRC" 'property string previewPlanKey' "the last drop plan is remembered"
+    assert_contains "$SESSION_SRC" 'if (planKey === previewPlanKey)' "an unchanged drop plan must not rebuild the preview"
+    assert_contains "$SESSION_SRC" 'previewPlanKey = "";' "clearing the preview must forget the plan"
+    assert_contains "$SESSION_SRC" 'if (span && span.w === w && span.h === h)' "an unchanged resize span must not rebuild the preview"
 }
 
 test_the_frosted_cards_share_one_blurred_wallpaper() {
@@ -102,7 +103,7 @@ test_liquid_glass_cards_avoid_double_fbo_and_double_border() {
 }
 
 test_liquid_glass_fallback_is_lazy_static_and_quarter_res() {
-    assert_contains "$ICONS_SRC" 'readonly property bool needsGlass: root.visible && !GameMode.enabled && root.widgetsActive && bigModel.count > 0 && root.cardTiles.some(t => t && t.visible && !t.frameless && !t.hiddenByContent)' \
+    assert_contains "$ICONS_SRC" 'readonly property bool needsGlass: root.visible && !GameMode.enabled && root.widgetsActive && session.bigModel.count > 0 && root.cardTiles.some(t => t && t.visible && !t.frameless && !t.hiddenByContent)' \
         "needsGlass must gate on DesktopIcons.visible and active non-frameless widgets"
     assert_contains "$ICONS_SRC" 'Images.isVideo(path) || Images.isAnimated(path)' \
         "fallback glass image loader must skip video and animated wallpapers"
@@ -148,7 +149,7 @@ test_hidden_desktop_widgets_can_be_paused() {
         "plugin background widgets pause while hidden"
     assert_contains "$ICONS_SRC" 'required property bool widgetsActive' \
         "desktop widgets receive their activity gate explicitly"
-    assert_contains "$ICONS_SRC" 'active: !!root.glassSourceItem && root.needsGlass && !GameMode.enabled && root.widgetsActive && bigModel.count > 0' \
+    assert_contains "$ICONS_SRC" 'active: !!root.glassSourceItem && root.needsGlass && !GameMode.enabled && root.widgetsActive && session.bigModel.count > 0' \
         "the shared card blur pauses while hidden or unused"
     assert_contains "$BIG_SRC" 'active: root.controller.widgetsActive' \
         "each desktop widget unloads while hidden and comes back when the desktop is visible"
