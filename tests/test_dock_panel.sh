@@ -117,6 +117,28 @@ test_dock_item_magnification_uses_fast_spatial_motion_token() {
         "dock item magnification must never use literal durations"
 }
 
+test_dock_model_sync_skips_missing_rows() {
+    local manager item indicator
+    manager="$(cat "$DOCK_MANAGER")"
+    item="$(cat "$DOCK_ITEM")"
+    indicator="$(awk '/id: indicatorList/{flag=1} flag{print} flag && /Behavior on width/{exit}' "$DOCK_ITEM")"
+
+    assert_contains "$manager" 'if (!model || index < 0 || index >= model.count)' \
+        "dock model sync must bounds-check model rows before calling get()"
+    assert_contains "$manager" 'const seen = new Set();' \
+        "dock model sync must deduplicate tile ids before syncing the ListModel"
+    assert_contains "$manager" 'if (i >= model.count)' \
+        "dock reorder must stop when the model is shorter than the tile list"
+    assert_contains "$item" 'duration: Math.max(0, Math.min(root.index, 20) * root.startupStagger)' \
+        "dock startup stagger must not pass a negative pause duration"
+    assert_contains "$indicator" 'readonly property real barLength: root ?' \
+        "dock indicator metrics must guard against a torn-down root item"
+    assert_contains "$indicator" 'if (!root)' \
+        "dock indicator geometry must tolerate a delegate whose item is already gone"
+    assert_contains "$indicator" 'radius: root?.indicatorStyle === "bar"' \
+        "dock indicator radius must guard against a torn-down root item"
+}
+
 test_dock_item_badges_query_by_app_class_with_id_fallback() {
     local item
     item="$(cat "$DOCK_ITEM")"
