@@ -61,21 +61,9 @@ The monitors noun is `DesktopPort.monitors`, a `MonitorsPort` backed by a `Monit
 
 ### WindowsPort
 
-The windows noun is `DesktopPort.windows`, a `WindowsPort` backed by a `WindowsBackend` adapter. It exposes active, last-active and window-list state, pending/highlighted addresses, workspace-scoped queries (`windowsForWorkspace`, `isWindowOnWorkspace`, `filterWindows`), app matching (`classNamesApp`, `windowMatchesApp`, `isIgnoredWindow`), screen policy (`openedApp`, `hasWindowOverlapping`, `windowHidesDesktopWidgets`), and window actions (`focusWindow`, `closeWindow`, `minimizeWindow`, `maximizeWindow`, `raiseWindow`, `setWindowDesktop`, `sendToOutput`, `setFullscreen`, `setMaximized`, `setWindowProperty`, `highlightWindow`, `clearHighlight`, `showAppMenu`, `refreshWindows`).
+The windows noun is `DesktopPort.windows`, a `WindowsPort` backed by a `WindowsBackend` adapter. It exposes active, last-active and window-list state, pending/highlighted addresses, workspace-scoped queries (`windowsForWorkspace`, `isWindowOnWorkspace`, `filterWindows`), app matching (`classNamesApp`, `windowMatchesApp`, `isIgnoredWindow`), screen policy (`openedApp`, `hasWindowOverlapping`, `windowHidesDesktopWidgets`), window actions (`focusWindow`, `closeWindow`, `minimizeWindow`, `maximizeWindow`, `raiseWindow`, `setWindowDesktop`, `sendToOutput`, `setFullscreen`, `setMaximized`, `setWindowProperty`, `highlightWindow`, `clearHighlight`, `showAppMenu`, `refreshWindows`), and minimize-geometry publication (`setMinimizeGeometry`, `clearMinimizeGeometry`).
 
-`KwinWindowsBackend` wraps `KWinActiveWindowBridge` and hides the XWayland video bridge helper; `FakeWindowsBackend` drives the contract tests. Window and monitor QML asks `DesktopPort.windows` and `DesktopPort.monitors` instead of `Kwin`. QML bindings that call stateful query methods such as `openedApp`, `filterWindows`, or `windowHidesDesktopWidgets` must also read the reactive state they depend on (`windowList`, `activeWindow`, `workspaces.list`, `workspaces.activeId`, `workspaces.activeByOutput`, and `monitors.count` for `filterWindows`) so the binding re-evaluates; pure matchers such as `classNamesApp` and `windowMatchesApp` need no trigger.
-
-### MinimizeGeometryPort
-
-The minimize-geometry noun is `DesktopPort.minimizeGeometry`, a `MinimizeGeometryPort` backed by a
-`MinimizeGeometryBackend` adapter. It exposes `setGeometry(anchor, address, x, y, width, height)` and
-`clearGeometry(anchor, address)` for publishing a dock item's anchor rectangle for a window. The
-KWin adapter (`KwinMinimizeGeometryBackend`) wraps the Plasma window-management helper in
-`caelestia::services::MinimizeGeometry`, which is no longer QML-exposed: it owns the Plasma handle
-lookup, Wayland surface association, published-rectangle deduplication and cleanup when a window or
-window surface disappears. `FakeMinimizeGeometryBackend` drives the contract tests. `DockManager`
-publishes its computed minimize rectangles through this noun, and `WindowsApi.geometry` exposes the
-port object instead of the retired `Caelestia.Services.MinimizeGeometry` QML singleton.
+`KwinWindowsBackend` wraps `KWinActiveWindowBridge`, hides the XWayland video bridge helper, and owns the Plasma window-management geometry publishing behind `setMinimizeGeometry(anchor, address, x, y, width, height)` and `clearMinimizeGeometry(anchor, address)`, including Wayland surface association, published-rectangle deduplication and cleanup when a window or surface disappears. `FakeWindowsBackend` drives the contract tests. Window and monitor QML asks `DesktopPort.windows` and `DesktopPort.monitors` instead of `Kwin`. QML bindings that call stateful query methods such as `openedApp`, `filterWindows`, or `windowHidesDesktopWidgets` must also read the reactive state they depend on (`windowList`, `activeWindow`, `workspaces.list`, `workspaces.activeId`, `workspaces.activeByOutput`, and `monitors.count` for `filterWindows`) so the binding re-evaluates; pure matchers such as `classNamesApp` and `windowMatchesApp` need no trigger. `DockManager` publishes its computed minimize rectangles through `DesktopPort.windows`, and `WindowsApi.geometry` exposes the windows port instead of the retired `Caelestia.Services.MinimizeGeometry` singleton.
 
 ### ShortcutsPort
 
@@ -103,7 +91,7 @@ The desktop-settings noun is `DesktopPort.settings`, a `DesktopSettingsPort` bac
 
 UI behaviour is assured where the adapters meet, so the shell's QML stays free to change:
 
-- `caelestia-port-test` (`shell/plugin/tests/port-test.cpp`) drives every port noun through fake backends: state reads, signals, actions, failure injection, and the matching rules (`classNamesApp`, `windowMatchesApp`, `isIgnoredWindow`, `workspaceOnOtherScreen`), including `MinimizeGeometryPort` geometry publication and clear calls. It runs in CI's sanitizer job with `-DCAELESTIA_BUILD_PORT_TESTS=ON`.
+- `caelestia-port-test` (`shell/plugin/tests/port-test.cpp`) drives every port noun through fake backends: state reads, signals, actions, failure injection, and the matching rules (`classNamesApp`, `windowMatchesApp`, `isIgnoredWindow`, `workspaceOnOtherScreen`), including the windows port's minimize-geometry publication and clear calls. It runs in CI's sanitizer job with `-DCAELESTIA_BUILD_PORT_TESTS=ON`.
 - Pure policy modules are run under Node from the shell tests (`check_js` in `tests/helpers.sh`): `DockTiles.js`, `DockState.js`, `DockHover.js`, `DockGeometry.js`, `Workspaces.js`, `screenorder.js`, and similar state helpers hold the logic that QML binds to.
 - `.github/scripts/check_qml_seam.py` enforces the boundary: QML may not name `Kwin`/`Hypr`, spawn compositor tools, read the Hyprland environment, or reach the plugin's bridge singletons (`KWinActiveWindowBridge`, `KWinWorkspaceState`, `KeybindsModel`, `GlobalShortcut`). Its `.github/ci-baselines/qml-seam.txt` budget may only shrink.
 - `.github/scripts/check_source_grep.py` keeps the test suite's static source-assertion budget in `.github/ci-baselines/source-grep.txt` shrinking. Assertions that grep QML expressions, function names or C++ implementation lines are replaced by seam contract tests or pure-module tests rather than added.

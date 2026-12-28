@@ -454,12 +454,12 @@ Singleton {
         const other = src === "dockPanel" ? "bar" : "dockPanel";
         const otherGeom = root._geometries[`${other}|${address}`];
         if (otherGeom)
-            DesktopPort.minimizeGeometry.clearGeometry(otherGeom.sourceItem, address);
+            DesktopPort.windows.clearMinimizeGeometry(otherGeom.sourceItem, address);
         root._preferredSource[address] = src;
         const geom = root._geometries[`${src}|${address}`];
         console.debug("[DockManager] minimize target", address, "->", src, geom ? `${geom.x},${geom.y} ${geom.w}x${geom.h}` : "no-geom");
         if (geom)
-            DesktopPort.minimizeGeometry.setGeometry(geom.sourceItem, address, geom.x, geom.y, geom.w, geom.h);
+            DesktopPort.windows.setMinimizeGeometry(geom.sourceItem, address, geom.x, geom.y, geom.w, geom.h);
     }
 
     function _trackLaunch(key: string): void {
@@ -623,7 +623,7 @@ Singleton {
                     const preferred = root._preferredSource[addr];
                     const activePreferred = preferred && root.isShown(preferred) ? preferred : "";
                     if (!activePreferred ? (src === root.configuredDock || !root.isShown(root.configuredDock) || !root._geometries[`${root.configuredDock}|${addr}`]) : activePreferred === src)
-                        DesktopPort.minimizeGeometry.setGeometry(targetItem, addr, x, y, w, h);
+                        DesktopPort.windows.setMinimizeGeometry(targetItem, addr, x, y, w, h);
                 }
             }
         }
