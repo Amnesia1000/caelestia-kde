@@ -26,6 +26,7 @@ RULES: dict[str, re.Pattern[str]] = {
     # The plugin still exposes these bridges to QML; they are the implementation
     # behind the desktop port, so QML asks the port instead of binding them.
     "bridge-singleton": re.compile(r"\b(?:KWinActiveWindowBridge|KWinWorkspaceState|KeybindsModel|GlobalShortcut)\b"),
+    "service-singleton": re.compile(r"\bMinimizeGeometry\b"),
 }
 
 TOKEN_RE = re.compile(
@@ -43,6 +44,7 @@ REASONS = {
     "hyprland-import": "retire: pre-existing Hyprland import; drop with the KDE port",
     "compositor-env": "retire: pre-existing compositor environment branch; replace with a port capability",
     "bridge-singleton": "retire: pre-existing plugin bridge use; ask the desktop port instead",
+    "service-singleton": "retire: legacy minimize-geometry service; ask DesktopPort.minimizeGeometry instead",
 }
 
 

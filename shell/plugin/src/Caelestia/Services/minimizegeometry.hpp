@@ -3,7 +3,6 @@
 
 #include <QHash>
 #include <QObject>
-#include <QQmlEngine>
 #include <QQuickItem>
 #include <QRect>
 #include <QSet>
@@ -14,8 +13,6 @@ namespace caelestia::services {
 
 class MinimizeGeometry : public QObject {
     Q_OBJECT
-    QML_ELEMENT
-    QML_SINGLETON
 
 public:
     explicit MinimizeGeometry(QObject* parent = nullptr);

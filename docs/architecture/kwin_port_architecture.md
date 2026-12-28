@@ -65,6 +65,18 @@ The windows noun is `DesktopPort.windows`, a `WindowsPort` backed by a `WindowsB
 
 `KwinWindowsBackend` wraps `KWinActiveWindowBridge` and hides the XWayland video bridge helper; `FakeWindowsBackend` drives the contract tests. Window and monitor QML asks `DesktopPort.windows` and `DesktopPort.monitors` instead of `Kwin`. QML bindings that call stateful query methods such as `openedApp`, `filterWindows`, or `windowHidesDesktopWidgets` must also read the reactive state they depend on (`windowList`, `activeWindow`, `workspaces.list`, `workspaces.activeId`, `workspaces.activeByOutput`, and `monitors.count` for `filterWindows`) so the binding re-evaluates; pure matchers such as `classNamesApp` and `windowMatchesApp` need no trigger.
 
+### MinimizeGeometryPort
+
+The minimize-geometry noun is `DesktopPort.minimizeGeometry`, a `MinimizeGeometryPort` backed by a
+`MinimizeGeometryBackend` adapter. It exposes `setGeometry(anchor, address, x, y, width, height)` and
+`clearGeometry(anchor, address)` for publishing a dock item's anchor rectangle for a window. The
+KWin adapter (`KwinMinimizeGeometryBackend`) wraps the Plasma window-management helper in
+`caelestia::services::MinimizeGeometry`, which is no longer QML-exposed: it owns the Plasma handle
+lookup, Wayland surface association, published-rectangle deduplication and cleanup when a window or
+window surface disappears. `FakeMinimizeGeometryBackend` drives the contract tests. `DockManager`
+publishes its computed minimize rectangles through this noun, and `WindowsApi.geometry` exposes the
+port object instead of the retired `Caelestia.Services.MinimizeGeometry` QML singleton.
+
 ### ShortcutsPort
 
 The shortcuts noun is `DesktopPort.shortcuts`, a `ShortcutsPort` backed by a `ShortcutsBackend` adapter. It exposes the keybinds model (`keybinds`, `initialized`, `load`, `query`, `getKey`, `setKey`, `resetKey`, `getKeyCollision`, `getKeyCollisionForPart`, `collisionForKey`), shortcut registration by id (`registerShortcut`, `updateShortcut`, `unregisterShortcut`), `activate(action)` for KWin shortcuts, and `blockGlobalShortcuts(blocked)`. Signals mirror the old model (`keybindsChanged`, `initializedChanged`, `loaded`) plus `shortcutActivated(id)` and `globalShortcutsBlockedChanged(blocked)`.
@@ -91,7 +103,7 @@ The desktop-settings noun is `DesktopPort.settings`, a `DesktopSettingsPort` bac
 
 UI behaviour is assured where the adapters meet, so the shell's QML stays free to change:
 
-- `caelestia-port-test` (`shell/plugin/tests/port-test.cpp`) drives every port noun through fake backends: state reads, signals, actions, failure injection, and the matching rules (`classNamesApp`, `windowMatchesApp`, `isIgnoredWindow`, `workspaceOnOtherScreen`). It runs in CI's sanitizer job with `-DCAELESTIA_BUILD_PORT_TESTS=ON`.
+- `caelestia-port-test` (`shell/plugin/tests/port-test.cpp`) drives every port noun through fake backends: state reads, signals, actions, failure injection, and the matching rules (`classNamesApp`, `windowMatchesApp`, `isIgnoredWindow`, `workspaceOnOtherScreen`), including `MinimizeGeometryPort` geometry publication and clear calls. It runs in CI's sanitizer job with `-DCAELESTIA_BUILD_PORT_TESTS=ON`.
 - Pure policy modules are run under Node from the shell tests (`check_js` in `tests/helpers.sh`): `DockTiles.js`, `DockState.js`, `DockHover.js`, `DockGeometry.js`, `Workspaces.js`, `screenorder.js`, and similar state helpers hold the logic that QML binds to.
 - `.github/scripts/check_qml_seam.py` enforces the boundary: QML may not name `Kwin`/`Hypr`, spawn compositor tools, read the Hyprland environment, or reach the plugin's bridge singletons (`KWinActiveWindowBridge`, `KWinWorkspaceState`, `KeybindsModel`, `GlobalShortcut`). Its `.github/ci-baselines/qml-seam.txt` budget may only shrink.
 - `.github/scripts/check_source_grep.py` keeps the test suite's static source-assertion budget in `.github/ci-baselines/source-grep.txt` shrinking. Assertions that grep QML expressions, function names or C++ implementation lines are replaced by seam contract tests or pure-module tests rather than added.

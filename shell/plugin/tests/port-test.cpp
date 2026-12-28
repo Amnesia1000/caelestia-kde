@@ -427,6 +427,37 @@ public:
     void refreshWindows() override { ++refreshCalls; }
 };
 
+class FakeMinimizeGeometryBackend final : public MinimizeGeometryBackend {
+public:
+    QQuickItem* lastAnchor = nullptr;
+    QString lastAddress;
+    int lastX = 0;
+    int lastY = 0;
+    int lastWidth = 0;
+    int lastHeight = 0;
+    int setCalls = 0;
+
+    QQuickItem* lastClearAnchor = nullptr;
+    QString lastClearAddress;
+    int clearCalls = 0;
+
+    void setGeometry(QQuickItem* anchor, const QString& address, int x, int y, int width, int height) override {
+        ++setCalls;
+        lastAnchor = anchor;
+        lastAddress = address;
+        lastX = x;
+        lastY = y;
+        lastWidth = width;
+        lastHeight = height;
+    }
+
+    void clearGeometry(QQuickItem* anchor, const QString& address) override {
+        ++clearCalls;
+        lastClearAnchor = anchor;
+        lastClearAddress = address;
+    }
+};
+
 class FakeKeyboardBackend final : public KeyboardBackend {
 public:
     QVariantList layoutList;
@@ -1472,6 +1503,36 @@ private slots:
 
         workspaces->createWorkspace(QStringLiteral("3"));
         QCOMPARE(fake->refreshCalls, 2);
+    }
+
+    void minimizeGeometryPortForwardsGeometryAndClear() {
+        QTemporaryDir stateDir;
+        QVERIFY(stateDir.isValid());
+
+        auto minimizeBackend = std::make_unique<FakeMinimizeGeometryBackend>();
+        auto* fake = minimizeBackend.get();
+
+        DesktopPort port(std::make_unique<FakeEffectsBackend>(), std::make_unique<FakeWorkspacesBackend>(),
+            std::make_unique<FakeMonitorsBackend>(), std::make_unique<FakeWindowsBackend>(),
+            std::make_unique<FakeShortcutsBackend>(), std::make_unique<FakeKeyboardBackend>(),
+            std::make_unique<FakeCompositorBackend>(), std::make_unique<FakeDesktopSettingsBackend>(),
+            std::move(minimizeBackend), stateDir.path());
+        auto* geometry = port.minimizeGeometry();
+        QVERIFY(geometry);
+
+        geometry->setGeometry(nullptr, QStringLiteral("addr-1"), 12, 34, 56, 78);
+        QCOMPARE(fake->setCalls, 1);
+        QVERIFY(fake->lastAnchor == nullptr);
+        QCOMPARE(fake->lastAddress, QStringLiteral("addr-1"));
+        QCOMPARE(fake->lastX, 12);
+        QCOMPARE(fake->lastY, 34);
+        QCOMPARE(fake->lastWidth, 56);
+        QCOMPARE(fake->lastHeight, 78);
+
+        geometry->clearGeometry(nullptr, QStringLiteral("addr-1"));
+        QCOMPARE(fake->clearCalls, 1);
+        QVERIFY(fake->lastClearAnchor == nullptr);
+        QCOMPARE(fake->lastClearAddress, QStringLiteral("addr-1"));
     }
 
     void keyboardPortExposesLockStateAndLayouts() {

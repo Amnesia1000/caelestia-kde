@@ -20,6 +20,10 @@ qml_module(caelestia-port
         keyboardbackend.hpp
         keyboardport.cpp
         keyboardport.hpp
+        minimizegeometrybackend.cpp
+        minimizegeometrybackend.hpp
+        minimizegeometryport.cpp
+        minimizegeometryport.hpp
         monitorsbackend.cpp
         monitorsbackend.hpp
         monitorsport.cpp
@@ -39,6 +43,7 @@ qml_module(caelestia-port
     LIBRARIES
         Qt::DBus
         Qt::Gui
+        Qt::Quick
         KF6::ConfigCore
         KF6::GuiAddons
         caelestia-services
@@ -49,7 +54,7 @@ target_include_directories(caelestia-port PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/.
 if(CAELESTIA_BUILD_PORT_TESTS)
     qt_add_executable(caelestia-port-test ../../../tests/port-test.cpp)
     target_include_directories(caelestia-port-test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
-    target_link_libraries(caelestia-port-test PRIVATE caelestia-port KF6::ConfigCore Qt6::Qml Qt6::Test caelestia-cxx-flags)
+    target_link_libraries(caelestia-port-test PRIVATE caelestia-port KF6::ConfigCore Qt6::Qml Qt6::Quick Qt6::Test caelestia-cxx-flags)
     add_test(NAME desktop-port COMMAND caelestia-port-test)
     set_tests_properties(desktop-port PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()

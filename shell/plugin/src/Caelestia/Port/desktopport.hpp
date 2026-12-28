@@ -11,6 +11,7 @@
 #include "desktopsettingsport.hpp"
 #include "effectsbackend.hpp"
 #include "keyboardport.hpp"
+#include "minimizegeometryport.hpp"
 #include "monitorsport.hpp"
 #include "shortcutsport.hpp"
 #include "windowsport.hpp"
@@ -30,6 +31,7 @@ class DesktopPort : public QObject {
     Q_PROPERTY(KeyboardPort* keyboard READ keyboard CONSTANT)
     Q_PROPERTY(CompositorPort* compositor READ compositor CONSTANT)
     Q_PROPERTY(DesktopSettingsPort* settings READ settings CONSTANT)
+    Q_PROPERTY(MinimizeGeometryPort* minimizeGeometry READ minimizeGeometry CONSTANT)
     QML_ELEMENT
     QML_SINGLETON
 
@@ -50,6 +52,11 @@ public:
         std::unique_ptr<ShortcutsBackend> shortcutsBackend, std::unique_ptr<KeyboardBackend> keyboardBackend,
         std::unique_ptr<CompositorBackend> compositorBackend, std::unique_ptr<DesktopSettingsBackend> settingsBackend,
         QString stateDir, QObject* parent = nullptr);
+    DesktopPort(std::unique_ptr<EffectsBackend> effectsBackend, std::unique_ptr<WorkspacesBackend> workspacesBackend,
+        std::unique_ptr<MonitorsBackend> monitorsBackend, std::unique_ptr<WindowsBackend> windowsBackend,
+        std::unique_ptr<ShortcutsBackend> shortcutsBackend, std::unique_ptr<KeyboardBackend> keyboardBackend,
+        std::unique_ptr<CompositorBackend> compositorBackend, std::unique_ptr<DesktopSettingsBackend> settingsBackend,
+        std::unique_ptr<MinimizeGeometryBackend> minimizeGeometryBackend, QString stateDir, QObject* parent = nullptr);
     ~DesktopPort() override;
 
     WorkspacesPort* workspaces() const { return m_workspaces; }
@@ -65,6 +72,8 @@ public:
     CompositorPort* compositor() const { return m_compositor; }
 
     DesktopSettingsPort* settings() const { return m_settings; }
+
+    MinimizeGeometryPort* minimizeGeometry() const { return m_minimizeGeometry; }
 
     Q_INVOKABLE bool applyEffects(const QString& token, const QVariantMap& values);
     Q_INVOKABLE bool restoreEffects(const QString& token);
@@ -86,6 +95,7 @@ private:
     KeyboardPort* m_keyboard = nullptr;
     CompositorPort* m_compositor = nullptr;
     DesktopSettingsPort* m_settings = nullptr;
+    MinimizeGeometryPort* m_minimizeGeometry = nullptr;
 };
 
 } // namespace caelestia::port

@@ -9,6 +9,8 @@
 #include <qsavefile.h>
 #include <qstringlist.h>
 
+#include "minimizegeometrybackend.hpp"
+
 namespace caelestia::port {
 
 namespace {
@@ -155,6 +157,17 @@ DesktopPort::DesktopPort(std::unique_ptr<EffectsBackend> effectsBackend,
     std::unique_ptr<WindowsBackend> windowsBackend, std::unique_ptr<ShortcutsBackend> shortcutsBackend,
     std::unique_ptr<KeyboardBackend> keyboardBackend, std::unique_ptr<CompositorBackend> compositorBackend,
     std::unique_ptr<DesktopSettingsBackend> settingsBackend, QString stateDir, QObject* parent)
+    : DesktopPort(std::move(effectsBackend), std::move(workspacesBackend), std::move(monitorsBackend),
+          std::move(windowsBackend), std::move(shortcutsBackend), std::move(keyboardBackend),
+          std::move(compositorBackend), std::move(settingsBackend), std::make_unique<KwinMinimizeGeometryBackend>(),
+          std::move(stateDir), parent) {}
+
+DesktopPort::DesktopPort(std::unique_ptr<EffectsBackend> effectsBackend,
+    std::unique_ptr<WorkspacesBackend> workspacesBackend, std::unique_ptr<MonitorsBackend> monitorsBackend,
+    std::unique_ptr<WindowsBackend> windowsBackend, std::unique_ptr<ShortcutsBackend> shortcutsBackend,
+    std::unique_ptr<KeyboardBackend> keyboardBackend, std::unique_ptr<CompositorBackend> compositorBackend,
+    std::unique_ptr<DesktopSettingsBackend> settingsBackend,
+    std::unique_ptr<MinimizeGeometryBackend> minimizeGeometryBackend, QString stateDir, QObject* parent)
     : QObject(parent)
     , m_backend(std::move(effectsBackend))
     , m_stateDir(std::move(stateDir))
@@ -164,7 +177,8 @@ DesktopPort::DesktopPort(std::unique_ptr<EffectsBackend> effectsBackend,
     , m_shortcuts(new ShortcutsPort(std::move(shortcutsBackend), this))
     , m_keyboard(new KeyboardPort(std::move(keyboardBackend), this))
     , m_compositor(new CompositorPort(std::move(compositorBackend), this))
-    , m_settings(new DesktopSettingsPort(std::move(settingsBackend), this)) {}
+    , m_settings(new DesktopSettingsPort(std::move(settingsBackend), this))
+    , m_minimizeGeometry(new MinimizeGeometryPort(std::move(minimizeGeometryBackend), this)) {}
 
 DesktopPort::~DesktopPort() = default;
 
