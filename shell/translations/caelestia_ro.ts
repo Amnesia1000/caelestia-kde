@@ -1760,7 +1760,7 @@
   <context>
     <name>AppearancePage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/AppearancePage.qml" line="+28"/>
+      <location filename="../modules/nexus/pages/wallandstyle/AppearancePage.qml" line="+29"/>
       <source>Theme &amp; Effects</source>
       <translation>Temă și efecte</translation>
     </message>
@@ -1785,7 +1785,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+10"/>
       <source>Bezel blend</source>
       <translation type="unfinished"/>
     </message>
@@ -7235,7 +7235,7 @@ Click to continue</source>
   <context>
     <name>Displays</name>
     <message>
-      <location filename="../services/Displays.qml" line="+224"/>
+      <location filename="../services/Displays.qml" line="+225"/>
       <source>Primary display</source>
       <translation type="unfinished"/>
     </message>
@@ -8182,7 +8182,7 @@ Click to continue</source>
   <context>
     <name>FaceAuthSetup</name>
     <message>
-      <location filename="../services/FaceAuthSetup.qml" line="+43"/>
+      <location filename="../services/FaceAuthSetup.qml" line="+44"/>
       <source>Face authentication is ready for %1</source>
       <translation type="unfinished"/>
     </message>
@@ -8208,12 +8208,17 @@ Click to continue</source>
     </message>
     <message>
       <location line="+28"/>
-      <location line="+30"/>
+      <location line="+37"/>
       <source>Face authentication&apos;s setup helper is missing; reinstall Caelestia to restore it</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+5"/>
+      <location line="-10"/>
+      <source>Could not enable face authentication for the lock screen</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
       <source>Waiting for administrator rights…</source>
       <translation type="unfinished"/>
     </message>
@@ -8235,11 +8240,6 @@ Click to continue</source>
     <message>
       <location line="+2"/>
       <source>Face authentication setup failed (%1)</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+22"/>
-      <source>Could not enable face authentication for the lock screen (%1)</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -9497,7 +9497,7 @@ Click to continue</source>
   <context>
     <name>KbLayoutModel</name>
     <message>
-      <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+107"/>
+      <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+124"/>
       <source>Keyboard layout limit</source>
       <translation>Limită aspect tastatură</translation>
     </message>
@@ -9599,7 +9599,7 @@ Click to continue</source>
   <context>
     <name>KeyCaptureDialog</name>
     <message>
-      <location filename="../modules/nexus/common/KeyCaptureDialog.qml" line="+191"/>
+      <location filename="../modules/nexus/common/KeyCaptureDialog.qml" line="+201"/>
       <source>Record Keybind</source>
       <translation>Înregistrare scurtătură</translation>
     </message>
@@ -9650,72 +9650,72 @@ Click to continue</source>
   <context>
     <name>KrohnkitePage</name>
     <message>
-      <location filename="../modules/nexus/pages/desktop/KrohnkitePage.qml" line="+24"/>
+      <location filename="../modules/nexus/pages/desktop/KrohnkitePage.qml" line="+25"/>
       <source>BTree</source>
       <translation>Arbore</translation>
     </message>
     <message>
       <location line="+1"/>
-      <location line="+314"/>
+      <location line="+304"/>
       <source>Monocle</source>
       <translation>Maimuță</translation>
     </message>
     <message>
-      <location line="-313"/>
-      <location line="+306"/>
+      <location line="-303"/>
+      <location line="+296"/>
       <source>Floating</source>
       <translation>Plutind</translation>
     </message>
     <message>
-      <location line="-305"/>
-      <location line="+319"/>
+      <location line="-295"/>
+      <location line="+309"/>
       <source>Quarter</source>
       <translation>Trimestru</translation>
     </message>
     <message>
-      <location line="-318"/>
-      <location line="+332"/>
+      <location line="-308"/>
+      <location line="+322"/>
       <source>Spread</source>
       <translation>Răspândește</translation>
     </message>
     <message>
-      <location line="-331"/>
-      <location line="+338"/>
+      <location line="-321"/>
+      <location line="+328"/>
       <source>Stacked</source>
       <translation>Stivuit</translation>
     </message>
     <message>
-      <location line="-337"/>
-      <location line="+344"/>
+      <location line="-327"/>
+      <location line="+334"/>
       <source>Stair</source>
       <translation>Treaptă</translation>
     </message>
     <message>
-      <location line="-343"/>
-      <location line="+371"/>
+      <location line="-333"/>
+      <location line="+361"/>
       <source>Columns</source>
       <translation>Coloane</translation>
     </message>
     <message>
-      <location line="-370"/>
-      <location line="+349"/>
+      <location line="-360"/>
+      <location line="+339"/>
       <source>Three Column</source>
       <translation>Trei coloane</translation>
     </message>
     <message>
-      <location line="-348"/>
-      <location line="+320"/>
+      <location line="-338"/>
+      <location line="+310"/>
       <source>Spiral</source>
       <translation>Spirală</translation>
     </message>
     <message>
-      <location line="-319"/>
-      <location line="+354"/>
+      <location line="-309"/>
+      <location line="+344"/>
       <source>Tile</source>
       <translation>Tilă</translation>
     </message>
     <message>
-      <location line="-335"/>
+      <location line="-325"/>
       <location line="+78"/>
       <source>Window Tiling</source>
       <translation>Înclinarea ferestrei</translation>
@@ -9766,7 +9766,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+34"/>
+      <location line="+24"/>
       <source>Gaps</source>
       <translation>Lacune</translation>
     </message>
@@ -10596,7 +10596,7 @@ Click to continue</source>
   <context>
     <name>LockScreenPage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/LockScreenPage.qml" line="+27"/>
+      <location filename="../modules/nexus/pages/wallandstyle/LockScreenPage.qml" line="+26"/>
       <source>1 attempt</source>
       <translation>1 încercare</translation>
     </message>
@@ -10652,12 +10652,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+5"/>
-      <location line="+264"/>
+      <location line="+243"/>
       <source>Pentagon</source>
       <translation>Pentagon</translation>
     </message>
     <message>
-      <location line="-259"/>
+      <location line="-238"/>
       <source>Gem</source>
       <translation>Bijuterie</translation>
     </message>
@@ -10687,12 +10687,12 @@ Click to continue</source>
       <translation>Cookie cu 12-laturi</translation>
     </message>
     <message>
-      <location line="+27"/>
+      <location line="+24"/>
       <source>Lock Screen</source>
       <translation>Ecran de blocare</translation>
     </message>
     <message>
-      <location line="+24"/>
+      <location line="+9"/>
       <source>Wallpaper</source>
       <translation>Fundal</translation>
     </message>
@@ -10707,7 +10707,7 @@ Click to continue</source>
       <translation>Păstrați fundalul ecranului de blocare sincronizat cu imaginea de fundal a desktop-ului</translation>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+15"/>
       <location line="+7"/>
       <source>Lock screen wallpaper</source>
       <translation>Fundal ecran de blocare</translation>
@@ -10723,7 +10723,7 @@ Click to continue</source>
       <translation>Fișiere imagine</translation>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+10"/>
       <source>Blur wallpaper</source>
       <translation>Blurare tapet</translation>
     </message>
@@ -10950,7 +10950,7 @@ Click to continue</source>
   <context>
     <name>LockStatus</name>
     <message>
-      <location filename="../modules/bar/popouts/LockStatus.qml" line="+22"/>
+      <location filename="../modules/bar/popouts/LockStatus.qml" line="+23"/>
       <source>Keyboard Locks</source>
       <translation>Blocare tastatură</translation>
     </message>
@@ -12497,7 +12497,7 @@ Click to continue</source>
   <context>
     <name>OptionsToolbar</name>
     <message>
-      <location filename="../modules/screenshot/regionSelector/OptionsToolbar.qml" line="+41"/>
+      <location filename="../modules/screenshot/regionSelector/OptionsToolbar.qml" line="+40"/>
       <source>Window Selector</source>
       <translation>Selector de fereastră</translation>
     </message>
@@ -20944,7 +20944,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>RegionSelection</name>
     <message>
-      <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+584"/>
+      <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+585"/>
       <source>Full Screen Screenshot</source>
       <translation>Captură ecran complet</translation>
     </message>
@@ -20967,7 +20967,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>RegionSelector</name>
     <message>
-      <location filename="../modules/screenshot/regionSelector/RegionSelector.qml" line="+86"/>
+      <location filename="../modules/screenshot/regionSelector/RegionSelector.qml" line="+85"/>
       <source>Takes a screenshot of the selected region</source>
       <translation>Face o captură de ecran a regiunii selectate</translation>
     </message>
@@ -22205,7 +22205,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>ShortcutManagerPage</name>
     <message>
-      <location filename="../modules/nexus/pages/ShortcutManagerPage.qml" line="+82"/>
+      <location filename="../modules/nexus/pages/ShortcutManagerPage.qml" line="+83"/>
       <source>Keyboard Shortcuts</source>
       <translation type="unfinished"/>
     </message>
@@ -22243,7 +22243,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>ShortcutRow</name>
     <message>
-      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+235"/>
+      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+236"/>
       <source>Collides with %1</source>
       <translation type="unfinished"/>
     </message>
@@ -23191,7 +23191,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>TabSwitcherPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/TabSwitcherPanel.qml" line="+29"/>
+      <location filename="../modules/nexus/pages/panels/TabSwitcherPanel.qml" line="+28"/>
       <source>Carousel</source>
       <translation type="unfinished"/>
     </message>
@@ -23315,14 +23315,14 @@ Check that %1 shows this code before accepting: %2</source>
     </message>
     <message>
       <location line="+2"/>
-      <location line="+79"/>
-      <location line="+106"/>
+      <location line="+76"/>
+      <location line="+97"/>
       <location line="+67"/>
       <source>Turn on Window switcher above to change these.</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-249"/>
+      <location line="-237"/>
       <source>Switch when the shortcut is released</source>
       <translation type="unfinished"/>
     </message>
@@ -23387,7 +23387,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>Evidențiați și afișați fereastra în spațiul de lucru în timp ce ciclați Alt+Tab</translation>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+12"/>
       <source>Windows</source>
       <translation type="unfinished"/>
     </message>
@@ -23417,7 +23417,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>Arată doar ferestrele care aparțin desktop-ului virtual activ</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+11"/>
       <source>Show windows from all screens</source>
       <translation>Arată ferestrele de pe toate ecranele</translation>
     </message>
@@ -23427,7 +23427,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>Include ferestrele din toate dispozitivele de montare conectate</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+11"/>
       <source>Show minimized windows</source>
       <translation>Arată ferestrele minimizate</translation>
     </message>
@@ -23437,7 +23437,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>Include ferestrele minimizate în comutatorul ferestrei</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+13"/>
       <source>Place minimized windows last</source>
       <translation type="unfinished"/>
     </message>
@@ -25627,7 +25627,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>UpdatesPage</name>
     <message>
-      <location filename="../modules/nexus/pages/UpdatesPage.qml" line="+71"/>
+      <location filename="../modules/nexus/pages/UpdatesPage.qml" line="+72"/>
       <source>None yet</source>
       <translation type="unfinished"/>
     </message>
@@ -26281,7 +26281,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>WallpaperSettingsPage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+31"/>
+      <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+32"/>
       <source>Auto</source>
       <translation>Automat</translation>
     </message>

@@ -20,9 +20,14 @@ QVariantList parseLayouts(const QVariant& value) {
     if (!value.canConvert<QDBusArgument>())
         return result;
 
-    auto argument = value.value<QDBusArgument>();
+    const auto argument = value.value<QDBusArgument>();
+    if (argument.currentType() != QDBusArgument::ArrayType)
+        return result;
+
     argument.beginArray();
     while (!argument.atEnd()) {
+        if (argument.currentType() != QDBusArgument::StructureType)
+            break;
         QString name;
         QString label;
         QString token;

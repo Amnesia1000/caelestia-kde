@@ -280,7 +280,7 @@ Item {
         id: startupAnim
 
         PauseAnimation {
-            duration: Math.min(root.index, 20) * root.startupStagger
+            duration: Math.max(0, Math.min(root.index, 20) * root.startupStagger)
         }
 
         ParallelAnimation {
@@ -647,12 +647,14 @@ Item {
                 delegate: Rectangle {
                     required property int index
 
-                    readonly property real barLength: Math.max(4, Math.round(root.iconSize * 0.7 * root.currentScale))
-                    readonly property real dotSize: Math.max(2, Math.round(root.iconSize * 0.1 * root.currentScale))
-                    readonly property real pillActive: Math.max(4, Math.round(root.iconSize * 0.32 * root.currentScale))
-                    readonly property real pillInactive: Math.max(2, Math.round(root.iconSize * 0.12 * root.currentScale))
+                    readonly property real barLength: root ? Math.max(4, Math.round(root.iconSize * 0.7 * root.currentScale)) : 0
+                    readonly property real dotSize: root ? Math.max(2, Math.round(root.iconSize * 0.1 * root.currentScale)) : 0
+                    readonly property real pillActive: root ? Math.max(4, Math.round(root.iconSize * 0.32 * root.currentScale)) : 0
+                    readonly property real pillInactive: root ? Math.max(2, Math.round(root.iconSize * 0.12 * root.currentScale)) : 0
 
                     width: {
+                        if (!root)
+                            return 0;
                         if (root.indicatorStyle === "bar")
                             return root.isHorizontal ? barLength : root.indicatorThickness;
                         if (root.indicatorStyle === "dot")
@@ -660,13 +662,15 @@ Item {
                         return root.isHorizontal ? ((index === 0 && delegateItem.isActive) ? pillActive : pillInactive) : root.indicatorThickness;
                     }
                     height: {
+                        if (!root)
+                            return 0;
                         if (root.indicatorStyle === "bar")
                             return root.isHorizontal ? root.indicatorThickness : barLength;
                         if (root.indicatorStyle === "dot")
                             return dotSize;
                         return root.isHorizontal ? root.indicatorThickness : ((index === 0 && delegateItem.isActive) ? pillActive : pillInactive);
                     }
-                    radius: root.indicatorStyle === "bar" ? Math.max(1, Math.round(root.indicatorThickness / 2)) : Tokens.rounding.full
+                    radius: root?.indicatorStyle === "bar" ? Math.max(1, Math.round(root.indicatorThickness / 2)) : Tokens.rounding.full
                     color: delegateItem.isActive ? Colours.palette.m3primary : Colours.palette.m3onSurface
 
                     Behavior on width {

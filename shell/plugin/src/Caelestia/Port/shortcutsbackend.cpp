@@ -87,8 +87,8 @@ int KwinShortcutsBackend::registerShortcut(const QString& name, const QString& d
     removeShortcutByName(name);
     const int id = m_nextShortcutId++;
     auto* shortcut = new GlobalShortcut(this);
-    shortcut->setName(name);
     shortcut->setDescription(description);
+    shortcut->setName(name);
     shortcut->setKey(key);
     connect(shortcut, &GlobalShortcut::activated, this, [this, id] {
         notifyShortcutActivated(id);
@@ -111,8 +111,8 @@ void KwinShortcutsBackend::updateShortcut(int id, const QString& name, const QSt
 
     auto& entry = it.value();
     entry.name = name;
-    entry.shortcut->setName(name);
     entry.shortcut->setDescription(description);
+    entry.shortcut->setName(name);
     entry.shortcut->setKey(key);
 }
 

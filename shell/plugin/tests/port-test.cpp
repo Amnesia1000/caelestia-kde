@@ -1,3 +1,5 @@
+#include <qjsengine.h>
+
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -1375,6 +1377,21 @@ private slots:
         QVERIFY(windows->classNamesApp(QStringLiteral("firefox"), QStringList{ QStringLiteral("firefox.desktop") }));
         QVERIFY(!windows->classNamesApp(QStringLiteral("steam_app_1"), QStringList{ QStringLiteral("steam_app_2") }));
         QVERIFY(windows->windowMatchesApp(first, QStringList{ QStringLiteral("firefox") }));
+
+        // QML hands a JS array over as a QJSValue, not as a list.
+        QJSEngine engine;
+        const auto jsNames = QVariant::fromValue(engine.evaluate(QStringLiteral("['other', 'firefox.desktop']")));
+        QCOMPARE(jsNames.metaType(), QMetaType::fromType<QJSValue>());
+        QVERIFY(windows->classNamesApp(QStringLiteral("firefox"), jsNames));
+        QVERIFY(windows->windowMatchesApp(first, jsNames));
+        QVERIFY(!windows->classNamesApp(QStringLiteral("krita"), jsNames));
+        QVERIFY(!windows->classNamesApp(
+            QStringLiteral("firefox"), QVariant::fromValue(engine.evaluate(QStringLiteral("[]")))));
+        QVERIFY(!windows->classNamesApp(
+            QStringLiteral("firefox"), QVariant::fromValue(engine.evaluate(QStringLiteral("() => 'firefox'")))));
+        QVERIFY(!windows->isIgnoredWindow(QVariantMap{ { QStringLiteral("class"), QStringLiteral("foo") },
+                                              { QStringLiteral("tags"), QStringLiteral("") } },
+            QVariant::fromValue(engine.evaluate(QStringLiteral("[null, undefined, {}]")))));
         QVERIFY(windows->isXwaylandVideoBridge(
             QVariantMap{ { QStringLiteral("class"), QStringLiteral("org.kde.xwaylandvideobridge") } }));
         QVERIFY(windows->isIgnoredWindow(

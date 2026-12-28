@@ -1760,7 +1760,7 @@
   <context>
     <name>AppearancePage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/AppearancePage.qml" line="+28"/>
+      <location filename="../modules/nexus/pages/wallandstyle/AppearancePage.qml" line="+29"/>
       <source>Theme &amp; Effects</source>
       <translation>Tema ve Efektler</translation>
     </message>
@@ -1785,7 +1785,7 @@
       <translation>Tema</translation>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+10"/>
       <source>Bezel blend</source>
       <translation>Kenar karışımı</translation>
     </message>
@@ -7236,7 +7236,7 @@ Tıklayarak devam et</translation>
   <context>
     <name>Displays</name>
     <message>
-      <location filename="../services/Displays.qml" line="+224"/>
+      <location filename="../services/Displays.qml" line="+225"/>
       <source>Primary display</source>
       <translation type="unfinished"/>
     </message>
@@ -8183,7 +8183,7 @@ Tıklayarak devam et</translation>
   <context>
     <name>FaceAuthSetup</name>
     <message>
-      <location filename="../services/FaceAuthSetup.qml" line="+43"/>
+      <location filename="../services/FaceAuthSetup.qml" line="+44"/>
       <source>Face authentication is ready for %1</source>
       <translation type="unfinished"/>
     </message>
@@ -8209,12 +8209,17 @@ Tıklayarak devam et</translation>
     </message>
     <message>
       <location line="+28"/>
-      <location line="+30"/>
+      <location line="+37"/>
       <source>Face authentication&apos;s setup helper is missing; reinstall Caelestia to restore it</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+5"/>
+      <location line="-10"/>
+      <source>Could not enable face authentication for the lock screen</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
       <source>Waiting for administrator rights…</source>
       <translation type="unfinished"/>
     </message>
@@ -8236,11 +8241,6 @@ Tıklayarak devam et</translation>
     <message>
       <location line="+2"/>
       <source>Face authentication setup failed (%1)</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+22"/>
-      <source>Could not enable face authentication for the lock screen (%1)</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -9498,7 +9498,7 @@ Tıklayarak devam et</translation>
   <context>
     <name>KbLayoutModel</name>
     <message>
-      <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+107"/>
+      <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+124"/>
       <source>Keyboard layout limit</source>
       <translation>Klavye düzeni sınırı</translation>
     </message>
@@ -9600,7 +9600,7 @@ Tıklayarak devam et</translation>
   <context>
     <name>KeyCaptureDialog</name>
     <message>
-      <location filename="../modules/nexus/common/KeyCaptureDialog.qml" line="+191"/>
+      <location filename="../modules/nexus/common/KeyCaptureDialog.qml" line="+201"/>
       <source>Record Keybind</source>
       <translation>Tuş Atamasını Kaydet</translation>
     </message>
@@ -9651,72 +9651,72 @@ Tıklayarak devam et</translation>
   <context>
     <name>KrohnkitePage</name>
     <message>
-      <location filename="../modules/nexus/pages/desktop/KrohnkitePage.qml" line="+24"/>
+      <location filename="../modules/nexus/pages/desktop/KrohnkitePage.qml" line="+25"/>
       <source>BTree</source>
       <translation>BTree</translation>
     </message>
     <message>
       <location line="+1"/>
-      <location line="+314"/>
+      <location line="+304"/>
       <source>Monocle</source>
       <translation>Monocle</translation>
     </message>
     <message>
-      <location line="-313"/>
-      <location line="+306"/>
+      <location line="-303"/>
+      <location line="+296"/>
       <source>Floating</source>
       <translation>Yüzen</translation>
     </message>
     <message>
-      <location line="-305"/>
-      <location line="+319"/>
+      <location line="-295"/>
+      <location line="+309"/>
       <source>Quarter</source>
       <translation>Dörtlü</translation>
     </message>
     <message>
-      <location line="-318"/>
-      <location line="+332"/>
+      <location line="-308"/>
+      <location line="+322"/>
       <source>Spread</source>
       <translation>Yayıl</translation>
     </message>
     <message>
-      <location line="-331"/>
-      <location line="+338"/>
+      <location line="-321"/>
+      <location line="+328"/>
       <source>Stacked</source>
       <translation>Yığılmış</translation>
     </message>
     <message>
-      <location line="-337"/>
-      <location line="+344"/>
+      <location line="-327"/>
+      <location line="+334"/>
       <source>Stair</source>
       <translation>Merdiven</translation>
     </message>
     <message>
-      <location line="-343"/>
-      <location line="+371"/>
+      <location line="-333"/>
+      <location line="+361"/>
       <source>Columns</source>
       <translation>Sütunlar</translation>
     </message>
     <message>
-      <location line="-370"/>
-      <location line="+349"/>
+      <location line="-360"/>
+      <location line="+339"/>
       <source>Three Column</source>
       <translation>Üç Sütun</translation>
     </message>
     <message>
-      <location line="-348"/>
-      <location line="+320"/>
+      <location line="-338"/>
+      <location line="+310"/>
       <source>Spiral</source>
       <translation>Spiral</translation>
     </message>
     <message>
-      <location line="-319"/>
-      <location line="+354"/>
+      <location line="-309"/>
+      <location line="+344"/>
       <source>Tile</source>
       <translation>Tahta</translation>
     </message>
     <message>
-      <location line="-335"/>
+      <location line="-325"/>
       <location line="+78"/>
       <source>Window Tiling</source>
       <translation>Pencere Döşeme</translation>
@@ -9767,7 +9767,7 @@ Tıklayarak devam et</translation>
       <translation>Pencereleri küçültürken büyülü lamba etkisini etkinleştir</translation>
     </message>
     <message>
-      <location line="+34"/>
+      <location line="+24"/>
       <source>Gaps</source>
       <translation>Boşluklar</translation>
     </message>
@@ -10597,7 +10597,7 @@ Tıklayarak devam et</translation>
   <context>
     <name>LockScreenPage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/LockScreenPage.qml" line="+27"/>
+      <location filename="../modules/nexus/pages/wallandstyle/LockScreenPage.qml" line="+26"/>
       <source>1 attempt</source>
       <translation>1 deneme</translation>
     </message>
@@ -10653,12 +10653,12 @@ Tıklayarak devam et</translation>
     </message>
     <message>
       <location line="+5"/>
-      <location line="+264"/>
+      <location line="+243"/>
       <source>Pentagon</source>
       <translation>Beşgen</translation>
     </message>
     <message>
-      <location line="-259"/>
+      <location line="-238"/>
       <source>Gem</source>
       <translation>Mücevher</translation>
     </message>
@@ -10688,12 +10688,12 @@ Tıklayarak devam et</translation>
       <translation>12 Kenarlı Kurabiye</translation>
     </message>
     <message>
-      <location line="+27"/>
+      <location line="+24"/>
       <source>Lock Screen</source>
       <translation>Kilit Ekranı</translation>
     </message>
     <message>
-      <location line="+24"/>
+      <location line="+9"/>
       <source>Wallpaper</source>
       <translation>Duvar kâğıdı</translation>
     </message>
@@ -10708,7 +10708,7 @@ Tıklayarak devam et</translation>
       <translation>Kilit ekranı duvar kâğıdını masaüstü duvar kâğıdıyla eşitlenmiş tutar</translation>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+15"/>
       <location line="+7"/>
       <source>Lock screen wallpaper</source>
       <translation>Kilit ekranı duvar kağıdı</translation>
@@ -10724,7 +10724,7 @@ Tıklayarak devam et</translation>
       <translation>Görsel dosyaları</translation>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+10"/>
       <source>Blur wallpaper</source>
       <translation>Duvar kağıdını bulanıklaştır</translation>
     </message>
@@ -10951,7 +10951,7 @@ Tıklayarak devam et</translation>
   <context>
     <name>LockStatus</name>
     <message>
-      <location filename="../modules/bar/popouts/LockStatus.qml" line="+22"/>
+      <location filename="../modules/bar/popouts/LockStatus.qml" line="+23"/>
       <source>Keyboard Locks</source>
       <translation>Klavye Kilitleri</translation>
     </message>
@@ -12498,7 +12498,7 @@ Tıklayarak devam et</translation>
   <context>
     <name>OptionsToolbar</name>
     <message>
-      <location filename="../modules/screenshot/regionSelector/OptionsToolbar.qml" line="+41"/>
+      <location filename="../modules/screenshot/regionSelector/OptionsToolbar.qml" line="+40"/>
       <source>Window Selector</source>
       <translation>Pencere Seçici</translation>
     </message>
@@ -20946,7 +20946,7 @@ Kabul etmeden önce %1&apos;ün bu kodu gösterdiğini kontrol edin: %2</transla
   <context>
     <name>RegionSelection</name>
     <message>
-      <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+584"/>
+      <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+585"/>
       <source>Full Screen Screenshot</source>
       <translation>Tam Ekran Görüntüsü</translation>
     </message>
@@ -20969,7 +20969,7 @@ Kabul etmeden önce %1&apos;ün bu kodu gösterdiğini kontrol edin: %2</transla
   <context>
     <name>RegionSelector</name>
     <message>
-      <location filename="../modules/screenshot/regionSelector/RegionSelector.qml" line="+86"/>
+      <location filename="../modules/screenshot/regionSelector/RegionSelector.qml" line="+85"/>
       <source>Takes a screenshot of the selected region</source>
       <translation>Seçilen bölgenin ekran görüntüsünü alır</translation>
     </message>
@@ -22207,7 +22207,7 @@ Kabul etmeden önce %1&apos;ün bu kodu gösterdiğini kontrol edin: %2</transla
   <context>
     <name>ShortcutManagerPage</name>
     <message>
-      <location filename="../modules/nexus/pages/ShortcutManagerPage.qml" line="+82"/>
+      <location filename="../modules/nexus/pages/ShortcutManagerPage.qml" line="+83"/>
       <source>Keyboard Shortcuts</source>
       <translation>Klavye Kısayolları</translation>
     </message>
@@ -22245,7 +22245,7 @@ Kabul etmeden önce %1&apos;ün bu kodu gösterdiğini kontrol edin: %2</transla
   <context>
     <name>ShortcutRow</name>
     <message>
-      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+235"/>
+      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+236"/>
       <source>Collides with %1</source>
       <translation>%1 ile çakışıyor</translation>
     </message>
@@ -23193,7 +23193,7 @@ Kabul etmeden önce %1&apos;ün bu kodu gösterdiğini kontrol edin: %2</transla
   <context>
     <name>TabSwitcherPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/TabSwitcherPanel.qml" line="+29"/>
+      <location filename="../modules/nexus/pages/panels/TabSwitcherPanel.qml" line="+28"/>
       <source>Carousel</source>
       <translation>Döngü</translation>
     </message>
@@ -23317,14 +23317,14 @@ Kabul etmeden önce %1&apos;ün bu kodu gösterdiğini kontrol edin: %2</transla
     </message>
     <message>
       <location line="+2"/>
-      <location line="+79"/>
-      <location line="+106"/>
+      <location line="+76"/>
+      <location line="+97"/>
       <location line="+67"/>
       <source>Turn on Window switcher above to change these.</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-249"/>
+      <location line="-237"/>
       <source>Switch when the shortcut is released</source>
       <translation type="unfinished"/>
     </message>
@@ -23389,7 +23389,7 @@ Kabul etmeden önce %1&apos;ün bu kodu gösterdiğini kontrol edin: %2</transla
       <translation>Alt+Tab geçişi sırasında pencereyi vurgula ve çalışma alanında göster</translation>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+12"/>
       <source>Windows</source>
       <translation type="unfinished"/>
     </message>
@@ -23419,7 +23419,7 @@ Kabul etmeden önce %1&apos;ün bu kodu gösterdiğini kontrol edin: %2</transla
       <translation>Sadece aktif sanal masaüstüne ait pencereleri göster</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+11"/>
       <source>Show windows from all screens</source>
       <translation>Tüm ekranlardaki pencereleri göster</translation>
     </message>
@@ -23429,7 +23429,7 @@ Kabul etmeden önce %1&apos;ün bu kodu gösterdiğini kontrol edin: %2</transla
       <translation>Bağlı tüm monitörlerden pencereleri dahil et</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+11"/>
       <source>Show minimized windows</source>
       <translation>Küçükleştirilmiş pencereleri göster</translation>
     </message>
@@ -23439,7 +23439,7 @@ Kabul etmeden önce %1&apos;ün bu kodu gösterdiğini kontrol edin: %2</transla
       <translation>Küçükleştirilmiş pencereleri pencere değiştiricide dahil et</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+13"/>
       <source>Place minimized windows last</source>
       <translation type="unfinished"/>
     </message>
@@ -25631,7 +25631,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>UpdatesPage</name>
     <message>
-      <location filename="../modules/nexus/pages/UpdatesPage.qml" line="+71"/>
+      <location filename="../modules/nexus/pages/UpdatesPage.qml" line="+72"/>
       <source>None yet</source>
       <translation type="unfinished"/>
     </message>
@@ -26285,7 +26285,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>WallpaperSettingsPage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+31"/>
+      <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+32"/>
       <source>Auto</source>
       <translation>Otomatik</translation>
     </message>
