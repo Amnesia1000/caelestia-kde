@@ -19,12 +19,12 @@ MinimizeGeometrySurface::MinimizeGeometrySurface(QObject* parent)
 MinimizeGeometrySurface::~MinimizeGeometrySurface() = default;
 
 QWindow* MinimizeGeometrySurface::windowFor(QObject* anchor) {
-    auto* item = qobject_cast<QQuickItem*>(anchor);
+    const auto* item = qobject_cast<QQuickItem*>(anchor);
     return item ? item->window() : nullptr;
 }
 
 quintptr MinimizeGeometrySurface::surfaceKey(QWindow* window) {
-    auto* surface = surfaceFor(window);
+    const auto* surface = surfaceFor(window);
     return surface ? reinterpret_cast<quintptr>(surface) : 0;
 }
 
