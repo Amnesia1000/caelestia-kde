@@ -107,10 +107,9 @@ Item {
         }
         readonly property int shown: Math.max(1, Config.bar.workspaces.shown)
         readonly property var occupied: WorkspaceStrip.occupied(container.desktopCount, container.kwinWindowList, {
-            ignoredTags: GlobalConfig.bar.workspaces.ignoredTags,
             perMonitor: Config.bar.workspaces.perMonitor,
             screenName: root.screen.name,
-            isIgnored: (w, tags) => DesktopPort.windows.isIgnoredWindow(w, tags)
+            isIgnored: w => DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags)
         })
         readonly property var wsIds: WorkspaceStrip.visible(container.desktopCount, container.activeWsId, container.occupied, {
             showUnoccupied: Config.bar.workspaces.showUnoccupied,

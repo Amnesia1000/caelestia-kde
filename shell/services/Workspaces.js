@@ -10,7 +10,7 @@ function occupied(desktopCount, windows, spec) {
         const w = list[i];
         if (!w)
             continue;
-        if (spec.isIgnored(w, spec.ignoredTags))
+        if (spec.isIgnored(w))
             continue;
         if (spec.perMonitor && w.output !== spec.screenName)
             continue;

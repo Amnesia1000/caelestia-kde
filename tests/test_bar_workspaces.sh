@@ -43,7 +43,7 @@ test_a_workspace_on_another_screen_is_marked_and_dimmed() {
         "and dims its indicator"
 }
 
-test_xwaylandvideobridge_is_filtered_from_kwin_and_workspaces() {
+test_xwaylandvideobridge_is_filtered_from_kwin_windows() {
     local backend
     backend="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Port/windowsbackend.cpp")"
 
@@ -69,12 +69,11 @@ const windows = [
     { output: "DP-1", workspace: { id: 4 }, ignored: true },
     { output: "DP-1", workspace: "named" }
 ];
-const isIgnored = (w, tags) => tags === "skip" && w.ignored === true;
-const spec = { ignoredTags: "skip", perMonitor: true, screenName: "DP-1", isIgnored };
+const spec = { perMonitor: true, screenName: "DP-1", isIgnored: w => w.ignored === true };
 assert.deepStrictEqual(WorkspaceStrip.occupied(5, windows, spec),
     { 1: false, 2: true, 3: false, 4: false, 5: false });
 assert.strictEqual(WorkspaceStrip.occupied(5, windows, Object.assign({}, spec, { perMonitor: false }))[3], true);
-assert.strictEqual(WorkspaceStrip.occupied(5, windows, Object.assign({}, spec, { ignoredTags: "other" }))[4], true);
+assert.strictEqual(WorkspaceStrip.occupied(5, windows, Object.assign({}, spec, { isIgnored: () => false }))[4], true);
 assert.deepStrictEqual(WorkspaceStrip.occupied(2, null, spec), { 1: false, 2: false });
 '
 }
