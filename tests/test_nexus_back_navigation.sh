@@ -70,8 +70,9 @@ test_a_search_result_for_the_main_page_returns_to_its_root() {
 test_a_shortcut_without_a_key_keeps_its_default() {
     assert_file_contains "$SHELL/components/misc/CustomShortcut.qml" 'property var key' \
         "an unset key should stay undefined instead of defaulting to an empty string"
-    assert_file_contains "$SHELL/components/misc/CustomShortcut.qml" 'when: root.key !== undefined' \
-        "the key should only be assigned when a caller supplies one"
+    assert_file_contains "$SHELL/components/misc/CustomShortcut.qml" \
+        'root.key !== undefined ? (root.key ?? "") : DesktopPort.shortcuts.getKey(root.name)' \
+        "an unset key should resolve its saved/default binding instead of passing an empty string"
 }
 
 test_the_plugin_detail_page_is_a_sub_page_so_it_gets_a_back_button() {
