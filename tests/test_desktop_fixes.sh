@@ -157,4 +157,81 @@ test_toggling_desktop_icons_rebuilds_the_entries() {
         "re-enabling desktop icons must repopulate the entries without a shell restart"
 }
 
+# The view and the desktop tiles hold the session rather than the other way
+# round, so a member the session does not declare reads as undefined at
+# runtime. These three checks keep that seam honest: QML cannot reach a child
+# object by id through its owner, and the session is a non-visual Scope, so it
+# is neither a list of models nor an item to map coordinates against.
+test_the_view_only_asks_the_session_for_declared_members() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is not installed"; return 0; }
+
+    python3 - "$REPO_ROOT/shell/modules/background/DesktopIcons.qml" \
+        "$REPO_ROOT/shell/modules/background/desktopicons/DesktopSession.qml" <<'PY' \
+        || fail "DesktopIcons.qml reads a member DesktopSession.qml does not declare"
+import re
+import sys
+
+view = open(sys.argv[1], encoding="utf-8").read()
+session = open(sys.argv[2], encoding="utf-8").read()
+declared = set(re.findall(r"^    (?:readonly )?property\s+(?:alias\s+)?[\w<>.]+ (\w+)", session, re.M))
+declared |= set(re.findall(r"^    required property\s+[\w<>.]+ (\w+)", session, re.M))
+declared |= set(re.findall(r"^    function (\w+)", session, re.M))
+missing = sorted(set(re.findall(r"\bsession\.(\w+)", view)) - declared)
+if missing:
+    sys.exit("undeclared session member(s): " + ", ".join(missing))
+PY
+}
+
+test_the_desktop_reads_only_controller_members_the_session_declares() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is not installed"; return 0; }
+
+    python3 - "$REPO_ROOT/shell/modules/background" <<'PY' \
+        || fail "a desktop widget reads a controller member DesktopSession.qml does not declare"
+import re
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+session = (root / "desktopicons/DesktopSession.qml").read_text(encoding="utf-8")
+declared = set(re.findall(r"^    (?:readonly )?property\s+(?:alias\s+)?[\w<>.]+ (\w+)", session, re.M))
+declared |= set(re.findall(r"^    required property\s+[\w<>.]+ (\w+)", session, re.M))
+declared |= set(re.findall(r"^    function (\w+)", session, re.M))
+missing = {}
+for path in sorted(root.rglob("*.qml")):
+    text = path.read_text(encoding="utf-8")
+    for match in re.finditer(r"(?:\bcontroller|\broot\.controller)\??\.(\w+)", text):
+        if match.group(1) not in declared:
+            missing.setdefault(match.group(1), set()).add(path.name)
+if missing:
+    sys.exit("; ".join(f"{name} ({', '.join(sorted(files))})" for name, files in sorted(missing.items())))
+PY
+}
+
+test_the_desktop_controller_is_not_used_as_an_item() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is not installed"; return 0; }
+
+    python3 - "$REPO_ROOT/shell/modules/background" <<'PY' \
+        || fail "a desktop file maps against or parents to the session, which is not an Item"
+import re
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+patterns = {
+    "mapped against as an item": r"map(?:To|From)Item\(\s*(?:root\.)?controller\s*[,)]",
+    "used as a parent item": r"(?m)\bparent:\s*(?:root\.)?controller\s*$",
+    "read as an item's geometry": r"(?:root\.)?controller\.(?:width|height|x|y|visible)\b",
+}
+bad = []
+for path in sorted(root.rglob("*.qml")):
+    text = path.read_text(encoding="utf-8")
+    for what, pattern in patterns.items():
+        for match in re.finditer(pattern, text):
+            line = text.count("\n", 0, match.start()) + 1
+            bad.append(f"shell/modules/background/{path.relative_to(root).as_posix()}:{line} {what}: {match.group(0)}")
+if bad:
+    sys.exit("\n".join(bad))
+PY
+}
+
 run_tests

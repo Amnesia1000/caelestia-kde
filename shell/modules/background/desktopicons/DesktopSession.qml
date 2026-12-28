@@ -35,6 +35,7 @@ Scope {
     property bool gridReady: false
     // Read by the tiles through the controller.
     property Item glass: null
+    property Item wallpaper: null
     property int glassRevision: 0
     property bool quickshellWallpaperActive: false
     property bool widgetsActive: false
@@ -84,6 +85,11 @@ Scope {
     property string openGroupId: ""
     property var tiles: ({})
     readonly property var cardTiles: Object.keys(tiles).filter(k => root.isBigKey(k)).map(k => tiles[k])
+    // The two list projections the view repeats over. They are exposed as
+    // properties because a child object's id cannot be read through the object
+    // that owns it, and the view repeats these lists.
+    readonly property var entriesModel: entriesModelStore
+    readonly property var bigModel: bigModelStore
 
     property var pendingRenames: ({})
     property var pendingPlacements: ({})
@@ -1598,11 +1604,11 @@ Scope {
     }
 
     ListModel {
-        id: entriesModel
+        id: entriesModelStore
     }
 
     ListModel {
-        id: bigModel
+        id: bigModelStore
     }
 
     Process {

@@ -188,7 +188,7 @@ DesktopWidget {
                         if (dragSent)
                             return;
                         if (mouse.button === Qt.RightButton) {
-                            const p = mapToItem(root.controller, mouse.x, mouse.y);
+                            const p = mapToItem(root.controller.viewItem, mouse.x, mouse.y);
                             fileMenu.openAt(p.x, p.y, entry);
                         } else if (DesktopLayout.singleClick) {
                             root.open(entry);
@@ -226,8 +226,8 @@ DesktopWidget {
             anchor.y = y;
             const bgW = backgroundItem && backgroundItem.implicitWidth > 0 ? backgroundItem.implicitWidth : 240;
             const bgH = backgroundItem && backgroundItem.implicitHeight > 0 ? backgroundItem.implicitHeight : 220;
-            marginX = x + bgW > root.controller.width ? -bgW : 0;
-            marginY = y + bgH > root.controller.height ? -bgH : 0;
+            marginX = x + bgW > root.controller.viewItem.width ? -bgW : 0;
+            marginY = y + bgH > root.controller.viewItem.height ? -bgH : 0;
             expanded = true;
         }
 
@@ -264,7 +264,7 @@ DesktopWidget {
         Item {
             id: anchor
 
-            parent: root.controller
+            parent: root.controller.viewItem
         }
     }
 }

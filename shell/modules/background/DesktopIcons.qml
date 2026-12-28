@@ -118,6 +118,7 @@ Item {
         viewItem: root
         screenData: root.screenData
         glass: root.glass
+        wallpaper: root.wallpaper
         glassRevision: root.glassRevision
         quickshellWallpaperActive: root.quickshellWallpaperActive
         widgetsActive: root.widgetsActive
