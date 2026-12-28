@@ -8,6 +8,7 @@ import Caelestia.Config
 import Caelestia.Port
 import qs.components
 import qs.services
+import "../../../../services/Workspaces.js" as WorkspaceStrip
 
 Item {
     id: root
@@ -105,48 +106,16 @@ Item {
             return DesktopPort.workspaces.activeWorkspaceFor(root.screen.name);
         }
         readonly property int shown: Math.max(1, Config.bar.workspaces.shown)
-        readonly property var occupied: {
-            const occ = {};
-            for (let i = 1; i <= container.desktopCount; ++i) {
-                occ[i] = false;
-            }
-            const kwinList = container.kwinWindowList;
-            if (kwinList) {
-                for (let i = 0; i < kwinList.length; ++i) {
-                    const w = kwinList[i];
-                    if (DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags))
-                        continue;
-                    if (Config.bar.workspaces.perMonitor && w.output !== root.screen.name)
-                        continue;
-                    if (w.workspace && typeof w.workspace.id === "number") {
-                        occ[w.workspace.id] = true;
-                    }
-                }
-            }
-            return occ;
-        }
-        readonly property var wsIds: {
-            if (Config.bar.workspaces.showUnoccupied) {
-                const ids = [];
-                const start = Math.floor((container.activeWsId - 1) / container.shown) * container.shown;
-                for (let i = 0; i < container.shown; ++i) {
-                    const id = start + i + 1;
-                    if (id <= container.desktopCount)
-                        ids.push(id);
-                }
-                return ids;
-            }
-            const ids = [];
-            for (let id = 1; id <= container.desktopCount; ++id) {
-                if (container.occupied[id] || id === container.activeWsId)
-                    ids.push(id);
-            }
-            const currentIdx = ids.indexOf(container.activeWsId);
-            if (currentIdx < 0)
-                return [];
-            const end = Math.max(currentIdx + 1, Math.min(container.shown, ids.length));
-            return ids.slice(Math.max(0, end - container.shown), end);
-        }
+        readonly property var occupied: WorkspaceStrip.occupied(container.desktopCount, container.kwinWindowList, {
+            ignoredTags: GlobalConfig.bar.workspaces.ignoredTags,
+            perMonitor: Config.bar.workspaces.perMonitor,
+            screenName: root.screen.name,
+            isIgnored: (w, tags) => DesktopPort.windows.isIgnoredWindow(w, tags)
+        })
+        readonly property var wsIds: WorkspaceStrip.visible(container.desktopCount, container.activeWsId, container.occupied, {
+            showUnoccupied: Config.bar.workspaces.showUnoccupied,
+            shown: container.shown
+        })
         readonly property var pills: {
             void workspaces.count;
             return container.wsIds.map((_, i) => workspaces.itemAt(i)).filter(p => p);

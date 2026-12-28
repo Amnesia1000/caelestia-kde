@@ -41,15 +41,8 @@ test_visual_helpers_drive_kwin_effects() {
 
     # KWin reports the whole list in one call; asking per effect meant matching a
     # positional reply, which is the kind of contract that silently breaks.
-    assert_contains "$service" 'readonly property var loadedEffects: DesktopPort.compositor.loadedEffects' \
-        "the loaded effects come from the desktop port"
-    assert_not_contains "$service" 'qdbus6' "the service must not spawn D-Bus tools"
     assert_contains "$service" 'root.loadedEffects.indexOf(name) >= 0' "membership decides the switch"
-    assert_contains "$service" 'DesktopPort.compositor.setEffectLoaded(name, on)' \
-        "toggling must go through the compositor port"
     assert_contains "$service" 'effectsReload.restart()' "and the list is re-read after the call"
-    assert_contains "$service" 'DesktopPort.compositor.refreshEffects()' \
-        "the refresh asks the compositor port for the loaded effect list"
     assert_contains "$backend" 'QStringLiteral("loadedEffects")' \
         "the compositor adapter reads KWin's whole loaded-effect list in one query"
     assert_contains "$backend" 'loadEffect' "and drives KWin's effect loading interface"

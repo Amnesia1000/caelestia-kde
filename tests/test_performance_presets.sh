@@ -96,14 +96,12 @@ test_applying_saves_the_previous_values_before_replacing_them() {
 }
 
 test_the_compositor_values_go_through_the_desktop_port() {
+    # The effects port contract (snapshot, restore, reconfigure) is driven by
+    # caelestia-port-test; the shell's seam gate keeps QML off KWin's config tools.
     assert_file_contains "$SERVICE" 'DesktopPort.applyEffects("performance", {' \
         "a preset asks the desktop port for the compositor effects"
     assert_file_contains "$SERVICE" 'DesktopPort.restoreEffects("performance")' \
         "restoring puts the compositor's previous blur and animation values back"
-    assert_file_not_contains "$SERVICE" 'kreadconfig6' \
-        "the compositor's config is not read through a child process"
-    assert_file_not_contains "$SERVICE" 'kwriteconfig6' \
-        "the compositor's config is not written through a child process"
 }
 
 test_the_desktop_port_tests_run_in_ci() {
