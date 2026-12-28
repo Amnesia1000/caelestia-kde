@@ -1,5 +1,6 @@
 #include "windowsport.hpp"
 
+#include <qjsvalue.h>
 #include <qmetatype.h>
 
 #include <algorithm>
@@ -181,6 +182,10 @@ bool WindowsPort::containsAtBoundary(const QString& haystack, const QString& nee
 }
 
 QStringList WindowsPort::namesList(const QVariant& names) {
+    // A JS array passed from QML to a QVariant parameter arrives wrapped in a QJSValue.
+    if (names.metaType() == QMetaType::fromType<QJSValue>())
+        return namesList(names.value<QJSValue>().toVariant());
+
     QStringList out;
     if (names.typeId() == QMetaType::QStringList) {
         out = names.toStringList();
