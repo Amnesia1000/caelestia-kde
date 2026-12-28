@@ -66,8 +66,8 @@ public:
     Q_INVOKABLE void clearHighlight();
     Q_INVOKABLE void showAppMenu(const QString& service, const QString& objectPath, int x, int y, int actionId = 0);
     Q_INVOKABLE void refreshWindows();
-    Q_INVOKABLE void setGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height);
-    Q_INVOKABLE void clearGeometry(QObject* anchor, const QString& address);
+    Q_INVOKABLE void setMinimizeGeometry(QObject* anchor, const QString& address, int x, int y, int width, int height);
+    Q_INVOKABLE void clearMinimizeGeometry(QObject* anchor, const QString& address);
 
 signals:
     void activeWindowChanged();

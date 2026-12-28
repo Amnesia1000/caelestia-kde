@@ -57,7 +57,7 @@ Provides window and workspace related information.
 
 - `kwin`: `Backend.KWinActiveWindowBridge`
 - `workspaces`: `DesktopPort.workspaces`
-- `geometry`: `DesktopPort.windows` (minimize geometry via `setGeometry` / `clearGeometry`)
+- `geometry`: minimize-geometry compatibility facade (`setGeometry` / `clearGeometry`) backed by `DesktopPort.windows.setMinimizeGeometry` / `clearMinimizeGeometry`
 - `edges`: `Backend.ScreenEdges`
 
 Use for active window state, workspace details, geometry helpers, and screen edge behavior.

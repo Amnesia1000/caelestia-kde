@@ -1,14 +1,9 @@
 #include "windowsbackend.hpp"
 
-#include <qquickitem.h>
-#include <qquickwindow.h>
 #include <qwindow.h>
 
-#include <algorithm>
-
 #include "kwinactivewindowbridge.hpp"
-#include "plasmawindows.hpp"
-#include "waylandsurface.hpp"
+#include "minimizegeometrysurface.hpp"
 
 namespace caelestia::port {
 
@@ -141,17 +136,15 @@ void KwinWindowsBackend::refreshWindows() {
     bridge()->refreshWindows();
 }
 
-caelestia::services::PlasmaWindows* KwinWindowsBackend::plasmaWindows() {
-    if (m_plasma)
-        return m_plasma;
-
-    m_plasma = caelestia::services::PlasmaWindows::instance();
-    if (m_plasma) {
-        connect(m_plasma, &caelestia::services::PlasmaWindows::handleLost, this, [this](const QString& uuid) {
-            m_published.remove(uuid);
-        });
+caelestia::services::MinimizeGeometrySurface* KwinWindowsBackend::minimizeSurface() {
+    if (!m_minimizeSurface) {
+        m_minimizeSurface = std::make_unique<caelestia::services::MinimizeGeometrySurface>();
+        connect(m_minimizeSurface.get(), &caelestia::services::MinimizeGeometrySurface::addressLost, this,
+            [this](const QString& uuid) {
+                m_published.remove(uuid);
+            });
     }
-    return m_plasma;
+    return m_minimizeSurface.get();
 }
 
 void KwinWindowsBackend::purgeSurface(quintptr surfaceKey) {
@@ -165,19 +158,20 @@ void KwinWindowsBackend::purgeSurface(quintptr surfaceKey) {
     }
 }
 
-void KwinWindowsBackend::setGeometry(
+void KwinWindowsBackend::setMinimizeGeometry(
     QObject* anchorObject, const QString& address, int x, int y, int width, int height) {
-    auto* anchor = qobject_cast<QQuickItem*>(anchorObject);
-    if (!anchor || address.isEmpty() || width <= 0 || height <= 0)
+    if (address.isEmpty() || width <= 0 || height <= 0)
         return;
 
-    auto* win = anchor->window();
-    auto* surface = caelestia::services::surfaceFor(win);
-    if (!surface)
+    auto* win = caelestia::services::MinimizeGeometrySurface::windowFor(anchorObject);
+    if (!win)
         return;
 
-    const auto surfaceKey = reinterpret_cast<quintptr>(surface);
-    if (win && !m_watchedWindows.contains(win)) {
+    const auto surfaceKey = caelestia::services::MinimizeGeometrySurface::surfaceKey(win);
+    if (!surfaceKey)
+        return;
+
+    if (!m_watchedWindows.contains(win)) {
         m_watchedWindows.insert(win);
         connect(win, &QWindow::visibleChanged, this, [this, win, surfaceKey](bool visible) {
             if (!visible) {
@@ -192,7 +186,7 @@ void KwinWindowsBackend::setGeometry(
         });
     }
 
-    const auto key = caelestia::services::PlasmaWindows::normaliseUuid(address);
+    const auto key = caelestia::services::MinimizeGeometrySurface::normaliseAddress(address);
     const QRect rect(x, y, width, height);
     // Key by surface too: two monitors with mirrored docks can compute the
     // same rect for the same window, and the dedupe must not drop the second
@@ -200,35 +194,29 @@ void KwinWindowsBackend::setGeometry(
     if (m_published.value(key).value(surfaceKey) == rect)
         return;
 
-    auto* windows = plasmaWindows();
-    auto* handle = windows ? windows->handleFor(key) : nullptr;
-    if (!handle)
+    if (!minimizeSurface()->set(win, address, x, y, width, height))
         return;
 
-    handle->set_minimized_geometry(surface, static_cast<uint32_t>(std::max(0, rect.x())),
-        static_cast<uint32_t>(std::max(0, rect.y())), static_cast<uint32_t>(rect.width()),
-        static_cast<uint32_t>(rect.height()));
     m_published[key].insert(surfaceKey, rect);
 }
 
-void KwinWindowsBackend::clearGeometry(QObject* anchorObject, const QString& address) {
+void KwinWindowsBackend::clearMinimizeGeometry(QObject* anchorObject, const QString& address) {
     if (address.isEmpty())
         return;
 
-    const auto key = caelestia::services::PlasmaWindows::normaliseUuid(address);
+    const auto key = caelestia::services::MinimizeGeometrySurface::normaliseAddress(address);
     if (!m_published.contains(key))
         return;
 
-    auto* anchor = qobject_cast<QQuickItem*>(anchorObject);
-    if (auto* surface = anchor ? caelestia::services::surfaceFor(anchor->window()) : nullptr) {
-        auto* windows = plasmaWindows();
-        if (windows) {
-            if (auto* handle = windows->handleFor(key))
-                handle->unset_minimized_geometry(surface);
+    auto* win = caelestia::services::MinimizeGeometrySurface::windowFor(anchorObject);
+    if (win) {
+        minimizeSurface()->clear(win, address);
+        const auto surfaceKey = caelestia::services::MinimizeGeometrySurface::surfaceKey(win);
+        if (surfaceKey) {
+            m_published[key].remove(surfaceKey);
+            if (!m_published.value(key).isEmpty())
+                return;
         }
-        m_published[key].remove(reinterpret_cast<quintptr>(surface));
-        if (!m_published.value(key).isEmpty())
-            return;
     }
     m_published.remove(key);
 }

@@ -44,7 +44,7 @@ REASONS = {
     "hyprland-import": "retire: pre-existing Hyprland import; drop with the KDE port",
     "compositor-env": "retire: pre-existing compositor environment branch; replace with a port capability",
     "bridge-singleton": "retire: pre-existing plugin bridge use; ask the desktop port instead",
-    "service-singleton": "retire: legacy minimize-geometry service; publish through DesktopPort.windows",
+    "service-singleton": "retire: legacy minimize-geometry service; publish through DesktopPort.windows.setMinimizeGeometry",
 }
 
 

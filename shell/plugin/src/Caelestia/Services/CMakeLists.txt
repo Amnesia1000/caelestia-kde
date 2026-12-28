@@ -107,6 +107,8 @@ qml_module(caelestia-services
         windowstream.cpp
         windowstream.hpp
         windowicon.hpp
+        minimizegeometrysurface.cpp
+        minimizegeometrysurface.hpp
         layersurface.cpp
         layersurface.hpp
         plasmawindows.cpp
@@ -160,12 +162,6 @@ qt6_generate_wayland_protocol_client_sources(caelestia-services FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/../protocols/kde-output-device-v2.xml
     ${CMAKE_CURRENT_SOURCE_DIR}/../protocols/kde-output-management-v2.xml
 )
-
-# The Port's KWin window adapter uses the Plasma window-management helpers
-# directly, so it needs the generated headers and the same private Qt headers.
-add_library(caelestia-wayland-client INTERFACE)
-target_include_directories(caelestia-wayland-client INTERFACE "${CMAKE_CURRENT_BINARY_DIR}")
-target_link_libraries(caelestia-wayland-client INTERFACE Qt::WaylandClient Qt::GuiPrivate)
 set_source_files_properties(
     ${CMAKE_CURRENT_BINARY_DIR}/wayland-zkde-screencast-unstable-v1-protocol.c
     ${CMAKE_CURRENT_BINARY_DIR}/wayland-plasma-window-management-protocol.c
