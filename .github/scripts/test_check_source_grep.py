@@ -1,3 +1,5 @@
+import contextlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -105,6 +107,37 @@ class SourceGrepBudgetTests(unittest.TestCase):
         self.assertEqual({"tests/test_foo.sh": 1}, kept)
         self.assertEqual([], raised)
         self.assertEqual({"tests/test_foo.sh": 2}, updated)
+
+    def test_update_refuses_to_declare_a_new_file_without_flag(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_test(root, "test_foo.sh", 'assert_contains "$a" "b"\n')
+            baseline = root / "baseline.txt"
+            baseline.write_text("", encoding="utf-8")
+
+            failures = check_source_grep.update(root / "tests", baseline)
+            unchanged = baseline.read_text(encoding="utf-8")
+            raised = check_source_grep.update(root / "tests", baseline, allow_raise=True)
+            declared = check_source_grep.load_baseline(baseline)
+
+        self.assertEqual(1, len(failures))
+        self.assertIn("grew from 0 to 1", failures[0])
+        self.assertEqual("", unchanged)
+        self.assertEqual([], raised)
+        self.assertEqual({"tests/test_foo.sh": 1}, declared)
+
+    def test_raise_without_update_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            args = [
+                "--tests-root",
+                str(root / "tests"),
+                "--baseline",
+                str(root / "baseline.txt"),
+                "--raise",
+            ]
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                check_source_grep.main(args)
 
 
 if __name__ == "__main__":

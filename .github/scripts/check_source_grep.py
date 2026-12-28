@@ -10,7 +10,8 @@ regressions.
 Existing static assertions are recorded in `.github/ci-baselines/source-grep.txt`.
 The budget may only shrink: a new assertion in an undeclared file fails, and a
 file's count may fall but never rise. `--update` lowers budgets to the current
-counts; raising one needs `--raise` and a reason in review.
+counts; declaring a new file or raising an existing budget needs `--raise` and
+a reason in review.
 """
 
 from __future__ import annotations
@@ -113,10 +114,9 @@ def update(tests_dir: Path, baseline_path: Path, allow_raise: bool = False) -> l
     failures: list[str] = []
     updated: dict[str, int] = {}
     for rel, count in sorted(actual.items()):
-        budget = entries.get(rel)
-        if budget is not None and count > budget and not allow_raise:
+        budget = entries.get(rel, 0)
+        if count > budget and not allow_raise:
             failures.append(f"{rel}: static assertions grew from {budget} to {count}; --raise was not given")
-            updated[rel] = budget
             continue
         updated[rel] = count
     if failures:
@@ -133,6 +133,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--update", action="store_true", help="lower budgets to the current counts")
     parser.add_argument("--raise", dest="allow_raise", action="store_true", help="with --update, allow a budget to grow")
     args = parser.parse_args(argv)
+
+    if args.allow_raise and not args.update:
+        parser.error("--raise only applies with --update")
 
     if args.update:
         failures = update(args.tests_root, args.baseline, args.allow_raise)
