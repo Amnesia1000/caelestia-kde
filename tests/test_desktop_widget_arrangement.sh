@@ -9,11 +9,26 @@ DESKTOP="$REPO_ROOT/shell/modules/background"
 ICONS="$DESKTOP/DesktopIcons.qml"
 SESSION="$DESKTOP/desktopicons/DesktopSession.qml"
 ENGINE="$DESKTOP/desktopicons/LayoutEngine.js"
+MODEL="$DESKTOP/desktopicons/DesktopModel.js"
 ICONS_SRC="$(cat "$ICONS")"
 SESSION_SRC="$(cat "$SESSION")"
 ENGINE_SRC="$(cat "$ENGINE")"
 
 check_engine_js() { check_js "$1" "$ENGINE" Engine "$2"; }
+
+# Runs DesktopModel.js against the real LayoutEngine.js: both are .pragma
+# libraries without Qt, so their functions load into one script with the
+# engine's namespace wired up.
+check_model_js() {
+    local message="$1" script="$2" out
+    out="$({
+        sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$ENGINE"
+        sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$MODEL"
+        printf '%s\n' 'const assert = require("assert");' \
+            'const Engine = { belongsToScreen, occupancy, markRect, orderedKeys, firstFree, nearestFree, compact, sortItems };'
+        printf '%s\n' "$script"
+    } | node - 2>&1)" || fail_with_output "$message" "$out"
+}
 
 have_node() {
     command -v node >/dev/null 2>&1
@@ -206,17 +221,151 @@ test_commit_drop_handles_safe_place_and_immovable() {
         "commit for manual moves must pass immovable to planMove"
 }
 
-test_arranged_preserves_widget_obstacles_in_return_value() {
-    local arranged_body
-    arranged_body="$(function_body "$SESSION" arranged)"
-    assert_contains "$arranged_body" 'const movable = key => describe(key).kind !== "widget";' \
-        "arranged must identify widgets as immovable obstacles"
-    assert_contains "$arranged_body" 'if (!movable(key))' \
-        "arranged must extract non-movable keys into obstacles"
-    assert_contains "$arranged_body" 'obstacles[key] = positions[key];' \
-        "arranged must map obstacle keys to positions"
-    assert_contains "$arranged_body" 'return Object.assign({}, obstacles, packed);' \
-        "arranged must return both obstacles and packed icons to prevent spurious layout updates"
+test_arranged_keeps_widgets_and_packs_icons_around_them() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "arranged must keep widget obstacles and pack the icons into the free cells" '
+const spec = {
+    isWidgetKey: k => k.startsWith("w/"),
+    isGroupKey: k => k.startsWith("g/"),
+    labelOf: k => k,
+    widgetOf: () => null,
+    entryOf: () => null,
+    rows: 4,
+    spans: { "w/clock": { w: 2, h: 2 } },
+    sortKey: ""
+};
+const next = arranged({
+    "w/clock": { col: 1, row: 0, screen: "DP-1" },
+    "f/a": { col: 2, row: 1, screen: "DP-1" },
+    "f/b": { col: 0, row: 0, screen: "DP-1" }
+}, ["f/c"], spec);
+assert.deepStrictEqual(next["w/clock"], { col: 1, row: 0, screen: "DP-1" }, "the widget stays where it is");
+assert.deepStrictEqual(
+    ["f/a", "f/b", "f/c"].map(k => next[k].col + "," + next[k].row).sort(),
+    ["0,0", "0,1", "0,2"],
+    "the icons pack into the free cells without landing on the widget"
+);
+assert.deepStrictEqual(Object.keys(next).sort(), ["f/a", "f/b", "f/c", "w/clock"],
+    "obstacles stay in the result so samePositions sees the whole key set");
+'
+}
+
+test_reconcile_lands_new_items_where_asked() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a wanted placement wins over the first free cell and is consumed" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "a.txt": { kind: "file" }, "b.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: {}, widgets: {},
+    positions: { "f/a.txt": { col: 2, row: 2, screen: "DP-1" } },
+    renames: {},
+    placements: { "b.txt": { col: 1, row: 1 } },
+    autoArrange: false, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out.positions, {
+    "f/a.txt": { col: 2, row: 2, screen: "DP-1" },
+    "f/b.txt": { col: 1, row: 1, screen: "DP-1" }
+});
+assert.deepStrictEqual(out.consumed, ["b.txt"], "the placement is consumed once the item lands");
+assert.deepStrictEqual(out.entriesKeys, ["f/a.txt", "f/b.txt"]);
+'
+}
+
+test_reconcile_keeps_each_screen_to_its_own_items() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a screen lists only the items assigned to it" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "a.txt": { kind: "file" }, "b.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: false, screenName: "DP-2",
+    groups: {}, widgets: {},
+    positions: {
+        "f/a.txt": { col: 1, row: 1, screen: "DP-2" },
+        "f/b.txt": { col: 0, row: 0, screen: "DP-1" }
+    },
+    renames: {}, placements: {}, autoArrange: false, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out.entriesKeys, ["f/a.txt"], "only the item owned by DP-2 is listed");
+assert.deepStrictEqual(Object.keys(out.positions), ["f/a.txt"], "the other screen keeps its position untouched");
+'
+}
+
+test_reconcile_dissolves_a_group_with_one_member() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a group left with one member hands its cell to that file" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "a.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: { g1: { name: "G", members: ["a.txt"] } }, widgets: {},
+    positions: { "g/g1": { col: 3, row: 2, screen: "DP-1" } },
+    renames: {}, placements: {}, autoArrange: false, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out.groups, {}, "a one-member group is dissolved");
+assert.strictEqual(out.groupsChanged, true, "and the store is told to drop it");
+assert.deepStrictEqual(out.positions, { "f/a.txt": { col: 3, row: 2, screen: "DP-1" } },
+    "the surviving member inherits the group cell");
+'
+}
+
+test_reconcile_follows_a_rename() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a pending rename carries the position, the group membership and then clears" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "z.txt": { kind: "file" }, "b.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: { g1: { name: "G", members: ["a.txt", "b.txt"] } }, widgets: {},
+    positions: { "g/g1": { col: 1, row: 0, screen: "DP-1" } },
+    renames: { "a.txt": "z.txt" },
+    placements: {}, autoArrange: false, cols: 4, rows: 3,
+    spans: { "g/g1": { w: 2, h: 2 } }, spec,
+    isBigKey: k => k.startsWith("w/") || k === "g/g1"
+});
+assert.deepStrictEqual(out.groups.g1.members, ["z.txt", "b.txt"], "the group follows the renamed file");
+assert.deepStrictEqual(out.renames, {}, "the rename is finished once the new name is on disk");
+assert.strictEqual(out.renamesChanged, true, "and the session is told to store that");
+assert.deepStrictEqual(out.bigKeys, ["g/g1"], "a sized group is listed as a card");
+const moved = reconcile({
+    files: { "z.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: {}, widgets: {},
+    positions: { "f/a.txt": { col: 2, row: 1, screen: "DP-1" } },
+    renames: { "a.txt": "z.txt" },
+    placements: {}, autoArrange: false, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(moved.positions, { "f/z.txt": { col: 2, row: 1, screen: "DP-1" } },
+    "a renamed icon keeps the cell the old name had");
+'
+}
+
+test_reconcile_defers_new_icons_to_auto_arrange() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "under auto arrange a new icon joins the packed order instead of taking a free cell first" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "a.txt": { kind: "file" }, "b.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: {}, widgets: {},
+    positions: { "f/a.txt": { col: 3, row: 2, screen: "DP-1" } },
+    renames: {}, placements: {}, autoArrange: true, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out.positions, {
+    "f/a.txt": { col: 0, row: 0, screen: "DP-1" },
+    "f/b.txt": { col: 0, row: 1, screen: "DP-1" }
+}, "both icons are packed from the start of the grid");
+'
 }
 
 test_resize_plan_passes_locked_keys_as_immovable() {

@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import "LayoutEngine.js" as Engine
+import "DesktopModel.js" as Model
+import "DesktopGroups.js" as Groups
 import QtQuick
 import Qt.labs.folderlistmodel
 import Quickshell
@@ -227,187 +229,64 @@ Scope {
         Qt.callLater(syncEntries);
     }
 
-    function describe(key: string): var {
-        if (isWidgetKey(key))
-            return { key, name: labelOf(key), kind: "widget", type: widgetOf(key)?.type ?? "", modified: 0, size: 0 };
-        if (isGroupKey(key))
-            return { key, name: labelOf(key), kind: "group", type: "", modified: 0, size: 0 };
-        const e = entryOf(key);
+    function modelSpec(): var {
         return {
-            key,
-            name: labelOf(key),
-            kind: e?.kind ?? "file",
-            type: e?.typeName ?? "",
-            modified: e?.fileModified ? new Date(e.fileModified).getTime() : 0,
-            size: e?.fileSize ?? 0
+            isWidgetKey: isWidgetKey,
+            isGroupKey: isGroupKey,
+            labelOf: labelOf,
+            widgetOf: widgetOf,
+            entryOf: entryOf,
+            rows: rows,
+            spans: spans,
+            sortKey: DesktopLayout.sortKey
         };
     }
 
     function arranged(positions: var, newKeys: var): var {
-        const movable = key => describe(key).kind !== "widget";
-        const obstacles = {};
-        for (const key of Object.keys(positions)) {
-            if (!movable(key))
-                obstacles[key] = positions[key];
-        }
-        // compact() writes only the keys it was given — obstacles are excluded from
-        // its output but must be present in the return value so that samePositions()
-        // gets the full key set and avoids spurious setPositions() / disk-save calls.
-        const packed = DesktopLayout.sortKey !== ""
-            ? Engine.compact(Engine.sortItems(Object.keys(positions).concat(newKeys).filter(movable).map(describe), DesktopLayout.sortKey).map(i => i.key), rows, spans, obstacles)
-            : Engine.compact(Engine.orderedKeys(positions, rows).filter(movable).concat(newKeys), rows, spans, obstacles);
-        return Object.assign({}, obstacles, packed);
+        return Model.arranged(positions, newKeys, modelSpec());
     }
 
     function samePositions(a: var, b: var): bool {
-        const ka = Object.keys(a);
-        if (ka.length !== Object.keys(b).length)
-            return false;
-        for (const k of ka)
-            if (!b[k] || b[k].col !== a[k].col || b[k].row !== a[k].row)
-                return false;
-        return true;
+        return Model.samePositions(a, b);
     }
 
     function syncEntries(): void {
         if (!DesktopLayout.loaded || !gridReady)
             return;
 
-        const renames = pendingRenames;
-        let renamesChanged = false;
-        const groups = {};
-        let groupsChanged = false;
-        const inherited = {};
-        for (const id in DesktopLayout.groups) {
-            const g = DesktopLayout.groups[id];
-            const members = [];
-            for (const m of g.members) {
-                if (renames[m] && files[renames[m]] && !files[m]) {
-                    members.push(renames[m]);
-                    groupsChanged = true;
-                } else if (files[m] || !folderReady || renames[m]) {
-                    members.push(m);
-                } else {
-                    groupsChanged = true;
-                }
-            }
-            if (members.length >= 2 || !folderReady) {
-                groups[id] = Object.assign({}, g, { members });
-            } else {
-                groupsChanged = true;
-                if (members.length === 1)
-                    inherited[DesktopLayout.fileKey(members[0])] = DesktopLayout.groupKey(id);
-            }
-        }
+        const result = Model.reconcile({
+            files: files,
+            folderReady: folderReady,
+            iconsEnabled: iconsEnabled,
+            isPrimaryScreen: isPrimaryScreen,
+            screenName: screenData.name,
+            groups: DesktopLayout.groups,
+            widgets: DesktopLayout.widgets,
+            positions: DesktopLayout.positions,
+            renames: pendingRenames,
+            placements: pendingPlacements,
+            autoArrange: DesktopLayout.autoArrange,
+            cols: cols,
+            rows: rows,
+            spans: spans,
+            spec: modelSpec(),
+            isBigKey: isBigKey
+        });
 
-        const grouped = {};
-        for (const id in groups)
-            for (const m of groups[id].members)
-                grouped[m] = true;
-        const desired = [];
-        if (iconsEnabled) {
-            for (const name in files) {
-                if (grouped[name])
-                    continue;
-                const key = DesktopLayout.fileKey(name);
-                const pos = DesktopLayout.positions[key];
-                if (pos) {
-                    if (belongsToThisScreen(pos))
-                        desired.push(key);
-                } else if (isPrimaryScreen) {
-                    desired.push(key);
-                }
-            }
-            for (const id in groups) {
-                const key = DesktopLayout.groupKey(id);
-                const pos = DesktopLayout.positions[key];
-                if (pos) {
-                    if (belongsToThisScreen(pos))
-                        desired.push(key);
-                } else if (isPrimaryScreen) {
-                    desired.push(key);
-                }
-            }
-        }
-        for (const id in DesktopLayout.widgets) {
-            const key = DesktopLayout.widgetKey(id);
-            const pos = DesktopLayout.positions[key];
-            if (pos) {
-                if (belongsToThisScreen(pos))
-                    desired.push(key);
-            } else if (isPrimaryScreen) {
-                desired.push(key);
-            }
-        }
+        if (result.renamesChanged)
+            pendingRenames = result.renames;
+        for (const name of result.consumed)
+            delete pendingPlacements[name];
 
-        const old = DesktopLayout.positions;
-        const positions = {};
-        for (const key of desired) {
-            if (old[key]) {
-                positions[key] = old[key];
-            } else if (inherited[key] && old[inherited[key]]) {
-                positions[key] = old[inherited[key]];
-            } else if (key.startsWith("f/")) {
-                for (const from in renames) {
-                    if (renames[from] === nameOf(key) && old[DesktopLayout.fileKey(from)]) {
-                        positions[key] = old[DesktopLayout.fileKey(from)];
-                        break;
-                    }
-                }
-            }
-        }
-        if (!folderReady)
-            for (const key in old)
-                if (!(key in positions))
-                    positions[key] = old[key];
+        if (result.groupsChanged)
+            DesktopLayout.setGroups(result.groups);
+        if (!samePositions(result.positions, DesktopLayout.positions))
+            DesktopLayout.setPositions(Object.assign({}, DesktopLayout.positions, result.positions));
 
-        for (const from in renames) {
-            if (files[renames[from]] || (folderReady && !files[from])) {
-                delete renames[from];
-                renamesChanged = true;
-            }
-        }
-        if (renamesChanged)
-            pendingRenames = Object.assign({}, renames);
+        mirror(entriesModel, result.entriesKeys);
+        mirror(bigModel, result.bigKeys);
 
-        const occ = Engine.occupancy(screenPositions(positions), null, spans);
-        const newKeys = [];
-        for (const key of desired) {
-            if (key in positions)
-                continue;
-            const name = nameOf(key);
-            const wanted = pendingPlacements[name];
-            let cell;
-            const span = spanOf(key);
-            if (wanted) {
-                cell = Engine.nearestFree(occ, wanted.col, wanted.row, cols, rows, span);
-                delete pendingPlacements[name];
-            } else {
-                cell = Engine.firstFree(occ, cols, rows, span);
-            }
-            if (DesktopLayout.autoArrange && !wanted) {
-                newKeys.push(key);
-                continue;
-            }
-            positions[key] = Object.assign({}, cell, { screen: screenData.name });
-            Engine.markRect(occ, cell, span, key);
-        }
-
-        const next = DesktopLayout.autoArrange ? arranged(positions, newKeys) : positions;
-        for (const k in next) {
-            if (next[k] && !next[k].screen)
-                next[k] = Object.assign({}, next[k], { screen: screenData.name });
-        }
-
-        if (groupsChanged)
-            DesktopLayout.setGroups(groups);
-        if (!samePositions(next, old))
-            DesktopLayout.setPositions(Object.assign({}, DesktopLayout.positions, next));
-
-        mirror(entriesModel, desired.filter(k => !isBigKey(k)));
-        mirror(bigModel, desired.filter(k => isBigKey(k)));
-
-        if (openGroupId !== "" && !groups[openGroupId] && folderReady)
+        if (openGroupId !== "" && !result.groups[openGroupId] && folderReady)
             closeGroup();
         pruneSelection();
         if (pendingNewName !== "" && files[pendingNewName])
@@ -472,16 +351,9 @@ Scope {
     function sortBy(key: string): void {
         DesktopLayout.setSortKey(key);
         const current = contextPositionsTopLevel();
-        const movable = k => describe(k).kind !== "widget";
-        const obstacles = {};
-        for (const k of Object.keys(current)) {
-            if (!movable(k))
-                obstacles[k] = current[k];
-        }
-        const order = Engine.sortItems(Object.keys(current).filter(movable).map(describe), key).map(i => i.key);
-        const next = Engine.compact(order, rows, spans, obstacles);
+        const next = arranged(current, []);
         for (const k in next) {
-            if (next[k])
+            if (next[k] && !isWidgetKey(k))
                 next[k] = Object.assign({}, next[k], { screen: screenData.name });
         }
         DesktopLayout.setPositions(Object.assign({}, DesktopLayout.positions, next));
@@ -677,51 +549,21 @@ Scope {
     }
 
     function makeGroup(keys: var, cell: var, intoGroup: string): void {
-        const groups = Object.assign({}, DesktopLayout.groups);
-        let id = intoGroup;
-        if (id === "") {
-            const existing = keys.find(k => isGroupKey(k));
-            id = existing ? nameOf(existing) : "";
-        }
-        const names = [];
-        for (const key of keys) {
-            if (isGroupKey(key)) {
-                if (nameOf(key) === id)
-                    continue;
-                names.push(...(groups[nameOf(key)]?.members ?? []));
-                delete groups[nameOf(key)];
-            } else {
-                names.push(nameOf(key));
-            }
-        }
-        for (const gid in groups) {
-            if (gid === id)
-                continue;
-            const left = groups[gid].members.filter(m => names.indexOf(m) === -1);
-            if (left.length !== groups[gid].members.length)
-                groups[gid] = Object.assign({}, groups[gid], { members: left });
-        }
-        if (id === "") {
-            id = DesktopLayout.newGroupId();
-            groups[id] = { name: defaultGroupName(names.map(n => files[n]).filter(e => !!e)), members: names };
-        } else {
-            const members = groups[id].members.filter(m => names.indexOf(m) === -1).concat(names);
-            groups[id] = Object.assign({}, groups[id], { members });
-        }
-
-        const positions = Object.assign({}, DesktopLayout.positions);
-        for (const key of keys)
-            delete positions[key];
-        for (const n of names)
-            delete positions[DesktopLayout.fileKey(n)];
-        const gkey = DesktopLayout.groupKey(id);
-        if (cell)
-            positions[gkey] = { col: cell.col, row: cell.row, screen: screenData.name };
-        DesktopLayout.setGroups(groups);
-        DesktopLayout.setPositions(positions);
-        setSelection([gkey]);
-        focusKey = gkey;
-        anchorKey = gkey;
+        const result = Groups.merge({
+            groups: DesktopLayout.groups,
+            positions: DesktopLayout.positions,
+            keys: keys,
+            cell: cell,
+            intoGroup: intoGroup,
+            screenName: screenData.name,
+            newId: () => DesktopLayout.newGroupId(),
+            defaultName: names => defaultGroupName(names.map(n => files[n]).filter(e => !!e))
+        });
+        DesktopLayout.setGroups(result.groups);
+        DesktopLayout.setPositions(result.positions);
+        setSelection([result.key]);
+        focusKey = result.key;
+        anchorKey = result.key;
         Qt.callLater(syncEntries);
     }
 
@@ -734,86 +576,58 @@ Scope {
     }
 
     function ungroup(id: string): void {
-        const g = DesktopLayout.groups[id];
-        if (!g)
+        const result = Groups.dissolve({
+            groups: DesktopLayout.groups,
+            positions: DesktopLayout.positions,
+            id: id,
+            cols: cols,
+            rows: rows,
+            spans: spans,
+            screenName: screenData.name
+        });
+        if (!result)
             return;
-        const gkey = DesktopLayout.groupKey(id);
-        const groups = Object.assign({}, DesktopLayout.groups);
-        delete groups[id];
-        const positions = Object.assign({}, DesktopLayout.positions);
-        const at = positions[gkey];
-        delete positions[gkey];
-        const occ = Engine.occupancy(positions, null, spans);
-        const keys = [];
-        for (const m of g.members) {
-            const key = DesktopLayout.fileKey(m);
-            const cell = at ? Engine.nearestFree(occ, at.col, at.row, cols, rows) : Engine.firstFree(occ, cols, rows);
-            positions[key] = Object.assign({}, cell, { screen: screenData.name });
-            Engine.markRect(occ, cell, { w: 1, h: 1 }, key);
-            keys.push(key);
-        }
         if (openGroupId === id)
             openGroupId = "";
-        DesktopLayout.setGroups(groups);
-        DesktopLayout.setPositions(DesktopLayout.autoArrange ? Object.assign(positions, arranged(contextPositionsTopLevel(), [])) : positions);
+        DesktopLayout.setGroups(result.groups);
+        DesktopLayout.setPositions(DesktopLayout.autoArrange ? Object.assign(result.positions, arranged(contextPositionsTopLevel(), [])) : result.positions);
         Qt.callLater(() => {
             syncEntries();
-            setSelection(keys);
+            setSelection(result.keys);
         });
     }
 
     function removeFromGroup(id: string, names: var, cell: var): void {
-        const g = DesktopLayout.groups[id];
-        if (!g)
+        const result = Groups.eject({
+            groups: DesktopLayout.groups,
+            positions: DesktopLayout.positions,
+            id: id,
+            names: names,
+            cell: cell,
+            cols: cols,
+            rows: rows,
+            spans: spans,
+            screenName: screenData.name
+        });
+        if (!result)
             return;
-        const groups = Object.assign({}, DesktopLayout.groups);
-        const left = g.members.filter(m => names.indexOf(m) === -1);
-        const positions = Object.assign({}, DesktopLayout.positions);
-        const gkey = DesktopLayout.groupKey(id);
-        const groupCell = positions[gkey];
-        if (left.length >= 2) {
-            groups[id] = Object.assign({}, g, { members: left });
-        } else {
-            delete groups[id];
-            delete positions[gkey];
-            if (left.length === 1 && groupCell)
-                positions[DesktopLayout.fileKey(left[0])] = Object.assign({}, groupCell, { screen: screenData.name });
-            if (openGroupId === id)
-                openGroupId = "";
-        }
-        const occ = Engine.occupancy(positions, null, spans);
-        const from = cell ?? groupCell ?? { col: 0, row: 0 };
-        for (const n of names) {
-            const key = DesktopLayout.fileKey(n);
-            const c = Engine.nearestFree(occ, from.col, from.row, cols, rows);
-            positions[key] = Object.assign({}, c, { screen: screenData.name });
-            Engine.markRect(occ, c, { w: 1, h: 1 }, key);
-        }
-        DesktopLayout.setGroups(groups);
-        DesktopLayout.setPositions(DesktopLayout.autoArrange ? Object.assign(positions, arranged(contextPositionsTopLevel(), [])) : positions);
+        if (result.dissolved && openGroupId === id)
+            openGroupId = "";
+        DesktopLayout.setGroups(result.groups);
+        DesktopLayout.setPositions(DesktopLayout.autoArrange ? Object.assign(result.positions, arranged(contextPositionsTopLevel(), [])) : result.positions);
         Qt.callLater(syncEntries);
     }
 
     function renameGroup(id: string, name: string): void {
-        const trimmed = name.trim();
-        const g = DesktopLayout.groups[id];
-        if (!g || trimmed.length === 0 || trimmed === g.name)
-            return;
-        const groups = Object.assign({}, DesktopLayout.groups);
-        groups[id] = Object.assign({}, g, { name: trimmed });
-        DesktopLayout.setGroups(groups);
+        const groups = Groups.rename(DesktopLayout.groups, id, name);
+        if (groups)
+            DesktopLayout.setGroups(groups);
     }
 
     function reorderGroup(id: string, names: var, index: int): void {
-        const g = DesktopLayout.groups[id];
-        if (!g)
-            return;
-        const rest = g.members.filter(m => names.indexOf(m) === -1);
-        const at = Math.max(0, Math.min(index, rest.length));
-        rest.splice(at, 0, ...g.members.filter(m => names.indexOf(m) !== -1));
-        const groups = Object.assign({}, DesktopLayout.groups);
-        groups[id] = Object.assign({}, g, { members: rest });
-        DesktopLayout.setGroups(groups);
+        const groups = Groups.reorder(DesktopLayout.groups, id, names, index);
+        if (groups)
+            DesktopLayout.setGroups(groups);
     }
 
     // Spans with one key changed, for resize previews and commits.
@@ -1349,14 +1163,6 @@ Scope {
         dragKeys = [];
         dragGroup = "";
         dragAnchor = "";
-    }
-
-    function screenPositions(positions: var): var {
-        const out = {};
-        for (const key in positions)
-            if (belongsToThisScreen(positions[key]))
-                out[key] = positions[key];
-        return out;
     }
 
     // Only this screen's items and the dragged ones take part in a cross-screen
