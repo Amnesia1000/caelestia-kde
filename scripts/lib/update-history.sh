@@ -8,7 +8,7 @@
 
 UPDATE_HISTORY_URL="https://github.com/caelestia-kde/caelestia.git"
 UPDATE_HISTORY_TIMEOUT="${UPDATE_HISTORY_TIMEOUT:-30}"
-UPDATE_HISTORY_CHANNELS="main dev"
+UPDATE_HISTORY_CHANNELS=(main dev)
 
 update_history_repo() {
     printf '%s\n' "${CAELESTIA_HISTORY_REPO:-$HOME/.cache/caelestia-kde/upstream.git}"
@@ -234,8 +234,7 @@ update_history_records() { # <branch> <skip> <limit> <persist> <full>
 
     config="$(update_history_config_dir)"
     local_commit="$(update_history_read_commit)"
-    # shellcheck disable=SC2086 # one argument per channel
-    live="$(update_history_live_branches $UPDATE_HISTORY_CHANNELS)" || {
+    live="$(update_history_live_branches "${UPDATE_HISTORY_CHANNELS[@]}")" || {
         printf 'FAIL|None of the update channels exist upstream\n'
         return 1
     }

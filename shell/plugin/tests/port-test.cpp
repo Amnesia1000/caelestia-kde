@@ -1,7 +1,8 @@
+#include <qjsengine.h>
+
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
-#include <QJSEngine>
 #include <QTemporaryDir>
 #include <QtTest>
 #include <algorithm>
@@ -1386,6 +1387,11 @@ private slots:
         QVERIFY(!windows->classNamesApp(QStringLiteral("krita"), jsNames));
         QVERIFY(!windows->classNamesApp(
             QStringLiteral("firefox"), QVariant::fromValue(engine.evaluate(QStringLiteral("[]")))));
+        QVERIFY(!windows->classNamesApp(
+            QStringLiteral("firefox"), QVariant::fromValue(engine.evaluate(QStringLiteral("() => 'firefox'")))));
+        QVERIFY(!windows->isIgnoredWindow(QVariantMap{ { QStringLiteral("class"), QStringLiteral("foo") },
+                                              { QStringLiteral("tags"), QStringLiteral("") } },
+            QVariant::fromValue(engine.evaluate(QStringLiteral("[null, undefined, {}]")))));
         QVERIFY(windows->isXwaylandVideoBridge(
             QVariantMap{ { QStringLiteral("class"), QStringLiteral("org.kde.xwaylandvideobridge") } }));
         QVERIFY(windows->isIgnoredWindow(
