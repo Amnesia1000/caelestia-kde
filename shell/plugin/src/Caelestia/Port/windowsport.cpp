@@ -10,6 +10,21 @@
 
 namespace caelestia::port {
 
+namespace {
+
+// A JS value passed from QML to a QVariant parameter may arrive wrapped in a QJSValue.
+QVariant unwrapJsValue(const QVariant& value) {
+    QVariant unwrapped = value;
+    if (unwrapped.metaType() == QMetaType::fromType<QJSValue>()) {
+        unwrapped = unwrapped.value<QJSValue>().toVariant();
+        if (unwrapped.metaType() == QMetaType::fromType<QJSValue>())
+            return {};
+    }
+    return unwrapped;
+}
+
+} // namespace
+
 WindowsPort::WindowsPort(
     std::unique_ptr<WindowsBackend> backend, WorkspacesPort* workspaces, MonitorsPort* monitors, QObject* parent)
     : QObject(parent)
@@ -137,14 +152,23 @@ bool WindowsPort::isWindowOnWorkspace(const QVariant& win, const QVariant& wsTar
 
 QVariantList WindowsPort::filterWindows(
     const QVariant& list, const QVariant& wsTarget, const QString& screenName, bool includeAllWorkspaces) const {
-    const QVariantList source = (!list.isValid() || list.isNull()) ? windowList() : list.toList();
-    const bool hasTarget = wsTarget.isValid() && !wsTarget.isNull() &&
-                           (wsTarget.typeId() != QMetaType::QString || !wsTarget.toString().isEmpty());
+    const QVariant unwrapped = unwrapJsValue(list);
+    // QML marshals an empty JS/QVariantList as a valid QVariantList with isNull() == true.
+    const bool isMissing = !unwrapped.isValid() || unwrapped.typeId() == QMetaType::Nullptr ||
+                           (unwrapped.isNull() && unwrapped.typeId() != QMetaType::QVariantList);
+    QVariantList source;
+    if (isMissing)
+        source = windowList();
+    else if (unwrapped.typeId() == QMetaType::QVariantList)
+        source = unwrapped.toList();
+    const QVariant target = unwrapJsValue(wsTarget);
+    const bool hasTarget =
+        target.isValid() && !target.isNull() && (target.typeId() != QMetaType::QString || !target.toString().isEmpty());
     const int monitorCount = m_monitors ? m_monitors->count() : 0;
     QVariantList filtered;
     for (const QVariant& value : source) {
         const QVariantMap window = value.toMap();
-        if (hasTarget && !isWindowOnWorkspaceMap(window, wsTarget, includeAllWorkspaces))
+        if (hasTarget && !isWindowOnWorkspaceMap(window, target, includeAllWorkspaces))
             continue;
         if (!screenName.isEmpty() && monitorCount > 1) {
             QString output = window.value(QStringLiteral("output")).toString();
@@ -190,13 +214,7 @@ bool WindowsPort::containsAtBoundary(const QString& haystack, const QString& nee
 }
 
 QStringList WindowsPort::namesList(const QVariant& names) {
-    // A JS array passed from QML to a QVariant parameter arrives wrapped in a QJSValue.
-    QVariant unwrapped = names;
-    if (unwrapped.metaType() == QMetaType::fromType<QJSValue>()) {
-        unwrapped = unwrapped.value<QJSValue>().toVariant();
-        if (unwrapped.metaType() == QMetaType::fromType<QJSValue>())
-            return {};
-    }
+    const QVariant unwrapped = unwrapJsValue(names);
 
     QStringList out;
     if (unwrapped.typeId() == QMetaType::QStringList) {

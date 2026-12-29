@@ -1404,6 +1404,13 @@ private slots:
         QVERIFY(windows->isWindowOnWorkspace(first, QStringLiteral("ws-1"), true));
         QVERIFY(windows->filterWindows(fake->windowListValue, 1, QStringLiteral("DP-1"), false).size() == 1);
         QCOMPARE(windows->filterWindows(QVariant(), QVariant(), QString(), true).size(), 2);
+        QCOMPARE(windows->filterWindows(QVariant::fromValue(nullptr), QVariant(), QString(), true).size(), 2);
+        QCOMPARE(windows->filterWindows(QVariant(QVariantList{}), QVariant(), QStringLiteral("DP-1"), true).size(), 0);
+        // QML marshals an empty JS array as a valid QVariantList with isNull() == true.
+        const QVariant nullEmptyList(QMetaType::fromType<QVariantList>(), nullptr);
+        QCOMPARE(windows->filterWindows(nullEmptyList, QVariant(), QStringLiteral("DP-1"), true).size(), 0);
+        QCOMPARE(windows->filterWindows(QStringLiteral("bad"), QVariant(), QStringLiteral("DP-1"), true).size(), 0);
+        QCOMPARE(windows->filterWindows(42, QVariant(), QStringLiteral("DP-1"), true).size(), 0);
 
         const QVariantMap onAllDesktops = { { QStringLiteral("address"), QStringLiteral("a3") },
             { QStringLiteral("class"), QStringLiteral("org.kde.konsole") },
