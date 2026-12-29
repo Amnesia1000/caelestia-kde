@@ -50,6 +50,18 @@ Item {
     signal workspaceReselected(int index)
     signal createWorkspaceRequest()
 
+    function workspaceAt(sceneX: real, sceneY: real): var {
+        for (let i = 0; i < workspaces.count; ++i) {
+            const wsItem = workspaces.itemAt(i);
+            if (!wsItem)
+                continue;
+            const p = wsItem.mapFromItem(null, sceneX, sceneY);
+            if (p.x >= 0 && p.x <= wsItem.width && p.y >= 0 && p.y <= wsItem.height)
+                return wsItem;
+        }
+        return null;
+    }
+
     implicitWidth: layout.implicitWidth + Tokens.padding.small
     implicitHeight: layout.implicitHeight + Tokens.padding.small
 

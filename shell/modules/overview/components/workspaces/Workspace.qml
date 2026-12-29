@@ -23,6 +23,7 @@ StyledRect {
     property real scaleFactor: 1.0
     property real swipeOffset: 0.0
     property bool isSwiping: false
+    property bool incomingHover: false
     property var closingWindows: []
     readonly property int baseIndicatorSize: 120
     readonly property int baseWidth: 200
@@ -48,6 +49,10 @@ StyledRect {
 
     signal selected()
     signal reselected()
+
+    function dropScaleFor(sourceWidth: real, sourceHeight: real): real {
+        return Math.min(root.width / Math.max(1, sourceWidth), root.height / Math.max(1, sourceHeight)) * 0.85;
+    }
 
     implicitWidth: Math.floor(baseWidth * scaleFactor)
     implicitHeight: indicatorSize
@@ -192,7 +197,7 @@ StyledRect {
             if (!("dropTargetScale" in drag.source))
                 return;
             windowDropArea.hovering = drag.source;
-            drag.source.dropTargetScale = Math.min(width / Math.max(1, drag.source.width), height / Math.max(1, drag.source.height)) * 0.85;
+            drag.source.dropTargetScale = root.dropScaleFor(drag.source.width, drag.source.height);
         }
         onExited: windowDropArea.clearHover()
         onDropped: drop => {
@@ -212,8 +217,9 @@ StyledRect {
 
         readonly property int count: repeater.count
         readonly property int effectiveCount: {
-            if (windowDropArea.hovering === null) return count;
-            return windowDropArea.hovering.wsId !== root.ws ? count + 1 : count;
+            if (windowDropArea.hovering !== null)
+                return windowDropArea.hovering.wsId !== root.ws ? count + 1 : count;
+            return root.incomingHover ? count + 1 : count;
         }
 
         anchors.fill: parent
