@@ -65,7 +65,14 @@ function merge(ctx) {
     return { id, key, groups, positions };
 }
 
-// ctx: { groups, positions, id, cols, rows, spans, screenName }
+// The cells this screen's grid can see occupied. Positions are stored for every
+// screen together, so another screen's item at the same coordinates must not
+// push a dissolve or an eject on this screen.
+function screenOccupancy(positions, ctx) {
+    return Engine.occupancy(Engine.positionsOn(positions, ctx.screenName, ctx.isPrimaryScreen), null, ctx.spans);
+}
+
+// ctx: { groups, positions, id, cols, rows, spans, screenName, isPrimaryScreen }
 // Returns null when the group is not there; members land nearest the group's
 // own cell.
 function dissolve(ctx) {
@@ -77,7 +84,7 @@ function dissolve(ctx) {
     const positions = Object.assign({}, ctx.positions);
     const at = positions[groupKey(ctx.id)];
     delete positions[groupKey(ctx.id)];
-    const occ = Engine.occupancy(positions, null, ctx.spans);
+    const occ = screenOccupancy(positions, ctx);
     const keys = [];
     for (const m of g.members) {
         const key = fileKey(m);
@@ -89,9 +96,9 @@ function dissolve(ctx) {
     return { groups, positions, keys };
 }
 
-// ctx: { groups, positions, id, names, cell, cols, rows, spans, screenName }
+// ctx: { groups, positions, id, names, cell, cols, rows, spans, screenName, isPrimaryScreen }
 // Returns null when the group is not there; `dissolved` says the group fell
-// below two members, and a lone survivor inherits the group's cell.
+// below two members, and a lone survivor inherits the group's cell and screen.
 function eject(ctx) {
     const g = ctx.groups[ctx.id];
     if (!g)
@@ -109,9 +116,9 @@ function eject(ctx) {
         delete groups[ctx.id];
         delete positions[key];
         if (left.length === 1 && groupCell)
-            positions[fileKey(left[0])] = Object.assign({}, groupCell, { screen: ctx.screenName });
+            positions[fileKey(left[0])] = Object.assign({}, groupCell);
     }
-    const occ = Engine.occupancy(positions, null, ctx.spans);
+    const occ = screenOccupancy(positions, ctx);
     const from = ctx.cell ?? groupCell ?? { col: 0, row: 0 };
     for (const n of ctx.names) {
         const k = fileKey(n);

@@ -16,9 +16,9 @@ Controls.Menu {
     property bool _flipX: attachTo && attachTo.parent && (attachTo.x + _menuW > attachTo.parent.width)
     property bool _flipY: attachTo && attachTo.parent && (attachTo.y + _menuH > attachTo.parent.height)
     property string screenName: ""
-    property var itemPool: ({})
-    property var entryByKey: ({})
-    property var submenuRows: ({})
+    property var itemPool: Object.create(null)
+    property var entryByKey: Object.create(null)
+    property var submenuRows: Object.create(null)
     readonly property bool iconsEnabled: screenName ? ContextMenuStore.iconsShownOn(screenName) : GlobalConfig.background.desktopIconsEnabled
     readonly property bool iconsShown: (screenName ? GlobalConfig.forScreen(screenName) : GlobalConfig).background.desktopIconsEnabled
 
@@ -182,8 +182,8 @@ Controls.Menu {
         if (plugins !== null)
             normalized.push(plugins);
         const newArr = [];
-        const nextEntryByKey = {};
-        const nextSubmenuKeys = {};
+        const nextEntryByKey = Object.create(null);
+        const nextSubmenuKeys = Object.create(null);
 
         for (let i = 0; i < normalized.length; i++) {
             let entry = normalized[i];
@@ -272,13 +272,13 @@ Controls.Menu {
             newArr.push(item);
         }
         for (const k in root.itemPool) {
-            if (!nextEntryByKey.hasOwnProperty(k)) {
+            if (!(k in nextEntryByKey)) {
                 root.itemPool[k].destroy();
                 delete root.itemPool[k];
             }
         }
         for (const k in root.submenuRows) {
-            if (!nextSubmenuKeys.hasOwnProperty(k)) {
+            if (!(k in nextSubmenuKeys)) {
                 root.submenuRows[k].destroy();
                 delete root.submenuRows[k];
             }

@@ -87,14 +87,18 @@ shell_process_matches_config() {
 }
 
 shell_process_pids() {
-    local config="$1" proc="${CAELESTIA_PROC_ROOT:-/proc}" pid
+    local config="$1" proc="${CAELESTIA_PROC_ROOT:-/proc}" pid found=0
     [[ -n "$config" ]] || return 1
     for pid in "$proc"/[0-9]*; do
         [[ -d "$pid" ]] || continue
         [[ -O "$pid" ]] || continue
         pid="${pid##*/}"
-        shell_process_matches_config "$pid" "$config" && printf '%s\n' "$pid"
+        if shell_process_matches_config "$pid" "$config"; then
+            printf '%s\n' "$pid"
+            found=1
+        fi
     done
+    ((found == 1))
 }
 
 shell_process_running() {

@@ -1,6 +1,5 @@
 pragma Singleton
 
-import qs.services.api
 import QtQuick
 import QtCore
 import Quickshell
@@ -95,8 +94,7 @@ Item {
 
     function checkForUpdates() {
         const installed = {};
-        for (let i = 0; i < CaelestiaApi.plugins.available.count; i++) {
-            const p = CaelestiaApi.plugins.available.get(i);
+        for (const p of PluginLoader.plugins) {
             installed[p.id || p.name] = p.version || "";
         }
         const updates = [];
@@ -248,15 +246,8 @@ echo "DONE"`;
         }
         let targetDir = (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/caelestia/plugins/" + id;
         removeProc.pendingId = id;
-        let requiresRestart = false;
-        for (let i = 0; i < CaelestiaApi.plugins.available.count; i++) {
-            let p = CaelestiaApi.plugins.available.get(i);
-            if ((p.id || p.name) === id) {
-                requiresRestart = (p.restart === "true" || p.restart === true);
-                break;
-            }
-        }
-        removeProc.pendingRestart = requiresRestart;
+        const installed = PluginLoader.pluginById(id);
+        removeProc.pendingRestart = installed !== null && installed.restart === true;
         removeProc.command = ["rm", "-rf", targetDir];
         removeProc.running = true;
     }
@@ -325,6 +316,10 @@ echo "DONE"`;
             installError = qsTr("Enter a valid git URL");
             return;
         }
+        if (installing) {
+            console.warn("PluginStore: refusing to start a second install while one is running:", url);
+            return;
+        }
 
         installing = true;
         installError = "";
@@ -333,9 +328,10 @@ echo "DONE"`;
         const targetBase = (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/caelestia/plugins";
         const script = `set -e
 TMP_DIR=$(mktemp -d)
+trap 'rm -rf "$TMP_DIR"' EXIT
 git clone -q --depth 1 "$1" "$TMP_DIR"
 ID=$(jq -r .id "$TMP_DIR/metadata.json")
-if ! [[ "$ID" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || [[ "$ID" == *..* ]]; then echo "invalid plugin id: $ID" >&2; rm -rf "$TMP_DIR"; exit 1; fi
+if ! [[ "$ID" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || [[ "$ID" == *..* ]]; then echo "invalid plugin id: $ID" >&2; exit 1; fi
 mkdir -p "$2"
 rm -rf "$2/$ID"
 mv "$TMP_DIR" "$2/$ID"

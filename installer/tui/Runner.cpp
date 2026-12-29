@@ -333,23 +333,13 @@ Model::RunResult execute(AppContext& app, const Model::Plan& plan, const RunOpti
     progress.action = "install";
     progress.answers = options.answers;
 
-    bool resumed = false;
-    if (options.resume && !options.no_resume) {
-        if (Model::load_progress(paths.progress_file, progress, error) &&
-            progress.action == "install" && progress.plan_hash == options.plan_hash &&
-            !progress.complete) {
-            resumed = true;
-            progress.run_id = options.run_id;
-            progress.log_path = log_path;
-            progress.answers = options.answers;
-        } else {
-            progress = Model::Progress();
-            progress.run_id = options.run_id;
-            progress.plan_hash = options.plan_hash;
-            progress.log_path = log_path;
-            progress.action = "install";
-            progress.answers = options.answers;
-        }
+    const bool resumed = options.resume && !options.no_resume &&
+                         Model::load_resumable_progress(paths.progress_file, options.plan_hash,
+                                                        progress, error);
+    if (resumed) {
+        progress.run_id = options.run_id;
+        progress.log_path = log_path;
+        progress.answers = options.answers;
     }
     if (!resumed && !options.no_resume)
         Model::remove_progress(paths.progress_file);
@@ -368,14 +358,20 @@ Model::RunResult execute(AppContext& app, const Model::Plan& plan, const RunOpti
     update_latest_log(log_path, paths.latest_log);
 
     std::vector<Model::Step> steps;
+    std::vector<bool> included;
     for (const auto& item : plan.items) {
         Model::Step step = item.step;
         if (!item.included)
             step.status = "SKIPPED";
         steps.push_back(step);
+        included.push_back(item.included);
     }
+    // A skipped or ignored step in the saved progress was a decision the person made
+    // about a failure, not a step the plan left out; a resumed run keeps that outcome.
+    bool resumed_partial = false;
     if (resumed) {
-        for (auto& step : steps) {
+        for (size_t i = 0; i < steps.size(); ++i) {
+            auto& step = steps[i];
             auto it = progress.steps.find(step.id);
             if (it != progress.steps.end()) {
                 if (is_final_status(it->second.status))
@@ -383,6 +379,8 @@ Model::RunResult execute(AppContext& app, const Model::Plan& plan, const RunOpti
                 else
                     step.status = "PENDING";
             }
+            if (included[i] && (step.status == "SKIPPED" || step.status == "IGNORED"))
+                resumed_partial = true;
         }
     }
     for (auto& step : steps) {
@@ -749,10 +747,12 @@ Model::RunResult execute(AppContext& app, const Model::Plan& plan, const RunOpti
         result.cancelled = true;
     } else if (result.failed_count > 0) {
         result.exit_code = Model::ExitCode::Runtime;
-    } else if (result.ignored_count > 0 || had_failure_skip) {
-        result.exit_code = Model::ExitCode::Partial;
     } else {
-        result.exit_code = Model::ExitCode::Ok;
+        // The run reached an outcome the person accepted, so a later start is a new
+        // install rather than a resume of this one.
+        result.exit_code = result.ignored_count > 0 || had_failure_skip || resumed_partial
+                               ? Model::ExitCode::Partial
+                               : Model::ExitCode::Ok;
         progress.complete = true;
         save_progress_now();
     }

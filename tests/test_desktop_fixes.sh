@@ -10,6 +10,7 @@ CLOCK_SRC="$(cat "$DESKTOP/widgets/ClockWidget.qml")"
 MEDIA_SRC="$(cat "$DESKTOP/widgets/MediaWidget.qml")"
 BG_SRC="$(cat "$REPO_ROOT/shell/modules/background/Background.qml")"
 STARTUP_TASK="$REPO_ROOT/shell/services/startuptasks/06-kde-desktop-mode.sh"
+STARTUP_TASKS="$REPO_ROOT/shell/scripts/run-startup-tasks.sh"
 
 # LayoutEngine.js is a .pragma library with no Qt dependencies, so node can run it
 # directly: each script below runs against it with node's assert.
@@ -128,10 +129,32 @@ EOF
         "should not duplicate SKWD_WALLD=1 on subsequent runs"
 }
 
-test_startup_tasks_qml_registers_skwd_wall_hook() {
-    local qml_file="$REPO_ROOT/shell/services/StartupTasks.qml"
-    assert_contains "$(cat "$qml_file")" '"08-skwd-wall-hook"' \
-        "StartupTasks.qml should register 08-skwd-wall-hook in TASKS array"
+test_startup_tasks_record_only_what_finished() {
+    local tmp rc state
+    tmp="$(new_tmpdir)"
+    state="$tmp/home/.local/share/caelestia/state/startup_tasks.txt"
+    mkdir -p "$tmp/tasks" "$tmp/scripts"
+    printf '#!/bin/sh\nexit 0\n' > "$tmp/tasks/01-magic-lamp.sh"
+    printf '#!/bin/sh\nexit 3\n' > "$tmp/tasks/02-krohnkite-setup.sh"
+    printf '#!/bin/sh\nexit 1\n' > "$tmp/tasks/03-wallpaper-fill.sh"
+    (
+        export HOME="$tmp/home"
+        bash "$STARTUP_TASKS" "$tmp/tasks" "$tmp/scripts"
+    ) >/dev/null 2>&1; rc=$?
+    assert_status 1 "$rc" "a task asking for a reconfigure should report one"
+    assert_eq "$(printf '01-magic-lamp\n02-krohnkite-setup')" "$(cat "$state")" \
+        "a task that reports done is recorded and a failing one is left to try again"
+    (
+        export HOME="$tmp/home"
+        bash "$STARTUP_TASKS" "$tmp/tasks" "$tmp/scripts"
+    ) >/dev/null 2>&1; rc=$?
+    assert_eq "$(printf '01-magic-lamp\n02-krohnkite-setup')" "$(cat "$state")" \
+        "a second start does not run the recorded tasks again"
+}
+
+test_startup_tasks_register_skwd_wall_hook() {
+    assert_contains "$(cat "$STARTUP_TASKS")" '"08-skwd-wall-hook"' \
+        "the startup task runner should register 08-skwd-wall-hook in TASKS"
 }
 
 test_desktop_grid_and_overlay_use_exclusive_zone_to_prevent_hover_shift() {

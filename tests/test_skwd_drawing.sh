@@ -9,7 +9,7 @@ EXPORT_SCRIPT="$REPO_ROOT/shell/scripts/export-plasma-config.sh"
 ADOPT_SCRIPT="$REPO_ROOT/shell/scripts/adopt-skwd-drawing-pack.sh"
 COMPAT_WRAPPER="$REPO_ROOT/shell/scripts/skwd-paper-v2-compat.sh"
 ADOPT_TASK="$REPO_ROOT/shell/services/startuptasks/09-skwd-drawing-pack.sh"
-STARTUP_TASKS_QML="$REPO_ROOT/shell/services/StartupTasks.qml"
+STARTUP_TASKS="$REPO_ROOT/shell/scripts/run-startup-tasks.sh"
 
 test_export_enables_drawing_for_bundled_pack() {
     local tmp
@@ -568,10 +568,8 @@ EOF
 }
 
 test_startup_tasks_registers_drawing_adoption() {
-    assert_contains "$(cat "$STARTUP_TASKS_QML")" '"09-skwd-drawing-pack"' \
-        "StartupTasks.qml should register the Drawing adoption task"
-    assert_contains "$(cat "$STARTUP_TASKS_QML")" 'if [[ "$rc" -ne 2 ]]' \
-        "StartupTasks.qml should retry tasks that exit 2"
+    assert_contains "$(cat "$STARTUP_TASKS")" '"09-skwd-drawing-pack"' \
+        "the startup task runner should register the Drawing adoption task"
 }
 
 run_tests

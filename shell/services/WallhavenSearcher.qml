@@ -277,14 +277,15 @@ Singleton {
         const tmpPath = `${Paths.cache}/wallhaven-${id}.tmp`;
         const dstPath = `${Paths.wallsdir}/wallhaven-${id}.${ext}`;
 
+        if (activeDownloadRunning || downloadProc.running) {
+            console.warn("Wallhaven: Download already in progress");
+            downloadFailed(id, qsTr("Another download is already in progress"));
+            return;
+        }
         currentWallpaper = {
             id: id,
             ext: ext
         };
-        if (activeDownloadRunning || downloadProc.running) {
-            console.warn("Wallhaven: Download already in progress");
-            return;
-        }
         resetDownloadState(id);
         downloadProc.wallpaperId = id;
         downloadProc.tmpPath = tmpPath;

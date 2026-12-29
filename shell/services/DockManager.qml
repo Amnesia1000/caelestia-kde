@@ -141,6 +141,10 @@ Singleton {
         if (!changed)
             changed = Object.keys(next).length !== Object.keys(_screens).length;
 
+        for (const key of Object.keys(_screens))
+            if (!next[key] && _screens[key] && _screens[key].model)
+                _screens[key].model.destroy();
+
         _screens = next;
         if (changed)
             _scheduleRebuild();

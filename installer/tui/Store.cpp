@@ -145,6 +145,17 @@ bool load_progress(const std::string& path, Progress& progress, std::string& err
     }
 }
 
+bool load_resumable_progress(const std::string& path, const std::string& plan_hash,
+                             Progress& progress, std::string& error) {
+    Progress saved;
+    if (!load_progress(path, saved, error))
+        return false;
+    if (saved.action != "install" || saved.plan_hash != plan_hash || saved.complete)
+        return false;
+    progress = saved;
+    return true;
+}
+
 bool save_progress(const std::string& path, const Progress& progress, std::string& error) {
     nlohmann::json data;
     data["schema"] = 1;

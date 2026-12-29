@@ -452,8 +452,7 @@ Singleton {
         const seconds = Duration.parse(duration);
         if (seconds <= 0)
             return;
-        if (timerActive || pomoActive)
-            resetTimer();
+        clearTimer();
         timerLabel = label;
         setTimerDuration(seconds * 1000);
         startTimer();
