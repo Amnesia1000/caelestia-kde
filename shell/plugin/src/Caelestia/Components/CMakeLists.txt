@@ -20,7 +20,7 @@ qml_module(caelestia-components
 
 qt_add_shaders(caelestia-components "components_shaders"
     BATCHABLE OPTIMIZED NOHLSL NOMSL
-    GLSL "300es,330"
+    GLSL "100es,120,150,300es,330"
     PREFIX "/"
     FILES
         shaders/roundedmask.frag

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Components
-import qs.services
+import Caelestia.Config
 
 Item {
     id: root
