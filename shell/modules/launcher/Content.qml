@@ -25,8 +25,9 @@ Item {
 
     readonly property int padding: Tokens.padding.large
     readonly property int rounding: Tokens.rounding.extraLarge
-    readonly property bool isClipboardMode: !windowSwitcherMode && search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}clipboard `)
+    readonly property bool isClipboardMode: !standaloneMode && search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}clipboard `)
     readonly property int footerSpacing: Tokens.spacing.small
+    readonly property int searchEdgeMargin: searchWrapper.collapsed ? 0 : (root.standaloneMode ? root.padding : CUtils.clamp(root.padding - Config.border.thickness, 0, root.padding))
 
     readonly property string userName: {
         const user = Quickshell.env("USER") || qsTr("there");
@@ -36,17 +37,19 @@ Item {
     // half takes room inside the panel. The drawers window paints the circle
     // above the launcher and joins it to the card through the blob group.
     readonly property int avatarSize: Math.round(Tokens.sizes.launcher.browseTileHeight * 1.3)
-    readonly property int headerHeight: root.modernStyle && !root.windowSwitcherMode ? Math.round(root.avatarSize / 2 - 6) : 0
+    readonly property int headerHeight: root.modernStyle && !root.standaloneMode ? Math.round(root.avatarSize / 2 - 6) : 0
     readonly property bool isBrowsing: list.showAppsBrowser
     readonly property bool windowSwitcherMode: list.showWindowSwitcher
+    readonly property bool standaloneWallpaperMode: Visibilities.wallpaperStandalone && Visibilities.launcherScreen === root.visibilities
+    readonly property bool standaloneMode: root.windowSwitcherMode || root.standaloneWallpaperMode
     // Classic keeps the compact launcher; Modern adds the profile picture header
     // and corner actions.
     readonly property bool modernStyle: Style.launcherStyle === "modern"
-    readonly property bool topAnchored: root.modernStyle && (root.panels?.launcher?.avatarAtBottom ?? root.panels?.launcher?.vAnchor === "top")
+    readonly property bool topAnchored: root.modernStyle && !root.standaloneMode && (root.panels?.launcher?.avatarAtBottom ?? root.panels?.launcher?.vAnchor === "top")
     // The drawers window reads this to draw the circle behind the avatar. The
-    // greeting and the profile picture are part of modern Launcher style, so they stay out of the
-    // window switcher.
-    readonly property bool showAvatar: root.modernStyle && !root.windowSwitcherMode
+    // greeting and the profile picture are part of modern Launcher style, so they stay out of
+    // standalone switchers.
+    readonly property bool showAvatar: root.modernStyle && !root.standaloneMode
 
     function clearClipboardHistory(): void {
         Clipboard.clearHistory();
@@ -55,6 +58,8 @@ Item {
     function searchTextForMode(mode: string): string {
         if (mode === "windows" && Windows.showing)
             return Windows.searchText;
+        if (mode === "wallpaper" && Visibilities.launcherStandalone)
+            return "";
         return mode ? `${GlobalConfig.launcher.actionPrefix}${mode} ` : "";
     }
 
@@ -108,7 +113,7 @@ Item {
     enabled: root.visibilities.launcher
 
     implicitWidth: listWrapper.width + padding * 2
-    implicitHeight: listWrapper.height + searchWrapper.height + (root.windowSwitcherMode ? root.padding : root.footerSpacing) + (root.windowSwitcherMode ? 0 : CUtils.clamp(root.padding - Config.border.thickness, 0, root.padding)) + root.headerHeight
+    implicitHeight: listWrapper.height + searchWrapper.height + (root.standaloneMode ? root.padding : root.footerSpacing) + root.searchEdgeMargin + root.headerHeight
 
     Connections {
         function onClearHistoryFinished(success: bool): void {
@@ -131,8 +136,8 @@ Item {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: searchWrapper.top
-        anchors.topMargin: root.topAnchored ? (root.windowSwitcherMode ? root.padding : root.footerSpacing) : 0
-        anchors.bottomMargin: root.topAnchored ? 0 : (root.windowSwitcherMode ? root.padding : root.footerSpacing)
+        anchors.topMargin: root.topAnchored ? (root.standaloneMode ? root.padding : root.footerSpacing) : 0
+        anchors.bottomMargin: root.topAnchored ? 0 : (root.standaloneMode ? root.padding : root.footerSpacing)
 
         ContentList {
             id: list
@@ -156,7 +161,7 @@ Item {
 
         property int ring: 2
 
-        visible: root.modernStyle && !root.windowSwitcherMode
+        visible: root.modernStyle && !root.standaloneMode
         anchors.horizontalCenter: parent.horizontalCenter
         y: root.topAnchored ? (root.height - 4 + (4 - root.avatarSize / 2) * (panels.launcher?.avatarOpenScale ?? (root.modernStyle ? 1 : 0))) : (4 - (root.avatarSize / 2 + 4) * (panels.launcher?.avatarOpenScale ?? (root.modernStyle ? 1 : 0)))
         opacity: panels.launcher?.avatarOpenScale ?? (root.modernStyle ? 1 : 0)
@@ -228,7 +233,7 @@ Item {
     StyledText {
         id: greeting
 
-        visible: root.modernStyle && !root.windowSwitcherMode
+        visible: root.modernStyle && !root.standaloneMode
         anchors.left: parent.left
         anchors.leftMargin: root.padding * 2 + Tokens.padding.medium
         anchors.verticalCenter: headerActions.verticalCenter
@@ -357,8 +362,8 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: root.padding
-        anchors.topMargin: root.topAnchored ? (root.windowSwitcherMode ? 0 : CUtils.clamp(root.padding - Config.border.thickness, 0, root.padding)) : root.padding
-        anchors.bottomMargin: root.topAnchored ? root.padding : (root.windowSwitcherMode ? 0 : CUtils.clamp(root.padding - Config.border.thickness, 0, root.padding))
+        anchors.topMargin: root.topAnchored ? root.searchEdgeMargin : root.padding
+        anchors.bottomMargin: root.topAnchored ? root.padding : root.searchEdgeMargin
 
         states: [
             State {
@@ -409,7 +414,7 @@ Item {
             bottomPadding: Tokens.padding.medium
 
             readOnly: root.windowSwitcherMode && !GlobalConfig.tabSwitch.searchEnabled
-            placeholderText: root.windowSwitcherMode ? qsTr("Search windows") : qsTr("Type \"%1\" for commands").arg(GlobalConfig.launcher.actionPrefix)
+            placeholderText: root.windowSwitcherMode ? qsTr("Search windows") : (root.standaloneWallpaperMode ? qsTr("Search wallpapers") : qsTr("Type \"%1\" for commands").arg(GlobalConfig.launcher.actionPrefix))
 
             onAccepted: {
                 if (root.windowSwitcherMode) {
@@ -519,6 +524,8 @@ Item {
                     Windows.setSearch(text);
                     return;
                 }
+                if (root.standaloneWallpaperMode)
+                    return;
 
                 const mode = Visibilities.modeForText(text);
                 if (mode === "windows") {
@@ -691,7 +698,7 @@ Item {
         SearchBarButton {
             id: powerBtn
 
-            visible: Config.launcher.showPowerMenu && !root.windowSwitcherMode
+            visible: Config.launcher.showPowerMenu && !root.standaloneMode
             icon: "power_settings_new"
             checked: powerMenu.expanded
             Accessible.name: qsTr("Power menu")
@@ -706,7 +713,7 @@ Item {
         SearchBarButton {
             id: commandsBtn
 
-            visible: !root.windowSwitcherMode
+            visible: !root.standaloneMode
             icon: "menu"
             checked: search.text.startsWith(GlobalConfig.launcher.actionPrefix)
 

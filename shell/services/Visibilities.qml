@@ -42,6 +42,8 @@ Singleton {
     property string streamClaim: ""
     property DrawerVisibilities launcherScreen: null
     property string launcherMode: ""
+    property bool launcherStandalone: false
+    readonly property bool wallpaperStandalone: launcherStandalone && launcherMode === "wallpaper"
     readonly property bool launcherOpen: launcherScreen !== null
 
     signal cycleOverview(bool backwards)
@@ -154,6 +156,7 @@ Singleton {
         if (!v)
             return;
         launcherMode = mode;
+        launcherStandalone = mode === "wallpaper";
         setLauncherOwner(v, true);
         launcherOpened(mode);
         v.launcher = true;
@@ -240,6 +243,7 @@ Singleton {
     }
     function clearLauncherOwner(): void {
         launcherMode = "";
+        launcherStandalone = false;
         launcherScreen = null;
     }
     function setDrag(address: string, x: real, y: real, w: real, h: real, originScreen: string): void {

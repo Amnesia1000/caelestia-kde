@@ -8,6 +8,7 @@ import Caelestia.Config
 import qs.components.controls
 import qs.services
 import qs.utils
+import "services/wallpaperQuery.js" as WallpaperQuery
 
 PathView {
     id: root
@@ -17,6 +18,7 @@ PathView {
     required property var panels
     required property var content
     required property var contentList
+    property bool standalone: false
 
     readonly property int itemWidth: Tokens.sizes.launcher.wallpaperWidth * 0.8 + Tokens.padding.medium * 2
 
@@ -94,7 +96,7 @@ PathView {
     model: ScriptModel {
         id: scriptModel
 
-        readonly property string search: root.search.text.split(" ").slice(1).join(" ")
+        readonly property string search: WallpaperQuery.searchText(root.search.text, root.standalone)
 
         values: {
             let res = [];

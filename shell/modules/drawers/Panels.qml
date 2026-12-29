@@ -85,7 +85,8 @@ Item {
     readonly property real sideColumnWidth: Math.max(sidebar.visible ? sidebar.width * (1 - sidebar.offsetScale) : 0, utilities.visible ? utilities.width * (1 - utilities.offsetScale) : 0)
     readonly property bool sideColumnOnLeft: sidebar.hAnchor === "left"
 
-    readonly property bool launcherDetached: visibilities.launcher && Visibilities.launcherMode === "windows" && (Config.tabSwitch.layout !== TabSwitchLayout.Caelestia || Config.tabSwitch.centered)
+    readonly property bool launcherCentered: visibilities.launcher && Visibilities.launcherMode === "windows" && (Config.tabSwitch.layout !== TabSwitchLayout.Caelestia || Config.tabSwitch.centered)
+    readonly property bool launcherDetached: root.launcherCentered || (visibilities.launcher && Visibilities.wallpaperStandalone)
     readonly property bool launcherAtOsLogo: Config.launcher.openAtOsLogo && !root.launcherDetached && root.bar.osIconItem !== null
     property point osLogoPos: Qt.point(0, 0)
 
@@ -177,7 +178,7 @@ Item {
 
     function settledLauncherY(itemHeight: real): real {
         if (!root.launcherAtOsLogo) {
-            const bottomMargin = root.launcherDetached ? Math.max(0, (root.height - itemHeight) / 2) : 0;
+            const bottomMargin = root.launcherCentered ? Math.max(0, (root.height - itemHeight) / 2) : 0;
             return root.height - itemHeight - bottomMargin;
         }
         if (bar.position === "top")
@@ -367,7 +368,7 @@ Item {
         id: launcher
 
         property string vAnchor: {
-            if (root.launcherDetached)
+            if (root.launcherCentered)
                 return "center";
             if (root.launcherAtOsLogo)
                 return (bar.position === "top" || bar.position === "bottom") ? bar.position : "none";
@@ -402,9 +403,9 @@ Item {
         }
         y: {
             if (!root.launcherAtOsLogo) {
-                const bottomMargin = root.launcherDetached
+                const bottomMargin = root.launcherCentered
                     ? Math.max(0, (parent.height - implicitHeight) / 2)
-                    : (launcher.hasEdgePanelBottom ? 0 : -implicitHeight - 5) * offsetScale;
+                    : (root.launcherDetached ? 0 : (launcher.hasEdgePanelBottom ? 0 : -implicitHeight - 5) * offsetScale);
                 return parent.height - height - bottomMargin;
             }
             if (bar.position === "top")

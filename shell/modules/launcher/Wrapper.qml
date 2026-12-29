@@ -26,6 +26,7 @@ Item {
     property real offsetScale: shouldBeActive ? 0 : 1
     property real avatarOpenScale: shouldBeActive ? 1 : 0
     property bool keepAlive: false
+    property bool wasStandalone: false
     property bool detached: false
     property bool anchoredToOsLogo: false
 
@@ -49,12 +50,15 @@ Item {
     signal closed()
 
     onOffsetScaleChanged: {
-        if (offsetScale >= 1 && !shouldBeActive)
+        if (offsetScale >= 1 && !shouldBeActive) {
+            root.wasStandalone = false;
             closed();
+        }
     }
     onShouldBeActiveChanged: {
         if (shouldBeActive) {
             implicitHeight = Qt.binding(() => content.implicitHeight);
+            root.wasStandalone = Visibilities.launcherStandalone && Visibilities.launcherScreen === root.visibilities;
         } else
             implicitHeight = implicitHeight;
     }
@@ -76,6 +80,15 @@ Item {
         onTriggered: root.keepAlive = true
     }
 
+    Connections {
+        function onLauncherOpened(): void {
+            if (Visibilities.launcherScreen === root.visibilities)
+                root.wasStandalone = Visibilities.launcherStandalone;
+        }
+
+        target: Visibilities
+    }
+
     Behavior on offsetScale {
         id: slide
 
@@ -84,7 +97,8 @@ Item {
         enabled: {
             void DesktopPort.monitors.fullscreenOutputs;
             return !visibilities.skipLauncherAnim
-                && (!Windows.showing || (slide.targetValue !== 1 && !DesktopPort.monitors.hasFullscreenOn(root.screen.name)));
+                && (!Windows.showing || (slide.targetValue !== 1 && !DesktopPort.monitors.hasFullscreenOn(root.screen.name)))
+                && !(root.wasStandalone && slide.targetValue === 1);
         }
 
         Anim {}

@@ -11,6 +11,7 @@ import qs.services
 import qs.utils
 import qs.modules.launcher.services
 import "services/switcherModel.js" as SwitcherModel
+import "services/wallpaperQuery.js" as WallpaperQuery
 
 Item {
     id: root
@@ -35,7 +36,7 @@ Item {
     readonly property var windowSwitcherLayout: root.switcherLayout(Math.max(1, Windows.rows.length))
 
     // Window search accepts the command prefix as literal text.
-    readonly property bool showWallpapers: !showWindowSwitcher && search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}wallpaper `)
+    readonly property bool showWallpapers: !showWindowSwitcher && (content.standaloneWallpaperMode || search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}wallpaper `))
     readonly property bool showKeybinds: !showWindowSwitcher && search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}keybinds `)
     readonly property bool showAnimations: !showWindowSwitcher && search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}animations `)
     readonly property bool showAppsBrowser: root.state === "apps" && !search.text && Config.launcher.showBrowseOnEmpty
@@ -85,6 +86,14 @@ Item {
         grid.panelWidth = Math.max(grid.width, searchWidth) + inset * 2;
         grid.panelHeight = grid.height + inset * 2;
         return grid;
+    }
+
+    function syncWallpaperTab(): void {
+        if (!showWallpapers)
+            return;
+        const category = WallpaperQuery.categoryForCurrent(Wallpapers.categories, Wallpapers.grouped, Wallpapers.actualCurrent);
+        if (category)
+            currentWallpaperTab = category;
     }
 
     anchors.horizontalCenter: parent.horizontalCenter
@@ -146,6 +155,7 @@ Item {
 
     Component.onCompleted: {
         Wallpapers.currentMediaFilter = wallpaperSettings.mediaFilter;
+        root.syncWallpaperTab();
     }
 
     onSwitcherViewChanged: Qt.callLater(root.syncSwitcherIndex)
@@ -155,23 +165,14 @@ Item {
         wallpaperSettings.mediaFilter = Wallpapers.currentMediaFilter;
     }
 
-    onShowWallpapersChanged: {
-        if (showWallpapers) {
-            for (let category of Wallpapers.categories) {
-                let walls = Wallpapers.grouped[category] || [];
-                if (walls.some(w => w.path === Wallpapers.actualCurrent)) {
-                    currentWallpaperTab = category;
-                    break;
-                }
-            }
-        }
-    }
+    onShowWallpapersChanged: root.syncWallpaperTab()
 
     // The drawer already animates Alt+Tab. A second fade can be interrupted
     // between releasing Alt and reopening the switcher.
     Behavior on state {
         enabled: root.visibilities.launcher && !root.visibilities.skipLauncherAnim
-            && !root.showWindowSwitcher && root.state !== "windowSwitcher" && root.opacity === 1
+            && !root.showWindowSwitcher && root.state !== "windowSwitcher"
+            && !root.content.standaloneWallpaperMode && root.opacity === 1
 
         SequentialAnimation {
             onRunningChanged: {
@@ -326,6 +327,7 @@ Item {
             panels: root.panels
             content: root.content
             contentList: root
+            standalone: root.content.standaloneWallpaperMode
         }
     }
 
