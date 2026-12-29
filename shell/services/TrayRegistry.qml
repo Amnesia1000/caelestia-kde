@@ -53,7 +53,7 @@ Singleton {
             }));
     }
 
-    readonly property var liveItems: SystemTray.items.values.filter(item => item.status !== Status.Passive)
+    readonly property var liveItems: SystemTray.items.values.filter(item => item && item.status !== Status.Passive)
 
     readonly property var trayItems: root.orderedItems(root.liveItems.filter(item => !root.isHidden(item)))
 
@@ -96,7 +96,7 @@ Singleton {
     }
 
     function liveRows(): var {
-        return SystemTray.items.values.filter(item => item.status !== Status.Passive).map(item => ({
+        return root.liveItems.map(item => ({
                     key: root.keyOfItem(item),
                     id: item.id,
                     title: root.displayName(item),
@@ -116,11 +116,15 @@ Singleton {
     }
 
     function keyOfItem(item: var): string {
+        if (!item)
+            return "";
         const comm = root.procNames[TrayIcons.pidOf(item.id)] ?? root.commOfItem(item);
         return TrayIcons.keyOf(item.id, item.icon, comm);
     }
 
     function keysOf(item: var): var {
+        if (!item)
+            return [];
         const keys = [];
         const push = key => {
             if (key && !keys.includes(key))
@@ -272,6 +276,8 @@ Singleton {
     }
 
     function popoutNameOf(item: var): string {
+        if (!item)
+            return "";
         return `${root.popoutName(root.keyOfItem(item))}#${item.id}`;
     }
 
@@ -284,7 +290,7 @@ Singleton {
             root.procRefreshPending = true;
             return;
         }
-        const items = SystemTray.items.values;
+        const items = SystemTray.items.values.filter(item => item);
         const hasPids = items.some(item => TrayIcons.pidOf(item.id));
         const hasGeneric = items.some(item => TrayIcons.isGenericId(item.id));
         if (!hasPids && !hasGeneric)
@@ -298,6 +304,8 @@ Singleton {
         const aliases = {};
         let found = false;
         for (const item of SystemTray.items.values) {
+            if (!item)
+                continue;
             if (TrayIcons.isGenericId(item.id))
                 continue;
             const key = root.keyOfItem(item);
