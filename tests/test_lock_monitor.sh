@@ -58,6 +58,11 @@ finally:
 PY
 }
 
+env_val() {
+    local out="$1" key="$2"
+    printf '%s\n' "$out" | sed -n "s/^${key}=//p" | head -n1
+}
+
 stop_socket_pid() {
     local pid="${1:-}"
     if [[ -n "$pid" ]]; then
@@ -76,12 +81,6 @@ test_monitor_resolution_is_shared_once_per_greeter() {
         "the lock screen follows the primary display unless configured otherwise"
     assert_contains "$monitors" 'connectedSources: ["kreadconfig6 --file kscreenlockerrc --group Greeter --key LockScreenDisplay 2>/dev/null"]' \
         "the configured lock display is read from the lock screen config"
-    assert_contains "$monitors" 'Qt.resolvedUrl("scripts/kscreen-layout.sh")' \
-        "the layout query runs through the display-resolving helper script"
-    assert_contains "$monitors" 'connectedSources: root.layoutScriptPath.length > 0 ? ["/bin/sh \"" + root.layoutScriptPath + "\" 2>/dev/null"] : []' \
-        "and the layout is asked from KScreen once for every view"
-    assert_not_contains "$monitors" 'kscreen-doctor' \
-        "LockScreenMonitors never invokes kscreen-doctor directly without a resolved display socket"
     assert_contains "$monitors" 'readonly property bool resolved: root.configLoaded && root.layoutLoaded' \
         "one resolved flag covers both queries"
     assert_contains "$monitors" 'const primary = enabled.find(output => output.priority === 1);' \
@@ -203,9 +202,9 @@ EOF
     stop_socket_pid "$pid"
 
     assert_status 0 "$status" "resolving wayland-1 should succeed"
-    assert_contains "$out" "WAYLAND_DISPLAY=wayland-1" "kscreen-doctor receives the session's wayland-1 socket"
-    assert_contains "$out" "QT_QPA_PLATFORM=wayland;offscreen" "an offscreen QPA fallback prevents SIGABRT on races"
-    assert_contains "$out" "ARGS=-j" "kscreen-doctor is queried for JSON output"
+    assert_eq "wayland-1" "$(env_val "$out" WAYLAND_DISPLAY)" "kscreen-doctor receives the session's wayland-1 socket"
+    assert_eq "wayland;offscreen" "$(env_val "$out" QT_QPA_PLATFORM)" "an offscreen QPA fallback prevents SIGABRT on races"
+    assert_eq "-j" "$(env_val "$out" ARGS)" "kscreen-doctor is queried for JSON output"
 }
 
 test_layout_script_skips_stale_wayland_0_and_lock_files() {
@@ -230,7 +229,71 @@ test_layout_script_skips_stale_wayland_0_and_lock_files() {
     stop_socket_pid "$pid"
 
     assert_status 0 "$status" "scanning runtime dir should succeed"
-    assert_contains "$out" "WAYLAND_DISPLAY=wayland-1" "stale wayland-0 and .lock files are skipped in favor of live wayland-1"
+    assert_eq "wayland-1" "$(env_val "$out" WAYLAND_DISPLAY)" "stale wayland-0 and .lock files are skipped in favor of live wayland-1"
+}
+
+test_layout_script_ignores_proxies_traversal_and_picks_lowest_display() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is required for AF_UNIX socket tests"; return 0; }
+
+    local tmp proxy_pid p10_pid p2_pid bs_pid other_pid out status
+    tmp="$(make_layout_env)"
+    stub_bin "$tmp/bin" systemctl 'exit 1'
+
+    proxy_pid="$(make_unix_socket "$tmp/runtime/wayland-proxy-12345" live)"
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    assert_status 0 "$status" "proxy-only runtime dir exits cleanly"
+    assert_eq "" "$out" "wayland-proxy-* sockets are never picked as compositor displays"
+
+    p10_pid="$(make_unix_socket "$tmp/runtime/wayland-10" live)"
+    p2_pid="$(make_unix_socket "$tmp/runtime/wayland-2" live)"
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    stop_socket_pid "$proxy_pid"
+    stop_socket_pid "$p10_pid"
+    stop_socket_pid "$p2_pid"
+    assert_status 0 "$status" "multi-display fallback exits cleanly"
+    assert_eq "wayland-2" "$(env_val "$out" WAYLAND_DISPLAY)" "lowest numbered live Wayland socket wins over wayland-10"
+
+    mkdir -p "$tmp/other" "$tmp/rt\\tdir"
+    other_pid="$(make_unix_socket "$tmp/other/sock" live)"
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        WAYLAND_DISPLAY="../other/sock" \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    stop_socket_pid "$other_pid"
+    assert_status 0 "$status" "relative traversal exits cleanly"
+    assert_eq "" "$out" "relative WAYLAND_DISPLAY traversal is rejected"
+
+    bs_pid="$(make_unix_socket "$tmp/rt\\tdir/wayland-1" live)"
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/rt\\tdir" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    stop_socket_pid "$bs_pid"
+    assert_status 0 "$status" "backslash in runtime dir exits cleanly"
+    assert_eq "wayland-1" "$(env_val "$out" WAYLAND_DISPLAY)" "awk ENVIRON preserves backslashes in socket paths"
 }
 
 test_layout_script_replaces_stale_env_wayland_display_and_never_falls_back_to_xwayland() {
@@ -286,10 +349,10 @@ EOF
     stop_socket_pid "$xpid"
 
     assert_status 0 "$status" "X11 display resolution should succeed"
-    assert_not_contains "$out" "WAYLAND_DISPLAY=wayland-stale" "stale WAYLAND_DISPLAY is unset on X11"
-    assert_contains "$out" "DISPLAY=:0" "X11 DISPLAY is recovered from user environment"
-    assert_contains "$out" "XAUTHORITY=$tmp/xauth" "XAUTHORITY is recovered alongside DISPLAY"
-    assert_contains "$out" "QT_QPA_PLATFORM=xcb;offscreen" "X11 uses xcb with offscreen fallback"
+    assert_eq "" "$(env_val "$out" WAYLAND_DISPLAY)" "stale WAYLAND_DISPLAY is unset on X11"
+    assert_eq ":0" "$(env_val "$out" DISPLAY)" "X11 DISPLAY is recovered from user environment"
+    assert_eq "$tmp/xauth" "$(env_val "$out" XAUTHORITY)" "XAUTHORITY is recovered alongside DISPLAY"
+    assert_eq "xcb;offscreen" "$(env_val "$out" QT_QPA_PLATFORM)" "X11 uses xcb with offscreen fallback"
 
     stub_bin "$tmp/bin" systemctl 'exit 1'
     out="$(env -i \

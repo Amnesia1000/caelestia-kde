@@ -27,11 +27,11 @@ is_live_unix_socket() {
         fi
     fi
 
-    awk -v raw="$1" -v canon="$resolved_sock" '
+    RAW_SOCK="$1" CANON_SOCK="$resolved_sock" awk '
         NR > 1 && $4 != "00000000" && NF >= 8 {
             path = $0
             sub(/^[[:space:]]*([^[:space:]]+[[:space:]]+){7}/, "", path)
-            if (path == raw || path == canon) {
+            if (path == ENVIRON["RAW_SOCK"] || path == ENVIRON["CANON_SOCK"]) {
                 found = 1
                 exit
             }
@@ -44,6 +44,7 @@ is_live_wayland_display() {
     case "$1" in
         "") return 1 ;;
         /*) is_live_unix_socket "$1" ;;
+        */*|..|..*) return 1 ;;
         *)
             [ -n "$runtime_dir" ] || return 1
             is_live_unix_socket "${runtime_dir}/$1"
@@ -100,14 +101,19 @@ EOF
 fi
 
 if [ -z "$wayland_display" ] && [ -n "$runtime_dir" ] && [ -d "$runtime_dir" ]; then
-    for candidate in "$runtime_dir"/wayland-*; do
-        case "$candidate" in
-            *.lock) continue ;;
+    best_num=""
+    for candidate in "$runtime_dir"/wayland-[0-9]*; do
+        name="${candidate##*/}"
+        num="${name#wayland-}"
+        case "$num" in
+            ""|*[!0-9]*) continue ;;
             *) ;;
         esac
         if is_live_unix_socket "$candidate"; then
-            wayland_display="${candidate##*/}"
-            break
+            if [ -z "$best_num" ] || [ "$num" -lt "$best_num" ]; then
+                best_num="$num"
+                wayland_display="$name"
+            fi
         fi
     done
 fi

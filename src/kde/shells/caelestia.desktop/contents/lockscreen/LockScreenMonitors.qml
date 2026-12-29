@@ -15,7 +15,7 @@ QtObject {
 
     readonly property string layoutScriptPath: {
         const url = Qt.resolvedUrl("scripts/kscreen-layout.sh").toString();
-        return url.startsWith("file://") ? url.slice(7) : url;
+        return url.startsWith("file://") ? decodeURIComponent(url.slice(7)) : url;
     }
     readonly property bool resolved: root.configLoaded && root.layoutLoaded
     readonly property bool hasOutputInfo: root.outputs.some(output => output && output.enabled)
@@ -74,7 +74,9 @@ QtObject {
 
     property var layoutLoader: Plasma5Support.DataSource {
         engine: "executable"
-        connectedSources: root.layoutScriptPath.length > 0 ? ["/bin/sh \"" + root.layoutScriptPath + "\" 2>/dev/null"] : []
+        connectedSources: root.layoutScriptPath.length > 0
+            ? ["/bin/sh '" + root.layoutScriptPath.replace(/'/g, "'\\''") + "' 2>/dev/null"]
+            : []
         onNewData: (source, data) => {
             const stdout = data["stdout"] || "";
             disconnectSource(source);
