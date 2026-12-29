@@ -258,6 +258,9 @@ CustomMouseArea {
             return;
         }
 
+        if (visibilities.overview)
+            return;
+
         if (!visibilities.bar && Config.bar.showOnHover)
             bar.pointerInReach = inBarArea(x, y);
 
@@ -530,6 +533,20 @@ CustomMouseArea {
         }
     }
     Connections {
+        function onOverviewChanged() {
+            if (root.visibilities.overview) {
+                root.bar.pointerInReach = false;
+                if (root.dockPanel)
+                    root.dockPanel.pointerInReach = false;
+                root.bar.resetHover();
+                if (!root.osdShortcutActive) {
+                    root.visibilities.osd = false;
+                    root.panels.osd.hovered = false;
+                }
+                if (Config.sidebar.showOnHover && !root.sidebarShortcutActive && !Visibilities.sidebarPinned && !root.visibilities.sidebarHeld)
+                    root.visibilities.sidebar = false;
+            }
+        }
         function onLauncherChanged() {
             if (!root.visibilities.launcher) {
                 root.dashboardShortcutActive = false;
