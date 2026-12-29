@@ -141,10 +141,13 @@ Source: `PluginsApi.qml`
 Provides plugin system access.
 
 ```qml
-property ListModel available: ListModel {}
+readonly property ListModel available: ListModel {}
 ```
 
-This is the list of discovered plugins and is used by the loader, plugin store, and plugin page UI.
+`available` is the **plugin-facing list**: a read-only `ListModel` projection of the installed
+plugins, owned by `PluginLoader` and rebuilt from its record at one commit point. The shell's own
+code asks `PluginLoader.plugins` or `PluginLoader.pluginById(id)` and never reads this projection
+back.
 
 Typical usage:
 

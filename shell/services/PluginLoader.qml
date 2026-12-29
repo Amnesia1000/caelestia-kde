@@ -5,8 +5,8 @@ import QtQuick
 import QtCore
 import Quickshell
 import Quickshell.Io
-import qs.services.api
 import qs.utils
+import "../modules/nexus/common/PluginList.js" as List
 import "../modules/nexus/common/PluginManifest.js" as Manifest
 import "../modules/nexus/common/PluginCapabilities.js" as Capabilities
 
@@ -20,6 +20,9 @@ Item {
     readonly property bool safeMode: Quickshell.env("CAELESTIA_SAFE_MODE") === "1" || root.forcedSafeMode
 
     property var plugins: []
+    // The plugin-facing list: one row per plugin, derived from `plugins` at the one commit
+    // point below. Plugins read it through CaelestiaApi.plugins.available.
+    readonly property ListModel available: ListModel {}
     property bool loaded: false
 
     property var pluginInstances: ({})
@@ -151,8 +154,21 @@ Item {
             next.push(entry);
         }
         root.loadErrors = errors;
-        root.plugins = next;
+        root._commit(next);
         root._apply();
+    }
+
+    // The one write to the installed list: the record is replaced and the plugin-facing rows
+    // are rebuilt from it, so the two cannot say different things.
+    function _commit(next): void {
+        root.plugins = next;
+        root._syncAvailable();
+    }
+
+    function _syncAvailable(): void {
+        root.available.clear();
+        for (const row of List.availableRows(root.plugins))
+            root.available.append(row);
     }
 
     function _apply(): void {
@@ -161,16 +177,8 @@ Item {
         BarWidgetRegistry.clear();
         BackgroundWidgetRegistry.clear();
         MenuRegistry.clear();
-        CaelestiaApi.plugins.available.clear();
 
         for (const plugin of root.plugins) {
-            const entry = Object.assign({}, plugin);
-            entry.settings = (plugin.settings || []).map(field => {
-                const copy = Object.assign({}, field);
-                delete copy.defaultValue;
-                return copy;
-            });
-            CaelestiaApi.plugins.available.append(entry);
             if (plugin.enabled)
                 root.loadPlugin(plugin);
             root._syncSurfaces(plugin, plugin.enabled);
@@ -250,40 +258,34 @@ Item {
         if (plugin === null)
             return;
 
+        const key = List.keyOf(plugin);
+
         let disabled = (root.pluginSettings.disabledPlugins || []).slice();
         if (enable)
             disabled = disabled.filter(value => value !== plugin.id && value !== plugin.name);
-        else if (disabled.indexOf(plugin.id) === -1 && disabled.indexOf(plugin.name) === -1)
-            disabled.push(plugin.id);
+        else if (disabled.indexOf(key) === -1)
+            disabled.push(key);
         root.pluginSettings.disabledPlugins = disabled;
 
         // Remember when a plugin was switched on: if the shell then has to enter safe mode,
         // this is the last change that was made and the first thing to look at.
         if (enable) {
-            root.pluginSettings.lastEnabledId = plugin.id || plugin.name;
+            root.pluginSettings.lastEnabledId = key;
             root.pluginSettings.lastEnabledAt = Date.now();
         }
 
-        for (const entry of root.plugins) {
-            if (entry.id === plugin.id)
-                entry.enabled = enable;
-        }
-        root.plugins = root.plugins.slice();
-
-        for (let i = 0; i < CaelestiaApi.plugins.available.count; i++) {
-            if (CaelestiaApi.plugins.available.get(i).id === plugin.id)
-                CaelestiaApi.plugins.available.setProperty(i, "enabled", enable);
-        }
+        root._commit(List.withEnabled(root.plugins, key, enable));
+        const updated = root.pluginById(key);
 
         if (enable)
-            root.loadPlugin(plugin);
+            root.loadPlugin(updated);
         else {
-            root.unloadPlugin(plugin.id || plugin.name);
+            root.unloadPlugin(key);
             // The failure was an attempt to load it; once it is off, it is no longer a
             // load error and the health page should stop naming it.
-            root._setLoadError(plugin.id || plugin.name, "");
+            root._setLoadError(key, "");
         }
-        root._syncSurfaces(plugin, enable);
+        root._syncSurfaces(updated, enable);
     }
 
     /// Unloads and loads one plugin at the state it is already in. This re-runs the component
@@ -334,18 +336,13 @@ Item {
 
     function removePluginFromAvailable(idOrName): void {
         const plugin = root.pluginById(idOrName);
-        const key = plugin === null ? idOrName : plugin.id;
+        const key = plugin === null ? idOrName : List.keyOf(plugin);
         root.unloadPlugin(key);
         BarWidgetRegistry.unregister(key);
         BackgroundWidgetRegistry.unregister(key);
         MenuRegistry.unregister(key);
 
-        root.plugins = root.plugins.filter(entry => entry.id !== key);
-
-        for (let i = CaelestiaApi.plugins.available.count - 1; i >= 0; i--) {
-            if (CaelestiaApi.plugins.available.get(i).id === key)
-                CaelestiaApi.plugins.available.remove(i);
-        }
+        root._commit(List.without(root.plugins, key));
         root.pluginsReloaded();
     }
 

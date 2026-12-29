@@ -1,6 +1,5 @@
 pragma Singleton
 
-import qs.services.api
 import QtQuick
 import QtCore
 import Quickshell
@@ -95,8 +94,7 @@ Item {
 
     function checkForUpdates() {
         const installed = {};
-        for (let i = 0; i < CaelestiaApi.plugins.available.count; i++) {
-            const p = CaelestiaApi.plugins.available.get(i);
+        for (const p of PluginLoader.plugins) {
             installed[p.id || p.name] = p.version || "";
         }
         const updates = [];
@@ -248,15 +246,8 @@ echo "DONE"`;
         }
         let targetDir = (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/caelestia/plugins/" + id;
         removeProc.pendingId = id;
-        let requiresRestart = false;
-        for (let i = 0; i < CaelestiaApi.plugins.available.count; i++) {
-            let p = CaelestiaApi.plugins.available.get(i);
-            if ((p.id || p.name) === id) {
-                requiresRestart = (p.restart === "true" || p.restart === true);
-                break;
-            }
-        }
-        removeProc.pendingRestart = requiresRestart;
+        const installed = PluginLoader.pluginById(id);
+        removeProc.pendingRestart = installed !== null && installed.restart === true;
         removeProc.command = ["rm", "-rf", targetDir];
         removeProc.running = true;
     }
