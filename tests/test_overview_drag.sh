@@ -149,4 +149,19 @@ assert.deepStrictEqual(OverviewDrag.reorderMoves("bad", workspaces, "DP-2", 1, 2
 '
 }
 
+test_overview_targets_respects_per_screen_only() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_js "overviewTargets opens all screens by default and single target when perScreenOnly is on" "$OVERVIEW_DRAG" OverviewDrag '
+const seq = items => Object.assign({ length: items.length }, items);
+const screens = seq(["DP-1", "DP-2"]);
+assert.deepStrictEqual(OverviewDrag.overviewTargets(screens, "DP-2", "DP-1", false), ["DP-1", "DP-2"]);
+assert.deepStrictEqual(OverviewDrag.overviewTargets(screens, "DP-2", "DP-1", true), ["DP-2"]);
+assert.deepStrictEqual(OverviewDrag.overviewTargets(screens, "", "DP-1", true), ["DP-1"]);
+assert.deepStrictEqual(OverviewDrag.overviewTargets(screens, "MISSING", "DP-1", true), ["DP-1"]);
+assert.deepStrictEqual(OverviewDrag.overviewTargets(screens, "MISSING", "GONE", true), []);
+assert.deepStrictEqual(OverviewDrag.overviewTargets([], "DP-1", "DP-1", true), []);
+'
+}
+
 run_tests

@@ -308,11 +308,27 @@ Singleton {
             DesktopPort.windows.setWindowDesktop(result.ready[i].address, result.ready[i].workspace);
     }
 
-    function setOverview(visible: bool): void {
-        if (!visible)
+    function setOverview(visible: bool, screenName: string): void {
+        if (!visible) {
             overviewAppFilter = [];
-        for (const visibilities of screens.values())
-            visibilities.overview = visible;
+            for (const visibilities of screens.values())
+                visibilities.overview = false;
+            return;
+        }
+        const names = Array.from(screens.keys());
+        const activeVis = getForActive();
+        let activeName = "";
+        for (const [name, vis] of screens.entries()) {
+            if (vis === activeVis) {
+                activeName = name;
+                break;
+            }
+        }
+        const targets = OverviewDrag.overviewTargets(names, screenName || "", activeName, GlobalConfig.overview.perScreenOnly);
+        if (targets.length === 0)
+            return;
+        for (const [name, vis] of screens.entries())
+            vis.overview = targets.indexOf(name) >= 0;
     }
 
     function showAppWindows(names: var): void {

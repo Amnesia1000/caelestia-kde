@@ -76,6 +76,23 @@ function workspaceIndexOf(window, workspaces) {
     return null;
 }
 
+function overviewTargets(screenNames, requestedScreen, activeScreen, perScreenOnly) {
+    const names = [];
+    if (isListLike(screenNames)) {
+        for (let i = 0; i < screenNames.length; ++i) {
+            if (typeof screenNames[i] === "string" && screenNames[i] !== "")
+                names.push(screenNames[i]);
+        }
+    }
+    if (!perScreenOnly)
+        return names;
+    if (requestedScreen && names.indexOf(requestedScreen) >= 0)
+        return [requestedScreen];
+    if (activeScreen && names.indexOf(activeScreen) >= 0)
+        return [activeScreen];
+    return [];
+}
+
 function reorderMoves(windowList, workspaces, screenName, fromWs, toWs, activeWsId) {
     if (!isListLike(windowList) || windowList.length === 0 || fromWs === toWs)
         return { moves: [], nextActiveWs: activeWsId };

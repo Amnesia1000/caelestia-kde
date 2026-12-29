@@ -490,12 +490,12 @@ CustomMouseArea {
         if (Config.overview.enabled && !visibilities.overview) {
             if (Config.overview.showOnHover) {
                 if (inOverviewCorner(x, y) !== "") {
-                    Visibilities.setOverview(true);
+                    Visibilities.setOverview(true, root.screen.name);
                 }
             } else if (pressed) {
                 if (inOverviewCorner(dragStart.x, dragStart.y) !== "") {
                     if (Math.hypot(dragX, dragY) > Config.overview.dragThreshold) {
-                        Visibilities.setOverview(true);
+                        Visibilities.setOverview(true, root.screen.name);
                     }
                 }
             }

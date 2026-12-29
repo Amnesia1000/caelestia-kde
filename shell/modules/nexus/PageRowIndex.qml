@@ -2549,6 +2549,13 @@ QtObject {
             subPage: "overview"
         },
         {
+            label: qsTr("Open on active screen only"),
+            description: qsTr("Open overview only on the screen where it is triggered instead of all monitors"),
+            section: qsTr("Overview"),
+            pageIdx: 1,
+            subPage: "overview"
+        },
+        {
             label: qsTr("Show on hover"),
             description: qsTr("Open overview by hovering a corner instead of dragging"),
             section: qsTr("Overview"),

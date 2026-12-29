@@ -127,6 +127,16 @@ PageBase {
                 checked: root.cfg.showOnHover
                 onToggled: root.cfg.showOnHover = checked
             }
+            ToggleRow {
+                text: qsTr("Open on active screen only")
+                visible: monitorTarget.targetScreen === ""
+                enabled: GlobalConfig.overview.enabled && Screens.screens.length > 1
+                opacity: enabled ? 1 : 0.5
+                subtext: qsTr("Open overview only on the screen where it is triggered instead of all monitors")
+                reset: ({ node: GlobalConfig.overview, setting: "perScreenOnly" })
+                checked: GlobalConfig.overview.perScreenOnly
+                onToggled: GlobalConfig.overview.perScreenOnly = checked
+            }
             StepperRow {
                 label: qsTr("Trigger area size")
                 subtext: qsTr("Size of the corner activation areas in pixels")
