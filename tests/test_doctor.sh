@@ -871,4 +871,35 @@ test_fix_metadata_carries_ui_destinations() {
     rm -f "$out"
 }
 
+test_journal_errors_ignores_xkbcommon_compose_warnings() {
+    local fixture out
+    fixture="$(new_fixture)"
+    out="$(mktemp)"
+
+    cat > "$fixture/bin/journalctl" <<'EOF'
+#!/bin/sh
+printf '%s\n' \
+    'xkbcommon: ERROR: [XKB-679] No Compose file for locale "en_IN.ISO8859-1": locale is either invalid or not installed' \
+    'xkbcommon: ERROR: [XKB-679] couldn'\''t find a Compose file for locale "en_IN" (mapped to "en_IN.ISO8859-1")'
+EOF
+    chmod +x "$fixture/bin/journalctl"
+
+    run_doctor "$fixture" resources.journal-errors --json >"$out" 2>/dev/null
+    assert_eq "ok" "$(check_status "$out" resources.journal-errors)" \
+        "benign xkbcommon Compose errors must not warn"
+
+    cat > "$fixture/bin/journalctl" <<'EOF'
+#!/bin/sh
+printf '%s\n' \
+    'xkbcommon: ERROR: [XKB-679] No Compose file for locale "en_IN.ISO8859-1"' \
+    'ERROR: Cannot load library libfoo.so'
+EOF
+    run_doctor "$fixture" resources.journal-errors --json >"$out" 2>/dev/null
+    assert_eq "warning" "$(check_status "$out" resources.journal-errors)" \
+        "real shell errors must still warn"
+    assert_json "only the real error is counted" "$out" \
+        'next(c for c in d["checks"] if c["id"] == "resources.journal-errors")["title"] == "1 error line in the recent shell log"'
+    rm -f "$out"
+}
+
 run_tests
