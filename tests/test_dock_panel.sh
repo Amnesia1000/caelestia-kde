@@ -852,17 +852,21 @@ test_dock_surface_mechanics_live_in_shared_layer() {
 }
 
 test_dock_pointer_cross_inside_uses_local_bounds() {
-    local dock_list
-    dock_list="$(awk '/readonly property bool pointerCrossInside:/{flag=1} flag{print} flag && /^    \}/{exit}' "$DOCK_LIST")"
+    have_node || { skip_test "node is not installed"; return 0; }
 
-    assert_not_contains "$dock_list" 'pointerAreaOrigin' \
-        "pointerCrossInside must not compare against a cached mapToItem(null, 0, 0) origin"
-    assert_not_contains "$dock_list" 'mapToItem(null' \
-        "pointerCrossInside must not map the pointer area origin into scene space"
-    assert_contains "$dock_list" 'root.pointerPosition.y >= 0 && root.pointerPosition.y <= root.pointerArea.height' \
-        "horizontal cross-axis hover check must use pointerPosition in pointerArea local bounds"
-    assert_contains "$dock_list" 'root.pointerPosition.x >= 0 && root.pointerPosition.x <= root.pointerArea.width' \
-        "vertical cross-axis hover check must use pointerPosition in pointerArea local bounds"
+    check_js "cross-axis hover bounds stay in pointerArea local coordinates" "$DOCK_HOVER_JS" DockHover '
+assert.strictEqual(DockHover.crossInside(null, 270, 40, true), false);
+assert.strictEqual(DockHover.crossInside({x: 10, y: 0}, 270, 40, true), true);
+assert.strictEqual(DockHover.crossInside({x: 10, y: 40}, 270, 40, true), true);
+assert.strictEqual(DockHover.crossInside({x: -50, y: 20}, 270, 40, true), true);
+assert.strictEqual(DockHover.crossInside({x: 10, y: -0.01}, 270, 40, true), false);
+assert.strictEqual(DockHover.crossInside({x: 10, y: 40.01}, 270, 40, true), false);
+assert.strictEqual(DockHover.crossInside({x: 10, y: NaN}, 270, 40, true), false);
+assert.strictEqual(DockHover.crossInside({x: 0, y: 10}, 40, 300, false), true);
+assert.strictEqual(DockHover.crossInside({x: 40, y: 10}, 40, 300, false), true);
+assert.strictEqual(DockHover.crossInside({x: -0.1, y: 10}, 40, 300, false), false);
+assert.strictEqual(DockHover.crossInside({x: 40.1, y: 10}, 40, 300, false), false);
+'
 }
 
 run_tests

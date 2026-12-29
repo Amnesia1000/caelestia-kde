@@ -6,6 +6,7 @@ import Caelestia.Config
 import qs.components.controls
 import qs.services
 import "../../services/DockGeometry.js" as DockGeometry
+import "../../services/DockHover.js" as DockHover
 
 Item {
     id: root
@@ -55,9 +56,7 @@ Item {
     readonly property bool pointerCrossInside: {
         if (!root.pointerArea)
             return false;
-        return root.isHorizontal
-            ? root.pointerPosition.y >= 0 && root.pointerPosition.y <= root.pointerArea.height
-            : root.pointerPosition.x >= 0 && root.pointerPosition.x <= root.pointerArea.width;
+        return DockHover.crossInside(root.pointerPosition, root.pointerArea.width, root.pointerArea.height, root.isHorizontal);
     }
 
     function schedulePublishMinimizeGeometry(): void {

@@ -5,6 +5,14 @@ function hitTest(cursor, span, spacing) {
     return cursor >= -halfGap && cursor < span + halfGap;
 }
 
+function crossInside(position, areaWidth, areaHeight, isHorizontal) {
+    if (!position)
+        return false;
+    const coord = isHorizontal ? position.y : position.x;
+    const limit = isHorizontal ? areaHeight : areaWidth;
+    return coord >= 0 && coord <= limit;
+}
+
 function magnification(cursor, span, itemSize, spacing, maxMagnification) {
     const maxMag = Math.max(1, maxMagnification || 1);
     if (maxMag <= 1)
