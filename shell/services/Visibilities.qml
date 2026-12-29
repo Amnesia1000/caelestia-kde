@@ -41,6 +41,7 @@ Singleton {
     property real dragHeight: 0
     property int dragTargetWorkspace: -1
     property string streamClaim: ""
+    property string streamClaimOwner: ""
     property DrawerVisibilities launcherScreen: null
     property string launcherMode: ""
     property bool launcherStandalone: false
@@ -260,6 +261,8 @@ Singleton {
         dragAddress = "";
         dragOriginScreen = "";
         dragTargetWorkspace = -1;
+        streamClaim = "";
+        streamClaimOwner = "";
     }
 
     function setOverview(visible: bool): void {

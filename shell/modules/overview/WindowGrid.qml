@@ -394,7 +394,7 @@ Item {
                                     }
                                     PropertyChanges {
                                         target: activeWin
-                                        opacity: 0.8
+                                        opacity: Visibilities.streamClaim === activeWin.clientAddress ? 0 : 0.8
                                     }
                                 }
                             ]
@@ -446,6 +446,8 @@ Item {
                                 }
                             }
                             Behavior on opacity {
+                                enabled: Visibilities.streamClaim !== activeWin.clientAddress
+
                                 Anim {
                                     id: opacityAnim
 
@@ -784,6 +786,13 @@ Item {
         property var hoveredWorkspace: null
         readonly property bool morphed: dropTargetScale > 0
 
+        function clearStreamClaim(): void {
+            if (Visibilities.streamClaimOwner === root.screen.name) {
+                Visibilities.streamClaim = "";
+                Visibilities.streamClaimOwner = "";
+            }
+        }
+
         function clearHoveredWorkspace(): void {
             if (incoming.hoveredWorkspace) {
                 const wsId = incoming.hoveredWorkspace.ws;
@@ -812,7 +821,7 @@ Item {
         }
 
         height: Visibilities.dragHeight > 0 ? Visibilities.dragHeight : Math.round(width / Math.max(0.2, incoming.aspect))
-        opacity: arriving ? 1 : 0
+        opacity: arriving ? 0.8 : 0
         scale: incoming.morphed ? incoming.dropTargetScale : 1
         visible: opacity > 0.01
         width: Visibilities.dragWidth > 0 ? Visibilities.dragWidth : Math.round(Math.min(root.width, root.height) * 0.32)
@@ -820,10 +829,18 @@ Item {
         y: Visibilities.dragY - root.screen.y - height / 2
         z: 1000
 
-        Component.onDestruction: incoming.clearHoveredWorkspace()
+        Component.onDestruction: {
+            incoming.clearHoveredWorkspace();
+            incoming.clearStreamClaim();
+        }
         onArrivingChanged: {
-            Visibilities.streamClaim = incoming.arriving ? Visibilities.dragAddress : "";
             incoming.updateDropTarget();
+            if (incoming.arriving) {
+                Visibilities.streamClaim = Visibilities.dragAddress;
+                Visibilities.streamClaimOwner = root.screen.name;
+            } else {
+                incoming.clearStreamClaim();
+            }
         }
         onOpacityChanged: {
             if (!incoming.arriving && incoming.opacity <= 0.01)
@@ -872,7 +889,7 @@ Item {
             }
 
             WindowPreview {
-                active: incoming.arriving
+                active: incoming.arriving && !incoming.morphed
                 address: Visibilities.dragAddress
                 anchors.fill: parent
                 fallbackIcon: incoming.window ? WinIcons.sourceForClient(incoming.window) : ""
