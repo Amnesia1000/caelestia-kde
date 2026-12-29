@@ -28,11 +28,15 @@ PREVIOUS_PACK="$WALLS_DIR/.caelestia-digital.previous"
 STAGING="$WALLS_DIR/.caelestia-digital.tmp"
 DEFAULT_IMAGE="$PACK_DIR/a_house_in_the_snow.png"
 
-# A run that stopped between the two moves of the swap leaves the only good pack
-# in .previous; put it back rather than downloading over an empty library.
-if [[ ! -e "$PACK_DIR" && -e "$PREVIOUS_PACK" ]]; then
+# A failed swap can leave an empty destination beside the only good pack.
+if [[ -e "$PREVIOUS_PACK" && ( ! -e "$PACK_DIR" || ( -d "$PACK_DIR" && -z "$(ls -A "$PACK_DIR" 2>/dev/null)" ) ) ]]; then
+    if [[ -e "$PACK_DIR" ]] && ! rm -rf "$PACK_DIR"; then
+        warn "Could not remove the empty wallpaper pack at $PACK_DIR."
+        exit 0
+    fi
     if ! mv "$PREVIOUS_PACK" "$PACK_DIR"; then
         warn "Could not restore the wallpaper pack from $PREVIOUS_PACK."
+        exit 0
     fi
 fi
 rm -rf "$STAGING"
