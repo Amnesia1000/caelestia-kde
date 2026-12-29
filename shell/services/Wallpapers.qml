@@ -20,7 +20,7 @@ Searcher {
     readonly property string fallback: Quickshell.shellPath("assets/wallpaper.webp")
 
     property bool hasSkwd: false
-    readonly property bool externalEngine: root.hasSkwd && root.actualCurrent !== "" && !GlobalConfig.background.wallpaperEnabled
+    readonly property bool externalEngine: root.hasSkwd && Config.background.wallpaperEngine !== "waywallen" && root.actualCurrent !== "" && !GlobalConfig.background.wallpaperEnabled
     property int rendererMisses: 0
     property int repairAttempts: 0
     property real lastRepairAt: 0
@@ -371,11 +371,14 @@ Searcher {
         const engine = Config.background.wallpaperEngine;
         if (engine === "quickshell") {
             GlobalConfig.background.wallpaperEnabled = true;
-        } else if (engine === "skwd/plasma" || engine === "plasma") {
+        } else if (engine === "skwd/plasma" || engine === "plasma" || engine === "waywallen") {
             GlobalConfig.background.wallpaperEnabled = false;
         } else {
             GlobalConfig.background.wallpaperEnabled = !root.hasSkwd;
         }
+
+        if (engine === "waywallen")
+            DesktopPort.settings.setPlasmaWallpaperPlugin("org.waywallen.kde");
 
         for (let i = 0; i < Quickshell.screens.length; i++) {
             const sConf = GlobalConfig.forScreen(Quickshell.screens[i].name);
