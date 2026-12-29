@@ -10,6 +10,7 @@ import qs.components
 import qs.components.images
 import qs.services
 import qs.utils
+import "../../overviewDrag.js" as OverviewDrag
 
 StyledRect {
     id: root
@@ -52,7 +53,7 @@ StyledRect {
     signal reselected()
 
     function dropScaleFor(sourceWidth: real, sourceHeight: real): real {
-        return Math.min(root.width / Math.max(1, sourceWidth), root.height / Math.max(1, sourceHeight)) * 0.85;
+        return OverviewDrag.dropScale(root.width, root.height, sourceWidth, sourceHeight);
     }
 
     implicitWidth: Math.floor(baseWidth * scaleFactor)
@@ -340,12 +341,10 @@ StyledRect {
                 onWidthChanged: iconDelegate.publishDrag()
                 onHeightChanged: iconDelegate.publishDrag()
                 onExpandedChanged: {
-                    if (iconDelegate.expanded) {
-                        Visibilities.streamClaim = iconDelegate.clientAddress;
-                        Visibilities.streamClaimOwner = root.screenName;
-                    } else {
+                    if (iconDelegate.expanded)
+                        Visibilities.claimStream(root.screenName, iconDelegate.clientAddress);
+                    else
                         Visibilities.clearStreamClaim(root.screenName);
-                    }
                 }
                 Component.onDestruction: {
                     if (iconDelegate.expanded)

@@ -818,12 +818,10 @@ Item {
         }
         onArrivingChanged: {
             incoming.updateDropTarget();
-            if (incoming.arriving) {
-                Visibilities.streamClaim = Visibilities.dragAddress;
-                Visibilities.streamClaimOwner = root.screen.name;
-            } else {
+            if (incoming.arriving)
+                Visibilities.claimStream(root.screen.name, Visibilities.dragAddress);
+            else
                 incoming.clearStreamClaim();
-            }
         }
         onOpacityChanged: {
             if (!incoming.arriving && incoming.opacity <= 0.01)

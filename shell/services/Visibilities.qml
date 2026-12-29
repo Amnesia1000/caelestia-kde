@@ -7,6 +7,7 @@ import Caelestia.Config
 import Caelestia.Port
 import qs.components
 import qs.services
+import "../modules/overview/overviewDrag.js" as OverviewDrag
 
 Singleton {
     id: root
@@ -267,10 +268,15 @@ Singleton {
     }
 
     function clearStreamClaim(ownerScreen: string): void {
-        if (streamClaimOwner === ownerScreen) {
-            streamClaim = "";
-            streamClaimOwner = "";
-        }
+        const next = OverviewDrag.nextStreamClaim(streamClaim, streamClaimOwner, ownerScreen, "", false);
+        streamClaim = next.claim;
+        streamClaimOwner = next.owner;
+    }
+
+    function claimStream(ownerScreen: string, address: string): void {
+        const next = OverviewDrag.nextStreamClaim(streamClaim, streamClaimOwner, ownerScreen, address, true);
+        streamClaim = next.claim;
+        streamClaimOwner = next.owner;
     }
 
     function screenAtGlobal(gx: real, gy: real): var {
@@ -286,12 +292,8 @@ Singleton {
     function moveWindowToScreen(address: string, outputName: string, workspace: int): void {
         if (!address || !outputName)
             return;
-        if (workspace > 0) {
-            const now = Date.now();
-            const next = root.pendingOutputMoves.filter(m => m.address !== address && m.expiresAt > now);
-            next.push({ address, output: outputName, workspace, expiresAt: now + 1500 });
-            root.pendingOutputMoves = next;
-        }
+        if (workspace > 0)
+            root.pendingOutputMoves = OverviewDrag.enqueuePendingMove(root.pendingOutputMoves, address, outputName, workspace, Date.now(), 1500);
         DesktopPort.windows.sendToOutput(address, outputName);
     }
 
@@ -299,30 +301,11 @@ Singleton {
         const moves = root.pendingOutputMoves;
         if (!moves.length)
             return;
-        const now = Date.now();
-        const all = DesktopPort.windows.windowList || [];
-        const byAddress = new Map();
-        for (let i = 0; i < all.length; ++i) {
-            const w = all[i];
-            if (w && w.address)
-                byAddress.set(w.address, w);
-        }
-        const remaining = [];
-        const ready = [];
-        for (let i = 0; i < moves.length; ++i) {
-            const move = moves[i];
-            const w = byAddress.get(move.address);
-            if (!w || move.expiresAt <= now)
-                continue;
-            if (w.output === move.output)
-                ready.push(move);
-            else
-                remaining.push(move);
-        }
-        if (remaining.length !== moves.length)
-            root.pendingOutputMoves = remaining;
-        for (let i = 0; i < ready.length; ++i)
-            DesktopPort.windows.setWindowDesktop(ready[i].address, ready[i].workspace);
+        const result = OverviewDrag.reconcilePendingMoves(moves, DesktopPort.windows.windowList, Date.now());
+        if (result.remaining.length !== moves.length)
+            root.pendingOutputMoves = result.remaining;
+        for (let i = 0; i < result.ready.length; ++i)
+            DesktopPort.windows.setWindowDesktop(result.ready[i].address, result.ready[i].workspace);
     }
 
     function setOverview(visible: bool): void {

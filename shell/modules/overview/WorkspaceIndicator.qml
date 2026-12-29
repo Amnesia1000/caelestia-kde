@@ -8,6 +8,7 @@ import Caelestia.Config
 import Caelestia.Port
 import qs.components
 import qs.services
+import "overviewDrag.js" as OverviewDrag
 
 Item {
     id: root
@@ -203,63 +204,13 @@ Item {
                     const toWs = insertIndex + 1;
 
                     if (fromWs !== toWs) {
-                        if (DesktopPort.windows.windowList.length > 0) {
-                            const kwinList = DesktopPort.windows.windowList;
-                            let windowsByWs = {};
-                            for (let i = 0; i < kwinList.length; ++i) {
-                                let w = kwinList[i];
-                                if (w.output !== root.screenName)
-                                    continue;
-                                if (w.workspace) {
-                                    let wid = null;
-                                    if (typeof w.workspace.index === "number") wid = w.workspace.index;
-                                    else if (typeof w.workspace.id === "number") wid = w.workspace.id;
-                                    else if (typeof w.workspace.id === "string") {
-                                        for (let k = 0; k < DesktopPort.workspaces.list.length; ++k) {
-                                            if (DesktopPort.workspaces.list[k].id === w.workspace.id) {
-                                                wid = DesktopPort.workspaces.list[k].index;
-                                                break;
-                                            }
-                                        }
-                                    }
-                                    if (wid !== null && wid > 0) {
-                                        if (!windowsByWs[wid]) windowsByWs[wid] = [];
-                                        windowsByWs[wid].push(w.address);
-                                    }
-                                }
-                            }
-
-                            if (fromWs < toWs) {
-                                let temp = windowsByWs[fromWs] || [];
-                                for (let i = fromWs; i < toWs; ++i) {
-                                    let wins = windowsByWs[i + 1] || [];
-                                    for (let j = 0; j < wins.length; ++j) DesktopPort.windows.setWindowDesktop(wins[j], i);
-                                }
-                                for (let j = 0; j < temp.length; ++j) DesktopPort.windows.setWindowDesktop(temp[j], toWs);
-                            } else {
-                                let temp = windowsByWs[fromWs] || [];
-                                for (let i = fromWs; i > toWs; --i) {
-                                    let wins = windowsByWs[i - 1] || [];
-                                    for (let j = 0; j < wins.length; ++j) DesktopPort.windows.setWindowDesktop(wins[j], i);
-                                }
-                                for (let j = 0; j < temp.length; ++j) DesktopPort.windows.setWindowDesktop(temp[j], toWs);
-                            }
-
-                            const actId = root.activeWsId;
-                            let newActId = actId;
-                            if (actId === fromWs) {
-                                newActId = toWs;
-                            } else if (fromWs < toWs && actId > fromWs && actId <= toWs) {
-                                newActId = actId - 1;
-                            } else if (fromWs > toWs && actId >= toWs && actId < fromWs) {
-                                newActId = actId + 1;
-                            }
-                            if (newActId !== actId) {
-                                const targetUuid = DesktopPort.workspaces.list[newActId - 1]?.id;
-                                if (targetUuid)
-                                    DesktopPort.workspaces.switchTo(targetUuid, root.screenName);
-                            }
-
+                        const result = OverviewDrag.reorderMoves(DesktopPort.windows.windowList, DesktopPort.workspaces.list, root.screenName, fromWs, toWs, root.activeWsId);
+                        for (let i = 0; i < result.moves.length; ++i)
+                            DesktopPort.windows.setWindowDesktop(result.moves[i].address, result.moves[i].workspace);
+                        if (result.nextActiveWs !== root.activeWsId) {
+                            const targetUuid = DesktopPort.workspaces.list[result.nextActiveWs - 1]?.id;
+                            if (targetUuid)
+                                DesktopPort.workspaces.switchTo(targetUuid, root.screenName);
                         }
                     }
                     drop.accept();
