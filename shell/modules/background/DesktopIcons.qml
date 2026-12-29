@@ -33,7 +33,7 @@ Item {
     readonly property string fallbackGlassPath: {
         if (!root.needsGlass || root.quickshellWallpaperActive)
             return "";
-        const path = Wallpapers.forScreen(root.screenData.name) || Wallpapers.current;
+        const path = Wallpapers.forScreen(root.screenData.name) || Wallpapers.actualCurrent;
         if (!path || Images.isVideo(path) || Images.isAnimated(path))
             return "";
         return path;

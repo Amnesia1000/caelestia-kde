@@ -107,8 +107,8 @@ test_liquid_glass_fallback_is_lazy_static_and_quarter_res() {
         "needsGlass must gate on DesktopIcons.visible and active non-frameless widgets"
     assert_contains "$ICONS_SRC" 'Images.isVideo(path) || Images.isAnimated(path)' \
         "fallback glass image loader must skip video and animated wallpapers"
-    assert_contains "$ICONS_SRC" 'Wallpapers.forScreen(root.screenData.name) || Wallpapers.current' \
-        "fallback glass path must fall back to Wallpapers.current when per-screen mode is off"
+    assert_contains "$ICONS_SRC" 'Wallpapers.forScreen(root.screenData.name) || Wallpapers.actualCurrent' \
+        "fallback glass path must fall back to Wallpapers.actualCurrent when per-screen mode is off"
     assert_contains "$ICONS_SRC" 'return m >= 0 ? m : Image.PreserveAspectCrop;' \
         "fallback fillMode must handle -1 from Wallpapers.fillModeFor"
     assert_contains "$ICONS_SRC" 'asynchronous: true' "fallback glass image must decode asynchronously"

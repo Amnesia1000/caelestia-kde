@@ -350,7 +350,7 @@ StyledWindow {
                         id: wallpaperImage
 
                         readonly property string rawSource: {
-                            const cur = (Config.background.perScreenWallpapers && root.screen ? Wallpapers.screenPaths[root.screen.name] : "") || Wallpapers.current;
+                            const cur = (Config.background.perScreenWallpapers && root.screen ? Wallpapers.screenPaths[root.screen.name] : "") || Wallpapers.actualCurrent;
                             if (Images.isVideo(cur)) {
                                 const hifi = Wallpapers.thumbHifi(cur);
                                 return hifi !== "" ? hifi : Wallpapers.getThumbnailHifiPath(cur);
