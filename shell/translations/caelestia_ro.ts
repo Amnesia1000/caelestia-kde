@@ -4,7 +4,7 @@
   <context>
     <name>AboutPage</name>
     <message>
-      <location filename="../modules/nexus/pages/AboutPage.qml" line="+20"/>
+      <location filename="../modules/nexus/pages/AboutPage.qml" line="+19"/>
       <source>Save shell.json as YAML</source>
       <translation>Salvează shell.json ca YAML</translation>
     </message>
@@ -5042,7 +5042,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+83"/>
+      <location line="+82"/>
       <source>Open the clock popout on the calendar</source>
       <translation type="unfinished"/>
     </message>
@@ -5369,12 +5369,12 @@
       <translation>Terminal</translation>
     </message>
     <message>
-      <location filename="../modules/launcher/Content.qml" line="+32"/>
+      <location filename="../modules/launcher/Content.qml" line="+33"/>
       <source>there</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+85"/>
+      <location line="+89"/>
       <source>Clipboard history cleared</source>
       <translation>Istoricul clipboard-ului golit</translation>
     </message>
@@ -5427,11 +5427,16 @@
     </message>
     <message>
       <location line="+0"/>
+      <source>Search wallpapers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
       <source>Type &quot;%1&quot; for commands</source>
       <translation>Tip &quot;%1&quot; pentru comenzi</translation>
     </message>
     <message>
-      <location line="+285"/>
+      <location line="+287"/>
       <source>Power menu</source>
       <translation type="unfinished"/>
     </message>
@@ -5504,7 +5509,7 @@
   <context>
     <name>ContentList</name>
     <message>
-      <location filename="../modules/launcher/ContentList.qml" line="+284"/>
+      <location filename="../modules/launcher/ContentList.qml" line="+285"/>
       <source>Images</source>
       <translation>Imagini</translation>
     </message>
@@ -5519,7 +5524,7 @@
       <translation>Video-uri</translation>
     </message>
     <message>
-      <location line="+196"/>
+      <location line="+197"/>
       <source>No matching windows</source>
       <translation type="unfinished"/>
     </message>
@@ -5636,7 +5641,7 @@
     </message>
     <message>
       <location line="+1"/>
-      <location line="+267"/>
+      <location line="+271"/>
       <source>Add Shortcut...</source>
       <translation>Adaugă scurtătură...</translation>
     </message>
@@ -6588,30 +6593,30 @@
     </message>
   </context>
   <context>
-    <name>DesktopIcons</name>
+    <name>DesktopSession</name>
     <message>
-      <location filename="../modules/background/DesktopIcons.qml" line="+726"/>
+      <location filename="../modules/background/desktopicons/DesktopSession.qml" line="+553"/>
       <location line="+3"/>
       <source>Group</source>
-      <translation>Grup</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+425"/>
-      <location line="+9"/>
+      <location line="+346"/>
+      <location line="+10"/>
       <source>Rename failed</source>
-      <translation>Redenumire eșuată</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-9"/>
+      <location line="-10"/>
       <source>Could not save desktop entry</source>
-      <translation>Nu s-a putut salva intrarea desktop-ului</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+31"/>
+      <location line="+38"/>
       <location line="+23"/>
       <location line="+4"/>
       <source>File operation failed</source>
-      <translation>Operațiunea cu fișierul nu a reușit</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+33"/>
@@ -6624,9 +6629,9 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+635"/>
+      <location line="+602"/>
       <source>%1 could not complete the request</source>
-      <translation>%1 nu a putut finaliza cererea</translation>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -7287,7 +7292,7 @@ Click to continue</source>
   <context>
     <name>DockManager</name>
     <message>
-      <location filename="../services/DockManager.qml" line="+341"/>
+      <location filename="../services/DockManager.qml" line="+370"/>
       <source>Nexus</source>
       <translation type="unfinished"/>
     </message>
@@ -9497,7 +9502,7 @@ Click to continue</source>
   <context>
     <name>KbLayoutModel</name>
     <message>
-      <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+124"/>
+      <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+122"/>
       <source>Keyboard layout limit</source>
       <translation>Limită aspect tastatură</translation>
     </message>
@@ -19750,7 +19755,7 @@ Click to continue</source>
   <context>
     <name>PluginLoader</name>
     <message>
-      <location filename="../services/PluginLoader.qml" line="+147"/>
+      <location filename="../services/PluginLoader.qml" line="+150"/>
       <source>The manifest is not valid JSON.</source>
       <translation type="unfinished"/>
     </message>
@@ -19760,7 +19765,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+77"/>
+      <location line="+86"/>
       <source>The plugin could not be created.</source>
       <translation type="unfinished"/>
     </message>
@@ -19855,7 +19860,7 @@ Click to continue</source>
   <context>
     <name>PluginStore</name>
     <message>
-      <location filename="../services/PluginStore.qml" line="+111"/>
+      <location filename="../services/PluginStore.qml" line="+109"/>
       <source>Plugin update available</source>
       <translation>Actualizare plugin disponibilă</translation>
     </message>
@@ -19875,17 +19880,17 @@ Click to continue</source>
       <translation>%1 plugin-uri pot fi actualizate</translation>
     </message>
     <message>
-      <location line="+212"/>
+      <location line="+205"/>
       <source>Enter a valid git URL</source>
       <translation>Introdu o adresă git validă</translation>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+10"/>
       <source>Cloning plugin...</source>
       <translation>Se clonează pluginul...</translation>
     </message>
     <message>
-      <location line="+26"/>
+      <location line="+27"/>
       <location line="+10"/>
       <source>Install failed</source>
       <translation>Instalare eșuată</translation>
@@ -20944,7 +20949,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>RegionSelection</name>
     <message>
-      <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+585"/>
+      <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+584"/>
       <source>Full Screen Screenshot</source>
       <translation>Captură ecran complet</translation>
     </message>
@@ -26097,6 +26102,14 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
   </context>
   <context>
+    <name>WallhavenSearcher</name>
+    <message>
+      <location filename="../services/WallhavenSearcher.qml" line="+282"/>
+      <source>Another download is already in progress</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
     <name>WallhavenTab</name>
     <message>
       <location filename="../modules/dashboard/WallhavenTab.qml" line="+133"/>
@@ -27513,7 +27526,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>WindowGrid</name>
     <message>
-      <location filename="../modules/overview/WindowGrid.qml" line="+842"/>
+      <location filename="../modules/overview/WindowGrid.qml" line="+915"/>
       <source>Previous workspace</source>
       <translation type="unfinished"/>
     </message>

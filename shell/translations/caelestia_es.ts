@@ -4,7 +4,7 @@
   <context>
     <name>AboutPage</name>
     <message>
-      <location filename="../modules/nexus/pages/AboutPage.qml" line="+20"/>
+      <location filename="../modules/nexus/pages/AboutPage.qml" line="+19"/>
       <source>Save shell.json as YAML</source>
       <translation>Guardar shell.json como YAML</translation>
     </message>
@@ -5042,7 +5042,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+83"/>
+      <location line="+82"/>
       <source>Open the clock popout on the calendar</source>
       <translation type="unfinished"/>
     </message>
@@ -5369,12 +5369,12 @@
       <translation>Terminal</translation>
     </message>
     <message>
-      <location filename="../modules/launcher/Content.qml" line="+32"/>
+      <location filename="../modules/launcher/Content.qml" line="+33"/>
       <source>there</source>
       <translation>amigo</translation>
     </message>
     <message>
-      <location line="+85"/>
+      <location line="+89"/>
       <source>Clipboard history cleared</source>
       <translation>Historial del portapapeles borrado</translation>
     </message>
@@ -5427,11 +5427,16 @@
     </message>
     <message>
       <location line="+0"/>
+      <source>Search wallpapers</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
       <source>Type &quot;%1&quot; for commands</source>
       <translation>Escribe &quot;%1&quot; para ejecutar comandos</translation>
     </message>
     <message>
-      <location line="+285"/>
+      <location line="+287"/>
       <source>Power menu</source>
       <translation type="unfinished"/>
     </message>
@@ -5504,7 +5509,7 @@
   <context>
     <name>ContentList</name>
     <message>
-      <location filename="../modules/launcher/ContentList.qml" line="+284"/>
+      <location filename="../modules/launcher/ContentList.qml" line="+285"/>
       <source>Images</source>
       <translation>Imágenes</translation>
     </message>
@@ -5519,7 +5524,7 @@
       <translation>Vídeos</translation>
     </message>
     <message>
-      <location line="+196"/>
+      <location line="+197"/>
       <source>No matching windows</source>
       <translation type="unfinished"/>
     </message>
@@ -5636,7 +5641,7 @@
     </message>
     <message>
       <location line="+1"/>
-      <location line="+267"/>
+      <location line="+271"/>
       <source>Add Shortcut...</source>
       <translation>Añadir acceso directo...</translation>
     </message>
@@ -6588,30 +6593,30 @@
     </message>
   </context>
   <context>
-    <name>DesktopIcons</name>
+    <name>DesktopSession</name>
     <message>
-      <location filename="../modules/background/DesktopIcons.qml" line="+726"/>
+      <location filename="../modules/background/desktopicons/DesktopSession.qml" line="+553"/>
       <location line="+3"/>
       <source>Group</source>
-      <translation>Agrupar</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+425"/>
-      <location line="+9"/>
+      <location line="+346"/>
+      <location line="+10"/>
       <source>Rename failed</source>
-      <translation>No se pudo renombrar</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-9"/>
+      <location line="-10"/>
       <source>Could not save desktop entry</source>
-      <translation>No se pudo guardar la entrada del escritorio</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+31"/>
+      <location line="+38"/>
       <location line="+23"/>
       <location line="+4"/>
       <source>File operation failed</source>
-      <translation>Falló la operación de archivo</translation>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+33"/>
@@ -6624,9 +6629,9 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+635"/>
+      <location line="+602"/>
       <source>%1 could not complete the request</source>
-      <translation>%1 no pudo completar la solicitud</translation>
+      <translation type="unfinished"/>
     </message>
   </context>
   <context>
@@ -7288,7 +7293,7 @@ Pulsa para continuar</translation>
   <context>
     <name>DockManager</name>
     <message>
-      <location filename="../services/DockManager.qml" line="+341"/>
+      <location filename="../services/DockManager.qml" line="+370"/>
       <source>Nexus</source>
       <translation type="unfinished"/>
     </message>
@@ -9498,7 +9503,7 @@ Pulsa para continuar</translation>
   <context>
     <name>KbLayoutModel</name>
     <message>
-      <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+124"/>
+      <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+122"/>
       <source>Keyboard layout limit</source>
       <translation>Límite de distribuciones del teclado</translation>
     </message>
@@ -19751,7 +19756,7 @@ Pulsa para continuar</translation>
   <context>
     <name>PluginLoader</name>
     <message>
-      <location filename="../services/PluginLoader.qml" line="+147"/>
+      <location filename="../services/PluginLoader.qml" line="+150"/>
       <source>The manifest is not valid JSON.</source>
       <translation type="unfinished"/>
     </message>
@@ -19761,7 +19766,7 @@ Pulsa para continuar</translation>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+77"/>
+      <location line="+86"/>
       <source>The plugin could not be created.</source>
       <translation type="unfinished"/>
     </message>
@@ -19856,7 +19861,7 @@ Pulsa para continuar</translation>
   <context>
     <name>PluginStore</name>
     <message>
-      <location filename="../services/PluginStore.qml" line="+111"/>
+      <location filename="../services/PluginStore.qml" line="+109"/>
       <source>Plugin update available</source>
       <translation>Hay una actualización de un complemento disponible</translation>
     </message>
@@ -19876,17 +19881,17 @@ Pulsa para continuar</translation>
       <translation>Se pueden actualizar %1 complementos</translation>
     </message>
     <message>
-      <location line="+212"/>
+      <location line="+205"/>
       <source>Enter a valid git URL</source>
       <translation>Ingresar una URL de git válida</translation>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+10"/>
       <source>Cloning plugin...</source>
       <translation>Clonando el complemento...</translation>
     </message>
     <message>
-      <location line="+26"/>
+      <location line="+27"/>
       <location line="+10"/>
       <source>Install failed</source>
       <translation>La instalación falló</translation>
@@ -20946,7 +20951,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
   <context>
     <name>RegionSelection</name>
     <message>
-      <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+585"/>
+      <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+584"/>
       <source>Full Screen Screenshot</source>
       <translation>Captura de pantalla completa</translation>
     </message>
@@ -26101,6 +26106,14 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
     </message>
   </context>
   <context>
+    <name>WallhavenSearcher</name>
+    <message>
+      <location filename="../services/WallhavenSearcher.qml" line="+282"/>
+      <source>Another download is already in progress</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
     <name>WallhavenTab</name>
     <message>
       <location filename="../modules/dashboard/WallhavenTab.qml" line="+133"/>
@@ -27517,7 +27530,7 @@ La barra desaparece mientras se ejecuta: El propio escritorio y panel de Plasma 
   <context>
     <name>WindowGrid</name>
     <message>
-      <location filename="../modules/overview/WindowGrid.qml" line="+842"/>
+      <location filename="../modules/overview/WindowGrid.qml" line="+915"/>
       <source>Previous workspace</source>
       <translation type="unfinished"/>
     </message>
