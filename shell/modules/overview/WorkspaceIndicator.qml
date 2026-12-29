@@ -208,6 +208,8 @@ Item {
                             let windowsByWs = {};
                             for (let i = 0; i < kwinList.length; ++i) {
                                 let w = kwinList[i];
+                                if (w.output !== root.screenName)
+                                    continue;
                                 if (w.workspace) {
                                     let wid = null;
                                     if (typeof w.workspace.index === "number") wid = w.workspace.index;
@@ -220,7 +222,7 @@ Item {
                                             }
                                         }
                                     }
-                                    if (wid !== null) {
+                                    if (wid !== null && wid > 0) {
                                         if (!windowsByWs[wid]) windowsByWs[wid] = [];
                                         windowsByWs[wid].push(w.address);
                                     }
