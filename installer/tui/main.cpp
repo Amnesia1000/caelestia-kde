@@ -577,14 +577,11 @@ int main(int argc, char** argv) {
             run_opts.plain = false;
             // The saved run id and log belong to the saved plan: a changed plan starts
             // its own log instead of truncating the old run's file under its old id.
-            bool will_resume = false;
-            if (resume_requested) {
-                Model::Progress saved;
-                std::string saved_error;
-                will_resume = Model::load_progress(paths.progress_file, saved, saved_error) &&
-                              saved.action == "install" && saved.plan_hash == plan.hash &&
-                              !saved.complete;
-            }
+            Model::Progress saved;
+            std::string saved_error;
+            const bool will_resume =
+                resume_requested &&
+                Model::load_resumable_progress(paths.progress_file, plan.hash, saved, saved_error);
             run_opts.resume = resume_requested;
             run_opts.no_resume = opts.demo ? true : opts.no_resume;
             run_opts.run_id = will_resume && !resume_run_id.empty() ? resume_run_id

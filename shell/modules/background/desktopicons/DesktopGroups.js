@@ -69,12 +69,7 @@ function merge(ctx) {
 // screen together, so another screen's item at the same coordinates must not
 // push a dissolve or an eject on this screen.
 function screenOccupancy(positions, ctx) {
-    const onScreen = {};
-    for (const key of Object.keys(positions)) {
-        if (Engine.belongsToScreen(positions[key], ctx.screenName, ctx.isPrimaryScreen === true))
-            onScreen[key] = positions[key];
-    }
-    return Engine.occupancy(onScreen, null, ctx.spans);
+    return Engine.occupancy(Engine.positionsOn(positions, ctx.screenName, ctx.isPrimaryScreen), null, ctx.spans);
 }
 
 // ctx: { groups, positions, id, cols, rows, spans, screenName, isPrimaryScreen }

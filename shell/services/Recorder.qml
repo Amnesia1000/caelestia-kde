@@ -29,24 +29,24 @@ Singleton {
     property bool _starting: false
 
     function start(extraArgs = []): void {
-        if (root.blocked) {
-            root.notifyBlocked();
-            return;
-        }
-        needsStart = true;
-        startArgs = extraArgs;
-        _starting = true;
-        startGrace.restart();
-        checkProc.running = true;
+        root.startRecording(extraArgs);
     }
 
     function startGif(): void {
+        root.startRecording(["--gif"]);
+    }
+
+    // Asking for a recording starts a fresh clock; a recording that was already live
+    // before the shell started keeps the elapsed time the persisted state holds.
+    function startRecording(args: var): void {
         if (root.blocked) {
             root.notifyBlocked();
             return;
         }
+        props.elapsed = 0;
+        props.paused = false;
         needsStart = true;
-        startArgs = ["--gif"];
+        startArgs = args;
         _starting = true;
         startGrace.restart();
         checkProc.running = true;
@@ -75,11 +75,6 @@ Singleton {
         if (!checkProc.running) checkProc.running = true;
     }
 
-    // The persisted state may describe a recording that was already running (and maybe
-    // paused) before the shell restarted; the first probe must not mistake that for a
-    // fresh start.
-    Component.onCompleted: root._wasRunning = props.running
-
     PersistentProperties {
         id: props
 
@@ -89,8 +84,6 @@ Singleton {
 
         reloadableId: "recorder"
     }
-
-    property bool _wasRunning: false
 
     Process {
         id: checkProc
@@ -118,17 +111,11 @@ exit 1
             let isRunning = (code === 0);
             root.blocked = (code === 2);
 
-            if (isRunning && !root._wasRunning) {
-                props.elapsed = 0;
-                props.paused = false;
-            }
-
             if (root._starting && isRunning) {
                 root._starting = false;
                 startGrace.stop();
             }
 
-            root._wasRunning = isRunning;
             props.running = isRunning;
 
             if (isRunning) {

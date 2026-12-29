@@ -49,14 +49,20 @@ function samePositions(a, b) {
     return true;
 }
 
+// The cells the widgets hold, which the icons pack around.
+function widgetObstacles(positions, isWidgetKey) {
+    const out = {};
+    for (const key of Object.keys(positions)) {
+        if (isWidgetKey(key))
+            out[key] = positions[key];
+    }
+    return out;
+}
+
 // spec: { isWidgetKey, isGroupKey, labelOf, widgetOf, entryOf, rows, spans, sortKey }
 function arranged(positions, newKeys, spec) {
     const movable = key => !spec.isWidgetKey(key);
-    const obstacles = {};
-    for (const key of Object.keys(positions)) {
-        if (!movable(key))
-            obstacles[key] = positions[key];
-    }
+    const obstacles = widgetObstacles(positions, spec.isWidgetKey);
     // compact() writes only the keys it was given — obstacles are excluded from
     // its output but must be present in the return value so that samePositions()
     // gets the full key set and avoids spurious setPositions() / disk-save calls.
@@ -160,10 +166,7 @@ function reconcile(input) {
         }
     }
 
-    const onScreen = {};
-    for (const key of Object.keys(positions))
-        if (belongs(positions[key]))
-            onScreen[key] = positions[key];
+    const onScreen = Engine.positionsOn(positions, input.screenName, input.isPrimaryScreen);
     const occ = Engine.occupancy(onScreen, null, input.spans);
     const newKeys = [];
     const consumed = [];
@@ -240,12 +243,24 @@ function land(input) {
         safePlace = Engine.snapOutOf(input.place, spanOf(input.spanKey), input.locked, input.lockedPositions, spans, input.cols, input.rows);
         immovable = input.locked;
     }
-    if (input.autoArrange && !widgetMove) {
-        const iconObstacles = {};
-        for (const key of Object.keys(input.base))
-            if (isWidget(key))
-                iconObstacles[key] = input.base[key];
-        return Engine.planInsert(input.base, input.keys, safePlace, input.rows, spans, iconObstacles);
-    }
+    if (input.autoArrange && !widgetMove)
+        return Engine.planInsert(input.base, input.keys, safePlace, input.rows, spans, widgetObstacles(input.base, isWidget));
     return Engine.planMove(input.base, input.keys, input.anchor, safePlace, input.cols, input.rows, spans, immovable);
+}
+
+// How a resize lands: under auto arrange a widget is placed by hand and the icons
+// re-pack around the widgets, or an icon re-packs around the widgets; otherwise the
+// card moves to the new cell with the locked widgets held still.
+// spec: { autoArrange, isWidgetKey, lockedKeys, rows }
+function resizePlan(current, key, spanMap, origin, cols, spec) {
+    const target = origin ?? current[key];
+    if (!spec.autoArrange)
+        return Engine.planMove(current, [key], key, target, cols, spec.rows, spanMap, spec.lockedKeys);
+    if (spec.isWidgetKey(key)) {
+        const immovable = spec.lockedKeys.concat(Object.keys(current).filter(k => !spec.isWidgetKey(k)));
+        const safe = Engine.snapOutOf(target, Engine.spanOf(spanMap, key), immovable, current, spanMap, cols, spec.rows);
+        return Engine.planMove(current, [key], key, safe, cols, spec.rows, spanMap, immovable);
+    }
+    const icons = Engine.orderedKeys(current, spec.rows).filter(k => !spec.isWidgetKey(k));
+    return Engine.compact(icons, spec.rows, spanMap, widgetObstacles(current, spec.isWidgetKey));
 }

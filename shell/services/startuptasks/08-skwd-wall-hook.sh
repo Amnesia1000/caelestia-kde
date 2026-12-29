@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # Update skwd-wall-v2 post-processing hook to include SKWD_WALLD=1 on deployed systems.
 set -euo pipefail
-# 0 done, 2 failed (retry next start); anything else a plain failure maps to 2.
-trap 'rc=$?; if [[ $rc -ne 0 && $rc -ne 2 ]]; then exit 2; fi' EXIT
 
 SKWD_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/skwd-wall-v2/config.json"
 

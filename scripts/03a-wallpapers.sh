@@ -24,7 +24,18 @@ else
     WALLS_DIR="$HOME/Pictures/Wallpapers"
 fi
 PACK_DIR="$WALLS_DIR/caelestia-digital"
+PREVIOUS_PACK="$WALLS_DIR/.caelestia-digital.previous"
+STAGING="$WALLS_DIR/.caelestia-digital.tmp"
 DEFAULT_IMAGE="$PACK_DIR/a_house_in_the_snow.png"
+
+# A run that stopped between the two moves of the swap leaves the only good pack
+# in .previous; put it back rather than downloading over an empty library.
+if [[ ! -e "$PACK_DIR" && -e "$PREVIOUS_PACK" ]]; then
+    if ! mv "$PREVIOUS_PACK" "$PACK_DIR"; then
+        warn "Could not restore the wallpaper pack from $PREVIOUS_PACK."
+    fi
+fi
+rm -rf "$STAGING"
 
 info "Downloading wallpaper pack (caelestia-kde/wallpaper-collection digital)..."
 
@@ -55,11 +66,8 @@ fi
 
 if ! mkdir -p "$WALLS_DIR"; then
     warn "Could not create $WALLS_DIR - skipping pack."
-    exit 1
+    exit 0
 fi
-STAGING="$WALLS_DIR/.caelestia-digital.tmp"
-PREVIOUS_PACK="$WALLS_DIR/.caelestia-digital.previous"
-rm -rf "$STAGING" "$PREVIOUS_PACK"
 mkdir -p "$STAGING"
 
 shopt -s nullglob nocaseglob
@@ -84,14 +92,16 @@ cp "${files[@]}" "$STAGING/" || {
 
 if [[ -e "$PACK_DIR" ]] && ! mv "$PACK_DIR" "$PREVIOUS_PACK"; then
     rm -rf "$STAGING"
-    warn "Could not replace the existing wallpaper pack - skipping."
-    exit 1
+    warn "Could not move the current wallpaper pack aside - keeping it."
+    exit 0
 fi
 if ! mv "$STAGING" "$PACK_DIR"; then
-    [[ -e "$PREVIOUS_PACK" ]] && mv "$PREVIOUS_PACK" "$PACK_DIR"
+    if [[ -e "$PREVIOUS_PACK" ]]; then
+        mv "$PREVIOUS_PACK" "$PACK_DIR" || warn "Could not restore the previous wallpaper pack."
+    fi
     rm -rf "$STAGING"
-    warn "Could not install the wallpaper pack - keeping the previous one."
-    exit 1
+    warn "Could not install the new wallpaper pack - keeping the previous one."
+    exit 0
 fi
 rm -rf "$PREVIOUS_PACK"
 

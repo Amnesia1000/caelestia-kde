@@ -169,20 +169,14 @@ std::vector<std::string> wrap_text(const std::string& text, int width) {
                 size_t consumed = 0;
                 int piece_width = 0;
                 bool any_glyph = false;
+                // A glyph always fits when it is the first one, so a wide glyph in a
+                // narrow field still makes progress instead of looping forever.
                 while (consumed < word.size()) {
                     size_t len = 0;
                     const uint32_t cp = decode_utf8(word, consumed, len);
                     const int w = codepoint_width(cp);
-                    if (w > 0 && any_glyph && piece_width + w > width)
+                    if (any_glyph && piece_width + w > width)
                         break;
-                    if (w > 0 && !any_glyph && w > width) {
-                        // One glyph wider than the field still has to make progress.
-                        piece += word.substr(consumed, len);
-                        consumed += len;
-                        any_glyph = true;
-                        piece_width += w;
-                        break;
-                    }
                     piece += word.substr(consumed, len);
                     consumed += len;
                     if (w > 0) {

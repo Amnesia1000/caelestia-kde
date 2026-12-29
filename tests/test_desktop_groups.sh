@@ -23,7 +23,7 @@ check_groups_js() {
         sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$ENGINE"
         sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$GROUPS_JS"
         printf '%s\n' 'const assert = require("assert");' \
-            'const Engine = { belongsToScreen, occupancy, markRect, nearestFree, firstFree };'
+            'const Engine = { belongsToScreen, positionsOn, occupancy, markRect, nearestFree, firstFree };'
         printf '%s\n' "$script"
     } | node - 2>&1)" || fail_with_output "$message" "$out"
 }

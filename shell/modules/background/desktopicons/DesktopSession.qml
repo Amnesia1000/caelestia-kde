@@ -202,21 +202,12 @@ Scope {
         return out;
     }
 
-    function contextPositions(): var {
+    // The cells the keyboard and the context menu work on. A pending fit draws its own
+    // grid, so callers that follow what is on screen pass it as the source.
+    function contextPositions(source = null): var {
         if (openGroupId !== "")
             return groupPopup.memberPositions();
-        const out = {};
-        for (const key of topLevelKeys())
-            if (DesktopLayout.positions[key] && (iconsEnabled || isWidgetKey(key)))
-                out[key] = DesktopLayout.positions[key];
-        return out;
-    }
-
-    // Keyboard navigation walks the cells the view actually draws when a fit is pending.
-    function visibleContextPositions(): var {
-        if (openGroupId !== "")
-            return groupPopup.memberPositions();
-        const src = fittedPositions ?? DesktopLayout.positions;
+        const src = source ?? DesktopLayout.positions;
         const out = {};
         for (const key of topLevelKeys())
             if (src[key] && (iconsEnabled || isWidgetKey(key)))
@@ -257,7 +248,9 @@ Scope {
             entryOf: entryOf,
             rows: rows,
             spans: spans,
-            sortKey: DesktopLayout.sortKey
+            sortKey: DesktopLayout.sortKey,
+            autoArrange: DesktopLayout.autoArrange,
+            lockedKeys: lockedKeys()
         };
     }
 
@@ -299,12 +292,9 @@ Scope {
 
         if (result.groupsChanged)
             DesktopLayout.setGroups(result.groups);
-        const currentPositions = {};
-        for (const key of Object.keys(DesktopLayout.positions))
-            if (Engine.belongsToScreen(DesktopLayout.positions[key], screenData.name, isPrimaryScreen))
-                currentPositions[key] = DesktopLayout.positions[key];
-        if (!samePositions(result.positions, currentPositions))
-            DesktopLayout.setPositions(Model.applyScreen(DesktopLayout.positions, screenData.name, isPrimaryScreen, result.positions));
+        const nextPositions = Model.applyScreen(DesktopLayout.positions, screenData.name, isPrimaryScreen, result.positions);
+        if (!samePositions(nextPositions, DesktopLayout.positions))
+            DesktopLayout.setPositions(nextPositions);
 
         mirror(entriesModel, result.entriesKeys);
         mirror(bigModel, result.bigKeys);
@@ -434,7 +424,7 @@ Scope {
     function rangeTo(key: string): var {
         if (openGroupId !== "")
             return groupPopup.range(anchorKey || key, key);
-        return Engine.rangeBetween(visibleContextPositions(), anchorKey || key, key, rows);
+        return Engine.rangeBetween(contextPositions(fittedPositions), anchorKey || key, key, rows);
     }
 
     function grabKeyboard(): void {
@@ -670,22 +660,7 @@ Scope {
     }
 
     function resizePlan(key: string, w: int, h: int, origin: var): var {
-        const current = contextPositionsTopLevel();
-        const s = spansWith(key, w, h);
-        if (DesktopLayout.autoArrange) {
-            if (isWidgetKey(key)) {
-                const inter = lockedKeys().concat(Object.keys(current).filter(k => !isWidgetKey(k)));
-                const span = s[key] ?? { w: 1, h: 1 };
-                const safe = Engine.snapOutOf(origin ?? current[key], span, inter, current, s, cols, rows);
-                return Engine.planMove(current, [key], key, safe, cols, rows, s, inter);
-            }
-            const obstacles = {};
-            for (const k of Object.keys(current))
-                if (isWidgetKey(k))
-                    obstacles[k] = current[k];
-            return Engine.compact(Engine.orderedKeys(current, rows).filter(k => !isWidgetKey(k)), rows, s, obstacles);
-        }
-        return Engine.planMove(current, [key], key, origin ?? current[key], cols, rows, s, lockedKeys());
+        return Model.resizePlan(contextPositionsTopLevel(), key, spansWith(key, w, h), origin, cols, modelSpec());
     }
 
     function isKeyLocked(key: string): bool {
@@ -1037,11 +1012,16 @@ Scope {
     }
 
     function paste(cell: var): void {
-        if (pasteProc.running) {
-            pasteQueue = pasteQueue.concat([cell]);
+        pasteQueue = pasteQueue.concat([cell]);
+        if (!pasteProc.running)
+            nextPaste();
+    }
+
+    function nextPaste(): void {
+        if (pasteQueue.length === 0)
             return;
-        }
-        pasteProc.cell = cell;
+        pasteProc.cell = pasteQueue[0];
+        pasteQueue = pasteQueue.slice(1);
         pasteProc.running = true;
     }
 
@@ -1385,7 +1365,7 @@ Scope {
     function handleKey(event: var): void {
         const ctrl = event.modifiers & Qt.ControlModifier;
         const shift = event.modifiers & Qt.ShiftModifier;
-        const positions = visibleContextPositions();
+        const positions = contextPositions(fittedPositions);
         const order = openGroupId !== "" ? groupPopup.order() : Engine.orderedKeys(positions, rows);
         const current = focusKey !== "" && focusKey in positions ? focusKey : "";
         const dirs = {
@@ -1650,13 +1630,6 @@ wl-paste --no-newline --type text/uri-list`]
                     root.cutUris = [];
             }
         }
-        onExited: {
-            if (root.pasteQueue.length === 0)
-                return;
-            const next = root.pasteQueue[0];
-            root.pasteQueue = root.pasteQueue.slice(1);
-            pasteProc.cell = next;
-            pasteProc.running = true;
-        }
+        onExited: root.nextPaste()
     }
 }

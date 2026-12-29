@@ -204,6 +204,10 @@ struct RunResult {
 };
 
 bool load_progress(const std::string& path, Progress& progress, std::string& error);
+// The saved progress of an install this plan can still resume: the same action, the
+// same plan, and not already finished.
+bool load_resumable_progress(const std::string& path, const std::string& plan_hash,
+                             Progress& progress, std::string& error);
 bool save_progress(const std::string& path, const Progress& progress, std::string& error);
 bool remove_progress(const std::string& path);
 

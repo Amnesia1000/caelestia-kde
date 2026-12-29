@@ -268,6 +268,16 @@ bool recv_u32(int fd, uint32_t& value) {
     return read_all(fd, &value, sizeof(value));
 }
 
+// Blocks until `child` exits, retrying on EINTR. Returns false when it cannot be
+// waited for at all.
+bool wait_child(pid_t child, int& status) {
+    while (waitpid(child, &status, 0) < 0) {
+        if (errno != EINTR)
+            return false;
+    }
+    return true;
+}
+
 void invalidate_sudo_cache() {
     string sudo_path = find_sudo_path();
     if (sudo_path.empty())
@@ -288,8 +298,7 @@ void invalidate_sudo_cache() {
         _exit(127);
     }
     int status = 0;
-    while (waitpid(child, &status, 0) < 0 && errno == EINTR) {
-    }
+    wait_child(child, status);
 }
 
 vector<string> sanitize_sudo_args(const vector<string>& args) {
@@ -343,10 +352,8 @@ bool sudo_without_password(const string& sudo_path) {
         _exit(127);
     }
     int status = 0;
-    while (waitpid(child, &status, 0) < 0) {
-        if (errno != EINTR)
-            return false;
-    }
+    if (!wait_child(child, status))
+        return false;
     return WIFEXITED(status) && WEXITSTATUS(status) == 0;
 }
 
@@ -410,12 +417,8 @@ int run_mediated_command(const vector<string>& args, const int client_fds[3]) {
             _exit(127);
         }
         int status = 0;
-        while (waitpid(child, &status, 0) < 0) {
-            if (errno != EINTR) {
-                status = 1 << 8;
-                break;
-            }
-        }
+        if (!wait_child(child, status))
+            status = 1 << 8;
         if (!g_password.empty())
             invalidate_sudo_cache();
         return wait_status_to_exit(status);
@@ -505,15 +508,10 @@ int run_mediated_command(const vector<string>& args, const int client_fds[3]) {
             }
             if (!reaped) {
                 kill(child, SIGKILL);
-                while (waitpid(child, &status, 0) < 0 && errno == EINTR) {
-                }
+                wait_child(child, status);
             }
-        } else {
+        } else if (!wait_child(child, status)) {
             status = 1 << 8;
-            while (waitpid(child, &status, 0) < 0) {
-                if (errno != EINTR)
-                    break;
-            }
         }
     }
     invalidate_sudo_cache();

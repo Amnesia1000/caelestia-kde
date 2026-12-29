@@ -63,11 +63,16 @@ if ! system_setup_needed; then
     fi
 else
 echo "  Applying system-level configurations (requires root)..."
-caelestia_sudo bash -s -- "$USER" "$UINPUT_RULE" "$LEGACY_UINPUT_RULE" "$UINPUT_RULE_LINE" << 'EOF'
+NEED_UINPUT_RULE=""
+if ! uinput_rule_current; then
+    NEED_UINPUT_RULE=1
+fi
+caelestia_sudo bash -s -- "$USER" "$UINPUT_RULE" "$LEGACY_UINPUT_RULE" "$UINPUT_RULE_LINE" "$NEED_UINPUT_RULE" << 'EOF'
 TARGET_USER="$1"
 UINPUT_RULE="$2"
 LEGACY_UINPUT_RULE="$3"
 UINPUT_RULE_LINE="$4"
+NEED_UINPUT_RULE="$5"
 RULE_CHANGED=""
 
 if systemctl is-enabled --quiet keyd.service 2>/dev/null || \
@@ -90,7 +95,7 @@ if [ -f "$LEGACY_UINPUT_RULE" ]; then
     fi
 fi
 
-if [ ! -f "$UINPUT_RULE" ] || ! grep -q 'TAG+="uaccess"' "$UINPUT_RULE"; then
+if [ -n "$NEED_UINPUT_RULE" ]; then
     printf '%s\n' "$UINPUT_RULE_LINE" > "$UINPUT_RULE"
     RULE_CHANGED=1
     echo "  udev rule for uinput written (active session only, no group membership)."

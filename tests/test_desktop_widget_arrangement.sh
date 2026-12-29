@@ -25,7 +25,7 @@ check_model_js() {
         sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$ENGINE"
         sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$MODEL"
         printf '%s\n' 'const assert = require("assert");' \
-            'const Engine = { belongsToScreen, occupancy, markRect, orderedKeys, firstFree, nearestFree, compact, sortItems, snapOutOf, planInsert, planMove, inGrid };'
+            'const Engine = { belongsToScreen, positionsOn, spanOf, occupancy, markRect, orderedKeys, firstFree, nearestFree, compact, sortItems, snapOutOf, planInsert, planMove, inGrid };'
         printf '%s\n' "$script"
     } | node - 2>&1)" || fail_with_output "$message" "$out"
 }
@@ -477,11 +477,43 @@ assert.deepStrictEqual(pos, { col: 3, row: 0 },
 '
 }
 
-test_resize_plan_passes_locked_keys_as_immovable() {
-    local resize_body
-    resize_body="$(function_body "$SESSION" resizePlan)"
-    assert_contains "$resize_body" 'Engine.planMove(current, [key], key, origin ?? current[key], cols, rows, s, lockedKeys());' \
-        "resizePlan must pass lockedKeys() as immovable to planMove"
+test_resize_plan_keeps_locked_widgets_still() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a resize must not displace a locked widget" '
+const spec = { autoArrange: false, isWidgetKey: k => k.startsWith("w/"), lockedKeys: ["w/locked"], rows: 4 };
+const current = { "w/locked": { col: 0, row: 0 }, "f/mover": { col: 2, row: 0 } };
+const spans = { "w/locked": { w: 2, h: 2 }, "f/mover": { w: 1, h: 1 } };
+const out = resizePlan(current, "f/mover", spans, { col: 0, row: 0 }, 4, spec);
+assert.deepStrictEqual(out["w/locked"], { col: 0, row: 0 }, "the locked widget keeps its cell");
+assert.deepStrictEqual(out["f/mover"], { col: 0, row: 0 }, "the resized card lands where it was dragged");
+'
+}
+
+test_resize_plan_leaves_the_other_layer_alone_under_auto_arrange() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "under auto arrange a resize must not re-pack the other layer" '
+const spec = { autoArrange: true, isWidgetKey: k => k.startsWith("w/"), lockedKeys: [], rows: 4 };
+const widget = { col: 0, row: 0 };
+const icon = { col: 2, row: 1 };
+const current = {
+    "w/widget": widget,
+    "f/a": icon,
+    "f/b": { col: 3, row: 3 }
+};
+const spans = { "w/widget": { w: 2, h: 2 }, "f/a": { w: 1, h: 1 }, "f/b": { w: 1, h: 1 } };
+
+const widgetResize = resizePlan(current, "w/widget", spans, { col: 0, row: 0 }, 4, spec);
+assert.deepStrictEqual(widgetResize["f/a"], icon, "resizing a widget leaves the icons where they are");
+assert.deepStrictEqual(widgetResize["f/b"], { col: 3, row: 3 }, "and the other icon too");
+assert.deepStrictEqual(widgetResize["w/widget"], widget, "the widget keeps the cell it was resized in");
+
+const iconResize = resizePlan(current, "f/a", spans, { col: 2, row: 1 }, 4, spec);
+assert.deepStrictEqual(Object.keys(iconResize).sort(), ["f/a", "f/b"], "only the icons are re-packed");
+for (const key of Object.keys(iconResize)) {
+    const cell = iconResize[key];
+    assert.ok(!(cell.col < 2 && cell.row < 2), key + " is packed under the widget");
+}
+'
 }
 
 test_desktop_grid_is_aligned_to_margin_and_margin_is_halved() {

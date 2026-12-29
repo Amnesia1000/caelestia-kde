@@ -12,6 +12,16 @@ function belongsToScreen(pos, screenName, isPrimary) {
     return !!isPrimary;
 }
 
+// The slice of a shared position map one screen owns.
+function positionsOn(positions, screenName, isPrimary) {
+    const out = {};
+    for (const key of Object.keys(positions)) {
+        if (belongsToScreen(positions[key], screenName, isPrimary))
+            out[key] = positions[key];
+    }
+    return out;
+}
+
 function spanOf(spans, key) {
     const s = spans ? spans[key] : null;
     return s ? { w: Math.max(1, s.w | 0), h: Math.max(1, s.h | 0) } : { w: 1, h: 1 };
