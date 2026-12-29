@@ -146,6 +146,17 @@ test_a_reload_that_arrives_during_a_load_is_remembered() {
         "so nothing is left waiting on a per-file signal that may not arrive a second time"
 }
 
+test_a_delayed_plugin_load_respects_the_current_state() {
+    local loader
+    loader="$(cat "$REPO_ROOT/shell/services/PluginLoader.qml")"
+
+    assert_contains "$loader" 'const currentPlugin = root.pluginById(key);' \
+        "an asynchronous component must check that its plugin is still installed"
+    assert_contains "$loader" 'if (root.safeMode || currentPlugin === null || !currentPlugin.enabled
+                    || root.pluginInstances[key])' \
+        "a late completion must not start a disabled, removed, safe-mode, or already-running plugin"
+}
+
 test_an_update_keeps_the_answer_the_person_gave() {
     local store
     store="$(cat "$STORE")"

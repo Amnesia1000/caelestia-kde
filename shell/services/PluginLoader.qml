@@ -222,6 +222,10 @@ Item {
 
         const component = Qt.createComponent(url);
         const finish = () => {
+            const currentPlugin = root.pluginById(key);
+            if (root.safeMode || currentPlugin === null || !currentPlugin.enabled
+                    || root.pluginInstances[key])
+                return;
             if (component.status === Component.Ready) {
                 const object = component.createObject(root);
                 if (object !== null) {
