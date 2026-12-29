@@ -9,7 +9,66 @@ LOCKSCREEN_DIR="$REPO_ROOT/src/kde/shells/caelestia.desktop/contents/lockscreen"
 LOCKSCREEN="$LOCKSCREEN_DIR/LockScreen.qml"
 LOCKSCREEN_UI="$LOCKSCREEN_DIR/LockScreenUi.qml"
 LOCKSCREEN_MONITORS="$LOCKSCREEN_DIR/LockScreenMonitors.qml"
+LAYOUT_SCRIPT="$LOCKSCREEN_DIR/scripts/kscreen-layout.sh"
 PASSWORD_PILL="$LOCKSCREEN_DIR/components/PasswordPill.qml"
+
+make_layout_env() {
+    local tmp
+    tmp="$(new_tmpdir)"
+    mkdir -p "$tmp/bin" "$tmp/runtime" "$tmp/x11"
+    cat > "$tmp/bin/kscreen-doctor" <<'EOF'
+#!/usr/bin/env bash
+printf 'WAYLAND_DISPLAY=%s\n' "${WAYLAND_DISPLAY:-}"
+printf 'DISPLAY=%s\n' "${DISPLAY:-}"
+printf 'XAUTHORITY=%s\n' "${XAUTHORITY:-}"
+printf 'QT_QPA_PLATFORM=%s\n' "${QT_QPA_PLATFORM:-}"
+printf 'XDG_RUNTIME_DIR=%s\n' "${XDG_RUNTIME_DIR:-}"
+printf 'ARGS=%s\n' "$*"
+EOF
+    chmod +x "$tmp/bin/kscreen-doctor"
+    printf '%s\n' "$tmp"
+}
+
+make_unix_socket() {
+    local sock="$1" mode="${2:-live}"
+    python3 - "$sock" "$mode" <<'PY'
+import os
+import socket
+import sys
+import time
+
+sock_path, mode = sys.argv[1], sys.argv[2]
+srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+srv.bind(sock_path)
+srv.listen(1)
+if mode == "stale":
+    srv.close()
+    sys.exit(0)
+pid = os.fork()
+if pid > 0:
+    print(pid)
+    sys.exit(0)
+os.close(0)
+os.close(1)
+os.close(2)
+try:
+    time.sleep(30)
+finally:
+    srv.close()
+PY
+}
+
+env_val() {
+    local out="$1" key="$2"
+    printf '%s\n' "$out" | sed -n "s/^${key}=//p" | head -n1
+}
+
+stop_socket_pid() {
+    local pid="${1:-}"
+    if [[ -n "$pid" ]]; then
+        kill "$pid" 2>/dev/null || true
+    fi
+}
 
 test_monitor_resolution_is_shared_once_per_greeter() {
     local monitors qmldir
@@ -22,8 +81,6 @@ test_monitor_resolution_is_shared_once_per_greeter() {
         "the lock screen follows the primary display unless configured otherwise"
     assert_contains "$monitors" 'connectedSources: ["kreadconfig6 --file kscreenlockerrc --group Greeter --key LockScreenDisplay 2>/dev/null"]' \
         "the configured lock display is read from the lock screen config"
-    assert_contains "$monitors" 'connectedSources: ["kscreen-doctor -j 2>/dev/null"]' \
-        "and the layout is asked from KScreen once for every view"
     assert_contains "$monitors" 'readonly property bool resolved: root.configLoaded && root.layoutLoaded' \
         "one resolved flag covers both queries"
     assert_contains "$monitors" 'const primary = enabled.find(output => output.priority === 1);' \
@@ -116,6 +173,196 @@ test_only_the_selected_output_shows_the_lock_screen() {
         "and hidden views and the masked field suppress the native text cursor"
     assert_contains "$pill" 'Item { width: 0; height: 0 }' \
         "with a delegate that takes no space"
+}
+
+test_layout_script_recovers_wayland_1_from_systemd_when_unset() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is required for AF_UNIX socket tests"; return 0; }
+
+    local tmp pid out status
+    tmp="$(make_layout_env)"
+    pid="$(make_unix_socket "$tmp/runtime/wayland-1" live)"
+    cat > "$tmp/bin/systemctl" <<'EOF'
+#!/usr/bin/env bash
+if [[ "$*" == "--user show-environment" ]]; then
+    printf 'WAYLAND_DISPLAY=wayland-1\nDISPLAY=:1\nXDG_SESSION_TYPE=wayland\n'
+    exit 0
+fi
+exit 1
+EOF
+    chmod +x "$tmp/bin/systemctl"
+
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    stop_socket_pid "$pid"
+
+    assert_status 0 "$status" "resolving wayland-1 should succeed"
+    assert_eq "wayland-1" "$(env_val "$out" WAYLAND_DISPLAY)" "kscreen-doctor receives the session's wayland-1 socket"
+    assert_eq "wayland;offscreen" "$(env_val "$out" QT_QPA_PLATFORM)" "an offscreen QPA fallback prevents SIGABRT on races"
+    assert_eq "-j" "$(env_val "$out" ARGS)" "kscreen-doctor is queried for JSON output"
+}
+
+test_layout_script_skips_stale_wayland_0_and_lock_files() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is required for AF_UNIX socket tests"; return 0; }
+
+    local tmp pid out status
+    tmp="$(make_layout_env)"
+    make_unix_socket "$tmp/runtime/wayland-0" stale >/dev/null
+    : > "$tmp/runtime/wayland-0.lock"
+    pid="$(make_unix_socket "$tmp/runtime/wayland-1" live)"
+    : > "$tmp/runtime/wayland-1.lock"
+    stub_bin "$tmp/bin" systemctl 'exit 1'
+
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    stop_socket_pid "$pid"
+
+    assert_status 0 "$status" "scanning runtime dir should succeed"
+    assert_eq "wayland-1" "$(env_val "$out" WAYLAND_DISPLAY)" "stale wayland-0 and .lock files are skipped in favor of live wayland-1"
+}
+
+test_layout_script_ignores_proxies_traversal_and_picks_lowest_display() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is required for AF_UNIX socket tests"; return 0; }
+
+    local tmp proxy_pid p10_pid p2_pid bs_pid other_pid out status
+    tmp="$(make_layout_env)"
+    stub_bin "$tmp/bin" systemctl 'exit 1'
+
+    proxy_pid="$(make_unix_socket "$tmp/runtime/wayland-proxy-12345" live)"
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    assert_status 0 "$status" "proxy-only runtime dir exits cleanly"
+    assert_eq "" "$out" "wayland-proxy-* sockets are never picked as compositor displays"
+
+    p10_pid="$(make_unix_socket "$tmp/runtime/wayland-10" live)"
+    p2_pid="$(make_unix_socket "$tmp/runtime/wayland-2" live)"
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    stop_socket_pid "$proxy_pid"
+    stop_socket_pid "$p10_pid"
+    stop_socket_pid "$p2_pid"
+    assert_status 0 "$status" "multi-display fallback exits cleanly"
+    assert_eq "wayland-2" "$(env_val "$out" WAYLAND_DISPLAY)" "lowest numbered live Wayland socket wins over wayland-10"
+
+    mkdir -p "$tmp/other" "$tmp/rt\\tdir"
+    other_pid="$(make_unix_socket "$tmp/other/sock" live)"
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        WAYLAND_DISPLAY="../other/sock" \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    stop_socket_pid "$other_pid"
+    assert_status 0 "$status" "relative traversal exits cleanly"
+    assert_eq "" "$out" "relative WAYLAND_DISPLAY traversal is rejected"
+
+    bs_pid="$(make_unix_socket "$tmp/rt\\tdir/wayland-1" live)"
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/rt\\tdir" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    stop_socket_pid "$bs_pid"
+    assert_status 0 "$status" "backslash in runtime dir exits cleanly"
+    assert_eq "wayland-1" "$(env_val "$out" WAYLAND_DISPLAY)" "awk ENVIRON preserves backslashes in socket paths"
+}
+
+test_layout_script_replaces_stale_env_wayland_display_and_never_falls_back_to_xwayland() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is required for AF_UNIX socket tests"; return 0; }
+
+    local tmp xpid out status
+    tmp="$(make_layout_env)"
+    make_unix_socket "$tmp/runtime/wayland-0" stale >/dev/null
+    xpid="$(make_unix_socket "$tmp/x11/X1" live)"
+    cat > "$tmp/bin/systemctl" <<'EOF'
+#!/usr/bin/env bash
+printf 'DISPLAY=:1\nXDG_SESSION_TYPE=wayland\n'
+EOF
+    chmod +x "$tmp/bin/systemctl"
+
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        WAYLAND_DISPLAY=wayland-0 \
+        QT_QPA_PLATFORM=wayland \
+        XDG_SESSION_TYPE=wayland \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    stop_socket_pid "$xpid"
+
+    assert_status 0 "$status" "missing Wayland compositor exits cleanly without SIGABRT"
+    assert_eq "" "$out" "kscreen-doctor is not invoked against a dead Wayland socket or Xwayland"
+}
+
+test_layout_script_supports_x11_sessions_and_headless_noop() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is required for AF_UNIX socket tests"; return 0; }
+
+    local tmp xpid out status
+    tmp="$(make_layout_env)"
+    xpid="$(make_unix_socket "$tmp/x11/X0" live)"
+    : > "$tmp/xauth"
+    cat > "$tmp/bin/systemctl" <<EOF
+#!/usr/bin/env bash
+printf 'DISPLAY=:0\nXAUTHORITY=%s/xauth\nXDG_SESSION_TYPE=x11\n' "$tmp"
+EOF
+    chmod +x "$tmp/bin/systemctl"
+
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        WAYLAND_DISPLAY=wayland-stale \
+        XDG_SESSION_TYPE=x11 \
+        QT_QPA_PLATFORM="wayland;xcb" \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    stop_socket_pid "$xpid"
+
+    assert_status 0 "$status" "X11 display resolution should succeed"
+    assert_eq "" "$(env_val "$out" WAYLAND_DISPLAY)" "stale WAYLAND_DISPLAY is unset on X11"
+    assert_eq ":0" "$(env_val "$out" DISPLAY)" "X11 DISPLAY is recovered from user environment"
+    assert_eq "$tmp/xauth" "$(env_val "$out" XAUTHORITY)" "XAUTHORITY is recovered alongside DISPLAY"
+    assert_eq "xcb;offscreen" "$(env_val "$out" QT_QPA_PLATFORM)" "X11 uses xcb with offscreen fallback"
+
+    stub_bin "$tmp/bin" systemctl 'exit 1'
+    out="$(env -i \
+        PATH="$tmp/bin:/usr/bin:/bin" \
+        XDG_RUNTIME_DIR="$tmp/runtime" \
+        CAELESTIA_X11_SOCKET_DIR="$tmp/x11" \
+        /bin/sh "$LAYOUT_SCRIPT")"
+    status=$?
+    assert_status 0 "$status" "headless environment exits 0"
+    assert_eq "" "$out" "headless environment does not invoke kscreen-doctor"
 }
 
 run_tests
