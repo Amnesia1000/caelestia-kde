@@ -851,4 +851,18 @@ test_dock_surface_mechanics_live_in_shared_layer() {
         "bar launcher hover must map from the hover area, not the dock root"
 }
 
+test_dock_pointer_cross_inside_uses_local_bounds() {
+    local dock_list
+    dock_list="$(awk '/readonly property bool pointerCrossInside:/{flag=1} flag{print} flag && /^    \}/{exit}' "$DOCK_LIST")"
+
+    assert_not_contains "$dock_list" 'pointerAreaOrigin' \
+        "pointerCrossInside must not compare against a cached mapToItem(null, 0, 0) origin"
+    assert_not_contains "$dock_list" 'mapToItem(null' \
+        "pointerCrossInside must not map the pointer area origin into scene space"
+    assert_contains "$dock_list" 'root.pointerPosition.y >= 0 && root.pointerPosition.y <= root.pointerArea.height' \
+        "horizontal cross-axis hover check must use pointerPosition in pointerArea local bounds"
+    assert_contains "$dock_list" 'root.pointerPosition.x >= 0 && root.pointerPosition.x <= root.pointerArea.width' \
+        "vertical cross-axis hover check must use pointerPosition in pointerArea local bounds"
+}
+
 run_tests

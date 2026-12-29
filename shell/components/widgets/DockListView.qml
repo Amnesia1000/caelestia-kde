@@ -52,20 +52,12 @@ Item {
         const p = root.pointerArea.mapToItem(null, root.pointerPosition.x, root.pointerPosition.y);
         return Qt.point(p.x, p.y);
     }
-    readonly property point pointerAreaOrigin: {
-        if (!root.pointerArea)
-            return Qt.point(0, 0);
-        const p = root.pointerArea.mapToItem(null, 0, 0);
-        return Qt.point(p.x, p.y);
-    }
     readonly property bool pointerCrossInside: {
         if (!root.pointerArea)
             return false;
-        const p = root.pointerScene;
-        const o = root.pointerAreaOrigin;
         return root.isHorizontal
-            ? p.y >= o.y && p.y <= o.y + root.pointerArea.height
-            : p.x >= o.x && p.x <= o.x + root.pointerArea.width;
+            ? root.pointerPosition.y >= 0 && root.pointerPosition.y <= root.pointerArea.height
+            : root.pointerPosition.x >= 0 && root.pointerPosition.x <= root.pointerArea.width;
     }
 
     function schedulePublishMinimizeGeometry(): void {
