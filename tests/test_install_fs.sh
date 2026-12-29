@@ -1066,6 +1066,29 @@ test_process_file_matching_reads_exact_cmdline_arguments() {
     assert_eq "4243" "$(cat "$tmp/pids")" "only the exact process should be reported"
 }
 
+test_process_pids_hands_its_list_to_stop_one() {
+    local tmp config status pids
+    tmp="$(new_tmpdir)"
+    config="$tmp/cfg/shell.qml"
+    mkdir -p "$tmp/proc/4242" "$tmp/proc/4243" "$tmp/cfg"
+    : > "$config"
+    # The matching process sorts first; the decoy sorts last, so the loop's final
+    # test fails. The list must still be handed back as a success to stop_one.
+    printf '%s\0' quickshell -n -p "$config" > "$tmp/proc/4242/cmdline"
+    printf '%s\0' bash > "$tmp/proc/4243/cmdline"
+    CAELESTIA_PROC_ROOT="$tmp/proc" shell_process_pids "$config" > "$tmp/pids"
+    status=$?
+    assert_eq "4242" "$(cat "$tmp/pids")" "the matching process is reported"
+    assert_status 0 "$status" "a list of matching processes is a success"
+
+    kill() { printf 'killed %s\n' "$*" >> "$tmp/killed"; }
+    CAELESTIA_PROC_ROOT="$tmp/proc" shell_process_stop_one "$config"
+    status=$?
+    unset -f kill
+    assert_status 0 "$status" "stop_one must not bail out on a non-matching trailing process"
+    assert_eq "killed -TERM 4242" "$(cat "$tmp/killed" 2>/dev/null)" "and it signals the matching process"
+}
+
 test_privileged_write_file_writes_content_without_a_source_path() {
     local tmp status
     tmp="$(new_tmpdir)"

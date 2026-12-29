@@ -103,6 +103,8 @@ StyledWindow {
         for (const panel of ["dashboard", "launcher", "session", "sidebar"])
             if (Config[panel].enabled)
                 thresholds.push(Config[panel].dragThreshold);
+        if (thresholds.length === 0)
+            return 0;
         return Math.max(...thresholds);
     }
 

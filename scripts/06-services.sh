@@ -90,10 +90,10 @@ if [ -f "$LEGACY_UINPUT_RULE" ]; then
     fi
 fi
 
-if [ ! -f "$UINPUT_RULE" ]; then
+if [ ! -f "$UINPUT_RULE" ] || ! grep -q 'TAG+="uaccess"' "$UINPUT_RULE"; then
     printf '%s\n' "$UINPUT_RULE_LINE" > "$UINPUT_RULE"
     RULE_CHANGED=1
-    echo "  udev rule for uinput created (active session only, no group membership)."
+    echo "  udev rule for uinput written (active session only, no group membership)."
 fi
 
 if [ -n "$RULE_CHANGED" ]; then

@@ -59,8 +59,11 @@ function orderedKeys(positions, rows) {
 function firstFree(occ, cols, rows, span) {
     const s = span ?? { w: 1, h: 1 };
     const h = Math.min(s.h, rows);
+    const limit = Number.isFinite(cols) ? cols : Infinity;
     for (let i = 0; i < 100000; i++) {
         const pos = { col: Math.floor(i / rows), row: i % rows };
+        if (pos.col + s.w > limit)
+            break;
         if (pos.row + h > rows)
             continue;
         if (rectFree(occ, pos, { w: s.w, h }))

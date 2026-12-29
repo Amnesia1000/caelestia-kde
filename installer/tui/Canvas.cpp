@@ -165,11 +165,35 @@ std::vector<std::string> wrap_text(const std::string& text, int width) {
                 line.clear();
             }
             while (display_width(word) > static_cast<size_t>(width)) {
-                std::string piece = utf8_substr(word, 0, width);
-                if (piece.empty())
+                std::string piece;
+                size_t consumed = 0;
+                int piece_width = 0;
+                bool any_glyph = false;
+                while (consumed < word.size()) {
+                    size_t len = 0;
+                    const uint32_t cp = decode_utf8(word, consumed, len);
+                    const int w = codepoint_width(cp);
+                    if (w > 0 && any_glyph && piece_width + w > width)
+                        break;
+                    if (w > 0 && !any_glyph && w > width) {
+                        // One glyph wider than the field still has to make progress.
+                        piece += word.substr(consumed, len);
+                        consumed += len;
+                        any_glyph = true;
+                        piece_width += w;
+                        break;
+                    }
+                    piece += word.substr(consumed, len);
+                    consumed += len;
+                    if (w > 0) {
+                        any_glyph = true;
+                        piece_width += w;
+                    }
+                }
+                if (!any_glyph || consumed == 0)
                     break;
                 result.push_back(piece);
-                word = utf8_substr(word, width, static_cast<int>(display_width(word)));
+                word = word.substr(consumed);
             }
             line = word;
         }

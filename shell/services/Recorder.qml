@@ -75,6 +75,11 @@ Singleton {
         if (!checkProc.running) checkProc.running = true;
     }
 
+    // The persisted state may describe a recording that was already running (and maybe
+    // paused) before the shell restarted; the first probe must not mistake that for a
+    // fresh start.
+    Component.onCompleted: root._wasRunning = props.running
+
     PersistentProperties {
         id: props
 

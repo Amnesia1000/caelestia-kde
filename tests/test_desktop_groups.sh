@@ -23,7 +23,7 @@ check_groups_js() {
         sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$ENGINE"
         sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$GROUPS_JS"
         printf '%s\n' 'const assert = require("assert");' \
-            'const Engine = { occupancy, markRect, nearestFree, firstFree };'
+            'const Engine = { belongsToScreen, occupancy, markRect, nearestFree, firstFree };'
         printf '%s\n' "$script"
     } | node - 2>&1)" || fail_with_output "$message" "$out"
 }
@@ -139,6 +139,46 @@ assert.deepStrictEqual(split.positions, {
     "f/a.txt": { col: 1, row: 1, screen: "DP-1" },
     "f/b.txt": { col: 3, row: 2, screen: "DP-1" }
 }, "the survivor inherits the group cell and the removed member follows the drop cell");
+'
+}
+
+test_another_screen_does_not_crowd_dissolve_or_eject() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_groups_js "a foreign screen at the same cell must not push a dissolve or re-home a survivor" '
+const out = dissolve({
+    groups: { g1: { name: "One", members: ["a.txt", "b.txt"] } },
+    positions: {
+        "g/g1": { col: 1, row: 1, screen: "DP-1" },
+        "f/other": { col: 1, row: 1, screen: "DP-2" }
+    },
+    id: "g1",
+    cols: 4,
+    rows: 3,
+    spans: {},
+    screenName: "DP-1",
+    isPrimaryScreen: false
+});
+assert.deepStrictEqual(out.positions["f/a.txt"], { col: 1, row: 1, screen: "DP-1" },
+    "the first member takes the group cell even though DP-2 has an item on those coordinates");
+assert.deepStrictEqual(out.positions["f/other"], { col: 1, row: 1, screen: "DP-2" },
+    "the other screen item is left alone");
+
+const split = eject({
+    groups: { g1: { name: "One", members: ["a.txt", "b.txt"] } },
+    positions: { "g/g1": { col: 2, row: 1, screen: "DP-1" } },
+    id: "g1",
+    names: ["b.txt"],
+    cell: { col: 0, row: 0 },
+    cols: 4,
+    rows: 3,
+    spans: {},
+    screenName: "DP-2",
+    isPrimaryScreen: false
+});
+assert.deepStrictEqual(split.positions["f/a.txt"], { col: 2, row: 1, screen: "DP-1" },
+    "a lone survivor keeps the screen its group was on");
+assert.deepStrictEqual(split.positions["f/b.txt"], { col: 0, row: 0, screen: "DP-2" },
+    "the dismissed member lands on the screen it was dropped on");
 '
 }
 

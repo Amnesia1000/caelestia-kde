@@ -93,6 +93,7 @@ Scope {
 
     property var pendingRenames: ({})
     property var pendingPlacements: ({})
+    property var pasteQueue: []
     property point lastPointer: Qt.point(0, 0)
     property string pendingNewName: ""
 
@@ -211,6 +212,18 @@ Scope {
         return out;
     }
 
+    // Keyboard navigation walks the cells the view actually draws when a fit is pending.
+    function visibleContextPositions(): var {
+        if (openGroupId !== "")
+            return groupPopup.memberPositions();
+        const src = fittedPositions ?? DesktopLayout.positions;
+        const out = {};
+        for (const key of topLevelKeys())
+            if (src[key] && (iconsEnabled || isWidgetKey(key)))
+                out[key] = src[key];
+        return out;
+    }
+
     function cellOccupant(col: int, row: int, exclude: var): string {
         return Engine.occupantAt(visiblePositionsTopLevel(), col, row, exclude, spans);
     }
@@ -286,8 +299,12 @@ Scope {
 
         if (result.groupsChanged)
             DesktopLayout.setGroups(result.groups);
-        if (!samePositions(result.positions, DesktopLayout.positions))
-            DesktopLayout.setPositions(Object.assign({}, DesktopLayout.positions, result.positions));
+        const currentPositions = {};
+        for (const key of Object.keys(DesktopLayout.positions))
+            if (Engine.belongsToScreen(DesktopLayout.positions[key], screenData.name, isPrimaryScreen))
+                currentPositions[key] = DesktopLayout.positions[key];
+        if (!samePositions(result.positions, currentPositions))
+            DesktopLayout.setPositions(Model.applyScreen(DesktopLayout.positions, screenData.name, isPrimaryScreen, result.positions));
 
         mirror(entriesModel, result.entriesKeys);
         mirror(bigModel, result.bigKeys);
@@ -295,8 +312,12 @@ Scope {
         if (openGroupId !== "" && !result.groups[openGroupId] && folderReady)
             closeGroup();
         pruneSelection();
-        if (pendingNewName !== "" && files[pendingNewName])
-            Qt.callLater(renameNewItem);
+        if (pendingNewName !== "" && files[pendingNewName]) {
+            if (iconsEnabled)
+                Qt.callLater(renameNewItem);
+            else
+                pendingNewName = "";
+        }
     }
 
     function renameNewItem(): void {
@@ -413,7 +434,7 @@ Scope {
     function rangeTo(key: string): var {
         if (openGroupId !== "")
             return groupPopup.range(anchorKey || key, key);
-        return Engine.rangeBetween(contextPositions(), anchorKey || key, key, rows);
+        return Engine.rangeBetween(visibleContextPositions(), anchorKey || key, key, rows);
     }
 
     function grabKeyboard(): void {
@@ -589,7 +610,8 @@ Scope {
             cols: cols,
             rows: rows,
             spans: spans,
-            screenName: screenData.name
+            screenName: screenData.name,
+            isPrimaryScreen: isPrimaryScreen
         });
         if (!result)
             return;
@@ -613,7 +635,8 @@ Scope {
             cols: cols,
             rows: rows,
             spans: spans,
-            screenName: screenData.name
+            screenName: screenData.name,
+            isPrimaryScreen: isPrimaryScreen
         });
         if (!result)
             return;
@@ -649,8 +672,19 @@ Scope {
     function resizePlan(key: string, w: int, h: int, origin: var): var {
         const current = contextPositionsTopLevel();
         const s = spansWith(key, w, h);
-        if (DesktopLayout.autoArrange)
-            return Engine.compact(Engine.orderedKeys(current, rows), rows, s);
+        if (DesktopLayout.autoArrange) {
+            if (isWidgetKey(key)) {
+                const inter = lockedKeys().concat(Object.keys(current).filter(k => !isWidgetKey(k)));
+                const span = s[key] ?? { w: 1, h: 1 };
+                const safe = Engine.snapOutOf(origin ?? current[key], span, inter, current, s, cols, rows);
+                return Engine.planMove(current, [key], key, safe, cols, rows, s, inter);
+            }
+            const obstacles = {};
+            for (const k of Object.keys(current))
+                if (isWidgetKey(k))
+                    obstacles[k] = current[k];
+            return Engine.compact(Engine.orderedKeys(current, rows).filter(k => !isWidgetKey(k)), rows, s, obstacles);
+        }
         return Engine.planMove(current, [key], key, origin ?? current[key], cols, rows, s, lockedKeys());
     }
 
@@ -896,10 +930,17 @@ Scope {
         }
         if (trimmed === e.fileName || trimmed === "." || trimmed === ".." || trimmed.includes("/"))
             return;
+        const name = e.fileName;
         const renames = Object.assign({}, pendingRenames);
-        renames[e.fileName] = trimmed;
+        renames[name] = trimmed;
         pendingRenames = renames;
-        runFileOp(["kioclient", "move", e.url, "file://" + desktopDir + "/" + encodeURIComponent(trimmed)], qsTr("Rename failed"), null);
+        runFileOp(["kioclient", "move", e.url, "file://" + desktopDir + "/" + encodeURIComponent(trimmed)], qsTr("Rename failed"), exitCode => {
+            if (exitCode === 0 || pendingRenames[name] !== trimmed)
+                return;
+            const next = Object.assign({}, pendingRenames);
+            delete next[name];
+            pendingRenames = next;
+        });
     }
 
     function runFileOp(command: var, failTitle: string, done: var): void {
@@ -996,6 +1037,10 @@ Scope {
     }
 
     function paste(cell: var): void {
+        if (pasteProc.running) {
+            pasteQueue = pasteQueue.concat([cell]);
+            return;
+        }
         pasteProc.cell = cell;
         pasteProc.running = true;
     }
@@ -1340,7 +1385,7 @@ Scope {
     function handleKey(event: var): void {
         const ctrl = event.modifiers & Qt.ControlModifier;
         const shift = event.modifiers & Qt.ShiftModifier;
-        const positions = contextPositions();
+        const positions = visibleContextPositions();
         const order = openGroupId !== "" ? groupPopup.order() : Engine.orderedKeys(positions, rows);
         const current = focusKey !== "" && focusKey in positions ? focusKey : "";
         const dirs = {
@@ -1456,6 +1501,10 @@ Scope {
         if (gridReady && isPrimaryScreen)
             DesktopLayout.seedDefaults(cols, rows, screenData.name);
         Qt.callLater(syncEntries);
+    }
+    onTilesChanged: {
+        if (pendingNewName !== "" && files[pendingNewName] && tiles[DesktopLayout.fileKey(pendingNewName)])
+            Qt.callLater(renameNewItem);
     }
 
     Component.onCompleted: {
@@ -1600,6 +1649,14 @@ wl-paste --no-newline --type text/uri-list`]
                 if (cut)
                     root.cutUris = [];
             }
+        }
+        onExited: {
+            if (root.pasteQueue.length === 0)
+                return;
+            const next = root.pasteQueue[0];
+            root.pasteQueue = root.pasteQueue.slice(1);
+            pasteProc.cell = next;
+            pasteProc.running = true;
         }
     }
 }

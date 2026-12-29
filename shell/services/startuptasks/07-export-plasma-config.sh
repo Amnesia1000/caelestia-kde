@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Export skwd-wall and audio visualizer plasma configurations on startup.
 set -euo pipefail
+# 0 done, 2 failed (retry next start); anything else a plain failure maps to 2.
+trap 'rc=$?; if [[ $rc -ne 0 && $rc -ne 2 ]]; then exit 2; fi' EXIT
 
 EXPORT_SCRIPT=""
 for candidate in \

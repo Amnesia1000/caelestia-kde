@@ -53,9 +53,13 @@ if ! git -C "$TMP_DIR/walls" sparse-checkout set digital >/dev/null 2>&1; then
     exit 0
 fi
 
-mkdir -p "$WALLS_DIR"
+if ! mkdir -p "$WALLS_DIR"; then
+    warn "Could not create $WALLS_DIR - skipping pack."
+    exit 1
+fi
 STAGING="$WALLS_DIR/.caelestia-digital.tmp"
-rm -rf "$STAGING"
+PREVIOUS_PACK="$WALLS_DIR/.caelestia-digital.previous"
+rm -rf "$STAGING" "$PREVIOUS_PACK"
 mkdir -p "$STAGING"
 
 shopt -s nullglob nocaseglob
@@ -78,8 +82,18 @@ cp "${files[@]}" "$STAGING/" || {
     exit 0
 }
 
-rm -rf "$PACK_DIR"
-mv "$STAGING" "$PACK_DIR"
+if [[ -e "$PACK_DIR" ]] && ! mv "$PACK_DIR" "$PREVIOUS_PACK"; then
+    rm -rf "$STAGING"
+    warn "Could not replace the existing wallpaper pack - skipping."
+    exit 1
+fi
+if ! mv "$STAGING" "$PACK_DIR"; then
+    [[ -e "$PREVIOUS_PACK" ]] && mv "$PREVIOUS_PACK" "$PACK_DIR"
+    rm -rf "$STAGING"
+    warn "Could not install the wallpaper pack - keeping the previous one."
+    exit 1
+fi
+rm -rf "$PREVIOUS_PACK"
 
 ok "Downloaded ${#files[@]} wallpapers to $PACK_DIR"
 

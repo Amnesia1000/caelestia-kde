@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Run the Drawing pack adoption helper after skwd-wall-hook updates the config.
 set -euo pipefail
+# 0 done, 2 failed (retry next start); anything else a plain failure maps to 2.
+trap 'rc=$?; if [[ $rc -ne 0 && $rc -ne 2 ]]; then exit 2; fi' EXIT
 
 if command -v systemctl >/dev/null 2>&1; then
     systemctl --user enable --now skwd-walld.service >/dev/null 2>&1 || true

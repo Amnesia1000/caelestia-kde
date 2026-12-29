@@ -425,6 +425,58 @@ assert.deepStrictEqual(out.positions, {
 '
 }
 
+test_reconcile_while_listing_waits_leaves_other_screens_alone() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a reconcile before the folder is ready must not take another screen\x27s positions" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 4, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "a.txt": { kind: "file" } },
+    folderReady: false, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: {}, widgets: {},
+    positions: {
+        "f/a.txt": { col: 0, row: 0, screen: "DP-1" },
+        "f/b.txt": { col: 1, row: 0, screen: "DP-2" }
+    },
+    renames: {}, placements: {}, autoArrange: true, cols: 4, rows: 4, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(Object.keys(out.positions), ["f/a.txt"],
+    "DP-2\x27s position is not carried into DP-1\x27s result");
+'
+}
+
+test_applying_a_screen_result_prunes_only_that_screen() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "the shared map loses this screen\x27s removed keys and keeps every other screen\x27s keys" '
+const merged = applyScreen({
+    "f/keep.txt": { col: 1, row: 0, screen: "DP-1" },
+    "f/deleted.txt": { col: 0, row: 0, screen: "DP-1" },
+    "f/other.txt": { col: 2, row: 2, screen: "DP-2" },
+    "f/legacy.txt": { col: 3, row: 1 }
+}, "DP-1", true, {
+    "f/keep.txt": { col: 1, row: 1, screen: "DP-1" },
+    "f/new.txt": { col: 0, row: 0, screen: "DP-1" }
+});
+assert.deepStrictEqual(Object.keys(merged).sort(), ["f/keep.txt", "f/new.txt", "f/other.txt"],
+    "a deleted key and a legacy primary key dropped by recycle are removed, DP-2 stays");
+assert.deepStrictEqual(merged["f/keep.txt"], { col: 1, row: 1, screen: "DP-1" },
+    "the reconciled position replaces the old one");
+'
+}
+
+test_first_free_stays_inside_the_columns_it_is_given() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_engine_js "a bounded firstFree must report an overflow instead of a cell stretching past the grid" '
+const occ = {};
+Engine.markRect(occ, { col: 0, row: 0 }, { w: 2, h: 1 }, "a");
+Engine.markRect(occ, { col: 0, row: 1 }, { w: 2, h: 1 }, "b");
+const pos = Engine.firstFree(occ, 3, 2, { w: 2, h: 1 });
+assert.deepStrictEqual(pos, { col: 3, row: 0 },
+    "a two-column item that cannot fit reports overflow rather than starting at column 2 and spilling past column 3");
+'
+}
+
 test_resize_plan_passes_locked_keys_as_immovable() {
     local resize_body
     resize_body="$(function_body "$SESSION" resizePlan)"

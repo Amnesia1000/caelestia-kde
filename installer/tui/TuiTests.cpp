@@ -308,6 +308,12 @@ void test_canvas_and_theme(const std::string& root) {
         if (CanvasUtil::display_width(line) > 10)
             width_ok = false;
     check(width_ok && wrapped.size() > 1, "wrapping respects width");
+    auto wide_wrapped = CanvasUtil::wrap_text("\xE3\x81\x82\xE3\x81\x84\xE3\x81\x86", 3);
+    std::string wide_rejoined;
+    for (const auto& line : wide_wrapped)
+        wide_rejoined += line;
+    check(wide_rejoined == "\xE3\x81\x82\xE3\x81\x84\xE3\x81\x86",
+          "wrapping an odd-width field keeps every wide glyph");
 
     Theme theme;
     std::string error;

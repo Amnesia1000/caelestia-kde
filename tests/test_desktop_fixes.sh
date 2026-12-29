@@ -128,6 +128,33 @@ EOF
         "should not duplicate SKWD_WALLD=1 on subsequent runs"
 }
 
+test_startup_task_failures_are_reported_as_retryable() {
+    local tmp rc
+    tmp="$(new_tmpdir)"
+    mkdir -p "$tmp/scripts"
+    printf '#!/bin/sh\nexit 1\n' > "$tmp/scripts/sync-kde-wallpaper-layout.sh"
+    printf '#!/bin/sh\nexit 1\n' > "$tmp/scripts/export-plasma-config.sh"
+    (
+        export XDG_CONFIG_HOME="$tmp/config"
+        export SCRIPTS_DIR="$tmp/scripts"
+        bash "$STARTUP_TASK"
+    ) >/dev/null 2>&1; rc=$?
+    assert_status 2 "$rc" "a failing desktop mode step should ask for a retry"
+    (
+        export XDG_CONFIG_HOME="$tmp/config"
+        export SCRIPTS_DIR="$tmp/scripts"
+        bash "$REPO_ROOT/shell/services/startuptasks/07-export-plasma-config.sh"
+    ) >/dev/null 2>&1; rc=$?
+    assert_status 2 "$rc" "a failing plasma export step should ask for a retry"
+    printf '#!/bin/sh\nexit 0\n' > "$tmp/scripts/sync-kde-wallpaper-layout.sh"
+    (
+        export XDG_CONFIG_HOME="$tmp/config"
+        export SCRIPTS_DIR="$tmp/scripts"
+        bash "$STARTUP_TASK"
+    ) >/dev/null 2>&1; rc=$?
+    assert_status 0 "$rc" "a passing desktop mode step should finish"
+}
+
 test_startup_tasks_qml_registers_skwd_wall_hook() {
     local qml_file="$REPO_ROOT/shell/services/StartupTasks.qml"
     assert_contains "$(cat "$qml_file")" '"08-skwd-wall-hook"' \

@@ -546,6 +546,7 @@ int main(int argc, char** argv) {
                 Model::apply_preset(app.menu, preset, app.answers.values);
                 app.answers.preset = preset;
                 Model::normalize_answers(app.menu, app.answers.values);
+                app.answers.baseline = app.answers.values;
             } else if (preset == "edit") {
                 if (!UI::questions_screen(app))
                     continue;
@@ -574,13 +575,23 @@ int main(int argc, char** argv) {
             run_opts.demo = opts.demo;
             run_opts.json = false;
             run_opts.plain = false;
+            // The saved run id and log belong to the saved plan: a changed plan starts
+            // its own log instead of truncating the old run's file under its old id.
+            bool will_resume = false;
+            if (resume_requested) {
+                Model::Progress saved;
+                std::string saved_error;
+                will_resume = Model::load_progress(paths.progress_file, saved, saved_error) &&
+                              saved.action == "install" && saved.plan_hash == plan.hash &&
+                              !saved.complete;
+            }
             run_opts.resume = resume_requested;
             run_opts.no_resume = opts.demo ? true : opts.no_resume;
-            run_opts.run_id = resume_requested && !resume_run_id.empty() ? resume_run_id
-                                                                        : Model::make_run_id();
+            run_opts.run_id = will_resume && !resume_run_id.empty() ? resume_run_id
+                                                                    : Model::make_run_id();
             run_opts.log_path = !opts.log_file.empty() ? opts.log_file
-                               : resume_requested && !resume_log_path.empty() ? resume_log_path
-                                                                             : "";
+                               : will_resume && !resume_log_path.empty() ? resume_log_path
+                                                                         : "";
             run_opts.plan_hash = plan.hash;
             run_opts.answers = app.answers.values;
             run_opts.bundle_dir = g_bundle_dir;

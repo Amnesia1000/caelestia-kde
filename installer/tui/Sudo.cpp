@@ -249,9 +249,12 @@ bool recv_fds(int sock, int fds[3]) {
         }
     }
     if (!have[0] || !have[1] || !have[2]) {
-        for (int i = 0; i < 3; ++i)
-            if (fds[i] >= 0)
+        for (int i = 0; i < 3; ++i) {
+            if (fds[i] >= 0) {
                 close(fds[i]);
+                fds[i] = -1;
+            }
+        }
         return false;
     }
     return true;
@@ -463,9 +466,13 @@ int run_mediated_command(const vector<string>& args, const int client_fds[3]) {
             break;
         this_thread::sleep_for(chrono::milliseconds(1));
     }
+    // The loop also stops early once sudo has taken the password, so only a clock
+    // past the deadline means sudo itself never returned.
+    const bool timed_out = !reaped && chrono::steady_clock::now() >= deadline;
 
     struct stat st {};
-    if (fstat(client_fds[0], &st) == 0 && (S_ISFIFO(st.st_mode) || S_ISREG(st.st_mode))) {
+    if (!timed_out && fstat(client_fds[0], &st) == 0 &&
+        (S_ISFIFO(st.st_mode) || S_ISREG(st.st_mode))) {
         char buf[16384];
         for (;;) {
             ssize_t n = read(client_fds[0], buf, sizeof(buf));
@@ -485,10 +492,28 @@ int run_mediated_command(const vector<string>& args, const int client_fds[3]) {
     close(pw_pipe[0]);
 
     if (!reaped) {
-        status = 1 << 8;
-        while (waitpid(child, &status, 0) < 0) {
-            if (errno != EINTR)
-                break;
+        if (timed_out) {
+            // A sudo that never comes back would hold the request mutex below for
+            // ever, so end it rather than waiting without a bound.
+            kill(child, SIGTERM);
+            for (int i = 0; i < 20 && !reaped; ++i) {
+                if (waitpid(child, &status, WNOHANG) == child) {
+                    reaped = true;
+                    break;
+                }
+                this_thread::sleep_for(chrono::milliseconds(10));
+            }
+            if (!reaped) {
+                kill(child, SIGKILL);
+                while (waitpid(child, &status, 0) < 0 && errno == EINTR) {
+                }
+            }
+        } else {
+            status = 1 << 8;
+            while (waitpid(child, &status, 0) < 0) {
+                if (errno != EINTR)
+                    break;
+            }
         }
     }
     invalidate_sudo_cache();
@@ -866,10 +891,9 @@ void server_loop() {
         }
         if (!(pfd.revents & POLLIN))
             continue;
-        int client = accept(g_listen_fd, nullptr, nullptr);
+        int client = accept4(g_listen_fd, nullptr, nullptr, SOCK_CLOEXEC);
         if (client < 0)
             continue;
-        fcntl(client, F_SETFD, FD_CLOEXEC);
         struct ucred cred {};
         socklen_t cred_len = sizeof(cred);
         if (getsockopt(client, SOL_SOCKET, SO_PEERCRED, &cred, &cred_len) != 0 ||
@@ -1182,7 +1206,7 @@ bool Sudo::prepare(const string& password) {
         goto fail;
     addr.sun_family = AF_UNIX;
     strncpy(addr.sun_path, g_socket_path.c_str(), sizeof(addr.sun_path) - 1);
-    g_listen_fd = socket(AF_UNIX, SOCK_STREAM, 0);
+    g_listen_fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
     if (g_listen_fd < 0)
         goto fail;
     if (bind(g_listen_fd, reinterpret_cast<struct sockaddr*>(&addr), sizeof(addr)) != 0)

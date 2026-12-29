@@ -452,7 +452,9 @@ Singleton {
         const seconds = Duration.parse(duration);
         if (seconds <= 0)
             return;
-        if (timerActive || pomoActive)
+        if (pomoActive)
+            stopPomodoro();
+        else if (timerActive)
             resetTimer();
         timerLabel = label;
         setTimerDuration(seconds * 1000);

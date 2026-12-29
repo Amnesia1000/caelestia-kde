@@ -368,12 +368,18 @@ Model::RunResult execute(AppContext& app, const Model::Plan& plan, const RunOpti
     update_latest_log(log_path, paths.latest_log);
 
     std::vector<Model::Step> steps;
+    std::vector<std::string> included_ids;
     for (const auto& item : plan.items) {
         Model::Step step = item.step;
         if (!item.included)
             step.status = "SKIPPED";
+        else
+            included_ids.push_back(step.id);
         steps.push_back(step);
     }
+    // A skipped or ignored step in the saved progress was a decision the person made
+    // about a failure, not a step the plan left out; a resumed run keeps that outcome.
+    bool resumed_partial = false;
     if (resumed) {
         for (auto& step : steps) {
             auto it = progress.steps.find(step.id);
@@ -383,6 +389,9 @@ Model::RunResult execute(AppContext& app, const Model::Plan& plan, const RunOpti
                 else
                     step.status = "PENDING";
             }
+            if (std::find(included_ids.begin(), included_ids.end(), step.id) != included_ids.end() &&
+                (step.status == "SKIPPED" || step.status == "IGNORED"))
+                resumed_partial = true;
         }
     }
     for (auto& step : steps) {
@@ -749,8 +758,10 @@ Model::RunResult execute(AppContext& app, const Model::Plan& plan, const RunOpti
         result.cancelled = true;
     } else if (result.failed_count > 0) {
         result.exit_code = Model::ExitCode::Runtime;
-    } else if (result.ignored_count > 0 || had_failure_skip) {
+    } else if (result.ignored_count > 0 || had_failure_skip || resumed_partial) {
         result.exit_code = Model::ExitCode::Partial;
+        progress.complete = true;
+        save_progress_now();
     } else {
         result.exit_code = Model::ExitCode::Ok;
         progress.complete = true;

@@ -150,7 +150,7 @@ function reconcile(input) {
     }
     if (!folderReady)
         for (const key of Object.keys(old))
-            if (!(key in positions))
+            if (!(key in positions) && belongs(old[key]))
                 positions[key] = old[key];
 
     for (const from of Object.keys(renames)) {
@@ -204,6 +204,17 @@ function reconcile(input) {
         entriesKeys: desired.filter(k => !input.isBigKey(k)),
         bigKeys: desired.filter(k => input.isBigKey(k))
     };
+}
+
+// Applies one screen's reconciled positions back to the shared map: the keys this
+// screen no longer owns are dropped, and every other screen's keys stay as they were.
+function applyScreen(positions, screenName, isPrimary, next) {
+    const out = {};
+    for (const key of Object.keys(positions)) {
+        if (!Engine.belongsToScreen(positions[key], screenName, isPrimary))
+            out[key] = positions[key];
+    }
+    return Object.assign(out, next);
 }
 
 // Where a drop lands. Icons keep their packed order under auto arrange, while
