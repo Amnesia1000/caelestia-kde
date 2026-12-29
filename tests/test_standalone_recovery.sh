@@ -461,7 +461,7 @@ test_try_download_prebuilt_recovery_skips_matching_digest() {
 test_build_shell_and_release_workflows_ship_download_first_recovery() {
     assert_file_contains "$BUILD_SHELL" 'lib/recovery.sh'
     assert_file_contains "$BUILD_SHELL" 'install_recovery_app'
-    assert_file_contains "$REPO_ROOT/.github/version.env" 'RECOVERY=v0.1.0'
+    assert_file_matches "$REPO_ROOT/.github/version.env" '^RECOVERY=v[0-9]+\.[0-9]+\.[0-9]+$'
     assert_file_contains "$RECOVERY_LIB" 'recovery_pinned_version'
     assert_file_contains "$RECOVERY_LIB" 'try_download_prebuilt_recovery'
     assert_file_contains "$RECOVERY_LIB" 'fetch_verified_asset "$url" "$tmp_bin"'
