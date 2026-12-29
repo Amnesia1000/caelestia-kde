@@ -33,6 +33,7 @@ StyledRect {
     readonly property int maxIcons: 8
     readonly property bool isOccupied: occupied[ws] ?? false
     readonly property bool hasWindows: isOccupied
+    readonly property var ownerScreen: Quickshell.screens.find(s => s.name === root.screenName) ?? null
     property var kwinWindowList: DesktopPort.windows.windowList
     readonly property bool active: activeWsId === ws
     readonly property real swipeWeight: {
@@ -272,12 +273,20 @@ StyledRect {
                 property real dragStartWidth: 0
                 property real dragStartHeight: 0
                 property Item topLevel: null
+                readonly property bool claimedElsewhere: Visibilities.streamClaim === iconDelegate.clientAddress && Visibilities.streamClaimOwner !== root.screenName
                 property bool closing: {
                     if (!root.closingWindows) return false;
                     for (let i = 0; i < root.closingWindows.length; i++) {
                         if (root.closingWindows[i] === modelData.address) return true;
                     }
                     return false;
+                }
+
+                function publishDrag(): void {
+                    if (!dragHandler.active || !root.ownerScreen)
+                        return;
+                    const p = dragHandler.centroid.scenePosition;
+                    Visibilities.setDrag(iconDelegate.clientAddress, root.ownerScreen.x + p.x, root.ownerScreen.y + p.y, iconDelegate.width, iconDelegate.height, root.screenName);
                 }
 
                 Component.onCompleted: {
@@ -291,7 +300,7 @@ StyledRect {
                 Layout.fillHeight: true
                 Layout.rowSpan: (gridLayout.effectiveCount >= 3 && gridLayout.effectiveCount % 2 !== 0 && index === 0) ? 2 : 1
                 scale: closing ? 0.0 : (dragHandler.active && dropTargetScale > 0 ? dropTargetScale : 1.0)
-                opacity: closing ? 0.0 : 1.0
+                opacity: closing || iconDelegate.claimedElsewhere ? 0.0 : 1.0
                 visible: !(windowDropArea.hovering !== null && !dragHandler.active && windowDropArea.hovering.clientAddress === iconDelegate.clientAddress)
 
                 Drag.active: dragHandler.active
@@ -311,7 +320,7 @@ StyledRect {
                         PropertyChanges {
                             target: iconDelegate
                             height: iconDelegate.expanded ? Math.round(360 / Math.max(0.2, iconDelegate.windowAspect)) : iconDelegate.dragStartHeight
-                            opacity: 0.8
+                            opacity: iconDelegate.claimedElsewhere ? 0 : 0.8
                             width: iconDelegate.expanded ? 360 : iconDelegate.dragStartWidth
                             z: 999
                         }
@@ -326,14 +335,29 @@ StyledRect {
                     else if (iconDelegate.expanded && iconDelegate.liftedBy < 100)
                         iconDelegate.expanded = false;
                 }
-                onExpandedChanged: Visibilities.streamClaim = iconDelegate.expanded ? iconDelegate.clientAddress : ""
+                onXChanged: iconDelegate.publishDrag()
+                onYChanged: iconDelegate.publishDrag()
+                onWidthChanged: iconDelegate.publishDrag()
+                onHeightChanged: iconDelegate.publishDrag()
+                onExpandedChanged: {
+                    if (iconDelegate.expanded) {
+                        Visibilities.streamClaim = iconDelegate.clientAddress;
+                        Visibilities.streamClaimOwner = root.screenName;
+                    } else {
+                        Visibilities.clearStreamClaim(root.screenName);
+                    }
+                }
                 Component.onDestruction: {
                     if (iconDelegate.expanded)
-                        Visibilities.streamClaim = "";
+                        Visibilities.clearStreamClaim(root.screenName);
                 }
 
                 Behavior on scale { Anim { type: Anim.FastSpatial } }
-                Behavior on opacity { Anim { type: Anim.DefaultEffects } }
+                Behavior on opacity {
+                    enabled: !iconDelegate.claimedElsewhere
+
+                    Anim { type: Anim.DefaultEffects }
+                }
                 Behavior on width { Anim { type: Anim.FastSpatial } }
                 Behavior on height { Anim { type: Anim.FastSpatial } }
                 Behavior on x {
@@ -363,13 +387,25 @@ StyledRect {
                             }
                             iconDelegate.dragStartWidth = iconDelegate.width;
                             iconDelegate.dragStartHeight = iconDelegate.height;
+                            iconDelegate.publishDrag();
                         } else {
+                            const dropWsId = Visibilities.dragTargetWorkspace;
+                            const target = Visibilities.screenAtGlobal(Visibilities.dragX, Visibilities.dragY);
+                            iconDelegate.dropTargetScale = 0;
+                            Visibilities.clearDrag();
+                            if (target && target.name !== root.screenName) {
+                                const addr = iconDelegate.clientAddress;
+                                iconDelegate.Drag.cancel();
+                                iconDelegate.visible = false;
+                                Qt.callLater(() => Visibilities.moveWindowToScreen(addr, target.name, dropWsId));
+                                return;
+                            }
                             iconDelegate.Drag.drop();
                         }
                     }
                 }
                 WindowPreview {
-                    active: iconDelegate.expanded
+                    active: iconDelegate.expanded && !iconDelegate.claimedElsewhere
                     address: iconDelegate.clientAddress
                     anchors.fill: parent
                     fallbackIcon: WinIcons.sourceForClient(modelData)

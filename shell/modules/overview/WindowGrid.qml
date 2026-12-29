@@ -73,16 +73,6 @@ Item {
         return filter.length === 0 ? wins : wins.filter(w => DesktopPort.windows.windowMatchesApp(w, filter));
     }
 
-    function screenAtGlobal(gx: real, gy: real): var {
-        const all = Quickshell.screens;
-        for (let i = 0; i < all.length; ++i) {
-            const s = all[i];
-            if (gx >= s.x && gx < s.x + s.width && gy >= s.y && gy < s.y + s.height)
-                return s;
-        }
-        return null;
-    }
-
     function cycleSelection(backwards: bool): void {
         const n = root.currentWindows.length;
         if (n === 0)
@@ -411,16 +401,12 @@ Item {
                                         switchTimer.restart();
 
 
-                                        const target = root.screenAtGlobal(Visibilities.dragX, Visibilities.dragY);
+                                        const target = Visibilities.screenAtGlobal(Visibilities.dragX, Visibilities.dragY);
                                         if (target && target.name !== root.screen.name) {
                                             const addr = clientAddress;
                                             activeWin.Drag.cancel();
                                             activeWin.visible = false;
-                                            Qt.callLater(() => {
-                                                DesktopPort.windows.sendToOutput(addr, target.name);
-                                                if (dropWsId > 0)
-                                                    DesktopPort.windows.setWindowDesktop(addr, dropWsId);
-                                            });
+                                            Qt.callLater(() => Visibilities.moveWindowToScreen(addr, target.name, dropWsId));
                                             return;
                                         }
 
@@ -787,10 +773,7 @@ Item {
         readonly property bool morphed: dropTargetScale > 0
 
         function clearStreamClaim(): void {
-            if (Visibilities.streamClaimOwner === root.screen.name) {
-                Visibilities.streamClaim = "";
-                Visibilities.streamClaimOwner = "";
-            }
+            Visibilities.clearStreamClaim(root.screen.name);
         }
 
         function clearHoveredWorkspace(): void {

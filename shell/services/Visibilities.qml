@@ -42,6 +42,7 @@ Singleton {
     property int dragTargetWorkspace: -1
     property string streamClaim: ""
     property string streamClaimOwner: ""
+    property var pendingOutputMoves: []
     property DrawerVisibilities launcherScreen: null
     property string launcherMode: ""
     property bool launcherStandalone: false
@@ -265,6 +266,65 @@ Singleton {
         streamClaimOwner = "";
     }
 
+    function clearStreamClaim(ownerScreen: string): void {
+        if (streamClaimOwner === ownerScreen) {
+            streamClaim = "";
+            streamClaimOwner = "";
+        }
+    }
+
+    function screenAtGlobal(gx: real, gy: real): var {
+        const all = Quickshell.screens;
+        for (let i = 0; i < all.length; ++i) {
+            const s = all[i];
+            if (gx >= s.x && gx < s.x + s.width && gy >= s.y && gy < s.y + s.height)
+                return s;
+        }
+        return null;
+    }
+
+    function moveWindowToScreen(address: string, outputName: string, workspace: int): void {
+        if (!address || !outputName)
+            return;
+        if (workspace > 0) {
+            const now = Date.now();
+            const next = root.pendingOutputMoves.filter(m => m.address !== address && m.expiresAt > now);
+            next.push({ address, output: outputName, workspace, expiresAt: now + 1500 });
+            root.pendingOutputMoves = next;
+        }
+        DesktopPort.windows.sendToOutput(address, outputName);
+    }
+
+    function completePendingOutputMoves(): void {
+        const moves = root.pendingOutputMoves;
+        if (!moves.length)
+            return;
+        const now = Date.now();
+        const all = DesktopPort.windows.windowList || [];
+        const byAddress = new Map();
+        for (let i = 0; i < all.length; ++i) {
+            const w = all[i];
+            if (w && w.address)
+                byAddress.set(w.address, w);
+        }
+        const remaining = [];
+        const ready = [];
+        for (let i = 0; i < moves.length; ++i) {
+            const move = moves[i];
+            const w = byAddress.get(move.address);
+            if (!w || move.expiresAt <= now)
+                continue;
+            if (w.output === move.output)
+                ready.push(move);
+            else
+                remaining.push(move);
+        }
+        if (remaining.length !== moves.length)
+            root.pendingOutputMoves = remaining;
+        for (let i = 0; i < ready.length; ++i)
+            DesktopPort.windows.setWindowDesktop(ready[i].address, ready[i].workspace);
+    }
+
     function setOverview(visible: bool): void {
         if (!visible)
             overviewAppFilter = [];
@@ -321,6 +381,23 @@ Singleton {
             if (v && GlobalConfig.sidebar.pinned)
                 v.sidebar = true;
         }
+    }
+
+    Connections {
+        function onWindowListChanged(): void {
+            root.completePendingOutputMoves();
+        }
+
+        target: DesktopPort.windows
+    }
+
+    Timer {
+        id: pendingOutputMoveTimer
+
+        interval: 250
+        repeat: true
+        running: root.pendingOutputMoves.length > 0
+        onTriggered: root.completePendingOutputMoves()
     }
 
     IpcHandler {
