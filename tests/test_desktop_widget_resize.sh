@@ -11,6 +11,7 @@ BIG="$DESKTOP/desktopicons/BigItem.qml"
 BIG_SRC="$(cat "$BIG")"
 ICONS_SRC="$(cat "$DESKTOP/DesktopIcons.qml")"
 SESSION_SRC="$(cat "$DESKTOP/desktopicons/DesktopSession.qml")"
+MODEL_SRC="$(cat "$DESKTOP/desktopicons/DesktopModel.js")"
 GALLERY_SRC="$(cat "$DESKTOP/desktopicons/WidgetGallery.qml")"
 
 # LayoutEngine.js is a .pragma library with no Qt dependencies, so node can run it
@@ -81,7 +82,7 @@ test_the_drag_hands_its_origin_cell_to_the_controller() {
     assert_contains "$BIG_SRC" 'root.controller.resizeItem(root.key, s.w, s.h, {' "the commit must carry the same cell"
     assert_contains "$SESSION_SRC" 'function previewResize(key: string, w: int, h: int, origin: var): void' "the preview must take an origin"
     assert_contains "$SESSION_SRC" 'function resizeItem(key: string, w: int, h: int, origin: var): void' "the commit must take an origin"
-    assert_contains "$SESSION_SRC" 'origin ?? current[key]' "a resize without an origin must keep the item in its cell"
+    assert_contains "$MODEL_SRC" 'const target = origin ?? current[key];' "a resize without an origin must keep the item in its cell"
     assert_contains "$SESSION_SRC" 'previewOrigin = null;' "ending a preview must forget the origin"
 }
 
