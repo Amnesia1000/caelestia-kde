@@ -1,6 +1,7 @@
 #pragma once
 
 #include <qcolor.h>
+#include <qnumeric.h>
 #include <qstring.h>
 #include <qstringlist.h>
 #include <qvariant.h>
@@ -20,7 +21,15 @@ struct WindowRoundingOptions {
     int activeOutlineAlpha = 255;
     int inactiveOutlineAlpha = 255;
 
-    bool operator==(const WindowRoundingOptions&) const = default;
+    bool operator==(const WindowRoundingOptions& other) const {
+        return roundMaximize == other.roundMaximize && outlineMaximize == other.outlineMaximize &&
+               roundTile == other.roundTile && outlineTile == other.outlineTile &&
+               roundFullScreen == other.roundFullScreen && outlineFullScreen == other.outlineFullScreen &&
+               nativeShadows == other.nativeShadows &&
+               qFuzzyCompare(outlineThickness + 1.0, other.outlineThickness + 1.0) &&
+               qFuzzyCompare(inactiveOutlineThickness + 1.0, other.inactiveOutlineThickness + 1.0) &&
+               activeOutlineAlpha == other.activeOutlineAlpha && inactiveOutlineAlpha == other.inactiveOutlineAlpha;
+    }
 };
 
 /// Owns the files and configuration keys behind the KDE-Rounded-Corners effect,
