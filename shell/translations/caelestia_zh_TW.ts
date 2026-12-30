@@ -7894,112 +7894,72 @@ Click to continue</source>
     <name>Entries</name>
     <message>
       <location filename="../modules/whatsnew/Entries.qml" line="+14"/>
-      <source>Create Files on the Desktop</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Right-click the desktop to make a new folder or spin up a file straight from your templates.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Light and Dark Cursors</source>
+      <source>Active-Screen Overview</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+3"/>
-      <source>Pair separate pointer themes with light and dark mode on the new Cursor page with live previews.</source>
+      <source>Open the overview only on the monitor you trigger it from instead of revealing it across every screen.</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source>Redesigned Bar Media Player</source>
+      <source>Window Corners Settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+3"/>
-      <source>Track playback on a crisp vinyl progress ring, stack it vertically, or open the new media popout.</source>
+      <source>Tune rounded window corners and outlines directly in Nexus.</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source>Dock Addons</source>
+      <source>Dock Labels for Open Apps</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+3"/>
-      <source>Magnify icons under your cursor, track windows across every monitor, and sync pins with the bar&apos;s dock.</source>
+      <source>Show app names only on running dock items and watch their labels expand smoothly as apps launch.</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source>Richer Dashboard and Clock Popout</source>
+      <source>Smoother Music Snowfall</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+3"/>
-      <source>Check hourly weather, markdown notes, live telemetry, and player visuals in the dashboard, plus timers on the bar.</source>
+      <source>Music Snowfall and Snowfall plugin, both now run on a GPU shader with softer motion driven by bass, wind, and density.</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source>Automatic Shell Recovery</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Crash loops disable broken plugins or roll back bad updates, with full diagnostics on Shell health.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Redesigned Updates and Plugin Store</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Browse plugins by category in a new card catalog, read PR update digests, and roll back builds in one click.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+10"/>
-      <source>Rebuilt Nexus Settings</source>
+      <source>Per-Monitor Settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+2"/>
-      <source>Navigate a sharper Settings app built around one unified list, grouped rows, and KDE controls.</source>
+      <source>Customize the bar, dock, overlays, desktop addons, notifications, and more separately for every display.</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+9"/>
-      <source>Multi-Monitor Layout Controls</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Identify screens, switch projection modes, remember window placement, and pick which monitor shows your lock screen.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Window Switcher Addons</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Filter open windows and apps inside Alt+Tab with adaptive layouts and custom keybinds.</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+9"/>
-      <source>Performance Improvements</source>
+      <source>Liquid Glass</source>
       <translation type="unfinished"/>
     </message>
     <message>
       <location line="+1"/>
-      <source>Drawers unload during gameplay and idle effects sleep to cut RAM and VRAM use.</source>
+      <source>Desktop widgets now render with a live liquid glass shader effect that refracts your wallpaper.</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+10"/>
+      <source>Caelestia Recovery</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Launch Caelestia Recovery from your app menu or automatically after a crash to inspect logs and run health checks.</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -12799,12 +12759,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+5"/>
-      <location line="+172"/>
+      <location line="+182"/>
       <source>GNOME Grid</source>
       <translation>GNOME 網格</translation>
     </message>
     <message>
-      <location line="-164"/>
+      <location line="-174"/>
       <source>Linear</source>
       <translation>線性</translation>
     </message>
@@ -12855,12 +12815,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+5"/>
-      <location line="+180"/>
+      <location line="+190"/>
       <source>Back In</source>
       <translation>返回進入</translation>
     </message>
     <message>
-      <location line="-175"/>
+      <location line="-185"/>
       <source>Back Out</source>
       <translation>返回退出</translation>
     </message>
@@ -12893,6 +12853,16 @@ Click to continue</source>
       <location line="+2"/>
       <source>Open overview by hovering a corner instead of dragging</source>
       <translation>通過懸停角落而非拖動來開啟概覽</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Open on active screen only</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>Open overview only on the screen where it is triggered instead of all monitors</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
@@ -14493,12 +14463,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="-86"/>
-      <location line="+3224"/>
+      <location line="+3231"/>
       <source>Transparency</source>
       <translation>透明度</translation>
     </message>
     <message>
-      <location line="-3223"/>
+      <location line="-3230"/>
       <source>Enable transparency across the shell</source>
       <translation>在整個 Shell 啟用透明度</translation>
     </message>
@@ -14549,12 +14519,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2535"/>
+      <location line="+2542"/>
       <source>Animation speed</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2534"/>
+      <location line="-2541"/>
       <source>Multiplier applied to every animation duration</source>
       <translation type="unfinished"/>
     </message>
@@ -14590,13 +14560,13 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+3459"/>
+      <location line="+3466"/>
       <location line="+6"/>
       <source>Window Corners</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-3459"/>
+      <location line="-3466"/>
       <source>Blur deform</source>
       <translation>模糊變形</translation>
     </message>
@@ -14654,12 +14624,12 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+7"/>
-      <location line="+2362"/>
+      <location line="+2369"/>
       <source>Discord Rich Presence</source>
       <translation>Discord 富媒體狀態</translation>
     </message>
     <message>
-      <location line="-2384"/>
+      <location line="-2391"/>
       <source>Auto-detect Steam games</source>
       <translation>自動檢測 Steam 遊戲</translation>
     </message>
@@ -14732,7 +14702,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2455"/>
+      <location line="+2462"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -14747,7 +14717,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2515"/>
+      <location line="-2522"/>
       <source>Notification and feedback sounds</source>
       <translation type="unfinished"/>
     </message>
@@ -14783,12 +14753,12 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+287"/>
-      <location line="+2376"/>
+      <location line="+2383"/>
       <source>App menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2707"/>
+      <location line="-2714"/>
       <source>Show application icon</source>
       <translation type="unfinished"/>
     </message>
@@ -14874,12 +14844,12 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+279"/>
-      <location line="+2380"/>
+      <location line="+2387"/>
       <source>Clock</source>
       <translation>時鐘</translation>
     </message>
     <message>
-      <location line="-2680"/>
+      <location line="-2687"/>
       <source>Show date</source>
       <translation>顯示日期</translation>
     </message>
@@ -14931,12 +14901,12 @@ Click to continue</source>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+7"/>
-      <location line="+1601"/>
+      <location line="+1608"/>
       <source>Dock</source>
       <translation>底座</translation>
     </message>
     <message>
-      <location line="-2655"/>
+      <location line="-2662"/>
       <source>Component background</source>
       <translation>元件背景</translation>
     </message>
@@ -14948,12 +14918,12 @@ Click to continue</source>
     <message>
       <location line="+1"/>
       <location line="+278"/>
-      <location line="+2382"/>
+      <location line="+2389"/>
       <source>GitHub</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2654"/>
+      <location line="-2661"/>
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -14977,12 +14947,12 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+89"/>
-      <location line="+2389"/>
+      <location line="+2396"/>
       <source>Greeter</source>
       <translation>歡迎器</translation>
     </message>
     <message>
-      <location line="-2614"/>
+      <location line="-2621"/>
       <source>Inverted</source>
       <translation>反轉</translation>
     </message>
@@ -15211,13 +15181,13 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+1919"/>
+      <location line="+1926"/>
       <location line="+538"/>
       <source>Performance</source>
       <translation>效能</translation>
     </message>
     <message>
-      <location line="-2473"/>
+      <location line="-2480"/>
       <source>Show values</source>
       <translation type="unfinished"/>
     </message>
@@ -15336,13 +15306,13 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2347"/>
+      <location line="+2354"/>
       <location line="+202"/>
       <source>Now playing</source>
       <translation>正在播放</translation>
     </message>
     <message>
-      <location line="-2543"/>
+      <location line="-2550"/>
       <source>Show screenshot buttons</source>
       <translation type="unfinished"/>
     </message>
@@ -15355,12 +15325,12 @@ Click to continue</source>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+2717"/>
+      <location line="+2724"/>
       <source>Screen Capture</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2726"/>
+      <location line="-2733"/>
       <source>Show recording buttons</source>
       <translation type="unfinished"/>
     </message>
@@ -15392,12 +15362,12 @@ Click to continue</source>
     <message>
       <location line="+1"/>
       <location line="+7"/>
-      <location line="+2283"/>
+      <location line="+2290"/>
       <source>Status icons</source>
       <translation>狀態圖示</translation>
     </message>
     <message>
-      <location line="-2285"/>
+      <location line="-2292"/>
       <location line="+1403"/>
       <source>Wi-Fi</source>
       <translation type="unfinished"/>
@@ -15423,12 +15393,12 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
-      <location line="+2243"/>
+      <location line="+2250"/>
       <source>Tray</source>
       <translation>托盤</translation>
     </message>
     <message>
-      <location line="-2264"/>
+      <location line="-2271"/>
       <source>Collapse extra icons into the box</source>
       <translation type="unfinished"/>
     </message>
@@ -15461,7 +15431,7 @@ Click to continue</source>
     <message>
       <location line="+1"/>
       <location line="+7"/>
-      <location line="+2286"/>
+      <location line="+2293"/>
       <location line="+312"/>
       <location line="+6"/>
       <location line="+7"/>
@@ -15470,7 +15440,7 @@ Click to continue</source>
       <translation>更新</translation>
     </message>
     <message>
-      <location line="-2620"/>
+      <location line="-2627"/>
       <source>Turn on update checking</source>
       <translation type="unfinished"/>
     </message>
@@ -15495,12 +15465,12 @@ Click to continue</source>
       <location line="-971"/>
       <location line="+7"/>
       <location line="+263"/>
-      <location line="+1995"/>
+      <location line="+2002"/>
       <source>Weather</source>
       <translation>天氣</translation>
     </message>
     <message>
-      <location line="-2260"/>
+      <location line="-2267"/>
       <source>Location</source>
       <translation type="unfinished"/>
     </message>
@@ -15529,13 +15499,13 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+7"/>
-      <location line="+2136"/>
+      <location line="+2143"/>
       <location line="+194"/>
       <source>Workspaces</source>
       <translation>工作區</translation>
     </message>
     <message>
-      <location line="-2377"/>
+      <location line="-2384"/>
       <source>Active indicator</source>
       <translation>活動指示器</translation>
     </message>
@@ -15596,12 +15566,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+12"/>
-      <location line="+1668"/>
+      <location line="+1675"/>
       <source>Discoverable</source>
       <translation>可被發現</translation>
     </message>
     <message>
-      <location line="-1667"/>
+      <location line="-1674"/>
       <source>Allow nearby devices to find this one</source>
       <translation>允許附近裝置發現此裝置</translation>
     </message>
@@ -15784,12 +15754,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+12"/>
-      <location line="+1617"/>
+      <location line="+1624"/>
       <source>GPU</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1611"/>
+      <location line="-1618"/>
       <source>CPU</source>
       <translation type="unfinished"/>
     </message>
@@ -15800,30 +15770,30 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1773"/>
+      <location line="+1780"/>
       <source>Storage</source>
       <translation>儲存</translation>
     </message>
     <message>
-      <location line="-1761"/>
+      <location line="-1768"/>
       <location line="+821"/>
       <location line="+523"/>
       <location line="+27"/>
-      <location line="+287"/>
+      <location line="+294"/>
       <location line="+434"/>
       <location line="+288"/>
       <source>Show on hover</source>
       <translation>懸停顯示</translation>
     </message>
     <message>
-      <location line="-2379"/>
+      <location line="-2386"/>
       <location line="+821"/>
-      <location line="+1559"/>
+      <location line="+1566"/>
       <source>Reveal when the cursor reaches the screen edge</source>
       <translation>游標到達螢幕邊緣時顯示</translation>
     </message>
     <message>
-      <location line="-2379"/>
+      <location line="-2386"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -15836,24 +15806,24 @@ Click to continue</source>
     <message>
       <location line="-34"/>
       <location line="+868"/>
-      <location line="+1512"/>
+      <location line="+1519"/>
       <source>Hover trigger depth</source>
       <translation>懸停觸發深度</translation>
     </message>
     <message>
-      <location line="-2379"/>
+      <location line="-2386"/>
       <source>Distance in from the screen edge that opens the dashboard</source>
       <translation>觸發儀表盤的螢幕邊緣內滑距離</translation>
     </message>
     <message>
       <location line="+6"/>
       <location line="+868"/>
-      <location line="+1512"/>
+      <location line="+1519"/>
       <source>Hover trigger width</source>
       <translation>懸停觸發寬度</translation>
     </message>
     <message>
-      <location line="-2379"/>
+      <location line="-2386"/>
       <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
       <translation>頂部邊緣多大比例（以自身寬度百分比計）觸發儀表盤</translation>
     </message>
@@ -15861,14 +15831,14 @@ Click to continue</source>
       <location line="+6"/>
       <location line="+434"/>
       <location line="+434"/>
-      <location line="+496"/>
+      <location line="+503"/>
       <location line="+287"/>
       <location line="+729"/>
       <source>Drag threshold</source>
       <translation>拖拽閾值</translation>
     </message>
     <message>
-      <location line="-2379"/>
+      <location line="-2386"/>
       <source>Pixels dragged before the dashboard opens</source>
       <translation>儀表盤開啟前需拖拽的畫素數</translation>
     </message>
@@ -16144,14 +16114,14 @@ Click to continue</source>
       <location line="+6"/>
       <location line="+553"/>
       <location line="+539"/>
-      <location line="+335"/>
+      <location line="+342"/>
       <location line="+21"/>
       <location line="+723"/>
       <source>Enabled</source>
       <translation>已啟用</translation>
     </message>
     <message>
-      <location line="-2165"/>
+      <location line="-2172"/>
       <source>Resolution &amp; refresh rate</source>
       <translation type="unfinished"/>
     </message>
@@ -16262,12 +16232,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1572"/>
+      <location line="+1579"/>
       <source>Filter by current desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1566"/>
+      <location line="-1573"/>
       <source>Show apps from all monitors</source>
       <translation type="unfinished"/>
     </message>
@@ -16278,12 +16248,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1534"/>
+      <location line="+1541"/>
       <source>Preview window on desktop</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1528"/>
+      <location line="-1535"/>
       <source>Icon size</source>
       <translation>圖示大小</translation>
     </message>
@@ -16359,12 +16329,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1679"/>
+      <location line="+1686"/>
       <source>Screen edge</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1678"/>
+      <location line="-1685"/>
       <source>Position of the floating dock on the screen</source>
       <translation type="unfinished"/>
     </message>
@@ -16415,12 +16385,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1644"/>
+      <location line="+1651"/>
       <source>Dodge focused window only</source>
       <translation>僅避開聚焦的視窗</translation>
     </message>
     <message>
-      <location line="-1643"/>
+      <location line="-1650"/>
       <source>Only hide when the focused window overlaps the dock</source>
       <translation type="unfinished"/>
     </message>
@@ -16461,12 +16431,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1582"/>
+      <location line="+1589"/>
       <source>Island mode</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1581"/>
+      <location line="-1588"/>
       <source>Detach the dock from screen edges into a floating island pill</source>
       <translation type="unfinished"/>
     </message>
@@ -17058,12 +17028,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+741"/>
+      <location line="+748"/>
       <source>Vim keybinds</source>
       <translation>Vim 快捷鍵</translation>
     </message>
     <message>
-      <location line="-740"/>
+      <location line="-747"/>
       <source>Navigate results with Ctrl+hjkl</source>
       <translation>使用 Ctrl+hjkl 導航結果</translation>
     </message>
@@ -17556,7 +17526,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1007"/>
+      <location line="+1014"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -17566,13 +17536,13 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1040"/>
+      <location line="-1047"/>
       <source>Fullscreen behavior, appearance, and sound</source>
       <translation>全屏行為、外觀與聲音</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+915"/>
+      <location line="+922"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -17590,7 +17560,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-992"/>
+      <location line="-999"/>
       <source>Choose which system changes show a toast</source>
       <translation>選擇哪些系統變化顯示提示</translation>
     </message>
@@ -17637,12 +17607,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+859"/>
+      <location line="+866"/>
       <source>Volume</source>
       <translation>音量</translation>
     </message>
     <message>
-      <location line="-858"/>
+      <location line="-865"/>
       <source>Show indicator on speaker volume changes</source>
       <translation type="unfinished"/>
     </message>
@@ -17658,12 +17628,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+852"/>
+      <location line="+859"/>
       <source>Brightness</source>
       <translation>亮度</translation>
     </message>
     <message>
-      <location line="-851"/>
+      <location line="-858"/>
       <source>Show indicator on display brightness changes</source>
       <translation type="unfinished"/>
     </message>
@@ -17732,6 +17702,7 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
+      <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -17751,9 +17722,19 @@ Click to continue</source>
       <translation>概覽</translation>
     </message>
     <message>
-      <location line="-113"/>
+      <location line="-120"/>
       <source>Open overview by hovering a corner instead of dragging</source>
       <translation>通過懸停角落而非拖動來開啟概覽</translation>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>Open on active screen only</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Open overview only on the screen where it is triggered instead of all monitors</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+6"/>
@@ -27518,7 +27499,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>WindowGrid</name>
     <message>
-      <location filename="../modules/overview/WindowGrid.qml" line="+915"/>
+      <location filename="../modules/overview/WindowGrid.qml" line="+913"/>
       <source>Previous workspace</source>
       <translation type="unfinished"/>
     </message>
