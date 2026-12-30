@@ -305,12 +305,376 @@ disable_skwd_walld() {
     fi
 }
 
+waywallen_ws_port() {
+    if [[ -n "${WAYWALLEN_WS_PORT:-}" ]]; then
+        printf '%s\n' "$WAYWALLEN_WS_PORT"
+        return 0
+    fi
+    local out="" port=""
+    if command -v gdbus >/dev/null 2>&1; then
+        out="$(gdbus call --session \
+            --dest org.waywallen.waywallen.Daemon \
+            --object-path /org/waywallen/waywallen/Daemon \
+            --method org.freedesktop.DBus.Properties.Get \
+            org.waywallen.waywallen.Daemon1 WsPort 2>/dev/null || true)"
+    fi
+    if [[ -z "$out" ]] && command -v qdbus6 >/dev/null 2>&1; then
+        out="$(qdbus6 org.waywallen.waywallen.Daemon \
+            /org/waywallen/waywallen/Daemon \
+            org.freedesktop.DBus.Properties.Get \
+            org.waywallen.waywallen.Daemon1 WsPort 2>/dev/null || true)"
+    fi
+    port="$(printf '%s\n' "$out" | grep -oE '[0-9]+' | tail -n 1 || true)"
+    if [[ -z "$port" || "$port" == "0" ]]; then
+        return 1
+    fi
+    printf '%s\n' "$port"
+}
+
+ensure_waywallen_ws_port() {
+    local port=""
+    if port="$(waywallen_ws_port)"; then
+        printf '%s\n' "$port"
+        return 0
+    fi
+    local bin="${WAYWALLEN_BIN:-}"
+    if [[ -z "$bin" ]]; then
+        bin="$(command -v waywallen 2>/dev/null || true)"
+    fi
+    if [[ -z "$bin" || ! -x "$bin" ]]; then
+        return 1
+    fi
+    if command -v setsid >/dev/null 2>&1; then
+        setsid "$bin" --no-ui --no-tray </dev/null >/dev/null 2>&1 &
+    else
+        nohup "$bin" --no-ui --no-tray </dev/null >/dev/null 2>&1 &
+    fi
+    local attempts="${WAYWALLEN_WS_WAIT_ATTEMPTS:-40}"
+    local i
+    for ((i = 0; i < attempts; i++)); do
+        sleep 0.2
+        if port="$(waywallen_ws_port)"; then
+            printf '%s\n' "$port"
+            return 0
+        fi
+    done
+    return 1
+}
+
+configure_waywallen_steam_libraries() {
+    if ! waywallen_owe_plugin_present; then
+        return 0
+    fi
+    local home="${HOME:-}"
+    if [[ -z "$home" ]]; then
+        return 1
+    fi
+
+    # Waywallen stores the Steam root (the directory containing `steamapps`);
+    # the plugin scans `<root>/steamapps/workshop/content/431960`.
+    local -a roots=()
+    local candidate real seen=""
+    for candidate in \
+        "$home/.local/share/Steam" \
+        "$home/.var/app/com.valvesoftware.Steam/data/Steam" \
+        "$home/.var/app/com.valvesoftware.Steam/.local/share/Steam" \
+        "$home/.steam/steam"; do
+        [[ -d "$candidate" ]] || continue
+        real="$(readlink -f "$candidate" 2>/dev/null || printf '%s' "$candidate")"
+        case "$seen" in
+            *"|$real|"*) continue ;;
+        esac
+        seen="$seen|$real|"
+        roots+=("$candidate")
+    done
+    if [[ ${#roots[@]} -eq 0 ]]; then
+        return 0
+    fi
+    if ! command -v python3 >/dev/null 2>&1; then
+        warn "python3 not found; cannot configure Waywallen Steam libraries."
+        return 1
+    fi
+
+    local port=""
+    if ! port="$(ensure_waywallen_ws_port)"; then
+        warn "Could not reach the Waywallen daemon; add the Steam libraries in the Waywallen app."
+        return 1
+    fi
+
+    local result="" line=""
+    if ! result="$(python3 - "$port" "${roots[@]}" <<'PY'
+import base64
+import os
+import socket
+import struct
+import sys
+import time
+
+
+class DaemonError(RuntimeError):
+    def __init__(self, message, code):
+        super().__init__(message)
+        self.code = code
+
+
+def read_varint(data, index):
+    shift = 0
+    value = 0
+    while True:
+        if index >= len(data):
+            raise ValueError("truncated varint")
+        byte = data[index]
+        index += 1
+        value |= (byte & 0x7F) << shift
+        if not byte & 0x80:
+            return value, index
+        shift += 7
+
+
+def varint(value):
+    out = bytearray()
+    while True:
+        byte = value & 0x7F
+        value >>= 7
+        if value:
+            out.append(byte | 0x80)
+        else:
+            out.append(byte)
+            return bytes(out)
+
+
+def field_varint(number, value):
+    return varint((number << 3) | 0) + varint(value)
+
+
+def field_bytes(number, data):
+    if isinstance(data, str):
+        data = data.encode("utf-8")
+    return varint((number << 3) | 2) + varint(len(data)) + data
+
+
+def parse_message(data):
+    index = 0
+    fields = []
+    while index < len(data):
+        key, index = read_varint(data, index)
+        number, wire = key >> 3, key & 7
+        if wire == 0:
+            value, index = read_varint(data, index)
+        elif wire == 1:
+            value = data[index:index + 8]
+            index += 8
+        elif wire == 2:
+            length, index = read_varint(data, index)
+            value = data[index:index + length]
+            index += length
+            if len(value) != length:
+                raise ValueError("truncated field")
+        elif wire == 5:
+            value = data[index:index + 4]
+            index += 4
+        else:
+            raise ValueError(f"unsupported wire type {wire}")
+        fields.append((number, wire, value))
+    return fields
+
+
+def field_value(fields, number, default=None):
+    for field_number, _, value in fields:
+        if field_number == number:
+            return value
+    return default
+
+
+def scalar_string(value):
+    return value.decode("utf-8", "replace") if isinstance(value, bytes) else ""
+
+
+class WebSocketClient:
+    def __init__(self, port):
+        self.sock = socket.create_connection(("127.0.0.1", port), timeout=10)
+        key = base64.b64encode(os.urandom(16)).decode("ascii")
+        request = (
+            "GET / HTTP/1.1\r\n"
+            f"Host: 127.0.0.1:{port}\r\n"
+            "Upgrade: websocket\r\n"
+            "Connection: Upgrade\r\n"
+            f"Sec-WebSocket-Key: {key}\r\n"
+            "Sec-WebSocket-Version: 13\r\n\r\n"
+        )
+        self.sock.sendall(request.encode("ascii"))
+        self.buffer = b""
+        while b"\r\n\r\n" not in self.buffer:
+            chunk = self.sock.recv(4096)
+            if not chunk:
+                raise ConnectionError("websocket handshake closed")
+            self.buffer += chunk
+        head, self.buffer = self.buffer.split(b"\r\n\r\n", 1)
+        status_line = head.split(b"\r\n", 1)[0]
+        if b" 101 " not in status_line + b" ":
+            raise ConnectionError("websocket handshake failed")
+
+    def _read_exact(self, count):
+        while len(self.buffer) < count:
+            chunk = self.sock.recv(4096)
+            if not chunk:
+                raise ConnectionError("websocket closed")
+            self.buffer += chunk
+        data, self.buffer = self.buffer[:count], self.buffer[count:]
+        return data
+
+    def _send_masked(self, opcode, payload):
+        header = bytearray([0x80 | opcode])
+        length = len(payload)
+        if length < 126:
+            header.append(0x80 | length)
+        elif length < 65536:
+            header.append(0x80 | 126)
+            header += struct.pack("!H", length)
+        else:
+            header.append(0x80 | 127)
+            header += struct.pack("!Q", length)
+        mask = os.urandom(4)
+        header += mask
+        masked = bytes(byte ^ mask[index % 4] for index, byte in enumerate(payload))
+        self.sock.sendall(bytes(header) + masked)
+
+    def recv_binary(self):
+        while True:
+            first, second = self._read_exact(2)
+            opcode = first & 0x0F
+            masked = bool(second & 0x80)
+            length = second & 0x7F
+            if length == 126:
+                length = struct.unpack("!H", self._read_exact(2))[0]
+            elif length == 127:
+                length = struct.unpack("!Q", self._read_exact(8))[0]
+            mask = self._read_exact(4) if masked else None
+            payload = self._read_exact(length)
+            if mask:
+                payload = bytes(byte ^ mask[index % 4] for index, byte in enumerate(payload))
+            if opcode == 0x8:
+                raise ConnectionError("websocket closed by daemon")
+            if opcode == 0x9:
+                self._send_masked(0xA, payload)
+                continue
+            if opcode in (0x1, 0x2):
+                return payload
+
+    def request(self, request_id, payload_field, payload):
+        body = field_varint(1, request_id) + field_bytes(payload_field, payload)
+        self._send_masked(0x2, body)
+        while True:
+            frame = parse_message(self.recv_binary())
+            response = field_value(frame, 1)
+            if response is None:
+                continue
+            fields = parse_message(response)
+            if field_value(fields, 1, 0) != request_id:
+                continue
+            status = field_value(fields, 2, 0)
+            error_code = field_value(fields, 4, 0)
+            message = scalar_string(field_value(fields, 3, b""))
+            if status != 1 or error_code != 0:
+                raise DaemonError(message or f"waywallen error {error_code}", error_code)
+            return fields
+
+    def close(self):
+        try:
+            self.sock.close()
+        except OSError:
+            pass
+
+
+def normalize_path(path):
+    path = path.rstrip("/")
+    if path.endswith("/steamapps"):
+        path = path[: -len("/steamapps")]
+    return path
+
+
+def path_keys(path):
+    normalized = normalize_path(path)
+    keys = {normalized}
+    try:
+        keys.add(os.path.realpath(normalized))
+    except OSError:
+        pass
+    return keys
+
+
+def main():
+    if len(sys.argv) < 3:
+        return 2
+    port = int(sys.argv[1])
+    roots = sys.argv[2:]
+    client = WebSocketClient(port)
+    try:
+        fields = client.request(1, 26, b"")
+        covered = set()
+        for number, _, value in parse_message(field_value(fields, 26, b"")):
+            if number != 1:
+                continue
+            lib = parse_message(value)
+            if scalar_string(field_value(lib, 3, b"")) != "wallpaper_engine":
+                continue
+            path = scalar_string(field_value(lib, 2, b""))
+            if path:
+                covered.update(path_keys(path))
+
+        request_id = 2
+        for root in roots:
+            keys = path_keys(root)
+            if keys & covered:
+                print(f"present: {root}")
+                continue
+            payload = field_bytes(1, root) + field_bytes(2, "wallpaper_engine")
+            for attempt in range(20):
+                try:
+                    client.request(request_id, 27, payload)
+                    break
+                except DaemonError as exc:
+                    if exc.code == 202 and attempt < 19:
+                        time.sleep(0.1)
+                        continue
+                    raise
+            request_id += 1
+            covered.update(keys)
+            print(f"added: {root}")
+    finally:
+        client.close()
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        print(f"waywallen steam libraries: {exc}", file=sys.stderr)
+        sys.exit(1)
+PY
+    )"; then
+        warn "Could not configure Waywallen Steam libraries."
+        return 1
+    fi
+
+    while IFS= read -r line; do
+        case "$line" in
+            added:*)
+                ok "Added Steam library to Waywallen: ${line#added: }"
+                ;;
+        esac
+    done <<< "$result"
+    return 0
+}
+
 apply_waywallen_config() {
     local rc=0
     apply_waywallen_shell_config || rc=1
     enable_waywallen_autostart || rc=1
     disable_skwd_walld
     configure_waywallen_plasma || true
+    configure_waywallen_steam_libraries || true
     return "$rc"
 }
 

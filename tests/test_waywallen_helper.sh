@@ -379,4 +379,315 @@ test_ensure_waywallen_reports_failure_without_aur_helper() {
     assert_eq 1 "$rc" "ensure_waywallen should fail when Waywallen is missing and no AUR helper exists"
 }
 
+stub_gdbus() {
+    local dir="$1"
+    mkdir -p "$dir"
+    cat > "$dir/gdbus" <<'EOF'
+#!/usr/bin/env bash
+printf '(<uint16 %s>,)\n' "$FAKE_WS_PORT"
+EOF
+    chmod +x "$dir/gdbus"
+}
+
+start_fake_waywallen_ws() {
+    local tmp="$1" existing_lib="${2:-}"
+    cat > "$tmp/fake_ws.py" <<'PY'
+import os
+import socket
+import struct
+import sys
+
+port_file, log_file = sys.argv[1], sys.argv[2]
+initial = sys.argv[3] if len(sys.argv) > 3 else ""
+libs = [initial] if initial else []
+
+
+def read_varint(data, i):
+    shift = value = 0
+    while True:
+        b = data[i]
+        i += 1
+        value |= (b & 0x7F) << shift
+        if not b & 0x80:
+            return value, i
+        shift += 7
+
+
+def varint(n):
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        if n:
+            out.append(b | 0x80)
+        else:
+            out.append(b)
+            return bytes(out)
+
+
+def fv(num, val):
+    return varint(num << 3) + varint(val)
+
+
+def fb(num, data):
+    if isinstance(data, str):
+        data = data.encode()
+    return varint((num << 3) | 2) + varint(len(data)) + data
+
+
+def parse(data):
+    i = 0
+    out = []
+    while i < len(data):
+        key, i = read_varint(data, i)
+        num, wire = key >> 3, key & 7
+        if wire == 0:
+            val, i = read_varint(data, i)
+        elif wire == 2:
+            ln, i = read_varint(data, i)
+            val = data[i:i + ln]
+            i += ln
+        elif wire == 1:
+            val = data[i:i + 8]
+            i += 8
+        elif wire == 5:
+            val = data[i:i + 4]
+            i += 4
+        else:
+            raise ValueError(wire)
+        out.append((num, wire, val))
+    return out
+
+
+def find(fields, num, default=None):
+    for n, _, val in fields:
+        if n == num:
+            return val
+    return default
+
+
+def send_frame(conn, payload):
+    ln = len(payload)
+    if ln < 126:
+        head = bytes([0x82, ln])
+    elif ln < 65536:
+        head = bytes([0x82, 126]) + struct.pack("!H", ln)
+    else:
+        head = bytes([0x82, 127]) + struct.pack("!Q", ln)
+    conn.sendall(head + payload)
+
+
+def handle(conn):
+    buf = b""
+    while b"\r\n\r\n" not in buf:
+        chunk = conn.recv(4096)
+        if not chunk:
+            return
+        buf += chunk
+    buf = buf.split(b"\r\n\r\n", 1)[1]
+    conn.sendall(b"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n")
+    while True:
+        while len(buf) < 2:
+            chunk = conn.recv(4096)
+            if not chunk:
+                return
+            buf += chunk
+        b1, b2 = buf[0], buf[1]
+        idx = 2
+        ln = b2 & 0x7F
+        if ln == 126:
+            while len(buf) < idx + 2:
+                chunk = conn.recv(4096)
+                if not chunk:
+                    return
+                buf += chunk
+            ln = struct.unpack("!H", buf[idx:idx + 2])[0]
+            idx += 2
+        elif ln == 127:
+            while len(buf) < idx + 8:
+                chunk = conn.recv(4096)
+                if not chunk:
+                    return
+                buf += chunk
+            ln = struct.unpack("!Q", buf[idx:idx + 8])[0]
+            idx += 8
+        masked = bool(b2 & 0x80)
+        mask = None
+        if masked:
+            while len(buf) < idx + 4:
+                chunk = conn.recv(4096)
+                if not chunk:
+                    return
+                buf += chunk
+            mask = buf[idx:idx + 4]
+            idx += 4
+        while len(buf) < idx + ln:
+            chunk = conn.recv(4096)
+            if not chunk:
+                return
+            buf += chunk
+        payload = buf[idx:idx + ln]
+        buf = buf[idx + ln:]
+        if not masked:
+            continue
+        payload = bytes(c ^ mask[i % 4] for i, c in enumerate(payload))
+        fields = parse(payload)
+        rid = find(fields, 1, 0)
+        add_req = find(fields, 27)
+        if add_req is not None:
+            req_fields = parse(add_req)
+            path = find(req_fields, 1, b"").decode()
+            plugin = find(req_fields, 2, b"").decode()
+            with open(log_file, "a", encoding="utf-8") as handle_log:
+                handle_log.write(f"add\t{plugin}\t{path}\n")
+            libs.append(path)
+            response = fv(1, rid) + fv(2, 1) + fb(27, b"")
+        else:
+            entries = b"".join(
+                fb(
+                    1,
+                    fv(1, index + 1)
+                    + fb(2, path)
+                    + fb(3, "wallpaper_engine")
+                    + fb(4, "Steam"),
+                )
+                for index, path in enumerate(libs)
+            )
+            send_frame(conn, fb(2, b""))
+            response = fv(1, rid) + fv(2, 1) + fb(26, entries)
+        send_frame(conn, fb(1, response))
+
+
+def main():
+    srv = socket.socket()
+    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    srv.bind(("127.0.0.1", 0))
+    srv.listen(5)
+    port = srv.getsockname()[1]
+    tmp = port_file + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as handle_port:
+        handle_port.write(str(port))
+    os.replace(tmp, port_file)
+    while True:
+        conn, _ = srv.accept()
+        try:
+            handle(conn)
+        finally:
+            conn.close()
+
+
+main()
+PY
+    rm -f "$tmp/ws-port" "$tmp/ws-requests.log"
+    python3 "$tmp/fake_ws.py" "$tmp/ws-port" "$tmp/ws-requests.log" "$existing_lib" &
+    FAKE_WS_PID=$!
+    local _
+    for _ in {1..100}; do
+        [[ -s "$tmp/ws-port" ]] && return 0
+        sleep 0.05
+    done
+    fail "fake Waywallen websocket server did not start"
+    return 1
+}
+
+stop_fake_waywallen_ws() {
+    if [[ -n "${FAKE_WS_PID:-}" ]]; then
+        kill "$FAKE_WS_PID" 2>/dev/null || true
+        wait "$FAKE_WS_PID" 2>/dev/null || true
+        FAKE_WS_PID=""
+    fi
+}
+
+test_configure_waywallen_steam_libraries_adds_local_and_flatpak_defaults() {
+    local tmp
+    tmp="$(new_tmpdir)"
+    local local_root="$tmp/home/.local/share/Steam"
+    local flatpak_root="$tmp/home/.var/app/com.valvesoftware.Steam/data/Steam"
+    mkdir -p \
+        "$local_root/steamapps/workshop/content/431960" \
+        "$flatpak_root/steamapps/workshop/content/431960" \
+        "$tmp/home/.steam"
+    ln -s ../.local/share/Steam "$tmp/home/.steam/steam"
+    stub_gdbus "$tmp/bin"
+    start_fake_waywallen_ws "$tmp" "$local_root/steamapps" || return 0
+
+    (
+        HOME="$tmp/home"
+        XDG_CONFIG_HOME="$tmp/home/.config"
+        XDG_CACHE_HOME="$tmp/home/.cache"
+        PATH="$tmp/bin:/usr/bin:/bin"
+        FAKE_WS_PORT="$(cat "$tmp/ws-port")"
+        export FAKE_WS_PORT
+        waywallen_owe_plugin_present() { return 0; }
+        configure_waywallen_steam_libraries || exit 1
+        configure_waywallen_steam_libraries || exit 1
+    ) || fail "configure_waywallen_steam_libraries should configure the default Steam libraries"
+
+    stop_fake_waywallen_ws
+    local expected
+    expected="$(printf 'add\twallpaper_engine\t%s' "$flatpak_root")"
+    assert_eq "$expected" "$(cat "$tmp/ws-requests.log")" \
+        "should add only the Flatpak root once and treat the Steam/steamapps alias as the local library"
+}
+
+test_configure_waywallen_steam_libraries_starts_daemon() {
+    local tmp
+    tmp="$(new_tmpdir)"
+    mkdir -p "$tmp/home/.local/share/Steam/steamapps" "$tmp/bin"
+    printf '#!/usr/bin/env bash\nexit 1\n' > "$tmp/bin/gdbus"
+    printf '#!/usr/bin/env bash\nexit 1\n' > "$tmp/bin/qdbus6"
+    chmod +x "$tmp/bin/gdbus" "$tmp/bin/qdbus6"
+    cat > "$tmp/bin/waywallen" <<EOF
+#!/usr/bin/env bash
+printf '%s\n' "\$*" >> "$tmp/waywallen.log"
+exit 0
+EOF
+    chmod +x "$tmp/bin/waywallen"
+
+    local rc=0
+    (
+        HOME="$tmp/home"
+        XDG_CONFIG_HOME="$tmp/home/.config"
+        XDG_CACHE_HOME="$tmp/home/.cache"
+        PATH="$tmp/bin:/usr/bin:/bin"
+        WAYWALLEN_BIN="$tmp/bin/waywallen"
+        WAYWALLEN_WS_WAIT_ATTEMPTS=1
+        waywallen_owe_plugin_present() { return 0; }
+        configure_waywallen_steam_libraries
+    ) || rc=$?
+    assert_eq 1 "$rc" "configure_waywallen_steam_libraries should fail when the daemon stays unreachable"
+    assert_eq "--no-ui --no-tray" "$(cat "$tmp/waywallen.log")" \
+        "helper should launch the Waywallen daemon before configuring Steam libraries"
+}
+
+test_apply_waywallen_config_configures_steam_libraries() {
+    local tmp
+    tmp="$(new_tmpdir)"
+    local local_root="$tmp/home/.local/share/Steam"
+    mkdir -p "$local_root/steamapps"
+    stub_gdbus "$tmp/bin"
+    start_fake_waywallen_ws "$tmp" || return 0
+
+    (
+        HOME="$tmp/home"
+        XDG_CONFIG_HOME="$tmp/home/.config"
+        XDG_CACHE_HOME="$tmp/home/.cache"
+        PATH="$tmp/bin:/usr/bin:/bin"
+        FAKE_WS_PORT="$(cat "$tmp/ws-port")"
+        export FAKE_WS_PORT
+        waywallen_owe_plugin_present() { return 0; }
+        apply_waywallen_shell_config() { return 0; }
+        enable_waywallen_autostart() { return 0; }
+        disable_skwd_walld() { return 0; }
+        configure_waywallen_plasma() { return 0; }
+        apply_waywallen_config || exit 1
+    ) || fail "apply_waywallen_config should configure the default Steam libraries"
+
+    stop_fake_waywallen_ws
+    local expected
+    expected="$(printf 'add\twallpaper_engine\t%s' "$local_root")"
+    assert_eq "$expected" "$(cat "$tmp/ws-requests.log")" \
+        "apply_waywallen_config should register the local Steam library"
+}
+
 run_tests
