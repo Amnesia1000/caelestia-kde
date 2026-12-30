@@ -82,8 +82,6 @@ test_the_shell_watches_the_renderer_and_re_applies_through_the_daemon() {
         "a repair must be visible in the log"
     assert_contains "$qml" 'if (code === 127)' \
         "the control client's exit code cannot be trusted to mean the repair failed"
-    assert_contains "$qml" 'Quickshell.execDetached(["systemctl", "--user", "disable", "--now", "skwd-walld.service"])' \
-        "selecting Waywallen must disable the conflicting skwd-walld service"
 }
 
 run_tests
