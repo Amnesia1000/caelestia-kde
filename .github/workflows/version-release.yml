@@ -63,7 +63,7 @@ jobs:
       dry_run: ${{ needs.guard.outputs.dry_run }}
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -80,6 +80,16 @@ jobs:
 
           if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "VERSION must match vX.Y.Z, got: $VERSION"
+            exit 1
+          fi
+
+          if [[ -z "${RECOVERY:-}" ]]; then
+            echo "RECOVERY is missing in .github/version.env"
+            exit 1
+          fi
+
+          if [[ ! "$RECOVERY" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "RECOVERY must match vX.Y.Z, got: $RECOVERY"
             exit 1
           fi
 
@@ -126,13 +136,13 @@ jobs:
     environment: release
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Create GitHub App Token
         id: app-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
@@ -172,7 +182,23 @@ jobs:
       - name: Open Sync PR to dev
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          VERSION: ${{ steps.release.outputs.version }}
+          PR_TITLE: "chore: sync main back to dev after ${{ steps.release.outputs.version }}"
+          PR_BODY: |
+            ## What does this change?
+
+            Syncs the release tags from `main` back into `dev` after ${{ steps.release.outputs.version }}.
+
+            ## Related issue
+
+            - [x] No issue applies (small fix or maintenance)
+
+            ## How did you test it?
+
+            Opened by the Version Release workflow after the release was published.
+
+            ## Type
+
+            - [x] Build / CI (`build`, `ci`, `test`, `chore`)
         run: |
           set -euo pipefail
 
@@ -186,8 +212,8 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --base dev \
             --head main \
-            --title "chore: sync main back to dev after $VERSION" \
-            --body "This is an automated PR to sync the new release tags from \`main\` back into \`dev\`."
+            --title "$PR_TITLE" \
+            --body "$PR_BODY"
 
   dry-run:
     name: Dry run release verification
@@ -199,7 +225,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 

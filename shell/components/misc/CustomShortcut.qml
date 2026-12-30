@@ -1,50 +1,60 @@
 import QtQuick
-import Quickshell
-import Quickshell.Hyprland as Hypr
-import Caelestia.Services as Caelestia
+import Caelestia.Port
 
-Loader {
+Item {
     id: root
 
     property string name: ""
     property string description: ""
     property var key
     property bool enabled: true
+    property bool _ready: false
+    property int _shortcutId: -1
 
     signal pressed()
     signal released()
 
-    active: root.enabled
+    function sync(): void {
+        if (!root._ready)
+            return;
 
-    sourceComponent: Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") ? hyprShortcut : kdeShortcut
-
-    Component {
-        id: hyprShortcut
-
-        Hypr.GlobalShortcut {
-            appid: "caelestia"
-            name: root.name
-            description: root.description
-            onPressed: root.pressed()
-            onReleased: root.released()
+        if (!root.enabled || root.name.length === 0) {
+            if (root._shortcutId >= 0) {
+                DesktopPort.shortcuts.unregisterShortcut(root._shortcutId);
+                root._shortcutId = -1;
+            }
+            return;
         }
+
+        const description = root.description ?? "";
+        const resolvedKey = root.key !== undefined ? (root.key ?? "") : DesktopPort.shortcuts.getKey(root.name);
+        if (root._shortcutId < 0)
+            root._shortcutId = DesktopPort.shortcuts.registerShortcut(root.name, description, resolvedKey);
+        else
+            DesktopPort.shortcuts.updateShortcut(root._shortcutId, root.name, description, resolvedKey);
     }
 
-    Component {
-        id: kdeShortcut
+    onNameChanged: root.sync()
+    onDescriptionChanged: root.sync()
+    onKeyChanged: root.sync()
+    onEnabledChanged: root.sync()
+    Component.onCompleted: {
+        root._ready = true;
+        root.sync();
+    }
+    Component.onDestruction: {
+        if (root._shortcutId >= 0)
+            DesktopPort.shortcuts.unregisterShortcut(root._shortcutId);
+    }
 
-        Caelestia.GlobalShortcut {
-            name: root.name
-            description: root.description
-            onActivated: {
-                root.pressed()
-                root.released()
-            }
-
-            Binding on key {
-                when: root.key !== undefined
-                value: root.key ?? ""
+    Connections {
+        function onShortcutActivated(id: int): void {
+            if (root.enabled && id === root._shortcutId) {
+                root.pressed();
+                root.released();
             }
         }
+
+        target: DesktopPort.shortcuts
     }
 }

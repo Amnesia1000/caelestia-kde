@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import M3Shapes
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.services
 import qs.utils
@@ -24,7 +25,10 @@ GridLayout {
     readonly property int barThickness: Math.round(Tokens.sizes.bar.innerWidth * scaleFactor)
 
     readonly property bool isActive: activeWsId === ws
-    readonly property bool onOtherMonitor: !Config.bar.workspaces.perMonitor && Kwin.workspaceOnOtherScreen(root.ws, root.screenName)
+    readonly property bool onOtherMonitor: {
+        void DesktopPort.workspaces.activeByOutput;
+        return !Config.bar.workspaces.perMonitor && DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName);
+    }
     readonly property color offMonitorColour: Colours.palette.m3outlineVariant
     // An inactive, empty workspace keeps its pill only when the user wants the
     // full strip; otherwise it collapses to nothing.
@@ -37,9 +41,35 @@ GridLayout {
     readonly property int maxIcons: Config.bar.workspaces.maxWindowIcons
     readonly property bool isOccupied: occupied[ws] ?? false
     readonly property bool hasWindows: isOccupied && Config.bar.workspaces.showWindows && (Config.bar.workspaces.maxWindowIcons > 0)
-    property var kwinWindowList: Kwin.windowList
+    property var kwinWindowList: DesktopPort.windows.windowList
 
     property var _cache: ({ colKeys: "", colIcons: [], rowKeys: "", rowIcons: [] })
+    readonly property bool animEnabled: Tokens.anim.durations.expressiveDefaultSpatial > 0
+    readonly property int startupStagger: Math.round(Tokens.anim.durations.expressiveFastEffects * 0.45)
+    readonly property real startupLift: Math.round(root.barThickness * 0.28)
+    property bool animateOnLoad: false
+    property bool startReady: false
+    property int startupIndex: 0
+    property bool startupPlayed: !root.animEnabled
+    property real startupScale: (root.animateOnLoad && root.animEnabled) ? 0.25 : 1
+    property real startupOffset: (root.animateOnLoad && root.animEnabled) ? root.startupLift : 0
+    property real startupOpacity: (root.animateOnLoad && root.animEnabled) ? 0 : 1
+
+    function tryStartIntro(): void {
+        if (root.startupPlayed || !root.animateOnLoad || !root.startReady)
+            return;
+        if (!root.animEnabled) {
+            root.startupScale = 1;
+            root.startupOffset = 0;
+            root.startupOpacity = 1;
+            root.startupPlayed = true;
+            return;
+        }
+        if (indicator.status !== Loader.Ready)
+            return;
+        root.startupPlayed = true;
+        startupAnim.start();
+    }
 
     columns: isHorizontal ? -1 : 1
     rows: isHorizontal ? 1 : -1
@@ -53,7 +83,65 @@ GridLayout {
     rowSpacing: 0
 
     visible: shouldShow || revealProgress > 0
-    opacity: revealProgress
+    opacity: revealProgress * root.startupOpacity
+    transform: [
+        Scale {
+            origin.x: root.width / 2
+            origin.y: root.height / 2
+            xScale: root.startupScale
+            yScale: root.startupScale
+        },
+        Translate {
+            x: Config.bar.position === "left" ? -root.startupOffset : (Config.bar.position === "right" ? root.startupOffset : 0)
+            y: Config.bar.position === "bottom" ? root.startupOffset : (Config.bar.position === "top" ? -root.startupOffset : 0)
+        }
+    ]
+
+    onStartReadyChanged: root.tryStartIntro()
+    onAnimateOnLoadChanged: {
+        if (!root.animateOnLoad && !root.startupPlayed) {
+            startupAnim.stop();
+            root.startupScale = 1;
+            root.startupOffset = 0;
+            root.startupOpacity = 1;
+            root.startupPlayed = true;
+        }
+    }
+    Component.onCompleted: root.tryStartIntro()
+
+    SequentialAnimation {
+        id: startupAnim
+
+        PauseAnimation {
+            duration: Math.min(root.startupIndex, 12) * root.startupStagger
+        }
+
+        ParallelAnimation {
+            Anim {
+                target: root
+                property: "startupScale"
+                from: 0.25
+                to: 1
+                type: Anim.SlowSpatial
+            }
+
+            Anim {
+                target: root
+                property: "startupOffset"
+                from: root.startupLift
+                to: 0
+                type: Anim.DefaultSpatial
+            }
+
+            Anim {
+                target: root
+                property: "startupOpacity"
+                from: 0
+                to: 1
+                type: Anim.DefaultEffects
+            }
+        }
+    }
 
     Behavior on reveal {
         Anim {
@@ -70,6 +158,7 @@ GridLayout {
 
         asynchronous: true
         sourceComponent: Config.bar.workspaces.displayType === BarWorkspaceDisplay.Text ? textComponent : iconComponent
+        onStatusChanged: root.tryStartIntro()
     }
 
     Component {
@@ -120,7 +209,7 @@ GridLayout {
             property int swipeStartWsId: -1
             property bool generatedShapeThisSwipe: false
 
-            property real rawSwipeOffset: Kwin.swipeOffsetByOutput?.[root.screenName] ?? Kwin.swipeOffset
+            property real rawSwipeOffset: DesktopPort.workspaces.swipeOffsetByOutput?.[root.screenName] ?? DesktopPort.workspaces.swipeOffset
             property real lastRawSwipeOffset: 0.0
             property bool isSwiping: false
 
@@ -330,8 +419,10 @@ GridLayout {
             Repeater {
                 model: ScriptModel {
                     values: {
-                        const wins = Kwin.filterWindows(Kwin.windowList, root.ws, root.screenName, false);
-                        let windows = wins.filter(w => !Kwin.isIgnoredWindow(w));
+                        void DesktopPort.workspaces.list;
+                        void DesktopPort.monitors.count;
+                        const wins = DesktopPort.windows.filterWindows(DesktopPort.windows.windowList, root.ws, root.screenName, false);
+                        let windows = wins.filter(w => !DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags));
 
                         const maxIcons = root.Config.bar.workspaces.maxWindowIcons;
                         windows = maxIcons > 0 ? windows.slice(0, maxIcons) : windows;
@@ -383,8 +474,10 @@ GridLayout {
             Repeater {
                 model: ScriptModel {
                     values: {
-                        const wins = Kwin.filterWindows(Kwin.windowList, root.ws, root.screenName, false);
-                        let windows = wins.filter(w => !Kwin.isIgnoredWindow(w));
+                        void DesktopPort.workspaces.list;
+                        void DesktopPort.monitors.count;
+                        const wins = DesktopPort.windows.filterWindows(DesktopPort.windows.windowList, root.ws, root.screenName, false);
+                        let windows = wins.filter(w => !DesktopPort.windows.isIgnoredWindow(w, GlobalConfig.bar.workspaces.ignoredTags));
 
                         const maxIcons = root.Config.bar.workspaces.maxWindowIcons;
                         windows = maxIcons > 0 ? windows.slice(0, maxIcons) : windows;

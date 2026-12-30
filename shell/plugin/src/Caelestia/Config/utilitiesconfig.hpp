@@ -14,8 +14,8 @@ using settings::vmap;
 class UtilitiesToasts : public settings::ObjectNode {
     CONFIG_NODE(UtilitiesToasts, settings::ObjectNode)
 
-    CONFIG_GLOBAL_PROPERTY(QString, fullscreen, u"off"_s)
-    CONFIG_GLOBAL_PROPERTY(QString, position, u"auto"_s)
+    CONFIG_PROPERTY(QString, fullscreen, u"off"_s)
+    CONFIG_PROPERTY(QString, position, u"auto"_s)
     CONFIG_GLOBAL_PROPERTY(bool, configLoaded, false)
     CONFIG_GLOBAL_PROPERTY(bool, chargingChanged, true)
     CONFIG_GLOBAL_PROPERTY(bool, gameModeChanged, true)
@@ -31,8 +31,8 @@ class UtilitiesToasts : public settings::ObjectNode {
     CONFIG_GLOBAL_PROPERTY(bool, nowPlaying, false)
     CONFIG_GLOBAL_PROPERTY(bool, clipboardChanged, true)
     CONFIG_GLOBAL_PROPERTY(bool, nightLightChanged, true)
-    CONFIG_GLOBAL_PROPERTY(bool, transparency, false)
-    CONFIG_GLOBAL_PROPERTY(qreal, transparencyBase, 0.85)
+    CONFIG_PROPERTY(bool, transparency, false)
+    CONFIG_PROPERTY(qreal, transparencyBase, 0.85)
 };
 
 class UtilitiesVpnProvider : public settings::ObjectNode {
@@ -58,12 +58,7 @@ class UtilitiesVpn : public settings::ObjectNode {
 class UtilitiesGameMode : public settings::ObjectNode {
     CONFIG_NODE(UtilitiesGameMode, settings::ObjectNode)
 
-    CONFIG_GLOBAL_PROPERTY(bool, disableHyprlandAnimations, true)
-    CONFIG_GLOBAL_PROPERTY(bool, disableHyprlandBlur, true)
-    CONFIG_GLOBAL_PROPERTY(bool, disableHyprlandGaps, true)
-    CONFIG_GLOBAL_PROPERTY(bool, disableHyprlandShadows, true)
     CONFIG_GLOBAL_PROPERTY(bool, disableShellTransparency, true)
-    CONFIG_GLOBAL_PROPERTY(bool, disableWindowTransparency, true)
     CONFIG_GLOBAL_PROPERTY(bool, disableToastTransparency, true)
     CONFIG_GLOBAL_PROPERTY(bool, disableDesktopLyrics, true)
     CONFIG_GLOBAL_PROPERTY(bool, disableVisualizer, true)

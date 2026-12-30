@@ -355,7 +355,7 @@ test_extra_display_controls_map_onto_kscreen_and_services() {
         "store() has to hold off while a restore is pending"
     assert_not_contains "$placement" 'if (win.output !== target.output)' \
         "a window KWin moved to another screen during the disconnect still has to be restored"
-    assert_contains "$placement" 'for (const entry of root.indexWindows(Kwin.windowList))' \
+    assert_contains "$placement" 'for (const entry of root.indexWindows(DesktopPort.windows.windowList))' \
         "minimize-on-disconnect matches windows by identity against the last saved placement"
 
     assert_contains "$service" 'const source = root.enabled.find(o => o.id === sourceId);' \
@@ -370,22 +370,21 @@ test_extra_display_controls_map_onto_kscreen_and_services() {
 }
 
 test_lock_screen_display_is_chosen_in_monitor_settings() {
-    local page service
+    local page service backend
     page="$(cat "$PAGE")"
     service="$(cat "$SERVICE")"
+    backend="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Port/desktopsettingsbackend.cpp")"
 
     assert_contains "$page" 'label: qsTr("Lock screen display")' \
         "the display page should choose which screen shows the lock screen"
     assert_contains "$page" 'subtext: qsTr("Show the lock screen on one screen and leave the others frosted")' \
         "the setting should explain that the other screens stay frosted"
-    assert_contains "$service" 'command: ["kreadconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--key", "LockScreenDisplay"]' \
-        "the display service reads the current choice from the lock screen config"
-    assert_contains "$service" 'lockScreenDisplayWriter.command = ["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--key", "LockScreenDisplay", value];' \
-        "and writes the choice through the same service"
     assert_contains "$service" 'function setLockScreenDisplay(value: string): void' \
-        "so the page calls a setter rather than spelling the command"
-    assert_contains "$service" 'if (code !== 0)' \
-        "a failed write reads the config back instead of leaving the UI lying"
+        "the page calls a service setter rather than spelling the command"
+    assert_contains "$backend" 'QStringLiteral("kscreenlockerrc")' \
+        "the settings adapter owns the lock screen config file"
+    assert_contains "$backend" 'QStringLiteral("LockScreenDisplay")' \
+        "and the LockScreenDisplay key"
     assert_contains "$service" 'function lockScreenDisplayLabel(value: string): string' \
         "the service also owns the labels for the stored values"
     assert_contains "$service" 'return qsTr("All displays");' \
@@ -406,10 +405,6 @@ test_lock_screen_display_is_chosen_in_monitor_settings() {
         "the screen list should be rebuilt when outputs change"
     assert_contains "$page" 'function lockScreenDisplayItem(): MenuItem' \
         "the current lock screen display should be resolved from the setting"
-    assert_not_contains "$page" 'kreadconfig6' \
-        "config reads live in the display service, not in the page"
-    assert_not_contains "$page" 'kwriteconfig6' \
-        "config writes live in the display service, not in the page"
 }
 
 run_tests

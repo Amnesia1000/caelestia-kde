@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Caelestia.Port
 import qs.utils
 
 Singleton {
@@ -97,7 +98,14 @@ Singleton {
             return;
         root.busy = true;
         root.message = "";
-        faceConfigWriter.running = true;
+        root.writeKscreenlocker();
+    }
+
+    function writeKscreenlocker(): void {
+        if (!DesktopPort.settings.setFaceAuthEnabled(true) && root.message === "")
+            root.message = qsTr("Could not enable face authentication for the lock screen");
+        root.busy = false;
+        root.check();
     }
 
     function run(): void {
@@ -214,22 +222,10 @@ Singleton {
             root.autoRun = false;
             if (code === 0 && !root.kscreenlockerEnabled) {
                 root.busy = true;
-                faceConfigWriter.running = true;
+                root.writeKscreenlocker();
                 return;
             }
             root.busy = false;
-            root.check();
-        }
-    }
-
-    Process {
-        id: faceConfigWriter
-
-        command: ["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Authenticators", "--key", "Face", "true"]
-        onExited: code => {
-            root.busy = false;
-            if (code !== 0 && root.message === "")
-                root.message = qsTr("Could not enable face authentication for the lock screen (%1)").arg(code);
             root.check();
         }
     }

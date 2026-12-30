@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Port
 import qs.services
 
 Scope {
@@ -9,6 +10,7 @@ Scope {
         Notifs;
         Cursors;
         WindowRounding;
+        DesktopPort.keyboard.start();
     }
 
     Timer {

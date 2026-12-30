@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import Caelestia.Port
 import Caelestia.Services
 import qs.components.misc
 import qs.services
@@ -30,7 +31,8 @@ Singleton {
 
     function getMonitor(query: string): var {
         if (query === "active") {
-            return monitors.find(m => Kwin.monitorFor(m.modelData)?.focused); // qmllint disable missing-property
+            const focused = DesktopPort.monitors.focusedName;
+            return monitors.find(m => m.modelData.name === focused); // qmllint disable missing-property
         }
 
         if (query.startsWith("model:")) {
@@ -45,7 +47,8 @@ Singleton {
 
         if (query.startsWith("id:")) {
             const id = parseInt(query.slice(3), 10);
-            return monitors.find(m => Kwin.monitorFor(m.modelData)?.id === id); // qmllint disable missing-property
+            const target = DesktopPort.monitors.list.find(m => m.id === id);
+            return target ? monitors.find(m => m.modelData.name === target.name) : undefined; // qmllint disable missing-property
         }
 
         return monitors.find(m => m.modelData.name === query); // qmllint disable missing-property

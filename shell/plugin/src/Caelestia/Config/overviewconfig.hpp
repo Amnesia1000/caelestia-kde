@@ -9,6 +9,7 @@ class OverviewConfig : public settings::ObjectNode {
     CONFIG_NODE(OverviewConfig, settings::ObjectNode)
 
     CONFIG_PROPERTY(bool, enabled, true)
+    CONFIG_PROPERTY(bool, perScreenOnly, false)
     CONFIG_PROPERTY(bool, disableWallpaperBlur, true)
     CONFIG_PROPERTY(bool, enableOverviewBlur, true)
     CONFIG_PROPERTY(int, blurMax, 32)

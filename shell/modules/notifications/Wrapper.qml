@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.services
 
@@ -22,9 +23,10 @@ Item {
         return targetOutput !== "" && targetOutput === root.screen?.name;
     }
     readonly property bool isAllowedByFullscreen: {
-        if (GlobalConfig.notifs.fullscreen === "on")
+        void DesktopPort.monitors.fullscreenOutputs;
+        if (Config.notifs.fullscreen === "on")
             return true;
-        return !Kwin.hasFullscreenOn(root.screen?.name ?? "");
+        return !DesktopPort.monitors.hasFullscreenOn(root.screen?.name ?? "");
     }
 
     visible: height > 0 && !visibilities.overview && isTargetScreen && isAllowedByFullscreen

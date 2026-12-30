@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Caelestia.Port
 import qs.services
 
 QtObject {
@@ -18,18 +19,18 @@ QtObject {
         onTriggered: {
             const address = root.focusReturn;
             root.cancel();
-            if (!Kwin.activeWindow?.address)
-                Kwin.focusWindow(address);
+            if (!DesktopPort.windows.activeWindow?.address)
+                DesktopPort.windows.focusWindow(address);
         }
     }
 
     readonly property Connections activeWindowWatcher: Connections {
         function onActiveWindowChanged(): void {
-            if (Kwin.activeWindow?.address)
+            if (DesktopPort.windows.activeWindow?.address)
                 root.cancel();
         }
 
-        target: Kwin
+        target: DesktopPort.windows
     }
 
     function cancel(): void {
@@ -41,12 +42,12 @@ QtObject {
     onActiveChanged: {
         if (active) {
             cancel();
-            focusReturn = Kwin.activeWindow?.address ?? "";
-            workspaceReturn = Kwin.activeWsId;
+            focusReturn = DesktopPort.windows.activeWindow?.address ?? "";
+            workspaceReturn = DesktopPort.workspaces.activeId;
             return;
         }
 
-        if (!focusReturn || Kwin.pendingFocusAddress || (workspaceReturn !== -1 && Kwin.activeWsId !== workspaceReturn)) {
+        if (!focusReturn || DesktopPort.windows.pendingFocusAddress || (workspaceReturn !== -1 && DesktopPort.workspaces.activeId !== workspaceReturn)) {
             cancel();
             return;
         }

@@ -8,6 +8,8 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
+
     title: qsTr("Screen Capture")
     isSubPage: true
 
@@ -17,16 +19,23 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.screencapture]
+        }
+
         SettingsSection {
             title: qsTr("Configuration")
 
             ToggleRow {
                 text: qsTr("Show screenshot buttons")
                 subtext: qsTr("Show region/window/screen capture buttons")
-                reset: ({ node: GlobalConfig.bar.screencapture, setting: "showShots" })
-                checked: Config.bar.screencapture.showShots
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.screencapture, setting: "showShots" })
+                checked: root.cfg.screencapture.showShots
                 onToggled: {
-                    GlobalConfig.bar.screencapture.showShots = checked;
+                    root.cfg.screencapture.showShots = checked;
                     GlobalConfig.save();
                 }
             }
@@ -34,10 +43,10 @@ PageBase {
             ToggleRow {
                 text: qsTr("Show recording buttons")
                 subtext: qsTr("Show region/screen recording buttons")
-                reset: ({ node: GlobalConfig.bar.screencapture, setting: "showRecord" })
-                checked: Config.bar.screencapture.showRecord
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.screencapture, setting: "showRecord" })
+                checked: root.cfg.screencapture.showRecord
                 onToggled: {
-                    GlobalConfig.bar.screencapture.showRecord = checked;
+                    root.cfg.screencapture.showRecord = checked;
                     GlobalConfig.save();
                 }
             }
@@ -45,10 +54,10 @@ PageBase {
             ToggleRow {
                 text: qsTr("Show folder shortcuts")
                 subtext: qsTr("Show buttons to open screenshots/recordings folders")
-                reset: ({ node: GlobalConfig.bar.screencapture, setting: "showFolders" })
-                checked: Config.bar.screencapture.showFolders
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.screencapture, setting: "showFolders" })
+                checked: root.cfg.screencapture.showFolders
                 onToggled: {
-                    GlobalConfig.bar.screencapture.showFolders = checked;
+                    root.cfg.screencapture.showFolders = checked;
                     GlobalConfig.save();
                 }
             }

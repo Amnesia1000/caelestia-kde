@@ -5,10 +5,10 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Wayland
 import Caelestia.Blobs
 import Caelestia.Config
+import Caelestia.Port
 import Caelestia.Services
 import qs.components
 import qs.components.containers
@@ -34,8 +34,14 @@ StyledWindow {
     readonly property alias interactionWrapper: interactions
     readonly property alias visibilities: visibilities
     readonly property ScreenState screenState: ShellState.forScreen(screen)
-    readonly property var monitor: Kwin.monitorFor(screen)
-    readonly property bool actualFullscreen: Kwin.hasFullscreenOn(screen?.name ?? "")
+    readonly property var monitor: {
+        void DesktopPort.monitors.list;
+        return DesktopPort.monitors.forScreen(screen?.name ?? "");
+    }
+    readonly property bool actualFullscreen: {
+        void DesktopPort.monitors.fullscreenOutputs;
+        return DesktopPort.monitors.hasFullscreenOn(screen?.name ?? "");
+    }
     readonly property var desktopMenus: [desktopContextMenu, desktopIconContextMenu, dropMenu]
     readonly property var desktopPopups: [viewOptions, widgetGallery, widgetSettings]
     readonly property bool transientOverlayOpen: panels.popouts.isDetached || panels.popouts.isContextPopout || (panels.popouts.staysOpen && panels.popouts.hasCurrent) || (panels.popouts.hasCurrent && !panels.popouts.isDockPopout) || root.desktopMenus.some(menu => menu.expanded) || root.desktopPopups.some(popup => popup.open) || visibilities.overview || (Visibilities.launcherOpen && Config.launcher.enabled) || (Config.dashboard.enabled && visibilities.dashboard) || (Config.session.enabled && visibilities.session) || (Config.utilities.enabled && visibilities.utilities)
@@ -53,8 +59,7 @@ StyledWindow {
     readonly property bool drawsOverFullscreen: capturesOverlayInput || panels.osdActive
         || (actualFullscreen && fsTransitionProg < 1)
         || (fsTransitionProg > 0 && Config.general.showOverFullscreen)
-        || (panels.notifications.visible && panels.notifications.height > 0 && GlobalConfig.notifs.fullscreen === "on")
-        || (((monitor?.lastIpcObject?.specialWorkspace?.name?.length ?? 0) > 0) && (monitor?.activeWorkspace?.toplevels?.values?.some(t => (t?.lastIpcObject?.fullscreen ?? 0) > 1) ?? false))
+        || (panels.notifications.visible && panels.notifications.height > 0 && Config.notifs.fullscreen === "on")
     // Panels fading out still need the surface mapped until their animations finish.
     readonly property bool visibleOverFullscreen: drawsOverFullscreen || wantsKeyboard
         || panels.notifications.implicitHeight > 0 || panels.toasts.hasToasts
@@ -82,17 +87,24 @@ StyledWindow {
     readonly property int dragMaskPadding: {
         if (focusGrabState.active || panels.popouts.isDetached)
             return 0;
-        if (!monitor)
+        if (!monitor || !monitor.name)
             return 0;
 
-        const wsId = Kwin.activeWorkspaceFor(monitor.name);
-        if (Kwin.filterWindows(Kwin.windowList, wsId, monitor.name, false).length > 0)
+        void DesktopPort.workspaces.list;
+        void DesktopPort.workspaces.activeId;
+        void DesktopPort.workspaces.activeByOutput;
+        void DesktopPort.monitors.count;
+        const wsId = DesktopPort.workspaces.activeWorkspaceFor(monitor.name);
+        // Windows on every desktop have no workspace id. They still occupy this desktop.
+        if (DesktopPort.windows.filterWindows(DesktopPort.windows.windowList, wsId, monitor.name, true).length > 0)
             return 0;
 
         const thresholds = [];
         for (const panel of ["dashboard", "launcher", "session", "sidebar"])
             if (Config[panel].enabled)
                 thresholds.push(Config[panel].dragThreshold);
+        if (thresholds.length === 0)
+            return 0;
         return Math.max(...thresholds);
     }
 
@@ -159,15 +171,15 @@ StyledWindow {
 
     Connections {
         function onActiveWindowChanged(): void {
-            if (Kwin.activeWindow?.fullscreen && panels.popouts.hasCurrent && !panels.popouts.isDockPopout) {
+            if (DesktopPort.windows.activeWindow?.fullscreen && panels.popouts.hasCurrent && !panels.popouts.isDockPopout) {
                 Qt.callLater(() => {
-                    if (!root.active && Kwin.activeWindow?.fullscreen && panels.popouts.hasCurrent && !panels.popouts.isDockPopout)
+                    if (!root.active && DesktopPort.windows.activeWindow?.fullscreen && panels.popouts.hasCurrent && !panels.popouts.isDockPopout)
                         panels.popouts.close();
                 });
             }
         }
 
-        target: Kwin
+        target: DesktopPort.windows
     }
     FocusReturn {
         active: root.wantsKeyboard
@@ -313,7 +325,7 @@ StyledWindow {
 
         anchors.fill: parent
         visible: wallpaperLoader.active
-        layer.enabled: visible && GlobalConfig.overview.disableWallpaperBlur && opacity > 0 && opacity < 1
+        layer.enabled: visible && Config.overview.disableWallpaperBlur && opacity > 0 && opacity < 1
         opacity: visibilities.overview && wallpaperLoader.item?.ready ? 1 : 0
 
         Behavior on opacity { NumberAnimation { duration: animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
@@ -338,7 +350,7 @@ StyledWindow {
                         id: wallpaperImage
 
                         readonly property string rawSource: {
-                            const cur = (Config.background.perScreenWallpapers && root.screen ? Wallpapers.screenPaths[root.screen.name] : "") || Wallpapers.current;
+                            const cur = Wallpapers.forScreen(root.screen?.name ?? "") || Wallpapers.actualCurrent;
                             if (Images.isVideo(cur)) {
                                 const hifi = Wallpapers.thumbHifi(cur);
                                 return hifi !== "" ? hifi : Wallpapers.getThumbnailHifiPath(cur);
@@ -385,20 +397,20 @@ StyledWindow {
 
                     sourceItem: scaledWallpaperContainer
                     anchors.fill: parent
-                    hideSource: !GlobalConfig.overview.disableWallpaperBlur
+                    hideSource: !Config.overview.disableWallpaperBlur
                     visible: false
                 }
                 MultiEffect {
                     anchors.fill: parent
                     source: overviewWallpaperSource
                     autoPaddingEnabled: false
-                    maskEnabled: GlobalConfig.overview.disableWallpaperBlur
+                    maskEnabled: Config.overview.disableWallpaperBlur
                     maskSource: ShaderEffectSource {
                         sourceItem: maskContainer
                         hideSource: true
                     }
-                    blurEnabled: GlobalConfig.appearance.blur && (GlobalConfig.overview.enableOverviewBlur || !GlobalConfig.overview.disableWallpaperBlur)
-                    blurMax: GlobalConfig.overview.blurMax
+                    blurEnabled: GlobalConfig.appearance.blur && (Config.overview.enableOverviewBlur || !Config.overview.disableWallpaperBlur)
+                    blurMax: Config.overview.blurMax
                     blur: 1.0
                 }
             }
@@ -1162,7 +1174,7 @@ StyledWindow {
             deformMatrix: contextMenuBg.deformMatrix
         }
         BlurMask {
-            target: (visibilities.overview && !GlobalConfig.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
+            target: (visibilities.overview && !Config.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
             contentItem: root.contentItem
             blurOffsetTop: root.blurOffsetTop
             blurOffsetBottom: root.blurOffsetBottom
@@ -1202,14 +1214,14 @@ StyledWindow {
         screen: root.screen
         source: "bar"
         position: Config.bar.position
-        active: bar.visible && DockManager._shown("bar")
+        active: bar.visible && DockManager.isShown("bar")
     }
 
     DockEdgeAnchor {
         screen: root.screen
         source: "dockPanel"
         position: Config.dockPanel.position
-        active: DockManager._shown("dockPanel")
+        active: DockManager.isShown("dockPanel")
     }
 
     component DockEdgeAnchor: PanelWindow {

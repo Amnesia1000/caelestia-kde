@@ -14,14 +14,15 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    readonly property var placementRows: BarPlacements.iconRows
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
+    readonly property var placementRows: BarPlacements.iconRowsFor(monitorTarget.targetScreen)
     readonly property var statusRows: root.placementRows.filter(row => row.kind === "statusIcon")
     readonly property var barIconRows: root.placementRows.filter(row => row.kind !== "trayItem" && row.kind !== "statusIcon")
     readonly property var countedRows: TrayRegistry.entries.map(entry => ({
             state: entry.state
         })).concat(root.placementRows.filter(row => row.kind !== "trayItem"))
-    readonly property int onBarCount: root.countedRows.filter(row => row.state === "visible" || (!Config.bar.tray.compact && row.state === "collapsed")).length
-    readonly property int boxCount: Config.bar.tray.compact ? root.countedRows.filter(row => row.state === "collapsed").length : 0
+    readonly property int onBarCount: root.countedRows.filter(row => row.state === "visible" || (!root.cfg.tray.compact && row.state === "collapsed")).length
+    readonly property int boxCount: root.cfg.tray.compact ? root.countedRows.filter(row => row.state === "collapsed").length : 0
     readonly property int hiddenCount: root.countedRows.filter(row => row.state === "hidden").length
 
     property Component placementIcon: Component {
@@ -49,6 +50,7 @@ PageBase {
             TrayStateButton {
                 trayKey: ""
                 entryId: placementStateRow.modelData.id ?? ""
+                screenName: monitorTarget.targetScreen
                 allowForget: false
                 menuOnTop: placementStateRow.isLast
             }
@@ -64,6 +66,13 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.tray, root.cfg.popouts]
+        }
+
         SettingsSection {
             title: qsTr("Appearance")
             description: qsTr("Choose how the tray sits on the bar and how its icons look.")
@@ -71,10 +80,10 @@ PageBase {
             SelectRow {
                 label: qsTr("Tray style")
                 subtext: qsTr("Choose between the overflow box and expanding inline on the bar")
-                enabled: Config.bar.tray.compact
+                enabled: root.cfg.tray.compact
                 opacity: enabled ? 1.0 : 0.5
-                active: menuItems.find(item => item.value === Config.bar.tray.style) ?? menuItems[0]
-                reset: ({ node: GlobalConfig.bar.tray, setting: "style" })
+                active: menuItems.find(item => item.value === root.cfg.tray.style) ?? menuItems[0]
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.tray, setting: "style" })
                 menuItems: [
                     MenuItem {
                         text: qsTr("Modern")
@@ -88,40 +97,40 @@ PageBase {
                     }
                 ]
                 onSelected: item => {
-                    GlobalConfig.bar.tray.style = item.value;
+                    root.cfg.tray.style = item.value;
                 }
             }
 
             ToggleRow {
                 text: qsTr("Collapse extra icons into the box")
                 subtext: qsTr("Icons marked In box wait in the tray box. When off, every shown icon stays on the bar.")
-                reset: ({ node: GlobalConfig.bar.tray, setting: "compact" })
-                checked: Config.bar.tray.compact
-                onToggled: GlobalConfig.bar.tray.compact = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.tray, setting: "compact" })
+                checked: root.cfg.tray.compact
+                onToggled: root.cfg.tray.compact = checked
             }
 
             ToggleRow {
                 text: qsTr("Background")
                 subtext: qsTr("Draw a pill behind the tray box and its icons")
-                reset: ({ node: GlobalConfig.bar.tray, setting: "background" })
-                checked: Config.bar.tray.background
-                onToggled: GlobalConfig.bar.tray.background = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.tray, setting: "background" })
+                checked: root.cfg.tray.background
+                onToggled: root.cfg.tray.background = checked
             }
 
             ToggleRow {
                 text: qsTr("Recolor icons")
-                reset: ({ node: GlobalConfig.bar.tray, setting: "recolour" })
-                checked: Config.bar.tray.recolour
-                onToggled: GlobalConfig.bar.tray.recolour = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.tray, setting: "recolour" })
+                checked: root.cfg.tray.recolour
+                onToggled: root.cfg.tray.recolour = checked
             }
 
             ToggleRow {
                 text: qsTr("Popout on hover")
                 subtext: enabled ? qsTr("Show the tray overflow popout when hovering the arrow") : qsTr("Only available with the Modern tray style")
-                enabled: Config.bar.tray.compact && Config.bar.tray.style === "box"
-                reset: ({ node: GlobalConfig.bar.popouts, setting: "tray" })
-                checked: Config.bar.popouts.tray
-                onToggled: GlobalConfig.bar.popouts.tray = checked
+                enabled: root.cfg.tray.compact && root.cfg.tray.style === "box"
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.popouts, setting: "tray" })
+                checked: root.cfg.popouts.tray
+                onToggled: root.cfg.popouts.tray = checked
             }
         }
 
@@ -130,9 +139,9 @@ PageBase {
             description: qsTr("On bar shows the icon next to the tray. In box keeps it in the tray's overflow. Hidden removes it from the bar and box.")
 
             action: SectionAction {
-                visible: BarPlacements.trayIconsDirty
+                visible: BarPlacements.trayIconsDirtyFor(monitorTarget.targetScreen)
                 text: qsTr("Reset placement")
-                onClicked: BarPlacements.resetTrayIcons()
+                onClicked: BarPlacements.resetTrayIcons(monitorTarget.targetScreen)
             }
 
             StyledText {
@@ -176,7 +185,7 @@ PageBase {
                 allowToggle: false
                 trailingComponent: stateControl
 
-                onItemMoved: (from, to) => BarPlacements.moveTray(from, to)
+                onItemMoved: (from, to) => BarPlacements.moveTray(from, to, monitorTarget.targetScreen)
 
                 Component {
                     id: stateControl
@@ -197,7 +206,7 @@ PageBase {
                             label.fill: 0
                             enabled: stateRow.itemIndex > 0
                             accessibleName: qsTr("Move up")
-                            onClicked: BarPlacements.moveTrayIcon(stateRow.modelData.key, -1)
+                            onClicked: BarPlacements.moveTrayIcon(stateRow.modelData.key, -1, monitorTarget.targetScreen)
                         }
 
                         IconButton {
@@ -207,11 +216,12 @@ PageBase {
                             label.fill: 0
                             enabled: !stateRow.isLast
                             accessibleName: qsTr("Move down")
-                            onClicked: BarPlacements.moveTrayIcon(stateRow.modelData.key, 1)
+                            onClicked: BarPlacements.moveTrayIcon(stateRow.modelData.key, 1, monitorTarget.targetScreen)
                         }
 
                         TrayStateButton {
                             trayKey: stateRow.modelData.key ?? ""
+                            screenName: monitorTarget.targetScreen
                             menuOnTop: stateRow.isLast
                         }
                     }

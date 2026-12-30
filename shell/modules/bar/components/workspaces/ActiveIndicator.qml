@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.components.effects
 import qs.services
@@ -13,6 +14,13 @@ StyledRect {
     required property var workspaces
     required property Item mask
     property string screenName: ""
+    property bool animateOnLoad: false
+    property bool introShown: true
+    readonly property bool animEnabled: Tokens.anim.durations.expressiveDefaultSpatial > 0
+    property bool introEntered: !root.animateOnLoad || !root.animEnabled
+    property real introAlongScale: root.introEntered ? 1 : 0.3
+    property real introCrossScale: root.introEntered ? 1 : 0.7
+    property real introOpacity: root.introEntered ? 1 : 0
 
     readonly property int currentWsIdx: workspaces.findIndex(p => p?.ws === activeWsId)
 
@@ -24,7 +32,7 @@ StyledRect {
     readonly property int offsetAmt: rawScale < 0.8 ? 1 : 0
 
     property var currentItem: workspaces[currentWsIdx] ?? null
-    property real rawSwipeOffset: Kwin.swipeOffsetByOutput?.[screenName] ?? Kwin.swipeOffset ?? 0.0
+    property real rawSwipeOffset: DesktopPort.workspaces.swipeOffsetByOutput?.[screenName] ?? DesktopPort.workspaces.swipeOffset ?? 0.0
     property bool isSwiping: false
     property real basePos: currentItem ? (isHorizontal ? currentItem.x : currentItem.y) : 0
     property real baseSize: currentItem ? (currentItem as Workspace).size : 0
@@ -71,6 +79,13 @@ StyledRect {
     property int cWs
     property int lastWs
 
+    function tryStartIntro(): void {
+        if (root.introEntered || !root.introShown)
+            return;
+        root.introEntered = true;
+    }
+
+    onIntroShownChanged: root.tryStartIntro()
     onCurrentWsIdxChanged: {
         lastWs = cWs;
         cWs = currentWsIdx;
@@ -83,8 +98,19 @@ StyledRect {
             swipeSettleTimer.restart();
         }
     }
+    Component.onCompleted: {
+        if (root.animateOnLoad && root.introShown && !root.introEntered)
+            Qt.callLater(root.tryStartIntro);
+    }
 
     clip: true
+    opacity: root.introOpacity
+    transform: Scale {
+        origin.x: root.width / 2
+        origin.y: root.height / 2
+        xScale: root.isHorizontal ? root.introAlongScale : root.introCrossScale
+        yScale: root.isHorizontal ? root.introCrossScale : root.introAlongScale
+    }
     anchors.horizontalCenter: isHorizontal ? undefined : parent.horizontalCenter
     anchors.verticalCenter: isHorizontal ? parent.verticalCenter : undefined
 
@@ -163,6 +189,30 @@ StyledRect {
         enabled: !root.Config.bar.workspaces.activeTrail && !root.isSwiping
 
         EAnim {}
+    }
+
+    Behavior on introAlongScale {
+        enabled: root.animEnabled
+
+        Anim {
+            type: Anim.SlowSpatial
+        }
+    }
+
+    Behavior on introCrossScale {
+        enabled: root.animEnabled
+
+        Anim {
+            type: Anim.DefaultSpatial
+        }
+    }
+
+    Behavior on introOpacity {
+        enabled: root.animEnabled
+
+        Anim {
+            type: Anim.DefaultEffects
+        }
     }
 
     component EAnim: Anim {

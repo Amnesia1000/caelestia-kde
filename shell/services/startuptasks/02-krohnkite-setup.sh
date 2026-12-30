@@ -73,5 +73,5 @@ kwriteconfig6 --file kwinrc --group Script-krohnkite --key floatingLayoutOrder 2
 
 echo "StartupTasks: Updated Krohnkite exceptions, configured layouts and shortcuts"
 
-# Return 1 to indicate KWin reconfigure is needed
-exit 1
+# Return 3 to indicate KWin reconfigure is needed
+exit 3

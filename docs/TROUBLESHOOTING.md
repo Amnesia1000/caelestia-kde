@@ -11,6 +11,7 @@ Known failure modes, how to confirm the cause, and the command that repairs it.
    2. [The NVIDIA GPU Stays Awake on a Hybrid Laptop](#324-the-nvidia-gpu-stays-awake-on-a-hybrid-laptop)
    3. [app2unit Warns About an Invalid Slice Choice](#325-app2unit-warns-about-an-invalid-slice-choice)
    4. [Rounded Window Corners Stop After a KDE Update](#326-rounded-window-corners-stop-after-a-kde-update)
+   5. [Wayland Animations Stutter After Idling on NVIDIA](#327-wayland-animations-stutter-after-idling-on-nvidia)
 4. [Runtime Issues: Lock Screen](#4-runtime-issues-lock-screen)
 5. [Configuration Issues](#5-configuration-issues)
 6. [Network & Proxy Issues](#6-network--proxy-issues)
@@ -931,6 +932,87 @@ Nexus → Theme & Effects → Rounded window corners turns it off and on, Corner
 sets the window radius, and changing the color scheme updates the active outline
 (`m3primary`) and inactive outline (`m3outlineVariant`) live.
 
+### 3.27 Wayland Animations Stutter After Idling on NVIDIA
+
+Window minimize/restore, dock pop-ups, or shell animations drop frames sharply when
+triggered after the desktop has been idle for a few seconds, then turn smooth again
+once activity continues.
+
+**Cause:** on NVIDIA's open kernel modules (`nvidia-open`, where GSP firmware cannot be
+disabled), aggressive power management drops the core clock down to ~210–465 MHz
+(`P4`/`P5`/`P8`) during light desktop activity. Short Wayland animations (especially at
+high refresh rates such as 144–165 Hz) finish before the GSP ramps clocks back up.
+
+**Confirm:** check whether the GPU is sitting at a very low graphics clock while idle
+and test raising the minimum floor temporarily:
+
+```bash
+nvidia-smi --query-gpu=pstate,clocks.gr,clocks.mem,power.draw --format=csv
+MAX_CLK=$(nvidia-smi --query-gpu=clocks.max.graphics --format=csv,noheader,nounits | head -n1)
+sudo nvidia-smi --lock-gpu-clocks=900,"$MAX_CLK"
+```
+
+If animations immediately smooth out (while memory clock can still drop to idle levels
+in `P5`/`P8`), GSP idle downclocking is the culprit.
+
+**Persist across reboots and sleep/hibernate:** clock locks reset on reboot and after
+suspend/hibernate resume. Enable `nvidia-persistenced` and add two small `systemd`
+oneshot units (replace `<MAX_CLK>` with the value reported above, or tune `900` down
+to `700–850` if your card stays smooth there):
+
+```bash
+sudo systemctl enable --now nvidia-persistenced.service
+```
+
+`/etc/systemd/system/nvidia-min-clock.service`:
+
+```ini
+[Unit]
+Description=Set NVIDIA minimum graphics clock to prevent GSP Wayland stutter
+After=nvidia-persistenced.service multi-user.target
+Wants=nvidia-persistenced.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/nvidia-smi --lock-gpu-clocks=900,<MAX_CLK>
+ExecStop=/usr/bin/nvidia-smi --reset-gpu-clocks
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`/etc/systemd/system/nvidia-min-clock-resume.service`:
+
+```ini
+[Unit]
+Description=Re-apply NVIDIA minimum graphics clock after suspend or hibernate
+After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target nvidia-resume.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nvidia-smi --lock-gpu-clocks=900,<MAX_CLK>
+
+[Install]
+WantedBy=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+```
+
+Enable both units:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now nvidia-min-clock.service
+sudo systemctl enable nvidia-min-clock-resume.service
+```
+
+**To revert:**
+
+```bash
+sudo systemctl disable --now nvidia-min-clock.service nvidia-min-clock-resume.service
+sudo rm -f /etc/systemd/system/nvidia-min-clock.service /etc/systemd/system/nvidia-min-clock-resume.service
+sudo systemctl daemon-reload
+```
+
 ## 4. Runtime Issues: Lock Screen
 
 ### 4.1 Lock Screen Greeter Diagnostic
@@ -1628,7 +1710,7 @@ all depends on what the artifact is for:
 
 | Artifact | No published checksum | On mismatch |
 |---|---|---|
-| Prebuilt shell tarball (`08-build-shell.sh`, extracted over `$HOME`) | Warns and extracts | Builds the shell locally instead |
+| Prebuilt shell tarball (`08-build-shell.sh`, installed over `$HOME`) | Warns and extracts | Builds the shell locally instead |
 | Prebuilt installer binary (executed straight away) | Compiles the installer locally instead | Same |
 | Prebuilt CAVA SDK (unpacked into `/usr` as root) | Warns and unpacks | Not unpacked; `libcava` comes from the repositories instead |
 
@@ -1697,7 +1779,7 @@ If the `.knsv` archive is corrupted or konsave can't be installed:
 
 ### 9.4 Shell RC Files Not Cleaned
 
-The uninstaller uses state files (`shellrc/bashrc.state`, etc.) to determine whether to restore or remove shell config files. If these are missing (older installer version), a fallback `sed` cleanup removes `QML2_IMPORT_PATH` and `CAELESTIA_LIB_DIR` lines.
+The uninstaller uses state files (`shellrc/bashrc.state`, etc.) to determine whether to restore or remove shell config files. If these are missing (older installer version), a fallback `sed` cleanup removes `QML2_IMPORT_PATH` and `CAELESTIA_LIB_DIR` lines. When a `[caelestia state]` backup is selected, the rc files are still taken from the pre-install snapshot, not from the themed one.
 
 ### 9.5 The Login Shell Is Not Changed Back
 
@@ -1737,6 +1819,8 @@ user's own:
   `stolen-screen-edges.json` are removed: they are crash recovery that only the
   running shell can act on, and with the shell gone they would strand the KDE
   shortcuts it took.
+- System files still owned by an installed package, including package-provided `/usr`
+  trees and files. The package manager remains responsible for removing them.
 - `~/.config/caelestia-update/` and `~/.cache/caelestia-update-repo`: the updater's
   checkout and cache. Remove them yourself with the command in [10.1](#101-fixing-caelestia-updater-recommended).
 

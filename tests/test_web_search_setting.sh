@@ -9,19 +9,21 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WEB_SEARCH="$REPO_ROOT/shell/services/WebSearch.qml"
 SEARCH="$REPO_ROOT/shell/services/Search.qml"
 BRIDGE_CPP="$REPO_ROOT/shell/plugin/src/Caelestia/Services/krunnerbridge.cpp"
+SETTINGS_BACKEND="$REPO_ROOT/shell/plugin/src/Caelestia/Port/desktopsettingsbackend.cpp"
 APP_LIST="$REPO_ROOT/shell/modules/launcher/AppList.qml"
 KRUNNER_ITEM="$REPO_ROOT/shell/modules/launcher/items/KRunnerItem.qml"
 APPS_PAGE="$REPO_ROOT/shell/modules/nexus/pages/AppsPage.qml"
 
 test_engine_is_stored_the_way_kio_reads_it() {
-    local service
+    local service backend
     service="$(cat "$WEB_SEARCH")"
+    backend="$(cat "$SETTINGS_BACKEND")"
 
     # kuriikwsfilter resolves DefaultWebShortcut with findByDesktopName, so the value
     # has to be the provider's file name — not one of the aliases users can type.
-    assert_contains "$service" 'kwriteconfig6", "--file", "kuriikwsfilterrc"' \
+    assert_contains "$backend" 'QStringLiteral("kuriikwsfilterrc")' \
         "the choice must land in the file KIO reads"
-    assert_contains "$service" '"--key", "DefaultWebShortcut"' "the key is KDE's own"
+    assert_contains "$backend" 'QStringLiteral("DefaultWebShortcut")' "the key is KDE's own"
     assert_contains "$service" 'path.slice(path.lastIndexOf("/") + 1, -".desktop".length)' \
         "a provider must be identified by its desktop file name"
     assert_not_contains "$service" 'Keys=' \
@@ -31,13 +33,16 @@ test_engine_is_stored_the_way_kio_reads_it() {
 }
 
 test_switching_engine_notifies_the_processes_that_cache_it() {
-    local service
+    local service backend
     service="$(cat "$WEB_SEARCH")"
+    backend="$(cat "$SETTINGS_BACKEND")"
 
     # KRunner and the other KIO clients keep the provider list in memory, so writing
     # the file alone is not enough; the settings module broadcasts this signal too.
-    assert_contains "$service" 'org.kde.KUriFilterPlugin.configure' \
+    assert_contains "$backend" 'QStringLiteral("org.kde.KUriFilterPlugin")' \
         "the choice must be announced on the bus"
+    assert_contains "$backend" 'QStringLiteral("configure")' \
+        "using KUriFilter's reconfigure signal"
     assert_contains "$service" 'Search.reloadConfiguration()' \
         "the in-process runner manager must be told to re-read its config"
     assert_contains "$(cat "$SEARCH")" 'function reloadConfiguration(): void' \
@@ -50,9 +55,12 @@ test_startup_read_does_not_undo_a_choice() {
     local service
     service="$(cat "$WEB_SEARCH")"
 
-    assert_contains "$service" 'if (!root._userPicked)' \
-        "the read must not overwrite an engine the user already picked"
-    assert_contains "$service" 'root._userPicked = true' "picking must be recorded before writing"
+    # The desktop settings port owns the value synchronously; caelestia-port-test
+    # drives its contract, so only the absence of an async startup read is pinned.
+    assert_not_contains "$service" 'readProcess' \
+        "no asynchronous startup read can race the user's choice"
+    assert_not_contains "$service" '_userPicked' \
+        "the port owns the value, so no local race flag is needed"
 }
 
 test_query_is_substituted_into_the_provider_template() {

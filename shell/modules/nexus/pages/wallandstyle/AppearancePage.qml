@@ -7,6 +7,7 @@ import Quickshell.Io
 import Caelestia
 import Caelestia.Components
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -73,19 +74,9 @@ PageBase {
         SettingsSection {
             id: bbdxContainer
 
-            property bool isBbdxEnabled: false
+            readonly property bool isBbdxEnabled: DesktopPort.compositor.betterBlurDxEnabled
 
             title: qsTr("Theme")
-
-            Process {
-                id: bbdxCheck
-
-                command: ["bash", "-c", "kreadconfig6 --file kwinrc --group Plugins --key better_blur_dxEnabled"]
-                running: true
-                stdout: StdioCollector {
-                    onStreamFinished: bbdxContainer.isBbdxEnabled = text.trim() === "true"
-                }
-            }
 
             Process {
                 id: bbdxFixProcess
@@ -266,13 +257,11 @@ PageBase {
                 onMoved: v => GlobalConfig.appearance.rounding.scale = v
             }
 
-            ToggleRow {
-                reset: ({ node: GlobalConfig.appearance, setting: "windowRounding" })
-                text: qsTr("Rounded window corners")
-                subtext: !WindowRounding.available ? qsTr("The rounded corners effect is not installed") : WindowRounding.failed ? qsTr("The rounded corners effect could not be loaded") : qsTr("Round the corners of application windows")
-                checked: WindowRounding.available && GlobalConfig.appearance.windowRounding
-                enabled: WindowRounding.available
-                onToggled: GlobalConfig.appearance.windowRounding = checked
+            NavRow {
+                icon: "rounded_corner"
+                label: qsTr("Window Corners")
+                status: !WindowRounding.available ? qsTr("The rounded corners effect is not installed") : WindowRounding.failed ? qsTr("The rounded corners effect could not be loaded") : GlobalConfig.appearance.windowRounding ? qsTr("Enabled") : qsTr("Disabled")
+                onClicked: root.nState.openSubPage("windowCorners")
             }
 
             StepperRow {

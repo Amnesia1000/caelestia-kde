@@ -70,7 +70,7 @@ LazyListView {
             opacity: LazyListView.removing || LazyListView.adding ? 0 : 1
             scale: LazyListView.removing || LazyListView.adding ? 0.7 : 1
 
-            cursorShape: notifInner.body?.hoveredLink ? Qt.PointingHandCursor : pressed ? Qt.ClosedHandCursor : GlobalConfig.notifs.actionOnClick ? Qt.PointingHandCursor : undefined
+            cursorShape: notifInner.body?.hoveredLink ? Qt.PointingHandCursor : pressed ? Qt.ClosedHandCursor : Config.notifs.actionOnClick ? Qt.PointingHandCursor : undefined
             preventStealingDrag: true
             allowExpandGesture: false
             enabled: root.expanded && !(modelData?.closed ?? true)
@@ -79,7 +79,7 @@ LazyListView {
             onExpandRequested: expanded => root.requestToggleExpand(expanded)
             onCloseRequested: modelData?.close()
             onActivateRequested: {
-                if (GlobalConfig.notifs.actionOnClick && !notifInner.body?.hoveredLink && modelData?.activate() && !Visibilities.sidebarPinned)
+                if (Config.notifs.actionOnClick && !notifInner.body?.hoveredLink && modelData?.activate() && !Visibilities.sidebarPinned)
                     root.visibilities.sidebar = false;
             }
 

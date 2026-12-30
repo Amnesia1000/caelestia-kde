@@ -14,6 +14,11 @@ CLIP_WRAPPER="$REPO_ROOT/shell/modules/bar/popouts/ClipWrapper.qml"
 DOCK_ITEM="$REPO_ROOT/shell/components/widgets/DockItem.qml"
 DOCK_MANAGER="$REPO_ROOT/shell/services/DockManager.qml"
 DOCK_TILES="$REPO_ROOT/shell/services/DockTiles.js"
+DOCK_STATE="$REPO_ROOT/shell/services/DockState.js"
+DOCK_GEOMETRY="$REPO_ROOT/shell/services/DockGeometry.js"
+DOCK_HOVER_JS="$REPO_ROOT/shell/services/DockHover.js"
+DOCK_LIST="$REPO_ROOT/shell/components/widgets/DockListView.qml"
+export DOCK_STATE
 WINICONS="$REPO_ROOT/shell/services/WinIcons.qml"
 BAR_DOCK="$REPO_ROOT/shell/modules/bar/components/Dock.qml"
 DOCK_HOVER="$REPO_ROOT/shell/modules/bar/popouts/DockHover.qml"
@@ -23,6 +28,14 @@ NEXUS_APP_INFO="$REPO_ROOT/shell/modules/nexus/pages/apps/AppInfo.qml"
 DESKTOP_MENU="$REPO_ROOT/shell/modules/background/DesktopIconContextMenu.qml"
 
 check_tiles() { check_js "$1" "$DOCK_TILES" DockTiles "$2"; }
+
+dock_state_loader() {
+    cat <<'EOF'
+const stateSrc = fs.readFileSync(process.env.DOCK_STATE, "utf8").replace(/^\.pragma library$/m, "");
+const stateKeys = [...stateSrc.matchAll(/^(?:function|var) (\w+)/gm)].map(m => m[1]);
+globalThis.DockState = new Function(stateSrc + "\nreturn {" + stateKeys.join(",") + "};")();
+EOF
+}
 
 have_node() {
     command -v node >/dev/null 2>&1
@@ -106,6 +119,28 @@ test_dock_item_magnification_uses_fast_spatial_motion_token() {
         "dock item magnification must never use literal durations"
 }
 
+test_dock_model_sync_skips_missing_rows() {
+    local manager item indicator
+    manager="$(cat "$DOCK_MANAGER")"
+    item="$(cat "$DOCK_ITEM")"
+    indicator="$(awk '/id: indicatorList/{flag=1} flag{print} flag && /Behavior on width/{exit}' "$DOCK_ITEM")"
+
+    assert_contains "$manager" 'if (!model || index < 0 || index >= model.count)' \
+        "dock model sync must bounds-check model rows before calling get()"
+    assert_contains "$manager" 'const seen = new Set();' \
+        "dock model sync must deduplicate tile ids before syncing the ListModel"
+    assert_contains "$manager" 'if (i >= model.count)' \
+        "dock reorder must stop when the model is shorter than the tile list"
+    assert_contains "$item" 'duration: Math.max(0, Math.min(root.index, 20) * root.startupStagger)' \
+        "dock startup stagger must not pass a negative pause duration"
+    assert_contains "$indicator" 'readonly property real barLength: root ?' \
+        "dock indicator metrics must guard against a torn-down root item"
+    assert_contains "$indicator" 'if (!root)' \
+        "dock indicator geometry must tolerate a delegate whose item is already gone"
+    assert_contains "$indicator" 'radius: root?.indicatorStyle === "bar"' \
+        "dock indicator radius must guard against a torn-down root item"
+}
+
 test_dock_item_badges_query_by_app_class_with_id_fallback() {
     local item
     item="$(cat "$DOCK_ITEM")"
@@ -114,12 +149,151 @@ test_dock_item_badges_query_by_app_class_with_id_fallback() {
         "dock item badges must query by appClass before per-window id to resolve launcher entry"
 }
 
+test_dock_state_chooses_active_screen_and_activation_tile() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_js "active screen prefers cursor, then focused screen, then the first screen" "$DOCK_STATE" DockState '
+const screens = ["DP-1", "HDMI-1"];
+assert.strictEqual(DockState.activeScreen(screens, "HDMI-1", "DP-1"), "HDMI-1");
+assert.strictEqual(DockState.activeScreen(screens, "missing", "DP-1"), "DP-1");
+assert.strictEqual(DockState.activeScreen(screens, "", ""), "DP-1");
+assert.strictEqual(DockState.activeScreen([], "", ""), "");
+assert.strictEqual(DockState.tileAtIndex([{id: "a"}, {id: "b"}], 1).id, "b");
+assert.strictEqual(DockState.tileAtIndex([{id: "a"}], 2), null);
+'
+}
+
+test_activate_index_uses_the_active_screens_dock() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    local loader
+    loader="$(dock_state_loader)"
+    check_qml_function "Mod+1..9 selects the tile on the active screen, not the primary one" \
+        "$DOCK_MANAGER" activateIndex "$loader"'
+globalThis.root = {
+    configuredDock: "bar",
+    _activeScreen: () => "HDMI-1",
+    _key: (screen, source) => source + "|" + screen
+};
+globalThis._screens = {
+    "bar|DP-1": { tiles: [{id: "primary"}] },
+    "bar|HDMI-1": { tiles: [{id: "first"}, {id: "second"}] }
+};
+let activated = null;
+globalThis.activate = tile => { activated = tile; };
+activateIndex(1);
+assert.strictEqual(activated.id, "second");
+'
+}
+
+test_dock_state_reorder_pin_and_launch_are_pure_transitions() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_js "reorder, pinning and launch expiry are pure state transitions" "$DOCK_STATE" DockState '
+const tiles = [
+    {id: "a", isPinned: true},
+    {id: "b", isPinned: false},
+    {id: "c", isPinned: true}
+];
+const moved = DockState.reorderMove(tiles, 0, 2);
+assert.deepStrictEqual(moved.map(t => t.id), ["b", "c", "a"]);
+assert.deepStrictEqual(DockState.pinnedIds(moved), ["c", "a"]);
+assert.strictEqual(DockState.orderChanged(["a", "c"], DockState.pinnedIds(moved)), true);
+assert.strictEqual(DockState.orderChanged(["a", "c"], ["a", "c"]), false);
+assert.strictEqual(DockState.reorderMove(tiles, 0, 0), null);
+assert.strictEqual(DockState.reorderMove(tiles, 0, 9), null);
+
+const matches = (pattern, id) => pattern === id || pattern.replace(".desktop", "") === id.replace(".desktop", "");
+assert.strictEqual(DockState.isPinned(["a.desktop"], "a", matches), true);
+assert.deepStrictEqual(DockState.pin(["a.desktop"], "b.desktop", matches), ["a.desktop", "b.desktop"]);
+assert.deepStrictEqual(DockState.unpin(["a.desktop", "b.desktop"], "a", matches), ["b.desktop"]);
+
+const launched = DockState.trackLaunch({}, {}, "app", 1000);
+assert.strictEqual(launched.launching.app, true);
+assert.strictEqual(launched.timestamps.app, 1000);
+const expired = DockState.expireLaunching(launched.launching, launched.timestamps, 17000, 15000);
+assert.strictEqual(expired.changed, true);
+assert.strictEqual(expired.launching.app, undefined);
+assert.strictEqual(expired.timestamps.app, undefined);
+'
+}
+
+test_dock_geometry_clamps_scroll_and_builds_minimize_rects() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_js "scroll clamping and minimize rectangles are pure geometry" "$DOCK_GEOMETRY" DockGeometry '
+assert.strictEqual(DockGeometry.maxScroll(100, 80, 40), 60);
+assert.strictEqual(DockGeometry.maxScroll(20, 80, 100), 0);
+assert.strictEqual(DockGeometry.primaryDelta({x: 1, y: 2}, false), 2);
+assert.strictEqual(DockGeometry.primaryDelta({x: 1, y: 2}, true), 2);
+assert.strictEqual(DockGeometry.pixelScrollTarget(100, 20, 90), 80);
+assert.strictEqual(DockGeometry.wheelScrollTarget(0, -120, 56, 100), 56);
+
+const view = {
+    contentX: 100, contentY: 0,
+    contentWidth: 500, contentHeight: 100,
+    width: 100, height: 100
+};
+const anim = {
+    running: false, from: 0, to: 0, starts: 0, stops: 0,
+    start() { this.starts++; this.running = true; },
+    stop() { this.stops++; this.running = false; }
+};
+assert.strictEqual(DockGeometry.scrollByWheel(view, anim, true, 500, 56, {x: 0, y: -120}, {x: 0, y: 0}), false);
+assert.strictEqual(anim.from, 100);
+assert.strictEqual(anim.to, 156);
+assert.strictEqual(anim.starts, 1);
+assert.strictEqual(anim.stops, 1);
+assert.strictEqual(view.contentX, 100);
+assert.strictEqual(DockGeometry.scrollByWheel(view, anim, true, 500, 56, {x: 0, y: -120}, {x: 0, y: 0}), false);
+assert.strictEqual(anim.to, 212);
+assert.strictEqual(DockGeometry.scrollByWheel(view, anim, true, 500, 56, {x: 0, y: 0}, {x: 60, y: 0}), true);
+assert.strictEqual(view.contentX, 40);
+assert.strictEqual(anim.running, false);
+assert.strictEqual(DockGeometry.scrollByWheel(view, anim, true, 500, 56, {x: 0, y: 0}, {x: 0, y: 0}), false);
+assert.strictEqual(DockGeometry.scrollByWheel(view, anim, false, 100, 56, {x: 0, y: -120}, {x: 0, y: 0}), false);
+assert.strictEqual(view.contentY, 0);
+
+view.contentX = 450;
+DockGeometry.clampScroll(view, true, 500);
+assert.strictEqual(view.contentX, 400);
+view.contentX = 120;
+DockGeometry.clampScroll(view, true, 500);
+assert.strictEqual(view.contentX, 120);
+
+const layout = {
+    itemSize: 48,
+    spacing: 8,
+    scrolled: 0,
+    span: 200,
+    isHorizontal: true,
+    originX: 100,
+    originY: 10,
+    winWidth: 800,
+    winHeight: 600
+};
+assert.deepStrictEqual(DockGeometry.minimizeRect(0, {...layout, position: "bottom", edgeAnchor: false}),
+    {x: 100, y: 10, w: 48, h: 590});
+assert.deepStrictEqual(DockGeometry.minimizeRect(0, {...layout, position: "top", edgeAnchor: false}),
+    {x: 100, y: 0, w: 48, h: 58});
+assert.deepStrictEqual(DockGeometry.minimizeRect(0, {...layout, position: "left", edgeAnchor: false}),
+    {x: 0, y: 10, w: 148, h: 48});
+assert.deepStrictEqual(DockGeometry.minimizeRect(0, {...layout, position: "right", edgeAnchor: false}),
+    {x: 100, y: 10, w: 700, h: 48});
+assert.deepStrictEqual(DockGeometry.minimizeRect(0, {...layout, position: "right", edgeAnchor: true}),
+    {x: 0, y: 10, w: 1, h: 48});
+assert.deepStrictEqual(DockGeometry.minimizeRect(2, {...layout, scrolled: 100, position: "bottom", edgeAnchor: false}),
+    {x: 112, y: 10, w: 48, h: 590});
+'
+}
+
 test_dock_manager_exposes_one_record_per_screen() {
-    local manager bar_dock wrapper item
+    local manager bar_dock wrapper item dock_list
     manager="$(cat "$DOCK_MANAGER")"
     bar_dock="$(cat "$BAR_DOCK")"
     wrapper="$(cat "$DOCK_WRAPPER")"
     item="$(cat "$DOCK_ITEM")"
+    dock_list="$(cat "$DOCK_LIST")"
 
     assert_contains "$manager" 'pragma Singleton' \
         "DockManager must be a singleton service"
@@ -127,6 +301,10 @@ test_dock_manager_exposes_one_record_per_screen() {
         "the dock must answer with one record per screen and dock"
     assert_contains "$manager" 'readonly property bool reordering:' \
         "a reorder session must be readable as one flag"
+    assert_contains "$manager" 'function isShown(source: string): bool' \
+        "visibility must be asked through the module, not an underscore hook"
+    assert_not_contains "$manager" 'function _shown(' \
+        "the old private-shaped visibility hook must be gone"
     assert_not_contains "$manager" 'function modelFor(' \
         "the per-fact accessors must be gone"
     assert_not_contains "$manager" 'modelUpdateTrigger' \
@@ -138,12 +316,18 @@ test_dock_manager_exposes_one_record_per_screen() {
     assert_not_contains "$item" '.tiles[index]' \
         "the delegate must not read the tile at its index"
 
-    assert_contains "$bar_dock" 'DockItem {' \
-        "bar dock must delegate tile rendering to shared DockItem component"
-    assert_contains "$bar_dock" 'model: DockManager.dock(root.screenName, "bar").model' \
-        "bar dock must read the bar record of its screen"
-    assert_contains "$wrapper" 'model: DockManager.dock(root.screen.name, "dockPanel").model' \
-        "dock panel must read the panel record of its screen"
+    assert_contains "$bar_dock" 'DockListView {' \
+        "bar dock must delegate list mechanics to the shared DockListView component"
+    assert_contains "$wrapper" 'DockListView {' \
+        "dock panel must use the shared DockListView component"
+    assert_contains "$dock_list" 'DockItem {' \
+        "the shared list must render shared DockItem tiles"
+    assert_contains "$dock_list" 'model: DockManager.dock(root.screenName, root.source).model' \
+        "the shared list must read the record for its screen and dock"
+    assert_contains "$bar_dock" 'source: "bar"' \
+        "bar dock must name its own record source"
+    assert_contains "$wrapper" 'source: "dockPanel"' \
+        "dock panel must name its own record source"
     assert_not_contains "$bar_dock" 'activeIndicators: Config.bar.dock' \
         "bar dock must not reference obsolete Config.bar.dock properties"
 }
@@ -245,6 +429,33 @@ const pinnedFirst = DockTiles.build(Object.assign({}, base, { toplevels: wins, g
 assert.deepStrictEqual(pinnedFirst.tiles.map(t => t.id), ["a.desktop", "a#w2"]);
 const ungrouped = DockTiles.build(Object.assign({}, base, { toplevels: wins, grouping: "ungrouped" }));
 assert.deepStrictEqual(ungrouped.tiles.map(t => t.id), ["a.desktop", "a#w1", "a#w2"]);'
+}
+
+test_grouping_obeys_the_injected_matcher() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_tiles "windows join a tile only when the injected matcher says so" '
+const pinned = [{ id: "firefox.desktop" }];
+const base = {
+    pinned: pinned,
+    toplevels: [
+        { class: "firefox", address: "w1", pid: 1 },
+        { class: "firefox-esr", address: "w2", pid: 2 }
+    ],
+    grouping: "combined",
+    previous: [],
+    launching: {},
+    resolve: c => ({ entry: null, iconName: c })
+};
+const joined = DockTiles.build(Object.assign({}, base, {
+    matches: (cls, tile) => cls === "firefox" || (cls === "firefox-esr" && tile.id === "firefox.desktop")
+}));
+assert.strictEqual(joined.tiles.length, 1);
+assert.strictEqual(joined.tiles[0].toplevels.length, 2);
+const apart = DockTiles.build(Object.assign({}, base, {
+    matches: (cls, tile) => cls === tile.id.replace(".desktop", "")
+}));
+assert.deepStrictEqual(apart.tiles.map(t => t.id), ["firefox.desktop", "firefox-esr"]);'
 }
 
 test_launching_and_focus_are_snapshotted_on_the_tile() {
@@ -349,13 +560,24 @@ test_dock_item_does_not_dismiss_preview_on_icon_exit() {
 }
 
 test_dock_launcher_tile_adapts_to_vertical_bar() {
-    local dock
+    local dock dock_list
     dock="$(cat "$REPO_ROOT/shell/modules/bar/components/Dock.qml")"
+    dock_list="$(cat "$DOCK_LIST")"
 
-    assert_contains "$dock" 'width: root.bar.isHorizontal ? (root.launcherShown ? container.itemSize + root.spacing : 0) : container.itemSize' \
-        "dock launcher tile width must collapse only on horizontal bars"
-    assert_contains "$dock" 'height: root.bar.isHorizontal ? container.itemSize : (root.launcherShown ? container.itemSize + root.spacing : 0)' \
-        "dock launcher tile height must collapse when hidden and include spacing when shown on vertical bars"
+    assert_contains "$dock_list" 'columns: root.isHorizontal ? 9999 : 1' \
+        "dock grid must arrange items in a row horizontally and a column vertically"
+    assert_contains "$dock_list" 'active: root.launcherVisible && root.launcherInGrid' \
+        "dock launcher tile loader must unload when hidden so Grid removes its slot and spacing"
+    assert_contains "$dock_list" 'width: active ? root.itemSize : 0' \
+        "dock launcher tile loader must reserve itemSize width inside Grid"
+    assert_contains "$dock_list" 'height: active ? root.itemSize : 0' \
+        "dock launcher tile loader must reserve itemSize height inside Grid"
+    assert_contains "$dock" 'launcherComponent: launcherTile' \
+        "bar dock must supply its launcher tile to the shared list"
+    assert_contains "$dock" 'implicitWidth: container.itemSize' \
+        "dock launcher tile must expose implicitWidth for Loader sizing"
+    assert_contains "$dock" 'implicitHeight: container.itemSize' \
+        "dock launcher tile must expose implicitHeight for Loader sizing"
 }
 
 # A dock lists the windows of its own monitor unless allMonitors is on, and while
@@ -366,16 +588,20 @@ test_all_monitors_decides_which_windows_a_dock_lists() {
     check_qml_function "all monitors widens the list, and current desktop still applies per monitor" \
         "$DOCK_MANAGER" _selectToplevels '
 const activeByOutput = {"DP-1": 1, "HDMI-1": 2};
-globalThis.Kwin = {
-    activeWorkspaceFor: name => activeByOutput[name] || 1,
-    isWindowOnWorkspace: (win, ws) => win.workspace === ws,
-    filterWindows: (list, ws, screenName, includeAll) => list.filter(w => {
-        if (ws !== undefined && ws !== null && !globalThis.Kwin.isWindowOnWorkspace(w, ws, includeAll))
-            return false;
-        if (screenName && w.output && w.output !== screenName)
-            return false;
-        return true;
-    })
+globalThis.DesktopPort = {
+    workspaces: {
+        activeWorkspaceFor: name => activeByOutput[name] || 1
+    },
+    windows: {
+        isWindowOnWorkspace: (win, ws) => win.workspace === ws,
+        filterWindows: (list, ws, screenName, includeAll) => list.filter(w => {
+            if (ws !== undefined && ws !== null && !globalThis.DesktopPort.windows.isWindowOnWorkspace(w, ws, includeAll))
+                return false;
+            if (screenName && w.output && w.output !== screenName)
+                return false;
+            return true;
+        })
+    }
 };
 const ids = wins => wins.map(w => w.id).join(",");
 const windows = [
@@ -419,6 +645,228 @@ test_all_monitors_defaults_off_for_both_docks() {
         "toggling the bar dock's allMonitors must schedule a rebuild"
     assert_contains "$manager" 'GlobalConfig.dockPanel.allMonitors' \
         "toggling the dock panel's allMonitors must schedule a rebuild"
+}
+
+test_label_opened_only_wiring_and_relayout() {
+    local item bar_dock dock_wrapper dock_list panel_page bar_cfg dock_cfg
+    item="$(cat "$REPO_ROOT/shell/components/widgets/DockItem.qml")"
+    bar_dock="$(cat "$REPO_ROOT/shell/modules/bar/components/Dock.qml")"
+    dock_wrapper="$(cat "$REPO_ROOT/shell/modules/dock/DockWrapper.qml")"
+    dock_list="$(cat "$DOCK_LIST")"
+    panel_page="$(cat "$REPO_ROOT/shell/modules/nexus/pages/panels/DockPanel.qml")"
+    bar_cfg="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Config/barconfig.hpp")"
+    dock_cfg="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Config/dockconfig.hpp")"
+
+    assert_contains "$bar_cfg" 'CONFIG_PROPERTY(bool, labelOpenedOnly, true)' \
+        "bar.dock.labelOpenedOnly defaults on"
+    assert_contains "$dock_cfg" 'CONFIG_PROPERTY(bool, labelOpenedOnly, true)' \
+        "dockPanel.labelOpenedOnly defaults on"
+    assert_contains "$bar_dock" 'configNode: Config.bar.dock' \
+        "bar dock must pass its config node to the shared list"
+    assert_contains "$dock_wrapper" 'configNode: Config.dockPanel' \
+        "dock panel must pass its config node to the shared list"
+    assert_contains "$item" 'root.configNode?.labelOpenedOnly' \
+        "the tile renderer must resolve labelOpenedOnly from its config node"
+    assert_contains "$item" 'if (root.labelOpenedOnly && tops.length === 0)' \
+        "DockItem must hide labels on closed apps when labelOpenedOnly is enabled"
+    assert_contains "$dock_list" 'Flickable {' \
+        "the shared list must use Flickable + Grid so variable widths never overlap"
+    assert_contains "$dock_list" 'id: itemsGrid' \
+        "the shared list must pack items synchronously in a Grid positioner"
+    assert_contains "$bar_dock" 'DockListView {' \
+        "bar dock must adopt the shared list"
+    assert_contains "$dock_wrapper" 'DockListView {' \
+        "dock panel must adopt the shared list"
+    assert_contains "$panel_page" 'resetProperties: ["labelMode", "labelOpenedOnly"' \
+        "DockPanel reset must include labelOpenedOnly"
+    assert_contains "$panel_page" 'dst.labelOpenedOnly = src.labelOpenedOnly;' \
+        "DockPanel pairing sync must copy labelOpenedOnly"
+}
+
+test_dock_hover_policy_is_shared() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    local item bar_dock wrapper
+    item="$(cat "$DOCK_ITEM")"
+    bar_dock="$(cat "$BAR_DOCK")"
+    wrapper="$(cat "$DOCK_WRAPPER")"
+
+    check_js "hover hit testing and magnification falloff are pure shared policy" "$DOCK_HOVER_JS" DockHover '
+assert.strictEqual(DockHover.hitTest(0, 48, 8), true);
+assert.strictEqual(DockHover.hitTest(-4, 48, 8), true);
+assert.strictEqual(DockHover.hitTest(-4.1, 48, 8), false);
+assert.strictEqual(DockHover.hitTest(51.9, 48, 8), true);
+assert.strictEqual(DockHover.hitTest(52, 48, 8), false);
+assert.strictEqual(DockHover.magnification(0, 48, 48, 8, 2), 2);
+assert.strictEqual(DockHover.magnification(24, 48, 48, 8, 2), 2);
+assert.ok(Math.abs(DockHover.magnification(48 + 61.6, 48, 48, 8, 2) - 1.5) < 1e-9);
+assert.strictEqual(DockHover.magnification(48 + 123.2, 48, 48, 8, 2), 1);
+assert.strictEqual(DockHover.magnification(0, 48, 48, 8, 1), 1);
+'
+    assert_contains "$item" 'DockHover.hitTest(' \
+        "DockItem must hit-test hover through the shared policy"
+    assert_contains "$item" 'DockHover.magnification(' \
+        "DockItem must calculate magnification through the shared policy"
+    assert_contains "$item" 'const span = root.isHorizontal ? root.baseWidth : root.baseHeight;' \
+        "magnification must use the unscaled slot span so it cannot feed back into width"
+    assert_not_contains "$bar_dock" 'magnificationScale: {' \
+        "bar dock must not carry its own magnification binding"
+    assert_not_contains "$wrapper" 'magnificationScale: {' \
+        "dock panel must not carry its own magnification binding"
+}
+
+test_reorder_sessions_clear_on_mismatched_end_and_cancel() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_qml_function "a mismatched end closes the session without saving another dock's order" \
+        "$DOCK_MANAGER" endReorder '
+const saved = [];
+globalThis.DockState = { reorderOwnedBy: () => false };
+globalThis.root = {
+    _reorderSession: {},
+    dockId: s => s,
+    _saveOrder: (screen, source) => saved.push([screen, source])
+};
+endReorder("DP-1", "bar");
+assert.strictEqual(root._reorderSession, null);
+assert.deepStrictEqual(saved, []);
+'
+    check_qml_function "a mismatched cancel closes the session without restoring another dock's tiles" \
+        "$DOCK_MANAGER" cancelReorder '
+globalThis.DockState = { reorderRestore: () => null };
+globalThis.root = { _reorderSession: {}, dockId: s => s };
+cancelReorder("DP-1", "bar");
+assert.strictEqual(root._reorderSession, null);
+'
+    check_qml_function "a new reorder replaces a stale session" \
+        "$DOCK_MANAGER" beginReorder '
+globalThis.DockState = { reorderSession: (screen, source, tiles) => ({ screen, source, tiles }) };
+globalThis.root = {
+    _reorderSession: { stale: true },
+    dockId: s => s,
+    _key: (screen, source) => source + "|" + screen
+};
+globalThis._screens = { "bar|DP-1": { tiles: [{ id: "a" }] } };
+beginReorder("DP-1", "bar");
+assert.deepStrictEqual(root._reorderSession, {
+    screen: "DP-1",
+    source: "bar",
+    tiles: [{ id: "a" }]
+});
+'
+}
+
+test_dock_reorder_sessions_are_keyed_and_owned() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_js "a reorder session belongs to one dock on one screen" "$DOCK_STATE" DockState '
+const original = [{id: "a"}];
+const session = DockState.reorderSession("DP-1", "bar", original);
+original.push({id: "b"});
+assert.strictEqual(session.tiles.length, 1);
+assert.strictEqual(DockState.reorderOwnedBy(session, "DP-1", "bar"), true);
+assert.strictEqual(DockState.reorderOwnedBy(session, "HDMI-1", "bar"), false);
+assert.strictEqual(DockState.reorderOwnedBy(session, "DP-1", "dockPanel"), false);
+const restored = DockState.reorderRestore(session, "DP-1", "bar");
+assert.deepStrictEqual(restored.map(t => t.id), ["a"]);
+restored.push({id: "c"});
+assert.strictEqual(session.tiles.length, 1);
+assert.strictEqual(DockState.reorderRestore(session, "HDMI-1", "bar"), null);
+'
+}
+
+test_dock_tiles_are_immutable_snapshots() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_tiles "tile builds replace snapshots instead of mutating them" '
+const pinned = [{ id: "a.desktop" }];
+const spec = {
+    pinned: pinned,
+    toplevels: [],
+    grouping: "combined",
+    previous: [],
+    launching: {},
+    matches: () => false,
+    resolve: c => ({ entry: null, iconName: c })
+};
+const first = DockTiles.build(spec);
+const firstJson = JSON.stringify(first.tiles);
+const second = DockTiles.build(Object.assign({}, spec, {
+    toplevels: [{ class: "b", address: "w1", pid: 1 }]
+}));
+assert.strictEqual(JSON.stringify(first.tiles), firstJson);
+assert.notStrictEqual(first.tiles, second.tiles);
+assert.notStrictEqual(first.tiles[0], second.tiles[0]);
+assert.deepStrictEqual(first.tiles.map(t => t.id), ["a.desktop"]);'
+}
+
+test_dock_surface_mechanics_live_in_shared_layer() {
+    local manager bar_dock wrapper dock_list
+    manager="$(cat "$DOCK_MANAGER")"
+    bar_dock="$(cat "$BAR_DOCK")"
+    wrapper="$(cat "$DOCK_WRAPPER")"
+    dock_list="$(cat "$DOCK_LIST")"
+
+    assert_contains "$manager" 'DockState.reorderSession(' \
+        "the dock module must own reorder session state"
+    assert_contains "$manager" 'DockState.reorderOwnedBy(' \
+        "reorder moves and commits must check session ownership"
+    assert_contains "$manager" 'DockState.reorderRestore(' \
+        "cancelling a reorder must restore the captured snapshot"
+    assert_not_contains "$manager" '_reorderSnapshot' \
+        "the old one-slot reorder snapshot must be gone"
+    assert_contains "$manager" 'function publishMinimizeGeometry(screen: string, source: string, layout: var): void' \
+        "minimize geometry must be published through one structured layout call"
+    assert_not_contains "$manager" 'publishMinimizeGeometries(' \
+        "the old positional minimize geometry call must be gone"
+    assert_contains "$dock_list" 'DockManager.publishMinimizeGeometry(' \
+        "the shared list must publish minimize geometry"
+    assert_contains "$dock_list" 'DockGeometry.scrollByWheel(' \
+        "the shared list must own wheel scrolling"
+    assert_not_contains "$bar_dock" 'function scrollByWheel(' \
+        "bar dock must not own its own scroll handler"
+    assert_not_contains "$wrapper" 'function scrollByWheel(' \
+        "dock panel must not own its own scroll handler"
+    assert_not_contains "$bar_dock" 'function clampScroll(' \
+        "bar dock must not own its own scroll clamping"
+    assert_not_contains "$wrapper" 'function clampScroll(' \
+        "dock panel must not own its own scroll clamping"
+    assert_not_contains "$bar_dock" 'function publishMinimizeGeometry(' \
+        "bar dock must not own minimize geometry calculation"
+    assert_not_contains "$wrapper" 'function publishMinimizeGeometry(' \
+        "dock panel must not own minimize geometry calculation"
+    assert_not_contains "$bar_dock" 'DockGeometry.js' \
+        "bar dock must not import geometry policy directly"
+    assert_not_contains "$wrapper" 'DockGeometry.js' \
+        "dock panel must not import geometry policy directly"
+    local item
+    item="$(cat "$DOCK_ITEM")"
+    assert_not_contains "$item" 'Config.dockPanel.' \
+        "the tile renderer must not read dock-panel config directly"
+    assert_not_contains "$item" 'Config.bar.dock.' \
+        "the tile renderer must not read bar-dock config directly"
+    assert_contains "$item" 'root.configNode?.previewOnHover' \
+        "the tile renderer must resolve previewOnHover from its config node"
+    assert_contains "$bar_dock" 'hoverArea.mapToItem(container, dockHover.point.position.x' \
+        "bar launcher hover must map from the hover area, not the dock root"
+}
+
+test_dock_pointer_cross_inside_uses_local_bounds() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_js "cross-axis hover bounds stay in pointerArea local coordinates" "$DOCK_HOVER_JS" DockHover '
+assert.strictEqual(DockHover.crossInside(null, 270, 40, true), false);
+assert.strictEqual(DockHover.crossInside({x: 10, y: 0}, 270, 40, true), true);
+assert.strictEqual(DockHover.crossInside({x: 10, y: 40}, 270, 40, true), true);
+assert.strictEqual(DockHover.crossInside({x: -50, y: 20}, 270, 40, true), true);
+assert.strictEqual(DockHover.crossInside({x: 10, y: -0.01}, 270, 40, true), false);
+assert.strictEqual(DockHover.crossInside({x: 10, y: 40.01}, 270, 40, true), false);
+assert.strictEqual(DockHover.crossInside({x: 10, y: NaN}, 270, 40, true), false);
+assert.strictEqual(DockHover.crossInside({x: 0, y: 10}, 40, 300, false), true);
+assert.strictEqual(DockHover.crossInside({x: 40, y: 10}, 40, 300, false), true);
+assert.strictEqual(DockHover.crossInside({x: -0.1, y: 10}, 40, 300, false), false);
+assert.strictEqual(DockHover.crossInside({x: 40.1, y: 10}, 40, 300, false), false);
+'
 }
 
 run_tests

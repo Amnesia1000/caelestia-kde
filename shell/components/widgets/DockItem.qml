@@ -12,6 +12,7 @@ import qs.components.effects
 import qs.components.images
 import qs.services
 import qs.utils
+import "../../services/DockHover.js" as DockHover
 
 Item {
     id: root
@@ -23,39 +24,72 @@ Item {
 
     property real itemSize: 48
     property real iconSize: 32
-    property bool recolourIcons: false
-    property bool showBadges: true
-    property bool activeIndicators: true
-    property string indicatorStyle: "pill"
+    property real spacing: 0
+    property string position: "bottom"
+    readonly property bool isHorizontal: root.position === "top" || root.position === "bottom"
+    property var configNode: null
+    readonly property bool recolourIcons: root.configNode?.recolourIcons ?? false
+    readonly property bool showBadges: root.configNode?.showBadges ?? true
+    readonly property bool activeIndicators: root.configNode?.activeIndicators ?? true
+    readonly property string indicatorStyle: root.configNode?.indicatorStyle ?? "pill"
+    readonly property string launchingStyle: root.configNode?.launchingStyle ?? "circle"
+    readonly property string labelMode: root.configNode?.labelMode ?? "none"
+    readonly property bool labelOpenedOnly: root.configNode?.labelOpenedOnly ?? true
+    readonly property bool previewOnHover: root.configNode?.previewOnHover ?? false
+    readonly property bool fixedLabelWidth: root.configNode?.fixedLabelWidth ?? false
+    readonly property int labelWidth: root.configNode?.labelWidth ?? 0
+    readonly property int maxLabelWidth: root.configNode?.maxLabelWidth ?? 0
+    readonly property int labelSize: root.configNode?.labelSize ?? 12
+    readonly property real maxMagnification: root.configNode?.magnification ? (root.configNode?.maxMagnification ?? 1.0) : 1.0
     readonly property real indicatorThickness: Math.max(2, Math.round(root.iconSize * 0.08 * root.currentScale))
     readonly property real dpr: (QsWindow.window as QsWindow)?.devicePixelRatio ?? 1
     readonly property real maxMag: Math.max(1, root.maxMagnification)
     readonly property int iconMaxSize: Math.round(root.iconSize * root.maxMag)
     readonly property int iconCacheExtent: Math.round(root.iconMaxSize * root.dpr)
-    property string position: "bottom"
-    property bool isHorizontal: root.position === "top" || root.position === "bottom"
-    property real magnificationScale: 1.0
-    property real maxMagnification: 1.0
-    property bool isHovered: false
+    property bool pointerActive: false
+    property point pointerScene: Qt.point(0, 0)
+    property bool pointerCrossInside: false
+    readonly property bool pointerInItem: root.pointerActive && root.pointerCrossInside
+    readonly property point pointerLocal: {
+        if (!root.pointerInItem)
+            return Qt.point(0, 0);
+        return root.mapFromItem(null, root.pointerScene.x, root.pointerScene.y);
+    }
+    readonly property real pointerCursor: root.isHorizontal ? root.pointerLocal.x : root.pointerLocal.y
+    readonly property bool pointerHovered: {
+        if (!root.pointerInItem)
+            return false;
+        const span = root.isHorizontal ? root.width : root.height;
+        return DockHover.hitTest(root.pointerCursor, span, root.spacing);
+    }
+    readonly property real pointerMagnification: {
+        if (!root.pointerInItem || root.maxMag <= 1)
+            return 1.0;
+        // The scaled width depends on the magnification, so the falloff must use the slot span.
+        const span = root.isHorizontal ? root.baseWidth : root.baseHeight;
+        return DockHover.magnification(root.pointerCursor, span, root.itemSize, root.spacing, root.maxMag);
+    }
+    property real magnificationScale: root.pointerMagnification
+    property bool isHovered: root.pointerHovered
     property string sourcePanel: "dockPanel"
     property var popouts: null
     property var listView: null
 
-    property string launchingStyle: Config.dockPanel.launchingStyle ?? "circle"
     readonly property bool isLaunching: root.tile?.isLaunching ?? false
 
-    property string labelMode: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelMode : Config.bar.dock.labelMode
-    readonly property bool previewOnHover: root.sourcePanel === "dockPanel" ? Config.dockPanel.previewOnHover : Config.bar.dock.previewOnHover
-    property bool fixedLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.fixedLabelWidth : Config.bar.dock.fixedLabelWidth
-    property int labelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelWidth : Config.bar.dock.labelWidth
-    property int maxLabelWidth: root.sourcePanel === "dockPanel" ? Config.dockPanel.maxLabelWidth : Config.bar.dock.maxLabelWidth
-    property int labelSize: root.sourcePanel === "dockPanel" ? Config.dockPanel.labelSize : Config.bar.dock.labelSize
+    readonly property bool startupAnimEnabled: Tokens.anim.durations.expressiveDefaultSpatial > 0
+    readonly property int startupStagger: Math.round(Tokens.anim.durations.expressiveFastEffects * 0.27)
+    property bool animateOnLoad: false
+    property real startupOffset: (root.animateOnLoad && root.startupAnimEnabled) ? Math.round(root.itemSize * 0.9) : 0
+    property real startupOpacity: (root.animateOnLoad && root.startupAnimEnabled) ? 0 : 1
 
     readonly property string labelText: {
         if (!root.tile || root.labelMode === "none")
             return "";
+        const tops = root.tile.toplevels ?? [];
+        if (root.labelOpenedOnly && tops.length === 0)
+            return "";
         if (root.labelMode === "title") {
-            const tops = root.tile.toplevels ?? [];
             if (tops.length > 0) {
                 for (let i = 0; i < tops.length; i++) {
                     if (tops[i].focused && tops[i].title)
@@ -64,10 +98,10 @@ Item {
                 if (tops[0] && tops[0].title)
                     return tops[0].title;
             }
-            return root.tile.entry?.name || root.tile.appClass || "";
+            return DockManager.appDisplayName(root.tile.appClass) || root.tile.entry?.name || "";
         }
         if (root.labelMode === "name") {
-            return root.tile.entry?.name || root.tile.appClass || "";
+            return DockManager.appDisplayName(root.tile.appClass) || root.tile.entry?.name || "";
         }
         return "";
     }
@@ -77,11 +111,15 @@ Item {
             return 0;
         if (root.fixedLabelWidth)
             return Math.max(20, root.labelWidth);
-        return Math.min(Math.max(20, root.maxLabelWidth), Math.ceil(labelMetrics.width));
+        return Math.min(Math.max(20, root.maxLabelWidth), Math.ceil(Math.max(labelMetrics.advanceWidth, labelMetrics.width)) + 1);
     }
+    property real displayedLabelWidth: root.calculatedLabelWidth
+    readonly property real labelExtraWidth: root.displayedLabelWidth > 0
+        ? (root.displayedLabelWidth + (Tokens.spacing.small + Tokens.padding.small) * Math.min(1, root.displayedLabelWidth / 20))
+        : 0
 
-    readonly property real baseWidth: (root.isHorizontal && root.hasLabel)
-        ? (root.itemSize + Tokens.spacing.small + root.calculatedLabelWidth + Tokens.padding.small)
+    readonly property real baseWidth: root.isHorizontal
+        ? (root.itemSize + root.labelExtraWidth)
         : root.itemSize
     readonly property real baseHeight: root.itemSize
     property real currentScale: root.magnificationScale
@@ -114,6 +152,11 @@ Item {
     onIsHoveredChanged: {
         if (root.isHovered)
             Qt.callLater(root.openDockHoverIfHovered);
+    }
+
+    Component.onCompleted: {
+        if (root.animateOnLoad && root.startupAnimEnabled)
+            startupAnim.start();
     }
 
     width: root.isHorizontal ? Math.round(root.baseWidth * root.tileScale) : root.baseWidth
@@ -227,6 +270,38 @@ Item {
         }
     }
 
+    Behavior on displayedLabelWidth {
+        Anim {
+            type: Anim.FastSpatial
+        }
+    }
+
+    SequentialAnimation {
+        id: startupAnim
+
+        PauseAnimation {
+            duration: Math.max(0, Math.min(root.index, 20) * root.startupStagger)
+        }
+
+        ParallelAnimation {
+            Anim {
+                target: root
+                property: "startupOffset"
+                from: Math.round(root.itemSize * 0.9)
+                to: 0
+                type: Anim.DefaultSpatial
+            }
+
+            Anim {
+                target: root
+                property: "startupOpacity"
+                from: 0
+                to: 1
+                type: Anim.DefaultEffects
+            }
+        }
+    }
+
     TextMetrics {
         id: labelMetrics
 
@@ -265,6 +340,11 @@ Item {
 
         width: root.isHorizontal ? root.width : Math.round(root.baseWidth * root.tileScale)
         height: root.isHorizontal ? Math.round(root.baseHeight * root.tileScale) : root.height
+        opacity: root.startupOpacity
+        transform: Translate {
+            x: root.position === "left" ? -root.startupOffset : (root.position === "right" ? root.startupOffset : 0)
+            y: root.position === "bottom" ? root.startupOffset : (root.position === "top" ? -root.startupOffset : 0)
+        }
 
         Drag.active: dragArea.held
         Drag.source: delegateItem
@@ -459,11 +539,11 @@ Item {
         Text {
             id: labelTextItem
 
-            visible: root.hasLabel && root.isHorizontal
+            visible: root.isHorizontal && root.displayedLabelWidth > 1
             anchors.left: iconContainer.right
             anchors.leftMargin: Math.round(Tokens.spacing.small * root.currentScale)
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.round(root.calculatedLabelWidth * root.currentScale)
+            width: Math.round(root.displayedLabelWidth * root.currentScale)
             text: root.labelText
             textFormat: Text.PlainText
             elide: Text.ElideRight
@@ -567,12 +647,14 @@ Item {
                 delegate: Rectangle {
                     required property int index
 
-                    readonly property real barLength: Math.max(4, Math.round(root.iconSize * 0.7 * root.currentScale))
-                    readonly property real dotSize: Math.max(2, Math.round(root.iconSize * 0.1 * root.currentScale))
-                    readonly property real pillActive: Math.max(4, Math.round(root.iconSize * 0.32 * root.currentScale))
-                    readonly property real pillInactive: Math.max(2, Math.round(root.iconSize * 0.12 * root.currentScale))
+                    readonly property real barLength: root ? Math.max(4, Math.round(root.iconSize * 0.7 * root.currentScale)) : 0
+                    readonly property real dotSize: root ? Math.max(2, Math.round(root.iconSize * 0.1 * root.currentScale)) : 0
+                    readonly property real pillActive: root ? Math.max(4, Math.round(root.iconSize * 0.32 * root.currentScale)) : 0
+                    readonly property real pillInactive: root ? Math.max(2, Math.round(root.iconSize * 0.12 * root.currentScale)) : 0
 
                     width: {
+                        if (!root)
+                            return 0;
                         if (root.indicatorStyle === "bar")
                             return root.isHorizontal ? barLength : root.indicatorThickness;
                         if (root.indicatorStyle === "dot")
@@ -580,13 +662,15 @@ Item {
                         return root.isHorizontal ? ((index === 0 && delegateItem.isActive) ? pillActive : pillInactive) : root.indicatorThickness;
                     }
                     height: {
+                        if (!root)
+                            return 0;
                         if (root.indicatorStyle === "bar")
                             return root.isHorizontal ? root.indicatorThickness : barLength;
                         if (root.indicatorStyle === "dot")
                             return dotSize;
                         return root.isHorizontal ? root.indicatorThickness : ((index === 0 && delegateItem.isActive) ? pillActive : pillInactive);
                     }
-                    radius: root.indicatorStyle === "bar" ? Math.max(1, Math.round(root.indicatorThickness / 2)) : Tokens.rounding.full
+                    radius: root?.indicatorStyle === "bar" ? Math.max(1, Math.round(root.indicatorThickness / 2)) : Tokens.rounding.full
                     color: delegateItem.isActive ? Colours.palette.m3primary : Colours.palette.m3onSurface
 
                     Behavior on width {

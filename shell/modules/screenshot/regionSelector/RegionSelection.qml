@@ -7,8 +7,10 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import Caelestia.Config
+import Caelestia.Port
 import Caelestia.Services
 import qs.components
+import qs.components.misc
 import qs.services
 import qs.utils
 
@@ -32,7 +34,6 @@ PanelWindow {
     }
 
     // Modes
-    // TODO: Ask: sidebar AI
     enum SelectionMode { RectCorners, Circle }
 
     enum Phase { Select, Post }
@@ -78,11 +79,13 @@ PanelWindow {
         const useSnapshot = root.snapshotWorkspaceId > 0 || root.snapshotWorkspaceUuid !== "";
         const target = useSnapshot
             ? (root.snapshotWorkspaceUuid !== "" ? root.snapshotWorkspaceUuid : root.snapshotWorkspaceId)
-            : Kwin.activeWsId;
+            : DesktopPort.workspaces.activeId;
 
+        void DesktopPort.windows.windowList;
+        void DesktopPort.workspaces.list;
         // windowsForWorkspace owns the workspace-field semantics (numeric id /
         // uuid, -1 = all workspaces), so hover-focus cannot drift the filter.
-        const arr = Array.from(Kwin.windowsForWorkspace(target));
+        const arr = Array.from(DesktopPort.windows.windowsForWorkspace(target, true));
 
         return arr.sort((a, b) => {
             if (a.floating === b.floating) return 0;
@@ -163,7 +166,7 @@ PanelWindow {
                     r => r.address === root.targetedWindowAddress
                 );
                 if (stillVisible) {
-                    Kwin.focusWindow(root.targetedWindowAddress);
+                    DesktopPort.windows.focusWindow(root.targetedWindowAddress);
                     root.lastHoverFocusedAddress = root.targetedWindowAddress;
                 }
             }
@@ -282,11 +285,11 @@ PanelWindow {
             return;
         }
         root.frozenImageSource = "file://" + root.screenshotPath;
-const snapId = Kwin.activeWsId;
+const snapId = DesktopPort.workspaces.activeId;
 root.snapshotWorkspaceId = snapId;
 const snapIdx = snapId > 0 ? snapId - 1 : 0;
-root.snapshotWorkspaceUuid = Kwin.workspaces[snapIdx]
-    ? Kwin.workspaces[snapIdx].id : "";
+root.snapshotWorkspaceUuid = DesktopPort.workspaces.list[snapIdx]
+    ? DesktopPort.workspaces.list[snapIdx].id : "";
 
         root.toolbarAtTop = false;
         root.visible = true;
@@ -353,7 +356,7 @@ root.snapshotWorkspaceUuid = Kwin.workspaces[snapIdx]
         ];
 
         if (windowAddress) {
-            Kwin.focusWindow(windowAddress);
+            DesktopPort.windows.focusWindow(windowAddress);
         }
         root.dismiss();
         Qt.callLater(() => { Quickshell.execDetached(command); });
@@ -375,10 +378,10 @@ root.snapshotWorkspaceUuid = Kwin.workspaces[snapIdx]
         visible: root.phase === RegionSelection.Phase.Select && !root.showWindowOutlines
     }
 
-    GlobalShortcut {
+    CustomShortcut {
         name: "caelestia_screenshot_escape"
         key: root.visible ? "Escape" : ""
-        onActivated: root.dismiss()
+        onPressed: root.dismiss()
     }
 
     MouseArea {

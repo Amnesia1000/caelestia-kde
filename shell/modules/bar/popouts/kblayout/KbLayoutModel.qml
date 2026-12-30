@@ -2,11 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell.Io
-import Caelestia
 import Caelestia.Config
+import Caelestia.Port
 import qs.services
-
-// TODO: handle this better later
 
 Item {
     id: model
@@ -19,17 +17,21 @@ Item {
 
     function start() {
         xkbXmlBase.running = true;
-        getKbLayoutOpt.running = true;
+        if (DesktopPort.keyboard.started)
+            DesktopPort.keyboard.refresh();
+        else
+            DesktopPort.keyboard.start();
+        _syncLayouts();
     }
 
     function refresh() {
         _notifiedLimit = false;
-        getKbLayoutOpt.running = true;
+        DesktopPort.keyboard.refresh();
+        _syncLayouts();
     }
 
     function switchTo(idx) {
-        switchProc.command = ["qdbus6", "org.kde.keyboard", "/Layouts", "org.kde.KeyboardLayouts.setLayout", String(idx)];
-        switchProc.running = true;
+        DesktopPort.keyboard.switchTo(idx);
     }
 
     function _buildXmlMap(xml) {
@@ -50,21 +52,8 @@ Item {
             return;
 
         _xkbMap = map;
-
-        if (layoutsModel.count > 0) {
-            const tmp = [];
-            for (let i = 0; i < layoutsModel.count; i++) {
-                const it = layoutsModel.get(i);
-                tmp.push({
-                    layoutIndex: it.layoutIndex,
-                    token: it.token,
-                    label: _pretty(it.token)
-                });
-            }
-            layoutsModel.clear();
-            tmp.forEach(t => layoutsModel.append(t));
-            fetchActiveLayouts.running = true;
-        }
+        _relabel();
+        _syncActive();
     }
 
     function _short(desc) {
@@ -77,17 +66,43 @@ Item {
         return `${lang} (${code})`;
     }
 
-    function _setLayouts(rawParts) {
-        layoutsModel.clear();
-        let idx = 0;
-        for (const p of rawParts) {
-            layoutsModel.append({
-                layoutIndex: idx,
-                token: p,
-                label: p
+    function _relabel() {
+        if (Object.keys(_xkbMap).length === 0)
+            return;
+
+        const tmp = [];
+        for (let i = 0; i < layoutsModel.count; i++) {
+            const it = layoutsModel.get(i);
+            tmp.push({
+                layoutIndex: it.layoutIndex,
+                token: it.token,
+                label: _pretty(it.token)
             });
-            idx++;
         }
+        layoutsModel.clear();
+        tmp.forEach(t => layoutsModel.append(t));
+    }
+
+    function _syncLayouts() {
+        const layouts = DesktopPort.keyboard.layouts || [];
+        layoutsModel.clear();
+        for (let i = 0; i < layouts.length; ++i) {
+            const token = layouts[i].token || layouts[i].name || "";
+            layoutsModel.append({
+                layoutIndex: i,
+                token,
+                label: token
+            });
+        }
+        _relabel();
+        _syncActive();
+    }
+
+    function _syncActive() {
+        const idx = DesktopPort.keyboard.activeIndex;
+        activeIndex = idx >= 0 && idx < layoutsModel.count ? idx : -1;
+        activeLabel = activeIndex >= 0 ? layoutsModel.get(activeIndex).label : "";
+        _rebuildVisible();
     }
 
     function _rebuildVisible() {
@@ -126,12 +141,15 @@ Item {
     }
 
     Connections {
-        function onActiveIndexChanged() {
-            if (!fetchActiveLayouts.running && layoutsModel.count > 0)
-                fetchActiveLayouts.running = true;
+        function onLayoutsChanged() {
+            model._syncLayouts();
         }
 
-        target: KbLayout
+        function onActiveIndexChanged() {
+            model._syncActive();
+        }
+
+        target: DesktopPort.keyboard
     }
 
     Process {
@@ -152,55 +170,5 @@ Item {
         stdout: StdioCollector {
             onStreamFinished: model._buildXmlMap(text)
         }
-    }
-
-    Process {
-        id: getKbLayoutOpt
-
-        command: ["qdbus6", "--literal", "org.kde.keyboard", "/Layouts", "org.kde.KeyboardLayouts.getLayoutsList"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                try {
-                    const re = /\[Argument: \(sss\) "[^"]*", "[^"]*", "([^"]+)"\]/g;
-                    let m;
-                    let rawList = [];
-                    while ((m = re.exec(text)) !== null) {
-                        rawList.push(m[1]);
-                    }
-                    if (rawList.length) {
-                        model._setLayouts(rawList);
-                    }
-                } catch (e) {}
-                fetchActiveLayouts.running = true;
-            }
-        }
-    }
-
-    Process { id: fetchLayoutsFromDevices }
-
-    Process {
-        id: fetchActiveLayouts
-
-        command: ["qdbus6", "org.kde.keyboard", "/Layouts", "org.kde.KeyboardLayouts.getLayout"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                try {
-                    const idx = parseInt(text.trim());
-                    model.activeIndex = idx >= 0 ? idx : -1;
-                    model.activeLabel = (idx >= 0 && idx < layoutsModel.count) ? layoutsModel.get(idx).label : "";
-                } catch (e) {
-                    model.activeIndex = -1;
-                    model.activeLabel = "";
-                }
-                model._rebuildVisible();
-            }
-        }
-    }
-
-    Process {
-        id: switchProc
-
-        onRunningChanged: if (!running)
-            fetchActiveLayouts.running = true
     }
 }

@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick.Layouts
-import Quickshell
 import Caelestia
 import Caelestia.Config
 import qs.components.controls
@@ -10,6 +9,8 @@ import qs.modules.nexus.common
 
 PageBase {
     id: root
+
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).background : GlobalConfig.background
 
     readonly property list<MenuItem> iconSizeItems: [
         MenuItem {
@@ -39,6 +40,12 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+        }
+
         SettingsSection {
             title: qsTr("Desktop Settings")
 
@@ -46,16 +53,13 @@ PageBase {
                 Layout.fillWidth: true
                 text: qsTr("Disable Quickshell desktop")
                 subtext: qsTr("Turn off desktop icons, widgets and the wallpaper so Plasma's own desktop takes over")
-                checked: Config.background.disableQuickshellDesktop
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "disableQuickshellDesktop" })
+                checked: root.cfg.disableQuickshellDesktop
                 onToggled: {
-                    GlobalConfig.background.disableQuickshellDesktop = checked;
-                    for (let i = 0; i < Quickshell.screens.length; i++) {
-                        let sConf = GlobalConfig.forScreen(Quickshell.screens[i].name);
-                        if (sConf)
-                            sConf.background.resetOption("disableQuickshellDesktop");
-                    }
+                    root.cfg.disableQuickshellDesktop = checked;
                     GlobalConfig.save();
-                    DesktopLayout.syncKdeWallpaperLayout(checked ? "folder" : "desktop");
+                    if (monitorTarget.targetScreen === "")
+                        DesktopLayout.syncKdeWallpaperLayout(checked ? "folder" : "desktop");
                 }
             }
 
@@ -63,19 +67,11 @@ PageBase {
                 Layout.fillWidth: true
                 text: qsTr("Show desktop icons")
                 subtext: qsTr("Enable icons for Caelestia desktop")
-                reset: ({
-                    node: GlobalConfig.background,
-                    setting: "desktopIconsEnabled"
-                })
-                checked: Config.background.desktopIconsEnabled
-                enabled: !Config.background.disableQuickshellDesktop
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "desktopIconsEnabled" })
+                checked: root.cfg.desktopIconsEnabled
+                enabled: !root.cfg.disableQuickshellDesktop
                 onToggled: {
-                    GlobalConfig.background.desktopIconsEnabled = checked;
-                    for (let i = 0; i < Quickshell.screens.length; i++) {
-                        let sConf = GlobalConfig.forScreen(Quickshell.screens[i].name);
-                        if (sConf)
-                            sConf.background.resetOption("desktopIconsEnabled");
-                    }
+                    root.cfg.desktopIconsEnabled = checked;
                     GlobalConfig.save();
                 }
             }
@@ -84,19 +80,11 @@ PageBase {
                 Layout.fillWidth: true
                 text: qsTr("Material You icons")
                 subtext: qsTr("Override the KDE icon theme for desktop icons only")
-                reset: ({
-                    node: GlobalConfig.background,
-                    setting: "materialYouIconsEnabled"
-                })
-                checked: Config.background.materialYouIconsEnabled
-                enabled: !Config.background.disableQuickshellDesktop && Config.background.desktopIconsEnabled
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "materialYouIconsEnabled" })
+                checked: root.cfg.materialYouIconsEnabled
+                enabled: !root.cfg.disableQuickshellDesktop && root.cfg.desktopIconsEnabled
                 onToggled: {
-                    GlobalConfig.background.materialYouIconsEnabled = checked;
-                    for (let i = 0; i < Quickshell.screens.length; i++) {
-                        let sConf = GlobalConfig.forScreen(Quickshell.screens[i].name);
-                        if (sConf)
-                            sConf.background.resetOption("materialYouIconsEnabled");
-                    }
+                    root.cfg.materialYouIconsEnabled = checked;
                     GlobalConfig.save();
                 }
             }
@@ -105,19 +93,11 @@ PageBase {
                 Layout.fillWidth: true
                 text: qsTr("Vibrant Icons")
                 subtext: qsTr("Sets icon saturation to the Icon Vibrancy slider below")
-                reset: ({
-                    node: GlobalConfig.background,
-                    setting: "materialYouIconsVibrant"
-                })
-                checked: Config.background.materialYouIconsVibrant
-                enabled: !Config.background.disableQuickshellDesktop && Config.background.desktopIconsEnabled && Config.background.materialYouIconsEnabled
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "materialYouIconsVibrant" })
+                checked: root.cfg.materialYouIconsVibrant
+                enabled: !root.cfg.disableQuickshellDesktop && root.cfg.desktopIconsEnabled && root.cfg.materialYouIconsEnabled
                 onToggled: {
-                    GlobalConfig.background.materialYouIconsVibrant = checked;
-                    for (let i = 0; i < Quickshell.screens.length; i++) {
-                        let sConf = GlobalConfig.forScreen(Quickshell.screens[i].name);
-                        if (sConf)
-                            sConf.background.resetOption("materialYouIconsVibrant");
-                    }
+                    root.cfg.materialYouIconsVibrant = checked;
                     GlobalConfig.save();
                 }
             }
@@ -125,22 +105,14 @@ PageBase {
             StepperRow {
                 label: qsTr("Icon Vibrancy")
                 subtext: qsTr("Saturation level of vibrant Material You icons")
-                reset: ({
-                    node: GlobalConfig.background,
-                    setting: "materialYouIconsVibrancy"
-                })
-                value: Config.background.materialYouIconsVibrancy
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg, setting: "materialYouIconsVibrancy" })
+                value: root.cfg.materialYouIconsVibrancy
                 from: 0.0
                 to: 1.0
                 stepSize: 0.05
-                enabled: !Config.background.disableQuickshellDesktop && Config.background.desktopIconsEnabled && Config.background.materialYouIconsEnabled && Config.background.materialYouIconsVibrant
+                enabled: !root.cfg.disableQuickshellDesktop && root.cfg.desktopIconsEnabled && root.cfg.materialYouIconsEnabled && root.cfg.materialYouIconsVibrant
                 onMoved: v => {
-                    GlobalConfig.background.materialYouIconsVibrancy = v;
-                    for (let i = 0; i < Quickshell.screens.length; i++) {
-                        let sConf = GlobalConfig.forScreen(Quickshell.screens[i].name);
-                        if (sConf)
-                            sConf.background.resetOption("materialYouIconsVibrancy");
-                    }
+                    root.cfg.materialYouIconsVibrancy = v;
                     GlobalConfig.save();
                 }
             }
@@ -151,7 +123,7 @@ PageBase {
                 subtext: qsTr("Ctrl+scroll on the desktop also changes it")
                 menuItems: root.iconSizeItems
                 active: root.iconSizeItems.find(i => i.value === DesktopLayout.iconSize) ?? root.iconSizeItems[1]
-                enabled: !Config.background.disableQuickshellDesktop && Config.background.desktopIconsEnabled
+                enabled: monitorTarget.targetScreen === "" && !root.cfg.disableQuickshellDesktop && root.cfg.desktopIconsEnabled
                 onSelected: item => DesktopLayout.setIconSize(item.value)
             }
 
@@ -160,7 +132,7 @@ PageBase {
                 text: qsTr("Arrange icons automatically")
                 subtext: qsTr("Keep desktop icons packed; dragging one reorders the rest")
                 checked: DesktopLayout.autoArrange
-                enabled: !Config.background.disableQuickshellDesktop && Config.background.desktopIconsEnabled
+                enabled: monitorTarget.targetScreen === "" && !root.cfg.disableQuickshellDesktop && root.cfg.desktopIconsEnabled
                 onToggled: DesktopLayout.setAutoArrange(checked)
             }
         }

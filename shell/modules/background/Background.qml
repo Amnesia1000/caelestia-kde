@@ -3,10 +3,10 @@ pragma ComponentBehavior: Bound
 import "../drawers/blur" as Blur
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Wayland
 import Caelestia.Blobs
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.components.containers
 import qs.services
@@ -21,7 +21,7 @@ Variants {
         // The desktop stays mapped while the shell still draws on it above a fullscreen window.
         readonly property bool drawsOverFullscreen: DesktopVisibility.interactive(modelData.name)
         readonly property bool widgetsActive: DesktopVisibility.widgetsActive(modelData.name)
-        readonly property bool useBottomLayer: Config.background.disableQuickshellDesktop || (Quickshell.env("XDG_CURRENT_DESKTOP") ?? "").toUpperCase().includes("KDE")
+        readonly property bool useBottomLayer: Config.background.disableQuickshellDesktop || DesktopPort.compositor.isKde
         readonly property bool wallpaperUp: wallpaper.item?.shown ?? false
         property bool wallpaperHasBeenUp: false
         property int widgetUpdateTrigger: 0
@@ -74,7 +74,10 @@ Variants {
         screen: modelData
         name: "background"
         // Keep the desktop model alive while Quickshell releases the covered window.
-        visible: drawsOverFullscreen || !GameMode.releaseGraphicsOn(modelData.name) || !Kwin.hasFullscreenOn(modelData.name)
+        visible: {
+            void DesktopPort.monitors.fullscreenOutputs;
+            return drawsOverFullscreen || !GameMode.releaseGraphicsOn(modelData.name) || !DesktopPort.monitors.hasFullscreenOn(modelData.name);
+        }
         isDesktopWidget: true
         color: (Config.background.wallpaperEnabled && wallpaperHasBeenUp && !ContextMenuStore.editMode && !Config.background.disableQuickshellDesktop) ? "black" : "transparent"
         surfaceFormat.opaque: false
@@ -119,7 +122,7 @@ Variants {
                     ContextMenuStore.toggleIcons(win.modelData.name);
                 } else if (button === Qt.LeftButton) {
                     if (true) {
-                        Kwin.setActiveOutputName(win.screen.name);
+                        DesktopPort.monitors.setActiveOutputName(win.screen.name);
                     }
                 }
             }
@@ -152,12 +155,10 @@ Variants {
         }
         Loader {
             anchors.fill: parent
-            z: 2.5
+            z: 9
             active: !Config.background.disableQuickshellDesktop && !ContextMenuStore.editMode && win.widgetsActive && Config.background.musicSnowfall.enabled
 
-            sourceComponent: MusicSnowfall {
-                screen: win.modelData
-            }
+            sourceComponent: MusicSnowfall {}
         }
         DesktopIcons {
             id: desktopIcons

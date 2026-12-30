@@ -11,6 +11,12 @@ LAUNCHER_CONTENT="$REPO_ROOT/shell/modules/launcher/Content.qml"
 PANELS="$REPO_ROOT/shell/modules/drawers/Panels.qml"
 CONTENT_WINDOW="$REPO_ROOT/shell/modules/drawers/ContentWindow.qml"
 BLOB_FRAG="$REPO_ROOT/shell/plugin/src/Caelestia/Blobs/shaders/blob.frag"
+CACHING_IMAGE="$REPO_ROOT/shell/components/images/CachingImage.qml"
+USER_AVATAR_HPP="$REPO_ROOT/shell/plugin/src/Caelestia/Services/useravatar.hpp"
+USER_AVATAR_CPP="$REPO_ROOT/shell/plugin/src/Caelestia/Services/useravatar.cpp"
+SHELL_STATE="$REPO_ROOT/shell/services/ShellState.qml"
+DASH_USER="$REPO_ROOT/shell/modules/dashboard/dash/User.qml"
+DASH_WRAPPER="$REPO_ROOT/shell/modules/dashboard/Wrapper.qml"
 
 test_launcher_collapses_to_bottom_and_handles_os_logo() {
     local wrapper panels
@@ -44,8 +50,8 @@ test_launcher_avatar_gates_layers_image_and_fallback() {
         'layer.enabled: avatarClip.visible && root.visible' \
         "avatar layers must not bind to local avatarClip.visible (stays true when parent is hidden)"
     assert_contains "$content" \
-        'path: (avatar.visible && root.visible) ? (Style.avatarPath !== "" ? Style.avatarPath : `${Paths.home}/.face`) : ""' \
-        "avatar CachingImage path must be cleared when hidden"
+        'path: (avatar.visible && root.visible) ? (Style.avatarPath !== "" ? Style.avatarPath : UserAvatar.path) : ""' \
+        "avatar CachingImage path must be cleared when hidden and guarded by UserAvatar.path"
     assert_contains "$content" \
         'active: avatar.visible && root.visible && face.status !== Image.Ready' \
         "avatar fallback icon Loader must be gated on avatar.visible && root.visible"
@@ -107,6 +113,57 @@ test_blob_shader_preserves_full_fillet_flare() {
         "blob.frag must preserve full smoothFactor fillet blending against the frame"
     assert_not_contains "$frag" 'kArr' \
         "blob.frag must not clamp per-rect blend radius and flatten closing fillets"
+}
+
+test_avatar_face_revision_reloads_cleanly() {
+    local caching_image avatar_hpp avatar_cpp shell_state dash_user dash_wrapper launcher_content
+    caching_image="$(cat "$CACHING_IMAGE")"
+    avatar_hpp="$(cat "$USER_AVATAR_HPP")"
+    avatar_cpp="$(cat "$USER_AVATAR_CPP")"
+    shell_state="$(cat "$SHELL_STATE")"
+    dash_user="$(cat "$DASH_USER")"
+    dash_wrapper="$(cat "$DASH_WRAPPER")"
+    launcher_content="$(cat "$LAUNCHER_CONTENT")"
+
+    assert_contains "$caching_image" 'if (!root._ready || root.path === "")' \
+        "CachingImage must skip revision reload before completion or when path is empty"
+    assert_contains "$caching_image" 'if (root)' \
+        "CachingImage must guard root inside Qt.callLater"
+    assert_contains "$caching_image" 'source: root._reloading ? "" : IUtils.urlForPath(path, fillMode)' \
+        "CachingImage must toggle source through empty string to bypass image provider cache"
+
+    assert_contains "$avatar_hpp" 'QML_SINGLETON' \
+        "UserAvatar must be exposed as a QML singleton"
+    assert_contains "$avatar_cpp" 'org.freedesktop.Accounts' \
+        "UserAvatar must talk to AccountsService over system D-Bus"
+    assert_contains "$avatar_cpp" 'SetIconFile' \
+        "UserAvatar must update KDE AccountsService via SetIconFile"
+    assert_contains "$avatar_cpp" 'QTemporaryFile' \
+        "UserAvatar must stage ~/.face writes in a sibling temp file"
+    assert_contains "$avatar_cpp" '::rename(' \
+        "UserAvatar must replace ~/.face atomically with rename(2) instead of following symlinks"
+    assert_contains "$avatar_cpp" 'isReadableFile' \
+        "UserAvatar must guard missing or unreadable avatar files"
+    assert_contains "$avatar_cpp" 'directoryChanged' \
+        "UserAvatar must watch parent dir while ~/.face does not exist"
+
+    assert_not_contains "$shell_state" 'faceWatch' \
+        "ShellState must not carry QML FileView avatar watchers"
+    assert_not_contains "$shell_state" 'setFace' \
+        "ShellState must not spawn shell scripts for avatar updates"
+
+    assert_contains "$dash_wrapper" 'root._pendingAvatarRequestId = UserAvatar.setAvatar(path)' \
+        "dashboard picker must track its own UserAvatar requestId"
+    assert_contains "$dash_user" 'cache: false' \
+        "dashboard avatar must disable QQuickPixmapCache so source toggle refetches"
+    assert_contains "$dash_user" 'path: UserAvatar.path' \
+        "dashboard avatar must use guarded UserAvatar.path"
+    assert_contains "$dash_user" 'revision: UserAvatar.revision' \
+        "dashboard avatar must bind revision to UserAvatar.revision"
+    assert_contains "$launcher_content" 'cache: false' \
+        "launcher avatar must disable QQuickPixmapCache so source toggle refetches"
+    assert_contains "$launcher_content" 'revision: Style.avatarPath !== "" ? 0 : UserAvatar.revision' \
+        "launcher avatar must bind revision only when showing the system avatar"
 }
 
 run_tests

@@ -8,6 +8,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONFIG="$REPO_ROOT/shell/plugin/src/Caelestia/Config/appearanceconfig.hpp"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/wallandstyle/AppearancePage.qml"
+CORNERS_PAGE="$REPO_ROOT/shell/modules/nexus/pages/wallandstyle/WindowCornersPage.qml"
+REGISTRY="$REPO_ROOT/shell/modules/nexus/PageCompRegistry.qml"
 INDEX="$REPO_ROOT/shell/modules/nexus/PageRowIndex.qml"
 LOADER="$REPO_ROOT/shell/modules/ServiceLoader.qml"
 SERVICE="$REPO_ROOT/shell/services/WindowRounding.qml"
@@ -27,27 +29,43 @@ UNINSTALL="$REPO_ROOT/uninstall.sh"
 DOCTOR="$REPO_ROOT/shell/scripts/doctor/checks/kde.py"
 
 test_the_setting_lives_in_appearance_config_and_nexus() {
-    local config page index loader
+    local config page corners_page registry index loader
 
     config="$(cat "$CONFIG")"
     page="$(cat "$PAGE")"
+    corners_page="$(cat "$CORNERS_PAGE")"
+    registry="$(cat "$REGISTRY")"
     index="$(cat "$INDEX")"
     loader="$(cat "$LOADER")"
 
     assert_contains "$config" 'CONFIG_GLOBAL_PROPERTY(bool, windowRounding, true)' \
         "window rounding is an appearance setting, on by default"
-    assert_contains "$page" 'reset: ({ node: GlobalConfig.appearance, setting: "windowRounding" })' \
-        "the toggle can be reset with the rest of the appearance settings"
-    assert_contains "$page" 'text: qsTr("Rounded window corners")' \
-        "Nexus exposes the toggle"
-    assert_contains "$page" 'GlobalConfig.appearance.windowRounding = checked' \
-        "toggling it writes the setting"
-    assert_contains "$page" 'enabled: WindowRounding.available' \
-        "the toggle is disabled when the effect is unavailable"
+    assert_contains "$config" 'CONFIG_SUBOBJECT(AppearanceWindowCorners, windowCorners)' \
+        "window corner rules live in an appearance sub-object"
+    assert_contains "$config" 'CONFIG_GLOBAL_PROPERTY(bool, outlineMaximize, false)' \
+        "maximized window outline defaults off"
+    assert_contains "$page" 'label: qsTr("Window Corners")' \
+        "Appearance page links to Window Corners subpage"
+    assert_contains "$page" 'onClicked: root.nState.openSubPage("windowCorners")' \
+        "Appearance page opens the Window Corners subpage"
     assert_contains "$page" "Multiplies the shell and window corner rounding" \
         "the radius scale text mentions window corners"
+    assert_contains "$corners_page" 'reset: ({ node: GlobalConfig.appearance, setting: "windowRounding" })' \
+        "the toggle can be reset with the rest of the appearance settings"
+    assert_contains "$corners_page" 'text: qsTr("Rounded window corners")' \
+        "Window Corners page exposes the main toggle"
+    assert_contains "$corners_page" 'GlobalConfig.appearance.windowRounding = checked' \
+        "toggling it writes the setting"
+    assert_contains "$corners_page" 'enabled: WindowRounding.available' \
+        "the toggle is disabled when the effect is unavailable"
+    assert_contains "$registry" 'key: "windowCorners"' \
+        "the subpage is registered in PageCompRegistry"
+    assert_contains "$registry" 'WindowCornersPage {}' \
+        "the subpage instantiates WindowCornersPage"
     assert_contains "$index" 'label: qsTr("Rounded window corners")' \
         "the setting is searchable"
+    assert_contains "$index" 'label: qsTr("Window Corners")' \
+        "the Window Corners link row is searchable"
     assert_contains "$loader" 'WindowRounding;' \
         "the service is created when the shell starts"
 }
@@ -90,6 +108,7 @@ test_the_bridge_owns_the_expected_kwin_and_darkly_settings() {
     assert_contains "$config_cpp" 'kwin4_effect_shapecornersEnabled' "the plugin enabled key is managed"
     assert_contains "$config_cpp" 'QStringLiteral("Round-Corners")' "the effect config group is managed"
     assert_contains "$config_cpp" 'DisableRoundMaximize' "maximized windows stay rounded"
+    assert_contains "$config_cpp" 'DisableOutlineMaximize' "maximized window outline is managed"
     assert_contains "$config_cpp" 'DisableRoundFullScreen' "fullscreen windows stay square"
     assert_contains "$config_cpp" 'UseNativeDecorationShadows' "native decoration shadows are kept"
     assert_contains "$config_cpp" 'OutlineColor' "the active outline is set"
@@ -155,9 +174,10 @@ test_the_effect_source_is_pinned_and_built_per_kwin_version() {
 }
 
 test_uninstall_and_doctor_clean_up_the_effect() {
-    local uninstall backup theme_backup state doctor
+    local uninstall system_lib backup theme_backup state doctor
 
     uninstall="$(cat "$UNINSTALL")"
+    system_lib="$(cat "$REPO_ROOT/scripts/lib/uninstall-system.sh")"
     backup="$(cat "$REPO_ROOT/scripts/lib/kde-backup.sh")"
     theme_backup="$(cat "$REPO_ROOT/scripts/00-backup-themes.sh")"
     state="$(cat "$REPO_ROOT/scripts/lib/uninstall-state.sh")"
@@ -168,10 +188,10 @@ test_uninstall_and_doctor_clean_up_the_effect() {
     assert_contains "$uninstall" 'kwin_remove_config_group kwinrc "Round-Corners"' \
         "uninstall removes the whole effect group without a hardcoded key list"
     assert_contains "$uninstall" 'DARKLY_ROUNDING_STATE' "uninstall restores Darkly's rounding"
-    assert_contains "$uninstall" 'kwin_plugin_roots' "uninstall searches every Qt plugin layout"
-    assert_contains "$uninstall" 'kwin4_effect_shapecorners.so' "uninstall removes the effect binary"
-    assert_contains "$uninstall" 'kwin_shapecorners_config.so' "uninstall removes the KCM binary"
-    assert_contains "$uninstall" 'shapecorners.frag' "uninstall removes the effect shaders"
+    assert_contains "$system_lib" 'kwin_plugin_roots' "uninstall searches every Qt plugin layout"
+    assert_contains "$system_lib" 'kwin4_effect_shapecorners.so' "uninstall removes the effect binary"
+    assert_contains "$system_lib" 'kwin_shapecorners_config.so' "uninstall removes the KCM binary"
+    assert_contains "$system_lib" 'shapecorners.frag' "uninstall removes the effect shaders"
     assert_contains "$backup" 'darklyrc' "darklyrc is part of the KDE backup"
     assert_contains "$theme_backup" '- darklyrc' "and part of the konsave snapshot"
     assert_contains "$state" 'kwin4_effect_shapecornersEnabled' \
@@ -218,6 +238,21 @@ kwin_remove_config_group kwinrc Round-Corners
         "the maximize key is removed"
     assert_not_contains "$out" '--key Number' "keys from other groups are left alone"
     assert_not_contains "$out" '--key Layout' "later groups are parsed correctly"
+}
+
+test_appearance_page_opens_shapecorners_settings_dialog() {
+    local launch corners_page
+    launch="$(cat "$REPO_ROOT/shell/utils/Launch.qml")"
+    corners_page="$(cat "$CORNERS_PAGE")"
+
+    assert_contains "$launch" 'function isValidKcmName' "effect KCM helper validates module names"
+    assert_contains "$launch" 'arm-linux-gnueabihf/qt6/plugins' "effect KCM lookup covers Debian armhf plugin dir"
+    assert_contains "$launch" 'root.exec(["kcmshell6", `kwin/effects/configs/${name}`])' \
+        "effectKcm launches the KWin effect settings module via kcmshell6"
+    assert_contains "$corners_page" 'WindowRounding.available && Launch.effectKcmAvailable("kwin_shapecorners_config")' \
+        "row availability reacts to WindowRounding.available changes"
+    assert_contains "$corners_page" 'onClicked: Launch.effectKcm("kwin_shapecorners_config")' \
+        "row opens the ShapeCorners settings dialog directly"
 }
 
 run_tests

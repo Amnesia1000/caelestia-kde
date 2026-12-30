@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import Caelestia.Port
 import qs.services
 import qs.utils
 
@@ -47,7 +48,7 @@ Singleton {
         if (root._restoring || root._pendingRestore || !GlobalConfig.general.rememberWindowLocations)
             return;
         const map = ({});
-        for (const entry of root.indexWindows(Kwin.windowList)) {
+        for (const entry of root.indexWindows(DesktopPort.windows.windowList)) {
             const win = entry.win;
             if (!win || win.minimized || !root.hasOutput(win.output))
                 continue;
@@ -78,7 +79,7 @@ Singleton {
             return;
 
         const lines = [];
-        for (const entry of root.indexWindows(Kwin.windowList)) {
+        for (const entry of root.indexWindows(DesktopPort.windows.windowList)) {
             const target = saved[entry.identity];
             const win = entry.win;
             if (!target || !win || win.minimized || !root.hasOutput(target.output))
@@ -115,21 +116,21 @@ ${lines.join("\n")}
         const saved = root.placements[previous] ?? root._saved;
         if (!saved)
             return;
-        for (const entry of root.indexWindows(Kwin.windowList)) {
+        for (const entry of root.indexWindows(DesktopPort.windows.windowList)) {
             const target = saved[entry.identity];
             const win = entry.win;
             if (!target || !win || win.minimized)
                 continue;
             if (root.hasOutput(target.output))
                 continue;
-            Kwin.minimizeWindow(String(win.address ?? ""));
+            DesktopPort.windows.minimizeWindow(String(win.address ?? ""));
         }
     }
 
     function runKwinScript(body: string): void {
-        runScript.command = ["sh", "-c", "printf '%s' \"$1\" > \"$2\" && qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript \"$2\" && qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.start", "sh", body, root.scriptPath];
-        runScript.running = false;
-        runScript.running = true;
+        root._restoring = true;
+        if (!DesktopPort.compositor.runScript(root.scriptPath, body))
+            root._restoring = false;
     }
 
     onSignatureChanged: {
@@ -154,7 +155,15 @@ ${lines.join("\n")}
             saveDebounce.restart();
         }
 
-        target: Kwin
+        target: DesktopPort.windows
+    }
+
+    Connections {
+        function onScriptFinished(ok: bool): void {
+            root._restoring = false;
+        }
+
+        target: DesktopPort.compositor
     }
 
     Timer {
@@ -186,11 +195,5 @@ ${lines.join("\n")}
             }
         }
         onLoadFailed: root.placements = {}
-    }
-
-    Process {
-        id: runScript
-
-        onExited: root._restoring = false
     }
 }

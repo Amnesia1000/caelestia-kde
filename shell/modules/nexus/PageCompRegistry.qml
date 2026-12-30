@@ -115,6 +115,13 @@ QtObject {
                 description: qsTr("Blur, opacity, pitch black bezel mode, and corner radius")
                 keywords: ["theme", "effects", "blur", "opacity", "corner radius", "font", "monospace", "bezel"]
                 component: Component { AppearancePage {} }
+
+                SubPage {
+                    key: "windowCorners"
+                    label: qsTr("Window Corners")
+                    keywords: ["window corners", "rounded corners", "shapecorners", "outline", "maximized", "tiled", "fullscreen", "shadow"]
+                    component: Component { WindowCornersPage {} }
+                }
             }
 
             Page {
@@ -512,7 +519,7 @@ QtObject {
                 icon: "sports_esports"
                 status: qsTr("Auto-enable rules and performance overrides")
                 description: qsTr("Performance mode, window rule targets, and GPU profile boosts")
-                keywords: ["hyprland overrides", "performance", "games", "game mode"]
+                keywords: ["desktop effects", "performance", "games", "game mode"]
                 component: Component { GameModePage {} }
 
                 SubPage { key: "gameModeTargets"; label: qsTr("Auto-enable rules"); keywords: ["game mode", "rules", "target windows"]; Component { GameModeTargetsPage {} } }

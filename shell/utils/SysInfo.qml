@@ -5,6 +5,7 @@ import QtCore
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import Caelestia.Port
 import qs.services
 import qs.utils
 
@@ -23,7 +24,7 @@ Singleton {
 
     property string uptime
     readonly property string user: Quickshell.env("USER")
-    readonly property string wm: Quickshell.env("XDG_CURRENT_DESKTOP") || Quickshell.env("XDG_SESSION_DESKTOP")
+    readonly property string wm: DesktopPort.compositor.desktopName
     readonly property string shell: Quickshell.env("SHELL").split("/").pop()
 
     property string kernel

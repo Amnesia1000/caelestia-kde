@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Port
 import qs.services
 import "../../services/trayplacement.js" as Placement
 
@@ -84,11 +85,11 @@ QtObject {
     function statusIconActive(id: string): bool {
         switch (id) {
         case "lockStatus":
-            return Kwin.capsLock || Kwin.numLock;
+            return DesktopPort.keyboard.capsLock || DesktopPort.keyboard.numLock;
         case "privacy":
             return Privacy.inUse;
         case "kbLayout":
-            return (Kwin.kbLayout || "").length > 0;
+            return (DesktopPort.keyboard.activeShortLabel || "").length > 0;
         case "network":
             return !Nmcli.activeEthernet || Config.bar.status.showWifi;
         case "ethernet":
@@ -122,7 +123,7 @@ QtObject {
             return [];
 
         const entries = [];
-        for (const icon of Config.bar.statusIcons.values ?? []) {
+        for (const icon of node?.statusIcons?.values ?? Config.bar.statusIcons.values ?? []) {
             if (!icon.enabled || !root.statusIconActive(icon.id))
                 continue;
             if (placed && placed[icon.id])
@@ -167,7 +168,7 @@ QtObject {
 
     function viewEntries(node: var): var {
         const raw = root.entriesOf(node);
-        const icons = Config.bar.statusIcons.values ?? [];
+        const icons = node?.statusIcons?.values ?? Config.bar.statusIcons.values ?? [];
         const ownRows = {};
         for (const entry of raw) {
             const iconId = root.statusIconId(entry.id);
@@ -344,7 +345,8 @@ QtObject {
 
         // The tray's icons that hold no row of their own stand where the tray is, unless
         // compact mode is waiting them in the box.
-        if (!GlobalConfig.bar.tray.compact && zone === root.trayCellZone()) {
+        const compact = node?.tray ? node.tray.compact : (node?.compact ?? GlobalConfig.bar.tray.compact);
+        if (!compact && zone === root.trayCellZone(node)) {
             const placed = {};
             for (const entry of root.viewEntries(node)) {
                 const key = TrayRegistry.keyOfRow(entry.id ?? "");
@@ -356,8 +358,9 @@ QtObject {
         return model;
     }
 
-    function trayCellZone(): string {
-        const tray = (GlobalConfig.bar.entries ?? []).find(entry => entry.id === "tray" && entry.enabled !== false);
+    function trayCellZone(node = null): string {
+        const entries = (node ? root.entriesOf(node) : GlobalConfig.bar.entries) ?? [];
+        const tray = entries.find(entry => entry.id === "tray" && entry.enabled !== false);
         return tray ? (tray.zone ?? "right") : "right";
     }
 

@@ -192,8 +192,9 @@ Singleton {
     Process {
         id: readProc
 
-        command: ["sh", "-c", "cat \"" + root.menuPath + "\" 2>/dev/null || echo '[]'"]
+        command: ["cat", root.menuPath]
         running: false
+        stderr: StdioCollector {}
         stdout: StdioCollector {
             onStreamFinished: {
                 let parsed = [];
@@ -263,10 +264,15 @@ Singleton {
         command: [
             "python3",
             "-c",
-            "import sys, os; p=sys.argv[1]; d=os.path.dirname(p); os.makedirs(d, exist_ok=True) if d else None; open(p, 'w').write(sys.argv[2])",
+            "import sys, os; p=sys.argv[1]; d=os.path.dirname(p); os.makedirs(d, exist_ok=True) if d else None; t=p+'.tmp'; open(t, 'w').write(sys.argv[2]); os.replace(t, p)",
             root.menuPath,
             jsonContent
         ]
+
+        onExited: code => {
+            if (code !== 0)
+                console.warn("[ContextMenuStore] could not save the menu file:", writeErr.text);
+        }
 
         onRunningChanged: {
             if (running) {
@@ -282,7 +288,9 @@ Singleton {
         }
 
         stdout: StdioCollector {}
-        stderr: StdioCollector {}
+        stderr: StdioCollector {
+            id: writeErr
+        }
     }
 
     FileView {

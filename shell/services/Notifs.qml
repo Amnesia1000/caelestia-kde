@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Notifications
 import Caelestia
+import Caelestia.Port
 import Caelestia.Config
 import qs.components.misc
 import qs.services
@@ -78,18 +79,20 @@ Singleton {
     }
 
     function getCursorOutputName(): string {
-        const monitor = Kwin.monitors.find(m => m.name === Kwin.cursorOutputName()) || Kwin.focusedMonitor;
-        return monitor?.name || Kwin.cursorOutputName() || "";
+        const cursor = DesktopPort.monitors.cursorOutputName();
+        const monitor = DesktopPort.monitors.list.find(m => m.name === cursor) || DesktopPort.monitors.focused;
+        return monitor?.name || cursor || "";
     }
 
     function getTargetOutput(): string {
+        void DesktopPort.monitors.fullscreenOutputs;
         const cursorScreen = root.getCursorOutputName();
         if (GlobalConfig.notifs.monitor === "focused") {
-            if (GlobalConfig.notifs.fullscreen === "off" && Kwin.hasFullscreenOn(cursorScreen)) {
+            if (GlobalConfig.forScreen(cursorScreen).notifs.fullscreen === "off" && DesktopPort.monitors.hasFullscreenOn(cursorScreen)) {
                 const scrList = Screens.screens || [];
                 for (let i = 0; i < scrList.length; i++) {
                     const candidate = scrList[i].name;
-                    if (candidate !== cursorScreen && !Kwin.hasFullscreenOn(candidate))
+                    if (candidate !== cursorScreen && !DesktopPort.monitors.hasFullscreenOn(candidate))
                         return candidate;
                 }
                 return "";
@@ -100,7 +103,7 @@ Singleton {
     }
 
     function hasFullscreen(): bool {
-        return Kwin.hasFullscreen();
+        return DesktopPort.monitors.hasFullscreen;
     }
 
     // Called only when an actual list of items is needed (serialisation, clear).
@@ -183,24 +186,24 @@ Singleton {
     }
 
     function isSilenced(appName: string): bool {
+        void DesktopPort.monitors.fullscreenOutputs;
         if (root.isMuted(appName))
             return true;
 
         if (root.quiet && !Focus.allows(appName))
             return true;
-        if (GlobalConfig.notifs.fullscreen !== "off")
-            return false;
-
         if (GlobalConfig.notifs.monitor === "focused") {
             const targetName = root.activeTargetOutput || root.getTargetOutput();
-            return targetName === "" || Kwin.hasFullscreenOn(targetName);
+            if (targetName === "")
+                return true;
+            return GlobalConfig.forScreen(targetName).notifs.fullscreen === "off" && DesktopPort.monitors.hasFullscreenOn(targetName);
         }
 
         const scrList = Screens.screens || [];
         if (scrList.length > 0)
-            return scrList.every(s => Kwin.hasFullscreenOn(s.name));
+            return scrList.every(s => GlobalConfig.forScreen(s.name).notifs.fullscreen === "off" && DesktopPort.monitors.hasFullscreenOn(s.name));
 
-        return hasFullscreen();
+        return GlobalConfig.notifs.fullscreen === "off" && hasFullscreen();
     }
 
     function shouldShowPopup(appName: string): bool {

@@ -10,6 +10,7 @@ import QtQuick.Window
 import Quickshell
 import Quickshell.Services.UPower
 import Caelestia.Config
+import Caelestia.Port
 import Caelestia.Services
 import qs.components
 import qs.services
@@ -45,7 +46,7 @@ Item {
     readonly property var zones: [leftZone, middleZone, rightZone]
 
     readonly property var statusEntries: {
-        const entries = { entries: Config.bar.entries };
+        const entries = { entries: Config.bar.entries, statusIcons: Config.bar.statusIcons };
         return {
             left: BarWidgets.statusPillEntries(entries, "left"),
             middle: BarWidgets.statusPillEntries(entries, "middle"),
@@ -120,7 +121,7 @@ Item {
             beforeId: beforeId,
             beforeKey: beforeId ? TrayRegistry.keyOfRow(beforeId) : "",
             inStatusPill: false
-        });
+        }, BarPlacements.ownerScreenFor(root.screen?.name ?? ""));
     }
 
     function resetHover(): void {
@@ -344,14 +345,12 @@ Item {
             Config.bar.scrollActions.invertSides);
 
         if (ch?.id === "workspaces" && Config.bar.scrollActions.workspaces) {
-            const mon = (Config.bar.workspaces.perMonitor ? Kwin.monitorFor(screen) : Kwin.focusedMonitor);
-            const specialWs = mon?.lastIpcObject.specialWorkspace.name;
-            if (specialWs?.length > 0)
-                Kwin.dispatch(Kwin.usingLua ? `hl.dsp.workspace.toggle_special("${specialWs.slice(8)}")` : `togglespecialworkspace ${specialWs.slice(8)}`);
-            else {
-                const activeId = Kwin.activeWsId;
-                if (angleDelta.y < 0 || activeId > 1)
-                    Kwin.dispatch(Kwin.usingLua ? `hl.dsp.focus({ workspace = "r${angleDelta.y > 0 ? "-" : "+"}1" })` : `workspace r${angleDelta.y > 0 ? "-" : "+"}1`);
+            const activeId = DesktopPort.workspaces.activeWorkspaceFor(screen.name);
+            if (angleDelta.y > 0) {
+                if (activeId > 1)
+                    DesktopPort.workspaces.previousDesktop();
+            } else if (angleDelta.y < 0) {
+                DesktopPort.workspaces.nextDesktop();
             }
         } else if (volumeHalf && Config.bar.scrollActions.volume) {
             if (angleDelta.y > 0)

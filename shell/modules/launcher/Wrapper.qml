@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.services
 import qs.modules.launcher.services
@@ -25,11 +26,12 @@ Item {
     property real offsetScale: shouldBeActive ? 0 : 1
     property real avatarOpenScale: shouldBeActive ? 1 : 0
     property bool keepAlive: false
+    property bool wasStandalone: false
     property bool detached: false
     property bool anchoredToOsLogo: false
 
     readonly property bool avatarVisible: root.visible && (content.item?.showAvatar ?? false)
-    readonly property int avatarSize: content.item?.avatarSize ?? 0
+    readonly property int avatarSize: content.item?.avatarSize ?? Math.round(Tokens.sizes.launcher.browseTileHeight * 1.3)
 
     readonly property bool hasBarBottom: Config.bar.position === "bottom" && (panels?.bar?.visible ?? true)
     readonly property bool hasDockBottom: Config.dockPanel.position === "bottom" && Config.dockPanel.enabled && (panels?.dockPanel?.visible ?? false)
@@ -48,12 +50,15 @@ Item {
     signal closed()
 
     onOffsetScaleChanged: {
-        if (offsetScale >= 1 && !shouldBeActive)
+        if (offsetScale >= 1 && !shouldBeActive) {
+            root.wasStandalone = false;
             closed();
+        }
     }
     onShouldBeActiveChanged: {
         if (shouldBeActive) {
             implicitHeight = Qt.binding(() => content.implicitHeight);
+            root.wasStandalone = Visibilities.launcherStandalone && Visibilities.launcherScreen === root.visibilities;
         } else
             implicitHeight = implicitHeight;
     }
@@ -75,13 +80,26 @@ Item {
         onTriggered: root.keepAlive = true
     }
 
+    Connections {
+        function onLauncherOpened(): void {
+            if (Visibilities.launcherScreen === root.visibilities)
+                root.wasStandalone = Visibilities.launcherStandalone;
+        }
+
+        target: Visibilities
+    }
+
     Behavior on offsetScale {
         id: slide
 
         // Show the first frame over fullscreen at full opacity. Always hide
         // before the shared content switches back to the apps list on release.
-        enabled: !visibilities.skipLauncherAnim
-            && (!Windows.showing || (slide.targetValue !== 1 && !Kwin.hasFullscreenOn(root.screen.name)))
+        enabled: {
+            void DesktopPort.monitors.fullscreenOutputs;
+            return !visibilities.skipLauncherAnim
+                && (!Windows.showing || (slide.targetValue !== 1 && !DesktopPort.monitors.hasFullscreenOn(root.screen.name)))
+                && !(root.wasStandalone && slide.targetValue === 1);
+        }
 
         Anim {}
     }

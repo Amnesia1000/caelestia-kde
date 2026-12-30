@@ -7,6 +7,7 @@ import Quickshell
 import Quickshell.Io
 import Caelestia.Config
 import Caelestia.Services
+import Caelestia.Port
 import qs.components
 import qs.components.controls as Controls
 import qs.components.effects
@@ -31,7 +32,7 @@ Popup {
     readonly property var conflictInfo: {
         if (capturedKey === "")
             return null;
-        const all = KeybindsModel.query("");
+        const all = DesktopPort.shortcuts.query("");
         for (let i = 0; i < all.length; i++) {
             if (all[i].name === shortcutName)
                 continue;
@@ -44,7 +45,7 @@ Popup {
                     };
             }
         }
-        const stolen = KeybindsModel.getKeyCollisionForPart(shortcutName, capturedKey);
+        const stolen = DesktopPort.shortcuts.getKeyCollisionForPart(shortcutName, capturedKey);
         if (stolen !== "")
             return {
                 name: "",
@@ -67,10 +68,10 @@ Popup {
             finalKey = root.currentKey + "; " + root.capturedKey;
         }
         if (root.conflict !== "") {
-            const otherKey = KeybindsModel.getKey(root.conflict);
+            const otherKey = DesktopPort.shortcuts.getKey(root.conflict);
             if (otherKey !== "") {
                 const parts = otherKey.split(";").map(s => s.trim()).filter(s => s.length > 0 && s !== root.capturedKey);
-                KeybindsModel.setKey(root.conflict, parts.join("; "));
+                DesktopPort.shortcuts.setKey(root.conflict, parts.join("; "));
             }
         }
         root.isClosing = true;
@@ -158,7 +159,7 @@ Popup {
         root.enterHolding = false;
         root.enterHoldProgress = 0;
         root.enterHeldMods = "";
-        blockShortcutsProc.running = true;
+        DesktopPort.shortcuts.blockGlobalShortcuts(true);
     }
 
     onClosed: {
@@ -171,11 +172,20 @@ Popup {
         root.enterHolding = false;
         root.enterHoldProgress = 0;
         root.enterHeldMods = "";
-        unblockShortcutsProc.running = true;
+        DesktopPort.shortcuts.blockGlobalShortcuts(false);
     }
 
     Component.onDestruction: {
-        Quickshell.execDetached(["bash", "-c", "gdbus call --session --dest=org.kde.kglobalaccel --object-path=/kglobalaccel --method=org.kde.KGlobalAccel.blockGlobalShortcuts 'false'"]);
+        DesktopPort.shortcuts.blockGlobalShortcuts(false);
+    }
+
+    Connections {
+        function onGlobalShortcutsBlockedChanged(blocked: bool): void {
+            if (!blocked && !root.visible)
+                root.unblocked();
+        }
+
+        target: DesktopPort.shortcuts
     }
 
     contentItem: ColumnLayout {
@@ -555,20 +565,5 @@ Popup {
 
         interval: 10
         onTriggered: focusScope.forceActiveFocus()
-    }
-
-    Process {
-        id: blockShortcutsProc
-
-        command: ["bash", "-c", "gdbus call --session --dest=org.kde.kglobalaccel --object-path=/kglobalaccel --method=org.kde.KGlobalAccel.blockGlobalShortcuts 'true'"]
-    }
-
-    Process {
-        id: unblockShortcutsProc
-
-        command: ["bash", "-c", "gdbus call --session --dest=org.kde.kglobalaccel --object-path=/kglobalaccel --method=org.kde.KGlobalAccel.blockGlobalShortcuts 'false'"]
-        onExited: {
-            root.unblocked()
-        }
     }
 }

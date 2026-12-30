@@ -5,8 +5,10 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.services
+import "overviewDrag.js" as OverviewDrag
 
 Item {
     id: root
@@ -20,7 +22,7 @@ Item {
     readonly property real unscaledWidth: (count + 1) * 200 + count * Tokens.spacing.small
     readonly property real scaleFactor: (unscaledWidth * baseScale) > maxWidth ? maxWidth / unscaledWidth : baseScale
     readonly property real requiredWidth: unscaledWidth * scaleFactor
-    property real swipeOffset: Kwin.swipeOffsetByOutput?.[screenName] ?? Kwin.swipeOffset
+    property real swipeOffset: DesktopPort.workspaces.swipeOffsetByOutput?.[screenName] ?? DesktopPort.workspaces.swipeOffset
     property bool isSwiping: false
     property var closingWindows: []
     readonly property var occupied: {
@@ -43,11 +45,23 @@ Item {
         }
         return occ;
     }
-    property var kwinWindowList: Kwin.windowList
+    property var kwinWindowList: DesktopPort.windows.windowList
 
     signal workspaceSelected(int index)
     signal workspaceReselected(int index)
     signal createWorkspaceRequest()
+
+    function workspaceAt(sceneX: real, sceneY: real): var {
+        for (let i = 0; i < workspaces.count; ++i) {
+            const wsItem = workspaces.itemAt(i);
+            if (!wsItem)
+                continue;
+            const p = wsItem.mapFromItem(null, sceneX, sceneY);
+            if (p.x >= 0 && p.x <= wsItem.width && p.y >= 0 && p.y <= wsItem.height)
+                return wsItem;
+        }
+        return null;
+    }
 
     implicitWidth: layout.implicitWidth + Tokens.padding.small
     implicitHeight: layout.implicitHeight + Tokens.padding.small
@@ -61,13 +75,6 @@ Item {
         }
     }
 
-    Connections {
-        function onWorkspacesChanged() {
-            Kwin.refreshWindows();
-        }
-
-        target: Kwin
-    }
     Timer {
         id: wsSwipeSettleTimer
 
@@ -146,7 +153,7 @@ Item {
                     anchors.fill: parent
                     radius: parent.radius
                     onClicked: {
-                        Kwin.createWorkspace();
+                        DesktopPort.workspaces.createWorkspace();
                     }
                 }
                 Layout.alignment: Qt.AlignVCenter
@@ -197,61 +204,13 @@ Item {
                     const toWs = insertIndex + 1;
 
                     if (fromWs !== toWs) {
-                        if (Kwin.windowList.length > 0) {
-                            const kwinList = Kwin.windowList;
-                            let windowsByWs = {};
-                            for (let i = 0; i < kwinList.length; ++i) {
-                                let w = kwinList[i];
-                                if (w.workspace) {
-                                    let wid = null;
-                                    if (typeof w.workspace.index === "number") wid = w.workspace.index;
-                                    else if (typeof w.workspace.id === "number") wid = w.workspace.id;
-                                    else if (typeof w.workspace.id === "string") {
-                                        for (let k = 0; k < Kwin.workspaces.length; ++k) {
-                                            if (Kwin.workspaces[k].id === w.workspace.id) {
-                                                wid = Kwin.workspaces[k].index;
-                                                break;
-                                            }
-                                        }
-                                    }
-                                    if (wid !== null) {
-                                        if (!windowsByWs[wid]) windowsByWs[wid] = [];
-                                        windowsByWs[wid].push(w.address);
-                                    }
-                                }
-                            }
-
-                            if (fromWs < toWs) {
-                                let temp = windowsByWs[fromWs] || [];
-                                for (let i = fromWs; i < toWs; ++i) {
-                                    let wins = windowsByWs[i + 1] || [];
-                                    for (let j = 0; j < wins.length; ++j) Kwin.setWindowDesktop(wins[j], i);
-                                }
-                                for (let j = 0; j < temp.length; ++j) Kwin.setWindowDesktop(temp[j], toWs);
-                            } else {
-                                let temp = windowsByWs[fromWs] || [];
-                                for (let i = fromWs; i > toWs; --i) {
-                                    let wins = windowsByWs[i - 1] || [];
-                                    for (let j = 0; j < wins.length; ++j) Kwin.setWindowDesktop(wins[j], i);
-                                }
-                                for (let j = 0; j < temp.length; ++j) Kwin.setWindowDesktop(temp[j], toWs);
-                            }
-
-                            const actId = root.activeWsId;
-                            let newActId = actId;
-                            if (actId === fromWs) {
-                                newActId = toWs;
-                            } else if (fromWs < toWs && actId > fromWs && actId <= toWs) {
-                                newActId = actId - 1;
-                            } else if (fromWs > toWs && actId >= toWs && actId < fromWs) {
-                                newActId = actId + 1;
-                            }
-                            if (newActId !== actId) {
-                                const targetUuid = Kwin.workspaces[newActId - 1]?.id;
-                                if (targetUuid)
-                                    Kwin.switchToWorkspace(targetUuid, root.screenName);
-                            }
-
+                        const result = OverviewDrag.reorderMoves(DesktopPort.windows.windowList, DesktopPort.workspaces.list, root.screenName, fromWs, toWs, root.activeWsId);
+                        for (let i = 0; i < result.moves.length; ++i)
+                            DesktopPort.windows.setWindowDesktop(result.moves[i].address, result.moves[i].workspace);
+                        if (result.nextActiveWs !== root.activeWsId) {
+                            const targetUuid = DesktopPort.workspaces.list[result.nextActiveWs - 1]?.id;
+                            if (targetUuid)
+                                DesktopPort.workspaces.switchTo(targetUuid, root.screenName);
                         }
                     }
                     drop.accept();

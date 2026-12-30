@@ -17,6 +17,7 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
     readonly property var categoryOrder: ["all", "navigation", "system", "sensors", "utilities", "plugins"]
     readonly property var componentMeta: {
         const meta = {
@@ -249,7 +250,7 @@ PageBase {
     }
 
     function load(): void {
-        const entries = BarWidgets.entriesOf(Config.bar);
+        const entries = BarWidgets.entriesOf(root.cfg);
         leftModel.clear();
         middleModel.clear();
         rightModel.clear();
@@ -288,7 +289,7 @@ PageBase {
             }
         }
 
-        for (const icon of Config.bar.statusIcons.values ?? []) {
+        for (const icon of root.cfg.statusIcons.values ?? []) {
             const id = BarWidgets.statusIconPrefix + icon.id;
             if (activeCounts[id])
                 continue;
@@ -318,13 +319,13 @@ PageBase {
     }
 
     function resetToDefaults(): void {
-        BarPlacements.resetToDefaults();
+        BarPlacements.resetToDefaults(monitorTarget.targetScreen);
         load();
     }
 
     function save(): void {
         let newEntries = [];
-        const current = BarWidgets.entriesOf(Config.bar);
+        const current = BarWidgets.entriesOf(root.cfg);
         // Tray icon rows are owned by the Tray page: keep them untouched here.
         const trayOverrides = current.filter(entry => TrayRegistry.keyOfRow(entry.id).length > 0);
         let pushedTrayOverrides = false;
@@ -390,14 +391,14 @@ PageBase {
                 iconDisabled[iconId] = true;
         }
         root.saving = true;
-        const values = Config.bar.statusIcons.values ?? [];
+        const values = root.cfg.statusIcons.values ?? [];
         for (let i = 0; i < values.length; i++) {
             const shouldEnable = !iconDisabled[values[i].id];
             if (values[i].enabled !== shouldEnable)
-                GlobalConfig.bar.statusIcons.at(i).enabled = shouldEnable;
+                root.cfg.statusIcons.at(i).enabled = shouldEnable;
         }
 
-        BarPlacements.replaceAll(newEntries);
+        BarPlacements.replaceAll(newEntries, monitorTarget.targetScreen);
         root.saving = false;
     }
 
@@ -407,10 +408,22 @@ PageBase {
 
     Component.onCompleted: load()
 
-    RowLayout {
+    ColumnLayout {
         anchors.fill: parent
         anchors.margins: Tokens.padding.large
         spacing: Tokens.spacing.large
+
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            onTargetScreenChanged: root.load()
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            spacing: Tokens.spacing.large
 
         SequentialAnimation {
             id: librarySettleAnim
@@ -433,7 +446,7 @@ PageBase {
                     root.load();
             }
 
-            target: Config.bar
+            target: root.cfg
         }
 
         Connections {
@@ -442,7 +455,7 @@ PageBase {
                     root.load();
             }
 
-            target: Config.bar.statusIcons
+            target: root.cfg.statusIcons
         }
 
         ListModel { id: leftModel }
@@ -678,6 +691,7 @@ PageBase {
                 root.globalDragHoveredList = "library";
                 root.clearPlaceholders("library");
             }
+        }
         }
     }
 

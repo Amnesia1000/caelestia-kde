@@ -5,6 +5,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Wayland
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.components.controls
 import qs.services
@@ -40,10 +41,10 @@ Item {
             return Qt.rect(ox, oy, totalDepth, screen.height);
         return Qt.rect(ox + screen.width - totalDepth, oy, totalDepth, screen.height);
     }
-    readonly property var _dodgeWatchWindowList: (true) ? Kwin.windowList : null
-    readonly property var _dodgeWatchActiveWindow: (true) ? Kwin.activeWindow : null
-    readonly property int _dodgeWatchActiveId: (true) ? Kwin.activeWsId : -1
-    readonly property var _dodgeWatchActiveByOutput: (true) ? Kwin.activeByOutput : null
+    readonly property var _dodgeWatchWindowList: (true) ? DesktopPort.windows.windowList : null
+    readonly property var _dodgeWatchActiveWindow: (true) ? DesktopPort.windows.activeWindow : null
+    readonly property int _dodgeWatchActiveId: (true) ? DesktopPort.workspaces.activeId : -1
+    readonly property var _dodgeWatchActiveByOutput: (true) ? DesktopPort.workspaces.activeByOutput : null
     readonly property bool dodging: {
         // Reading these tracked props here makes QML invalidate this binding
         // when windowList, activeWindow, activeId, or per-screen workspace changes.
@@ -51,7 +52,7 @@ Item {
         void _dodgeWatchActiveWindow;
         void _dodgeWatchActiveId;
         void _dodgeWatchActiveByOutput;
-        return dodgeEnabled && Kwin.hasWindowOverlapping(screen.name, dodgeRect.x, dodgeRect.y, dodgeRect.width, dodgeRect.height, Config.bar.dodgeFocusedOnly);
+        return dodgeEnabled && DesktopPort.windows.hasWindowOverlapping(screen.name, dodgeRect.x, dodgeRect.y, dodgeRect.width, dodgeRect.height, Config.bar.dodgeFocusedOnly);
     }
 
     readonly property bool keptOpen: Config.bar.persistent && !dodging

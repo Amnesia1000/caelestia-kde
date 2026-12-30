@@ -4,8 +4,10 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.services
+import "../modules/overview/overviewDrag.js" as OverviewDrag
 
 Singleton {
     id: root
@@ -38,9 +40,14 @@ Singleton {
     property real dragY: 0
     property real dragWidth: 0
     property real dragHeight: 0
+    property int dragTargetWorkspace: -1
     property string streamClaim: ""
+    property string streamClaimOwner: ""
+    property var pendingOutputMoves: []
     property DrawerVisibilities launcherScreen: null
     property string launcherMode: ""
+    property bool launcherStandalone: false
+    readonly property bool wallpaperStandalone: launcherStandalone && launcherMode === "wallpaper"
     readonly property bool launcherOpen: launcherScreen !== null
 
     signal cycleOverview(bool backwards)
@@ -63,26 +70,26 @@ Singleton {
     }
 
     function load(screen: ShellScreen, visibilities: DrawerVisibilities): void {
-        screens.set(Kwin.monitorFor(screen), visibilities);
+        screens.set(screen.name, visibilities);
         screens = new Map(screens);
         visibilities.launcherChanged.connect(() => { setLauncherOwner(visibilities, visibilities.launcher); });
         if (visibilities.launcher)
             setLauncherOwner(visibilities, true);
         visibilities.overviewChanged.connect(() => {
             if (visibilities.overview)
-                Kwin.clearHighlight();
+                DesktopPort.windows.clearHighlight();
         });
         visibilities.sessionChanged.connect(() => {
             if (visibilities.session)
-                Kwin.clearHighlight();
+                DesktopPort.windows.clearHighlight();
         });
     }
 
     function unload(visibilities: DrawerVisibilities): void {
-        for (const monitor of screens.keys()) {
-            if (screens.get(monitor) !== visibilities)
+        for (const screenName of screens.keys()) {
+            if (screens.get(screenName) !== visibilities)
                 continue;
-            screens.delete(monitor);
+            screens.delete(screenName);
             screens = new Map(screens);
             break;
         }
@@ -131,8 +138,9 @@ Singleton {
         exclusionBoundsChanged(screen);
     }
     function getForActive(): DrawerVisibilities {
-        const monitor = Kwin.monitors.find(m => m.name === Kwin.cursorOutputName()) || Kwin.focusedMonitor;
-        return screens.get(monitor) || screens.values().next().value;
+        const cursor = DesktopPort.monitors.cursorOutputName();
+        const name = DesktopPort.monitors.list.some(m => m.name === cursor) ? cursor : DesktopPort.monitors.focusedName;
+        return screens.get(name) || screens.values().next().value;
     }
     function modeForText(text: string): string {
         const prefix = GlobalConfig.launcher.actionPrefix;
@@ -147,17 +155,18 @@ Singleton {
         // the drawers window grabbing input for a panel that is not there.
         if (!GlobalConfig.launcher.enabled)
             return;
-        const output = outputName ? Kwin.monitors.find(monitor => monitor.name === outputName) : null;
-        const v = (output ? screens.get(output) : launcherScreen) ?? getForActive();
+        const hasOutput = outputName && DesktopPort.monitors.hasScreen(outputName);
+        const v = (hasOutput ? screens.get(outputName) : launcherScreen) ?? getForActive();
         if (!v)
             return;
         launcherMode = mode;
+        launcherStandalone = mode === "wallpaper";
         setLauncherOwner(v, true);
         launcherOpened(mode);
         v.launcher = true;
     }
     function activeBar(): var {
-        const name = Kwin.cursorOutputName() || Kwin.focusedMonitor?.name || "";
+        const name = DesktopPort.monitors.cursorOutputName() || DesktopPort.monitors.focused?.name || "";
         return bars.get(name) || bars.values().next().value || null;
     }
     function toggleClipboard(): void {
@@ -224,7 +233,7 @@ Singleton {
         if (!open) {
             if (launcherScreen !== visibilities)
                 return;
-            Kwin.clearHighlight();
+            DesktopPort.windows.clearHighlight();
             clearLauncherOwner();
             return;
         }
@@ -238,6 +247,7 @@ Singleton {
     }
     function clearLauncherOwner(): void {
         launcherMode = "";
+        launcherStandalone = false;
         launcherScreen = null;
     }
     function setDrag(address: string, x: real, y: real, w: real, h: real, originScreen: string): void {
@@ -252,13 +262,73 @@ Singleton {
     function clearDrag(): void {
         dragAddress = "";
         dragOriginScreen = "";
+        dragTargetWorkspace = -1;
+        streamClaim = "";
+        streamClaimOwner = "";
     }
 
-    function setOverview(visible: bool): void {
-        if (!visible)
+    function clearStreamClaim(ownerScreen: string): void {
+        const next = OverviewDrag.nextStreamClaim(streamClaim, streamClaimOwner, ownerScreen, "", false);
+        streamClaim = next.claim;
+        streamClaimOwner = next.owner;
+    }
+
+    function claimStream(ownerScreen: string, address: string): void {
+        const next = OverviewDrag.nextStreamClaim(streamClaim, streamClaimOwner, ownerScreen, address, true);
+        streamClaim = next.claim;
+        streamClaimOwner = next.owner;
+    }
+
+    function screenAtGlobal(gx: real, gy: real): var {
+        const all = Quickshell.screens;
+        for (let i = 0; i < all.length; ++i) {
+            const s = all[i];
+            if (gx >= s.x && gx < s.x + s.width && gy >= s.y && gy < s.y + s.height)
+                return s;
+        }
+        return null;
+    }
+
+    function moveWindowToScreen(address: string, outputName: string, workspace: int): void {
+        if (!address || !outputName)
+            return;
+        if (workspace > 0)
+            root.pendingOutputMoves = OverviewDrag.enqueuePendingMove(root.pendingOutputMoves, address, outputName, workspace, Date.now(), 1500);
+        DesktopPort.windows.sendToOutput(address, outputName);
+    }
+
+    function completePendingOutputMoves(): void {
+        const moves = root.pendingOutputMoves;
+        if (!moves.length)
+            return;
+        const result = OverviewDrag.reconcilePendingMoves(moves, DesktopPort.windows.windowList, Date.now());
+        if (result.remaining.length !== moves.length)
+            root.pendingOutputMoves = result.remaining;
+        for (let i = 0; i < result.ready.length; ++i)
+            DesktopPort.windows.setWindowDesktop(result.ready[i].address, result.ready[i].workspace);
+    }
+
+    function setOverview(visible: bool, screenName: string): void {
+        if (!visible) {
             overviewAppFilter = [];
-        for (const visibilities of screens.values())
-            visibilities.overview = visible;
+            for (const visibilities of screens.values())
+                visibilities.overview = false;
+            return;
+        }
+        const names = Array.from(screens.keys());
+        const activeVis = getForActive();
+        let activeName = "";
+        for (const [name, vis] of screens.entries()) {
+            if (vis === activeVis) {
+                activeName = name;
+                break;
+            }
+        }
+        const targets = OverviewDrag.overviewTargets(names, screenName || "", activeName, GlobalConfig.overview.perScreenOnly);
+        if (targets.length === 0)
+            return;
+        for (const [name, vis] of screens.entries())
+            vis.overview = targets.indexOf(name) >= 0;
     }
 
     function showAppWindows(names: var): void {
@@ -310,6 +380,23 @@ Singleton {
             if (v && GlobalConfig.sidebar.pinned)
                 v.sidebar = true;
         }
+    }
+
+    Connections {
+        function onWindowListChanged(): void {
+            root.completePendingOutputMoves();
+        }
+
+        target: DesktopPort.windows
+    }
+
+    Timer {
+        id: pendingOutputMoveTimer
+
+        interval: 250
+        repeat: true
+        running: root.pendingOutputMoves.length > 0
+        onTriggered: root.completePendingOutputMoves()
     }
 
     IpcHandler {

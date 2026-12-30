@@ -19,6 +19,7 @@
 #include <iostream>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <vector>
 
 namespace {
 void handle_sigwinch(int) {
@@ -52,14 +53,21 @@ std::string executable_dir() {
     return slash == std::string::npos ? "." : path.substr(0, slash);
 }
 
-int run_external_script(const std::string& script) {
+int run_external_script(const std::string& script, const std::vector<std::string>& args = {}) {
     Term::restore();
     Sudo::cleanup();
     pid_t child = fork();
     if (child < 0)
         return Model::ExitCode::Runtime;
     if (child == 0) {
-        execlp("bash", "bash", script.c_str(), static_cast<char*>(nullptr));
+        std::vector<std::string> argv = {"bash", script};
+        argv.insert(argv.end(), args.begin(), args.end());
+        std::vector<char*> raw;
+        raw.reserve(argv.size() + 1);
+        for (auto& arg : argv)
+            raw.push_back(const_cast<char*>(arg.c_str()));
+        raw.push_back(nullptr);
+        execvp("bash", raw.data());
         _exit(127);
     }
     int status = 0;
@@ -366,7 +374,7 @@ int main(int argc, char** argv) {
             std::string script = g_bundle_dir +
                                  (action == Model::Action::Update ? "/update.sh" : "/uninstall.sh");
             guard.active = false;
-            return run_external_script(script);
+            return run_external_script(script, {"--yes"});
         }
     }
 
@@ -538,6 +546,7 @@ int main(int argc, char** argv) {
                 Model::apply_preset(app.menu, preset, app.answers.values);
                 app.answers.preset = preset;
                 Model::normalize_answers(app.menu, app.answers.values);
+                app.answers.baseline = app.answers.values;
             } else if (preset == "edit") {
                 if (!UI::questions_screen(app))
                     continue;
@@ -566,13 +575,20 @@ int main(int argc, char** argv) {
             run_opts.demo = opts.demo;
             run_opts.json = false;
             run_opts.plain = false;
+            // The saved run id and log belong to the saved plan: a changed plan starts
+            // its own log instead of truncating the old run's file under its old id.
+            Model::Progress saved;
+            std::string saved_error;
+            const bool will_resume =
+                resume_requested &&
+                Model::load_resumable_progress(paths.progress_file, plan.hash, saved, saved_error);
             run_opts.resume = resume_requested;
             run_opts.no_resume = opts.demo ? true : opts.no_resume;
-            run_opts.run_id = resume_requested && !resume_run_id.empty() ? resume_run_id
-                                                                        : Model::make_run_id();
+            run_opts.run_id = will_resume && !resume_run_id.empty() ? resume_run_id
+                                                                    : Model::make_run_id();
             run_opts.log_path = !opts.log_file.empty() ? opts.log_file
-                               : resume_requested && !resume_log_path.empty() ? resume_log_path
-                                                                             : "";
+                               : will_resume && !resume_log_path.empty() ? resume_log_path
+                                                                         : "";
             run_opts.plan_hash = plan.hash;
             run_opts.answers = app.answers.values;
             run_opts.bundle_dir = g_bundle_dir;

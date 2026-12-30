@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.services
 import qs.modules.bar as Bar
@@ -44,7 +45,10 @@ Item {
     readonly property alias toasts: toasts
     readonly property alias sidebar: sidebar
     readonly property alias overview: overview
-    readonly property bool osdActive: (GlobalConfig.osd.showInFullscreen || !Kwin.hasFullscreenOn(root.screen?.name ?? "")) && (osd.active || floatingOsd.active)
+    readonly property bool osdActive: {
+        void DesktopPort.monitors.fullscreenOutputs;
+        return (GlobalConfig.osd.showInFullscreen || !DesktopPort.monitors.hasFullscreenOn(root.screen?.name ?? "")) && (osd.active || floatingOsd.active);
+    }
     readonly property real leftMargin: anchors.leftMargin
     readonly property real rightMargin: anchors.rightMargin
     readonly property real topMargin: anchors.topMargin
@@ -56,7 +60,7 @@ Item {
         const h = barPos === "right" ? "left" : "right";
         return `${v}-${h}`;
     }
-    readonly property string notifPosition: GlobalConfig.notifs.position !== "auto" ? GlobalConfig.notifs.position : notifAutoPosition
+    readonly property string notifPosition: Config.notifs.position !== "auto" ? Config.notifs.position : notifAutoPosition
     readonly property bool notifAtTop: notifPosition.startsWith("top")
     readonly property bool notifAtBottom: notifPosition.startsWith("bottom")
     readonly property real notifReservedHeight: notifications.implicitHeight > 0 ? notifications.implicitHeight + Tokens.spacing.extraLarge : 0
@@ -81,7 +85,8 @@ Item {
     readonly property real sideColumnWidth: Math.max(sidebar.visible ? sidebar.width * (1 - sidebar.offsetScale) : 0, utilities.visible ? utilities.width * (1 - utilities.offsetScale) : 0)
     readonly property bool sideColumnOnLeft: sidebar.hAnchor === "left"
 
-    readonly property bool launcherDetached: visibilities.launcher && Visibilities.launcherMode === "windows" && (Config.tabSwitch.layout !== TabSwitchLayout.Caelestia || Config.tabSwitch.centered)
+    readonly property bool launcherCentered: visibilities.launcher && Visibilities.launcherMode === "windows" && (Config.tabSwitch.layout !== TabSwitchLayout.Caelestia || Config.tabSwitch.centered)
+    readonly property bool launcherDetached: root.launcherCentered || (visibilities.launcher && Visibilities.wallpaperStandalone)
     readonly property bool launcherAtOsLogo: Config.launcher.openAtOsLogo && !root.launcherDetached && root.bar.osIconItem !== null
     property point osLogoPos: Qt.point(0, 0)
 
@@ -169,6 +174,18 @@ Item {
             return baseX;
         const gap = Tokens.spacing.extraLarge;
         return root.sideColumnOnLeft ? Math.max(baseX, column + gap) : Math.min(baseX, root.width - column - itemWidth - gap);
+    }
+
+    function settledLauncherY(itemHeight: real): real {
+        if (!root.launcherAtOsLogo) {
+            const bottomMargin = root.launcherCentered ? Math.max(0, (root.height - itemHeight) / 2) : 0;
+            return root.height - itemHeight - bottomMargin;
+        }
+        if (bar.position === "top")
+            return 0;
+        if (bar.position === "bottom")
+            return root.height - itemHeight;
+        return Math.max(0, Math.min(root.height - itemHeight, root.osLogoPos.y - itemHeight / 2));
     }
 
     function updateOsLogoPos(): void {
@@ -351,13 +368,24 @@ Item {
         id: launcher
 
         property string vAnchor: {
-            if (root.launcherDetached)
+            if (root.launcherCentered)
                 return "center";
             if (root.launcherAtOsLogo)
                 return (bar.position === "top" || bar.position === "bottom") ? bar.position : "none";
             return "bottom";
         }
         property string hAnchor: root.launcherHorizontalAnchor(launcher.x, launcher.width, root.width, bar.position, root.launcherAtOsLogo)
+        readonly property bool avatarAtBottom: {
+            if (launcher.vAnchor === "top")
+                return true;
+            if (launcher.vAnchor === "bottom" || launcher.avatarSize <= 0)
+                return false;
+            const halfAvatar = launcher.avatarSize / 2;
+            const settledH = launcher.implicitHeight;
+            const roomAbove = root.settledLauncherY(settledH);
+            const roomBelow = root.height - (roomAbove + settledH);
+            return roomAbove < halfAvatar && roomBelow > roomAbove;
+        }
 
         screen: root.screen
         visibilities: root.visibilities
@@ -375,16 +403,16 @@ Item {
         }
         y: {
             if (!root.launcherAtOsLogo) {
-                const bottomMargin = root.launcherDetached
+                const bottomMargin = root.launcherCentered
                     ? Math.max(0, (parent.height - implicitHeight) / 2)
-                    : (launcher.hasEdgePanelBottom ? 0 : -implicitHeight - 5) * offsetScale;
+                    : (root.launcherDetached ? 0 : (launcher.hasEdgePanelBottom ? 0 : -implicitHeight - 5) * offsetScale);
                 return parent.height - height - bottomMargin;
             }
             if (bar.position === "top")
                 return -height * offsetScale;
             if (bar.position === "bottom")
                 return launcher.collapsesToBottom ? (parent.height - height) : (parent.height - height * (1 - offsetScale));
-            return Math.max(0, Math.min(parent.height - height, root.osLogoPos.y - height / 2));
+            return root.settledLauncherY(height);
         }
     }
     // Geometry for the circle the launcher's profile picture sits in. The
@@ -399,7 +427,7 @@ Item {
         width: launcher.avatarSize
         height: width
         x: launcher.x + (launcher.width - width) / 2
-        y: launcher.vAnchor === "top"
+        y: launcher.avatarAtBottom
             ? (launcher.y + launcher.height - 4 + (4 - height / 2) * launcher.avatarOpenScale)
             : (launcher.y + 4 - (height / 2 + 4) * launcher.avatarOpenScale)
     }
@@ -486,13 +514,14 @@ Item {
     Toasts.Toasts {
         id: toasts
 
-        readonly property string corner: Corner.resolve(GlobalConfig.utilities.toasts.position, bar.position)
+        readonly property string corner: Corner.resolve(Config.utilities.toasts.position, bar.position)
         readonly property bool sidebarOnRight: sidebar.hAnchor === "right"
         readonly property real sidebarInset: sidebar.visible && Corner.isLeft(toasts.corner) !== toasts.sidebarOnRight ? sidebar.width : 0
         readonly property real drawerInset: utilities.visible && utilities.vAnchor === "bottom" ? utilities.implicitHeight : 0
 
         fromTop: Corner.isTop(toasts.corner)
         fromLeft: Corner.isLeft(toasts.corner)
+        fullscreen: root.bar.fullscreen
         visibilities: root.visibilities
         anchors.top: Corner.isTop(toasts.corner) ? parent.top : undefined
         anchors.bottom: Corner.isTop(toasts.corner) ? undefined : parent.bottom

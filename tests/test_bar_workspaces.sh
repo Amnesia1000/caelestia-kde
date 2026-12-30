@@ -6,6 +6,11 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WORKSPACE_QML="$REPO_ROOT/shell/modules/bar/components/workspaces/Workspace.qml"
+WORKSPACES_JS="$REPO_ROOT/shell/services/Workspaces.js"
+
+have_node() {
+    command -v node >/dev/null 2>&1
+}
 
 test_the_bite_shaped_material_shapes_are_not_drawn() {
     local qml
@@ -27,18 +32,65 @@ test_the_focused_shape_comes_from_one_pool() {
 }
 
 test_a_workspace_on_another_screen_is_marked_and_dimmed() {
-    local qml kwin
+    local qml
     qml="$(cat "$WORKSPACE_QML")"
-    kwin="$(cat "$REPO_ROOT/shell/services/Kwin.qml")"
 
-    assert_contains "$qml" 'readonly property bool onOtherMonitor: !Config.bar.workspaces.perMonitor && Kwin.workspaceOnOtherScreen(root.ws, root.screenName)' \
+    assert_contains "$qml" 'void DesktopPort.workspaces.activeByOutput;' \
+        "the other-screen marker must track the per-screen workspace map"
+    assert_contains "$qml" 'DesktopPort.workspaces.workspaceOnOtherScreen(root.ws, root.screenName)' \
         "the shared workspace strip marks a workspace whose active desktop is on another screen"
     assert_contains "$qml" 'root.onOtherMonitor ? root.offMonitorColour' \
         "and dims its indicator"
-    assert_contains "$kwin" 'function workspaceOnOtherScreen(wsId: int, screenName: string): bool' \
-        "the ownership check lives in the service, next to the per-output active desktop map"
-    assert_contains "$kwin" 'if (name !== screenName && root.activeByOutput[name] === wsId)' \
-        "a workspace is on another screen when it is the active one there, not here"
+}
+
+test_xwaylandvideobridge_is_filtered_from_kwin_windows() {
+    local backend
+    backend="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Port/windowsbackend.cpp")"
+
+    # The adapter is the only place the KWin bridge's window list is shaped; the
+    # port's ignore rule for the same helper is contract-tested in caelestia-port-test.
+    assert_contains "$backend" 'bool isXwaylandVideoBridge(const QVariantMap& window)' \
+        "the KDE window adapter owns the xwaylandvideobridge helper"
+    assert_contains "$backend" 'return isXwaylandVideoBridge(window) ? QVariantMap{} : window;' \
+        "activeWindow filters out xwaylandvideobridge"
+    assert_contains "$backend" 'return excludeXwaylandVideoBridge(bridge()->windowList());' \
+        "windowList filters out xwaylandvideobridge"
+    assert_contains "$backend" 'return excludeXwaylandVideoBridge(bridge()->windowsForWorkspace(workspace, includeAll));' \
+        "windowsForWorkspace filters out xwaylandvideobridge"
+}
+
+test_the_strip_counts_windows_by_monitor_and_skips_ignored_ones() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_js "occupied workspaces follow the monitor and ignored-window rules" "$WORKSPACES_JS" WorkspaceStrip '
+const windows = [
+    { output: "DP-1", workspace: { id: 2 } },
+    { output: "HDMI-1", workspace: { id: 3 } },
+    { output: "DP-1", workspace: { id: 4 }, ignored: true },
+    { output: "DP-1", workspace: "named" }
+];
+const spec = { perMonitor: true, screenName: "DP-1", isIgnored: w => w.ignored === true };
+assert.deepStrictEqual(WorkspaceStrip.occupied(5, windows, spec),
+    { 1: false, 2: true, 3: false, 4: false, 5: false });
+assert.strictEqual(WorkspaceStrip.occupied(5, windows, Object.assign({}, spec, { perMonitor: false }))[3], true);
+assert.strictEqual(WorkspaceStrip.occupied(5, windows, Object.assign({}, spec, { isIgnored: () => false }))[4], true);
+assert.deepStrictEqual(WorkspaceStrip.occupied(2, null, spec), { 1: false, 2: false });
+'
+}
+
+test_the_strip_window_keeps_the_active_desktop_in_view() {
+    have_node || { skip_test "node is not installed"; return 0; }
+
+    check_js "the visible workspace window follows the filled and empty modes" "$WORKSPACES_JS" WorkspaceStrip '
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 4, {}, { showUnoccupied: true, shown: 3 }), [4, 5]);
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 2, {}, { showUnoccupied: true, shown: 3 }), [1, 2, 3]);
+const occ = { 1: false, 2: true, 3: false, 4: true, 5: false };
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 1, occ, { showUnoccupied: false, shown: 2 }), [1, 2]);
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 4, occ, { showUnoccupied: false, shown: 2 }), [2, 4]);
+const full = { 1: true, 2: true, 3: true, 4: true, 5: true };
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 3, full, { showUnoccupied: false, shown: 2 }), [2, 3]);
+assert.deepStrictEqual(WorkspaceStrip.visible(5, 9, occ, { showUnoccupied: false, shown: 2 }), []);
+'
 }
 
 run_tests

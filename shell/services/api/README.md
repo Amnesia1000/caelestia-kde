@@ -56,8 +56,8 @@ Source: `WindowsApi.qml`
 Provides window and workspace related information.
 
 - `kwin`: `Backend.KWinActiveWindowBridge`
-- `workspaces`: `Backend.KWinWorkspaceState`
-- `geometry`: `Backend.MinimizeGeometry`
+- `workspaces`: `DesktopPort.workspaces`
+- `geometry`: minimize-geometry compatibility facade (`setGeometry` / `clearGeometry`) backed by `DesktopPort.windows.setMinimizeGeometry` / `clearMinimizeGeometry`
 - `edges`: `Backend.ScreenEdges`
 
 Use for active window state, workspace details, geometry helpers, and screen edge behavior.
@@ -111,8 +111,8 @@ Provides UI-level helpers for notifications, clipboard, emoji lookup, and keyboa
 - `toast`: `Backend.Toast`
 - `clipboard`: `Backend.ClipboardManager`
 - `emojis`: `Backend.EmojiDb`
-- `shortcuts`: `Backend.GlobalShortcutDispatcher`
-- `keyboard`: `Services.KbLayout`
+- `shortcuts`: `DesktopPort.shortcuts`
+- `keyboard`: `DesktopPort.keyboard`
 - `topBarLeft`: `ListModel`
 - `topBarMiddle`: `ListModel`
 - `topBarRight`: `ListModel`
@@ -141,10 +141,13 @@ Source: `PluginsApi.qml`
 Provides plugin system access.
 
 ```qml
-property ListModel available: ListModel {}
+readonly property ListModel available: ListModel {}
 ```
 
-This is the list of discovered plugins and is used by the loader, plugin store, and plugin page UI.
+`available` is the **plugin-facing list**: a read-only `ListModel` projection of the installed
+plugins, owned by `PluginLoader` and rebuilt from its record at one commit point. The shell's own
+code asks `PluginLoader.plugins` or `PluginLoader.pluginById(id)` and never reads this projection
+back.
 
 Typical usage:
 

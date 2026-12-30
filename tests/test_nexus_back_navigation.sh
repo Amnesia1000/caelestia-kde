@@ -70,8 +70,9 @@ test_a_search_result_for_the_main_page_returns_to_its_root() {
 test_a_shortcut_without_a_key_keeps_its_default() {
     assert_file_contains "$SHELL/components/misc/CustomShortcut.qml" 'property var key' \
         "an unset key should stay undefined instead of defaulting to an empty string"
-    assert_file_contains "$SHELL/components/misc/CustomShortcut.qml" 'when: root.key !== undefined' \
-        "the key should only be assigned when a caller supplies one"
+    assert_file_contains "$SHELL/components/misc/CustomShortcut.qml" \
+        'root.key !== undefined ? (root.key ?? "") : DesktopPort.shortcuts.getKey(root.name)' \
+        "an unset key should resolve its saved/default binding instead of passing an empty string"
 }
 
 test_the_plugin_detail_page_is_a_sub_page_so_it_gets_a_back_button() {
@@ -90,6 +91,21 @@ test_the_plugin_detail_page_is_a_sub_page_so_it_gets_a_back_button() {
         "the plugins page is the root it hangs off"
 }
 
-run_tests
+test_back_button_is_pinned_per_page_without_flicker() {
+    local page_base stack_page
+    page_base="$(cat "$NEXUS/common/PageBase.qml")"
+    stack_page="$(cat "$NEXUS/common/StackPage.qml")"
+
+    assert_contains "$page_base" 'property bool showBackButton: false' \
+        "PageBase should keep back button state per page instance"
+    assert_contains "$page_base" 'active: root.isSubPage && root.showBackButton' \
+        "back button should not depend on live global openPages state"
+    assert_not_contains "$page_base" 'asynchronous: true' \
+        "back button loader must be synchronous to avoid pop-in flicker"
+    assert_contains "$page_base" 'root.StackView.status !== StackView.Active' \
+        "back button should ignore extra clicks while exiting"
+    assert_contains "$stack_page" 'showBackButton: !PageCompRegistry.isRootPage(root.pageIdx, target)' \
+        "StackPage should stamp showBackButton when pushing or replacing a page"
+}
 
 run_tests

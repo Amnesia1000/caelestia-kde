@@ -7,6 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DESKTOP="$REPO_ROOT/shell/modules/background"
 ICONS="$DESKTOP/DesktopIcons.qml"
+SESSION="$DESKTOP/desktopicons/DesktopSession.qml"
 BIG="$DESKTOP/desktopicons/BigItem.qml"
 CATALOG="$DESKTOP/desktopicons/WidgetCatalog.qml"
 FORM="$DESKTOP/desktopicons/WidgetSettingsForm.qml"
@@ -146,7 +147,7 @@ test_the_panel_opens_away_from_the_widget_it_edits() {
     assert_contains "$place" 'a.x - w - gap' "it must be able to open to the left of the card"
     assert_contains "$place" 'a.y + a.height + gap' "it must be able to open under the card"
     assert_file_contains "$DESKTOP/desktopicons/DesktopPanel.qml" 'Math.min(root.parent.width - root.width - root.edge, root.target.x)' "the panel must stay on screen"
-    assert_contains "$(function_body "$ICONS" openWidgetSettings)" 'width: tile.width' "the screen must hand over the card's rectangle, not a point"
+    assert_contains "$(function_body "$SESSION" openWidgetSettings)" 'width: tile.width' "the screen must hand over the card's rectangle, not a point"
     assert_file_contains "$LAYOUT" 'signal widgetSettingsRequested(string screenName, var rect, string id)' "the request carries that rectangle across"
 }
 
@@ -281,9 +282,9 @@ test_every_widget_shares_one_frame() {
 test_settings_are_reachable_from_the_card_and_the_menu() {
     assert_file_contains "$BIG" 'onClicked: root.settingsRequested()' "the editor's gear must open the settings"
     assert_file_contains "$BIG" 'visible: root.widgetEditMode && !root.isGroup' "the gear belongs to the editor"
-    assert_file_contains "$ICONS" 'onSettingsRequested: root.openWidgetSettings(key)' "the card must hand its key to the screen"
-    assert_contains "$(function_body "$ICONS" openWidgetSettings)" 'DesktopLayout.widgetSettingsRequested(' "the screen must not open the panel itself"
-    assert_contains "$(function_body "$ICONS" editModeKey)" 'openWidgetSettings(picked[0])' "a picked widget must open its settings from the keyboard too"
+    assert_file_contains "$ICONS" 'onSettingsRequested: session.openWidgetSettings(key)' "the card must hand its key to the screen"
+    assert_contains "$(function_body "$SESSION" openWidgetSettings)" 'DesktopLayout.widgetSettingsRequested(' "the screen must not open the panel itself"
+    assert_contains "$(function_body "$SESSION" editModeKey)" 'openWidgetSettings(picked[0])' "a picked widget must open its settings from the keyboard too"
     assert_file_contains "$MENU" 'onClicked: root.controller?.openWidgetSettings(root.firstKey)' "the widget's menu must offer the same panel"
     assert_file_contains "$WINDOW" 'widgetSettings.openAt(rect, id)' "one panel per screen must follow the request"
 }
@@ -306,7 +307,7 @@ test_a_card_edge_is_always_visible() {
     # The edge of a card that has a background must be drawn above whatever a plugin
     # paints, but a widget whose type is frameless never had one and gains nothing from
     # being outlined when the outlines option is off.
-    assert_file_contains "$BIG" '? (root.widgetEditMode ? 3 : 2) : (root.frameless ? 0 : 1)' "only a card that has a background carries an edge"
+    assert_file_contains "$BIG" '? (root.widgetEditMode ? 3 : 2) : ((root.frameless || !!root.controller.glass) ? 0 : 1)' "only a card that has a fallback background carries an overlay edge (liquid glass draws its own rim)"
     assert_file_contains "$BIG" 'Qt.alpha(Colours.palette.m3onSurface, 0.22)' "and it is one colour, not a per-kind brightness"
     assert_file_not_contains "$BIG" 'root.frameless ? 0.42 : 0.22' "a frameless widget must not be outlined behind the option's back"
     # Selection brightens the edge: the card being edited must not be the faintest.
@@ -318,7 +319,7 @@ test_a_card_edge_is_always_visible() {
 test_a_card_with_no_background_draws_no_border() {
     assert_file_contains "$BIG" 'readonly property bool backgroundOff: !isGroup && (config.background === false || config.frameless === true)' "the user's toggle must be told apart from the type's own look"
     assert_file_contains "$BIG" 'readonly property bool frameless: !isGroup && (info.frameless === true || root.backgroundOff)' "a turned-off background is still frameless"
-    assert_file_contains "$BIG" '(root.frameless ? 0 : 1)' "and a card with no background draws no edge of its own"
+    assert_file_contains "$BIG" '((root.frameless || !!root.controller.glass) ? 0 : 1)' "and a card with no background or with liquid glass draws no overlay edge of its own"
     assert_file_contains "$BIG" 'readonly property bool frameless: !isGroup && (info.frameless === true || root.backgroundOff)' "a frameless type and a turned-off background both count"
 }
 

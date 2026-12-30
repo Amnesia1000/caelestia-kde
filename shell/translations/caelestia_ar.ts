@@ -4,7 +4,7 @@
   <context>
     <name>AboutPage</name>
     <message>
-      <location filename="../modules/nexus/pages/AboutPage.qml" line="+20"/>
+      <location filename="../modules/nexus/pages/AboutPage.qml" line="+19"/>
       <source>Save shell.json as YAML</source>
       <translation type="unfinished"/>
     </message>
@@ -1632,8 +1632,8 @@
   <context>
     <name>AppMenu</name>
     <message>
-      <location filename="../modules/bar/components/AppMenu.qml" line="+42"/>
-      <location filename="../modules/bar/popouts/AppMenu.qml" line="+45"/>
+      <location filename="../modules/bar/components/AppMenu.qml" line="+52"/>
+      <location filename="../modules/bar/popouts/AppMenu.qml" line="+53"/>
       <source>Desktop</source>
       <translation type="unfinished"/>
     </message>
@@ -1760,7 +1760,7 @@
   <context>
     <name>AppearancePage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/AppearancePage.qml" line="+28"/>
+      <location filename="../modules/nexus/pages/wallandstyle/AppearancePage.qml" line="+29"/>
       <source>Theme &amp; Effects</source>
       <translation>السمة و التأثيرات</translation>
     </message>
@@ -1785,7 +1785,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+10"/>
       <source>Bezel blend</source>
       <translation type="unfinished"/>
     </message>
@@ -1922,7 +1922,7 @@
     </message>
     <message>
       <location line="+10"/>
-      <source>Rounded window corners</source>
+      <source>Window Corners</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -1937,11 +1937,16 @@
     </message>
     <message>
       <location line="+0"/>
-      <source>Round the corners of application windows</source>
+      <source>Enabled</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+0"/>
+      <source>Disabled</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Blur deform</source>
       <translation>تشويش ضبابي</translation>
     </message>
@@ -2460,12 +2465,12 @@
   <context>
     <name>BarAppMenu</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarAppMenu.qml" line="+12"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarAppMenu.qml" line="+14"/>
       <source>App menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+17"/>
       <source>General Settings</source>
       <translation>الإعدادات العامة</translation>
     </message>
@@ -2558,12 +2563,12 @@
   <context>
     <name>BarClock</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarClock.qml" line="+11"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarClock.qml" line="+13"/>
       <source>Clock</source>
       <translation>الساعة</translation>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+18"/>
       <source>Background</source>
       <translation>الخلفية</translation>
     </message>
@@ -2601,7 +2606,7 @@
   <context>
     <name>BarComponents</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarComponents.qml" line="+23"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarComponents.qml" line="+24"/>
       <source>Logo</source>
       <translation>الشعار</translation>
     </message>
@@ -2786,7 +2791,7 @@
       <translation>تبديل واعادة الترتيب</translation>
     </message>
     <message>
-      <location line="+59"/>
+      <location line="+71"/>
       <source>Active components</source>
       <translation>المكونات النشطة</translation>
     </message>
@@ -2811,7 +2816,7 @@
       <translation>المنطقة اليمنى</translation>
     </message>
     <message>
-      <location line="+225"/>
+      <location line="+226"/>
       <source>Non supported item</source>
       <translation type="unfinished"/>
     </message>
@@ -2854,12 +2859,12 @@
   <context>
     <name>BarDock</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+12"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+15"/>
       <source>Dock</source>
       <translation>الإرساء</translation>
     </message>
     <message>
-      <location line="+12"/>
+      <location line="+18"/>
       <source>Enable component</source>
       <translation>تمكين المكون</translation>
     </message>
@@ -2877,7 +2882,7 @@
   <context>
     <name>BarGithub</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarGithub.qml" line="+17"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarGithub.qml" line="+19"/>
       <source>GitHub</source>
       <translation type="unfinished"/>
     </message>
@@ -2912,7 +2917,7 @@
       <translation>لصق الرمز المميز أدناه وحفظه لتمكين عنصر واجهة المستخدم</translation>
     </message>
     <message>
-      <location line="+49"/>
+      <location line="+56"/>
       <source>Configuration</source>
       <translation>الإعدادات</translation>
     </message>
@@ -2940,7 +2945,7 @@
   <context>
     <name>BarGreeter</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarGreeter.qml" line="+20"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarGreeter.qml" line="+22"/>
       <source>Time of day</source>
       <translation>الوقت من اليوم</translation>
     </message>
@@ -2970,7 +2975,7 @@
       <translation>إعادة تعيين الافتراضي</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+21"/>
       <source>General Settings</source>
       <translation>الإعدادات العامة</translation>
     </message>
@@ -3025,7 +3030,7 @@
       <translation>تبديل الوسائط حسب الوقت من اليوم أو الدورة من خلال عرض الشرائح</translation>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+12"/>
       <source>Time of Day Periods &amp; Media</source>
       <translation>وقت النهار و وسائل الإعلام</translation>
     </message>
@@ -3324,12 +3329,12 @@
   <context>
     <name>BarKeepAwake</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarKeepAwake.qml" line="+11"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarKeepAwake.qml" line="+13"/>
       <source>Keep Awake</source>
       <translation>استمر في الإيقاظ</translation>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+17"/>
       <source>Widget</source>
       <translation type="unfinished"/>
     </message>
@@ -3347,12 +3352,12 @@
   <context>
     <name>BarMedia</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarMedia.qml" line="+11"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarMedia.qml" line="+13"/>
       <source>Media</source>
       <translation>الوسائط</translation>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+17"/>
       <source>Configuration</source>
       <translation>الإعدادات</translation>
     </message>
@@ -3425,7 +3430,7 @@
   <context>
     <name>BarPerformance</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarPerformance.qml" line="+13"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarPerformance.qml" line="+15"/>
       <source>CPU</source>
       <translation>المعالج</translation>
     </message>
@@ -3477,7 +3482,7 @@
       <translation>الأداء</translation>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+17"/>
       <source>Specific widgets</source>
       <translation type="unfinished"/>
     </message>
@@ -3492,13 +3497,13 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
-      <location line="+39"/>
+      <location line="+11"/>
+      <location line="+41"/>
       <source>Show values</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-38"/>
+      <location line="-40"/>
       <source>Show the value next to the icon in each pill</source>
       <translation type="unfinished"/>
     </message>
@@ -3518,7 +3523,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+11"/>
       <source>Metric</source>
       <translation type="unfinished"/>
     </message>
@@ -3528,7 +3533,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+14"/>
       <source>Show the value next to the icon in the panel widget</source>
       <translation type="unfinished"/>
     </message>
@@ -3536,12 +3541,12 @@
   <context>
     <name>BarPreviewScales</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarPreviewScales.qml" line="+16"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarPreviewScales.qml" line="+18"/>
       <source>Per-element scaling offset</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+20"/>
       <source>Enable per-element offsets</source>
       <translation>تمكين التعويض لكل عنصر</translation>
     </message>
@@ -3562,11 +3567,16 @@
     </message>
     <message>
       <location line="+2"/>
+      <source>Reset all overrides</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
       <source>Reset all to 0</source>
       <translation>إعادة تعيين الكل إلى 0</translation>
     </message>
     <message>
-      <location line="+39"/>
+      <location line="+44"/>
       <source>Scale</source>
       <translation>المقياس</translation>
     </message>
@@ -3581,72 +3591,72 @@
       <translation>أيها</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>App menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Audio</source>
       <translation>الصوت</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Battery</source>
       <translation>البطارية</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Bluetooth</source>
       <translation>البلوتوث</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Clock</source>
       <translation>الساعة</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Dock</source>
       <translation>الإرساء</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>GitHub</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Lock status</source>
       <translation>حالة القفل</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Network</source>
       <translation>الشبكة</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Notifications</source>
       <translation>الإشعارات</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Peripheral battery</source>
       <translation>البطارية المحيطة</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Tray menu</source>
       <translation>قائمة القناة</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Wireless password</source>
       <translation>كلمة المرور اللاسلكية</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+17"/>
       <source>Now playing</source>
       <translation>يلعب الآن</translation>
     </message>
@@ -3654,12 +3664,12 @@
   <context>
     <name>BarScreenCapture</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarScreenCapture.qml" line="+11"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarScreenCapture.qml" line="+13"/>
       <source>Screen Capture</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+17"/>
       <source>Configuration</source>
       <translation>الإعدادات</translation>
     </message>
@@ -3697,12 +3707,12 @@
   <context>
     <name>BarStatusIcons</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarStatusIcons.qml" line="+11"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarStatusIcons.qml" line="+13"/>
       <source>Status icons</source>
       <translation>أيقونات الحالة</translation>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+17"/>
       <source>Layout</source>
       <translation type="unfinished"/>
     </message>
@@ -3735,12 +3745,12 @@
   <context>
     <name>BarTray</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarTray.qml" line="+58"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarTray.qml" line="+60"/>
       <source>Tray</source>
       <translation>صالة</translation>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+17"/>
       <source>Appearance</source>
       <translation type="unfinished"/>
     </message>
@@ -3855,7 +3865,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+17"/>
       <source>No tray icons have been seen yet.</source>
       <translation type="unfinished"/>
     </message>
@@ -3979,7 +3989,7 @@
   <context>
     <name>BarWorkspaces</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/taskbar/BarWorkspaces.qml" line="+18"/>
+      <location filename="../modules/nexus/pages/panels/taskbar/BarWorkspaces.qml" line="+21"/>
       <source>Shape</source>
       <translation>شكل</translation>
     </message>
@@ -3994,7 +4004,7 @@
       <translation>مساحات العمل</translation>
     </message>
     <message>
-      <location line="+29"/>
+      <location line="+36"/>
       <source>Shown</source>
       <translation>يظهر</translation>
     </message>
@@ -4004,7 +4014,7 @@
       <translation>عدد مساحات العمل المعروضة</translation>
     </message>
     <message>
-      <location line="+22"/>
+      <location line="+24"/>
       <source>Active indicator</source>
       <translation>مؤشر نشط</translation>
     </message>
@@ -4029,7 +4039,7 @@
       <translation>رسم كل مساحة عمل كشكل مادي أو كعدد</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+9"/>
       <source>Show windows</source>
       <translation>إظهار النوافذ</translation>
     </message>
@@ -4047,11 +4057,6 @@
       <location line="+1"/>
       <source>Show workspaces that are inactive and empty</source>
       <translation>إظهار مساحات العمل غير النشطة والفارغة</translation>
-    </message>
-    <message>
-      <location line="+7"/>
-      <source>Windows on special workspaces</source>
-      <translation>ويندوز على مساحات عمل خاصة</translation>
     </message>
     <message>
       <location line="+7"/>
@@ -4139,6 +4144,7 @@
     <message>
       <location line="+197"/>
       <source>Performance degraded</source>
+      <extracomment>charger or thermal warning: the battery cannot draw full power</extracomment>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -4374,7 +4380,7 @@
   <context>
     <name>Brightness</name>
     <message>
-      <location filename="../services/Brightness.qml" line="+108"/>
+      <location filename="../services/Brightness.qml" line="+111"/>
       <source>Increase brightness</source>
       <translation>زيادة السطوع</translation>
     </message>
@@ -4480,7 +4486,7 @@
   <context>
     <name>Buttons</name>
     <message>
-      <location filename="../modules/windowinfo/Buttons.qml" line="+22"/>
+      <location filename="../modules/windowinfo/Buttons.qml" line="+23"/>
       <source>Move to workspace</source>
       <translation>الانتقال إلى فضاء العمل</translation>
     </message>
@@ -5036,7 +5042,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+83"/>
+      <location line="+82"/>
       <source>Open the clock popout on the calendar</source>
       <translation type="unfinished"/>
     </message>
@@ -5082,7 +5088,7 @@
   <context>
     <name>ClipboardPage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/ClipboardPage.qml" line="+18"/>
+      <location filename="../modules/nexus/pages/services/ClipboardPage.qml" line="+20"/>
       <source>Bar popout</source>
       <translation type="unfinished"/>
     </message>
@@ -5097,7 +5103,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+16"/>
       <source>Behavior</source>
       <translation>السلوك</translation>
     </message>
@@ -5112,7 +5118,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Bar status icon</source>
       <translation type="unfinished"/>
     </message>
@@ -5188,7 +5194,7 @@
   <context>
     <name>ColourSelect</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/ColourSelect.qml" line="+39"/>
+      <location filename="../modules/nexus/pages/wallandstyle/ColourSelect.qml" line="+18"/>
       <source>Colors</source>
       <translation>الألوان</translation>
     </message>
@@ -5203,17 +5209,17 @@
       <translation>الألوان التي تتبع الخلفية الخاصة بك</translation>
     </message>
     <message>
-      <location line="+47"/>
+      <location line="+53"/>
       <source>Light</source>
       <translation>فاتح</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+21"/>
       <source>Dark</source>
       <translation>داكن</translation>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+20"/>
       <source>Variants</source>
       <translation>المتغيرات</translation>
     </message>
@@ -5363,12 +5369,12 @@
       <translation>المحطة</translation>
     </message>
     <message>
-      <location filename="../modules/launcher/Content.qml" line="+32"/>
+      <location filename="../modules/launcher/Content.qml" line="+33"/>
       <source>there</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+85"/>
+      <location line="+89"/>
       <source>Clipboard history cleared</source>
       <translation>مسح سجل الحافظة</translation>
     </message>
@@ -5378,38 +5384,12 @@
       <translation>فشل مسح سجل الحافظة</translation>
     </message>
     <message>
-      <location line="+140"/>
-      <location line="+127"/>
-      <source>Log Out</source>
-      <translation>تسجيل الخروج</translation>
-    </message>
-    <message>
-      <location line="-119"/>
-      <location line="+128"/>
-      <location filename="../modules/session/Content.qml" line="+24"/>
-      <source>Sleep</source>
-      <translation>النوم</translation>
-    </message>
-    <message>
-      <location line="-120"/>
-      <location line="+129"/>
-      <location filename="../modules/session/Content.qml" line="+2"/>
-      <source>Restart</source>
-      <translation>إعادة التشغيل</translation>
-    </message>
-    <message>
-      <location line="-119"/>
-      <location line="+128"/>
-      <source>Shut Down</source>
-      <translation>أغلق للأسفل</translation>
-    </message>
-    <message>
-      <location line="-112"/>
+      <location line="+116"/>
       <source>Hello, %1</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+51"/>
+      <location line="+40"/>
       <source>Most used</source>
       <translation type="unfinished"/>
     </message>
@@ -5419,8 +5399,35 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+132"/>
+      <location line="+24"/>
+      <source>Log Out</source>
+      <translation>تسجيل الخروج</translation>
+    </message>
+    <message>
+      <location line="+9"/>
+      <location filename="../modules/session/Content.qml" line="+24"/>
+      <source>Sleep</source>
+      <translation>النوم</translation>
+    </message>
+    <message>
+      <location line="+9"/>
+      <location filename="../modules/session/Content.qml" line="+2"/>
+      <source>Restart</source>
+      <translation>إعادة التشغيل</translation>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Shut Down</source>
+      <translation>أغلق للأسفل</translation>
+    </message>
+    <message>
+      <location line="+76"/>
       <source>Search windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Search wallpapers</source>
       <translation type="unfinished"/>
     </message>
     <message>
@@ -5429,7 +5436,12 @@
       <translation>اكتب &quot;%1&quot; للأوامر</translation>
     </message>
     <message>
-      <location line="+326"/>
+      <location line="+287"/>
+      <source>Power menu</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+49"/>
       <source>Clear clipboard history?</source>
       <translation>مسح سجل الحافظة؟</translation>
     </message>
@@ -5497,7 +5509,7 @@
   <context>
     <name>ContentList</name>
     <message>
-      <location filename="../modules/launcher/ContentList.qml" line="+284"/>
+      <location filename="../modules/launcher/ContentList.qml" line="+285"/>
       <source>Images</source>
       <translation>الصور</translation>
     </message>
@@ -5512,7 +5524,7 @@
       <translation>فيديوهات</translation>
     </message>
     <message>
-      <location line="+196"/>
+      <location line="+197"/>
       <source>No matching windows</source>
       <translation type="unfinished"/>
     </message>
@@ -5629,7 +5641,7 @@
     </message>
     <message>
       <location line="+1"/>
-      <location line="+267"/>
+      <location line="+271"/>
       <source>Add Shortcut...</source>
       <translation>إضافة اختصار...</translation>
     </message>
@@ -5764,14 +5776,6 @@
     </message>
   </context>
   <context>
-    <name>CurrentItem</name>
-    <message>
-      <location filename="../components/filedialog/CurrentItem.qml" line="+85"/>
-      <source>&quot;%1&quot; selected</source>
-      <translation type="unfinished"/>
-    </message>
-  </context>
-  <context>
     <name>CursorGuide</name>
     <message>
       <location filename="../modules/screenshot/regionSelector/CursorGuide.qml" line="+27"/>
@@ -5797,7 +5801,7 @@
   <context>
     <name>CursorPage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/CursorPage.qml" line="+24"/>
+      <location filename="../modules/nexus/pages/wallandstyle/CursorPage.qml" line="+25"/>
       <source>Cursor</source>
       <translation type="unfinished"/>
     </message>
@@ -5861,12 +5865,12 @@
     </message>
     <message>
       <location line="+5"/>
-      <location line="+162"/>
+      <location line="+171"/>
       <source>Pill</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-157"/>
+      <location line="-166"/>
       <source>Diamond</source>
       <translation>الماس</translation>
     </message>
@@ -5917,12 +5921,12 @@
     </message>
     <message>
       <location line="+5"/>
-      <location line="+130"/>
+      <location line="+139"/>
       <source>Custom media</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-125"/>
+      <location line="-134"/>
       <source>Shapes</source>
       <translation type="unfinished"/>
     </message>
@@ -5932,8 +5936,8 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+4"/>
-      <location line="+16"/>
+      <location line="+6"/>
+      <location line="+23"/>
       <source>Dashboard</source>
       <translation>لوحة التحكم</translation>
     </message>
@@ -6105,12 +6109,12 @@
   <context>
     <name>DashboardPanelSettings</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/DashboardPanelSettings.qml" line="+13"/>
+      <location filename="../modules/nexus/pages/panels/DashboardPanelSettings.qml" line="+15"/>
       <source>Dashboard settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+17"/>
       <source>Behavior &amp; Visibility</source>
       <translation type="unfinished"/>
     </message>
@@ -6249,24 +6253,24 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+11"/>
       <source>Desktop Addons</source>
       <translation>إضافات سطح المكتب</translation>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+16"/>
       <source>Desktop clock</source>
       <translation>ساعة سطح المكتب</translation>
     </message>
     <message>
       <location line="+3"/>
       <location line="+15"/>
-      <location line="+180"/>
+      <location line="+186"/>
       <source>Turn off Disable Quickshell desktop to use desktop addons.</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-190"/>
+      <location line="-196"/>
       <location line="+28"/>
       <source>Invert colors</source>
       <translation>عكس الألوان</translation>
@@ -6317,7 +6321,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+13"/>
+      <location line="+16"/>
       <source>Music visualizer style</source>
       <translation type="unfinished"/>
     </message>
@@ -6367,7 +6371,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+21"/>
       <source>Auto-hide visualizer</source>
       <translation type="unfinished"/>
     </message>
@@ -6589,26 +6593,26 @@
     </message>
   </context>
   <context>
-    <name>DesktopIcons</name>
+    <name>DesktopSession</name>
     <message>
-      <location filename="../modules/background/DesktopIcons.qml" line="+697"/>
+      <location filename="../modules/background/desktopicons/DesktopSession.qml" line="+553"/>
       <location line="+3"/>
       <source>Group</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+425"/>
-      <location line="+9"/>
+      <location line="+346"/>
+      <location line="+10"/>
       <source>Rename failed</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-9"/>
+      <location line="-10"/>
       <source>Could not save desktop entry</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+31"/>
+      <location line="+38"/>
       <location line="+23"/>
       <location line="+4"/>
       <source>File operation failed</source>
@@ -6625,7 +6629,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+615"/>
+      <location line="+602"/>
       <source>%1 could not complete the request</source>
       <translation type="unfinished"/>
     </message>
@@ -6633,7 +6637,7 @@
   <context>
     <name>DesktopSettingsPage</name>
     <message>
-      <location filename="../modules/nexus/pages/desktop/DesktopSettingsPage.qml" line="+16"/>
+      <location filename="../modules/nexus/pages/desktop/DesktopSettingsPage.qml" line="+17"/>
       <source>Small</source>
       <translation type="unfinished"/>
     </message>
@@ -6658,7 +6662,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+16"/>
       <source>Desktop Settings</source>
       <translation type="unfinished"/>
     </message>
@@ -6673,7 +6677,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+13"/>
       <source>Show desktop icons</source>
       <translation type="unfinished"/>
     </message>
@@ -6683,7 +6687,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+12"/>
       <source>Material You icons</source>
       <translation type="unfinished"/>
     </message>
@@ -6693,7 +6697,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+12"/>
       <source>Vibrant Icons</source>
       <translation type="unfinished"/>
     </message>
@@ -6703,7 +6707,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+19"/>
+      <location line="+11"/>
       <source>Icon Vibrancy</source>
       <translation type="unfinished"/>
     </message>
@@ -6713,7 +6717,7 @@
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+23"/>
+      <location line="+15"/>
       <source>Desktop icon size</source>
       <translation type="unfinished"/>
     </message>
@@ -7234,7 +7238,7 @@ Click to continue</source>
   <context>
     <name>Displays</name>
     <message>
-      <location filename="../services/Displays.qml" line="+224"/>
+      <location filename="../services/Displays.qml" line="+225"/>
       <source>Primary display</source>
       <translation type="unfinished"/>
     </message>
@@ -7247,46 +7251,54 @@ Click to continue</source>
   <context>
     <name>DockContext</name>
     <message>
-      <location filename="../modules/bar/popouts/DockContext.qml" line="+62"/>
-      <location line="+49"/>
+      <location filename="../modules/bar/popouts/DockContext.qml" line="+63"/>
+      <location line="+50"/>
       <source>Pin to dock</source>
       <translation>تثبيت إلى الإرساء</translation>
     </message>
     <message>
-      <location line="-49"/>
-      <location line="+49"/>
+      <location line="-50"/>
+      <location line="+50"/>
       <source>Unpin from dock</source>
       <translation>إلغاء التثبيت من الإرساء</translation>
     </message>
     <message>
-      <location line="-49"/>
-      <location line="+70"/>
+      <location line="-50"/>
+      <location line="+71"/>
       <source>Show all windows</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-70"/>
-      <location line="+81"/>
+      <location line="-71"/>
+      <location line="+82"/>
       <source>Open new window</source>
       <translation>فتح نافذة جديدة</translation>
     </message>
     <message>
-      <location line="-81"/>
-      <location line="+160"/>
+      <location line="-82"/>
+      <location line="+161"/>
       <source>End task</source>
       <translation>إنهاء المهمة</translation>
     </message>
     <message>
-      <location line="-158"/>
-      <location line="+112"/>
+      <location line="-159"/>
+      <location line="+113"/>
       <source>Recent files</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>DockManager</name>
+    <message>
+      <location filename="../services/DockManager.qml" line="+370"/>
+      <source>Nexus</source>
       <translation type="unfinished"/>
     </message>
   </context>
   <context>
     <name>DockPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/DockPanel.qml" line="+22"/>
+      <location filename="../modules/nexus/pages/panels/DockPanel.qml" line="+25"/>
       <source>Panel</source>
       <translation type="unfinished"/>
     </message>
@@ -7301,7 +7313,7 @@ Click to continue</source>
       <translation>الإرساء</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+23"/>
       <source>Dock Panel</source>
       <translation type="unfinished"/>
     </message>
@@ -7346,23 +7358,23 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+3"/>
-      <location line="+65"/>
-      <location line="+43"/>
-      <location line="+92"/>
+      <location line="+4"/>
+      <location line="+66"/>
+      <location line="+44"/>
+      <location line="+93"/>
       <source>Reset Panel and Bar settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-200"/>
-      <location line="+65"/>
-      <location line="+43"/>
-      <location line="+92"/>
+      <location line="-203"/>
+      <location line="+66"/>
+      <location line="+44"/>
+      <location line="+93"/>
       <source>Reset %1 settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-183"/>
+      <location line="-186"/>
       <source>Window grouping</source>
       <translation type="unfinished"/>
     </message>
@@ -7397,7 +7409,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+21"/>
       <source>Icon size</source>
       <translation>حجم الأيقونة</translation>
     </message>
@@ -7417,7 +7429,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+21"/>
+      <location line="+22"/>
       <source>Icon magnification on hover</source>
       <translation type="unfinished"/>
     </message>
@@ -7457,12 +7469,17 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
+      <location line="+22"/>
       <source>Show labels</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+17"/>
+      <source>Only show label for opened apps</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
       <source>Label size</source>
       <translation type="unfinished"/>
     </message>
@@ -7540,12 +7557,12 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+4"/>
+      <location line="+6"/>
       <source>Dock panel settings</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+17"/>
       <source>Position &amp; Alignment</source>
       <translation type="unfinished"/>
     </message>
@@ -8168,7 +8185,7 @@ Click to continue</source>
   <context>
     <name>FaceAuthSetup</name>
     <message>
-      <location filename="../services/FaceAuthSetup.qml" line="+43"/>
+      <location filename="../services/FaceAuthSetup.qml" line="+44"/>
       <source>Face authentication is ready for %1</source>
       <translation type="unfinished"/>
     </message>
@@ -8194,12 +8211,17 @@ Click to continue</source>
     </message>
     <message>
       <location line="+28"/>
-      <location line="+30"/>
+      <location line="+37"/>
       <source>Face authentication&apos;s setup helper is missing; reinstall Caelestia to restore it</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+5"/>
+      <location line="-10"/>
+      <source>Could not enable face authentication for the lock screen</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+15"/>
       <source>Waiting for administrator rights…</source>
       <translation type="unfinished"/>
     </message>
@@ -8221,11 +8243,6 @@ Click to continue</source>
     <message>
       <location line="+2"/>
       <source>Face authentication setup failed (%1)</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+22"/>
-      <source>Could not enable face authentication for the lock screen (%1)</source>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -8263,7 +8280,7 @@ Click to continue</source>
   <context>
     <name>FloatingOsd</name>
     <message>
-      <location filename="../modules/osd/floating/FloatingOsd.qml" line="+28"/>
+      <location filename="../modules/osd/floating/FloatingOsd.qml" line="+30"/>
       <source>Volume</source>
       <translation>حجم</translation>
     </message>
@@ -8480,29 +8497,19 @@ Click to continue</source>
   <context>
     <name>GameMode</name>
     <message>
-      <location filename="../services/GameMode.qml" line="+184"/>
+      <location filename="../services/GameMode.qml" line="+137"/>
       <source>Game mode enabled</source>
       <translation>وضع اللعبة مفعل</translation>
     </message>
     <message>
-      <location line="+1"/>
-      <source>Disabled Hyprland animations, blur, gaps and shadows</source>
-      <translation>الرسوم المتحركة لهيبرلاند، الضبابية والثغرات والظلال المعوقة</translation>
-    </message>
-    <message>
-      <location line="+1"/>
+      <location line="+0"/>
       <source>Paused video wallpaper, disabled blur and animations</source>
       <translation>خلفية الفيديو متوقفة مؤقتا، الضبابية والرسوم المتحركة</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+2"/>
       <source>Game mode disabled</source>
       <translation>وضع اللعبة معطل</translation>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Hyprland settings restored</source>
-      <translation>إستعادة إعدادات Hyprland</translation>
     </message>
     <message>
       <location line="+0"/>
@@ -8513,7 +8520,7 @@ Click to continue</source>
   <context>
     <name>GameModePage</name>
     <message>
-      <location filename="../modules/nexus/pages/services/GameModePage.qml" line="+19"/>
+      <location filename="../modules/nexus/pages/services/GameModePage.qml" line="+18"/>
       <source>Game Mode</source>
       <translation type="unfinished"/>
     </message>
@@ -8544,36 +8551,6 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <source>Hyprland overrides</source>
-      <translation>تجاوزات هابرلاند</translation>
-    </message>
-    <message>
-      <location line="+4"/>
-      <source>Disable animations</source>
-      <translation>تعطيل الرسوم المتحركة</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Disable blur</source>
-      <translation>تعطيل الضبابية</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Disable gaps and rounding</source>
-      <translation>تعطيل الفجوات والتقريب</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Disable shadows</source>
-      <translation>تعطيل الظلال</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Disable window transparency</source>
-      <translation>تعطيل شفافية النافذة</translation>
-    </message>
-    <message>
-      <location line="+8"/>
       <source>KDE desktop effects</source>
       <translation type="unfinished"/>
     </message>
@@ -8583,7 +8560,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+5"/>
+      <location line="+4"/>
       <source>Animations</source>
       <translation>الرسوم المتحركة</translation>
     </message>
@@ -9523,7 +9500,7 @@ Click to continue</source>
   <context>
     <name>KbLayoutModel</name>
     <message>
-      <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+107"/>
+      <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+122"/>
       <source>Keyboard layout limit</source>
       <translation>حد تخطيط لوحة المفاتيح</translation>
     </message>
@@ -9625,7 +9602,7 @@ Click to continue</source>
   <context>
     <name>KeyCaptureDialog</name>
     <message>
-      <location filename="../modules/nexus/common/KeyCaptureDialog.qml" line="+191"/>
+      <location filename="../modules/nexus/common/KeyCaptureDialog.qml" line="+201"/>
       <source>Record Keybind</source>
       <translation>ربط مفتاح السجل</translation>
     </message>
@@ -9676,72 +9653,72 @@ Click to continue</source>
   <context>
     <name>KrohnkitePage</name>
     <message>
-      <location filename="../modules/nexus/pages/desktop/KrohnkitePage.qml" line="+24"/>
+      <location filename="../modules/nexus/pages/desktop/KrohnkitePage.qml" line="+25"/>
       <source>BTree</source>
       <translation>شجرة</translation>
     </message>
     <message>
       <location line="+1"/>
-      <location line="+314"/>
+      <location line="+304"/>
       <source>Monocle</source>
       <translation>أحادي</translation>
     </message>
     <message>
-      <location line="-313"/>
-      <location line="+306"/>
+      <location line="-303"/>
+      <location line="+296"/>
       <source>Floating</source>
       <translation>عائم</translation>
     </message>
     <message>
-      <location line="-305"/>
-      <location line="+319"/>
+      <location line="-295"/>
+      <location line="+309"/>
       <source>Quarter</source>
       <translation>ربع</translation>
     </message>
     <message>
-      <location line="-318"/>
-      <location line="+332"/>
+      <location line="-308"/>
+      <location line="+322"/>
       <source>Spread</source>
       <translation>الإنتشار</translation>
     </message>
     <message>
-      <location line="-331"/>
-      <location line="+338"/>
+      <location line="-321"/>
+      <location line="+328"/>
       <source>Stacked</source>
       <translation>مكدس</translation>
     </message>
     <message>
-      <location line="-337"/>
-      <location line="+344"/>
+      <location line="-327"/>
+      <location line="+334"/>
       <source>Stair</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-343"/>
-      <location line="+371"/>
+      <location line="-333"/>
+      <location line="+361"/>
       <source>Columns</source>
       <translation>الأعمدة</translation>
     </message>
     <message>
-      <location line="-370"/>
-      <location line="+349"/>
+      <location line="-360"/>
+      <location line="+339"/>
       <source>Three Column</source>
       <translation>العمود الثالث</translation>
     </message>
     <message>
-      <location line="-348"/>
-      <location line="+320"/>
+      <location line="-338"/>
+      <location line="+310"/>
       <source>Spiral</source>
       <translation>حلزوني</translation>
     </message>
     <message>
-      <location line="-319"/>
-      <location line="+354"/>
+      <location line="-309"/>
+      <location line="+344"/>
       <source>Tile</source>
       <translation>البلاط</translation>
     </message>
     <message>
-      <location line="-335"/>
+      <location line="-325"/>
       <location line="+78"/>
       <source>Window Tiling</source>
       <translation>سقف النافذة</translation>
@@ -9792,7 +9769,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+34"/>
+      <location line="+24"/>
       <source>Gaps</source>
       <translation>ثغرات</translation>
     </message>
@@ -9953,7 +9930,7 @@ Click to continue</source>
   <context>
     <name>Kwin</name>
     <message>
-      <location filename="../services/Kwin.qml" line="+585"/>
+      <location filename="../services/Kwin.qml" line="+277"/>
       <source>Caps lock enabled</source>
       <translation>تم تمكين قفل الحد الأقصى</translation>
     </message>
@@ -10001,11 +9978,6 @@ Click to continue</source>
       <location line="+0"/>
       <source>Layout changed to: %1</source>
       <translation>تم تغيير التخطيط إلى: %1</translation>
-    </message>
-    <message>
-      <location line="+60"/>
-      <source>Reload devices</source>
-      <translation>إعادة تحميل الأجهزة</translation>
     </message>
   </context>
   <context>
@@ -10221,12 +10193,12 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+4"/>
+      <location line="+6"/>
       <source>Launcher</source>
       <translation>المشغل</translation>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+16"/>
       <source>General</source>
       <translation>عام</translation>
     </message>
@@ -10627,7 +10599,7 @@ Click to continue</source>
   <context>
     <name>LockScreenPage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/LockScreenPage.qml" line="+27"/>
+      <location filename="../modules/nexus/pages/wallandstyle/LockScreenPage.qml" line="+26"/>
       <source>1 attempt</source>
       <translation>محاولة واحدة</translation>
     </message>
@@ -10683,12 +10655,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+5"/>
-      <location line="+264"/>
+      <location line="+243"/>
       <source>Pentagon</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-259"/>
+      <location line="-238"/>
       <source>Gem</source>
       <translation>جوهرة</translation>
     </message>
@@ -10718,12 +10690,12 @@ Click to continue</source>
       <translation>ملف تعريف الارتباط 12</translation>
     </message>
     <message>
-      <location line="+27"/>
+      <location line="+24"/>
       <source>Lock Screen</source>
       <translation>قفل الشاشة</translation>
     </message>
     <message>
-      <location line="+24"/>
+      <location line="+9"/>
       <source>Wallpaper</source>
       <translation>الخلفية</translation>
     </message>
@@ -10738,7 +10710,7 @@ Click to continue</source>
       <translation>إبقاء خلفية قفل الشاشة متزامنة مع خلفية سطح المكتب</translation>
     </message>
     <message>
-      <location line="+17"/>
+      <location line="+15"/>
       <location line="+7"/>
       <source>Lock screen wallpaper</source>
       <translation>خلفية قفل الشاشة</translation>
@@ -10754,7 +10726,7 @@ Click to continue</source>
       <translation>ملفات الصور</translation>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+10"/>
       <source>Blur wallpaper</source>
       <translation>ضبابية الخلفية</translation>
     </message>
@@ -10981,7 +10953,7 @@ Click to continue</source>
   <context>
     <name>LockStatus</name>
     <message>
-      <location filename="../modules/bar/popouts/LockStatus.qml" line="+22"/>
+      <location filename="../modules/bar/popouts/LockStatus.qml" line="+23"/>
       <source>Keyboard Locks</source>
       <translation>أقفال لوحة المفاتيح</translation>
     </message>
@@ -11271,17 +11243,27 @@ Click to continue</source>
     </message>
   </context>
   <context>
-    <name>Menu</name>
+    <name>MonitorTargetSelector</name>
     <message>
-      <location filename="../components/controls/Menu.qml" line="+145"/>
-      <source>(Recommended)</source>
+      <location filename="../modules/nexus/common/MonitorTargetSelector.qml" line="+125"/>
+      <source>Target screen</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+20"/>
+      <source>Global</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+42"/>
+      <source>Reset monitor overrides</source>
       <translation type="unfinished"/>
     </message>
   </context>
   <context>
     <name>MultiTabRow</name>
     <message>
-      <location filename="../modules/nexus/common/MultiTabRow.qml" line="+22"/>
+      <location filename="../modules/nexus/common/MultiTabRow.qml" line="+23"/>
       <source>Reset all settings</source>
       <translation type="unfinished"/>
     </message>
@@ -11953,7 +11935,7 @@ Click to continue</source>
   <context>
     <name>NotifData</name>
     <message>
-      <location filename="../services/NotifData.qml" line="+22"/>
+      <location filename="../services/NotifData.qml" line="+23"/>
       <location line="+1"/>
       <location line="+203"/>
       <source>now</source>
@@ -12147,12 +12129,12 @@ Click to continue</source>
       <translation>أسفل اليمين</translation>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+8"/>
       <source>Notification Behavior</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+16"/>
       <source>Display</source>
       <translation>عرض</translation>
     </message>
@@ -12167,7 +12149,7 @@ Click to continue</source>
       <translation>السماح بالإشعارات عبر تطبيقات ملء الشاشة</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Display on screen</source>
       <translation>عرض على الشاشة</translation>
     </message>
@@ -12177,7 +12159,7 @@ Click to continue</source>
       <translation>أي شاشات تظهر تنبيهات منبثقة</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Popup corner</source>
       <translation type="unfinished"/>
     </message>
@@ -12187,7 +12169,7 @@ Click to continue</source>
       <translation>حيثما يظهر الإشعار المنبثق</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+9"/>
       <source>Behavior</source>
       <translation>السلوك</translation>
     </message>
@@ -12202,7 +12184,7 @@ Click to continue</source>
       <translation>تجاهل الإشعارات بعد انتهاء المهلة</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Open notifications expanded</source>
       <translation type="unfinished"/>
     </message>
@@ -12222,7 +12204,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+11"/>
       <source>Default timeout</source>
       <translation>المهلة الافتراضية</translation>
     </message>
@@ -12262,7 +12244,7 @@ Click to continue</source>
       <translation>يتم إسقاط الإشعارات القديمة عند بلوغ الحد الأقصى</translation>
     </message>
     <message>
-      <location line="+11"/>
+      <location line="+12"/>
       <source>Interaction</source>
       <translation>التفاعل</translation>
     </message>
@@ -12472,7 +12454,7 @@ Click to continue</source>
   <context>
     <name>Notifs</name>
     <message>
-      <location filename="../services/Notifs.qml" line="+56"/>
+      <location filename="../services/Notifs.qml" line="+57"/>
       <source>Do not disturb enabled</source>
       <translation>تفعيل وضع عدم الإزعاج</translation>
     </message>
@@ -12492,7 +12474,7 @@ Click to continue</source>
       <translation>الإشعارات المنبثقة مفعلة الآن</translation>
     </message>
     <message>
-      <location line="+79"/>
+      <location line="+81"/>
       <source>Caelestia</source>
       <translation type="unfinished"/>
     </message>
@@ -12518,7 +12500,7 @@ Click to continue</source>
   <context>
     <name>OptionsToolbar</name>
     <message>
-      <location filename="../modules/screenshot/regionSelector/OptionsToolbar.qml" line="+41"/>
+      <location filename="../modules/screenshot/regionSelector/OptionsToolbar.qml" line="+40"/>
       <source>Window Selector</source>
       <translation>محدد النافذة</translation>
     </message>
@@ -12625,12 +12607,12 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+4"/>
+      <location line="+6"/>
       <source>OSD</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+16"/>
       <source>Design &amp; Style</source>
       <translation type="unfinished"/>
     </message>
@@ -12817,12 +12799,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+5"/>
-      <location line="+164"/>
+      <location line="+172"/>
       <source>GNOME Grid</source>
       <translation>غنم الشبكة</translation>
     </message>
     <message>
-      <location line="-156"/>
+      <location line="-164"/>
       <source>Linear</source>
       <translation>خطي</translation>
     </message>
@@ -12873,12 +12855,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+5"/>
-      <location line="+172"/>
+      <location line="+180"/>
       <source>Back In</source>
       <translation>العودة إلى</translation>
     </message>
     <message>
-      <location line="-167"/>
+      <location line="-175"/>
       <source>Back Out</source>
       <translation>العودة إلى الخارج</translation>
     </message>
@@ -12888,12 +12870,12 @@ Click to continue</source>
       <translation>الارتداد</translation>
     </message>
     <message>
-      <location line="+4"/>
+      <location line="+6"/>
       <source>Overview</source>
       <translation>نظرة عامة</translation>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+16"/>
       <source>Activation</source>
       <translation>التفعيل</translation>
     </message>
@@ -13202,7 +13184,12 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+6"/>
+      <source>Window Corners</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
       <source>Cursor</source>
       <translation type="unfinished"/>
     </message>
@@ -14506,12 +14493,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="-86"/>
-      <location line="+3254"/>
+      <location line="+3224"/>
       <source>Transparency</source>
       <translation>الشفافية</translation>
     </message>
     <message>
-      <location line="-3253"/>
+      <location line="-3223"/>
       <source>Enable transparency across the shell</source>
       <translation>تمكين الشفافية عبر القذيفة</translation>
     </message>
@@ -14562,12 +14549,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2565"/>
+      <location line="+2535"/>
       <source>Animation speed</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2564"/>
+      <location line="-2534"/>
       <source>Multiplier applied to every animation duration</source>
       <translation type="unfinished"/>
     </message>
@@ -14603,11 +14590,13 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <source>Rounded window corners</source>
+      <location line="+3459"/>
+      <location line="+6"/>
+      <source>Window Corners</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="-3459"/>
       <source>Blur deform</source>
       <translation>تشويش ضبابي</translation>
     </message>
@@ -14625,12 +14614,12 @@ Click to continue</source>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+1770"/>
+      <location line="+1740"/>
       <source>Apps</source>
       <translation>التطبيقات</translation>
     </message>
     <message>
-      <location line="-1779"/>
+      <location line="-1749"/>
       <source>All apps</source>
       <translation>جميع التطبيقات</translation>
     </message>
@@ -14665,12 +14654,12 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+7"/>
-      <location line="+2392"/>
+      <location line="+2362"/>
       <source>Discord Rich Presence</source>
       <translation>وجود ديسكورد الغني</translation>
     </message>
     <message>
-      <location line="-2414"/>
+      <location line="-2384"/>
       <source>Auto-detect Steam games</source>
       <translation>الكشف التلقائي عن ألعاب البخار</translation>
     </message>
@@ -14743,7 +14732,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2485"/>
+      <location line="+2455"/>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -14758,7 +14747,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2545"/>
+      <location line="-2515"/>
       <source>Notification and feedback sounds</source>
       <translation type="unfinished"/>
     </message>
@@ -14794,12 +14783,12 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+287"/>
-      <location line="+2406"/>
+      <location line="+2376"/>
       <source>App menu</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2737"/>
+      <location line="-2707"/>
       <source>Show application icon</source>
       <translation type="unfinished"/>
     </message>
@@ -14885,12 +14874,12 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+279"/>
-      <location line="+2410"/>
+      <location line="+2380"/>
       <source>Clock</source>
       <translation>الساعة</translation>
     </message>
     <message>
-      <location line="-2710"/>
+      <location line="-2680"/>
       <source>Show date</source>
       <translation>إظهار التاريخ</translation>
     </message>
@@ -14922,7 +14911,8 @@ Click to continue</source>
     <message>
       <location line="+7"/>
       <location line="+279"/>
-      <location line="+671"/>
+      <location line="+665"/>
+      <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -14941,12 +14931,12 @@ Click to continue</source>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+7"/>
-      <location line="+1631"/>
+      <location line="+1601"/>
       <source>Dock</source>
       <translation>الإرساء</translation>
     </message>
     <message>
-      <location line="-2685"/>
+      <location line="-2655"/>
       <source>Component background</source>
       <translation>خلفية المكون</translation>
     </message>
@@ -14958,12 +14948,12 @@ Click to continue</source>
     <message>
       <location line="+1"/>
       <location line="+278"/>
-      <location line="+2412"/>
+      <location line="+2382"/>
       <source>GitHub</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2684"/>
+      <location line="-2654"/>
       <location line="+6"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -14987,12 +14977,12 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+89"/>
-      <location line="+2419"/>
+      <location line="+2389"/>
       <source>Greeter</source>
       <translation>أيها</translation>
     </message>
     <message>
-      <location line="-2644"/>
+      <location line="-2614"/>
       <source>Inverted</source>
       <translation>مقلوب</translation>
     </message>
@@ -15221,13 +15211,13 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+1949"/>
+      <location line="+1919"/>
       <location line="+538"/>
       <source>Performance</source>
       <translation>الأداء</translation>
     </message>
     <message>
-      <location line="-2503"/>
+      <location line="-2473"/>
       <source>Show values</source>
       <translation type="unfinished"/>
     </message>
@@ -15288,13 +15278,13 @@ Click to continue</source>
     </message>
     <message>
       <location line="-67"/>
-      <location line="+367"/>
+      <location line="+361"/>
       <source>Battery</source>
       <translation>البطارية</translation>
     </message>
     <message>
-      <location line="-361"/>
-      <location line="+226"/>
+      <location line="-355"/>
+      <location line="+220"/>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -15302,14 +15292,14 @@ Click to continue</source>
       <translation>البلوتوث</translation>
     </message>
     <message>
-      <location line="-217"/>
+      <location line="-211"/>
       <source>Lock status</source>
       <translation>حالة القفل</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+361"/>
-      <location line="+1137"/>
+      <location line="+355"/>
+      <location line="+1113"/>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
@@ -15321,8 +15311,8 @@ Click to continue</source>
       <translation>الشبكة</translation>
     </message>
     <message>
-      <location line="-1536"/>
-      <location line="+1641"/>
+      <location line="-1506"/>
+      <location line="+1611"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+6"/>
@@ -15330,7 +15320,7 @@ Click to continue</source>
       <translation>الإشعارات</translation>
     </message>
     <message>
-      <location line="-1655"/>
+      <location line="-1625"/>
       <source>Peripheral battery</source>
       <translation>البطارية المحيطة</translation>
     </message>
@@ -15346,13 +15336,13 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+2377"/>
+      <location line="+2347"/>
       <location line="+202"/>
       <source>Now playing</source>
       <translation>يلعب الآن</translation>
     </message>
     <message>
-      <location line="-2573"/>
+      <location line="-2543"/>
       <source>Show screenshot buttons</source>
       <translation type="unfinished"/>
     </message>
@@ -15365,12 +15355,12 @@ Click to continue</source>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+7"/>
-      <location line="+2747"/>
+      <location line="+2717"/>
       <source>Screen Capture</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2756"/>
+      <location line="-2726"/>
       <source>Show recording buttons</source>
       <translation type="unfinished"/>
     </message>
@@ -15402,18 +15392,18 @@ Click to continue</source>
     <message>
       <location line="+1"/>
       <location line="+7"/>
-      <location line="+2313"/>
+      <location line="+2283"/>
       <source>Status icons</source>
       <translation>أيقونات الحالة</translation>
     </message>
     <message>
-      <location line="-2315"/>
-      <location line="+1433"/>
+      <location line="-2285"/>
+      <location line="+1403"/>
       <source>Wi-Fi</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1432"/>
+      <location line="-1402"/>
       <source>Show the Wi-Fi icon alongside the network icon</source>
       <translation>إظهار أيقونة Wi-Fi إلى جانب أيقونة الشبكة</translation>
     </message>
@@ -15433,12 +15423,12 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+6"/>
       <location line="+6"/>
-      <location line="+2273"/>
+      <location line="+2243"/>
       <source>Tray</source>
       <translation>صالة</translation>
     </message>
     <message>
-      <location line="-2294"/>
+      <location line="-2264"/>
       <source>Collapse extra icons into the box</source>
       <translation type="unfinished"/>
     </message>
@@ -15454,12 +15444,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+632"/>
+      <location line="+626"/>
       <source>Recolor icons</source>
       <translation>أيقونات المستودع</translation>
     </message>
     <message>
-      <location line="-626"/>
+      <location line="-620"/>
       <source>Popout on hover</source>
       <translation>منبثق عند الحوالة</translation>
     </message>
@@ -15471,7 +15461,7 @@ Click to continue</source>
     <message>
       <location line="+1"/>
       <location line="+7"/>
-      <location line="+2316"/>
+      <location line="+2286"/>
       <location line="+312"/>
       <location line="+6"/>
       <location line="+7"/>
@@ -15480,7 +15470,7 @@ Click to continue</source>
       <translation>التحديثات</translation>
     </message>
     <message>
-      <location line="-2650"/>
+      <location line="-2620"/>
       <source>Turn on update checking</source>
       <translation type="unfinished"/>
     </message>
@@ -15491,26 +15481,26 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1002"/>
+      <location line="+972"/>
       <source>Temperature</source>
       <translation>درجة</translation>
     </message>
     <message>
-      <location line="-1001"/>
-      <location line="+1002"/>
+      <location line="-971"/>
+      <location line="+972"/>
       <source>Units for weather temperatures</source>
       <translation>وحدات لدرجات حرارة الطقس</translation>
     </message>
     <message>
-      <location line="-1001"/>
+      <location line="-971"/>
       <location line="+7"/>
-      <location line="+269"/>
-      <location line="+2019"/>
+      <location line="+263"/>
+      <location line="+1995"/>
       <source>Weather</source>
       <translation>الطقس</translation>
     </message>
     <message>
-      <location line="-2290"/>
+      <location line="-2260"/>
       <source>Location</source>
       <translation type="unfinished"/>
     </message>
@@ -15538,15 +15528,14 @@ Click to continue</source>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+6"/>
-      <location line="+6"/>
       <location line="+7"/>
-      <location line="+2160"/>
+      <location line="+2136"/>
       <location line="+194"/>
       <source>Workspaces</source>
       <translation>مساحات العمل</translation>
     </message>
     <message>
-      <location line="-2407"/>
+      <location line="-2377"/>
       <source>Active indicator</source>
       <translation>مؤشر نشط</translation>
     </message>
@@ -15592,11 +15581,6 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <source>Windows on special workspaces</source>
-      <translation>ويندوز على مساحات عمل خاصة</translation>
-    </message>
-    <message>
-      <location line="+6"/>
       <source>Max window icons</source>
       <translation>أقصى أيقونات النافذة</translation>
     </message>
@@ -15612,12 +15596,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+12"/>
-      <location line="+1692"/>
+      <location line="+1668"/>
       <source>Discoverable</source>
       <translation>قابل للاكتشاف</translation>
     </message>
     <message>
-      <location line="-1691"/>
+      <location line="-1667"/>
       <source>Allow nearby devices to find this one</source>
       <translation>السماح للأجهزة القريبة بالعثور على هذا</translation>
     </message>
@@ -15633,12 +15617,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+677"/>
+      <location line="+683"/>
       <source>Name</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-676"/>
+      <location line="-682"/>
       <location line="+6"/>
       <location line="+7"/>
       <source>Calendar</source>
@@ -15749,12 +15733,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="-86"/>
-      <location line="+1151"/>
+      <location line="+1127"/>
       <source>Profile picture shape</source>
       <translation>شكل صورة الملف الشخصي</translation>
     </message>
     <message>
-      <location line="-1145"/>
+      <location line="-1121"/>
       <source>Show clock seconds</source>
       <translation>إظهار ثوان الساعة</translation>
     </message>
@@ -15800,12 +15784,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+12"/>
-      <location line="+1641"/>
+      <location line="+1617"/>
       <source>GPU</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1635"/>
+      <location line="-1611"/>
       <source>CPU</source>
       <translation>المعالج</translation>
     </message>
@@ -15816,13 +15800,13 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1797"/>
+      <location line="+1773"/>
       <source>Storage</source>
       <translation>التخزين</translation>
     </message>
     <message>
-      <location line="-1785"/>
-      <location line="+845"/>
+      <location line="-1761"/>
+      <location line="+821"/>
       <location line="+523"/>
       <location line="+27"/>
       <location line="+287"/>
@@ -15832,14 +15816,14 @@ Click to continue</source>
       <translation>إظهار على الشاشة</translation>
     </message>
     <message>
-      <location line="-2403"/>
-      <location line="+845"/>
+      <location line="-2379"/>
+      <location line="+821"/>
       <location line="+1559"/>
       <source>Reveal when the cursor reaches the screen edge</source>
       <translation>كشف عندما يصل المؤشر إلى حافة الشاشة</translation>
     </message>
     <message>
-      <location line="-2403"/>
+      <location line="-2379"/>
       <location line="+7"/>
       <location line="+7"/>
       <location line="+7"/>
@@ -15851,32 +15835,32 @@ Click to continue</source>
     </message>
     <message>
       <location line="-34"/>
-      <location line="+892"/>
+      <location line="+868"/>
       <location line="+1512"/>
       <source>Hover trigger depth</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2403"/>
+      <location line="-2379"/>
       <source>Distance in from the screen edge that opens the dashboard</source>
       <translation>المسافة من حافة الشاشة التي تفتح لوحة التحكم</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+892"/>
+      <location line="+868"/>
       <location line="+1512"/>
       <source>Hover trigger width</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-2403"/>
+      <location line="-2379"/>
       <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
       <translation>كم من الحافة العليا تفتح لوحة التحكم، كنسبة مئوية من عرضها</translation>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+428"/>
-      <location line="+464"/>
+      <location line="+434"/>
+      <location line="+434"/>
       <location line="+496"/>
       <location line="+287"/>
       <location line="+729"/>
@@ -15884,7 +15868,7 @@ Click to continue</source>
       <translation>عتبة السحب</translation>
     </message>
     <message>
-      <location line="-2403"/>
+      <location line="-2379"/>
       <source>Pixels dragged before the dashboard opens</source>
       <translation>سحب بكسل قبل فتح لوحة التحكم</translation>
     </message>
@@ -15921,12 +15905,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="-69"/>
-      <location line="+355"/>
+      <location line="+361"/>
       <source>Alignment</source>
       <translation>محاذاة</translation>
     </message>
     <message>
-      <location line="-349"/>
+      <location line="-355"/>
       <source>Auto-hide lyrics</source>
       <translation>إخفاء كلمات الاغنية تلقائيا</translation>
     </message>
@@ -16158,7 +16142,7 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+577"/>
+      <location line="+553"/>
       <location line="+539"/>
       <location line="+335"/>
       <location line="+21"/>
@@ -16167,7 +16151,7 @@ Click to continue</source>
       <translation>تمكين</translation>
     </message>
     <message>
-      <location line="-2189"/>
+      <location line="-2165"/>
       <source>Resolution &amp; refresh rate</source>
       <translation type="unfinished"/>
     </message>
@@ -16278,12 +16262,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1596"/>
+      <location line="+1572"/>
       <source>Filter by current desktop</source>
       <translation>تصفية حسب سطح المكتب الحالي</translation>
     </message>
     <message>
-      <location line="-1590"/>
+      <location line="-1566"/>
       <source>Show apps from all monitors</source>
       <translation type="unfinished"/>
     </message>
@@ -16294,12 +16278,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1558"/>
+      <location line="+1534"/>
       <source>Preview window on desktop</source>
       <translation>معاينة النافذة على سطح المكتب</translation>
     </message>
     <message>
-      <location line="-1552"/>
+      <location line="-1528"/>
       <source>Icon size</source>
       <translation>حجم الأيقونة</translation>
     </message>
@@ -16340,6 +16324,11 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
+      <source>Only show label for opened apps</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
       <source>Label size</source>
       <translation type="unfinished"/>
     </message>
@@ -16370,12 +16359,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1709"/>
+      <location line="+1679"/>
       <source>Screen edge</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1708"/>
+      <location line="-1678"/>
       <source>Position of the floating dock on the screen</source>
       <translation type="unfinished"/>
     </message>
@@ -16426,12 +16415,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1674"/>
+      <location line="+1644"/>
       <source>Dodge focused window only</source>
       <translation>مراوغة النافذة المركزة فقط</translation>
     </message>
     <message>
-      <location line="-1673"/>
+      <location line="-1643"/>
       <source>Only hide when the focused window overlaps the dock</source>
       <translation type="unfinished"/>
     </message>
@@ -16472,12 +16461,12 @@ Click to continue</source>
     </message>
     <message>
       <location line="+6"/>
-      <location line="+1612"/>
+      <location line="+1582"/>
       <source>Island mode</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-1611"/>
+      <location line="-1581"/>
       <source>Detach the dock from screen edges into a floating island pill</source>
       <translation type="unfinished"/>
     </message>
@@ -16555,12 +16544,12 @@ Click to continue</source>
       <location line="+1"/>
       <location line="+7"/>
       <location line="+6"/>
-      <location line="+772"/>
+      <location line="+742"/>
       <source>Focus Sessions</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-780"/>
+      <location line="-750"/>
       <source>Follow the calendar</source>
       <translation type="unfinished"/>
     </message>
@@ -16586,16 +16575,11 @@ Click to continue</source>
       <location line="+6"/>
       <location line="+6"/>
       <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
-      <location line="+6"/>
       <source>Game Mode</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-56"/>
+      <location line="-26"/>
       <source>Target windows</source>
       <translation>النوافذ المستهدفة</translation>
     </message>
@@ -16603,31 +16587,6 @@ Click to continue</source>
       <location line="+1"/>
       <source>Add or remove auto-enable targets</source>
       <translation>إضافة أو إزالة أهداف التفعيل التلقائي</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Disable animations</source>
-      <translation>تعطيل الرسوم المتحركة</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Disable blur</source>
-      <translation>تعطيل الضبابية</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Disable gaps and rounding</source>
-      <translation>تعطيل الفجوات والتقريب</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Disable shadows</source>
-      <translation>تعطيل الظلال</translation>
-    </message>
-    <message>
-      <location line="+6"/>
-      <source>Disable window transparency</source>
-      <translation>تعطيل شفافية النافذة</translation>
     </message>
     <message>
       <location line="+6"/>
@@ -19236,6 +19195,16 @@ Click to continue</source>
       <source>Launch Caelestia wallpaper changer</source>
       <translation type="unfinished"/>
     </message>
+    <message>
+      <location line="+6"/>
+      <source>Rounded window corners</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>ShapeCorners effect dialog</source>
+      <translation type="unfinished"/>
+    </message>
   </context>
   <context>
     <name>PasswordPill</name>
@@ -19315,7 +19284,7 @@ Click to continue</source>
   <context>
     <name>PerformancePage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/PerformancePage.qml" line="+24"/>
+      <location filename="../modules/nexus/pages/wallandstyle/PerformancePage.qml" line="+25"/>
       <source>Performance</source>
       <translation>الأداء</translation>
     </message>
@@ -19335,7 +19304,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+26"/>
+      <location line="+32"/>
       <source>Desktop widgets</source>
       <translation type="unfinished"/>
     </message>
@@ -19413,7 +19382,7 @@ Click to continue</source>
   <context>
     <name>PerformancePresets</name>
     <message>
-      <location filename="../services/PerformancePresets.qml" line="+139"/>
+      <location filename="../services/PerformancePresets.qml" line="+115"/>
       <source>Quality</source>
       <translation type="unfinished"/>
     </message>
@@ -19784,7 +19753,7 @@ Click to continue</source>
   <context>
     <name>PluginLoader</name>
     <message>
-      <location filename="../services/PluginLoader.qml" line="+147"/>
+      <location filename="../services/PluginLoader.qml" line="+150"/>
       <source>The manifest is not valid JSON.</source>
       <translation type="unfinished"/>
     </message>
@@ -19794,7 +19763,7 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+77"/>
+      <location line="+86"/>
       <source>The plugin could not be created.</source>
       <translation type="unfinished"/>
     </message>
@@ -19889,7 +19858,7 @@ Click to continue</source>
   <context>
     <name>PluginStore</name>
     <message>
-      <location filename="../services/PluginStore.qml" line="+111"/>
+      <location filename="../services/PluginStore.qml" line="+109"/>
       <source>Plugin update available</source>
       <translation type="unfinished"/>
     </message>
@@ -19909,17 +19878,17 @@ Click to continue</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+212"/>
+      <location line="+205"/>
       <source>Enter a valid git URL</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+10"/>
       <source>Cloning plugin...</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+26"/>
+      <location line="+27"/>
       <location line="+10"/>
       <source>Install failed</source>
       <translation type="unfinished"/>
@@ -20974,7 +20943,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>RegionSelection</name>
     <message>
-      <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+581"/>
+      <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+584"/>
       <source>Full Screen Screenshot</source>
       <translation>لقطة شاشة كاملة</translation>
     </message>
@@ -21045,15 +21014,6 @@ Check that %1 shows this code before accepting: %2</source>
     <message>
       <location filename="../modules/whatsnew/ReleaseHero.qml" line="+184"/>
       <source>Unread</source>
-      <translation type="unfinished"/>
-    </message>
-  </context>
-  <context>
-    <name>S:</name>
-    <message>
-      <location filename="../modules/bar/popouts/Battery.qml" line="-194"/>
-      <source/>
-      <comment>charger or thermal warning: the battery cannot draw full power</comment>
       <translation type="unfinished"/>
     </message>
   </context>
@@ -21532,22 +21492,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+5"/>
-      <source>Animation</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+3"/>
-      <source>Predefined</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+1"/>
-      <source>Custom</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+99"/>
+      <location line="+108"/>
       <location line="+66"/>
       <source>Label</source>
       <translation type="unfinished"/>
@@ -21625,7 +21570,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>SessionPage</name>
     <message>
-      <location filename="../modules/nexus/pages/SessionPage.qml" line="+16"/>
+      <location filename="../modules/nexus/pages/SessionPage.qml" line="+19"/>
       <source>Log out</source>
       <translation>تسجيل الخروج</translation>
     </message>
@@ -21665,7 +21610,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>الجلسة</translation>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+16"/>
       <source>General</source>
       <translation>عام</translation>
     </message>
@@ -21738,7 +21683,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>SettingResetButton</name>
     <message>
-      <location filename="../components/controls/SettingResetButton.qml" line="+45"/>
+      <location filename="../components/controls/SettingResetButton.qml" line="+51"/>
       <source>Reset to default</source>
       <translation type="unfinished"/>
     </message>
@@ -22259,7 +22204,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>ShortcutManagerPage</name>
     <message>
-      <location filename="../modules/nexus/pages/ShortcutManagerPage.qml" line="+82"/>
+      <location filename="../modules/nexus/pages/ShortcutManagerPage.qml" line="+83"/>
       <source>Keyboard Shortcuts</source>
       <translation type="unfinished"/>
     </message>
@@ -22297,7 +22242,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>ShortcutRow</name>
     <message>
-      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+235"/>
+      <location filename="../modules/nexus/common/ShortcutRow.qml" line="+236"/>
       <source>Collides with %1</source>
       <translation type="unfinished"/>
     </message>
@@ -22305,7 +22250,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>Shortcuts</name>
     <message>
-      <location filename="../modules/Shortcuts.qml" line="+32"/>
+      <location filename="../modules/Shortcuts.qml" line="+33"/>
       <source>Focus the window above</source>
       <translation>تركيز النافذة أعلاه</translation>
     </message>
@@ -22575,22 +22520,22 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>فتح مبدل النافذة</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+11"/>
       <source>Open window switcher (reverse)</source>
       <translation>فتح مبدل النافذة (عكسي)</translation>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+11"/>
       <source>Switch windows of the current application</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+11"/>
       <source>Switch applications</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+11"/>
       <source>Open wallpaper picker</source>
       <translation>فتح منتقي الخلفية</translation>
     </message>
@@ -22783,7 +22728,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>ShowDesktop</name>
     <message>
-      <location filename="../modules/bar/components/ShowDesktop.qml" line="+59"/>
+      <location filename="../modules/bar/components/ShowDesktop.qml" line="+60"/>
       <source>Show desktop</source>
       <translation>إظهار سطح المكتب</translation>
     </message>
@@ -22824,12 +22769,12 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>الأخبار</translation>
     </message>
     <message>
-      <location line="+4"/>
+      <location line="+6"/>
       <source>Sidebar</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+16"/>
       <source>General</source>
       <translation>عام</translation>
     </message>
@@ -23245,7 +23190,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>TabSwitcherPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/TabSwitcherPanel.qml" line="+29"/>
+      <location filename="../modules/nexus/pages/panels/TabSwitcherPanel.qml" line="+28"/>
       <source>Carousel</source>
       <translation type="unfinished"/>
     </message>
@@ -23323,12 +23268,12 @@ Check that %1 shows this code before accepting: %2</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+27"/>
+      <location line="+29"/>
       <source>Window Switcher</source>
       <translation>مبدل النافذة</translation>
     </message>
     <message>
-      <location line="+38"/>
+      <location line="+44"/>
       <source>General</source>
       <translation>عام</translation>
     </message>
@@ -23369,14 +23314,14 @@ Check that %1 shows this code before accepting: %2</source>
     </message>
     <message>
       <location line="+2"/>
-      <location line="+79"/>
-      <location line="+106"/>
+      <location line="+76"/>
+      <location line="+97"/>
       <location line="+67"/>
       <source>Turn on Window switcher above to change these.</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-249"/>
+      <location line="-237"/>
       <source>Switch when the shortcut is released</source>
       <translation type="unfinished"/>
     </message>
@@ -23441,7 +23386,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>تسليط الضوء وإظهار النافذة نفسها على مساحة العمل أثناء تدوير Alt+Tab</translation>
     </message>
     <message>
-      <location line="+15"/>
+      <location line="+12"/>
       <source>Windows</source>
       <translation type="unfinished"/>
     </message>
@@ -23471,7 +23416,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>إظهار النوافذ التي تنتمي إلى سطح المكتب الافتراضي النشط فقط</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+11"/>
       <source>Show windows from all screens</source>
       <translation>إظهار النوافذ من جميع الشاشات</translation>
     </message>
@@ -23481,7 +23426,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>تضمين النوافذ من جميع الشاشات المتصلة</translation>
     </message>
     <message>
-      <location line="+14"/>
+      <location line="+11"/>
       <source>Show minimized windows</source>
       <translation>إظهار النوافذ المصغرة</translation>
     </message>
@@ -23491,7 +23436,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>تضمين النوافذ المصغرة في مبدل النوافذ</translation>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+13"/>
       <source>Place minimized windows last</source>
       <translation type="unfinished"/>
     </message>
@@ -23742,18 +23687,12 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>يمين</translation>
     </message>
     <message>
-      <location line="+6"/>
-      <source>Global position</source>
-      <translation type="unfinished"/>
-    </message>
-    <message>
-      <location line="+60"/>
-      <location line="+109"/>
+      <location line="+58"/>
       <source>Taskbar</source>
       <translation>شريط المهام</translation>
     </message>
     <message>
-      <location line="-99"/>
+      <location line="+17"/>
       <source>Behavior</source>
       <translation>السلوك</translation>
     </message>
@@ -23823,7 +23762,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>حافة الشاشة لوضع الشريط على</translation>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+12"/>
       <source>Show on hover</source>
       <translation>إظهار على الشاشة</translation>
     </message>
@@ -23839,21 +23778,21 @@ Check that %1 shows this code before accepting: %2</source>
     </message>
     <message>
       <location line="+9"/>
-      <source>Per-monitor position</source>
-      <translation>موضع المراقبة</translation>
+      <source>Per-monitor visibility</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+20"/>
-      <source>Overridden for this monitor</source>
-      <translation>تم تجاوزها لهذه الشاشة</translation>
+      <location line="+16"/>
+      <source>Taskbar shown on this monitor</source>
+      <translation type="unfinished"/>
     </message>
     <message>
       <location line="+0"/>
-      <source>Using global position</source>
-      <translation>استخدام الموقع العالمي</translation>
+      <source>Taskbar hidden on this monitor</source>
+      <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+18"/>
+      <location line="+8"/>
       <source>Scaling</source>
       <translation>القياس</translation>
     </message>
@@ -24240,12 +24179,12 @@ Check that %1 shows this code before accepting: %2</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+8"/>
+      <location line="+10"/>
       <source>System toasts</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+17"/>
       <source>Appearance</source>
       <translation>المظهر</translation>
     </message>
@@ -24260,7 +24199,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>السماح بالتنبيهات عبر تطبيقات ملء الشاشة</translation>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Visible toasts</source>
       <translation>التنبيهات المرئية</translation>
     </message>
@@ -24280,7 +24219,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+7"/>
+      <location line="+8"/>
       <source>Transparency</source>
       <translation>الشفافية</translation>
     </message>
@@ -24290,7 +24229,7 @@ Check that %1 shows this code before accepting: %2</source>
       <translation>تطبيق الشفافية والضبابية</translation>
     </message>
     <message>
-      <location line="+6"/>
+      <location line="+7"/>
       <source>Base transparency</source>
       <translation>شفافية القاعدة</translation>
     </message>
@@ -24313,7 +24252,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>ToggleRow</name>
     <message>
-      <location filename="../modules/nexus/common/ToggleRow.qml" line="+29"/>
+      <location filename="../modules/nexus/common/ToggleRow.qml" line="+34"/>
       <source>Beta</source>
       <translation type="unfinished"/>
     </message>
@@ -24337,12 +24276,12 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>TrayIcons</name>
     <message>
-      <location filename="../modules/bar/popouts/TrayIcons.qml" line="+117"/>
+      <location filename="../modules/bar/popouts/TrayIcons.qml" line="+119"/>
       <source>Bar icons</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+99"/>
+      <location line="+100"/>
       <source>Nothing to place yet</source>
       <translation type="unfinished"/>
     </message>
@@ -24394,7 +24333,7 @@ Check that %1 shows this code before accepting: %2</source>
   <context>
     <name>TrayStateButton</name>
     <message>
-      <location filename="../modules/bar/components/TrayStateButton.qml" line="+22"/>
+      <location filename="../modules/bar/components/TrayStateButton.qml" line="+23"/>
       <source>Icon placement</source>
       <translation type="unfinished"/>
     </message>
@@ -25685,7 +25624,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>UpdatesPage</name>
     <message>
-      <location filename="../modules/nexus/pages/UpdatesPage.qml" line="+71"/>
+      <location filename="../modules/nexus/pages/UpdatesPage.qml" line="+72"/>
       <source>None yet</source>
       <translation type="unfinished"/>
     </message>
@@ -25814,7 +25753,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>User</name>
     <message>
-      <location filename="../modules/dashboard/dash/User.qml" line="+218"/>
+      <location filename="../modules/dashboard/dash/User.qml" line="+221"/>
       <source>Up %1</source>
       <translation type="unfinished"/>
     </message>
@@ -25822,12 +25761,12 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>UtilitiesPanel</name>
     <message>
-      <location filename="../modules/nexus/pages/panels/UtilitiesPanel.qml" line="+19"/>
+      <location filename="../modules/nexus/pages/panels/UtilitiesPanel.qml" line="+20"/>
       <source>Quick toggle panel</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+10"/>
+      <location line="+16"/>
       <source>Trigger</source>
       <translation type="unfinished"/>
     </message>
@@ -26155,6 +26094,14 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
   </context>
   <context>
+    <name>WallhavenSearcher</name>
+    <message>
+      <location filename="../services/WallhavenSearcher.qml" line="+282"/>
+      <source>Another download is already in progress</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
     <name>WallhavenTab</name>
     <message>
       <location filename="../modules/dashboard/WallhavenTab.qml" line="+133"/>
@@ -26339,7 +26286,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>WallpaperSettingsPage</name>
     <message>
-      <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+29"/>
+      <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+32"/>
       <source>Auto</source>
       <translation>تلقائي</translation>
     </message>
@@ -26379,7 +26326,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
       <translation>ملفات الوسائط</translation>
     </message>
     <message>
-      <location line="+70"/>
+      <location line="+58"/>
       <source>Wallpaper Settings</source>
       <translation>إعدادات الخلفية</translation>
     </message>
@@ -26394,7 +26341,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+60"/>
+      <location line="+66"/>
       <source>Wallpaper engine</source>
       <translation type="unfinished"/>
     </message>
@@ -26404,7 +26351,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+16"/>
+      <location line="+17"/>
       <source>Managed by skwd-wall</source>
       <translation type="unfinished"/>
     </message>
@@ -26435,12 +26382,12 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
     <message>
       <location line="+6"/>
-      <location line="+106"/>
+      <location line="+107"/>
       <source>Shaders &amp; Effects</source>
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="-105"/>
+      <location line="-106"/>
       <source>Post-processing, blur, and visual filters</source>
       <translation type="unfinished"/>
     </message>
@@ -26480,7 +26427,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+9"/>
+      <location line="+10"/>
       <source>Span across screens</source>
       <translation type="unfinished"/>
     </message>
@@ -27394,9 +27341,184 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
   </context>
   <context>
+    <name>WindowCornersPage</name>
+    <message>
+      <location filename="../modules/nexus/pages/wallandstyle/WindowCornersPage.qml" line="+19"/>
+      <source>Window Corners</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Managed by Caelestia using KWin&apos;s Rounded Corners effect. Changes apply immediately and stay synced across theme and shell reloads.</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>General</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>Rounded window corners</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+101"/>
+      <source>The rounded corners effect is not installed</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-101"/>
+      <source>The rounded corners effect could not be loaded</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>Round the corners of application windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Native window shadows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Keep the window decoration&apos;s own drop shadows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Window states</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>Round maximized windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Apply corner rounding when a window is maximized</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Outline maximized windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Draw the border outline around maximized windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Round tiled windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Apply corner rounding to tiled windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Outline tiled windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Draw the border outline around tiled windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Round fullscreen windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Apply corner rounding in fullscreen mode</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Outline fullscreen windows</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Draw the border outline in fullscreen mode</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+5"/>
+      <source>Outline</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+4"/>
+      <source>Active outline thickness</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Pixels (0 hides the outline on the focused window)</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Inactive outline thickness</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>Pixels (0 hides the outline on unfocused windows)</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+8"/>
+      <source>Active outline opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <location line="+9"/>
+      <source>0 to 255</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="-1"/>
+      <source>Inactive outline opacity</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+9"/>
+      <source>Advanced</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+6"/>
+      <source>ShapeCorners effect dialog</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+1"/>
+      <source>For options not managed here, such as window exclusions</source>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location line="+0"/>
+      <source>The Rounded Corners settings module is not installed</source>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
     <name>WindowGrid</name>
     <message>
-      <location filename="../modules/overview/WindowGrid.qml" line="+837"/>
+      <location filename="../modules/overview/WindowGrid.qml" line="+915"/>
       <source>Previous workspace</source>
       <translation type="unfinished"/>
     </message>
@@ -27437,7 +27559,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>Windows</name>
     <message>
-      <location filename="../modules/launcher/services/Windows.qml" line="+131"/>
+      <location filename="../modules/launcher/services/Windows.qml" line="+148"/>
       <source>Untitled window</source>
       <translation type="unfinished"/>
     </message>
@@ -27505,7 +27627,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>WorkspaceTrackerGuard</name>
     <message>
-      <location filename="../services/WorkspaceTrackerGuard.qml" line="+24"/>
+      <location filename="../services/WorkspaceTrackerGuard.qml" line="+21"/>
       <source>Desktop tracking is off</source>
       <translation type="unfinished"/>
     </message>
@@ -27515,7 +27637,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
       <translation type="unfinished"/>
     </message>
     <message>
-      <location line="+34"/>
+      <location line="+12"/>
       <source>no reason given</source>
       <translation type="unfinished"/>
     </message>
@@ -27607,7 +27729,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
   <context>
     <name>Wrapper</name>
     <message>
-      <location filename="../modules/dashboard/Wrapper.qml" line="+19"/>
+      <location filename="../modules/dashboard/Wrapper.qml" line="+21"/>
       <source>Select a profile picture</source>
       <translation>حدد صورة الملف الشخصي</translation>
     </message>
@@ -27617,7 +27739,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
       <translation>ملفات الصور</translation>
     </message>
     <message>
-      <location line="+4"/>
+      <location line="+40"/>
       <source>Profile picture changed</source>
       <translation type="unfinished"/>
     </message>

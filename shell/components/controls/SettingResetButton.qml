@@ -25,7 +25,13 @@ IconButton {
             return root.options.customDef;
         return root.options.node.descriptorFor(root.options.setting).defaultValue;
     }
-    readonly property bool dirty: root.active && !SettingValue.same(root.current, root.fallback)
+    readonly property bool dirty: {
+        if (!root.active)
+            return false;
+        if (!root.isCustom && root.options.perScreen)
+            return Boolean(root.options.node.overrides && root.options.node.overrides.includes(root.options.setting));
+        return !SettingValue.same(root.current, root.fallback);
+    }
 
     function reset(): void {
         if (!root.active)

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.services
 import qs.modules.bar
@@ -30,7 +31,7 @@ StyledRect {
         anchors.rightMargin: Tokens.padding.medium
 
         horizontalAlignment: Text.AlignHCenter
-        text: Kwin.kbLayout.toUpperCase()
+        text: DesktopPort.keyboard.activeShortLabel.toUpperCase()
         color: Colours.palette.m3secondary
         font: Tokens.font.mono.medium
         elide: Text.ElideRight

@@ -9,6 +9,7 @@ import Quickshell
 import Quickshell.Widgets
 import Caelestia
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.components.controls
 import qs.components.effects
@@ -29,12 +30,19 @@ ColumnLayout {
 
     readonly property string targetAddress: root.popouts?.selectedClientAddress ?? ""
     readonly property var activeWindow: {
+        void DesktopPort.windows.activeWindow;
+        void DesktopPort.windows.lastActiveWindow;
+        void DesktopPort.windows.windowList;
+        void DesktopPort.workspaces.list;
+        void DesktopPort.workspaces.activeId;
+        void DesktopPort.workspaces.activeByOutput;
+        void DesktopPort.workspaces.showingDesktop;
         if (root.targetAddress) {
-            const found = (Kwin.windowList || []).find(w => w.address === root.targetAddress);
+            const found = (DesktopPort.windows.windowList || []).find(w => w.address === root.targetAddress);
             if (found && !found.minimized)
                 return found;
         }
-        return Kwin.openedApp(Kwin.activeOutputName || "");
+        return DesktopPort.windows.openedApp(DesktopPort.monitors.activeOutputName || "");
     }
     readonly property bool hasActiveWindow: Boolean(activeWindow && activeWindow.address)
     readonly property string appClass: activeWindow?.class || ""
@@ -50,11 +58,11 @@ ColumnLayout {
     readonly property var allAppWindows: {
         if (!root.hasActiveWindow || !root.appClass)
             return [];
-        return (Kwin.windowList || []).filter(w => w && (w.class === root.appClass || (root.desktopEntry && Kwin.windowMatchesApp(w, [root.desktopEntry.id]))));
+        return (DesktopPort.windows.windowList || []).filter(w => w && (w.class === root.appClass || (root.desktopEntry && DesktopPort.windows.windowMatchesApp(w, [root.desktopEntry.id]))));
     }
     readonly property bool hasMultipleWindows: allAppWindows.length > 1
     readonly property var openApps: OpenApps.build(
-        Kwin.windowList,
+        DesktopPort.windows.windowList,
         (appClass, window) => DockManager.appDescriptor(appClass, window),
         root.hasActiveWindow ? DockManager.appDescriptor(root.appClass, root.activeWindow).key : ""
     )
@@ -62,16 +70,16 @@ ColumnLayout {
     readonly property int currentWsId: {
         if (root.activeWindow?.workspace?.id !== undefined && root.activeWindow.workspace.id !== -1)
             return root.activeWindow.workspace.id;
-        return Kwin.activeWsId;
+        return DesktopPort.workspaces.activeId;
     }
     readonly property string workspaceLabel: {
         const id = root.currentWsId;
-        const wsObj = (Kwin.workspaces || []).find(w => w.index === id || w.id === id);
+        const wsObj = (DesktopPort.workspaces.list || []).find(w => w.index === id || w.id === id);
         if (wsObj && wsObj.name && isNaN(wsObj.name))
             return wsObj.name;
         return (id !== undefined && id > 0) ? qsTr("Workspace %1").arg(id) : qsTr("Workspace 1");
     }
-    readonly property var workspacesList: (Kwin.workspaces && Kwin.workspaces.length > 0) ? Kwin.workspaces : [{ id: "1", name: "1", index: 1, active: true }]
+    readonly property var workspacesList: (DesktopPort.workspaces.list && DesktopPort.workspaces.list.length > 0) ? DesktopPort.workspaces.list : [{ id: "1", name: "1", index: 1, active: true }]
 
     function requestIcon(): void {
         if (root.activeWindow && root.activeWindow.address)
@@ -91,15 +99,15 @@ ColumnLayout {
         const center = root.popouts.currentCenter;
         const x = root.popouts.isHorizontal ? Math.round(center) : Math.round(root.width);
         const y = root.popouts.isHorizontal ? Math.round(Tokens.sizes.bar.innerWidth) : Math.round(center);
-        Kwin.showAppMenu(root.activeWindow?.menuService ?? "", root.activeWindow?.menuObject ?? "", x, y, 0);
+        DesktopPort.windows.showAppMenu(root.activeWindow?.menuService ?? "", root.activeWindow?.menuObject ?? "", x, y, 0);
         root.popouts.hasCurrent = false;
     }
 
     function selectWorkspace(wsId: int): void {
         if (root.hasActiveWindow) {
-            Kwin.setWindowDesktop(root.activeWindow.address, wsId);
+            DesktopPort.windows.setWindowDesktop(root.activeWindow.address, wsId);
         }
-        Kwin.setDesktop(wsId);
+        DesktopPort.workspaces.setDesktop(wsId);
         root.wsMenuOpen = false;
         root.popouts.hasCurrent = false;
     }
@@ -261,7 +269,7 @@ ColumnLayout {
                         anchors.fill: parent
                         radius: minBtn.radius
                         onClicked: {
-                            Kwin.minimizeWindow(root.activeWindow.address);
+                            DesktopPort.windows.minimizeWindow(root.activeWindow.address);
                             root.popouts.hasCurrent = false;
                         }
                     }
@@ -287,7 +295,7 @@ ColumnLayout {
                         radius: maxBtn.radius
                         onClicked: {
                             const isMax = Boolean(root.activeWindow.maximized);
-                            Kwin.maximizeWindow(root.activeWindow.address, !isMax, !isMax);
+                            DesktopPort.windows.maximizeWindow(root.activeWindow.address, !isMax, !isMax);
                             root.popouts.hasCurrent = false;
                         }
                     }
@@ -313,7 +321,7 @@ ColumnLayout {
                         radius: fsBtn.radius
                         onClicked: {
                             const isFs = Boolean(root.activeWindow.fullscreen);
-                            Kwin.setFullscreen(root.activeWindow.address, !isFs);
+                            DesktopPort.windows.setFullscreen(root.activeWindow.address, !isFs);
                             root.popouts.hasCurrent = false;
                         }
                     }
@@ -338,7 +346,7 @@ ColumnLayout {
                         anchors.fill: parent
                         radius: closeBtn.radius
                         onClicked: {
-                            Kwin.closeWindow(root.activeWindow.address);
+                            DesktopPort.windows.closeWindow(root.activeWindow.address);
                             root.popouts.hasCurrent = false;
                         }
                     }
@@ -709,7 +717,7 @@ ColumnLayout {
                         anchors.fill: parent
                         radius: winRow.radius
                         onClicked: {
-                            Kwin.focusWindow(winRow.modelData.address);
+                            DesktopPort.windows.focusWindow(winRow.modelData.address);
                             root.popouts.hasCurrent = false;
                         }
                     }
@@ -751,7 +759,7 @@ ColumnLayout {
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: mouse => {
                                     mouse.accepted = true;
-                                    Kwin.closeWindow(winRow.modelData.address);
+                                    DesktopPort.windows.closeWindow(winRow.modelData.address);
                                 }
                             }
                         }
@@ -767,7 +775,7 @@ ColumnLayout {
         scaleOffset: root.scaleOffset
         fontScale: root.fontScale
         onAppChosen: address => {
-            Kwin.focusWindow(address);
+            DesktopPort.windows.focusWindow(address);
             root.popouts.hasCurrent = false;
         }
         onLaunchRequested: entry => {

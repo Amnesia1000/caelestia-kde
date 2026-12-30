@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
+import Caelestia.Port
 import qs.components
 import qs.services
 
@@ -10,17 +11,21 @@ StyledRect {
 
     property string clientAddress: ""
     property var client: {
-        if (Kwin.windowList.length > 0) {
+        const wins = DesktopPort.windows.windowList;
+        if (wins.length > 0) {
             if (clientAddress !== "") {
-                for (let i = 0; i < Kwin.windowList.length; ++i) {
-                    if (Kwin.windowList[i].address === clientAddress) {
-                        return Kwin.windowList[i];
+                for (let i = 0; i < wins.length; ++i) {
+                    if (wins[i].address === clientAddress) {
+                        return wins[i];
                     }
                 }
             } else {
-                for (let i = 0; i < Kwin.windowList.length; ++i) {
-                    if (Kwin.activeWindow && Kwin.windowList[i].address === Kwin.activeWindow.address) {
-                        return Kwin.windowList[i];
+                const active = DesktopPort.windows.activeWindow;
+                if (active?.address) {
+                    for (let i = 0; i < wins.length; ++i) {
+                        if (wins[i].address === active.address) {
+                            return wins[i];
+                        }
                     }
                 }
             }

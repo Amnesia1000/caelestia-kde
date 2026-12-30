@@ -7,7 +7,6 @@ import Caelestia.Config
 import qs.components
 import qs.components.controls
 import qs.services
-import qs.services.api
 import qs.utils
 import qs.modules.nexus
 import qs.modules.nexus.common
@@ -19,7 +18,7 @@ PageBase {
     property string cliVersion
     property string exportStatus: qsTr("Save shell.json as YAML")
 
-    readonly property int pluginCount: CaelestiaApi.plugins.available.count
+    readonly property int pluginCount: PluginLoader.plugins.length
 
     title: qsTr("About")
 

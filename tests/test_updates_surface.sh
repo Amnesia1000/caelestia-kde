@@ -344,6 +344,24 @@ test_a_failed_check_is_not_reported_as_uptodate() {
         "the last success is what the failure notice reports"
 }
 
+test_each_channel_is_looked_up_on_its_own() {
+    local bin out
+    bin="$(mktemp -d)"
+    cat > "$bin/git" <<'GIT'
+#!/usr/bin/env bash
+while [ "$#" -gt 0 ] && [ "$1" != "--heads" ]; do shift; done
+shift 2
+for ref in "$@"; do
+    case "$ref" in main|dev) printf 'abc\trefs/heads/%s\n' "$ref" ;; esac
+done
+GIT
+    chmod +x "$bin/git"
+    out="$(PATH="$bin:$PATH" CAELESTIA_CONFIG_DIR="$bin" CAELESTIA_HISTORY_REPO="$bin/none" \
+        bash -c '. "$1"; update_history_sync() { return 1; }; update_history_records dev' _ "$HISTORY_LIB" || true)"
+    rm -rf "$bin"
+    assert_contains "$out" "BRANCHES|main,dev" "main and dev are two refs, not one called 'main dev'"
+}
+
 test_the_check_has_one_owner() {
     # Two implementations of "what is new" drifted apart once already (#565). The shell
     # asks git; the QML only parses what it is told.

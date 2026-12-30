@@ -10,6 +10,7 @@ CLOCK_SRC="$(cat "$DESKTOP/widgets/ClockWidget.qml")"
 MEDIA_SRC="$(cat "$DESKTOP/widgets/MediaWidget.qml")"
 BG_SRC="$(cat "$REPO_ROOT/shell/modules/background/Background.qml")"
 STARTUP_TASK="$REPO_ROOT/shell/services/startuptasks/06-kde-desktop-mode.sh"
+STARTUP_TASKS="$REPO_ROOT/shell/scripts/run-startup-tasks.sh"
 
 # LayoutEngine.js is a .pragma library with no Qt dependencies, so node can run it
 # directly: each script below runs against it with node's assert.
@@ -128,10 +129,32 @@ EOF
         "should not duplicate SKWD_WALLD=1 on subsequent runs"
 }
 
-test_startup_tasks_qml_registers_skwd_wall_hook() {
-    local qml_file="$REPO_ROOT/shell/services/StartupTasks.qml"
-    assert_contains "$(cat "$qml_file")" '"08-skwd-wall-hook"' \
-        "StartupTasks.qml should register 08-skwd-wall-hook in TASKS array"
+test_startup_tasks_record_only_what_finished() {
+    local tmp rc state
+    tmp="$(new_tmpdir)"
+    state="$tmp/home/.local/share/caelestia/state/startup_tasks.txt"
+    mkdir -p "$tmp/tasks" "$tmp/scripts"
+    printf '#!/bin/sh\nexit 0\n' > "$tmp/tasks/01-magic-lamp.sh"
+    printf '#!/bin/sh\nexit 3\n' > "$tmp/tasks/02-krohnkite-setup.sh"
+    printf '#!/bin/sh\nexit 1\n' > "$tmp/tasks/03-wallpaper-fill.sh"
+    (
+        export HOME="$tmp/home"
+        bash "$STARTUP_TASKS" "$tmp/tasks" "$tmp/scripts"
+    ) >/dev/null 2>&1; rc=$?
+    assert_status 1 "$rc" "a task asking for a reconfigure should report one"
+    assert_eq "$(printf '01-magic-lamp\n02-krohnkite-setup')" "$(cat "$state")" \
+        "a task that reports done is recorded and a failing one is left to try again"
+    (
+        export HOME="$tmp/home"
+        bash "$STARTUP_TASKS" "$tmp/tasks" "$tmp/scripts"
+    ) >/dev/null 2>&1; rc=$?
+    assert_eq "$(printf '01-magic-lamp\n02-krohnkite-setup')" "$(cat "$state")" \
+        "a second start does not run the recorded tasks again"
+}
+
+test_startup_tasks_register_skwd_wall_hook() {
+    assert_contains "$(cat "$STARTUP_TASKS")" '"08-skwd-wall-hook"' \
+        "the startup task runner should register 08-skwd-wall-hook in TASKS"
 }
 
 test_desktop_grid_and_overlay_use_exclusive_zone_to_prevent_hover_shift() {
@@ -150,11 +173,88 @@ test_desktop_grid_and_overlay_use_exclusive_zone_to_prevent_hover_shift() {
 }
 
 test_toggling_desktop_icons_rebuilds_the_entries() {
-    local desktop_icons="$REPO_ROOT/shell/modules/background/DesktopIcons.qml"
-    assert_file_contains "$desktop_icons" 'onIconsEnabledChanged:' \
+    local session="$REPO_ROOT/shell/modules/background/desktopicons/DesktopSession.qml"
+    assert_file_contains "$session" 'onIconsEnabledChanged:' \
         "the icon visibility toggle must react to the setting"
-    assert_contains "$(sed -n '/onIconsEnabledChanged:/,/^    }/p' "$desktop_icons")" 'Qt.callLater(root.syncEntries);' \
+    assert_contains "$(sed -n '/onIconsEnabledChanged:/,/^    }/p' "$session")" 'Qt.callLater(root.syncEntries);' \
         "re-enabling desktop icons must repopulate the entries without a shell restart"
+}
+
+# The view and the desktop tiles hold the session rather than the other way
+# round, so a member the session does not declare reads as undefined at
+# runtime. These three checks keep that seam honest: QML cannot reach a child
+# object by id through its owner, and the session is a non-visual Scope, so it
+# is neither a list of models nor an item to map coordinates against.
+test_the_view_only_asks_the_session_for_declared_members() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is not installed"; return 0; }
+
+    python3 - "$REPO_ROOT/shell/modules/background/DesktopIcons.qml" \
+        "$REPO_ROOT/shell/modules/background/desktopicons/DesktopSession.qml" <<'PY' \
+        || fail "DesktopIcons.qml reads a member DesktopSession.qml does not declare"
+import re
+import sys
+
+view = open(sys.argv[1], encoding="utf-8").read()
+session = open(sys.argv[2], encoding="utf-8").read()
+declared = set(re.findall(r"^    (?:readonly )?property\s+(?:alias\s+)?[\w<>.]+ (\w+)", session, re.M))
+declared |= set(re.findall(r"^    required property\s+[\w<>.]+ (\w+)", session, re.M))
+declared |= set(re.findall(r"^    function (\w+)", session, re.M))
+missing = sorted(set(re.findall(r"\bsession\.(\w+)", view)) - declared)
+if missing:
+    sys.exit("undeclared session member(s): " + ", ".join(missing))
+PY
+}
+
+test_the_desktop_reads_only_controller_members_the_session_declares() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is not installed"; return 0; }
+
+    python3 - "$REPO_ROOT/shell/modules/background" <<'PY' \
+        || fail "a desktop widget reads a controller member DesktopSession.qml does not declare"
+import re
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+session = (root / "desktopicons/DesktopSession.qml").read_text(encoding="utf-8")
+declared = set(re.findall(r"^    (?:readonly )?property\s+(?:alias\s+)?[\w<>.]+ (\w+)", session, re.M))
+declared |= set(re.findall(r"^    required property\s+[\w<>.]+ (\w+)", session, re.M))
+declared |= set(re.findall(r"^    function (\w+)", session, re.M))
+missing = {}
+for path in sorted(root.rglob("*.qml")):
+    text = path.read_text(encoding="utf-8")
+    for match in re.finditer(r"(?:\bcontroller|\broot\.controller)\??\.(\w+)", text):
+        if match.group(1) not in declared:
+            missing.setdefault(match.group(1), set()).add(path.name)
+if missing:
+    sys.exit("; ".join(f"{name} ({', '.join(sorted(files))})" for name, files in sorted(missing.items())))
+PY
+}
+
+test_the_desktop_controller_is_not_used_as_an_item() {
+    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is not installed"; return 0; }
+
+    python3 - "$REPO_ROOT/shell/modules/background" <<'PY' \
+        || fail "a desktop file maps against or parents to the session, which is not an Item"
+import re
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+patterns = {
+    "mapped against as an item": r"map(?:To|From)Item\(\s*(?:root\.)?controller\s*[,)]",
+    "used as a parent item": r"(?m)\bparent:\s*(?:root\.)?controller\s*$",
+    "read as an item's geometry": r"(?:root\.)?controller\.(?:width|height|x|y|visible)\b",
+}
+bad = []
+for path in sorted(root.rglob("*.qml")):
+    text = path.read_text(encoding="utf-8")
+    for what, pattern in patterns.items():
+        for match in re.finditer(pattern, text):
+            line = text.count("\n", 0, match.start()) + 1
+            bad.append(f"shell/modules/background/{path.relative_to(root).as_posix()}:{line} {what}: {match.group(0)}")
+if bad:
+    sys.exit("\n".join(bad))
+PY
 }
 
 run_tests

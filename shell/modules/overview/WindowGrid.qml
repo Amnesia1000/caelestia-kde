@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.Layouts
+import Caelestia.Port
 import qs.components
 import qs.components.controls
 import qs.components.images
@@ -26,10 +27,9 @@ Item {
     readonly property real indicatorSpace: indicatorContainer.height + (Tokens.padding.large * 2) * indicatorScale
     readonly property real verticalOffset: indicatorSpace - overviewBorderThickness
     readonly property int activeWsId: {
-        const perOutput = Kwin.activeByOutput[root.screen.name];
-        if (perOutput > 0)
-            return perOutput;
-        return Kwin.activeWsId > 0 ? Kwin.activeWsId : 1;
+        void DesktopPort.workspaces.activeId;
+        void DesktopPort.workspaces.activeByOutput;
+        return DesktopPort.workspaces.activeWorkspaceFor(root.screen.name);
     }
     property bool ignoreNextSwitch: false
     property bool _initialized: false
@@ -53,11 +53,12 @@ Item {
     readonly property var currentWindows: {
         // The trigger and the filter are read here, not inside gridWindows(): a
         // property read inside a function does not register as a dependency.
-        const _winTrigger = Kwin.windowList;
+        const _winTrigger = DesktopPort.windows.windowList;
+        const _monitorTrigger = DesktopPort.monitors.count;
         const _appFilter = Visibilities.overviewAppFilter;
-        if (listView.currentIndex < 0 || listView.currentIndex >= Kwin.workspaces.length)
+        if (listView.currentIndex < 0 || listView.currentIndex >= DesktopPort.workspaces.list.length)
             return [];
-        return root.gridWindows(Kwin.workspaces[listView.currentIndex].index);
+        return root.gridWindows(DesktopPort.workspaces.list[listView.currentIndex].index);
     }
 
     signal requestWindowInfo(var client)
@@ -67,19 +68,9 @@ Item {
     /// opened from a dock entry — one application. The grid and the selection both ask
     /// this, so they cannot disagree about what is on a page.
     function gridWindows(wsId: int): var {
-        const wins = Kwin.filterWindows(Kwin.windowsForWorkspace(wsId, false), null, root.screen.name);
+        const wins = DesktopPort.windows.filterWindows(DesktopPort.windows.windowsForWorkspace(wsId, false), null, root.screen.name, true);
         const filter = Visibilities.overviewAppFilter;
-        return filter.length === 0 ? wins : wins.filter(w => Kwin.windowMatchesApp(w, filter));
-    }
-
-    function screenAtGlobal(gx: real, gy: real): var {
-        const all = Quickshell.screens;
-        for (let i = 0; i < all.length; ++i) {
-            const s = all[i];
-            if (gx >= s.x && gx < s.x + s.width && gy >= s.y && gy < s.y + s.height)
-                return s;
-        }
-        return null;
+        return filter.length === 0 ? wins : wins.filter(w => DesktopPort.windows.windowMatchesApp(w, filter));
     }
 
     function cycleSelection(backwards: bool): void {
@@ -98,15 +89,15 @@ Item {
         const addr = wins[root.selectedIndex].address;
         if (!addr)
             return;
-                    Kwin.focusWindow(addr);
+        DesktopPort.windows.focusWindow(addr);
         if (listView.currentIndex >= 0)
-            Kwin.switchToWorkspace(Kwin.workspaces[listView.currentIndex].index, root.screen.name);
+            DesktopPort.workspaces.switchTo(DesktopPort.workspaces.list[listView.currentIndex].index, root.screen.name);
         root.requestClose();
     }
     function syncPage() {
         if (root.isDragging) return;
-        for (let i = 0; i < Kwin.workspaces.length; ++i) {
-            const wId = Kwin.workspaces[i].index;
+        for (let i = 0; i < DesktopPort.workspaces.list.length; ++i) {
+            const wId = DesktopPort.workspaces.list[i].index;
             if (wId === activeWsId) {
                 if (listView.currentIndex !== i) {
                     listView.currentIndex = i;
@@ -147,7 +138,7 @@ Item {
     }
     onActiveWsIdChanged: root.syncPage()
     Component.onCompleted: {
-        const count = Kwin.workspaces.length;
+        const count = DesktopPort.workspaces.list.length;
         for (let i = 0; i < count; ++i) {
             workspaceModel.append({});
         }
@@ -194,8 +185,8 @@ Item {
         id: workspaceModel
     }
     Connections {
-        function onWorkspacesChanged() {
-            const newCount = Kwin.workspaces.length;
+        function onListChanged() {
+            const newCount = DesktopPort.workspaces.list.length;
             while (workspaceModel.count < newCount) {
                 workspaceModel.append({});
             }
@@ -204,12 +195,12 @@ Item {
             }
         }
 
-        target: Kwin
+        target: DesktopPort.workspaces
     }
     ListView {
         id: listView
 
-        property real rawSwipeOffset: Kwin.swipeOffsetByOutput?.[root.screen.name] ?? Kwin.swipeOffset
+        property real rawSwipeOffset: DesktopPort.workspaces.swipeOffsetByOutput?.[root.screen.name] ?? DesktopPort.workspaces.swipeOffset
 
         property real targetContentX: (currentIndex + rawSwipeOffset) * width
 
@@ -235,10 +226,12 @@ Item {
             id: page
 
             required property int index
-            readonly property int wsId: Kwin.workspaces?.[index]?.index ?? index + 1
-            readonly property string wsName: Kwin.workspaces?.[index]?.name ?? wsId.toString()
+            readonly property int wsId: DesktopPort.workspaces.list?.[index]?.index ?? index + 1
+            readonly property string wsName: DesktopPort.workspaces.list?.[index]?.name ?? wsId.toString()
             property var wsWindows: []
-            readonly property var _winTrigger: Kwin.windowList
+            readonly property var _winTrigger: DesktopPort.windows.windowList
+            readonly property int _monitorTrigger: DesktopPort.monitors.count
+            readonly property var _workspaceTrigger: DesktopPort.workspaces.list
             readonly property var _appFilter: Visibilities.overviewAppFilter
 
             readonly property bool _shown: root.opacity > 0
@@ -264,6 +257,8 @@ Item {
             }
 
             on_WinTriggerChanged: if (_shown) _updateWsWindows()
+            on_MonitorTriggerChanged: if (_shown) _updateWsWindows()
+            on_WorkspaceTriggerChanged: if (_shown) _updateWsWindows()
             on_AppFilterChanged: _updateWsWindows()
             onWsIdChanged: _updateWsWindows()
             on_ShownChanged: if (_shown) _updateWsWindows()
@@ -289,7 +284,7 @@ Item {
                             const addr = sourceItem.clientAddress;
                             const targetId = page.wsId;
                             Qt.callLater(() => {
-                                Kwin.setWindowDesktop(addr, targetId);
+                                DesktopPort.windows.setWindowDesktop(addr, targetId);
                             });
                             drop.accept();
                         }
@@ -389,7 +384,7 @@ Item {
                                     }
                                     PropertyChanges {
                                         target: activeWin
-                                        opacity: 0.8
+                                        opacity: Visibilities.streamClaim === activeWin.clientAddress ? 0 : 0.8
                                     }
                                 }
                             ]
@@ -400,19 +395,18 @@ Item {
                                 onActiveChanged: {
                                     root.isDragging = active;
                                     if (!active) {
+                                        const dropWsId = Visibilities.dragTargetWorkspace;
                                         activeWin.dropTargetScale = 0;
                                         Visibilities.clearDrag();
                                         switchTimer.restart();
 
 
-                                        const target = root.screenAtGlobal(Visibilities.dragX, Visibilities.dragY);
+                                        const target = Visibilities.screenAtGlobal(Visibilities.dragX, Visibilities.dragY);
                                         if (target && target.name !== root.screen.name) {
                                             const addr = clientAddress;
                                             activeWin.Drag.cancel();
                                             activeWin.visible = false;
-                                            Qt.callLater(() => {
-                                                Kwin.sendToOutput(addr, target.name);
-                                            });
+                                            Qt.callLater(() => Visibilities.moveWindowToScreen(addr, target.name, dropWsId));
                                             return;
                                         }
 
@@ -421,12 +415,12 @@ Item {
                                             return;
                                         }
 
-                                        const targetWsId = Kwin.workspaces[listView.currentIndex].index;
+                                        const targetWsId = DesktopPort.workspaces.list[listView.currentIndex].index;
                                         if (targetWsId !== page.wsId) {
                                             activeWin.visible = false;
                                             const addr = clientAddress;
                                             Qt.callLater(() => {
-                                                Kwin.setWindowDesktop(addr, targetWsId);
+                                                DesktopPort.windows.setWindowDesktop(addr, targetWsId);
                                             });
                                         }
                                     }
@@ -438,6 +432,8 @@ Item {
                                 }
                             }
                             Behavior on opacity {
+                                enabled: Visibilities.streamClaim !== activeWin.clientAddress
+
                                 Anim {
                                     id: opacityAnim
 
@@ -447,7 +443,7 @@ Item {
                             Connections {
                                 function onRunningChanged() {
                                     if (!opacityAnim.running && activeWin.closing) {
-                                        Kwin.closeWindow(modelData.address);
+                                        DesktopPort.windows.closeWindow(modelData.address);
                                     }
                                 }
 
@@ -587,8 +583,8 @@ Item {
                                 stateOpacity: containsMouse || manualHoverOverride ? 0.02 : 0
                                 onClicked: {
                                     if (modelData.address) {
-                                        Kwin.focusWindow(modelData.address);
-                                        Kwin.switchToWorkspace(page.wsId, root.screen.name);
+                                        DesktopPort.windows.focusWindow(modelData.address);
+                                        DesktopPort.workspaces.switchTo(page.wsId, root.screen.name);
                                     }
                                     if (typeof Visibilities !== "undefined")
                                         Visibilities.setOverview(false);
@@ -672,10 +668,10 @@ Item {
 
             interval: 50
             onTriggered: {
-                if (Kwin.workspaces.length > listView.currentIndex) {
-                    const wId = Kwin.workspaces[listView.currentIndex].index;
+                if (DesktopPort.workspaces.list.length > listView.currentIndex) {
+                    const wId = DesktopPort.workspaces.list[listView.currentIndex].index;
                     if (root.activeWsId !== wId) {
-                        Kwin.switchToWorkspace(wId, root.screen.name);
+                        DesktopPort.workspaces.switchTo(wId, root.screen.name);
                     }
                 }
             }
@@ -735,7 +731,7 @@ Item {
             onWorkspaceReselected: root.requestClose()
             onCreateWorkspaceRequest: {
                 root.ignoreNextSwitch = true;
-                Kwin.createWorkspace();
+                DesktopPort.workspaces.createWorkspace();
                 ignoreTimer.restart();
             }
         }
@@ -753,7 +749,7 @@ Item {
             const addr = Visibilities.dragAddress;
             if (!addr)
                 return null;
-            const all = Kwin.windowList || [];
+            const all = DesktopPort.windows.windowList || [];
             for (let i = 0; i < all.length; ++i)
                 if (all[i].address === addr)
                     return all[i];
@@ -772,29 +768,109 @@ Item {
             return 16 / 9;
         }
 
+        property real dropTargetScale: 0
+        property var hoveredWorkspace: null
+        readonly property bool morphed: dropTargetScale > 0
+
+        function clearStreamClaim(): void {
+            Visibilities.clearStreamClaim(root.screen.name);
+        }
+
+        function clearHoveredWorkspace(): void {
+            if (incoming.hoveredWorkspace) {
+                const wsId = incoming.hoveredWorkspace.ws;
+                incoming.hoveredWorkspace.incomingHover = false;
+                incoming.hoveredWorkspace = null;
+                if (Visibilities.dragTargetWorkspace === wsId)
+                    Visibilities.dragTargetWorkspace = -1;
+            }
+        }
+
+        function updateDropTarget(): void {
+            if (!incoming.arriving) {
+                incoming.clearHoveredWorkspace();
+                return;
+            }
+            const targetWs = workspaceIndicator.workspaceAt(Visibilities.dragX - root.screen.x, Visibilities.dragY - root.screen.y);
+            if (incoming.hoveredWorkspace !== targetWs) {
+                incoming.clearHoveredWorkspace();
+                incoming.hoveredWorkspace = targetWs;
+                if (targetWs) {
+                    targetWs.incomingHover = true;
+                    Visibilities.dragTargetWorkspace = targetWs.ws;
+                }
+            }
+            incoming.dropTargetScale = targetWs ? targetWs.dropScaleFor(incoming.width, incoming.height) : 0;
+        }
+
         height: Visibilities.dragHeight > 0 ? Visibilities.dragHeight : Math.round(width / Math.max(0.2, incoming.aspect))
-        opacity: arriving ? 1 : 0
+        opacity: arriving ? 0.8 : 0
+        scale: incoming.morphed ? incoming.dropTargetScale : 1
         visible: opacity > 0.01
         width: Visibilities.dragWidth > 0 ? Visibilities.dragWidth : Math.round(Math.min(root.width, root.height) * 0.32)
         x: Visibilities.dragX - root.screen.x - width / 2
         y: Visibilities.dragY - root.screen.y - height / 2
         z: 1000
 
-        onArrivingChanged: Visibilities.streamClaim = incoming.arriving ? Visibilities.dragAddress : ""
+        Component.onDestruction: {
+            incoming.clearHoveredWorkspace();
+            incoming.clearStreamClaim();
+        }
+        onArrivingChanged: {
+            incoming.updateDropTarget();
+            if (incoming.arriving)
+                Visibilities.claimStream(root.screen.name, Visibilities.dragAddress);
+            else
+                incoming.clearStreamClaim();
+        }
+        onOpacityChanged: {
+            if (!incoming.arriving && incoming.opacity <= 0.01)
+                incoming.dropTargetScale = 0;
+        }
+        onXChanged: incoming.updateDropTarget()
+        onYChanged: incoming.updateDropTarget()
 
         Behavior on opacity {
             Anim {
                 type: Anim.DefaultEffects
             }
         }
+        Behavior on scale {
+            Anim {
+                type: Anim.SlowSpatial
+            }
+        }
+
+        CachingIconImage {
+            anchors.centerIn: parent
+            implicitSize: Math.round(Math.min(incoming.width, incoming.height) * 0.62)
+            opacity: incoming.morphed ? 1 : 0
+            source: incoming.window ? WinIcons.sourceForClient(incoming.window) : ""
+            visible: opacity > 0.01
+            z: 10
+
+            Behavior on opacity {
+                Anim {
+                    type: Anim.SlowEffects
+                }
+            }
+        }
 
         StyledClippingRect {
             anchors.fill: parent
             color: Colours.palette.m3surfaceContainer
+            opacity: incoming.morphed ? 0 : 1
             radius: Tokens.rounding.large
+            visible: opacity > 0.01
+
+            Behavior on opacity {
+                Anim {
+                    type: Anim.SlowEffects
+                }
+            }
 
             WindowPreview {
-                active: incoming.arriving
+                active: incoming.arriving && !incoming.morphed
                 address: Visibilities.dragAddress
                 anchors.fill: parent
                 fallbackIcon: incoming.window ? WinIcons.sourceForClient(incoming.window) : ""

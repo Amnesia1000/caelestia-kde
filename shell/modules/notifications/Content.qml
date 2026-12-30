@@ -37,14 +37,14 @@ Item {
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     anchors.left: {
-        const pos = GlobalConfig.notifs.position;
+        const pos = Config.notifs.position;
         if (pos === "auto")
             return Config.bar.position === "right" ? parent.left : undefined;
         const h = pos.split("-")[1];
         return (h === "left" || h === "center") ? parent.left : undefined;
     }
     anchors.right: {
-        const pos = GlobalConfig.notifs.position;
+        const pos = Config.notifs.position;
         if (pos === "auto")
             return Config.bar.position !== "right" ? parent.right : undefined;
         const h = pos.split("-")[1];
@@ -67,7 +67,7 @@ Item {
             id: list
 
             model: ScriptModel {
-                values: Notifs.list.filter(n => n.popup && !n.closed).slice(0, Math.max(0, Math.floor(GlobalConfig.notifs.maxPopups)))
+                values: Notifs.list.filter(n => n.popup && !n.closed).slice(0, Math.max(0, Math.floor(Config.notifs.maxPopups)))
             }
 
             anchors.fill: parent

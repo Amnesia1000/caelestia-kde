@@ -25,7 +25,7 @@ BASH   ?= bash
 .PHONY: help install update uninstall build-shell fetch-dependencies installer \
         test test-bash test-fast test-isolated test-artifacts test-repo validate hygiene \
         hygiene-changed check check-ci-python check-shell check-python check-python-compile \
-        check-qml check-qs-tr check-cpp-format check-wayland-static-lifetime \
+        check-tests check-qml check-qs-tr check-cpp-format check-wayland-static-lifetime \
         search-index search-coverage sync-fetch sync-report translations clean
 
 help: ## List the available targets
@@ -86,9 +86,9 @@ hygiene-changed: ## Check file hygiene on changed files only
 
 # Lint
 
-check: check-python-compile check-python check-shell check-qml check-qs-tr check-cpp-format check-wayland-static-lifetime ## Run every lint check CI runs
+check: check-python-compile check-python check-shell check-tests check-qml check-qs-tr check-cpp-format check-wayland-static-lifetime ## Run every lint check CI runs
 
-check-ci-python: check-python-compile check-python test-repo search-coverage validate check-qml check-qs-tr check-cpp-format check-wayland-static-lifetime ## Lint and invariant bundle used by CI
+check-ci-python: check-python-compile check-python test-repo search-coverage validate check-tests check-qml check-qs-tr check-cpp-format check-wayland-static-lifetime ## Lint and invariant bundle used by CI
 
 check-python-compile: ## Compile-check every Python file
 	@find . -name '*.py' \
@@ -107,6 +107,9 @@ check-python: ## flake8 the repo's own Python (as CI does)
 check-shell: ## shellcheck and syntax-check every shell script
 	$(BASH) $(CI_DIR)/check_shell_quality.sh
 
+check-tests: ## Keep the test suite's static source-assertion budget shrinking
+	$(PYTHON) $(CI_DIR)/check_source_grep.py
+
 check-qml: ## QML conventions, syntax, imports, template interpolation, embedded bash, config references
 	$(PYTHON) $(CI_DIR)/check_qml_conventions.py
 	$(PYTHON) $(CI_DIR)/check_qml_syntax.py --source-root $(SHELL_DIR)
@@ -115,6 +118,7 @@ check-qml: ## QML conventions, syntax, imports, template interpolation, embedded
 	$(PYTHON) $(CI_DIR)/check_embedded_bash.py
 	$(PYTHON) $(CI_DIR)/check_config_references.py
 	$(PYTHON) $(CI_DIR)/check_qml_deployment.py --source-root $(SHELL_DIR)
+	$(PYTHON) $(CI_DIR)/check_qml_seam.py
 	$(PYTHON) $(TOOLS_DIR)/generate_settings_index.py --check
 
 check-qs-tr: ## Check changed qsTr source strings

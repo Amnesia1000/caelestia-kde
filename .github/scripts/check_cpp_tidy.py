@@ -12,6 +12,10 @@ Headers are skipped on purpose. clang-tidy resolves a header through a
 translation unit, and picking one for an arbitrary header would lint code the
 change never touched. Header-only edits are still covered by the build.
 
+Test sources are skipped too: they only compile when a test option is on, and
+the tidy configure leaves those off, so they never enter the compilation
+database. The sanitizer job builds and runs them instead.
+
 The compilation database comes from a configured build directory. Precompiled
 headers are disabled there: the database then names the sources alone, and
 clang-tidy does not try to read a PCH the configure step never built.
@@ -35,6 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PATH_CWD = Path.cwd()
 CPP_TREES = ("shell/plugin",)
+CPP_TEST_TREE = "shell/plugin/tests/"
 CPP_SUFFIXES = (".cpp", ".cc")
 
 RED = "\033[0;31m"
@@ -109,7 +114,11 @@ def tracked_sources() -> list[str]:
 
 
 def is_source(rel: str) -> bool:
-    return rel.endswith(CPP_SUFFIXES) and rel.startswith(CPP_TREES)
+    return (
+        rel.endswith(CPP_SUFFIXES)
+        and rel.startswith(CPP_TREES)
+        and not rel.startswith(CPP_TEST_TREE)
+    )
 
 
 def compilation_database(build_dir: Path) -> set[str]:

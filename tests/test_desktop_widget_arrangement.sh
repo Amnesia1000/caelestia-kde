@@ -7,11 +7,28 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DESKTOP="$REPO_ROOT/shell/modules/background"
 ICONS="$DESKTOP/DesktopIcons.qml"
+SESSION="$DESKTOP/desktopicons/DesktopSession.qml"
 ENGINE="$DESKTOP/desktopicons/LayoutEngine.js"
+MODEL="$DESKTOP/desktopicons/DesktopModel.js"
 ICONS_SRC="$(cat "$ICONS")"
+SESSION_SRC="$(cat "$SESSION")"
 ENGINE_SRC="$(cat "$ENGINE")"
 
 check_engine_js() { check_js "$1" "$ENGINE" Engine "$2"; }
+
+# Runs DesktopModel.js against the real LayoutEngine.js: both are .pragma
+# libraries without Qt, so their functions load into one script with the
+# engine's namespace wired up.
+check_model_js() {
+    local message="$1" script="$2" out
+    out="$({
+        sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$ENGINE"
+        sed -e '/^\.pragma library$/d' -e '/^\.import /d' "$MODEL"
+        printf '%s\n' 'const assert = require("assert");' \
+            'const Engine = { belongsToScreen, positionsOn, spanOf, occupancy, markRect, orderedKeys, firstFree, nearestFree, compact, sortItems, snapOutOf, planInsert, planMove, inGrid };'
+        printf '%s\n' "$script"
+    } | node - 2>&1)" || fail_with_output "$message" "$out"
+}
 
 have_node() {
     command -v node >/dev/null 2>&1
@@ -111,31 +128,16 @@ assert.strictEqual(Object.keys(occ).length, 0, "markRect must do nothing on fals
 test_snap_out_of_avoids_occupied_cells_and_handles_spans() {
     have_node || { skip_test "node is not installed"; return 0; }
     check_engine_js "snapOutOf must snap to nearest free cell outside occupied footprints" '
-function snapOutOf(place, movingSpan, occupiedKeys, positionMap, spans, cols, rows) {
-    if (!occupiedKeys || occupiedKeys.length === 0)
-        return place;
-    const occ = {};
-    for (const key of occupiedKeys) {
-        const p = positionMap[key];
-        if (p)
-            Engine.markRect(occ, p, spans[key] || { w: 1, h: 1 }, key);
-    }
-    const s = movingSpan || { w: 1, h: 1 };
-    if (Engine.rectFree(occ, place, s))
-        return place;
-    return Engine.nearestFree(occ, place.col, place.row, cols, rows, s);
-}
-
 const pos = { "w/locked": { col: 2, row: 2 } };
 const spans = { "w/locked": { w: 2, h: 2 } };
-const snapped = snapOutOf({ col: 2, row: 2 }, { w: 1, h: 1 }, ["w/locked"], pos, spans, 10, 6);
+const snapped = Engine.snapOutOf({ col: 2, row: 2 }, { w: 1, h: 1 }, ["w/locked"], pos, spans, 10, 6);
 assert.ok(!(snapped.col >= 2 && snapped.col <= 3 && snapped.row >= 2 && snapped.row <= 3), "snapped cell must be outside locked widget");
 assert.ok(Engine.inGrid(snapped, 10, 6, { w: 1, h: 1 }), "snapped cell must be inside grid");
 
-const free = snapOutOf({ col: 0, row: 0 }, { w: 1, h: 1 }, ["w/locked"], pos, spans, 10, 6);
+const free = Engine.snapOutOf({ col: 0, row: 0 }, { w: 1, h: 1 }, ["w/locked"], pos, spans, 10, 6);
 assert.deepStrictEqual(free, { col: 0, row: 0 }, "unoccupied target must remain unchanged");
 
-const empty = snapOutOf({ col: 2, row: 2 }, { w: 1, h: 1 }, [], pos, spans, 10, 6);
+const empty = Engine.snapOutOf({ col: 2, row: 2 }, { w: 1, h: 1 }, [], pos, spans, 10, 6);
 assert.deepStrictEqual(empty, { col: 2, row: 2 }, "empty occupiedKeys must return place unchanged");'
 }
 
@@ -145,83 +147,373 @@ test_layout_engine_safely_iterates_own_properties() {
 }
 
 test_locked_keys_helper_only_gathers_locked_widgets() {
-    assert_contains "$ICONS_SRC" 'function lockedKeys(): var' "lockedKeys helper must be defined"
+    assert_contains "$SESSION_SRC" 'function lockedKeys(): var' "lockedKeys helper must be defined"
     local locked_body
-    locked_body="$(function_body "$ICONS" lockedKeys)"
+    locked_body="$(function_body "$SESSION" lockedKeys)"
     assert_contains "$locked_body" 'isKeyLocked(key)' "lockedKeys must filter with isKeyLocked"
     local is_locked_body
-    is_locked_body="$(function_body "$ICONS" isKeyLocked)"
+    is_locked_body="$(function_body "$SESSION" isKeyLocked)"
     assert_contains "$is_locked_body" 'isWidgetKey(key) && DesktopLayout.isWidgetLocked(nameOf(key))' \
         "isKeyLocked must only consider widgets and check DesktopLayout"
 }
 
-test_snap_out_of_and_snap_out_of_locked_helpers_present() {
-    assert_contains "$ICONS_SRC" 'function snapOutOf(place: var, movingSpan: var, occupiedKeys: var, positionMap: var): var' \
-        "snapOutOf helper must be defined with required parameters"
-    assert_contains "$ICONS_SRC" 'function snapOutOfLocked(place: var, movingSpan: var): var' \
-        "snapOutOfLocked convenience helper must be defined"
-    local snap_locked_body
-    snap_locked_body="$(function_body "$ICONS" snapOutOfLocked)"
-    assert_contains "$snap_locked_body" 'snapOutOf(place, movingSpan, lockedKeys(), contextPositionsTopLevel())' \
-        "snapOutOfLocked must wire lockedKeys and contextPositionsTopLevel"
+test_land_keeps_a_widget_move_off_the_icons_under_auto_arrange() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "under auto arrange a dragged widget may not land on an icon, and a locked widget stays" '
+const out = land({
+    base: {
+        "w/a": { col: 0, row: 0, screen: "DP-1" },
+        "f/x": { col: 1, row: 0, screen: "DP-1" },
+        "w/b": { col: 3, row: 2, screen: "DP-1" }
+    },
+    keys: ["w/a"],
+    anchor: "w/a",
+    spanKey: "w/a",
+    place: { col: 1, row: 0 },
+    autoArrange: true,
+    cols: 5,
+    rows: 4,
+    spans: { "w/a": { w: 2, h: 2 }, "w/b": { w: 1, h: 1 } },
+    locked: ["w/b"],
+    lockedPositions: {
+        "w/a": { col: 0, row: 0 },
+        "f/x": { col: 1, row: 0 },
+        "w/b": { col: 3, row: 2 }
+    },
+    isWidgetKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out["w/a"], { col: 1, row: 1, screen: "DP-1" }, "the widget steps off the icon cell");
+assert.deepStrictEqual(out["w/b"], { col: 3, row: 2, screen: "DP-1" }, "the locked widget stays put");
+assert.deepStrictEqual(out["f/x"], { col: 1, row: 0, screen: "DP-1" }, "the icon is not displaced");
+assert.ok(Engine.inGrid(out["w/a"], 5, 4, { w: 2, h: 2 }), "the widget stays on the grid");'
 }
 
-test_update_drop_preview_handles_safe_place_and_immovable() {
-    local preview_body
-    preview_body="$(function_body "$ICONS" updateDropPreview)"
-    assert_contains "$preview_body" 'const widgetMove = moving.some(k => isWidgetKey(k));' \
-        "preview must detect widget moves"
-    assert_contains "$preview_body" 'if (widgetMove && DesktopLayout.autoArrange)' \
-        "preview must branch on widget drag under autoArrange"
-    assert_contains "$preview_body" 'avoidKeys = locked.filter(k => !moving.includes(k)).concat(iconKeys);' \
-        "preview must avoid locked widgets and icons, excluding moving widgets"
-    assert_contains "$preview_body" 'immovable = locked.concat(iconKeys);' \
-        "preview must mark both locked widgets and icons as immovable"
-    assert_contains "$preview_body" 'safePlace = snapOutOfLocked(plan.place, spanOf(dragAnchor));' \
-        "preview must snap drop target away from locked widgets"
-    assert_contains "$preview_body" 'Engine.planInsert(base, moving, safePlace, rows, spans, iconObstacles)' \
-        "preview under autoArrange for icons must pass iconObstacles to planInsert"
-    assert_contains "$preview_body" 'Engine.planMove(base, moving, anchor, safePlace, cols, rows, spans, immovable)' \
-        "preview for manual moves must pass immovable to planMove"
+test_land_packs_icons_around_widgets_under_auto_arrange() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "under auto arrange an icon is packed into the free cells around a widget" '
+const out = land({
+    base: {
+        "w/clock": { col: 1, row: 0, screen: "DP-1" },
+        "f/a": { col: 0, row: 0, screen: "DP-1" },
+        "f/b": { col: 0, row: 1, screen: "DP-1" }
+    },
+    keys: ["f/b"],
+    anchor: "f/b",
+    spanKey: "f/b",
+    place: { col: 1, row: 0 },
+    autoArrange: true,
+    cols: 4,
+    rows: 3,
+    spans: { "w/clock": { w: 2, h: 2 } },
+    locked: [],
+    lockedPositions: {},
+    isWidgetKey: k => k.startsWith("w/")
+});
+assert.ok(Engine.inGrid(out["f/b"], 4, 3, { w: 1, h: 1 }), "the icon stays on the grid");
+assert.ok(!(out["f/b"].col >= 1 && out["f/b"].col <= 2 && out["f/b"].row >= 0 && out["f/b"].row <= 1),
+    "the icon must not land on the widget");
+assert.strictEqual(out["f/a"].col, 0, "the other icon is packed beside it");
+assert.strictEqual(out["f/a"].row, 0);'
 }
 
-test_commit_drop_handles_safe_place_and_immovable() {
-    local commit_body
-    commit_body="$(function_body "$ICONS" commitDrop)"
-    assert_contains "$commit_body" 'const widgetMove = keys.some(k => isWidgetKey(k));' \
-        "commit must detect widget moves"
-    assert_contains "$commit_body" 'if (widgetMove && DesktopLayout.autoArrange)' \
-        "commit must branch on widget drag under autoArrange"
-    assert_contains "$commit_body" 'avoidKeys = locked.filter(k => !keys.includes(k)).concat(iconKeys);' \
-        "commit must avoid locked widgets and icons, excluding moving widgets"
-    assert_contains "$commit_body" 'immovable = locked.concat(iconKeys);' \
-        "commit must mark both locked widgets and icons as immovable"
-    assert_contains "$commit_body" 'safePlace = snapOutOfLocked(plan.place, spanOf(dragAnchor || keys[0]));' \
-        "commit must snap drop target away from locked widgets"
-    assert_contains "$commit_body" 'landed = Engine.planInsert(current, keys, safePlace, rows, spans, iconObstacles);' \
-        "commit under autoArrange for icons must pass iconObstacles to planInsert"
-    assert_contains "$commit_body" 'landed = Engine.planMove(current, keys, dragAnchor || keys[0], safePlace, cols, rows, spans, immovable);' \
-        "commit for manual moves must pass immovable to planMove"
+test_land_never_lands_an_icon_on_a_locked_widget() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a manual move keeps the locked widget and lands the icon outside its footprint" '
+const out = land({
+    base: {
+        "w/clock": { col: 1, row: 0, screen: "DP-1" },
+        "f/a": { col: 0, row: 0, screen: "DP-1" }
+    },
+    keys: ["f/a"],
+    anchor: "f/a",
+    spanKey: "f/a",
+    place: { col: 1, row: 0 },
+    autoArrange: false,
+    cols: 4,
+    rows: 3,
+    spans: { "w/clock": { w: 2, h: 2 } },
+    locked: ["w/clock"],
+    lockedPositions: {
+        "w/clock": { col: 1, row: 0 },
+        "f/a": { col: 0, row: 0 }
+    },
+    isWidgetKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out["w/clock"], { col: 1, row: 0, screen: "DP-1" }, "the locked widget does not move");
+const moved = out["f/a"];
+assert.ok(!(moved.col >= 1 && moved.col <= 2 && moved.row >= 0 && moved.row <= 1),
+    "the icon must not land inside the locked widget");
+assert.ok(Engine.inGrid(moved, 4, 3, { w: 1, h: 1 }), "the icon stays on the grid");'
 }
 
-test_arranged_preserves_widget_obstacles_in_return_value() {
-    local arranged_body
-    arranged_body="$(function_body "$ICONS" arranged)"
-    assert_contains "$arranged_body" 'const movable = key => describe(key).kind !== "widget";' \
-        "arranged must identify widgets as immovable obstacles"
-    assert_contains "$arranged_body" 'if (!movable(key))' \
-        "arranged must extract non-movable keys into obstacles"
-    assert_contains "$arranged_body" 'obstacles[key] = positions[key];' \
-        "arranged must map obstacle keys to positions"
-    assert_contains "$arranged_body" 'return Object.assign({}, obstacles, packed);' \
-        "arranged must return both obstacles and packed icons to prevent spurious layout updates"
+test_the_preview_and_the_commit_share_one_landing_plan() {
+    local preview_body commit_body
+    preview_body="$(function_body "$SESSION" updateDropPreview)"
+    commit_body="$(function_body "$SESSION" commitDrop)"
+    assert_contains "$preview_body" 'Model.land({' \
+        "the drag preview must ask the shared landing plan where the drop goes"
+    assert_contains "$commit_body" 'Model.land({' \
+        "the drop commit must ask the same landing plan, so the preview cannot drift from it"
 }
 
-test_resize_plan_passes_locked_keys_as_immovable() {
-    local resize_body
-    resize_body="$(function_body "$ICONS" resizePlan)"
-    assert_contains "$resize_body" 'Engine.planMove(current, [key], key, origin ?? current[key], cols, rows, s, lockedKeys());' \
-        "resizePlan must pass lockedKeys() as immovable to planMove"
+test_arranged_keeps_widgets_and_packs_icons_around_them() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "arranged must keep widget obstacles and pack the icons into the free cells" '
+const spec = {
+    isWidgetKey: k => k.startsWith("w/"),
+    isGroupKey: k => k.startsWith("g/"),
+    labelOf: k => k,
+    widgetOf: () => null,
+    entryOf: () => null,
+    rows: 4,
+    spans: { "w/clock": { w: 2, h: 2 } },
+    sortKey: ""
+};
+const next = arranged({
+    "w/clock": { col: 1, row: 0, screen: "DP-1" },
+    "f/a": { col: 2, row: 1, screen: "DP-1" },
+    "f/b": { col: 0, row: 0, screen: "DP-1" }
+}, ["f/c"], spec);
+assert.deepStrictEqual(next["w/clock"], { col: 1, row: 0, screen: "DP-1" }, "the widget stays where it is");
+assert.deepStrictEqual(
+    ["f/a", "f/b", "f/c"].map(k => next[k].col + "," + next[k].row).sort(),
+    ["0,0", "0,1", "0,2"],
+    "the icons pack into the free cells without landing on the widget"
+);
+assert.deepStrictEqual(Object.keys(next).sort(), ["f/a", "f/b", "f/c", "w/clock"],
+    "obstacles stay in the result so samePositions sees the whole key set");
+'
+}
+
+test_reconcile_walks_only_own_keys_of_the_layout_maps() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "reconcile must ignore keys inherited by the layout maps" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const files = Object.create({ "ghost.txt": { kind: "file" } });
+files["a.txt"] = { kind: "file" };
+const positions = Object.create({ "f/ghost.txt": { col: 2, row: 2, screen: "DP-1" } });
+positions["f/a.txt"] = { col: 1, row: 1, screen: "DP-1" };
+const groups = Object.create({ ghost: { name: "Ghost", members: ["a.txt", "b.txt"] } });
+const out = reconcile({
+    files: files, folderReady: false, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: groups, widgets: {}, positions: positions, renames: {}, placements: {},
+    autoArrange: false, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(Object.keys(out.positions).sort(), ["f/a.txt"], "inherited positions must not be copied");
+assert.deepStrictEqual(out.entriesKeys, ["f/a.txt"], "inherited files must not be listed");
+assert.deepStrictEqual(out.groups, {}, "inherited groups must not be kept");
+'
+}
+
+test_reconcile_lands_new_items_where_asked() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a wanted placement wins over the first free cell and is consumed" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "a.txt": { kind: "file" }, "b.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: {}, widgets: {},
+    positions: { "f/a.txt": { col: 2, row: 2, screen: "DP-1" } },
+    renames: {},
+    placements: { "b.txt": { col: 1, row: 1 } },
+    autoArrange: false, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out.positions, {
+    "f/a.txt": { col: 2, row: 2, screen: "DP-1" },
+    "f/b.txt": { col: 1, row: 1, screen: "DP-1" }
+});
+assert.deepStrictEqual(out.consumed, ["b.txt"], "the placement is consumed once the item lands");
+assert.deepStrictEqual(out.entriesKeys, ["f/a.txt", "f/b.txt"]);
+'
+}
+
+test_reconcile_keeps_each_screen_to_its_own_items() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a screen lists only the items assigned to it" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "a.txt": { kind: "file" }, "b.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: false, screenName: "DP-2",
+    groups: {}, widgets: {},
+    positions: {
+        "f/a.txt": { col: 1, row: 1, screen: "DP-2" },
+        "f/b.txt": { col: 0, row: 0, screen: "DP-1" }
+    },
+    renames: {}, placements: {}, autoArrange: false, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out.entriesKeys, ["f/a.txt"], "only the item owned by DP-2 is listed");
+assert.deepStrictEqual(Object.keys(out.positions), ["f/a.txt"], "the other screen keeps its position untouched");
+'
+}
+
+test_reconcile_dissolves_a_group_with_one_member() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a group left with one member hands its cell to that file" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "a.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: { g1: { name: "G", members: ["a.txt"] } }, widgets: {},
+    positions: { "g/g1": { col: 3, row: 2, screen: "DP-1" } },
+    renames: {}, placements: {}, autoArrange: false, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out.groups, {}, "a one-member group is dissolved");
+assert.strictEqual(out.groupsChanged, true, "and the store is told to drop it");
+assert.deepStrictEqual(out.positions, { "f/a.txt": { col: 3, row: 2, screen: "DP-1" } },
+    "the surviving member inherits the group cell");
+'
+}
+
+test_reconcile_follows_a_rename() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a pending rename carries the position, the group membership and then clears" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "z.txt": { kind: "file" }, "b.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: { g1: { name: "G", members: ["a.txt", "b.txt"] } }, widgets: {},
+    positions: { "g/g1": { col: 1, row: 0, screen: "DP-1" } },
+    renames: { "a.txt": "z.txt" },
+    placements: {}, autoArrange: false, cols: 4, rows: 3,
+    spans: { "g/g1": { w: 2, h: 2 } }, spec,
+    isBigKey: k => k.startsWith("w/") || k === "g/g1"
+});
+assert.deepStrictEqual(out.groups.g1.members, ["z.txt", "b.txt"], "the group follows the renamed file");
+assert.deepStrictEqual(out.renames, {}, "the rename is finished once the new name is on disk");
+assert.strictEqual(out.renamesChanged, true, "and the session is told to store that");
+assert.deepStrictEqual(out.bigKeys, ["g/g1"], "a sized group is listed as a card");
+const moved = reconcile({
+    files: { "z.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: {}, widgets: {},
+    positions: { "f/a.txt": { col: 2, row: 1, screen: "DP-1" } },
+    renames: { "a.txt": "z.txt" },
+    placements: {}, autoArrange: false, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(moved.positions, { "f/z.txt": { col: 2, row: 1, screen: "DP-1" } },
+    "a renamed icon keeps the cell the old name had");
+'
+}
+
+test_reconcile_defers_new_icons_to_auto_arrange() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "under auto arrange a new icon joins the packed order instead of taking a free cell first" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 3, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "a.txt": { kind: "file" }, "b.txt": { kind: "file" } },
+    folderReady: true, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: {}, widgets: {},
+    positions: { "f/a.txt": { col: 3, row: 2, screen: "DP-1" } },
+    renames: {}, placements: {}, autoArrange: true, cols: 4, rows: 3, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(out.positions, {
+    "f/a.txt": { col: 0, row: 0, screen: "DP-1" },
+    "f/b.txt": { col: 0, row: 1, screen: "DP-1" }
+}, "both icons are packed from the start of the grid");
+'
+}
+
+test_reconcile_while_listing_waits_leaves_other_screens_alone() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a reconcile before the folder is ready must not take another screen\x27s positions" '
+const spec = { isWidgetKey: k => k.startsWith("w/"), isGroupKey: k => k.startsWith("g/"), labelOf: k => k,
+    widgetOf: () => null, entryOf: () => null, rows: 4, spans: {}, sortKey: "" };
+const out = reconcile({
+    files: { "a.txt": { kind: "file" } },
+    folderReady: false, iconsEnabled: true, isPrimaryScreen: true, screenName: "DP-1",
+    groups: {}, widgets: {},
+    positions: {
+        "f/a.txt": { col: 0, row: 0, screen: "DP-1" },
+        "f/b.txt": { col: 1, row: 0, screen: "DP-2" }
+    },
+    renames: {}, placements: {}, autoArrange: true, cols: 4, rows: 4, spans: {}, spec,
+    isBigKey: k => k.startsWith("w/")
+});
+assert.deepStrictEqual(Object.keys(out.positions), ["f/a.txt"],
+    "DP-2\x27s position is not carried into DP-1\x27s result");
+'
+}
+
+test_applying_a_screen_result_prunes_only_that_screen() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "the shared map loses this screen\x27s removed keys and keeps every other screen\x27s keys" '
+const merged = applyScreen({
+    "f/keep.txt": { col: 1, row: 0, screen: "DP-1" },
+    "f/deleted.txt": { col: 0, row: 0, screen: "DP-1" },
+    "f/other.txt": { col: 2, row: 2, screen: "DP-2" },
+    "f/legacy.txt": { col: 3, row: 1 }
+}, "DP-1", true, {
+    "f/keep.txt": { col: 1, row: 1, screen: "DP-1" },
+    "f/new.txt": { col: 0, row: 0, screen: "DP-1" }
+});
+assert.deepStrictEqual(Object.keys(merged).sort(), ["f/keep.txt", "f/new.txt", "f/other.txt"],
+    "a deleted key and a legacy primary key dropped by recycle are removed, DP-2 stays");
+assert.deepStrictEqual(merged["f/keep.txt"], { col: 1, row: 1, screen: "DP-1" },
+    "the reconciled position replaces the old one");
+'
+}
+
+test_first_free_stays_inside_the_columns_it_is_given() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_engine_js "a bounded firstFree must report an overflow instead of a cell stretching past the grid" '
+const occ = {};
+Engine.markRect(occ, { col: 0, row: 0 }, { w: 2, h: 1 }, "a");
+Engine.markRect(occ, { col: 0, row: 1 }, { w: 2, h: 1 }, "b");
+const pos = Engine.firstFree(occ, 3, 2, { w: 2, h: 1 });
+assert.deepStrictEqual(pos, { col: 3, row: 0 },
+    "a two-column item that cannot fit reports overflow rather than starting at column 2 and spilling past column 3");
+'
+}
+
+test_resize_plan_keeps_locked_widgets_still() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "a resize must not displace a locked widget" '
+const spec = { autoArrange: false, isWidgetKey: k => k.startsWith("w/"), lockedKeys: ["w/locked"], rows: 4 };
+const current = { "w/locked": { col: 0, row: 0 }, "f/mover": { col: 2, row: 0 } };
+const spans = { "w/locked": { w: 2, h: 2 }, "f/mover": { w: 1, h: 1 } };
+const out = resizePlan(current, "f/mover", spans, { col: 0, row: 0 }, 4, spec);
+assert.deepStrictEqual(out["w/locked"], { col: 0, row: 0 }, "the locked widget keeps its cell");
+assert.deepStrictEqual(out["f/mover"], { col: 0, row: 0 }, "the resized card lands where it was dragged");
+'
+}
+
+test_resize_plan_leaves_the_other_layer_alone_under_auto_arrange() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_model_js "under auto arrange a resize must not re-pack the other layer" '
+const spec = { autoArrange: true, isWidgetKey: k => k.startsWith("w/"), lockedKeys: [], rows: 4 };
+const widget = { col: 0, row: 0 };
+const icon = { col: 2, row: 1 };
+const current = {
+    "w/widget": widget,
+    "f/a": icon,
+    "f/b": { col: 3, row: 3 }
+};
+const spans = { "w/widget": { w: 2, h: 2 }, "f/a": { w: 1, h: 1 }, "f/b": { w: 1, h: 1 } };
+
+const widgetResize = resizePlan(current, "w/widget", spans, { col: 0, row: 0 }, 4, spec);
+assert.deepStrictEqual(widgetResize["f/a"], icon, "resizing a widget leaves the icons where they are");
+assert.deepStrictEqual(widgetResize["f/b"], { col: 3, row: 3 }, "and the other icon too");
+assert.deepStrictEqual(widgetResize["w/widget"], widget, "the widget keeps the cell it was resized in");
+
+const iconResize = resizePlan(current, "f/a", spans, { col: 2, row: 1 }, 4, spec);
+assert.deepStrictEqual(Object.keys(iconResize).sort(), ["f/a", "f/b"], "only the icons are re-packed");
+for (const key of Object.keys(iconResize)) {
+    const cell = iconResize[key];
+    assert.ok(!(cell.col < 2 && cell.row < 2), key + " is packed under the widget");
+}
+'
 }
 
 test_desktop_grid_is_aligned_to_margin_and_margin_is_halved() {
@@ -271,4 +563,60 @@ for (const [w, h, s] of [[1695, 1130, 64], [2560, 1440, 64], [3440, 1440, 64], [
 }
 '
 }
+test_refit_keeps_saved_positions_and_preserves_locked_widgets() {
+    local refit_body
+    refit_body="$(function_body "$SESSION" refit)"
+    assert_not_contains "$refit_body" 'DesktopLayout.setPositions' \
+        "refit must not destructively overwrite saved DesktopLayout.positions on resolution change"
+    assert_contains "$refit_body" 'Engine.fitIntoGrid(current, cols, rows, spans, lockedKeys())' \
+        "refit must pass lockedKeys() so locked widgets are preserved"
+    assert_contains "$refit_body" 'fittedPositions = samePositions(next, current) ? null : next;' \
+        "refit must store temporary fits separately and clear them when returning to the original grid"
+    assert_contains "$SESSION_SRC" 'readonly property var displayPositions: previewPositions ?? fittedPositions ?? DesktopLayout.positions' \
+        "displayPositions must fall back from previewPositions to fittedPositions to canonical DesktopLayout.positions"
+    assert_contains "$SESSION_SRC" 'Engine.occupantAt(visiblePositionsTopLevel()' \
+        "cellOccupant must hit-test fitted visual positions when active"
+    assert_contains "$ICONS_SRC" 'Engine.keysInRect(session.visiblePositionsTopLevel()' \
+        "marquee selection must hit-test fitted visual positions when active"
+    assert_contains "$ENGINE_SRC" 'markRect(occ, clampToGrid(p, cols, rows, s), s, key);' \
+        "out-of-bounds locked widgets must reserve their clamped visible cells in keepAndPlace"
+
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_engine_js "fitIntoGrid must keep locked widgets at their saved positions and restore cleanly" '
+const positions = {
+    "w/locked_in": { col: 6, row: 1 },
+    "w/locked_out": { col: 18, row: 0 },
+    "f/free": { col: 15, row: 0 }
+};
+const spans = {
+    "w/locked_in": { w: 2, h: 2 },
+    "w/locked_out": { w: 2, h: 2 },
+    "f/free": { w: 1, h: 1 }
+};
+const fitted = Engine.fitIntoGrid(positions, 10, 6, spans, ["w/locked_in", "w/locked_out"]);
+assert.strictEqual(fitted["w/locked_in"].col, 6, "in-bounds locked widget must not move");
+assert.strictEqual(fitted["w/locked_in"].row, 1, "in-bounds locked widget must not move");
+assert.strictEqual(fitted["w/locked_out"].col, 18, "out-of-bounds locked widget keeps its saved col");
+assert.strictEqual(fitted["w/locked_out"].row, 0, "out-of-bounds locked widget keeps its saved row");
+assert.ok(Engine.inGrid(fitted["f/free"], 10, 6, { w: 1, h: 1 }), "unlocked item fits inside smaller grid");
+const fp = fitted["f/free"];
+assert.ok(!(fp.col >= 8 && fp.col <= 9 && fp.row >= 0 && fp.row <= 1),
+    "unlocked item must not overlap clamped out-of-bounds locked widget at (8,0,2x2)");
+const restored = Engine.fitIntoGrid(positions, 20, 10, spans, ["w/locked_in", "w/locked_out"]);
+assert.deepStrictEqual(restored["w/locked_in"], { col: 6, row: 1 });
+assert.deepStrictEqual(restored["w/locked_out"], { col: 18, row: 0 });
+assert.deepStrictEqual(restored["f/free"], { col: 15, row: 0 });'
+}
+
+test_grid_margins_reserve_pinned_sidebar_from_exclusions() {
+    assert_contains "$ICONS_SRC" 'readonly property var screenExclusions: Visibilities.exclusionsFor(root.screenData)' \
+        "DesktopIcons must reuse Visibilities.exclusionsFor as the single source of truth for sidebar reservation"
+    assert_contains "$ICONS_SRC" 'readonly property int sidebarZone: screenExclusions?.reserveSidebar ? Math.round(screenExclusions.sidebarWidth) : 0' \
+        "sidebarZone must come from screenExclusions.reserveSidebar and sidebarWidth"
+    assert_contains "$ICONS_SRC" 'readonly property int marginLeft: baseMargin + (barPosition === "left" ? barZone : 0) + (barPosition === "right" ? sidebarZone : 0)' \
+        "marginLeft must reserve sidebarZone when the bar is on the right"
+    assert_contains "$ICONS_SRC" 'readonly property int marginRight: baseMargin + (barPosition === "right" ? barZone : 0) + (barPosition !== "right" ? sidebarZone : 0)' \
+        "marginRight must reserve sidebarZone when the bar is not on the right"
+}
+
 run_tests

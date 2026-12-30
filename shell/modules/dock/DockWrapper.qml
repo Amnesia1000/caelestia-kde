@@ -7,6 +7,7 @@ import Quickshell.Wayland
 import Quickshell.Widgets
 import Caelestia
 import Caelestia.Config
+import Caelestia.Port
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -33,15 +34,7 @@ Item {
     readonly property real itemSize: Math.max(24, Config.dockPanel.size)
     readonly property real iconSize: Math.min(root.itemSize, Math.max(12, Config.dockPanel.iconSize))
     readonly property bool hasLauncher: Config.dockPanel.showLauncherIcon
-    readonly property int itemCount: DockManager.dock(root.screen.name, "dockPanel").count + (hasLauncher ? 1 : 0)
-    readonly property real computedContentSpan: {
-        if (itemCount <= 0)
-            return 0;
-        const listSpan = listView ? (root.isHorizontal ? listView.contentWidth : listView.contentHeight) : 0;
-        if (listSpan > 0)
-            return listSpan + (root.hasLauncher ? (root.itemSize + root.spacing) : 0);
-        return itemCount * root.itemSize + (itemCount - 1) * root.spacing;
-    }
+    readonly property real computedContentSpan: dockList ? dockList.contentSpan : 0
     readonly property int contentThickness: root.itemSize + root.padding * 2
     readonly property int islandMargin: isIsland ? Config.dockPanel.floatingMargin : 0
     readonly property bool dodgeEnabled: Config.dockPanel.dodgeWindows && !Config.dockPanel.persistent && !disabled
@@ -57,16 +50,16 @@ Item {
             return Qt.rect(ox, oy, totalDepth, screen.height);
         return Qt.rect(ox + screen.width - totalDepth, oy, totalDepth, screen.height);
     }
-    readonly property var _dodgeWatchWindowList: (true) ? Kwin.windowList : null
-    readonly property var _dodgeWatchActiveWindow: (true) ? Kwin.activeWindow : null
-    readonly property int _dodgeWatchActiveId: (true) ? Kwin.activeWsId : -1
-    readonly property var _dodgeWatchActiveByOutput: (true) ? Kwin.activeByOutput : null
+    readonly property var _dodgeWatchWindowList: (true) ? DesktopPort.windows.windowList : null
+    readonly property var _dodgeWatchActiveWindow: (true) ? DesktopPort.windows.activeWindow : null
+    readonly property int _dodgeWatchActiveId: (true) ? DesktopPort.workspaces.activeId : -1
+    readonly property var _dodgeWatchActiveByOutput: (true) ? DesktopPort.workspaces.activeByOutput : null
     readonly property bool dodging: {
         void _dodgeWatchWindowList;
         void _dodgeWatchActiveWindow;
         void _dodgeWatchActiveId;
         void _dodgeWatchActiveByOutput;
-        return dodgeEnabled && Kwin.hasWindowOverlapping(screen.name, dodgeRect.x, dodgeRect.y, dodgeRect.width, dodgeRect.height, Config.dockPanel.dodgeFocusedOnly);
+        return dodgeEnabled && DesktopPort.windows.hasWindowOverlapping(screen.name, dodgeRect.x, dodgeRect.y, dodgeRect.width, dodgeRect.height, Config.dockPanel.dodgeFocusedOnly);
     }
 
     readonly property bool keptOpen: (Config.dockPanel.persistent || dodgeEnabled) && !dodging
@@ -97,96 +90,8 @@ Item {
     readonly property int clampedWidth: isHorizontal ? clampedLength : clampedThickness
     readonly property int clampedHeight: isHorizontal ? clampedThickness : clampedLength
 
-    function schedulePublishMinimizeGeometry(): void {
-        if (!DockManager._shown("dockPanel") || DockManager.dock(root.screen.name, "dockPanel").count <= 0)
-            return;
-        Qt.callLater(root.publishMinimizeGeometry);
-    }
-
-    function publishMinimizeGeometry(): void {
-        const win = QsWindow.window;
-        if (!win || listView.width <= 0 || listView.height <= 0)
-            return;
-
-        const origin = listView.mapToItem(null, 0, 0);
-        DockManager.publishMinimizeGeometries(
-            root.screen.name,
-            root,
-            win,
-            root.isHorizontal,
-            origin.x,
-            origin.y,
-            root.itemSize,
-            root.spacing,
-            root.isHorizontal ? listView.width : listView.height,
-            root.isHorizontal ? listView.contentX : listView.contentY,
-            root.position,
-            "dockPanel"
-        );
-    }
-
-    function scrollByWheel(angleDelta: point, pixelDelta: point): void {
-        if (DockManager.reordering) return;
-
-        const isH = root.isHorizontal;
-        const fullSpan = Math.max(isH ? listView.contentWidth : listView.contentHeight, root.computedContentSpan);
-        const viewSpan = isH ? listView.width : listView.height;
-        const maxScroll = Math.max(0, fullSpan - viewSpan);
-        if (maxScroll <= 0) return;
-
-        const rawDelta = isH
-            ? (Math.abs(angleDelta.x) > Math.abs(angleDelta.y) ? angleDelta.x : angleDelta.y)
-            : (Math.abs(angleDelta.y) > Math.abs(angleDelta.x) ? angleDelta.y : angleDelta.x);
-
-        const rawPixel = isH
-            ? (Math.abs(pixelDelta.x) > Math.abs(pixelDelta.y) ? pixelDelta.x : pixelDelta.y)
-            : (Math.abs(pixelDelta.y) > Math.abs(pixelDelta.x) ? pixelDelta.y : pixelDelta.x);
-
-        if (rawPixel !== 0) {
-            scrollAnim.stop();
-            const current = isH ? listView.contentX : listView.contentY;
-            const target = Math.max(0, Math.min(maxScroll, current - rawPixel));
-            if (isH) listView.contentX = target;
-            else listView.contentY = target;
-            root.publishMinimizeGeometry();
-            return;
-        }
-
-        if (rawDelta === 0) return;
-
-        const step = root.itemSize + root.spacing;
-        const scrollAmount = -(rawDelta / 120) * step;
-
-        const current = scrollAnim.running ? scrollAnim.to : (isH ? listView.contentX : listView.contentY);
-        const target = Math.max(0, Math.min(maxScroll, current + scrollAmount));
-
-        scrollAnim.stop();
-        scrollAnim.from = isH ? listView.contentX : listView.contentY;
-        scrollAnim.to = target;
-        scrollAnim.start();
-    }
-
-    function clampScroll(): void {
-        const isH = root.isHorizontal;
-        const fullSpan = Math.max(isH ? listView.contentWidth : listView.contentHeight, root.computedContentSpan);
-        const viewSpan = isH ? listView.width : listView.height;
-        const maxScroll = Math.max(0, fullSpan - viewSpan);
-        if (isH) {
-            if (listView.contentX > maxScroll)
-                listView.contentX = maxScroll;
-        } else {
-            if (listView.contentY > maxScroll)
-                listView.contentY = maxScroll;
-        }
-    }
-
-    onXChanged: root.schedulePublishMinimizeGeometry()
-    onYChanged: root.schedulePublishMinimizeGeometry()
-    onPositionChanged: root.schedulePublishMinimizeGeometry()
-    onItemSizeChanged: root.schedulePublishMinimizeGeometry()
-    onSpacingChanged: root.schedulePublishMinimizeGeometry()
-    onHasLauncherChanged: root.schedulePublishMinimizeGeometry()
-    Component.onCompleted: root.schedulePublishMinimizeGeometry()
+    onXChanged: dockList.schedulePublishMinimizeGeometry()
+    onYChanged: dockList.schedulePublishMinimizeGeometry()
 
     onPointerInReachChanged: {
         if (pointerInReach) {
@@ -408,22 +313,7 @@ Item {
                     orientation: Qt.Vertical | Qt.Horizontal
 
                     onWheel: event => {
-                        root.scrollByWheel(event.angleDelta, event.pixelDelta);
-                    }
-                }
-
-                NumberAnimation {
-                    id: scrollAnim
-
-                    target: listView
-                    property: root.isHorizontal ? "contentX" : "contentY"
-                    duration: Tokens.anim.durations.expressiveFastSpatial
-                    easing: Tokens.anim.expressiveFastSpatial
-
-                    onRunningChanged: {
-                        if (!running) {
-                            root.publishMinimizeGeometry();
-                        }
+                        dockList.scrollByWheel(event.angleDelta, event.pixelDelta);
                     }
                 }
 
@@ -438,172 +328,34 @@ Item {
                     y: root.isHorizontal ? (root.position === "top" ? 0 : -crossMargin) : mainY
                     width: root.isHorizontal ? (parent.width - mainX) : (parent.width + crossMargin)
                     height: root.isHorizontal ? (parent.height + crossMargin) : (parent.height - mainY)
-                    clip: listView.interactive
+                    clip: dockList.interactive
 
-                    ListView {
-                        id: listView
+                    DockListView {
+                        id: dockList
 
                         x: root.isHorizontal ? 0 : (root.position === "left" ? 0 : listClip.crossMargin)
                         y: root.isHorizontal ? (root.position === "top" ? 0 : listClip.crossMargin) : 0
                         width: root.isHorizontal ? listClip.width : innerArea.width
                         height: root.isHorizontal ? innerArea.height : listClip.height
-                        orientation: root.isHorizontal ? ListView.Horizontal : ListView.Vertical
+
+                        screenName: root.screen.name
+                        source: "dockPanel"
+                        configNode: Config.dockPanel
+                        itemSize: root.itemSize
+                        iconSize: root.iconSize
                         spacing: root.spacing
-                        interactive: root.isHorizontal ? contentWidth > width + 1 : contentHeight > height + 1
-                        clip: false
-
-                        onXChanged: root.schedulePublishMinimizeGeometry()
-                        onYChanged: root.schedulePublishMinimizeGeometry()
-                        onContentXChanged: root.schedulePublishMinimizeGeometry()
-                        onContentYChanged: root.schedulePublishMinimizeGeometry()
-                        onContentWidthChanged: {
-                            root.clampScroll();
-                            root.schedulePublishMinimizeGeometry();
-                        }
-                        onWidthChanged: {
-                            root.clampScroll();
-                            root.schedulePublishMinimizeGeometry();
-                        }
-                        onContentHeightChanged: {
-                            root.clampScroll();
-                            root.schedulePublishMinimizeGeometry();
-                        }
-                        onHeightChanged: {
-                            root.clampScroll();
-                            root.schedulePublishMinimizeGeometry();
-                        }
-
-                        add: Transition {
-                            Anim {
-                                property: "scale"
-                                from: 0.9
-                                to: 1
-                                type: Anim.FastSpatial
-                            }
-                        }
-                        remove: Transition {
-                            Anim {
-                                property: "scale"
-                                from: 1
-                                to: 0.9
-                                type: Anim.FastEffects
-                            }
-                        }
-                        move: Transition {
-                            Anim {
-                                properties: "x,y"
-                                type: Anim.FastSpatial
-                            }
-                        }
-                        moveDisplaced: Transition {
-                            Anim {
-                                properties: "x,y"
-                                type: Anim.FastSpatial
-                            }
-                        }
-
-                        model: DelegateModel {
-                            id: visualModel
-
-                            model: DockManager.dock(root.screen.name, "dockPanel").model
-                            delegate: dockDelegate
-                        }
-                    }
-
-                    StyledScrollBar {
-                        flickable: listView
-                        orientation: Qt.Horizontal
-                        size: listView.visibleArea.widthRatio
-                        position: listView.visibleArea.xPosition
-                        shouldBeActive: dockHoverTracker.hovered || listView.moving || scrollAnim.running
-                        anchors.left: listView.left
-                        anchors.right: listView.right
-                        anchors.bottom: listView.bottom
-                        anchors.bottomMargin: -2
-                        visible: root.isHorizontal && listView.contentWidth > listView.width + 1
-                    }
-
-                    StyledScrollBar {
-                        flickable: listView
-                        orientation: Qt.Vertical
-                        size: listView.visibleArea.heightRatio
-                        position: listView.visibleArea.yPosition
-                        shouldBeActive: dockHoverTracker.hovered || listView.moving || scrollAnim.running
-                        anchors.top: listView.top
-                        anchors.bottom: listView.bottom
-                        anchors.right: listView.right
-                        anchors.rightMargin: -2
-                        visible: !root.isHorizontal && listView.contentHeight > listView.height + 1
+                        position: root.position
+                        launcherVisible: root.hasLauncher
+                        launcherInGrid: false
+                        popouts: root.popouts
+                        pointerArea: hoverArea
+                        pointerActive: dockHoverTracker.hovered
+                        scrollActive: dockHoverTracker.hovered
+                        pointerPosition: dockHoverTracker.hovered ? Qt.point(dockHoverTracker.point.position.x, dockHoverTracker.point.position.y) : Qt.point(0, 0)
+                        publishEnabled: true
+                        scrollBarMargin: -2
                     }
                 }
-            }
-        }
-    }
-
-    Component {
-        id: dockDelegate
-
-        DockItem {
-            id: itemDelegate
-
-            screenName: root.screen.name
-
-            itemSize: root.itemSize
-            iconSize: root.iconSize
-            maxMagnification: Config.dockPanel.magnification ? (Config.dockPanel.maxMagnification ?? 1.0) : 1.0
-            recolourIcons: Config.dockPanel.recolourIcons
-            showBadges: Config.dockPanel.showBadges
-            indicatorStyle: Config.dockPanel.indicatorStyle
-            position: root.position
-            isHorizontal: root.isHorizontal
-            sourcePanel: "dockPanel"
-            popouts: root.popouts
-            listView: listView
-            labelMode: Config.dockPanel.labelMode
-            fixedLabelWidth: Config.dockPanel.fixedLabelWidth
-            labelWidth: Config.dockPanel.labelWidth
-            maxLabelWidth: Config.dockPanel.maxLabelWidth
-            labelSize: Config.dockPanel.labelSize
-            isHovered: {
-                if (!dockHoverTracker.hovered)
-                    return false;
-                const p = hoverArea.mapToItem(container, dockHoverTracker.point.position.x, dockHoverTracker.point.position.y);
-                const crossPos = root.isHorizontal ? p.y : p.x;
-                const crossMax = root.isHorizontal ? container.height : container.width;
-                if (crossPos < 0 || crossPos > crossMax)
-                    return false;
-                const cursorPos = root.isHorizontal ? p.x : p.y;
-                const origin = itemDelegate.mapToItem(container, 0, 0);
-                const itemStart = root.isHorizontal ? origin.x : origin.y;
-                const itemSpan = root.isHorizontal ? itemDelegate.width : itemDelegate.height;
-                const halfGap = root.spacing / 2;
-                return cursorPos >= (itemStart - halfGap) && cursorPos < (itemStart + itemSpan + halfGap);
-            }
-            magnificationScale: {
-                if (!Config.dockPanel.magnification || !dockHoverTracker.hovered)
-                    return 1.0;
-                const p = hoverArea.mapToItem(container, dockHoverTracker.point.position.x, dockHoverTracker.point.position.y);
-                const crossPos = root.isHorizontal ? p.y : p.x;
-                const crossMax = root.isHorizontal ? container.height : container.width;
-                if (crossPos < 0 || crossPos > crossMax)
-                    return 1.0;
-                const cursorPos = root.isHorizontal ? p.x : p.y;
-                const origin = itemDelegate.mapToItem(container, 0, 0);
-                const itemStart = root.isHorizontal ? origin.x : origin.y;
-                const itemSpan = root.isHorizontal ? itemDelegate.width : itemDelegate.height;
-                const itemEnd = itemStart + itemSpan;
-                let dist = 0;
-                if (cursorPos < itemStart)
-                    dist = itemStart - cursorPos;
-                else if (cursorPos > itemEnd)
-                    dist = cursorPos - itemEnd;
-                else
-                    dist = 0;
-
-                const reach = (root.itemSize + root.spacing) * 2.2;
-                if (dist >= reach) return 1.0;
-                const factor = (1.0 + Math.cos((dist / reach) * Math.PI)) / 2.0;
-                return 1.0 + (Config.dockPanel.maxMagnification - 1.0) * factor;
             }
         }
     }
@@ -623,15 +375,6 @@ Item {
             if (!root.pointerInReach && !dockHoverTracker.hovered)
                 root.revealActive = false;
         }
-    }
-
-    Connections {
-        function onMinimizeGeometriesDirty(screen: string, source: string): void {
-            if ((!screen || screen === root.screen.name) && (!source || source === "dockPanel"))
-                root.schedulePublishMinimizeGeometry();
-        }
-
-        target: DockManager
     }
 
     Connections {

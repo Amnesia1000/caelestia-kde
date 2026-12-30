@@ -25,8 +25,9 @@ Item {
 
     readonly property int padding: Tokens.padding.large
     readonly property int rounding: Tokens.rounding.extraLarge
-    readonly property bool isClipboardMode: !windowSwitcherMode && search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}clipboard `)
+    readonly property bool isClipboardMode: !standaloneMode && search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}clipboard `)
     readonly property int footerSpacing: Tokens.spacing.small
+    readonly property int searchEdgeMargin: searchWrapper.collapsed ? 0 : (root.standaloneMode ? root.padding : CUtils.clamp(root.padding - Config.border.thickness, 0, root.padding))
 
     readonly property string userName: {
         const user = Quickshell.env("USER") || qsTr("there");
@@ -36,17 +37,19 @@ Item {
     // half takes room inside the panel. The drawers window paints the circle
     // above the launcher and joins it to the card through the blob group.
     readonly property int avatarSize: Math.round(Tokens.sizes.launcher.browseTileHeight * 1.3)
-    readonly property int headerHeight: root.modernStyle && !root.windowSwitcherMode ? Math.round(root.avatarSize / 2 - 6) : 0
+    readonly property int headerHeight: root.modernStyle && !root.standaloneMode ? Math.round(root.avatarSize / 2 - 6) : 0
     readonly property bool isBrowsing: list.showAppsBrowser
     readonly property bool windowSwitcherMode: list.showWindowSwitcher
-    // Classic keeps the launcher as it shipped (session row under the search
-    // field); Modern is the profile picture header with the corner actions.
+    readonly property bool standaloneWallpaperMode: Visibilities.wallpaperStandalone && Visibilities.launcherScreen === root.visibilities
+    readonly property bool standaloneMode: root.windowSwitcherMode || root.standaloneWallpaperMode
+    // Classic keeps the compact launcher; Modern adds the profile picture header
+    // and corner actions.
     readonly property bool modernStyle: Style.launcherStyle === "modern"
-    readonly property bool topAnchored: root.modernStyle && root.panels?.launcher?.vAnchor === "top"
+    readonly property bool topAnchored: root.modernStyle && !root.standaloneMode && (root.panels?.launcher?.avatarAtBottom ?? root.panels?.launcher?.vAnchor === "top")
     // The drawers window reads this to draw the circle behind the avatar. The
-    // greeting and the profile picture are part of modern Launcher style, so they stay out of the
-    // window switcher.
-    readonly property bool showAvatar: root.modernStyle && !root.windowSwitcherMode
+    // greeting and the profile picture are part of modern Launcher style, so they stay out of
+    // standalone switchers.
+    readonly property bool showAvatar: root.modernStyle && !root.standaloneMode
 
     function clearClipboardHistory(): void {
         Clipboard.clearHistory();
@@ -55,6 +58,8 @@ Item {
     function searchTextForMode(mode: string): string {
         if (mode === "windows" && Windows.showing)
             return Windows.searchText;
+        if (mode === "wallpaper" && Visibilities.launcherStandalone)
+            return "";
         return mode ? `${GlobalConfig.launcher.actionPrefix}${mode} ` : "";
     }
 
@@ -108,7 +113,7 @@ Item {
     enabled: root.visibilities.launcher
 
     implicitWidth: listWrapper.width + padding * 2
-    implicitHeight: listWrapper.height + sessionFooter.height + searchWrapper.height + (root.topAnchored ? listWrapper.anchors.topMargin : listWrapper.anchors.bottomMargin) + (root.topAnchored ? sessionFooter.anchors.topMargin : sessionFooter.anchors.bottomMargin) + (root.topAnchored ? searchWrapper.anchors.topMargin : searchWrapper.anchors.bottomMargin) + root.headerHeight
+    implicitHeight: listWrapper.height + searchWrapper.height + (root.standaloneMode ? root.padding : root.footerSpacing) + root.searchEdgeMargin + root.headerHeight
 
     Connections {
         function onClearHistoryFinished(success: bool): void {
@@ -130,9 +135,9 @@ Item {
         implicitHeight: list.implicitHeight + root.padding
 
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: root.modernStyle ? searchWrapper.top : sessionFooter.top
-        anchors.topMargin: root.topAnchored ? (root.windowSwitcherMode ? root.padding : root.footerSpacing) : 0
-        anchors.bottomMargin: root.topAnchored ? 0 : (root.windowSwitcherMode ? root.padding : root.footerSpacing)
+        anchors.bottom: searchWrapper.top
+        anchors.topMargin: root.topAnchored ? (root.standaloneMode ? root.padding : root.footerSpacing) : 0
+        anchors.bottomMargin: root.topAnchored ? 0 : (root.standaloneMode ? root.padding : root.footerSpacing)
 
         ContentList {
             id: list
@@ -141,7 +146,7 @@ Item {
             visibilities: root.visibilities
             panels: root.panels
             maxWidth: root.maxWidth - root.padding * 2
-            maxHeight: root.maxHeight - searchWrapper.implicitHeight - root.padding * 2 - (root.modernStyle ? root.headerHeight + root.footerSpacing : sessionFooter.implicitHeight + (sessionFooter.visible ? root.footerSpacing * 2 : root.footerSpacing))
+            maxHeight: root.maxHeight - searchWrapper.implicitHeight - root.padding * 2 - (root.modernStyle ? root.headerHeight + root.footerSpacing : root.footerSpacing)
             search: search
             padding: root.padding
             rounding: root.rounding
@@ -156,7 +161,7 @@ Item {
 
         property int ring: 2
 
-        visible: root.modernStyle && !root.windowSwitcherMode
+        visible: root.modernStyle && !root.standaloneMode
         anchors.horizontalCenter: parent.horizontalCenter
         y: root.topAnchored ? (root.height - 4 + (4 - root.avatarSize / 2) * (panels.launcher?.avatarOpenScale ?? (root.modernStyle ? 1 : 0))) : (4 - (root.avatarSize / 2 + 4) * (panels.launcher?.avatarOpenScale ?? (root.modernStyle ? 1 : 0)))
         opacity: panels.launcher?.avatarOpenScale ?? (root.modernStyle ? 1 : 0)
@@ -191,7 +196,9 @@ Item {
                     id: face
 
                     anchors.fill: parent
-                    path: (avatar.visible && root.visible) ? (Style.avatarPath !== "" ? Style.avatarPath : `${Paths.home}/.face`) : ""
+                    cache: false
+                    path: (avatar.visible && root.visible) ? (Style.avatarPath !== "" ? Style.avatarPath : UserAvatar.path) : ""
+                    revision: Style.avatarPath !== "" ? 0 : UserAvatar.revision
                 }
 
                 Loader {
@@ -223,78 +230,10 @@ Item {
         }
     }
 
-    StyledRect {
-        id: sessionFooter
-
-        visible: !root.modernStyle && Config.launcher.showPowerMenu && !list.showWindowSwitcher
-
-        color: Colours.layer(Colours.palette.m3surfaceContainerLow, 2)
-        radius: Tokens.rounding.extraLarge
-
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: searchWrapper.top
-        anchors.topMargin: root.topAnchored ? (visible ? root.footerSpacing : 0) : 0
-        anchors.bottomMargin: root.topAnchored ? 0 : (visible ? root.footerSpacing : 0)
-        anchors.leftMargin: root.padding
-        anchors.rightMargin: root.padding
-
-        implicitHeight: visible ? (footerLayout.implicitHeight + Tokens.padding.medium * 2) : 0
-
-        ColumnLayout {
-            id: footerLayout
-
-            anchors.fill: parent
-            anchors.margins: Tokens.padding.medium
-            spacing: Tokens.spacing.small
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: Tokens.spacing.small
-
-                IconTextButton {
-                    Layout.fillWidth: true
-                    type: TextButton.Tonal
-                    icon: "logout"
-                    text: qsTr("Log Out")
-                    onClicked: root.triggerSessionCommand(Config.session.commands.logout)
-                }
-
-                IconTextButton {
-                    Layout.fillWidth: true
-                    type: TextButton.Tonal
-                    icon: "bedtime"
-                    text: qsTr("Sleep")
-                    onClicked: root.triggerSessionCommand(Config.session.commands.sleep)
-                }
-
-                IconTextButton {
-                    Layout.fillWidth: true
-                    type: TextButton.Tonal
-                    icon: "restart_alt"
-                    text: qsTr("Restart")
-                    inactiveColour: Colours.palette.m3secondaryContainer
-                    inactiveOnColour: Colours.palette.m3onSecondaryContainer
-                    onClicked: root.triggerSessionCommand(Config.session.commands.reboot)
-                }
-
-                IconTextButton {
-                    Layout.fillWidth: true
-                    type: TextButton.Tonal
-                    icon: "power_settings_new"
-                    text: qsTr("Shut Down")
-                    inactiveColour: Colours.palette.m3errorContainer
-                    inactiveOnColour: Colours.palette.m3onErrorContainer
-                    onClicked: root.triggerSessionCommand(Config.session.commands.shutdown)
-                }
-            }
-        }
-    }
-
     StyledText {
         id: greeting
 
-        visible: root.modernStyle && !root.windowSwitcherMode
+        visible: root.modernStyle && !root.standaloneMode
         anchors.left: parent.left
         anchors.leftMargin: root.padding * 2 + Tokens.padding.medium
         anchors.verticalCenter: headerActions.verticalCenter
@@ -323,17 +262,6 @@ Item {
             icon: list.currentList?.sortMode === "alpha" ? "sort_by_alpha" : "trending_up"
 
             onClicked: sortMenu.expanded = !sortMenu.expanded
-        }
-
-        IconButton {
-            id: powerBtn
-
-            visible: root.modernStyle && Config.launcher.showPowerMenu && !list.showWindowSwitcher
-            isRound: true
-            type: IconButton.Tonal
-            icon: "power_settings_new"
-
-            onClicked: powerMenu.expanded = !powerMenu.expanded
         }
     }
 
@@ -377,8 +305,8 @@ Item {
         attachTo: powerBtn
         attachSideX: Menu.Right
         thisSideX: Menu.Right
-        attachSideY: root.topAnchored ? Menu.Top : Menu.Bottom
-        thisSideY: root.topAnchored ? Menu.Bottom : Menu.Top
+        attachSideY: root.topAnchored ? Menu.Bottom : Menu.Top
+        thisSideY: root.topAnchored ? Menu.Top : Menu.Bottom
         marginY: Tokens.spacing.extraSmall
 
         items: [
@@ -434,8 +362,8 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: root.padding
-        anchors.topMargin: root.topAnchored ? (root.windowSwitcherMode ? 0 : CUtils.clamp(root.padding - Config.border.thickness, 0, root.padding)) : root.padding
-        anchors.bottomMargin: root.topAnchored ? root.padding : (root.windowSwitcherMode ? 0 : CUtils.clamp(root.padding - Config.border.thickness, 0, root.padding))
+        anchors.topMargin: root.topAnchored ? root.searchEdgeMargin : root.padding
+        anchors.bottomMargin: root.topAnchored ? root.padding : root.searchEdgeMargin
 
         states: [
             State {
@@ -448,13 +376,8 @@ Item {
                     anchors.bottom: undefined
                 }
                 AnchorChanges {
-                    target: sessionFooter
-                    anchors.top: searchWrapper.bottom
-                    anchors.bottom: undefined
-                }
-                AnchorChanges {
                     target: listWrapper
-                    anchors.top: root.modernStyle ? searchWrapper.bottom : sessionFooter.bottom
+                    anchors.top: searchWrapper.bottom
                     anchors.bottom: undefined
                 }
                 AnchorChanges {
@@ -466,7 +389,7 @@ Item {
         ]
 
         opacity: collapsed ? 0 : 1
-        implicitHeight: collapsed ? 0 : Math.max(searchIcon.implicitHeight, search.implicitHeight, clearClipboardIcon.implicitHeight, clearIcon.implicitHeight, commandsBtn.implicitHeight)
+        implicitHeight: collapsed ? 0 : Math.max(searchIcon.implicitHeight, search.implicitHeight, clearClipboardIcon.implicitHeight, clearIcon.implicitHeight, powerBtn.implicitHeight, commandsBtn.implicitHeight)
 
         MaterialIcon {
             id: searchIcon
@@ -491,7 +414,7 @@ Item {
             bottomPadding: Tokens.padding.medium
 
             readOnly: root.windowSwitcherMode && !GlobalConfig.tabSwitch.searchEnabled
-            placeholderText: root.windowSwitcherMode ? qsTr("Search windows") : qsTr("Type \"%1\" for commands").arg(GlobalConfig.launcher.actionPrefix)
+            placeholderText: root.windowSwitcherMode ? qsTr("Search windows") : (root.standaloneWallpaperMode ? qsTr("Search wallpapers") : qsTr("Type \"%1\" for commands").arg(GlobalConfig.launcher.actionPrefix))
 
             onAccepted: {
                 if (root.windowSwitcherMode) {
@@ -601,6 +524,8 @@ Item {
                     Windows.setSearch(text);
                     return;
                 }
+                if (root.standaloneWallpaperMode)
+                    return;
 
                 const mode = Visibilities.modeForText(text);
                 if (mode === "windows") {
@@ -647,6 +572,7 @@ Item {
                         search.forceActiveFocus();
                         keyboardRetry.restart();
                     } else {
+                        powerMenu.expanded = false;
                         Wallpapers.stopPreview();
                     }
                 }
@@ -733,7 +659,7 @@ Item {
             id: clearIcon
 
             anchors.verticalCenter: parent.verticalCenter
-            anchors.right: commandsBtn.left
+            anchors.right: powerBtn.left
             anchors.rightMargin: search.text ? Tokens.spacing.small : 0
 
             width: search.text ? implicitWidth : 0
@@ -769,23 +695,30 @@ Item {
             }
         }
 
-        IconButton {
+        SearchBarButton {
+            id: powerBtn
+
+            visible: Config.launcher.showPowerMenu && !root.standaloneMode
+            icon: "power_settings_new"
+            checked: powerMenu.expanded
+            Accessible.name: qsTr("Power menu")
+
+            anchors.right: commandsBtn.visible ? commandsBtn.left : parent.right
+            anchors.rightMargin: commandsBtn.visible ? (visible ? Tokens.spacing.extraSmall : 0) : root.padding
+
+            onVisibleChanged: if (!visible) powerMenu.expanded = false
+            onClicked: powerMenu.expanded = !powerMenu.expanded
+        }
+
+        SearchBarButton {
             id: commandsBtn
 
-            visible: !root.windowSwitcherMode
-            width: visible ? implicitWidth : 0
-            isToggle: true
-            type: IconButton.Text
-            implicitWidth: 32
-            implicitHeight: 32
-            radius: Tokens.rounding.full
-            radiusMorph: false
+            visible: !root.standaloneMode
             icon: "menu"
+            checked: search.text.startsWith(GlobalConfig.launcher.actionPrefix)
 
-            anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
             anchors.rightMargin: root.padding
-            checked: search.text.startsWith(GlobalConfig.launcher.actionPrefix)
 
             onClicked: {
                 if (search.text.startsWith(GlobalConfig.launcher.actionPrefix)) {
@@ -850,5 +783,16 @@ Item {
             radius: Tokens.rounding.large
             color: Colours.palette.m3surfaceContainer
         }
+    }
+
+    component SearchBarButton: IconButton {
+        width: visible ? implicitWidth : 0
+        isToggle: true
+        type: IconButton.Text
+        implicitWidth: 32
+        implicitHeight: 32
+        radius: Tokens.rounding.full
+        radiusMorph: false
+        anchors.verticalCenter: parent.verticalCenter
     }
 }

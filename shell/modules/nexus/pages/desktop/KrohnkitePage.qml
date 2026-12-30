@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Caelestia
 import Caelestia.Config
+import Caelestia.Port
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -156,7 +157,7 @@ PageBase {
                 let layoutName = root.layoutValues[root.layoutItems.indexOf(item)];
                 GlobalConfig.general.krohnkiteLastLayout = layoutName;
                 GlobalConfig.save();
-                Quickshell.execDetached(["qdbus6", "org.kde.kglobalaccel", "/component/kwin", "org.kde.kglobalaccel.Component.invokeShortcut", "Krohnkite" + layoutName + "Layout"]);
+                DesktopPort.shortcuts.activate("Krohnkite" + layoutName + "Layout");
             }
         }
 
@@ -173,17 +174,7 @@ PageBase {
             onToggled: {
                 GlobalConfig.general.magicLampEnabled = checked;
                 GlobalConfig.save();
-                Quickshell.execDetached(["bash", "-c", `
-                    kwriteconfig6 --file kwinrc --group "Plugins" --key "magiclampEnabled" "${checked ? 'true' : 'false'}" 2>/dev/null || true
-                    if [[ "${checked ? 'true' : 'false'}" == "true" ]]; then
-                        kwriteconfig6 --file kwinrc --group "Plugins" --key "squashEnabled" "false" 2>/dev/null || true
-                        qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect "squash" 2>/dev/null || true
-                        qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect "magiclamp" 2>/dev/null || true
-                    else
-                        qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect "magiclamp" 2>/dev/null || true
-                    fi
-                    qdbus6 org.kde.KWin /KWin reconfigure 2>/dev/null || true
-                `]);
+                DesktopPort.compositor.setMagicLampEnabled(checked);
             }
         }
 

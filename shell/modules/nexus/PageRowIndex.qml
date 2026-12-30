@@ -320,7 +320,7 @@ QtObject {
             subPage: "appearance"
         },
         {
-            label: qsTr("Rounded window corners"),
+            label: qsTr("Window Corners"),
             section: qsTr("Theme & Effects"),
             pageIdx: 0,
             subPage: "appearance"
@@ -994,12 +994,6 @@ QtObject {
             subPage: "barWorkspaces"
         },
         {
-            label: qsTr("Windows on special workspaces"),
-            section: qsTr("Workspaces"),
-            pageIdx: 2,
-            subPage: "barWorkspaces"
-        },
-        {
             label: qsTr("Max window icons"),
             section: qsTr("Workspaces"),
             pageIdx: 2,
@@ -1553,6 +1547,12 @@ QtObject {
             subPage: "dockPanel"
         },
         {
+            label: qsTr("Only show label for opened apps"),
+            section: qsTr("Dock"),
+            pageIdx: 2,
+            subPage: "dockPanel"
+        },
+        {
             label: qsTr("Label size"),
             section: qsTr("Dock"),
             pageIdx: 2,
@@ -1725,36 +1725,6 @@ QtObject {
         {
             label: qsTr("Target windows"),
             description: qsTr("Add or remove auto-enable targets"),
-            section: qsTr("Game Mode"),
-            pageIdx: 4,
-            subPage: "gameMode"
-        },
-        {
-            label: qsTr("Disable animations"),
-            section: qsTr("Game Mode"),
-            pageIdx: 4,
-            subPage: "gameMode"
-        },
-        {
-            label: qsTr("Disable blur"),
-            section: qsTr("Game Mode"),
-            pageIdx: 4,
-            subPage: "gameMode"
-        },
-        {
-            label: qsTr("Disable gaps and rounding"),
-            section: qsTr("Game Mode"),
-            pageIdx: 4,
-            subPage: "gameMode"
-        },
-        {
-            label: qsTr("Disable shadows"),
-            section: qsTr("Game Mode"),
-            pageIdx: 4,
-            subPage: "gameMode"
-        },
-        {
-            label: qsTr("Disable window transparency"),
             section: qsTr("Game Mode"),
             pageIdx: 4,
             subPage: "gameMode"
@@ -2581,6 +2551,13 @@ QtObject {
         {
             label: qsTr("Show on hover"),
             description: qsTr("Open overview by hovering a corner instead of dragging"),
+            section: qsTr("Overview"),
+            pageIdx: 1,
+            subPage: "overview"
+        },
+        {
+            label: qsTr("Open on active screen only"),
+            description: qsTr("Open overview only on the screen where it is triggered instead of all monitors"),
             section: qsTr("Overview"),
             pageIdx: 1,
             subPage: "overview"
@@ -3806,6 +3783,18 @@ QtObject {
             section: qsTr("Wallpaper Settings"),
             pageIdx: 0,
             subPage: "wallpaperSettings"
+        },
+        {
+            label: qsTr("Rounded window corners"),
+            section: qsTr("Window Corners"),
+            pageIdx: 0,
+            subPage: "windowCorners"
+        },
+        {
+            label: qsTr("ShapeCorners effect dialog"),
+            section: qsTr("Window Corners"),
+            pageIdx: 0,
+            subPage: "windowCorners"
         },
     ]
 }

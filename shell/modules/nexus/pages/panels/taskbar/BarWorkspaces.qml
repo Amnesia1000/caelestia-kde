@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Port
 import qs.components.controls
 import qs.services
 import qs.utils
@@ -10,6 +11,8 @@ import qs.modules.nexus.common
 
 PageBase {
     id: root
+
+    readonly property var cfg: monitorTarget.targetScreen ? GlobalConfig.forScreen(monitorTarget.targetScreen).bar : GlobalConfig.bar
 
     readonly property list<MenuItem> displayTypeItems: [
         MenuItem {
@@ -33,120 +36,123 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.large
 
+        MonitorTargetSelector {
+            id: monitorTarget
+
+            configNode: root.cfg
+            extraNodes: [root.cfg.workspaces]
+        }
+
         SettingsSection {
             Component.onCompleted: {
-                let len = Kwin.workspaces.length;
+                let len = DesktopPort.workspaces.list.length;
                 if (len > 0 && GlobalConfig.bar.workspaces.shown !== len) {
                     GlobalConfig.bar.workspaces.shown = len;
                 }
             }
 
             Connections {
-                function onWorkspacesChanged(): void {
-                    let len = Kwin.workspaces.length;
+                function onListChanged(): void {
+                    let len = DesktopPort.workspaces.list.length;
                     if (len > 0 && GlobalConfig.bar.workspaces.shown !== len) {
                         GlobalConfig.bar.workspaces.shown = len;
                     }
                 }
 
-                target: Kwin
+                target: DesktopPort.workspaces
             }
 
             StepperRow {
                 label: qsTr("Shown")
                 subtext: qsTr("Number of workspaces displayed")
-                reset: ({ node: GlobalConfig.bar.workspaces, setting: "shown" })
-                value: Config.bar.workspaces.shown
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "shown" })
+                value: root.cfg.workspaces.shown
                 from: 1
                 to: 20
                 stepSize: 1
                 onMoved: v => {
-                    GlobalConfig.bar.workspaces.shown = v;
-                    let d = Kwin.workspaces;
-                    let count = d.length;
-                    while (count < v) {
-                        Kwin.createWorkspace("Desktop " + (count + 1));
-                        count++;
-                    }
-                    while (count > v) {
-                        Kwin.removeWorkspace(d[count - 1].id);
-                        count--;
+                    root.cfg.workspaces.shown = v;
+                    if (monitorTarget.targetScreen === "") {
+                        let d = DesktopPort.workspaces.list;
+                        let count = d.length;
+                        while (count < v) {
+                            DesktopPort.workspaces.createWorkspace("Desktop " + (count + 1));
+                            count++;
+                        }
+                        while (count > v) {
+                            DesktopPort.workspaces.removeWorkspace(d[count - 1].id);
+                            count--;
+                        }
                     }
                 }
             }
 
             ToggleRow {
                 text: qsTr("Active indicator")
-                reset: ({ node: GlobalConfig.bar.workspaces, setting: "activeIndicator" })
-                checked: Config.bar.workspaces.activeIndicator
-                onToggled: GlobalConfig.bar.workspaces.activeIndicator = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "activeIndicator" })
+                checked: root.cfg.workspaces.activeIndicator
+                onToggled: root.cfg.workspaces.activeIndicator = checked
             }
 
             ToggleRow {
                 text: qsTr("Active trail")
-                reset: ({ node: GlobalConfig.bar.workspaces, setting: "activeTrail" })
-                checked: Config.bar.workspaces.activeTrail
-                onToggled: GlobalConfig.bar.workspaces.activeTrail = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "activeTrail" })
+                checked: root.cfg.workspaces.activeTrail
+                onToggled: root.cfg.workspaces.activeTrail = checked
             }
 
             ToggleRow {
                 text: qsTr("Occupied background")
-                reset: ({ node: GlobalConfig.bar.workspaces, setting: "occupiedBg" })
-                checked: Config.bar.workspaces.occupiedBg
-                onToggled: GlobalConfig.bar.workspaces.occupiedBg = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "occupiedBg" })
+                checked: root.cfg.workspaces.occupiedBg
+                onToggled: root.cfg.workspaces.occupiedBg = checked
             }
 
             SelectRow {
                 Layout.fillWidth: true
                 label: qsTr("Indicator style")
                 subtext: qsTr("Draw each workspace as a material shape or as its number")
-                active: Config.bar.workspaces.displayType === BarWorkspaceDisplay.Text ? root.displayTypeItems[1] : root.displayTypeItems[0]
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "displayType" })
+                active: root.cfg.workspaces.displayType === BarWorkspaceDisplay.Text ? root.displayTypeItems[1] : root.displayTypeItems[0]
                 menuItems: root.displayTypeItems
-                onSelected: item => GlobalConfig.bar.workspaces.displayType = item.value
+                onSelected: item => root.cfg.workspaces.displayType = item.value
             }
 
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Show windows")
                 subtext: qsTr("Show icons of open windows on each workspace")
-                reset: ({ node: GlobalConfig.bar.workspaces, setting: "showWindows" })
-                checked: Config.bar.workspaces.showWindows
-                onToggled: GlobalConfig.bar.workspaces.showWindows = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "showWindows" })
+                checked: root.cfg.workspaces.showWindows
+                onToggled: root.cfg.workspaces.showWindows = checked
             }
 
             ToggleRow {
                 Layout.fillWidth: true
                 text: qsTr("Show unoccupied")
                 subtext: qsTr("Show workspaces that are inactive and empty")
-                reset: ({ node: GlobalConfig.bar.workspaces, setting: "showUnoccupied" })
-                checked: Config.bar.workspaces.showUnoccupied
-                onToggled: GlobalConfig.bar.workspaces.showUnoccupied = checked
-            }
-
-            ToggleRow {
-                text: qsTr("Windows on special workspaces")
-                reset: ({ node: GlobalConfig.bar.workspaces, setting: "showWindowsOnSpecialWorkspaces" })
-                checked: Config.bar.workspaces.showWindowsOnSpecialWorkspaces
-                onToggled: GlobalConfig.bar.workspaces.showWindowsOnSpecialWorkspaces = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "showUnoccupied" })
+                checked: root.cfg.workspaces.showUnoccupied
+                onToggled: root.cfg.workspaces.showUnoccupied = checked
             }
 
             StepperRow {
                 label: qsTr("Max window icons")
-                reset: ({ node: GlobalConfig.bar.workspaces, setting: "maxWindowIcons" })
-                value: Config.bar.workspaces.maxWindowIcons
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "maxWindowIcons" })
+                value: root.cfg.workspaces.maxWindowIcons
                 from: 0
                 to: 20
                 stepSize: 1
-                onMoved: v => GlobalConfig.bar.workspaces.maxWindowIcons = v
+                onMoved: v => root.cfg.workspaces.maxWindowIcons = v
             }
 
             ToggleRow {
                 text: qsTr("Per monitor")
                 subtext: qsTr("Hide workspaces not on the current monitor")
-                reset: ({ node: GlobalConfig.bar.workspaces, setting: "perMonitor" })
-                checked: Config.bar.workspaces.perMonitor
-                onToggled: GlobalConfig.bar.workspaces.perMonitor = checked
+                reset: ({ perScreen: monitorTarget.targetScreen !== "", node: root.cfg.workspaces, setting: "perMonitor" })
+                checked: root.cfg.workspaces.perMonitor
+                onToggled: root.cfg.workspaces.perMonitor = checked
             }
-            }
+        }
     }
 }

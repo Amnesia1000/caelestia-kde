@@ -129,7 +129,7 @@ test_placeholders_cannot_outlive_the_rows() {
         "and Browse draws card-shaped placeholders in the grid it is about to fill"
 }
 
-test_a_reload_that_arrives_during_a_load_is_remembered() {
+test_plugin_loads_remember_reloads_and_reject_stale_completions() {
     local loader
     loader="$(cat "$REPO_ROOT/shell/services/PluginLoader.qml")"
 
@@ -142,8 +142,10 @@ test_a_reload_that_arrives_during_a_load_is_remembered() {
         "and run once the load that was already going has finished"
     assert_contains "$loader" 'root._read(records);' \
         "the list and its manifests arrive in one read"
-    assert_not_contains "$loader" 'Repeater' \
-        "so nothing is left waiting on a per-file signal that may not arrive a second time"
+    assert_contains "$loader" 'const currentPlugin = root.pluginById(key);
+            if (root.safeMode || currentPlugin === null || !currentPlugin.enabled
+                    || root.pluginInstances[key])' \
+        "a late completion must not start a disabled, removed, safe-mode, or already-running plugin"
 }
 
 test_an_update_keeps_the_answer_the_person_gave() {

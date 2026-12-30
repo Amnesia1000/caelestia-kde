@@ -151,6 +151,10 @@ JOURNAL_ERROR_RE = re.compile(
     r"(?i)(\bERROR:|\bFailed to load configuration\b|QQmlApplicationEngine failed|"
     r"Cannot load library|Type [^\s]+ unavailable)"
 )
+# Benign xkbcommon missing-Compose-file notices for regional locales (e.g. en_IN).
+JOURNAL_IGNORE_RE = re.compile(
+    r"(?i)\bxkbcommon:\s+ERROR:\s+\[XKB-679\]\s+.*\bCompose file for locale\b"
+)
 
 
 @doctor_check("resources.journal-errors", fix_kinds=("manual",))
@@ -162,7 +166,7 @@ def check_resources_journal_errors(ctx: Context) -> Outcome:
         return Outcome("ok", "The shell journal is empty")
     matches: list[str] = []
     for line in tail.splitlines():
-        if JOURNAL_ERROR_RE.search(line):
+        if JOURNAL_ERROR_RE.search(line) and not JOURNAL_IGNORE_RE.search(line):
             cleaned = line.strip()
             if cleaned and cleaned not in matches:
                 matches.append(cleaned[:200])

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import M3Shapes
 import Caelestia.Config
+import Caelestia.Services
 import qs.components
 import qs.components.effects
 import qs.components.filedialog
@@ -102,7 +103,9 @@ Item {
                 id: pfp
 
                 anchors.fill: parent
-                path: `${Paths.home}/.face`
+                cache: false
+                path: UserAvatar.path
+                revision: UserAvatar.revision
             }
 
             StyledRect {

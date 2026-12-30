@@ -35,6 +35,20 @@ KWinWorkspaceState* KWinWorkspaceState::instance() {
     return s_instance;
 }
 
+KWinWorkspaceState* KWinWorkspaceState::ensureInstance() {
+    if (!s_instance)
+        s_instance = new KWinWorkspaceState;
+    return s_instance;
+}
+
+KWinWorkspaceState* KWinWorkspaceState::create(QQmlEngine* engine, QJSEngine* jsEngine) {
+    Q_UNUSED(engine)
+    Q_UNUSED(jsEngine)
+    KWinWorkspaceState* const state = ensureInstance();
+    QQmlEngine::setObjectOwnership(state, QQmlEngine::CppOwnership);
+    return state;
+}
+
 int KWinWorkspaceState::indexForId(const QString& id) const {
     for (int i = 0; i < m_desktops.size(); ++i) {
         if (m_desktops[i].id == id) {
@@ -274,6 +288,7 @@ void KWinWorkspaceState::fetchInitialState() {
         call->deleteLater();
     });
 
+    // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
     updateActiveId();
 }
 
