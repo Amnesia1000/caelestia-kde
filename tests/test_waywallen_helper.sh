@@ -28,6 +28,17 @@ EOF
     chmod +x "$dir/qdbus6"
 }
 
+stub_systemctl() {
+    local dir="$1"
+    mkdir -p "$dir"
+    cat > "$dir/systemctl" <<'EOF'
+#!/usr/bin/env bash
+printf '%s\n' "$*" >> "$SYSTEMCTL_LOG"
+exit 0
+EOF
+    chmod +x "$dir/systemctl"
+}
+
 fake_waywallen_packages() {
     local tmp="$1"
     mkdir -p "$tmp/packages" "$tmp/bin"
@@ -62,6 +73,7 @@ test_ensure_waywallen_installs_and_configures() {
 }
 JSON
     stub_qdbus6 "$tmp/bin" 0
+    stub_systemctl "$tmp/bin"
     cat > "$tmp/home/.config/plasma-caelestia.desktop-appletsrc" <<'CONF'
 [Containments][1]
 formfactor=0
@@ -79,7 +91,8 @@ CONF
         XDG_CACHE_HOME="$tmp/home/.cache"
         PATH="$tmp/bin:/usr/bin:/bin"
         QDBUS_LOG="$tmp/qdbus.log"
-        export QDBUS_LOG
+        SYSTEMCTL_LOG="$tmp/systemctl.log"
+        export QDBUS_LOG SYSTEMCTL_LOG
         BASE_DISTRO=arch
         package_present() {
             case "$1" in
@@ -155,6 +168,13 @@ lines = open(sys.argv[1], encoding="utf-8").read().splitlines()
 assert any("evaluateScript" in line and "org.waywallen.kde" in line for line in lines), lines
 PY
 
+    python3 - "$tmp/systemctl.log" <<'PY' || fail "ensure_waywallen should disable the conflicting skwd-walld service"
+import sys
+
+lines = open(sys.argv[1], encoding="utf-8").read().splitlines()
+assert "--user disable --now skwd-walld.service" in lines, lines
+PY
+
     python3 - "$tmp/home/.config/plasma-caelestia.desktop-appletsrc" <<'PY' || fail "ensure_waywallen should persist org.waywallen.kde even when the live apply succeeds"
 import re
 import sys
@@ -197,6 +217,7 @@ formfactor=2
 plugin=org.kde.panel
 CONF
     stub_qdbus6 "$tmp/bin" 1
+    stub_systemctl "$tmp/bin"
 
     (
         HOME="$tmp/home"
@@ -204,7 +225,8 @@ CONF
         XDG_CACHE_HOME="$tmp/home/.cache"
         PATH="$tmp/bin:/usr/bin:/bin"
         QDBUS_LOG="$tmp/qdbus.log"
-        export QDBUS_LOG
+        SYSTEMCTL_LOG="$tmp/systemctl.log"
+        export QDBUS_LOG SYSTEMCTL_LOG
         BASE_DISTRO=arch
         package_present() {
             case "$1" in
@@ -252,6 +274,7 @@ test_ensure_waywallen_reuses_existing_install() {
     mkdir -p "$tmp/home/.config/autostart"
     printf 'user-custom-autostart\n' > "$tmp/home/.config/autostart/org.waywallen.waywallen.desktop"
     stub_qdbus6 "$tmp/bin" 0
+    stub_systemctl "$tmp/bin"
 
     (
         HOME="$tmp/home"
@@ -259,7 +282,8 @@ test_ensure_waywallen_reuses_existing_install() {
         XDG_CACHE_HOME="$tmp/home/.cache"
         PATH="$tmp/bin:/usr/bin:/bin"
         QDBUS_LOG="$tmp/qdbus.log"
-        export QDBUS_LOG
+        SYSTEMCTL_LOG="$tmp/systemctl.log"
+        export QDBUS_LOG SYSTEMCTL_LOG
         BASE_DISTRO=arch
         package_present() {
             case "$1" in
@@ -297,6 +321,7 @@ test_ensure_waywallen_adds_missing_wallpaper_engine_support() {
     tmp="$(new_tmpdir)"
     fake_waywallen_packages "$tmp"
     stub_qdbus6 "$tmp/bin" 0
+    stub_systemctl "$tmp/bin"
 
     (
         HOME="$tmp/home"
@@ -304,7 +329,8 @@ test_ensure_waywallen_adds_missing_wallpaper_engine_support() {
         XDG_CACHE_HOME="$tmp/home/.cache"
         PATH="$tmp/bin:/usr/bin:/bin"
         QDBUS_LOG="$tmp/qdbus.log"
-        export QDBUS_LOG
+        SYSTEMCTL_LOG="$tmp/systemctl.log"
+        export QDBUS_LOG SYSTEMCTL_LOG
         BASE_DISTRO=arch
         package_present() {
             case "$1" in

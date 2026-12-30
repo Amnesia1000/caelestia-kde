@@ -25,6 +25,7 @@ Searcher {
     property int repairAttempts: 0
     property real lastRepairAt: 0
     property bool repairing: false
+    property bool waywallenActive: false
     readonly property bool previewing: previewPath !== ""
     readonly property string current: previewing ? previewPath : actualCurrent
     property string previewPath
@@ -377,8 +378,15 @@ Searcher {
             GlobalConfig.background.wallpaperEnabled = !root.hasSkwd;
         }
 
-        if (engine === "waywallen")
+        if (engine === "waywallen") {
+            if (!root.waywallenActive)
+                Quickshell.execDetached(["systemctl", "--user", "disable", "--now", "skwd-walld.service"]);
+            root.waywallenActive = true;
             DesktopPort.settings.setPlasmaWallpaperPlugin("org.waywallen.kde");
+        } else if (root.waywallenActive) {
+            root.waywallenActive = false;
+            Quickshell.execDetached(["systemctl", "--user", "enable", "--now", "skwd-walld.service"]);
+        }
 
         for (let i = 0; i < Quickshell.screens.length; i++) {
             const sConf = GlobalConfig.forScreen(Quickshell.screens[i].name);

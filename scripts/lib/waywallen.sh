@@ -299,10 +299,17 @@ configure_waywallen_plasma() {
     return 1
 }
 
+disable_skwd_walld() {
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl --user disable --now skwd-walld.service >/dev/null 2>&1 || true
+    fi
+}
+
 apply_waywallen_config() {
     local rc=0
     apply_waywallen_shell_config || rc=1
     enable_waywallen_autostart || rc=1
+    disable_skwd_walld
     configure_waywallen_plasma || true
     return "$rc"
 }
