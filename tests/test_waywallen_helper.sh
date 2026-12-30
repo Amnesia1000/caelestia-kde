@@ -625,9 +625,35 @@ test_configure_waywallen_steam_libraries_adds_local_and_flatpak_defaults() {
 
     stop_fake_waywallen_ws
     local expected
-    expected="$(printf 'add\twallpaper_engine\t%s' "$flatpak_root")"
+    expected="$(printf 'add\twallpaper_engine\t%s' "$flatpak_root/steamapps")"
     assert_eq "$expected" "$(cat "$tmp/ws-requests.log")" \
-        "should add only the Flatpak root once and treat the Steam/steamapps alias as the local library"
+        "should add the Flatpak steamapps root once and skip the existing local steamapps library"
+}
+
+test_configure_waywallen_steam_libraries_uses_steamapps_not_steam_root() {
+    local tmp
+    tmp="$(new_tmpdir)"
+    local local_root="$tmp/home/.local/share/Steam"
+    mkdir -p "$local_root/steamapps/workshop/content/431960"
+    stub_gdbus "$tmp/bin"
+    start_fake_waywallen_ws "$tmp" "$local_root" || return 0
+
+    (
+        HOME="$tmp/home"
+        XDG_CONFIG_HOME="$tmp/home/.config"
+        XDG_CACHE_HOME="$tmp/home/.cache"
+        PATH="$tmp/bin:/usr/bin:/bin"
+        FAKE_WS_PORT="$(cat "$tmp/ws-port")"
+        export FAKE_WS_PORT
+        waywallen_owe_plugin_present() { return 0; }
+        configure_waywallen_steam_libraries || exit 1
+    ) || fail "configure_waywallen_steam_libraries should register steamapps even when only the Steam root is registered"
+
+    stop_fake_waywallen_ws
+    local expected
+    expected="$(printf 'add\twallpaper_engine\t%s' "$local_root/steamapps")"
+    assert_eq "$expected" "$(cat "$tmp/ws-requests.log")" \
+        "a library pointing at the Steam root must not replace the required steamapps path"
 }
 
 test_configure_waywallen_steam_libraries_starts_daemon() {
@@ -685,9 +711,9 @@ test_apply_waywallen_config_configures_steam_libraries() {
 
     stop_fake_waywallen_ws
     local expected
-    expected="$(printf 'add\twallpaper_engine\t%s' "$local_root")"
+    expected="$(printf 'add\twallpaper_engine\t%s' "$local_root/steamapps")"
     assert_eq "$expected" "$(cat "$tmp/ws-requests.log")" \
-        "apply_waywallen_config should register the local Steam library"
+        "apply_waywallen_config should register the local steamapps library"
 }
 
 run_tests

@@ -370,15 +370,16 @@ configure_waywallen_steam_libraries() {
         return 1
     fi
 
-    # Waywallen stores the Steam root (the directory containing `steamapps`);
-    # the plugin scans `<root>/steamapps/workshop/content/431960`.
+    # Waywallen registers the `steamapps` directory itself (e.g.
+    # `~/.local/share/Steam/steamapps`); that is where the Wallpaper Engine
+    # plugin finds its Workshop content (`steamapps/workshop/content/431960`).
     local -a roots=()
     local candidate real seen=""
     for candidate in \
-        "$home/.local/share/Steam" \
-        "$home/.var/app/com.valvesoftware.Steam/data/Steam" \
-        "$home/.var/app/com.valvesoftware.Steam/.local/share/Steam" \
-        "$home/.steam/steam"; do
+        "$home/.local/share/Steam/steamapps" \
+        "$home/.var/app/com.valvesoftware.Steam/data/Steam/steamapps" \
+        "$home/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps" \
+        "$home/.steam/steam/steamapps"; do
         [[ -d "$candidate" ]] || continue
         real="$(readlink -f "$candidate" 2>/dev/null || printf '%s' "$candidate")"
         case "$seen" in
@@ -586,15 +587,8 @@ class WebSocketClient:
             pass
 
 
-def normalize_path(path):
-    path = path.rstrip("/")
-    if path.endswith("/steamapps"):
-        path = path[: -len("/steamapps")]
-    return path
-
-
 def path_keys(path):
-    normalized = normalize_path(path)
+    normalized = path.rstrip("/")
     keys = {normalized}
     try:
         keys.add(os.path.realpath(normalized))
